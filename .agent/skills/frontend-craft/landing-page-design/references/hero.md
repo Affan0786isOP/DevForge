@@ -359,10 +359,10 @@ Motion is optional. Add an entry animation only when it has a clear purpose and 
 
 ```tsx
 /* BLUEPRINT: Staggered hero entry (Motion / motion-react)
-   WHY: The stagger (0.12s between children) creates a 
-   cascade effect while keeping movement to opacity and transform. 
-   The easing follows the project's established motion tokens. 
-   snappy deceleration that feels physical, not computed. */
+   WHY: The stagger (0.12s between children) creates a
+   cascade effect while keeping movement to opacity and transform.
+   Prefer the project's established easing token; the cubic-bezier
+   below is an illustrative fallback when no token exists. */
 const heroVariants = {
   hidden: {},
   visible: {
@@ -378,7 +378,7 @@ const itemVariants = {
 
     transition: {
       duration: 0.8,
-      ease: [0.16, 1, 0.3, 1]  // custom ease-out
+      ease: [0.16, 1, 0.3, 1]  // illustrative fallback; prefer the project's easing token
     }
   }
 };
@@ -395,15 +395,22 @@ const itemVariants = {
 **CTA interaction feedback:**
 ```css
 /* BLUEPRINT: CTA feedback
-   Use the project's color and border tokens for hover; keep motion to a brief press response. 
-   A hover lift or shadow is not required; press feedback can be a small scale change. 
-   Keep the pressed state perceptible and consistent with the design system. */
+   Replace the illustrative token names with the project's existing
+   hover and focus tokens. Keep motion to a brief press response.
+   A hover lift or shadow is not required. */
 .hero-cta {
-  transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out, transform 120ms ease-out;
+  transition: background-color 180ms ease-out, color 180ms ease-out,
+    border-color 180ms ease-out, outline-color 180ms ease-out,
+    transform 120ms ease-out;
 }
 .hero-cta:hover {
-  /* Use project-specific hover surface tokens; no lift is required. */
-
+  background-color: var(--button-hover-background);
+  color: var(--button-hover-foreground);
+  border-color: var(--button-hover-border);
+}
+.hero-cta:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 .hero-cta:active {
   transform: scale(0.98);
