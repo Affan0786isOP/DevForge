@@ -19,7 +19,7 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/break-ui/SKILL.md`
 - `.agent/skills/bug-hunt/SKILL.md`
 - `.agent/skills/code-review-workflow/SKILL.md`
-- `.agent/skills/dark-mode-engineering/SKILL.md`
+- `.agent/skills/frontend-craft/dark-mode-engineering/SKILL.md`
 - `.agent/skills/dead-code-cleanup/SKILL.md`
 - `.agent/skills/diagnosing-superpowers/SKILL.md`
 - `.agent/skills/dispatching-parallel-agents/SKILL.md`
@@ -28,7 +28,7 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/find-animation-opportunities/SKILL.md`
 - `.agent/skills/finishing-a-development-branch/SKILL.md`
 - `.agent/skills/fleet-auditor/SKILL.md`
-- `.agent/skills/frontend-design/SKILL.md`
+- `.agent/skills/frontend-craft/frontend-design/SKILL.md`
 - `.agent/skills/gravitas/SKILL.md`
 - `.agent/skills/humanizer/SKILL.md`
 - `.agent/skills/hyperframes-animation/SKILL.md`
@@ -41,11 +41,11 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/hyperframes/SKILL.md`
 - `.agent/skills/imagegen-frontend/SKILL.md`
 - `.agent/skills/improve-animations/SKILL.md`
-- `.agent/skills/landing-page-design/SKILL.md`
+- `.agent/skills/frontend-craft/landing-page-design/SKILL.md`
 - `.agent/skills/media-use/SKILL.md`
-- `.agent/skills/mobile-native/SKILL.md`
+- `.agent/skills/frontend-craft/mobile-native/SKILL.md`
 - `.agent/skills/over-engineering-review/SKILL.md`
-- `.agent/skills/pick-ui-library/SKILL.md`
+- `.agent/skills/frontend-craft/pick-ui-library/SKILL.md`
 - `.agent/skills/pixel-perfect/SKILL.md`
 - `.agent/skills/precontext/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
@@ -88,11 +88,11 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/token-optimizer/token-coach/SKILL.md`
 - `.agent/skills/token-optimizer/token-dashboard/SKILL.md`
 - `.agent/skills/token-optimizer/token-optimizer/SKILL.md`
-- `.agent/skills/unslop/SKILL.md`
+- `.agent/skills/frontend-craft/unslop/SKILL.md`
 - `.agent/skills/using-git-worktrees/SKILL.md`
 - `.agent/skills/using-superpowers/SKILL.md`
 - `.agent/skills/verification-before-completion/SKILL.md`
-- `.agent/skills/visual-redesign/SKILL.md`
+- `.agent/skills/frontend-craft/visual-redesign/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-plans/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
@@ -100,15 +100,15 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 
 ## Supporting files
 
-The complete supporting file trees (references, scripts, configuration and assets) have been imported for the Frontend Craft component skills:
+The complete supporting file trees (references, scripts, configuration and assets) have been imported and are nested under `.agent/skills/frontend-craft/` for these component skills:
 
-- `frontend-design`
-- `landing-page-design`
-- `visual-redesign`
-- `unslop`
-- `dark-mode-engineering`
-- `mobile-native`
-- `pick-ui-library`
+- `.agent/skills/frontend-craft/frontend-design/`
+- `.agent/skills/frontend-craft/landing-page-design/`
+- `.agent/skills/frontend-craft/visual-redesign/`
+- `.agent/skills/frontend-craft/unslop/`
+- `.agent/skills/frontend-craft/dark-mode-engineering/`
+- `.agent/skills/frontend-craft/mobile-native/`
+- `.agent/skills/frontend-craft/pick-ui-library/`
 
 For the other imported skills, this initial migration contains their `SKILL.md` entrypoints only. Their additional references, scripts, examples, and binary assets have not yet been migrated. Do not assume those ancillary files are available until this manifest is updated.
 

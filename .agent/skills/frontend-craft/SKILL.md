@@ -36,7 +36,7 @@ Use this file as a lightweight router. Do not preload the seven component skills
 
 - Read this index.
 - Select the smallest applicable skill set using the catalogue and routing rules.
-- Read the selected component `SKILL.md` files from `.agent/skills/<skill-name>/SKILL.md`.
+- Read the selected component `SKILL.md` files from `.agent/skills/frontend-craft/<skill-name>/SKILL.md`.
 - Follow only the references required by those selected skills and the current task.
 - Report the selected skills briefly when useful; do not expose the full catalogue in routine task output.
 

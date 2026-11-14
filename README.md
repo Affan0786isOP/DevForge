@@ -8,7 +8,7 @@ DevForge uses progressive loading. Composite skills are lightweight indexes and 
 
 ## Composite skills
 
-- [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — routes frontend work to seven specialist skills.
+- [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — contains seven nested specialist skills and routes frontend work to the smallest relevant set.
 - [Motion Engineering](.agent/skills/motion-engineering/SKILL.md) — routes motion work to ten specialist skills, with Awwwards Motion retained as an optional creative extension.
 
 ## Imported from PULSE-2.1
