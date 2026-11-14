@@ -1,0 +1,113 @@
+# Import manifest
+
+Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), branch `main`.
+
+## Skill entrypoints
+
+- Imported `89` `SKILL.md` entrypoint files.
+- These represent `84` unique skill definitions by Git blob identity.
+- Duplicate paths were retained exactly as they exist in PULSE: 5 duplicate groups.
+
+- `.agent/skills/animation-engineering/SKILL.md`
+- `.agent/skills/animation-performance/SKILL.md`
+- `.agent/skills/animation-vocabulary/SKILL.md`
+- `.agent/skills/apple-design/SKILL.md`
+- `.agent/skills/ask-sonner/SKILL.md`
+- `.agent/skills/awwwards-motion/SKILL.md`
+- `.agent/skills/brainstorming/SKILL.md`
+- `.agent/skills/brandkit-gen/SKILL.md`
+- `.agent/skills/break-ui/SKILL.md`
+- `.agent/skills/bug-hunt/SKILL.md`
+- `.agent/skills/code-review-workflow/SKILL.md`
+- `.agent/skills/dark-mode-engineering/SKILL.md`
+- `.agent/skills/dead-code-cleanup/SKILL.md`
+- `.agent/skills/diagnosing-superpowers/SKILL.md`
+- `.agent/skills/dispatching-parallel-agents/SKILL.md`
+- `.agent/skills/doc-audit-sync/SKILL.md`
+- `.agent/skills/emil-design-eng/SKILL.md`
+- `.agent/skills/find-animation-opportunities/SKILL.md`
+- `.agent/skills/finishing-a-development-branch/SKILL.md`
+- `.agent/skills/fleet-auditor/SKILL.md`
+- `.agent/skills/frontend-design/SKILL.md`
+- `.agent/skills/gravitas/SKILL.md`
+- `.agent/skills/humanizer/SKILL.md`
+- `.agent/skills/hyperframes-animation/SKILL.md`
+- `.agent/skills/hyperframes-audio/SKILL.md`
+- `.agent/skills/hyperframes-cli/SKILL.md`
+- `.agent/skills/hyperframes-core/SKILL.md`
+- `.agent/skills/hyperframes-creative/SKILL.md`
+- `.agent/skills/hyperframes-keyframes/SKILL.md`
+- `.agent/skills/hyperframes-registry/SKILL.md`
+- `.agent/skills/hyperframes/SKILL.md`
+- `.agent/skills/imagegen-frontend/SKILL.md`
+- `.agent/skills/improve-animations/SKILL.md`
+- `.agent/skills/landing-page-design/SKILL.md`
+- `.agent/skills/media-use/SKILL.md`
+- `.agent/skills/mobile-native/SKILL.md`
+- `.agent/skills/over-engineering-review/SKILL.md`
+- `.agent/skills/pick-ui-library/SKILL.md`
+- `.agent/skills/pixel-perfect/SKILL.md`
+- `.agent/skills/precontext/SKILL.md`
+- `.agent/skills/project-intelligence/SKILL.md`
+- `.agent/skills/prototype/SKILL.md`
+- `.agent/skills/remove-animations/SKILL.md`
+- `.agent/skills/resume-checkpoint/SKILL.md`
+- `.agent/skills/review-animations/SKILL.md`
+- `.agent/skills/screenshot-driven-ui/SKILL.md`
+- `.agent/skills/scroll-animations/SKILL.md`
+- `.agent/skills/security-audit/SKILL.md`
+- `.agent/skills/seo-agentic/SKILL.md`
+- `.agent/skills/seo-audit/SKILL.md`
+- `.agent/skills/seo-backlinks/SKILL.md`
+- `.agent/skills/seo-cluster/SKILL.md`
+- `.agent/skills/seo-competitor-pages/SKILL.md`
+- `.agent/skills/seo-content-brief/SKILL.md`
+- `.agent/skills/seo-content/SKILL.md`
+- `.agent/skills/seo-dataforseo/SKILL.md`
+- `.agent/skills/seo-drift/SKILL.md`
+- `.agent/skills/seo-flow/SKILL.md`
+- `.agent/skills/seo-geo/SKILL.md`
+- `.agent/skills/seo-google/SKILL.md`
+- `.agent/skills/seo-image-gen/SKILL.md`
+- `.agent/skills/seo-images/SKILL.md`
+- `.agent/skills/seo-page/SKILL.md`
+- `.agent/skills/seo-plan/SKILL.md`
+- `.agent/skills/seo-programmatic/SKILL.md`
+- `.agent/skills/seo-schema/SKILL.md`
+- `.agent/skills/seo-sitemap/SKILL.md`
+- `.agent/skills/seo-sxo/SKILL.md`
+- `.agent/skills/seo-technical/SKILL.md`
+- `.agent/skills/seo/SKILL.md`
+- `.agent/skills/subagent-driven-development/SKILL.md`
+- `.agent/skills/test-driven-development/SKILL.md`
+- `.agent/skills/token-coach/SKILL.md`
+- `.agent/skills/token-dashboard/SKILL.md`
+- `.agent/skills/token-optimizer/SKILL.md`
+- `.agent/skills/token-optimizer/fleet-auditor/SKILL.md`
+- `.agent/skills/token-optimizer/resume-checkpoint/SKILL.md`
+- `.agent/skills/token-optimizer/token-coach/SKILL.md`
+- `.agent/skills/token-optimizer/token-dashboard/SKILL.md`
+- `.agent/skills/token-optimizer/token-optimizer/SKILL.md`
+- `.agent/skills/unslop/SKILL.md`
+- `.agent/skills/using-git-worktrees/SKILL.md`
+- `.agent/skills/using-superpowers/SKILL.md`
+- `.agent/skills/verification-before-completion/SKILL.md`
+- `.agent/skills/visual-redesign/SKILL.md`
+- `.agent/skills/write-swift/SKILL.md`
+- `.agent/skills/writing-plans/SKILL.md`
+- `.agent/skills/writing-skills/SKILL.md`
+- `.claude/skills/brag/SKILL.md`
+
+## Supporting files
+
+The complete supporting file trees (references, scripts, configuration and assets) have been imported for the Frontend Craft component skills:
+
+- `frontend-design`
+- `landing-page-design`
+- `visual-redesign`
+- `unslop`
+- `dark-mode-engineering`
+- `mobile-native`
+- `pick-ui-library`
+
+For the other imported skills, this initial migration contains their `SKILL.md` entrypoints only. Their additional references, scripts, examples, and binary assets have not yet been migrated. Do not assume those ancillary files are available until this manifest is updated.

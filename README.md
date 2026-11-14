@@ -1,3 +1,17 @@
 # DevForge
 
-A curated collection of development skills for autonomous coding agents.
+A curated skill library for development and autonomous coding agents.
+
+## Skill loading model
+
+DevForge uses progressive loading. Composite skills are lightweight indexes and routers; they select individual specialist skills rather than embedding all their instructions. Agents should load only the selected `SKILL.md` files and the references required by the current task.
+
+## Composite skills
+
+- [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — routes frontend work to the seven selected specialist skills.
+
+## Imported from PULSE-2.1
+
+The initial migration includes all 89 skill entrypoint files from `PULSE-2.1/main` (84 unique definitions, preserving duplicate paths) and the complete supporting files for the seven Frontend Craft component skills. See [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md) for exact paths and migration coverage.
+
+The remaining skills' supporting references, scripts, and assets are not yet fully migrated. This is an explicit migration limitation, not a claim that the full source skill trees have been copied.
