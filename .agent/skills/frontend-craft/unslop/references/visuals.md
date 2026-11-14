@@ -4,10 +4,10 @@ How to replace decorative filler with a visual that belongs to this product, and
 
 ## Decide what the visual is
 
-1. **Does the screen need one?** Dashboards, settings and most app screens do not. Landing heroes and empty states usually do.
-2. **Is there an image tool?** For a landing hero, generate a scene from the world as the background of the whole hero, with the subject on one side and calm space for the headline on the other. Then show the product rising from the bottom edge. This is the strongest hero.
-3. **Show the product.** Below the scene, or as the visual when there is no tool, build a preview in code of what the page already promises. Pick the one moment that proves the headline, not the whole app. A scheduling tool shows one week with a booked slot, a code review tool shows one diff with a comment, a habit app shows a streak on one card. Use the project's own components when they exist, otherwise careful HTML in the new palette, with plausible data and real looking names. Frame it like a window or a device only if that helps it read.
-4. **Write the scene as one sentence.** Use the world and character from the direction and write the subject as one plain sentence before generating anything. If you cannot say it in one sentence, it is not clear yet.
+1. **Does the screen need one?** Dashboards, settings and many app screens do not. A landing hero or empty state may benefit from a visual, but a headline, product demonstration or other content-led treatment can be stronger.
+2. **Choose the right architecture.** A scene-led hero is one option when the product world supports it: a wide image can leave calm space for the headline while a product view rises from the bottom edge. Choose it only when it explains the product better than a live demo, interface preview, illustration, headline-led composition or split layout.
+3. **Show the product.** Below the scene, or as the visual when there is no tool, build a preview in code of what the page already promises. Pick the one moment that proves the headline, not the whole app. A scheduling tool shows one week with a booked slot, a code review tool shows one diff with a comment, a habit app shows a streak on one card. Use the project's own components when they exist, otherwise careful HTML in the new palette, with plausible sample data that is clearly labelled and cannot be mistaken for real records, customers or outcomes. Frame it like a window or a device only if that helps it read.
+4. **Write the scene as one sentence, when a scene is appropriate.** Use the world and character from the direction and write the subject as one plain sentence before generating anything. If you cannot say it in one sentence, it is not clear yet.
 
 These examples only show the shape of a good sentence. Do not reuse them, derive yours from the product in front of you.
 

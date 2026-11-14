@@ -6,7 +6,7 @@ Go through every group and note each sign you find with where it lives. Each lin
 
 - Purple to blue or violet to pink gradients on backgrounds, cards, buttons or the active nav item → one neutral surface, accent only where it means something
 - Gradient text in headings, numbers or the logo → solid primary text color
-- Colored glows, like `shadow-[0_0_20px_rgba(139,92,246,0.5)]`, `drop-shadow` on emoji or glowing pills → remove, depth from surface steps and hairlines
+- Decorative colored glows, like `shadow-[0_0_20px_rgba(139,92,246,0.5)]`, `drop-shadow` on emoji or glowing pills → remove; use surface steps and hairlines for depth. Keep a glow only when the element is genuinely emitting light and the effect communicates that.
 - Radial color washes or blurred blobs behind content → remove
 - Neon or high contrast colored borders → hairline at 6 to 10% opacity
 - Many near identical tints of the same hue for text, like five lavenders → three text roles from one neutral ramp
@@ -16,11 +16,11 @@ Go through every group and note each sign you find with where it lives. Each lin
 ## Type
 
 - Headings at weight 800 or 900 → 400 to 500 and size for hierarchy
-- Uppercase labels with wide tracking, like `NAVIGATION` or `PAID THIS MONTH` → sentence case at normal or slightly open tracking
+- Unmotivated repeated uppercase labels with wide tracking, like `NAVIGATION` or `PAID THIS MONTH` → sentence case at normal or slightly open tracking; keep uppercase when the brand or content gives it a real role
 - Too many sizes and weights on one screen → a few sizes from the scale, weights 400 and 500
 - Numbers in mixed formats, like `$48,210` next to `$124,860.40`, or `07` → one format, tabular figures
 - Negative letter spacing on small text → zero or slightly positive
-- Italic used for emphasis → color or weight instead
+- A single italic word used as a generic headline accent → use a treatment derived from the brand and content; retain italics when they have a genuine typographic role
 
 ## Icons
 

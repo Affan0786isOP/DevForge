@@ -5,9 +5,9 @@ description: Below-the-fold landing page sections pipeline. Companion to `refere
 
 # Awwwards-Tier Landing Page Sections
 
-> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use `references/hero.md` for that) or animations/micro-interactions (use `awwwards-motion` for those). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
+> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use `references/hero.md` for that) or animations/micro-interactions (route through the Motion Engineering composite at `.agent/skills/motion-engineering/SKILL.md`). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
 
-> **Pairing rule:** When building a full landing page, run `references/hero.md` for the hero, then this skill for every section below it. If motion is requested, layer `awwwards-motion` on top of both.
+> **Pairing rule:** When building a full landing page, run `references/hero.md` for the hero, then this skill for every section below it. If motion is requested, let Motion Engineering select the appropriate specialist and layer its guidance on top.
 
 ---
 
@@ -261,7 +261,7 @@ A single horizontal row of client logos, muted to grayscale, on a slightly diffe
   height: 2rem;
   filter: grayscale(100%);
   opacity: 0.4;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: filter 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .logo-strip img:hover {
   filter: grayscale(0%);
@@ -514,6 +514,9 @@ Single-column accordion with smooth expand/collapse. Questions are left-aligned,
 .faq-answer > div {
   overflow: hidden;
 }
+@media (prefers-reduced-motion: reduce) {
+.faq-answer { transition: none; }
+}
 ```
 
 ---
@@ -641,7 +644,7 @@ One massive number or statement centered in a generous vertical space. Nothing e
 
 #### Break Architecture C: The Horizontal Marquee
 
-A continuous scrolling strip of text, logos, or tags. CSS-only, no JS required.
+Use a continuously scrolling strip only when movement communicates a live or time-based sequence, or when the content genuinely benefits from ticker behavior. Do not use it as decorative filler or for ordinary static logos and tags; a static strip is the better default. Respect reduced-motion preferences.
 
 ```
 [section: py-6, overflow-hidden, border-y border-white/5]
@@ -653,7 +656,7 @@ A continuous scrolling strip of text, logos, or tags. CSS-only, no JS required.
 /* BLUEPRINT: CSS marquee
    WHY: Translating the full width then resetting creates a seamless loop.
    Duplicating the content ensures no gaps during the loop.
-   30s is slow enough to be ambient. */
+   Use only for meaningful ticker content; do not animate static logos or tags as ambient decoration. */
 @keyframes marquee-scroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -662,6 +665,9 @@ A continuous scrolling strip of text, logos, or tags. CSS-only, no JS required.
   animation: marquee-scroll 30s linear infinite;
   width: max-content;
 }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
 ```
 
 ---
@@ -669,11 +675,11 @@ A continuous scrolling strip of text, logos, or tags. CSS-only, no JS required.
 ### ✓ Quality Gate: Build
 
 Before moving to Phase 4, confirm for EACH section:
-- Architecture was followed without blending
+- The chosen architecture serves the section's purpose; adapt a blueprint rather than follow it when that improves comprehension.
 - Content is specific and truthful. Use verified copy or clearly labelled sample placeholders; never invent proof, customer identities, outcomes or metrics.
-- Section heading uses a DIFFERENT scale than the previous section's heading
-- Background tone is NOT identical to the adjacent section
-- The section could stand alone on Awwwards SOTD nominees
+- Heading scale and background treatment create useful hierarchy and rhythm; repetition is valid when it supports continuity.
+
+- The section feels specific to this product, audience and page rather than imitating an awards-site style.
 
 ---
 
@@ -688,14 +694,14 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 | Layout direction varies when it improves hierarchy; repetition is allowed for coherent related content | |
 | Adjacent background treatments create intentional continuity or contrast; identical tones are allowed when appropriate | |
 | A visual break exists when it improves pacing; it is not mandatory on short or information-dense pages | |
-| Section headings vary in scale (not all `text-4xl`) | |
+| Heading scale varies when useful for hierarchy; intentional repetition is valid | |
 | Repeated grid structures are reviewed for monotony; separation is optional when the content forms a coherent sequence | |
 
 ### Content Quality Diff
 
 | Check | PASS/FAIL |
 |---|---|
-| No placeholder text ("Lorem ipsum", "[Feature Name]", "Description goes here") | |
+| No unlabelled placeholder text; clearly labelled sample content is acceptable in prototypes | |
 | No AI cliches ("Elevate", "Seamless", "Unleash", "Next-Gen", "Revolutionize") | |
 | Feature descriptions are specific, not generic ("Process 10k API calls/sec" not "Lightning fast performance") | |
 | Testimonial quotes sound human, not corporate | |

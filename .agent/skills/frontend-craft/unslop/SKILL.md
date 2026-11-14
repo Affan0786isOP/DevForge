@@ -23,10 +23,10 @@ Work like a designer doing a redline pass, one layer at a time, across the whole
 ## What good looks like
 
 - **One bright element.** Each screen has one polished thing that carries the color and the craft, a rendered object, a painted scene or a rich chart. Everything around it is quiet, so it reads instantly.
-- **Quiet chrome.** Navigation, buttons and text use the tinted neutrals and one accent. Nothing glows, nothing competes with the bright element.
+- **Quiet chrome.** Navigation, buttons and text use the tinted neutrals and one accent. Decorative glows stay out of the chrome; preserve an intentional light effect only when it represents a real emitter or has a clear product role.
 - **A clear idea.** You can say in one sentence what the visual shows and why it belongs to this product.
 - **Text on calm space.** The headline sits on a part of the image or layout that was left empty for it, short and specific, with one primary and one secondary action and nothing stacked under them.
-- **Real product, real material.** Previews look like the real app with plausible data, and objects look like real things with weight, light and shadow.
+- **Real product, real material.** Previews use actual product content or clearly labelled sample data; objects look like real things with weight, light and shadow.
 
 Which visual styles tend to work, and which fail, is in [references/visuals.md](references/visuals.md). Finished examples to learn from are in [references/refs.md](references/refs.md), and code treatments like drawing an image in glyphs are in [references/effects.md](references/effects.md).
 
@@ -63,7 +63,7 @@ Before touching anything, write five short lines. Derive them from what the page
 
 The examples here only show the shape of an answer. Derive yours from the product in front of you, even when an example happens to fit.
 
-If the product already has a real brand, like a logo file, a color or a typeface that is not slop, keep it and build the direction around it. A violet to blue gradient, sparkles and glow are slop even when they sit in the logo, so they do not count as brand unless the user says they do.
+If the product already has a real brand, like a logo file, a color or a typeface that is not slop, keep it and build the direction around it. A generic violet-to-blue gradient, sparkle or decorative glow is not protected merely by appearing in a logo; preserve approved brand elements, and distinguish a real light-emitting mark from an ornamental glow.
 
 ## Specialized Execution References
 
@@ -106,8 +106,8 @@ Follow the 9-layer redline pass across the screen. Load references on demand bas
 - [ ] Every spacing value is on the 4px scale and equal things have equal sizes
 - [ ] Icons, labels and numbers each sit in one aligned column
 - [ ] One coherent neutral ramp, clear text roles, and a product-appropriate primary accent with sufficient contrast; add semantic colors only where needed
-- [ ] No hue gradients, gradient text, glows, colored shadows or color blobs
-- [ ] No emoji left in the interface
+- [ ] No decorative hue gradients, gradient text, glows, colored shadows or color blobs; keep a glow only when it represents a genuine light source or a deliberate product-specific effect
+- [ ] No decorative emoji; retain emoji only when they carry genuine product meaning or belong to the approved brand
 - [ ] One icon set at one size and stroke
 - [ ] Type chosen for the character and readable at each size; avoid unmotivated tracked-uppercase labels, single-word italic accents and negative tracking on small text, but allow any of them when the brief or brand gives them a clear role
 - [ ] No exclamation marks, no trailing periods on short strings, no greeting headline, no unverified claims

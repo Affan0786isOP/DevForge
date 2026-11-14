@@ -229,16 +229,16 @@ Before moving to Phase 3, confirm:
 
 Hero headings are not "big text." They are architectural elements that structure the entire viewport.
 
-**Font selection - pick ONE from the appropriate row:**
+**Font selection - use the table as a starting shortlist, not a whitelist:**
 
-| Vibe | Strong candidates (pick one) |
+| Vibe | Example candidates to consider |
 |---|---|
 | Clean modern / tech / SaaS | `Geist`, `Satoshi`, `Cabinet Grotesk`, `Outfit`, `PP Neue Montreal` |
 | Bold statement / agency | `Clash Display`, `Cabinet Grotesk`, `Monument Extended`, `Sohne Breit` |
 | Editorial / luxury | `PP Editorial New`, `GT Sectra Display`, `Canela`, `Reckless Neue` (serif only when reference shows serif) |
 | Condensed / industrial | `Bebas Neue`, `Oswald`, `Barlow Condensed`, `Archivo Black` |
 
-⚠ **Drift Warning:** `Inter`, `Roboto`, `Open Sans`, `Poppins`, `Arial`, and `Helvetica` are body fonts, not display fonts. Using them as a hero heading font produces generic output regardless of how good the layout is. If the reference uses one of these, verify carefully - at hero scale, Inter and Geist look nearly identical, and Geist is the display-grade choice.
+⚠ **Drift Warning:** A familiar interface font can read as an inherited default when nobody chose it for the brand. Do not ban typefaces by name: Inter, Roboto, Open Sans, Poppins, Arial and Helvetica can all be appropriate when the brand, reference or typographic role supports them. Choose a display voice deliberately and judge the actual rendering.
 
 **Heading CSS blueprint:**
 
@@ -278,7 +278,7 @@ Hero headings are not "big text." They are architectural elements that structure
 
 ### → Palette
 
-Maximum 3 hues in the hero. This is not a suggestion - it is what separates award-winning heroes from busy ones.
+Prefer a compact, coherent palette in the hero. Three hues is a useful starting constraint, not a hard cap: allow additional colors when the product, imagery, data or semantic states genuinely require them.
 
 **Dark hero palette:**
 ```css
@@ -296,7 +296,7 @@ Maximum 3 hues in the hero. This is not a suggestion - it is what separates awar
 **Light hero palette:**
 ```css
 .hero-light {
-  background: #FAFAF9; /* or #F5F5F0 or #FDFBF7 - warm cream, not pure white */
+  background: #FAFAF9; /* illustrative neutral only; derive the actual tint from the product */
   color: #1a1a1a;      /* or #111111 - near-black, not pure black */
   /* Accent: one considered hue */
 }
@@ -308,7 +308,7 @@ Maximum 3 hues in the hero. This is not a suggestion - it is what separates awar
 
 ### → Atmosphere
 
-Do not use flat `bg-black` or flat `bg-white`. Heroes need depth.
+A flat background is valid when it serves the product and composition. Add grain, glow, gradients or texture only when they have a clear role grounded in the brief; atmosphere is not a required layer.
 
 **Dark mode - radial ambient glow:**
 ```css
@@ -355,13 +355,13 @@ Do not use flat `bg-black` or flat `bg-white`. Heroes need depth.
 
 ### → Motion
 
-Every hero MUST have an entry animation. Static mount looks broken.
+Motion is optional. Add an entry animation only when it has a clear purpose and fits the page's motion budget; a static mount is valid.
 
 ```tsx
 /* BLUEPRINT: Staggered hero entry (Motion / motion-react)
    WHY: The stagger (0.12s between children) creates a 
-   cascade effect. blur(8px)→blur(0) adds perceived quality 
-   beyond simple fade-in. The custom cubic-bezier gives a 
+   cascade effect while keeping movement to opacity and transform. 
+   The easing follows the project's established motion tokens. 
    snappy deceleration that feels physical, not computed. */
 const heroVariants = {
   hidden: {},
@@ -371,11 +371,11 @@ const heroVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30, filter: "blur(8px)" },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
+
     transition: {
       duration: 0.8,
       ease: [0.16, 1, 0.3, 1]  // custom ease-out
@@ -390,23 +390,23 @@ const itemVariants = {
 //        </motion.div>
 ```
 
-**Sequence:** Background fades in first (0ms) → heading slides up + deblurs (100ms) → subtext slides up (220ms) → CTA slides up (340ms). Total reveal under 800ms.
+**Optional sequence:** When a deliberate entrance is part of the motion budget, the background may appear first, followed by the heading, supporting text and CTA. Keep the sequence brief, never delay content or controls, and use a static mount when animation adds no value.
 
-**CTA hover physics:**
+**CTA interaction feedback:**
 ```css
-/* BLUEPRINT: CTA hover
-   WHY: translateY(-2px) creates a subtle lift. The custom 
-   cubic-bezier makes the return-to-rest feel weighted, not 
-   springy. scale(0.98) on active gives tactile press feedback. */
+/* BLUEPRINT: CTA feedback
+   Use the project's color and border tokens for hover; keep motion to a brief press response. 
+   A hover lift or shadow is not required; press feedback can be a small scale change. 
+   Keep the pressed state perceptible and consistent with the design system. */
 .hero-cta {
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out, transform 120ms ease-out;
 }
 .hero-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  /* Use project-specific hover surface tokens; no lift is required. */
+
 }
 .hero-cta:active {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.98);
 }
 ```
 
@@ -431,7 +431,7 @@ const itemVariants = {
 **Rotating text badge (if reference shows it):**
 ```css
 /* BLUEPRINT: Rotating badge
-   WHY: 12s is slow enough to be ambient, not distracting.
+   Rotate only when motion communicates meaning or the approved reference requires it; otherwise keep the badge static.
    Use SVG textPath along a circle for curved text.
    Place in a bottom corner (absolute bottom-8 left-8), 
    not floating randomly. */
@@ -475,7 +475,7 @@ Every architecture MUST degrade cleanly below `768px`.
 | `backdrop-filter: blur()` only on fixed/sticky elements | Applying blur to scrolling hero backgrounds tanks frame rate |
 | Hero image uses `loading="eager"` (or `priority` in Next.js) | The hero image is above-the-fold - lazy loading causes LCP failure |
 | Noise/grain on `position: fixed` pseudo-element | Never on a scrolling container - it repaints on every frame |
-| Gate ALL animations behind `prefers-reduced-motion` | Use Motion's `useReducedMotion()` or CSS `@media (prefers-reduced-motion: reduce)` |
+| Respect `prefers-reduced-motion` | Remove nonessential decorative motion or provide a gentle, non-vestibular equivalent; preserve clear state changes and feedback |
 
 ---
 
@@ -483,15 +483,15 @@ Every architecture MUST degrade cleanly below `768px`.
 
 Before moving to Phase 4, confirm:
 - Architecture from Phase 2 was followed without blending
-- Heading font is a display font, not a body font
-- Heading uses fluid `clamp()` and is minimum `text-5xl` equivalent at desktop
-- Heading wraps to max 2-3 lines on 1440px desktop
-- Letter-spacing is tightened (negative tracking) on the heading
-- Line-height is compressed (< 1.1) on the heading
-- Color palette uses max 3 hues
+- Heading typography has a deliberate display role and remains readable for the chosen face, language and content
+- Use fluid sizing such as `clamp()` where it improves responsive control; do not force a minimum size that harms the composition
+- Heading line count suits the content and viewport without awkward wrapping
+- Tracking is optically tuned for the chosen face, size and script
+- Line-height supports the heading's size, face and language without clipping
+- Palette is coherent and derived from the brand and subject; add hues when the content or semantics require them
 - For a stable mobile marketing hero, prefer `min-h-[100svh]` (with a `100vh` fallback only if the support matrix requires it); use `100dvh` for app shells or UI that must track the changing visible viewport
-- Entry animation is present (staggered fade-up-deblur)
-- All animations use only `transform` and `opacity`
+- Add an entry animation only when it has a clear purpose and fits the page's motion budget; a static first render is valid
+- Any animation uses appropriate properties and respects reduced-motion preferences
 - Mobile collapse is explicit
 
 ---
@@ -505,7 +505,7 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 | Check | PASS/FAIL |
 |---|---|
 | ONE focal point dominates the viewport (not 3+ competing elements) | |
-| Hero fits in one viewport on 1440x900 without scrolling to find CTA | |
+| Primary message and action are easy to find at common desktop sizes; fitting one viewport is a goal, not a hard requirement | |
 | Heading wraps to max 2-3 lines on desktop | |
 | Content is vertically centered or intentionally anchored (not shoved to the top) | |
 | Whitespace feels extreme and intentional (not cramped, not accidental) | |
@@ -514,18 +514,18 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 
 | Check | PASS/FAIL |
 |---|---|
-| Heading font is NOT Inter, Roboto, Open Sans, Poppins, or Arial | |
+| Heading typeface is chosen for this brand and content; no typeface is banned by name | |
 | Heading font-size uses fluid `clamp()` | |
-| Letter-spacing on heading is negative | |
-| Line-height on heading is below 1.1 | |
-| Subtext is max 20 words, muted color, constrained width | |
+| Tracking is optically tuned for the chosen face, size and script | |
+| Line-height supports the heading's size, face and language without clipping | |
+| Subtext is concise, readable and constrained without deleting necessary information | |
 
 ### Color Diff
 
 | Check | PASS/FAIL |
 |---|---|
-| Max 3 distinct hues in the entire hero | |
-| Background has atmosphere (grain, glow, warm tint) - not flat `bg-black` or `bg-white` | |
+| Palette is compact and coherent; additional hues have a clear product or semantic purpose | |
+| Background treatment follows the brief; flat, textured or atmospheric treatments are all valid when intentional | |
 | No AI-purple/blue gradient backgrounds | |
 | No neon accents, no mesh blobs, no rainbow | |
 
@@ -533,19 +533,19 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 
 | Check | PASS/FAIL |
 |---|---|
-| Maximum ONE CTA in the hero (no secondary "Learn more" links) | |
-| CTA has hover + active states with custom easing | |
+| One primary CTA is clear; add a secondary action only when it helps the user's next decision | |
+| CTA has visible hover, active and focus feedback consistent with the project's interaction tokens | |
 | No "Scroll to explore" / bouncing chevron / scroll indicators | |
-| No trust logos / "Used by" badges inside the hero | |
+| Social proof appears only when verified, approved and useful to the visitor | |
 | No version labels (v0.6, BETA) unless the brief is literally a product launch | |
-| No emojis anywhere | |
+| Avoid decorative emoji; retain emoji or symbols when they are meaningful product content or part of the approved brand | |
 
 ### Motion Diff
 
 | Check | PASS/FAIL |
 |---|---|
-| Entry animation is present (not instant static mount) | |
-| Total entry reveal completes in under 800ms | |
+| Any entry animation has a clear purpose; a static mount is valid | |
+| When present, entry motion is brief and does not delay access to content or controls | |
 | `prefers-reduced-motion` is respected | |
 | No animation on `top`, `left`, `width`, or `height` | |
 
@@ -564,9 +564,9 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 | Check | PASS/FAIL |
 |---|---|
 | No AI copywriting cliches ("Elevate", "Seamless", "Unleash", "Next-Gen", "Revolutionize") | |
-| No em-dashes - use periods, commas, or colons | |
-| No placeholder images using generic stock (use `picsum.photos/seed/{keyword}/{w}/{h}`) | |
-| The hero would not look out of place on awwwards.com | |
+| Use punctuation appropriate to meaning and readability; do not impose a blanket em-dash ban | |
+| Do not present generic stock or placeholder imagery as real product evidence; clearly label temporary prototype assets | |
+| The hero feels specific to this product, audience and brief rather than optimized for an awards-site trend | |
 
 ---
 
@@ -580,6 +580,6 @@ These are the fundamentals that separate award-winning heroes from generic AI ou
 
 > **Extreme whitespace.** The background is not wasted space - it IS the design. Content vertically centered via flex/grid, not pushed to the top with excessive padding.
 
-> **Tight palette.** Max 3 hues. Dark heroes: off-black + white + one accent. Light heroes: warm cream + near-black + one accent. More than one saturated accent destroys focus.
+> **Tight palette.** Prefer a small, coherent set of hues. Off-black or warm cream can be appropriate examples, not defaults; derive the neutral and accent from the brand and subject. Add further colors when content or semantics need them.
 
-> **Fits one viewport.** The entire composition (nav + heading + subtext + CTA + focal visual) must be visible without scrolling on 1440x900.
+> **First-screen clarity.** Make the primary message and action discoverable early. Fit the whole composition into one viewport when that suits the content; do not compress or remove necessary information to satisfy a fixed screen height.

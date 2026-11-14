@@ -176,13 +176,13 @@ Master dark mode UI design with atmospheric theming, WCAG accessibility, and cro
   --color-interactive-hover: var(--color-ocean-300);
   --color-interactive-focus: var(--color-ocean-500);
 
-  /* Elevation - GLOW replaces shadows in dark mode */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.6);
+  /* Structural elevation in dark mode comes from lighter surfaces, not shadows */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
 
-  /* Glow effects (unique to dark mode) */
+  /* Optional glow tokens are for genuine light-emitting elements, not elevation */
   --glow-sm: 0 0 8px rgba(56, 189, 248, 0.2);
   --glow-md: 0 0 16px rgba(56, 189, 248, 0.3);
   --glow-lg: 0 0 32px rgba(56, 189, 248, 0.4);
@@ -637,10 +637,10 @@ The ocean and sky share a visual language:
 :root.atmosphere-twilight .glass-card {
   --glass-bg: rgba(15, 23, 42, 0.6);
   --glass-border: rgba(255, 255, 255, 0.1);
-  box-shadow: var(--glow-subtle);
+  box-shadow: none; /* Surface tint and border define elevation; do not use glow as a card shadow. */
 }
 
-/* Wave Animation */
+/* Optional environmental motion: use only when depicting real weather/live information, not as ambient decoration. Keep the static layer meaningful when motion is off. */
 .wave-layer {
   position: absolute;
   bottom: 0;
@@ -657,7 +657,7 @@ The ocean and sky share a visual language:
   50% { transform: translateX(-25%) translateY(-10px); }
 }
 
-/* Bioluminescent Glow (dark mode only) */
+/* Bioluminescent Glow (dark mode only): use only on a real light-emitting element, never as generic surface elevation. */
 :root.theme-dark .glow-element,
 :root.atmosphere-night .glow-element {
   box-shadow: var(--glow-accent);
@@ -669,7 +669,7 @@ The ocean and sky share a visual language:
   box-shadow: 0 0 30px var(--bio-glow), 0 0 60px rgba(34, 211, 238, 0.2);
 }
 
-/* Cloud Layer */
+/* Optional cloud drift: use only when it communicates real environmental movement; otherwise keep the layer static. */
 .cloud-layer {
   position: absolute;
   width: 100%;
@@ -682,6 +682,11 @@ The ocean and sky share a visual language:
 @keyframes drift {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-layer,
+  .cloud-layer { animation: none; }
 }
 ```
 
