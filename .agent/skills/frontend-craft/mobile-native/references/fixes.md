@@ -89,7 +89,7 @@ button, a, [role="button"], .tappable {
 }
 ```
 
-Keep press feedback at 100–160ms and `ease-out`. If the codebase uses the `animate` skill's tokens, use them; don't fork a new curve.
+Keep press feedback at 100–160ms and `ease-out`. If the codebase has an established Motion Engineering token system, reuse it; otherwise follow the project's existing transition tokens rather than creating a competing curve.
 
 ### 6. Pull-to-refresh hijacks scroll
 

@@ -5,7 +5,7 @@ front-loading constraints into the first generation — correcting afterwards un
 from a stronger instruction, and the generic result is the *mode* of the distribution, so
 regenerating and raising temperature do not escape it.
 
-Each line below names an axis a brief typically leaves open. An open axis inherits a default.
+Each line below names an axis a brief typically leaves open. An open axis requires a deliberate, product-specific decision; do not inherit a generic style preset or a value merely because it appears in another reference.
 
 ---
 

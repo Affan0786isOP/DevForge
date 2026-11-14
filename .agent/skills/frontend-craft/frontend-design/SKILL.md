@@ -16,7 +16,7 @@ If the brief does not identify the product or subject matter, propose one concre
 
 For web designs, the hero is the first thing viewers will see. Open with the most characteristic thing in the subject's world, in the form that is most appropriate: a headline, an image, an animation, a live demo, an interactive moment, or other treatments. Be deliberate with your choice: a big number with a small label, supporting stats, and a gradient accent is the default treatment, so only use it if that's truly the best option.
 
-Typography carries the personality of the page. You need distinct display and text roles, not necessarily different font families. One well-chosen family can serve both roles through optical size, weight, width and spacing; use a second family only when it adds a clear, brief-specific contrast.
+Typography carries the personality of the page. You need distinct display and text roles, not necessarily different font families. One well-chosen family can serve both roles through optical size, weight, width and spacing; use a second family only when it adds a clear, brief-specific contrast. Sentence case is the default for interface labels. Uppercase, italics and single-word headline accents are valid when the brand, content or approved reference gives them a clear role; they are not decorative defaults.
 
 Choose your typefaces deliberately, not the default families you would reach for on any other project, and set a clear type scale following the default guidance of The Elements of Typographic Style with intentional weights, widths, and spacing. When type is used as a headline or visual element, use the type treatment itself as an active part of the design, not a neutral delivery vehicle for the content.
 

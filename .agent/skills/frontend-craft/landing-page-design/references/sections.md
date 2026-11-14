@@ -524,7 +524,7 @@ The last conversion push. This section exists ONLY to get the click.
 
 #### CTA Architecture A: The Full-Width Banner
 
-*Best for: any page - this is the universal closer*
+*Best for: pages where a distinct final conversion moment is useful*
 
 A full-width band with a contrasting background (if the page is dark, consider a slightly lighter dark or a subtle gradient). Large heading, short subtext, single prominent CTA button.
 
@@ -683,11 +683,11 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 
 | Check | PASS/FAIL |
 |---|---|
-| No two adjacent sections share the same layout direction (both left-aligned, both centered, etc.) | |
-| No two adjacent sections have identical background colors | |
-| At least ONE visual break section exists somewhere in the page | |
+| Layout direction varies when it improves hierarchy; repetition is allowed for coherent related content | |
+| Adjacent background treatments create intentional continuity or contrast; identical tones are allowed when appropriate | |
+| A visual break exists when it improves pacing; it is not mandatory on short or information-dense pages | |
 | Section headings vary in scale (not all `text-4xl`) | |
-| Grid sections are separated by non-grid sections | |
+| Repeated grid structures are reviewed for monotony; separation is optional when the content forms a coherent sequence | |
 
 ### Content Quality Diff
 
@@ -740,7 +740,7 @@ How sections connect to each other is as important as the sections themselves. D
 
 | Pattern | When to use |
 |---|---|
-| **Subtle tone shift** | `bg-[#0a0a0a]` → `bg-[#111111]` → `bg-[#0a0a0a]`. 90% of transitions. Nearly invisible but prevents flatness |
+| **Subtle tone shift** | Use when a tonal change clarifies a new section; continuous backgrounds are equally valid |
 | **Border separator** | `border-t border-white/5` between sections. Clean, editorial |
 | **Gradient bleed** | Section A's background gradient bleeds into Section B's top edge. Creates flow |
 | **Hard contrast** | Dark section → light section or vice versa. Use sparingly (max once per page) for dramatic effect |

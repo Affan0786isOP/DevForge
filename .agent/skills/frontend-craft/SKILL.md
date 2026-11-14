@@ -43,6 +43,19 @@ Apply guidance in this order:
 
 A narrower specialist does not override the user's brief or shared invariants. Specific examples never override a project-specific decision. When two rules still conflict, preserve the existing product and choose the option that changes the least outside the authorized scope; document a material trade-off instead of silently choosing.
 
+## Domain ownership when skills overlap
+
+- `frontend-design` owns the overall visual direction and new-interface design.
+- `landing-page-design` owns landing-page narrative, section selection and conversion flow; its architecture examples are options, not required page ingredients.
+- `visual-redesign` owns non-destructive changes to an existing interface. Preserve application behavior, data semantics and approved content by default.
+- `unslop` owns diagnosis and removal of generic visual patterns. It may refine copy or assets only within the user's authorization or to replace clearly meaningless placeholders; it does not authorize new features or factual claims.
+- `mobile-native` owns browser/platform behavior on phones: viewport units, touch, safe areas, scrolling and real-device verification.
+- `dark-mode-engineering` owns theme initialization, persistence, token parity and dark-mode accessibility. Reuse an existing provider or initializer rather than adding a second source of truth.
+- `pick-ui-library` is opt-in. Do not run it or change dependencies unless the user asks for a library decision or explicitly authorizes one.
+- Motion design is outside this composite. Route web motion to Motion Engineering and React Native animation implementation to Animation Engineering. Do not use a nonexistent `animate` skill name.
+
+When two selected skills overlap, the primary task skill owns the deliverable and supporting skills contribute only the relevant constraints above. Preserve the product and existing architecture over stylistic preferences. Treat examples, token values, component recipes and trend references as optional; derive choices from the current brief.
+
 ## Clarification and approval
 
 Ask a question only when a missing decision materially blocks a sound result. Ask one concise, highest-impact question at a time; do not combine unrelated discovery questions from multiple skills. When a reasonable, reversible assumption is available, state it and proceed. Do not pause for another approval when the user has already authorized execution or explicitly said to proceed. For work that requires direction approval, present one coherent proposed direction and wait before making the visual changes.
