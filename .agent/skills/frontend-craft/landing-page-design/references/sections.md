@@ -140,6 +140,8 @@ Shows WHAT the product/service does. This is the first section below the hero - 
 
 #### Feature Architecture A: The Bento Grid
 
+Use this only when the content has genuinely different levels of importance or different media types that benefit from an asymmetric grid. It is one available architecture, not the default feature layout; choose a simpler list, comparison, narrative or product demonstration when that communicates better.
+
 *Use when: the product has several features with genuinely different importance or content types that benefit from an asymmetric grid. It is one option, not a default layout.*
 
 An asymmetric grid where the primary feature gets 2x the space. NOT a uniform grid - one cell dominates, others support.
