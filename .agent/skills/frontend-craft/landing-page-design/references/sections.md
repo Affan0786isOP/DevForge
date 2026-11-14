@@ -5,9 +5,9 @@ description: Below-the-fold landing page sections pipeline. Companion to `refere
 
 # Awwwards-Tier Landing Page Sections
 
-> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use ``references/hero.md`` for that) or animations/micro-interactions (use `awwwards-motion` for those). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
+> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use `references/hero.md` for that) or animations/micro-interactions (use `awwwards-motion` for those). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
 
-> **Pairing rule:** When building a full landing page, run ``references/hero.md`` for the hero, then this skill for every section below it. If motion is requested, layer `awwwards-motion` on top of both.
+> **Pairing rule:** When building a full landing page, run `references/hero.md` for the hero, then this skill for every section below it. If motion is requested, layer `awwwards-motion` on top of both.
 
 ---
 
