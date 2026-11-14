@@ -8,10 +8,11 @@ DevForge uses progressive loading. Composite skills are lightweight indexes and 
 
 ## Composite skills
 
-- [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — routes frontend work to the seven selected specialist skills.
+- [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — routes frontend work to seven specialist skills.
+- [Motion Engineering](.agent/skills/motion-engineering/SKILL.md) — routes motion work to ten specialist skills, with Awwwards Motion retained as an optional creative extension.
 
 ## Imported from PULSE-2.1
 
-The initial migration includes all 89 skill entrypoint files from `PULSE-2.1/main` (84 unique definitions, preserving duplicate paths) and the complete supporting files for the seven Frontend Craft component skills. See [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md) for exact paths and migration coverage.
+The initial migration includes all 89 skill entrypoint files from `PULSE-2.1/main` (84 unique definitions, preserving duplicate paths), and the complete supporting files for the seven Frontend Craft component skills and ten Motion Engineering component skills, plus the optional Awwwards Motion extension. See [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md) for exact paths and migration coverage.
 
-The remaining skills' supporting references, scripts, and assets are not yet fully migrated. This is an explicit migration limitation, not a claim that the full source skill trees have been copied.
+The remaining skills outside these two composites may still have supporting references, scripts, and assets that are not yet fully migrated. This is an explicit migration limitation, not a claim that the full source skill trees have been copied.
