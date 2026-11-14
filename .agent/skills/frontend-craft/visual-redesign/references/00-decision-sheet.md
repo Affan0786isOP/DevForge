@@ -34,7 +34,7 @@ Write 3–6 concrete nouns from the subject's world. You will use at least one a
 
 ## PALETTE
 
-4–6 hex values, each with a named role. Also state the neutral's hue bias.
+4–6 palette values with named roles. They may be tonal steps in one neutral ramp plus an accent and needed semantic colors; they are not 4–6 unrelated hues. Also state the neutral's hue bias.
 
 - Roles at minimum: ground, surface, primary ink, secondary ink, rule/divider, accent.
 - **Name the neutral's bias.** A pure mid-grey reads as unconsidered. Warm greys read organic and
@@ -53,6 +53,8 @@ At least two roles, named faces, and one sentence of justification per face.
 - **Display** — carries personality. Used with restraint.
 - **Text** — carries legibility. Long-form comfort is the only criterion.
 - **Utility** (optional) — captions, data, code. Often a mono.
+
+These are typographic roles, not a requirement for separate font families. One family may serve display and text through deliberate optical size, weight, width and spacing choices; add another family only when the brief benefits from the contrast.
 
 The justification matters more than the face. "Plex because the subject is engineering
 documentation and Plex is the type system of IBM's own technical corpus" is a decision. "Plex

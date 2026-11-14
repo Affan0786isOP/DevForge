@@ -47,8 +47,8 @@ slots a brief leaves open:
 ```
 SUBJECT     one sentence: what this is, who it's for, its single job
 GROUND      the page's world — materials, instruments, vernacular of the subject
-PALETTE     4-6 named hex values, each with a role. State the neutral's hue bias.
-TYPE        2+ roles (display / text / utility), named faces, and why these
+PALETTE     4-6 named palette values with roles; tonal steps are not separate hues.
+TYPE        2+ roles (display / text / utility), chosen family or faces, and why these
 SPACE       two registers: intra-component values and section rhythm — different numbers
 SHAPE       one radius value, one elevation policy (tonal step OR shadow, not both)
 MOTION      a count of animated moments and a duration band, or "none"

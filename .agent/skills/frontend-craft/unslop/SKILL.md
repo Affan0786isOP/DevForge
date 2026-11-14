@@ -12,7 +12,7 @@ metadata:
 
 unslop was created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X. It is licensed under CC BY 4.0, so keep this credit in any copy or adaptation.
 
-Vibecoded UI fails in the same predictable ways. Every surface glows, every label has an emoji, spacing is whatever the model typed that day, and the copy shouts. Unslopping fixes the craft and keeps the product. The features, content and order of sections stay. What changes is that every size, color, word and image becomes deliberate.
+Vibecoded UI fails in the same predictable ways. Every surface glows, every label has an emoji, spacing is whatever the model typed that day, and the copy shouts. Unslopping fixes the craft and keeps the product. Preserve features, product behavior and section order by default. Visual styling, hierarchy and presentation may change within the user's scope. Change copy or imagery only when the user authorizes content/asset refinement or when replacing clearly meaningless placeholder material is necessary; preserve factual meaning and approved brand assets.
 
 Removing slop is only half the job. A screen that is clean but could belong to any product is the next template. Every run ends with a screen that only this product could have.
 
@@ -41,7 +41,7 @@ Which visual styles tend to work, and which fail, is in [references/visuals.md](
    - **Heavy slop**, many signs across color, type, icons and copy. Run the full process below.
    - **Light slop**, a screen that is mostly designed with a few signs left. Polish mode. Fix only what the audit found, take the direction from the existing brand instead of inventing a new one, and keep the palette, type, layout and visual. Bigger ideas, like a moment that is missing or a scene for the hero, go into the report as suggestions, not changes.
    - **No slop.** Say so plainly and suggest two or three small refinements at most, with exact values. Apply them only if the user agrees, and stop there. Never change a good screen just to make it different.
-4. **Set the direction and stop.** Write the five lines described below. Show the audit and the direction to the user and wait for their answer before editing, since changing the direction later means redoing everything. If you have a tool for asking the user questions, ask through it, otherwise ask in plain text and stop. Skip the wait only when the user already said to just do it.
+4. **Set the direction.** Write the five lines described below. If the user has authorized execution, continue without another approval gate. Otherwise, present one coherent direction and wait only when the choice would materially change the result. Ask one highest-impact clarification at a time; don't bundle independent questions.
 5. **Fix in nine passes, in order.** Finish a pass across the whole screen before starting the next. When nearly every line changes, plan the passes in order and then write the new screen in one go, as long as every pass is applied. Spacing comes first because everything else reads differently once the rhythm is right. Copy comes before type and layout because the length of the headline decides its size and where it sits. Visuals and motion come last because they should fit a screen that already works without them.
 6. **Check.** Run the checklist at the end of this file, render again and compare with the audit list. Anything still on the list gets fixed.
 7. **Report** the direction, a few lines per pass about what changed, and any image prompt you wrote.
@@ -95,8 +95,8 @@ Follow the 9-layer redline pass across the screen. Load references on demand bas
 ## Do not
 
 - Do not rename the product, even when the name has AI in it. Keep a real logo as it is. When the logo itself is slop, like an emoji or a sparkle in a gradient tile, redraw it flat: the wordmark alone in the new type, or a simple glyph from the product's idea in one solid color. Never a glossy or gradient ball, a glow or a gradient tile, those read as AI at first sight.
-- Do not change what the product is. Keep its features, content and the order of sections unless the user asks for more. Placeholder content that means nothing may be replaced with content that does.
-- Do not replace removed decoration with new decoration, and do not swap one trend for another like glass, grain, noise, neon or bento grids.
+- Do not change what the product is or alter its behavior. Keep features, factual content and section order unless the user authorizes a change. Meaningless placeholder copy may be replaced with truthful copy that does not invent capabilities, evidence or claims. Clearly label illustrative prototype data.
+- Do not replace removed decoration with new decoration or swap one trend for another. Glass, grain, noise, neon and bento layouts are neither universally forbidden nor default cures; use any of them only when the product and brief justify them.
 - Do not invent features, claims or data.
 - Do not fall back to the same look for every product. The direction decides the palette tint, type and visual, not habit.
 
@@ -105,17 +105,17 @@ Follow the 9-layer redline pass across the screen. Load references on demand bas
 - [ ] The direction is written and every pass follows it
 - [ ] Every spacing value is on the 4px scale and equal things have equal sizes
 - [ ] Icons, labels and numbers each sit in one aligned column
-- [ ] One tinted neutral ramp, three text roles, one accent with enough contrast
+- [ ] One coherent neutral ramp, clear text roles, and a product-appropriate primary accent with sufficient contrast; add semantic colors only where needed
 - [ ] No hue gradients, gradient text, glows, colored shadows or color blobs
 - [ ] No emoji left in the interface
 - [ ] One icon set at one size and stroke
-- [ ] Type chosen for the character, weights 400 to 600, no uppercase tracked labels, no italic, no negative tracking on small text
+- [ ] Type chosen for the character and readable at each size; avoid unmotivated tracked-uppercase labels, single-word italic accents and negative tracking on small text, but allow any of them when the brief or brand gives them a clear role
 - [ ] No exclamation marks, no trailing periods on short strings, no greeting headline, no unverified claims
 - [ ] Numbers in one format with tabular figures
 - [ ] Nested radii add up
 - [ ] Table row states read apart: header, value in use, selection and keyboard focus are each recognizable
 - [ ] Buttons share the control radius, no square corners against the component style
-- [ ] A hero has a real visual or a product preview with at least one moment, never filler and never a labeled placeholder
+- [ ] When the task includes a hero, use a real visual or product preview where available; otherwise use clearly labelled prototype material rather than filler presented as real
 - [ ] The first screen is composed as a whole with no dead empty band
-- [ ] No looping or bouncy motion, one easing curve, no animated layout properties
+- [ ] No decorative looping or gratuitous bounce; use one primary curve for timed transitions, with justified gesture-driven spring behavior as an exception; avoid animating layout-driving properties
 - [ ] Template check. If you swapped the product name for another product's, would the screen still fit? If yes, push the direction harder in the copy, the visual and the signature detail

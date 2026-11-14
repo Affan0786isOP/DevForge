@@ -1,27 +1,39 @@
 ---
 name: visual-redesign
-description: Surgical aesthetic upgrade and anti-slop design pipeline for existing or new interfaces. Transforms generic, amateur, or machine-generated code into premium, distinctive, hand-crafted web experiences WITHOUT breaking underlying application logic. Combines 7-layer CSS surgery (Sacred JS logic untouched, visual cruft upgraded) with anti-slop decision sheets, palette construction, typography pairing, motion tokens, and visual honesty rules.
+description: A non-destructive visual improvement process for existing interfaces. Preserves application behavior while deriving design choices from the product, brief and existing constraints.
 ---
 
-# Visual Redesign: Surgical Aesthetic Upgrade
+# Visual Redesign
 
-Transforms generic, amateur, or machine-generated interfaces into premium, hand-crafted web experiences without breaking underlying application logic.
+Improve the visual quality of an existing interface without changing what the product does. Diagnose before styling; derive the visual direction from the product and user brief rather than applying a preset aesthetic.
 
-## When to Use & Phase Routing
+## When to use
 
-Evaluate the current redesign phase and consult specialized references:
+Use this skill when an existing interface needs a visual overhaul and its purpose, flows and behavior should remain intact. For a primarily new interface, use `frontend-design`. Add `unslop` only when generic or templated treatment is a specific part of the problem. For a marketing landing page, use `landing-page-design` as the primary skill.
 
-1. **Design Prescriptions (Phase 3)**
-   - Typography scales, curated token palettes, component styling, atmosphere treatments, and motion rules.
-   - **Reference File:** Read [prescriptions.md](references/prescriptions.md).
+## Authority
 
-2. **Surgical CSS Rules & Surgery Execution (Phase 4)**
-   - Non-destructive CSS overrides, surgical order, high-risk component preservation, and `data-reveal` hooks.
-   - **Reference File:** Read [surgical-rules.md](references/surgical-rules.md).
+1. The user's brief, existing brand, product requirements, technical constraints and approved scope win.
+2. Complete the decision sheet in [`00-decision-sheet.md`](references/00-decision-sheet.md) before choosing new visual tokens.
+3. Use [`anti-slop-foundation.md`](references/anti-slop-foundation.md) for the decision process and task-relevant references for color, type, spacing, states, assets and motion.
+4. Treat [`prescriptions.md`](references/prescriptions.md) as optional example material only. Its sample values and treatments are not defaults or acceptance criteria.
+5. Use [`surgical-rules.md`](references/surgical-rules.md) for the non-destructive implementation and verification procedure.
 
-3. **Anti-Slop Principles & Checkers**
-   - Anti-slop doctrine, decision-before-generation rules, and visual honesty principles.
-   - **Reference File:** Read [anti-slop-foundation.md](references/anti-slop-foundation.md).
+## Scope and sacred invariant
 
-## The Sacred Invariant
-**APPLICATION LOGIC IS SACRED.** Never alter JavaScript/TypeScript state handling, form validation, event listeners, API contracts, or routing logic while executing a visual redesign. All improvements are achieved via CSS tokens and styling layers.
+**Preserve application behavior.** Do not change state handling, validation, event handlers, API contracts, data semantics, authentication, routing or business logic as part of a visual redesign.
+
+Prefer CSS and design-token changes. Class-name changes are allowed only after checking selector usage and runtime references. Make DOM or semantic-markup changes only when required for presentation, responsive behavior or accessibility and when they do not alter product behavior. Do not add new product features or interaction patterns under the label of visual polish.
+
+Preserve factual copy, approved assets and content order by default. Meaningless placeholder material may be replaced with clearly truthful or clearly labelled sample content. Do not invent testimonials, customer identities, metrics, capabilities or other factual claims. Content or asset changes beyond placeholder cleanup require user authorization.
+
+## Working sequence
+
+1. Inspect the rendered interface and source. Map high-risk components and behavior before touching styles.
+2. Record the visual and functional baseline. Use screenshots when the environment supports them.
+3. Complete the decision sheet and critique it against the actual product.
+4. Apply changes in small, reversible layers. Do not add atmosphere or motion merely to fill a layer.
+5. Verify existing flows, states, accessibility and responsive behavior after implementation.
+6. Report what changed, what was deliberately preserved and anything that still needs real-device or visual verification.
+
+A page can be distinctive without grain, blur, gradients, scroll reveals, hover lift, rounded cards or motion. Add any treatment only when it has a specific job in this product.

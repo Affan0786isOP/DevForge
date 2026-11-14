@@ -68,9 +68,10 @@ Think in two parameters rather than mass/stiffness/damping:
 | Rotation | 0.8 | 0.4 |
 | Drawer / sheet | 0.8 | 0.3 |
 
-**Default to `damping: 1.0`.** Add bounce only when the gesture itself carried momentum — a flick,
-a throw, a drag release. Overshoot on a menu that merely faded in feels wrong; overshoot on a card
-you threw feels right.
+**Default to `damping: 1.0`.** Use overshoot only when the gesture itself carried momentum — a
+flick, a throw or a drag release. This is a response to user input, not decorative bounce. Overshoot
+on a menu that merely faded in feels wrong; a velocity-aware release can be appropriate for a card
+the user actually threw.
 
 Momentum projection uses exponential decay, not the physics-textbook `v²/2a`:
 
@@ -109,7 +110,7 @@ should "feel alive" rather than because something changed.
 - Blinking fake cursors in a hero, simulating typing where no input exists
 - Fade-up-on-scroll applied uniformly to every section
 - Image scale or rotate on hover
-- Bounce and elastic easing — real objects decelerate smoothly
+- Decorative bounce or elastic easing without a gesture or momentum model — real interaction physics should not be simulated as decoration
 
 ## The failure mode that hides content
 

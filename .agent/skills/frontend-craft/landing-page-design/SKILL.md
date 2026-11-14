@@ -25,6 +25,6 @@ Evaluate what part of the landing page is being built or redesigned, and consult
 
 ## Core Universal Invariants
 - **No AI Slop / Generic Grids:** Avoid standard 3-card equal-height grids with centered icon + bold heading + paragraph. Every section must have clear information asymmetry and intentional whitespace.
-- **Strict Color Control:** Maximum 1 primary brand color, 1 neutral dark, 1 neutral light, and 1 sharp accent. No arbitrary purple/cyan gradient soup.
+- **Coherent Color System:** Start with one product-appropriate accent and a coherent neutral ramp; define enough tonal values for accessible text, surfaces and borders. Semantic status colors may be added when the interface needs them. Do not treat this as a limit on the number of tonal values, and do not add unrelated hues or gradients for decoration.
 - **Viewport Typography:** Hero headings use viewport-relative units (clamp(...)) to ensure monumental scale without overflowing.
-- **Content Precedence:** Real content structure dictates layout, never generic placeholder boilerplate.
+- **Content Precedence:** Use verified product content and real evidence where available. For prototypes, use clearly labelled illustrative placeholders. Never fabricate customer logos, testimonials, metrics, performance claims or endorsements.

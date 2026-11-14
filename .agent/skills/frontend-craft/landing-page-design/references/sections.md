@@ -1,13 +1,13 @@
 ---
 name: awwwards-sections
-description: Below-the-fold landing page sections pipeline. Companion to awwwards-hero. Covers feature showcases, social proof, pricing, process/how-it-works, case studies, stats/metrics, CTA banners, FAQs, footers, and visual break sections. Enforces the same Awwwards/FWA-tier quality gates - no generic 3-card grids, no icon+heading+paragraph repeats, no stock photography, no AI-purple gradients. Each section has named architectures with CSS blueprints, a page-level sequencing system, and a final composition diff.
+description: Below-the-fold landing page sections pipeline. Companion to `references/hero.md`. Covers feature showcases, social proof, pricing, process/how-it-works, case studies, stats/metrics, CTA banners, FAQs, footers, and visual break sections. Enforces the same Awwwards/FWA-tier quality gates - no generic 3-card grids, no icon+heading+paragraph repeats, no stock photography, no AI-purple gradients. Each section has named architectures with CSS blueprints, a page-level sequencing system, and a final composition diff.
 ---
 
 # Awwwards-Tier Landing Page Sections
 
-> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use `awwwards-hero` for that) or animations/micro-interactions (use `awwwards-motion` for those). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
+> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use ``references/hero.md`` for that) or animations/micro-interactions (use `awwwards-motion` for those). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
 
-> **Pairing rule:** When building a full landing page, run `awwwards-hero` for the hero, then this skill for every section below it. If motion is requested, layer `awwwards-motion` on top of both.
+> **Pairing rule:** When building a full landing page, run ``references/hero.md`` for the hero, then this skill for every section below it. If motion is requested, layer `awwwards-motion` on top of both.
 
 ---
 
@@ -74,7 +74,7 @@ Select and ORDER sections. The sequence matters more than individual section qua
 Landing pages follow a conversion psychology order. Not every page needs every section, but the ORDER is non-negotiable:
 
 ```
-HERO (handled by awwwards-hero)
+HERO (handled by `references/hero.md`)
   ↓
 1. WHAT - Feature/Value showcase (answer "what does this do?")
   ↓
@@ -97,7 +97,7 @@ HERO (handled by awwwards-hero)
 
 | Page type | Minimum sections | Recommended |
 |---|---|---|
-| **SaaS landing** | Feature + Proof + Pricing + CTA + Footer | + How-it-works + Stats |
+| **SaaS landing** | Feature + CTA + Footer | + verified Proof, Pricing, How-it-works or sourced Stats as relevant |
 | **Agency/studio** | Feature (portfolio) + Proof + Process + CTA + Footer | + Case studies + Pricing |
 | **Personal portfolio** | Work showcase + About + CTA + Footer | + Testimonials + Process |
 | **Product launch** | Feature + Proof + CTA + Footer | + Stats + Pricing |
@@ -140,7 +140,7 @@ Shows WHAT the product/service does. This is the first section below the hero - 
 
 #### Feature Architecture A: The Bento Grid
 
-*Best for: products with 4-6 distinct features of varying importance*
+*Use when: the product has several features with genuinely different importance or content types that benefit from an asymmetric grid. It is one option, not a default layout.*
 
 An asymmetric grid where the primary feature gets 2x the space. NOT a uniform grid - one cell dominates, others support.
 
@@ -273,7 +273,7 @@ A single horizontal row of client logos, muted to grayscale, on a slightly diffe
 
 *Best for: service businesses, agencies, consumer products - where human voice sells*
 
-2-3 large testimonial cards in an asymmetric layout. NOT a uniform grid. One testimonial is larger/featured. Include real names, real titles, real photos (or quality avatars).
+Use 2-3 large testimonial cards in an asymmetric layout only when verified testimonials exist. One testimonial may be featured. Use the real name, title and approved portrait only when supplied or verifiable; never fabricate a person, quote, customer relationship or endorsement. For prototypes, label illustrative examples as sample content.
 
 ```
 [section container: py-24 lg:py-32, max-w-7xl mx-auto px-6]
@@ -668,7 +668,7 @@ A continuous scrolling strip of text, logos, or tags. CSS-only, no JS required.
 
 Before moving to Phase 4, confirm for EACH section:
 - Architecture was followed without blending
-- Content is realistic (no "Lorem ipsum", no "[Feature Name]" placeholders)
+- Content is specific and truthful. Use verified copy or clearly labelled sample placeholders; never invent proof, customer identities, outcomes or metrics.
 - Section heading uses a DIFFERENT scale than the previous section's heading
 - Background tone is NOT identical to the adjacent section
 - The section could stand alone on Awwwards SOTD nominees
@@ -697,7 +697,7 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 | No AI cliches ("Elevate", "Seamless", "Unleash", "Next-Gen", "Revolutionize") | |
 | Feature descriptions are specific, not generic ("Process 10k API calls/sec" not "Lightning fast performance") | |
 | Testimonial quotes sound human, not corporate | |
-| Stats use specific numbers, not rounded ("12,847 teams" not "10,000+ teams") | |
+| Stats use sourced, accurate numbers; omit unsupported metrics or label prototype data clearly as illustrative | |
 
 ### Conversion Flow Diff
 

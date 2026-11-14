@@ -34,7 +34,7 @@ single source of apparent "AI style."
 
 ## Pair for a reason
 
-Two roles minimum: a display face and a text face. Optionally a utility face for data and captions.
+Two roles minimum: display and text. They may use one family with deliberate differences in optical size, weight, width and spacing, or two complementary families. Add a utility face only when it improves data or caption legibility.
 
 Contrast axes that actually work: category (serif + sans), weight (light + heavy), width
 (condensed + normal), and personality (geometric + humanist). Low-contrast pairings are often more
@@ -65,10 +65,9 @@ A fixed `letter-spacing` is wrong somewhere by definition:
 | Display (40px+) | −0.02em, tightening as size grows |
 | Body | ~0 |
 | Small / caption | slightly positive |
-| Uppercase labels | +0.05em to +0.12em, always |
+| Uppercase labels, when intentionally used | +0.05em to +0.12em is a useful starting range |
 
-Caps genuinely need tracking — that part of the eyebrow convention is correct typography. The
-eyebrow is a tell because it arrives unbidden, not because tracked caps are wrong.
+Uppercase text generally benefits from tracking, but neither uppercase labels nor eyebrows are required. Their use must carry real context or hierarchy rather than decorate every section.
 
 Detectors flag tracking tighter than about −0.05em as crushed. Note that Tailwind's own
 `tracking-tighter` is exactly `-0.05em`, so the framework default lands on the trigger. Tighten
@@ -113,4 +112,4 @@ Oldstyle figures (`onum`) sit better in running prose if the face has them.
 - Non-breaking spaces between a number and its unit (`10 MB`, `⌘ K`).
 - Turn kerning on. Turn ligatures on where the face needs them.
 - Don't underline for emphasis; don't combine bold and italic.
-- All-caps only under a line, always tracked.
+- Use all-caps or italic styling only when the brand, content or reference gives it a clear role; do not apply either as a generic accent treatment.

@@ -98,14 +98,7 @@ Letter spacing is 0 for anything under 16px, slightly positive like 0.01em is fi
 
 ## Radius
 
-| Element | Radius |
-| --- | --- |
-| Keycap, tag, small button | 4 to 6 |
-| Row, input, button | 8 to 10 |
-| Card | 12 to 16 |
-| Panel or window | 14 to 20 |
-
-Nested radius: inner = outer − padding, never below 4. A 16px card with 8px padding holds items with an 8px radius.
+These ranges are examples, not a required radius ladder. Choose a primary radius that suits the product, derive any smaller/larger radii from that choice, and keep nested shapes mathematically coherent. Avoid assigning every component the same radius when hierarchy calls for a distinction.
 
 ## Icons
 
@@ -118,7 +111,7 @@ lucide, 16 or 18px, stroke 1.5, color of the muted or secondary text role, 8 to 
 
 ## Motion
 
-One easing curve for everything, `cubic-bezier(0.22, 1, 0.36, 1)`.
+Choose one primary easing curve for ordinary timed transitions and use it consistently. A gesture-driven interaction may use an interruptible spring when velocity and momentum matter; that is a deliberate motion model, not a competing default. The value below is an example only.
 
 | Use | Duration |
 | --- | --- |
@@ -127,7 +120,7 @@ One easing curve for everything, `cubic-bezier(0.22, 1, 0.36, 1)`.
 | Entrances, sheets, layout changes | 300 to 500ms |
 | Stagger between items | 40 to 60ms, at most six items |
 
-- Rise distance on enter: 6 to 12px. Press scale: 0.97 to 0.98.
+- Rise distance on enter: 6 to 12px when an entrance has a clear purpose. Press scale: use only when it communicates a real pressed state and remains comfortable on touch devices.
 - Transition color, background, border, opacity and transform only.
 
 ---
