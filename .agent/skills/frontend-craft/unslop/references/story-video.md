@@ -1,5 +1,7 @@
 # Story Video Walkthrough & Script
 
+This choreography is exclusively for the optional standalone Unslop story-video artifact. It is presentation playback, not a production UI motion recipe; do not reuse its global transitions or timing system in the shipped interface. Production motion remains under Motion Engineering.
+
 ## Story video
 
 A short video where the screen unslops itself step by step, with red redlines on the slop. Look at [refs/story-dashboard-frames.webp](refs/story-dashboard-frames.webp) before you build it, eight frames from it in order. That video went viral, and this is how it works:
