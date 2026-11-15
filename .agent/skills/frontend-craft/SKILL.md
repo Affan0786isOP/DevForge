@@ -38,7 +38,7 @@ Use these scenarios to resolve common overlaps; load only the listed specialists
 
 | Realistic request | Primary skill | Add only when |
 |---|---|---|
-| Build a new desktop dashboard | `frontend-design` | `pick-ui-library` only for an explicitly requested library decision; `dark-mode-engineering` if theme implementation is also requested |
+| Build a new desktop dashboard | `frontend-design` | `pick-ui-library` for an explicitly requested chart/component library decision; `dark-mode-engineering` if theme implementation is also requested |
 | Build a new mobile-first web app | `frontend-design` | `mobile-native` for touch, viewport, safe-area or browser behavior |
 | Redesign an existing mobile dashboard without changing behavior | `visual-redesign` | `mobile-native` for platform-specific mobile fixes; `unslop` when anti-generic cleanup is an explicit goal |
 | Create or redesign a marketing landing page | `landing-page-design` | `mobile-native` for browser-platform issues; `unslop` for a distinct anti-generic cleanup pass; `visual-redesign` only when preserving existing implementation behavior/structure is material |
@@ -46,9 +46,12 @@ Use these scenarios to resolve common overlaps; load only the listed specialists
 | Build a new dark-themed mobile web app | `frontend-design` | `dark-mode-engineering` for theme tokens and initialization; `mobile-native` for touch, viewport and browser behavior |
 | Build a dark-themed marketing landing page | `landing-page-design` | `dark-mode-engineering` for theme implementation; `mobile-native` only for browser-platform behavior |
 | Clean up an existing generic-looking settings page | `visual-redesign` | `unslop` for systematic anti-generic diagnosis |
+| Unslope an existing marketing landing page | `landing-page-design` | `unslop` for the explicit anti-generic pass; `visual-redesign` only when preserving implementation behavior/structure is material |
 | Recommend a chart, dialog, toast or state library | `pick-ui-library` | Check the installed stack first; do not replace an existing dependency without approval |
+| Build a dashboard and explicitly ask you to choose its chart or UI library | `frontend-design` | `pick-ui-library` for the opt-in library decision; keep the existing stack unless a change is approved |
 | Design or implement a web animation system | Outside Frontend Craft: Motion Engineering | Add the relevant Frontend Craft skill only for a separate design or platform concern |
 | Fix a phone-only tap, viewport, safe-area or browser-chrome bug | `mobile-native` | Motion Engineering only if the requested fix is actually animation design/implementation |
+| Fix an API, data, business-logic or state bug with no visual/platform scope | Outside Frontend Craft | Use the relevant engineering/debugging skill; do not load a design specialist just because the bug appears in a UI |
 
 ## Authority and conflict resolution
 
