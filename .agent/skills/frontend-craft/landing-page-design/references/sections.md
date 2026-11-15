@@ -655,8 +655,6 @@ Use a continuously scrolling strip only when movement communicates a live or tim
 }
 ```
 
-```
-
 ---
 
 ### ✓ Quality Gate: Build
