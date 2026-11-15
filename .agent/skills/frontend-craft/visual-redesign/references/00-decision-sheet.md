@@ -65,10 +65,11 @@ not a choice.
 
 ## SPACE
 
-**Two registers, with different numbers.** This is the single most common structural failure.
+**Three registers, when the page has all three levels.** Distinguish the relationships instead of using one value for every job:
 
 - **Intra-component**: gaps inside a card, between a label and its input, icon to text.
-- **Section rhythm**: the vertical beat between page regions.
+- **Inter-component**: gaps between related components, sibling cards, a heading and its group.
+- **Section rhythm**: the vertical beat between page regions. For a very simple screen, two distinct registers may be enough; do not invent a third solely to meet a quota.
 
 One value doing both jobs asserts that everything on the page has equal weight, which is a
 semantic claim, not a neutral aesthetic. Proximity is meaning: elements in the same spacing
