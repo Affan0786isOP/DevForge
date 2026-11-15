@@ -93,13 +93,12 @@ Map the image's brightness onto two colors, the darkest surface of the ramp and 
 
 ## Performance
 
-These effects broke on weak laptops before, so keep to these rules.
+These effects should render as a static image treatment:
 
-- Read pixels once when the image loads. Never call `getImageData` inside the animation loop, it stalls the GPU and drops frames to single digits.
+- Read pixels once when the image loads; do not repeatedly sample the source image.
 - Prepare glyph atlases and tinted cells ahead of time and draw them with `drawImage`.
-- Animate at 8 to 12 steps per second, not 60, and change only a small share of cells per step.
-- Pause when the canvas is off screen.
 - Size the canvas for the device pixel ratio, but cap it at 2.
+- Do not add an animation loop here. If an animated variant is approved, Motion Engineering owns cadence, off-screen pausing and reduced-motion behavior.
 
 ---
 
