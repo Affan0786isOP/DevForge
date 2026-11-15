@@ -87,7 +87,7 @@ Go through every group and note each sign you find with where it lives. Each lin
 - Bouncy springs and overshoot on simple UI → one ease-out curve
 - Everything flying in on load from different directions → one short fade and rise with a small stagger
 - Parallax, floating loops and elements that move on scroll → static layout
-- Animating width, height, top or left → transform and opacity
+- Animating width, height, top or left → flag for Motion Engineering review; prefer transform/opacity for continuous movement, and use a layout-aware technique only when the interaction requires it and performance is verified
 
 ## Template look
 
