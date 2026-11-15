@@ -95,7 +95,7 @@ Fast pass, in order:
 - [ ] `:active`, `:focus-visible`, disabled, loading, empty, error all exist
 - [ ] `::selection`, `caret-color`, scrollbar, focus ring themed
 - [ ] `prefers-reduced-motion` honored with a gentler equivalent, not a kill switch
-- [ ] No `transition: all`; no animated layout properties
+- [ ] No `transition: all`; any necessary layout-driven animation has an explicit purpose and a performance check
 - [ ] One elevation method, not border-and-shadow together
 - [ ] Nested radii concentric
 - [ ] No placeholder image hosts, no invented companies, no `555` numbers
