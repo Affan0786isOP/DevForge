@@ -75,11 +75,13 @@ adjacent colors. This is the most commonly missed requirement in generated UI.
 
 ## Gradients
 
-- **Gradient text** (`background-clip: text` over a gradient) is decorative, never meaningful, and
-  it degrades legibility across the ramp. Use a solid color; get emphasis from weight or size.
-- **A gradient with no light source** is the underlying error. A radially symmetric blurred blob
-  behind a hero implies illumination from nowhere, and then `overflow-hidden` slices its soft edge
-  dead flat at the section boundary, which no light does.
+- **Gradient text** (`background-clip: text` over a gradient) is often decorative and can reduce
+  legibility across the ramp. Prefer solid color; retain it when it is an approved brand treatment
+  and contrast remains clear across the full text.
+- **A lighting-like gradient with no coherent light source or direction** is the underlying error.
+  A radially symmetric blurred blob behind a hero implies illumination from nowhere, and then
+  `overflow-hidden` slices its soft edge dead flat at the section boundary. A deliberate brand or
+  data gradient may have a different, explicit semantic role.
 - If you want atmosphere, anchor it: let it emanate from an actual element, let it bleed past the
   container, or build one continuous multi-point surface across the whole region rather than two
   or three discrete circles that cross-fade into a muddy band where they overlap.
