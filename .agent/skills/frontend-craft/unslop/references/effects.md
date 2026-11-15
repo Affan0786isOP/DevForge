@@ -41,43 +41,29 @@ function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mo
   pen.fillStyle = "#fff";
   [...chars].forEach((char, index) => pen.fillText(char, index * cell + cell / 2, cell / 2));
 
-  const cells = [];
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < columns; x++) {
-      const i = (y * columns + x) * 4;
-      const light = (0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2]) / 255;
-      cells.push({ x, y, light, color: `rgb(${pixels[i]},${pixels[i + 1]},${pixels[i + 2]})` });
-    }
-  }
-
   const tinted = document.createElement("canvas");
   tinted.width = cell;
   tinted.height = cell;
   const tint = tinted.getContext("2d");
 
-  const draw = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const c of cells) {
-      if (c.light < 0.06) continue;
-      const jitter = Math.sin(c.seed * 999 + step) > 0.92 ? 1 : 0;
-      const pick = Math.min(chars.length - 1, Math.floor(c.light * chars.length) + jitter);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < columns; x++) {
+      const i = (y * columns + x) * 4;
+      const light = (0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2]) / 255;
+      if (light < 0.06) continue;
+      const pick = Math.min(chars.length - 1, Math.floor(light * chars.length));
       tint.globalCompositeOperation = "copy";
       tint.drawImage(atlas, pick * cell, 0, cell, cell, 0, 0, cell, cell);
       tint.globalCompositeOperation = "source-in";
-      tint.fillStyle = c.color;
+      tint.fillStyle = `rgb(${pixels[i]},${pixels[i + 1]},${pixels[i + 2]})`;
       tint.fillRect(0, 0, cell, cell);
-      ctx.drawImage(tinted, c.x * cell, c.y * cell);
+      ctx.drawImage(tinted, x * cell, y * cell);
     }
-  };
-
-  draw();
+  }
 }
 ```
 
-}
-```
-
-For a large canvas, bake the tinted glyphs for each cell once into an offscreen canvas. If the image later needs changing cells or any other ongoing animation, Motion Engineering owns that implementation and its performance/reduced-motion behavior.
 
 ## Halftone dots
 
