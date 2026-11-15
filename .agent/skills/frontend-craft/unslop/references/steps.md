@@ -3,10 +3,10 @@
 ## 1. Spacing
 
 - Start from the scale in [tokens.md](tokens.md) only when the project has no established system, and keep repeated relationships consistent. Do not flag an off-scale value by itself: retain deliberate values required by the brief, existing design system, content geometry or optical alignment. Remove one-off values only when they weaken rhythm or have no clear reason.
-- Same thing, same size. All rows in a list share one height and one gap, all cards in a row share one padding.
+- Keep repeated items consistent by default. Rows in a list and sibling cards share dimensions and padding unless content, state, hierarchy or touch-target needs justify a difference.
 - Space shows grouping. Space inside a group is smaller than space between groups, so a list reads as one block and sections read as separate ones.
 - Things line up. Icons sit in one column, labels start on one line, numbers align right in one column. Nothing is nudged off the line with a stray translate or odd margin.
-- Padding follows density. Compact panels and sidebars around 16, cards 20 to 24, page edges 24 to 32.
+- Padding follows density. Use the starting values in [tokens.md](tokens.md) and preserve the project's established component spacing.
 - For dense desktop or pointer-first navigation, use the starting proportions in [tokens.md](tokens.md); on touch interfaces, preserve the target-size guidance in Mobile Native without relying on a visually oversized row. Icons sit in one column and labels on one line. A section label sits closer to its own items than to the section above it. Measure the sidebar after the pass.
 - Remove one-off values only when they disrupt rhythm or lack a defensible reason; do not normalize values solely to match the scale in `tokens.md`.
 
@@ -61,15 +61,15 @@
 
 - Keep the sections and their order. Inside a section, alignment and proportions may change when that makes the screen clearer.
 - Apps and dashboards keep real app proportions. Use [tokens.md](tokens.md) for starting shell and content-width values, then preserve the project's actual architecture. The page is as long as its content, with more sections below the first screen. Never shrink an app into a narrow centered column. If the original was drawn as a small window on a backdrop, keep it visibly a window, with its frame and backdrop, and still give it desktop proportions inside.
-- A scene-led hero is one option when the product world supports it: a wide image can leave calm space for the headline while a product view rises from the bottom edge. Choose this only when it best communicates the brief; the other hero architectures in the landing-page reference remain valid.
+- **For marketing heroes:** A scene-led composition is one option when the product world supports it. Choose it only when it best communicates the brief; other hero architectures in the landing-page reference remain valid. Do not create a generated image unless the user or approved direction explicitly includes a generated asset.
 - Without a scene, choose an asymmetric split, text over a product view, a stacked layout or another architecture suited to the content. Avoid defaulting to a centered stack without checking whether it serves the product.
-- In a scene hero, the text block sits in the upper part, in the space between the navigation and the top of the product view, at its optical center, a little above the true middle.
-- In a split, center the text block vertically against the visual, so neither side leaves a big empty corner. If the visual is much taller, shorten it instead of pushing the text down. Floating cards and devices next to the text are hard to balance, prefer one solid visual. The spacing token from the navigation to the headline applies to stacked heroes, a split hero is centered instead.
+- In a scene hero, the text block sits in the upper part, between navigation and product view, at its optical center.
+- In a split hero, center the text block vertically against the visual so neither side leaves a big empty corner. If the visual is much taller, shorten it instead of pushing the text down. Floating cards and devices next to the text are hard to balance; prefer one solid visual.
 - Long headlines align left. Centered text works for one or two short lines.
-- One primary action and at most one secondary action next to it. Anything else moves out of the hero.
-- Navigation stays quiet. Logo, the existing links, one button. Log in is a quiet text link next to it, not a second button. A floating pill header is not required. On small screens the links collapse into one menu button.
-- Compose the first screen as a whole. The hero fills the viewport height without a dead empty band. If the content is shorter, center it or let the product view start low and run past the bottom edge, so the page invites a scroll.
-- On small screens everything stacks in reading order, the headline drops to the mobile size from the tokens and the visual comes after the actions. A dense preview gets simpler on mobile, with fewer rows and columns, instead of being zoomed down. No text in it goes below 11px.
+- In a hero, use one primary action and at most one secondary action next to it. Anything else moves out of the hero.
+- For a marketing header, keep navigation quiet: logo, the necessary links and one primary button. Log in is usually a quiet text link, not a second button. A floating pill header is not required. On small screens the links collapse into one menu button. This does not prescribe app/dashboard navigation.
+- For a scene-led or full-screen marketing hero, compose the first screen as a whole and use the canonical viewport sizing from Mobile Native. Do not force an app/dashboard screen to fill the viewport; keep app layouts content-driven.
+- On small screens, stack hero content in a meaningful reading order, use the mobile type values from the tokens, and place the visual where it best supports the user's next action. Simplify dense previews with fewer rows and columns instead of zooming them down; no text in a preview goes below 11px.
 
 ## 7. Details
 
