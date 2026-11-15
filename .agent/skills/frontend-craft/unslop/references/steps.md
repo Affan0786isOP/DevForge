@@ -2,7 +2,7 @@
 
 ## 1. Spacing
 
-- Everything sits on a 4px grid. Margins, paddings, gaps and fixed heights are multiples of 4, so 28 or 104 are fine even though they are not in the token list. A 2px step is fine for nudges inside small controls, and an odd value that exactly centers something stays.
+- Start from a coherent spacing scale (the 4px grid is a useful default) and keep repeated relationships consistent. Do not flag an off-scale value by itself: retain deliberate values required by the brief, existing design system, content geometry or optical alignment. Remove one-off values only when they weaken rhythm or have no clear reason.
 - Same thing, same size. All rows in a list share one height and one gap, all cards in a row share one padding.
 - Space shows grouping. Space inside a group is smaller than space between groups, so a list reads as one block and sections read as separate ones.
 - Things line up. Icons sit in one column, labels start on one line, numbers align right in one column. Nothing is nudged off the line with a stray translate or odd margin.
