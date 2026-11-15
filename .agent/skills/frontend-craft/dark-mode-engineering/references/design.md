@@ -663,7 +663,12 @@ The ocean and sky share a visual language:
 }
 ```
 
+### Time-Based Theme Switching
+
+This is an optional, explicit product mode—not the default theme policy. Run it only when the user has chosen automatic time-based atmosphere. If the preference is `system`, `light` or `dark`, let the existing theme provider own the base theme and do not run this timer. In projects with an existing provider, integrate the atmosphere state with it rather than creating a second theme controller.
+
 ```typescript
+type ThemePreference = 'system' | 'light' | 'dark' | 'auto-atmosphere';
 type Atmosphere = 'dawn' | 'day' | 'golden' | 'twilight' | 'night' | 'storm';
 
 function getAtmosphereFromTime(hour: number): Atmosphere {
