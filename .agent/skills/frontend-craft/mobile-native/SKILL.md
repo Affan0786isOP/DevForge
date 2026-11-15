@@ -58,7 +58,7 @@ For complete code snippets and implementation details for each symptom:
 
 ## Baseline
 
-When starting a mobile-facing app, this is the floor. Ship it before the first component:
+When starting a mobile-facing web app, use this as a baseline and apply each declaration only where its reason applies. It is not a blanket reset:
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -79,6 +79,9 @@ input, textarea, select {
 
 button, a, [role="button"] {
   touch-action: manipulation;
+}
+
+button, [role="button"], .tab, .chip, .drag-handle {
   user-select: none;
   -webkit-user-select: none;
 }
