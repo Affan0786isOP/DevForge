@@ -8,7 +8,6 @@
 - Things line up. Icons sit in one column, labels start on one line, numbers align right in one column. Nothing is nudged off the line with a stray translate or odd margin.
 - Padding follows density. Use the starting values in [tokens.md](tokens.md) and preserve the project's established component spacing.
 - For dense desktop or pointer-first navigation, use the starting proportions in [tokens.md](tokens.md); on touch interfaces, preserve the target-size guidance in Mobile Native without relying on a visually oversized row. Icons sit in one column and labels on one line. A section label sits closer to its own items than to the section above it. Measure the sidebar after the pass.
-- Remove one-off values only when they disrupt rhythm or lack a defensible reason; do not normalize values solely to match the scale in `tokens.md`.
 
 ## 2. Color
 
@@ -75,14 +74,14 @@
 - Counts and meta become quiet text, often mono and muted, instead of glowing pills.
 - Keyboard shortcuts become small keycaps.
 - Charts sit on a muted grid with muted mono labels. No rainbow bars inside one series, no glowing bars, no uppercase day labels. If the chart is placeholder noise, replace it with data that tells something real.
-- Charts have a hierarchy, like text. One main chart is clearly the biggest thing on the screen, drawn with care, like smooth lines or a mirrored comparison. Anything else that shows data is smaller and different in kind, like a ranked list with thin bars or a short table, never a second chart of the same size.
+- Give charts a clear hierarchy. A primary chart with supporting data in a list or table is a useful default; use multiple charts of similar weight when the task genuinely compares equally important series, periods or categories.
 - One accent per chart. The thing that matters, like the current month, the line you are tracking or the plan that grew, gets the accent, and everything else sits in neutral steps of the ramp. Several hues only when the chart really has to tell series apart, and even then one leads and the rest are quiet.
-- Stat cards are numbers. A label, a big figure and a change with what it compares to. No sparklines, tallies, mini bars or icons added to fill them, they read as decoration. A card can hold a real looking object when it is the very thing its number counts, like a paid receipt next to paid revenue or bank cards next to spend. Use as many as make sense for that dashboard, as long as each one reads on its own and none of them is a mini chart.
+- Stat cards usually show a label, a figure and a change with what it compares to. Do not add sparklines, tallies, mini bars or icons just to fill space; include a small trend only when it represents real data and changes interpretation. A card can hold a real object when it is the thing its number counts, like a paid receipt next to paid revenue or bank cards next to spend. Use as many as make sense, and keep each card independently understandable.
 - Let hierarchy determine size. Vary cards when their importance or media differs; keep dimensions consistent when items are genuinely parallel and easier to compare (for example, pricing tiers or compact stat cards). Avoid repeating an equal-card pattern when it obscures meaningful differences.
 - Pick the chart type for the data. A trend is a line, a comparison is bars, a share is one stacked bar or a list with bars, a single goal is a progress bar.
 - The active state is a small surface step with a hairline highlight, not a gradient with a glow.
 - Hover feedback is gated by input capability as described in Mobile Native; keep `:active` feedback for touch and visible focus for keyboard users. All states stay inside the palette.
-- The logo is the product name in the main family, plus a simple mark if there is one. No gradient wordmark and no sparkle tile.
+- The logo is the product name in the main family, plus a simple mark if there is one. Avoid generic gradient wordmarks and sparkle tiles; preserve an established, approved brand mark.
 - The signature detail from the direction appears where it belongs and nowhere else.
 
 ## 8. Visuals
@@ -93,7 +92,7 @@
 - When a generated image is explicitly in scope, app uses are usually limited to empty states, onboarding and marketing moments unless the user requests another use.
 - If the user explicitly requests a generated scene, or the approved direction already includes one, use an image tool for a wide scene from the product's world. Otherwise, prefer a truthful product demo, preview or headline-led composition; do not generate an image as an unrequested prerequisite.
 - Under the scene, or as the visual when there is no tool, show the product. Build a preview in code of what the page already promises, with the project's components or careful HTML and clearly labelled plausible sample data, like the main screen, one key card or the result the product produces. Showing what the copy already claims is not inventing a feature. In a scene hero it rises from the bottom edge and runs past it.
-- The product view carries a moment, not just a plain card. A rendered object inside it, like a payment card on a figure, a rich chart or a small object from the world. These are kinds of objects, so using one that fits is fine.
+- When a product preview is used, show a meaningful moment rather than an empty decorative card: a real state, useful data, or an object from the product world. Do not add an object just to satisfy a visual quota.
 - Before this pass, look at the references in [refs.md](refs.md). Take qualities from them, like composition, light, restraint and how the moment is placed, never their subject or layout.
 - Use an image tool only for an explicitly requested or approved generated asset. Otherwise, build what can be represented truthfully in code; if a required, user-requested asset cannot be made, leave a clearly documented slot and prompt rather than presenting filler as real.
 - How to pick the subject, the prompt recipe and how to place the image are in [visuals.md](visuals.md). Read it before this pass.
