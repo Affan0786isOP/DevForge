@@ -12,19 +12,17 @@
 
 ## 2. Color
 
-- Build from one neutral ramp, tinted toward the world from the direction. Pick graphite, warm or ink from the tokens, or tint your own the same way. Background, raised surfaces, borders and text all come from that ramp.
-- For dense apps and dashboards, start with neutral surfaces (graphite or a similarly low-chroma ramp) so long sessions remain readable and the content carries the color. A world-tinted surface is valid when the product, brand or brief gives it a clear role and contrast remains strong; otherwise let the world show through accents, charts and key moments. Landing pages may use a broader tint when it supports the story.
-- Three text roles, primary, secondary and muted. Not ten slightly different lavenders.
-- In the chrome, one accent, used rarely. It marks the primary action, the selection or the one number that matters.
-- The moments from the direction are the exception. Inside them color can be rich, several hues in a chart, a rendered object with real materials, an image with its own light, as long as it stays inside the world and each color means something.
-- If the brand has a real color, it becomes the accent and leaves the surfaces. If there is no real brand color, take the accent from the world.
-- Verify accent/foreground pairs against the contrast guidance in [tokens.md](tokens.md) and the actual rendered text size; darken the accent or switch foreground when needed.
-- Use the button-role patterns in [tokens.md](tokens.md) as starting points; keep accent use purposeful and preserve contrast.
-- Semantic colors only carry meaning, like green for a good change and red for an error, and they are toned down to sit inside the palette.
-- Remove decorative hue gradients on surfaces, gradient text, colored glows and colored shadows, radial color washes and blobs behind content, and neon borders. Preserve light effects only when they represent a real emitter or serve a deliberate product-specific purpose.
-- Borders are quiet hairlines using the canonical hairline token in [tokens.md](tokens.md).
-- On dark themes depth comes from surface steps and hairlines, not from shadows. A window or object floating over an image may keep a soft neutral shadow. On light themes shadows are neutral, soft and small.
-- A gradient is allowed only as a small tone shift inside one neutral, like an active row going from #2b2b2b to #1f1f1f. Never from one hue to another.
+- Use the neutral ramps, text roles, accent and semantic colors in [tokens.md](tokens.md) as the starting system. If the product needs a custom tint, derive one from its world and keep backgrounds, raised surfaces, borders and text within a coherent ramp.
+- For dense apps and dashboards, start with low-chroma neutral surfaces so long sessions remain readable. A world-tinted surface is valid when the product, brand or brief gives it a clear role and contrast remains strong; landing pages may use a broader tint when it supports the story.
+- Use the primary, secondary and muted text roles defined in the tokens; avoid many near-identical shades.
+- Let one leading accent identify the primary action, selection or key figure. Add other hues only when they carry distinct meaning, such as separate data series.
+- Keep a real brand color when one exists; otherwise derive the accent from the product world.
+- Verify contrast against the actual foreground, background and text size using the token guidance and applicable accessibility threshold.
+- Semantic colors carry meaning only (such as positive change or error) and should sit within the chosen palette.
+- Remove decorative hue gradients, gradient text, colored glows/shadows, radial washes, generic blobs and neon borders. Preserve light effects only when they represent a real emitter or serve a deliberate product-specific purpose.
+- Keep borders quiet using the canonical hairline token. On dark themes, use surface steps and hairlines rather than shadows; on light themes, use neutral restrained shadows when they express physical depth.
+- A gradient may make a small tone shift within one neutral. Avoid unrelated hue-to-hue gradients unless the approved brand or subject specifically calls for them.
+
 
 ## 3. Icons
 
@@ -53,7 +51,7 @@
 - Use a restrained weight system and a clear type scale. Heavy display weights or gradient text are not defaults, but may be used when the brand and direction justify them.
 - Build hierarchy with size, spacing, color and weight together; do not rely on weight alone.
 - Sentence case is the default. Use uppercase labels only when they carry a real brand, content or navigation role, not as repeated decoration.
-- Small text never gets negative letter spacing. Readability on small text means bigger, a bit bolder or slightly looser. Tight tracking is only for large display text.
+- Follow the letter-spacing starting values in [tokens.md](tokens.md); keep negative tracking for large display text, not small text.
 - Numbers use `tabular-nums` and one format across the screen. If one figure is `$48,210`, the next is not `$124,860.40`.
 - Use italics only when the brand, content or reference gives them a clear role; do not use a single italic word as a generic accent.
 
