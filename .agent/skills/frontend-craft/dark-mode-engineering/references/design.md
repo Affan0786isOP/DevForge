@@ -697,16 +697,19 @@ function setAtmosphere(atmosphere: Atmosphere) {
   root.classList.add(isDark ? 'theme-dark' : 'theme-light');
 }
 
-// Auto-update based on time
-function initAtmosphericUI() {
+// Call only from the existing theme owner when the user has selected auto-atmosphere.
+// Recreate/clean up this subscription when the saved preference changes.
+function initAtmosphericUI(preference: ThemePreference) {
+  if (preference !== 'auto-atmosphere') return;
   const updateAtmosphere = () => {
     const hour = new Date().getHours();
     setAtmosphere(getAtmosphereFromTime(hour));
   };
 
   updateAtmosphere();
-  // Update every 15 minutes
-  setInterval(updateAtmosphere, 15 * 60 * 1000);
+  // Update every 15 minutes; return cleanup so preference changes do not leave a stale timer.
+  const intervalId = window.setInterval(updateAtmosphere, 15 * 60 * 1000);
+  return () => window.clearInterval(intervalId);
 }
 ```
 
