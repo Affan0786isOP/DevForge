@@ -41,19 +41,7 @@ generation. Correcting afterwards measurably underperforms starting from a stron
 and generic output is the *mode* of the distribution rather than an unlucky draw — so retrying,
 regenerating, and raising temperature do not escape it. Only changing the conditioning moves it.
 
-**Before writing any markup, write the decision sheet.** Five axes, because these are exactly the
-slots a brief leaves open:
-
-```
-SUBJECT     one sentence: what this is, who it's for, its single job
-GROUND      the page's world — materials, instruments, vernacular of the subject
-PALETTE     4-6 named palette values with roles; tonal steps are not separate hues.
-TYPE        2+ roles (display / text / utility), chosen family or faces, and why these
-SPACE       two registers: intra-component values and section rhythm — different numbers
-SHAPE       one radius value, one elevation policy (tonal step OR shadow, not both)
-MOTION      a count of animated moments and a duration band, or "none"
-SIGNATURE   the one element this page is remembered by
-```
+**Before writing any markup, write the decision sheet.** Use the complete eight-field template in [`00-decision-sheet.md`](00-decision-sheet.md) as the single source of truth. Do not maintain a second, abbreviated template here.
 
 Then **critique the sheet before building**: work through a similar prompt in your head and see
 if you arrive somewhere similar. Any line that would be identical for a different subject in the
