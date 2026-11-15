@@ -61,6 +61,16 @@ Apply guidance in this order:
 
 A narrower specialist does not override the user's brief or shared invariants. Specific examples never override a project-specific decision. When two rules still conflict, preserve the existing product and choose the option that changes the least outside the authorized scope; document a material trade-off instead of silently choosing.
 
+## Cross-skill sources of truth
+
+Use one canonical owner for rules that recur across references:
+- **Motion implementation, timing, easing, gesture physics and library choice:** Motion Engineering. Frontend Craft may describe intent, visual states and review risks, but its production examples must not implement a competing motion system.
+- **Phone-browser behavior, hover capability, touch target sizing, tap feedback and real-device verification:** Mobile Native. Other skills should link to this guidance rather than restating numeric platform rules.
+- **Unslop starting token values:** `unslop/references/tokens.md`. The redline steps refer to it instead of maintaining a second spacing or typography scale.
+- **Existing-interface preservation and rollback:** Visual Redesign's `surgical-rules.md`.
+- **Landing-page section choice and sequencing:** Landing Page Design's `sections.md`; its architectures are options, not required ingredients.
+- **Theme initialization, persistence and token implementation:** Dark Mode Engineering. Reuse the app's existing provider and persistence source.
+
 ## Domain ownership when skills overlap
 
 - `frontend-design` owns the overall visual direction and new-interface design.
