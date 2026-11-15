@@ -30,6 +30,10 @@ Work like a designer doing a redline pass, one layer at a time, across the whole
 
 Which visual styles tend to work, and which fail, is in [references/visuals.md](references/visuals.md). Finished examples to learn from are in [references/refs.md](references/refs.md), and code treatments like drawing an image in glyphs are in [references/effects.md](references/effects.md).
 
+## When supporting another skill
+
+When Unslop supports `landing-page-design`, `visual-redesign` or `frontend-design`, use [`signs.md`](references/signs.md) and only the relevant diagnostic checks. Reuse the primary skill's approved direction, tokens and implementation order; do not create a second direction sheet, run a competing full 9-pass process or replace the primary skill's design system. If the user explicitly asks for a distinct, comprehensive anti-generic cleanup pass, apply the relevant Unslop steps within the primary skill's approved system.
+
 ## Run it
 
 1. **Look at the screen.** Find the files that render it. If you can run the app or open the file in a browser and take a screenshot, do it, so you judge what people see and not only the code.
