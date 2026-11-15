@@ -662,7 +662,7 @@ The ocean and sky share a visual language:
   background-image: var(--cloud-pattern);
   opacity: var(--cloud-opacity, 0.5);
 }
-
+```
 
 ```typescript
 type Atmosphere = 'dawn' | 'day' | 'golden' | 'twilight' | 'night' | 'storm';
