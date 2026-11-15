@@ -89,14 +89,14 @@ Fast pass, in order:
 - [ ] Every color on screen traces to a declared token
 - [ ] Contrast verified — body 4.5:1, large text (**24px / 18.67px bold**) and UI 3:1
 - [ ] At least two spacing registers with genuinely different numbers
-- [ ] Type scale spans more than 2× and has fewer, more distinct steps
+- [ ] Type scale creates clear hierarchy with a useful range and fewer, more distinct steps; a spread under 2× is a prompt to inspect, not a universal failure
 - [ ] Display leading and tracking set explicitly, not inherited from a utility
 - [ ] Text measure constrained to 45–75 characters
-- [ ] `:active`, `:focus-visible`, disabled, loading, empty, error all exist
+- [ ] Relevant controls and flows have `:active`, `:focus-visible`, disabled, loading, empty and error states where applicable
 - [ ] `::selection`, `caret-color`, scrollbar, focus ring themed
 - [ ] `prefers-reduced-motion` honored with a gentler equivalent, not a kill switch
 - [ ] No `transition: all`; any necessary layout-driven animation has an explicit purpose and a performance check
-- [ ] One elevation method, not border-and-shadow together
+- [ ] One primary elevation method; combine border and shadow only when each has a distinct, visible job
 - [ ] Nested radii concentric
 - [ ] No placeholder image hosts, no invented companies, no `555` numbers
 - [ ] Chart colors overridden
