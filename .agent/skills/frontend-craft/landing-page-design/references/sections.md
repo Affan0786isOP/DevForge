@@ -118,11 +118,11 @@ Use these as **diagnostic prompts, not mandatory quotas**. The content, evidence
 ### ✓ Quality Gate: Sequence
 
 Before moving to Phase 3, confirm:
-- Sections follow the persuasion sequence order
-- No two adjacent sections share the same layout pattern
-- Background tones alternate appropriately
-- At least one visual break exists in the page
-- The section count matches the content density (don't pad a simple product with 12 sections)
+- The selected sections follow a persuasive order that fits the visitor's actual questions
+- Repeated adjacent layouts are intentional and aid continuity or comparison rather than appearing accidental
+- Background continuity or contrast supports section meaning; alternation is not a quota
+- A visual break is included only when it improves pacing or comprehension
+- The section count matches the content density; do not add sections to satisfy a template
 
 ---
 
@@ -722,11 +722,11 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 | Check | PASS/FAIL |
 |---|---|
 | No section uses the icon + heading + paragraph × 3 equal columns pattern (the #1 AI default) | |
-| No generic stock photography (use product screenshots, illustrations, or `picsum.photos/seed/{keyword}/{w}/{h}`) | |
+| No generic stock photography; use product screenshots, approved/licensed imagery, purposeful illustrations, clearly labelled placeholders or no image | |
 | No AI-purple/blue gradient backgrounds | |
 | No "gradient mesh blob" backgrounds | |
 | No cards-inside-cards-inside-cards nesting | |
-| No section has more than 3 competing CTAs | |
+| No section overloads the visitor with competing actions; the appropriate number depends on the section's purpose | |
 | Feature cards are NOT all the same height with the same padding and the same structure | |
 
 ### Mobile Composition Diff
