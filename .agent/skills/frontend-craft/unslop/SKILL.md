@@ -103,14 +103,14 @@ Follow the 9-layer redline pass across the screen. Load references on demand bas
 ## Checklist
 
 - [ ] The direction is written and every pass follows it
-- [ ] Every spacing value is on the 4px scale and equal things have equal sizes
+- [ ] Spacing is coherent and repeated relationships are consistent; use the reference scale as a starting point, retaining off-scale values when the brief, existing system or content hierarchy justifies them
 - [ ] Icons, labels and numbers each sit in one aligned column
 - [ ] One coherent neutral ramp, clear text roles, and a product-appropriate primary accent with sufficient contrast; add semantic colors only where needed
 - [ ] No decorative hue gradients, gradient text, glows, colored shadows or color blobs; keep a glow only when it represents a genuine light source or a deliberate product-specific effect
 - [ ] No decorative emoji; retain emoji only when they carry genuine product meaning or belong to the approved brand
 - [ ] One icon set at one size and stroke
 - [ ] Type chosen for the character and readable at each size; avoid unmotivated tracked-uppercase labels, single-word italic accents and negative tracking on small text, but allow any of them when the brief or brand gives them a clear role
-- [ ] No exclamation marks, no trailing periods on short strings, no greeting headline, no unverified claims
+- [ ] Copy is concise and context-appropriate; avoid habitual hype, noisy punctuation and generic greeting headlines, but follow the brand voice and content conventions. Never include unverified claims
 - [ ] Numbers in one format with tabular figures
 - [ ] Nested radii add up
 - [ ] Table row states read apart: header, value in use, selection and keyboard focus are each recognizable
