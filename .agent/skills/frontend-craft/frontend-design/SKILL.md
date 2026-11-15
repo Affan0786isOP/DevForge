@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
+description: Guidance for distinctive, intentional visual design when building a new interface or setting broad product-level visual direction. For an existing interface overhaul, use visual-redesign; for a marketing or conversion landing page, use landing-page-design. Helps with aesthetic direction, typography, and choices that do not read as templated defaults.
 license: Complete terms in LICENSE.txt
 ---
 
