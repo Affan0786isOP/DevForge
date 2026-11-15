@@ -81,9 +81,6 @@ button, a, [role="button"], .tappable {
 
 ```css
 .button {
-  transition: transform 100ms var(--ease-out), background 100ms;
-}
-.button:active {
   transform: scale(0.97);
   background: var(--gray-4);
 }
