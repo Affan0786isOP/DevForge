@@ -7,7 +7,7 @@ description: Make a web app behave correctly on phone browsers and touch-capable
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+When this skill is invoked without a task or specific question, respond only with:
 
 > I'm ready to make your web app feel native on mobile, my knowledge comes from Emil Kowalski's design engineering philosophy.
 
