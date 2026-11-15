@@ -2,12 +2,12 @@
 
 ## 1. Spacing
 
-- Start from a coherent spacing scale (the 4px grid is a useful default) and keep repeated relationships consistent. Do not flag an off-scale value by itself: retain deliberate values required by the brief, existing design system, content geometry or optical alignment. Remove one-off values only when they weaken rhythm or have no clear reason.
+- Start from the scale in [tokens.md](tokens.md) only when the project has no established system, and keep repeated relationships consistent. Do not flag an off-scale value by itself: retain deliberate values required by the brief, existing design system, content geometry or optical alignment. Remove one-off values only when they weaken rhythm or have no clear reason.
 - Same thing, same size. All rows in a list share one height and one gap, all cards in a row share one padding.
 - Space shows grouping. Space inside a group is smaller than space between groups, so a list reads as one block and sections read as separate ones.
 - Things line up. Icons sit in one column, labels start on one line, numbers align right in one column. Nothing is nudged off the line with a stray translate or odd margin.
 - Padding follows density. Compact panels and sidebars around 16, cards 20 to 24, page edges 24 to 32.
-- For dense desktop or pointer-first navigation, rows around 32 to 36px with 2 to 4px between them can work; on touch interfaces, preserve the target-size guidance in Mobile Native without relying on a visually oversized row. Icons sit in one column and labels on one line. A section label sits closer to its own items than to the section above it. Measure the sidebar after the pass.
+- For dense desktop or pointer-first navigation, use the starting proportions in [tokens.md](tokens.md); on touch interfaces, preserve the target-size guidance in Mobile Native without relying on a visually oversized row. Icons sit in one column and labels on one line. A section label sits closer to its own items than to the section above it. Measure the sidebar after the pass.
 - Remove one-off values only when they disrupt rhythm or lack a defensible reason; do not normalize values solely to match the scale in `tokens.md`.
 
 ## 2. Color
@@ -60,7 +60,7 @@
 ## 6. Layout
 
 - Keep the sections and their order. Inside a section, alignment and proportions may change when that makes the screen clearer.
-- Apps and dashboards keep real app proportions. The shell fills the viewport, a sidebar of 240 to 280 and fluid content, usually capped around 1440 to 1600 wide, and the page is as long as its content, with more sections below the first screen. Never shrink an app into a narrow centered column. If the original was drawn as a small window on a backdrop, keep it visibly a window, with its frame and backdrop, and still give it desktop proportions inside.
+- Apps and dashboards keep real app proportions. Use [tokens.md](tokens.md) for starting shell and content-width values, then preserve the project's actual architecture. The page is as long as its content, with more sections below the first screen. Never shrink an app into a narrow centered column. If the original was drawn as a small window on a backdrop, keep it visibly a window, with its frame and backdrop, and still give it desktop proportions inside.
 - A scene-led hero is one option when the product world supports it: a wide image can leave calm space for the headline while a product view rises from the bottom edge. Choose this only when it best communicates the brief; the other hero architectures in the landing-page reference remain valid.
 - Without a scene, choose an asymmetric split, text over a product view, a stacked layout or another architecture suited to the content. Avoid defaulting to a centered stack without checking whether it serves the product.
 - In a scene hero, the text block sits in the upper part, in the space between the navigation and the top of the product view, at its optical center, a little above the true middle.
