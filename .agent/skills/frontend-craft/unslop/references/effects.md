@@ -6,7 +6,7 @@ Code treatments that turn an image into something made for this page. They are o
 
 ## Glyphs
 
-Draw the image as a grid of characters, brightness picking the character. It works best when the characters come from the product's own material, so the image is literally made of what the product deals with.
+Render the image as a static grid of characters, brightness picking the character. It works best when the characters come from the product's own material, so the image is literally made of what the product deals with. Keep the result static; if changing cells over time is genuinely useful, hand the motion intent to Motion Engineering.
 
 - Money, invoices, finance: `. : 1 7 4 0 8 $ %`
 - Code, developer tools: `. : / { } < > = #`
@@ -14,12 +14,12 @@ Draw the image as a grid of characters, brightness picking the character. It wor
 - Writing, reading: lowercase letters of a word from the product
 - Data, monitoring: `. · : | + ▪`
 
-Keep the cell between 6 and 10px, use the mono from the type choice, and color the glyphs from the image or from the ramp. Let a few cells change slowly over time so the picture feels alive.
+Keep the cell between 6 and 10px, use the mono from the type choice, and color the glyphs from the image or from the ramp. Do not add a time-based loop as part of this visual-processing pass.
 
 ### Implementation
 
 ```js
-function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mono", fps = 8 } = {}) {
+function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mono" } = {}) {
   const ctx = canvas.getContext("2d");
   const columns = Math.floor(canvas.width / cell);
   const rows = Math.floor(canvas.height / cell);
@@ -46,7 +46,7 @@ function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mo
     for (let x = 0; x < columns; x++) {
       const i = (y * columns + x) * 4;
       const light = (0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2]) / 255;
-      cells.push({ x, y, light, color: `rgb(${pixels[i]},${pixels[i + 1]},${pixels[i + 2]})`, seed: Math.random() });
+      cells.push({ x, y, light, color: `rgb(${pixels[i]},${pixels[i + 1]},${pixels[i + 2]})` });
     }
   }
 
@@ -55,7 +55,7 @@ function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mo
   tinted.height = cell;
   const tint = tinted.getContext("2d");
 
-  const draw = (step) => {
+  const draw = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const c of cells) {
       if (c.light < 0.06) continue;
@@ -86,7 +86,7 @@ function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mo
 }
 ```
 
-For a large canvas, bake the tinted glyphs for each cell once into an offscreen canvas and only redraw the cells that change on a step.
+For a large canvas, bake the tinted glyphs for each cell once into an offscreen canvas. If the image later needs changing cells or any other ongoing animation, Motion Engineering owns that implementation and its performance/reduced-motion behavior.
 
 ## Halftone dots
 
