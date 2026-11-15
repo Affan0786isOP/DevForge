@@ -111,7 +111,7 @@ The gap between generated forms and real ones is mostly unglamorous correctness:
 - Right-align numbers, left-align text, and use tabular figures so columns don't jitter.
 - One thin rule under the header row; drop the rest of the grid. Data creates its own implied grid,
   and full borders are clutter.
-- Sticky header on anything long. Row hover on anything clickable.
+- Sticky header on anything long. Hover feedback on clickable rows only inside `@media (hover: hover) and (pointer: fine)`; preserve `:active` feedback for touch and `:focus-visible` for keyboard users.
 - An empty state, a loading state, and a "no results match your filter" state that differs from
   "there's nothing here yet."
 
