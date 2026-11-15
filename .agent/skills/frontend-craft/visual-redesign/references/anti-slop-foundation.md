@@ -121,8 +121,7 @@ Other anti-slop rulesets contain real defects. Do not reproduce them:
    Distinctive choices come from the subject's own world, not from a style library.
 2. **Spend boldness once.** One signature element carries the page; everything around it stays
    quiet. Uniformly-distributed effects read as generated.
-3. **Two spacing registers minimum.** One gap value everywhere asserts a flat, equal-weight
-   structure the content does not have. Proximity is meaning.
+3. **Distinguish spacing relationships.** Give intra-component, inter-component and section rhythm their own values when those levels exist; on a simple screen, at least separate inside-group spacing from page/section spacing. Proximity is meaning.
 4. **Commit in a direction.** Detectors are built so that pure white passes and a committed warm
    ground passes — only the timid middle fires. Timidity is the actual failure.
 5. **Real content, real assets.** Placeholder services and invented companies are the most
