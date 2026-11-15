@@ -412,7 +412,7 @@ Every architecture MUST degrade cleanly at widths where its content no longer fi
 |---|---|
 | For continuous or spatial animation, prefer `transform` and `opacity` | Avoid animating layout-driving properties such as `top`, `left`, `width` and `height`. Short state-feedback transitions may also use color, background, border and outline when useful and accessible |
 | If Motion Engineering uses `will-change`, apply it only while an element is actively animating | Persistent or broad `will-change` wastes GPU memory |
-| `backdrop-filter: blur()` only on fixed/sticky elements | Applying blur to scrolling hero backgrounds tanks frame rate |
+| Avoid large `backdrop-filter` blur on scrolling full-bleed backgrounds | Small, bounded translucent surfaces may use blur when it serves the design; profile the actual surface rather than treating fixed/sticky positioning as a requirement |
 | Hero image uses `loading="eager"` (or `priority` in Next.js) | The hero image is above-the-fold - lazy loading causes LCP failure |
 | Noise/grain on `position: fixed` pseudo-element | Never on a scrolling container - it repaints on every frame |
 | Respect `prefers-reduced-motion` | Remove nonessential decorative motion or provide a gentle, non-vestibular equivalent; preserve clear state changes and feedback |
