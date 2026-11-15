@@ -10,13 +10,13 @@ Starting values for each pass. When the project already has a good system, keep 
 - Between related items, like rows in a list: 2 to 8
 - Between groups, like a label and its list or two cards: 12 to 24
 - Between sections: 32 to 64, landing sections 80 to 128
-- Row heights: 32 compact and 36 default for pointer-first interfaces; on touch interfaces, follow the hit-area guidance in Mobile Native (the visual row may remain compact only if its hit area is expanded)
+- For touch interfaces, follow the hit-area guidance in Mobile Native; the visual row may remain compact only if its hit area is expanded.
 - Hero: 96 to 128 from the navigation to the headline on desktop, 48 to 64 on mobile
 
 ## App layout
 
 - Sidebar 240 to 280 wide, content fluid with page padding 24 to 32, capped around 1440 to 1600.
-- Compact panels and sidebars use around 16px internal padding; cards commonly use 20 to 24px; page edges use 24 to 32px.
+- Compact panels and sidebars use around 16px internal padding; cards commonly use 20 to 24px.
 - Top bar or page header 56 to 64 tall.
 - Navigation rows 32 to 36, gap 2 to 4, section labels 24 above and 8 below.
 - Stat cards in a row share one height, usually 3 or 4 compact cards per row on desktop, numbers only.
