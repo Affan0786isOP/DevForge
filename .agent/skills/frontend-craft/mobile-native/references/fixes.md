@@ -39,8 +39,12 @@ Set it once, globally. Then make sure every tappable element has its own `:activ
 /* App shell, drawers, anything that should track the visible area as chrome shows/hides */
 .app { height: 100dvh; }
 
-/* Heroes and first screens — the smallest the viewport gets, so nothing is ever cut off */
-.hero { min-height: 100svh; }
+/* Define once and reuse for stable marketing heroes and first screens. */
+:root {
+  --mobile-marketing-hero-min-height: 100vh; /* fallback only when the support matrix requires it */
+  --mobile-marketing-hero-min-height: 100svh;
+}
+.hero { min-height: var(--mobile-marketing-hero-min-height); }
 ```
 
 `dvh` resizes as the URL bar collapses, which is right for an app shell but causes layout shifts on marketing content mid-scroll. `svh` is stable and never overflows, which is right for a hero. `lvh` is the old `vh` — you almost never want it. Keep a `100vh` fallback line above for old browsers only if the project's support matrix demands it.
