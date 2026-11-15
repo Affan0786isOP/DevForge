@@ -87,13 +87,7 @@ Write the actual numbers. See `03-space-surface.md` for scale construction.
 
 ## MOTION
 
-A count of animated moments and a duration band — or the word `none`.
-
-`none` is a legitimate and often correct answer. High-frequency interfaces (command palettes,
-keyboard-driven tools) are better with no transition at all. Write the number down so that motion
-is a budget rather than an accumulation.
-
-See `05-motion.md`.
+Describe the motion intent and budget — for example, none, brief state feedback or one orchestrated entrance. Do not specify an animation library or duplicate precise timing tokens here. Motion Engineering owns implementation, easing and duration; see `05-motion.md` for review principles.
 
 ## SIGNATURE
 
