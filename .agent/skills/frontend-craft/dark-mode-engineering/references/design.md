@@ -664,9 +664,11 @@ The ocean and sky share a visual language:
   transition: box-shadow 0.3s ease;
 }
 
-:root.theme-dark .glow-element:hover,
-:root.atmosphere-night .glow-element:hover {
-  box-shadow: 0 0 30px var(--bio-glow), 0 0 60px rgba(34, 211, 238, 0.2);
+@media (hover: hover) and (pointer: fine) {
+  :root.theme-dark .glow-element:hover,
+  :root.atmosphere-night .glow-element:hover {
+    box-shadow: 0 0 30px var(--bio-glow), 0 0 60px rgba(34, 211, 238, 0.2);
+  }
 }
 
 /* Optional cloud drift: use only when it communicates real environmental movement; otherwise keep the layer static. */
