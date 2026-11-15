@@ -203,7 +203,7 @@ Each feature gets its own full-width row with alternating layout direction. Left
 [section container: py-24 lg:py-32, space-y-24 lg:space-y-32]
   [feature row 1: grid grid-cols-1 lg:grid-cols-2 gap-12 items-center]
     [text side: heading + description + optional bullet points]
-    [visual side: product screenshot, rounded-2xl, shadow-xl]
+    [visual side: product screenshot, rounded-2xl, theme elevation token (light/dark behavior from the active theme)]
   [feature row 2: grid grid-cols-1 lg:grid-cols-2 gap-12 items-center]
     [visual side: product screenshot] ← ORDER REVERSED
     [text side: heading + description]
