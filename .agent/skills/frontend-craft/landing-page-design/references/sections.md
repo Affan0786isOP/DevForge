@@ -499,11 +499,10 @@ Single-column accordion with smooth expand/collapse. Questions are left-aligned,
 ```
 
 ```css
-/* BLUEPRINT: Accordion animation
-   WHY: max-height transition is the simplest pure-CSS accordion.
-   grid-template-rows: 0fr → 1fr is smoother but requires 
-   wrapping content in an inner div with overflow:hidden.
-   The cubic-bezier gives a snappy open, gentle close. */
+/* BLUEPRINT: Accordion states
+   This snippet defines open/closed layout only. If animated expansion
+   is useful, route implementation through Motion Engineering.
+   grid-template-rows is layout-driven, not compositor-only. */
 .faq-answer {
   display: grid;
   grid-template-rows: 0fr;
@@ -514,9 +513,6 @@ Single-column accordion with smooth expand/collapse. Questions are left-aligned,
 }
 .faq-answer > div {
   overflow: hidden;
-}
-@media (prefers-reduced-motion: reduce) {
-.faq-answer { transition: none; }
 }
 ```
 
