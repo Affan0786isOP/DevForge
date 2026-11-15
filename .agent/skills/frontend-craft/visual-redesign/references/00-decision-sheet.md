@@ -34,7 +34,7 @@ Write 3–6 concrete nouns from the subject's world. You will use at least one a
 
 ## PALETTE
 
-4–6 palette values with named roles. They may be tonal steps in one neutral ramp plus an accent and needed semantic colors; they are not 4–6 unrelated hues. Also state the neutral's hue bias.
+six semantic roles backed by a compact set of distinct values. They may be tonal steps in one neutral ramp plus an accent and needed semantic colors; they are not 4–6 unrelated hues. Also state the neutral's hue bias.
 
 - Roles at minimum: ground, surface, primary ink, secondary ink, rule/divider, accent.
 - **Name the neutral's bias.** A pure mid-grey reads as unconsidered. Warm greys read organic and
