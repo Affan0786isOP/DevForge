@@ -70,19 +70,10 @@ function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mo
     }
   };
 
-  let frame = 0;
-  let last = 0;
-  let step = 0;
-  let visible = true;
-  new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(canvas);
-  const loop = (now) => {
-    frame = requestAnimationFrame(loop);
-    if (!visible || now - last < 1000 / fps) return;
-    last = now;
-    draw(step++);
-  };
-  frame = requestAnimationFrame(loop);
-  return () => cancelAnimationFrame(frame);
+  draw();
+}
+```
+
 }
 ```
 
