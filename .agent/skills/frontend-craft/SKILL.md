@@ -32,6 +32,22 @@ Use this file as a lightweight router. Do not preload the seven component skills
 9. Avoid loading all seven skills by default. Do not read unrelated references, examples or assets.
 10. When multiple skills are selected, each owns only its stated domain. The primary task skill leads; supporting skills contribute only within their scope.
 
+## Routing examples
+
+Use these scenarios to resolve common overlaps; load only the listed specialists and their required references.
+
+| Realistic request | Primary skill | Add only when |
+|---|---|---|
+| Build a new desktop dashboard | `frontend-design` | `pick-ui-library` only for an explicitly requested library decision; `dark-mode-engineering` if theme implementation is also requested |
+| Build a new mobile-first web app | `frontend-design` | `mobile-native` for touch, viewport, safe-area or browser behavior |
+| Redesign an existing mobile dashboard without changing behavior | `visual-redesign` | `mobile-native` for platform-specific mobile fixes; `unslop` when anti-generic cleanup is an explicit goal |
+| Create or redesign a marketing landing page | `landing-page-design` | `mobile-native` for browser-platform issues; `unslop` for a distinct anti-generic cleanup pass; `visual-redesign` only when preserving existing implementation behavior/structure is material |
+| Fix dark-mode initialization or theme-token parity in an existing app | `dark-mode-engineering` | `mobile-native` for device/browser-specific behavior; `visual-redesign` only if a wider visual overhaul is authorized |
+| Clean up an existing generic-looking settings page | `visual-redesign` | `unslop` for systematic anti-generic diagnosis |
+| Recommend a chart, dialog, toast or state library | `pick-ui-library` | Check the installed stack first; do not replace an existing dependency without approval |
+| Design or implement a web animation system | Outside Frontend Craft: Motion Engineering | Add the relevant Frontend Craft skill only for a separate design or platform concern |
+| Fix a phone-only tap, viewport, safe-area or browser-chrome bug | `mobile-native` | Motion Engineering only if the requested fix is actually animation design/implementation |
+
 ## Authority and conflict resolution
 
 Apply guidance in this order:
