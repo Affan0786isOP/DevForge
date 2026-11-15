@@ -55,12 +55,12 @@ const RULES = [];
 const rule = (id, category, severity, why, fix) => { const r = { id, category, severity, why, fix }; RULES.push(r); return r; };
 
 // color
-rule('ai-palette-hex','color','warn','A canonical generated-palette literal. The gradient pair #667eea to #764ba2 is the most-generated in existence.','Derive the accent from the subject. If purple is right here, use a hue you chose and built a ramp for.');
+rule('ai-palette-hex','color','advisory','A canonical generated-palette literal. It may be an inherited default, but the source scan cannot know whether it is an approved brand color or a deliberate subject-derived choice.','Verify the brief and brand. Keep it when intentional; otherwise derive the accent from the subject and build a ramp for it.');
 rule('ai-palette-utility','color','advisory','Purple/violet-to-blue gradient utilities on display type is the signature combination.','Solid color; get emphasis from weight or size.');
-rule('gradient-text','color','warn','background-clip:text over a gradient is decorative, never meaningful, and legibility varies across the ramp.','Solid color. Emphasis via weight or size.');
+rule('gradient-text','color','advisory','Gradient text is often decorative and can have inconsistent legibility, but a deliberate brand treatment may be valid.','Check the brief, contrast across the full gradient and the actual rendered text; prefer solid color when the gradient has no clear role.');
 rule('cream-ground','color','advisory','A timid warm tint on the page ground. Pure white passes and a committed warm color passes; only the undecided middle between them fires.','Commit: true white, a cool neutral, or a warm ground with r-b well past 48.');
-rule('colored-glow','color','warn','A shadow is occlusion; a colored halo reads as the object emitting light, which objects do not do.','Neutral elevation with a real y-offset, or keep the glow only if the element genuinely is a light source.');
-rule('contrast-500-white','color','error','White text on a Tailwind -500 fill fails the 4.5:1 AA body minimum.','Use the -600 or -700 step, or darken your own accent.');
+rule('colored-glow','color','advisory','A colored halo can imply a light source rather than surface elevation. It may be appropriate for a genuine emitter or an intentional product-specific effect.','Inspect the rendered role. Use neutral elevation for surfaces; retain the glow only when it communicates a real or deliberate light source.');
+rule('contrast-500-white','color','warn','This Tailwind -500 fill is below 4.5:1 with white text, so normal-size text would fail AA. Large text and non-text UI have different thresholds; the source scan cannot infer the actual rendered role.','Verify the actual size and contrast. Use a darker fill for normal text, or adjust foreground/background tokens to meet the applicable threshold.');
 rule('chart-default-color','assets','warn','An untouched chart library default — the purest evidence a value was never chosen.','Override the series colors from your palette tokens.');
 rule('framework-default-color','assets','advisory','A starter-template default color.','Theme it, or confirm this is intentional brand use.');
 // type
@@ -77,15 +77,15 @@ rule('size-conflict','meta','error','Two font-size utilities on one element.','R
 rule('invalid-class','meta','error','This utility does not exist and silently does nothing. A value that cannot render reached production because nothing rendered it.','Use a real value from the scale.');
 // states
 rule('no-active-state','states','advisory','The source scan sees hover styling but no :active rule anywhere in this file. It cannot tell whether feedback is inherited or defined in another stylesheet, nor whether every control is covered.','Inspect the corresponding controls in the rendered interface; add :active feedback where a press has no visible response.')
-rule('outline-none','states','warn','The source scan sees an outline removal but no :focus-visible rule in this file. A shared focus style may live elsewhere, so verify the resolved cascade before treating this as a defect.','Ensure the rendered control has a clearly visible keyboard focus indicator with sufficient contrast.');
+rule('outline-none','states','advisory','The source scan sees an outline removal but no :focus-visible rule in this file. A shared focus style may live elsewhere, so verify the resolved cascade before treating this as a defect.','Ensure the rendered control has a clearly visible keyboard focus indicator with sufficient contrast.');
 rule('transition-all','motion','warn','transition-all animates properties you did not choose, including layout properties.','List the properties explicitly.');
-rule('layout-animation','motion','warn','This property can trigger layout during animation; grid-template-rows is also layout-driven, not a compositor shortcut.','Prefer transform and opacity for movement. Keep a size/layout transition only when the behavior requires it and performance has been checked.');
+rule('layout-animation','motion','advisory','This property can trigger layout during animation; grid-template-rows is also layout-driven, not a compositor shortcut. A required size transition may still be valid.','Ask Motion Engineering to verify the technique and performance. Prefer transform and opacity for continuous movement.');
 rule('div-onclick','states','warn','A click handler on a non-interactive element has no keyboard access, no focus, and no role.','Use <button> for actions and <a> for navigation.');
 rule('redundant-aria','states','advisory','ARIA that duplicates a native role is a no-op — it signals accessibility without adding any.','Remove it; the native element already carries the role.');
 // motion
 rule('decorative-motion','motion','advisory','Motion applied because a page should feel alive rather than because something changed.','Give each animation a named purpose, or delete it.');
 rule('material-default-ease','motion','advisory','cubic-bezier(0.4, 0, 0.2, 1) is the Material default and is the motion equivalent of indigo-500.','Choose a curve and record it in the decision sheet.');
-rule('ease-in-ui','motion','warn','ease-in delays movement at the moment the user is watching most closely.','Use a strong ease-out.');
+rule('ease-in-ui','motion','advisory','ease-in can make entering or feedback motion feel slow, but may be appropriate for an exit or a specific motion system.','Have Motion Engineering review the transition direction and purpose rather than banning the curve by name.');
 // assets
 rule('placeholder-image','assets','error','A placeholder host. These are the most identifiable artifacts in generated work — shadcn.png in particular is one person\'s face on thousands of unrelated products.','Real screenshot, real photography, generated asset, or an honest empty state.');
 rule('placeholder-identity','assets','warn','Placeholder contact data presented as real. 555 is the reserved fictional exchange.','Real details, or omit the block.');
