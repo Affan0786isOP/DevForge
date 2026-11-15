@@ -1,6 +1,6 @@
 ---
 name: awwwards-sections
-description: Below-the-fold landing page sections pipeline. Companion to `references/hero.md`. Covers feature showcases, social proof, pricing, process/how-it-works, case studies, stats/metrics, CTA banners, FAQs, footers, and visual break sections. Enforces the same Awwwards/FWA-tier quality gates - no generic 3-card grids, no icon+heading+paragraph repeats, no stock photography, no AI-purple gradients. Each section has named architectures with CSS blueprints, a page-level sequencing system, and a final composition diff.
+description: Below-the-fold landing page sections pipeline. Companion to `references/hero.md`. Covers feature showcases, social proof, pricing, process/how-it-works, case studies, stats/metrics, CTA banners, FAQs, footers, and visual breaks. Includes diagnostics for generic equal-card grids, repeated icon-heading-paragraph patterns, unrelated stock imagery and ungrounded AI-purple gradients; these are warning signs, not bans when the brief justifies them. Each section has named optional architectures, CSS examples, page-level sequencing guidance and a final composition diff.
 ---
 
 # Awwwards-Tier Landing Page Sections
@@ -717,13 +717,13 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 
 | Check | PASS/FAIL |
 |---|---|
-| No section uses the icon + heading + paragraph × 3 equal columns pattern (the #1 AI default) | |
+| Repeated icon + heading + paragraph columns are reviewed for monotony; keep them when they are the clearest way to compare genuinely parallel content | |
 | No generic stock photography; use product screenshots, approved/licensed imagery, purposeful illustrations, clearly labelled placeholders or no image | |
-| No AI-purple/blue gradient backgrounds | |
-| No "gradient mesh blob" backgrounds | |
-| No cards-inside-cards-inside-cards nesting | |
+| Purple/blue gradients are grounded in the subject or approved brand rather than inherited as a generic default | |
+| Decorative mesh blobs have a clear subject-specific role and are not filler; an approved brand treatment may remain | |
+| Nested card surfaces clarify real hierarchy rather than adding containers without a grouping purpose | |
 | No section overloads the visitor with competing actions; the appropriate number depends on the section's purpose | |
-| Feature cards are NOT all the same height with the same padding and the same structure | |
+| Repeated feature-card structure is intentional; consistent dimensions are valid when they improve comparison | |
 
 ### Mobile Composition Diff
 
