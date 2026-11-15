@@ -1,6 +1,6 @@
 # Space, surface, elevation
 
-## Uniform spacing is a semantic error
+## Uniform spacing can be a semantic error
 
 This is the most important structural point in the skill, and it is not an aesthetic preference.
 
@@ -12,7 +12,7 @@ The generated signature is a narrow band, typically 16px and 24px, doing every j
 card, gaps between cards, and the rhythm between page sections. Plus `py-20`/`py-24` repeated
 identically down the entire page.
 
-**Minimum fix: two registers with different numbers.**
+**Minimum fix: distinguish intra-component spacing from section rhythm.** Add a separate inter-component register when the layout has that relationship; simple interfaces do not need an artificial third value.
 
 | Register | Job | Typical band |
 |---|---|---|
