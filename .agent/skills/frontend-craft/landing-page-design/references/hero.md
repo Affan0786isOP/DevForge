@@ -392,7 +392,7 @@ const itemVariants = {
 
 **Optional sequence:** When a deliberate entrance is part of the motion budget, the background may appear first, followed by the heading, supporting text and CTA. Keep the sequence brief, never delay content or controls, and use a static mount when animation adds no value.
 
-**CTA interaction feedback:**
+**CTA interaction feedback:** State transitions may animate color, background, border, outline and transform. Gate hover-only styling by input capability; keep focus-visible and pressed feedback available to keyboard and touch users.
 ```css
 /* BLUEPRINT: CTA feedback
    Replace the illustrative token names with the project's existing
@@ -403,10 +403,12 @@ const itemVariants = {
     border-color 180ms ease-out, outline-color 180ms ease-out,
     transform 120ms ease-out;
 }
-.hero-cta:hover {
-  background-color: var(--button-hover-background);
-  color: var(--button-hover-foreground);
-  border-color: var(--button-hover-border);
+@media (hover: hover) and (pointer: fine) {
+  .hero-cta:hover {
+    background-color: var(--button-hover-background);
+    color: var(--button-hover-foreground);
+    border-color: var(--button-hover-border);
+  }
 }
 .hero-cta:focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -417,7 +419,7 @@ const itemVariants = {
 }
 ```
 
-**Parallax structure (if reference implies it):**
+**Parallax structure (if reference implies it):** This is a DOM-layering illustration only. Route all scroll-linked motion implementation, animation timing and reduced-motion behavior through Motion Engineering; do not implement a parallel motion system from this example.
 ```html
 <!-- BLUEPRINT: Parallax-ready DOM
      WHY: Separate layers let you apply different scroll 
@@ -463,7 +465,7 @@ Every architecture MUST degrade cleanly below `768px`.
 
 | Element | Mobile behavior |
 |---|---|
-| **Heading** | Scale down via `clamp()`. Never smaller than `2rem` on mobile |
+| **Heading** | Use fluid sizing such as `clamp()` and test the actual copy, script and viewport; `2rem` is a starting reference, not a hard minimum |
 | **Layout** | All multi-column splits collapse to `flex-col` or `grid-cols-1` |
 | **Inline images** (Architecture E) | Either scale proportionally with text or hide (`hidden md:inline-block`) |
 | **3D perspective cards** (Architecture F) | Remove all `rotateY`/`rotateX` transforms below `md`. Stack vertically or show only the focal card |
@@ -477,7 +479,7 @@ Every architecture MUST degrade cleanly below `768px`.
 
 | Rule | Why |
 |---|---|
-| Animate ONLY `transform` and `opacity` | These are GPU-composited. Animating `top`, `left`, `width`, `height` triggers layout recalculation on every frame |
+| For continuous or spatial animation, prefer `transform` and `opacity` | Avoid animating layout-driving properties such as `top`, `left`, `width` and `height`. Short state-feedback transitions may also use color, background, border and outline when useful and accessible |
 | `will-change: transform` only on actively animating elements | Overusing `will-change` wastes GPU memory. Remove after animation completes |
 | `backdrop-filter: blur()` only on fixed/sticky elements | Applying blur to scrolling hero backgrounds tanks frame rate |
 | Hero image uses `loading="eager"` (or `priority` in Next.js) | The hero image is above-the-fold - lazy loading causes LCP failure |
