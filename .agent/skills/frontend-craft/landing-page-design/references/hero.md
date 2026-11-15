@@ -565,7 +565,7 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 | Layout collapses cleanly below 768px | |
 | No horizontal overflow | |
 | Touch targets minimum 44px | |
-| Heading minimum 2rem on mobile | |
+| Heading remains readable at the actual mobile viewport and for the chosen script; no fixed minimum overrides fit or composition | |
 | Text is readable over images (scrim opacity increased if needed) | |
 
 ### Content Diff
@@ -585,7 +585,7 @@ These are the fundamentals that separate award-winning heroes from generic AI ou
 
 > **One focal point.** The hero has ONE dominant visual element. Count elements competing for attention at the same scale. If the count exceeds 2, reduce until one clearly dominates.
 
-> **Viewport-scale typography.** Hero headings are architectural elements, not "big text." Minimum `clamp(2.5rem, 7vw, 8rem)`. For 1-3 word headings: `clamp(4rem, 12vw, 15rem)`. Tight tracking. Compressed line-height.
+> **Viewport-scale typography.** Hero headings are architectural elements, not "big text." Use fluid sizing such as `clamp()` as a starting technique, then tune the lower and upper bounds to the actual copy, script, viewport and composition. Values such as `clamp(2.5rem, 7vw, 8rem)` or `clamp(4rem, 12vw, 15rem)` are examples, not minimums or defaults. Tight tracking and compressed line-height are optional, face- and size-dependent decisions.
 
 > **Extreme whitespace.** The background is not wasted space - it IS the design. Content vertically centered via flex/grid, not pushed to the top with excessive padding.
 
