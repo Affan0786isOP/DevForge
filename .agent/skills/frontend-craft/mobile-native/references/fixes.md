@@ -41,7 +41,7 @@ Set it once, globally. Then make sure every tappable element has its own `:activ
 
 /* Define once and reuse for stable marketing heroes and first screens. */
 :root {
-  --mobile-marketing-hero-min-height: 100vh; /* fallback only when the support matrix requires it */
+  --mobile-marketing-hero-min-height: 100vh; /* fallback for browsers without svh support */
   --mobile-marketing-hero-min-height: 100svh;
 }
 .hero { min-height: var(--mobile-marketing-hero-min-height); }
