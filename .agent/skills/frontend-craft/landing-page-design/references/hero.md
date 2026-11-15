@@ -401,7 +401,7 @@ Every architecture MUST degrade cleanly at widths where its content no longer fi
 | **Inline images** (Architecture E) | Either scale proportionally with text or hide (`hidden md:inline-block`) |
 | **3D perspective cards** (Architecture F) | Remove all `rotateY`/`rotateX` transforms below `md`. Stack vertically or show only the focal card |
 | **Full-bleed images** (Architecture C) | Increase scrim gradient opacity for text readability |
-| **Touch targets** | All CTAs minimum `44px` tap target height |
+| **Touch targets** | CTA hit areas follow the canonical Mobile Native target-size guidance; verify both dimensions |
 | **Horizontal overflow** | Wrap hero in `overflow-x-hidden` to prevent 3D-transformed elements from creating scrollbars |
 
 ---
