@@ -7,7 +7,7 @@
 - Space shows grouping. Space inside a group is smaller than space between groups, so a list reads as one block and sections read as separate ones.
 - Things line up. Icons sit in one column, labels start on one line, numbers align right in one column. Nothing is nudged off the line with a stray translate or odd margin.
 - Padding follows density. Compact panels and sidebars around 16, cards 20 to 24, page edges 24 to 32.
-- For dense desktop or pointer-first navigation, rows around 32 to 36px with 2 to 4px between them can work; on touch interfaces, preserve the Mobile Native target guidance (at least 44×44px hit areas) without relying on a visually oversized row. Icons sit in one column and labels on one line. A section label sits closer to its own items than to the section above it. Measure the sidebar after the pass.
+- For dense desktop or pointer-first navigation, rows around 32 to 36px with 2 to 4px between them can work; on touch interfaces, preserve the target-size guidance in Mobile Native without relying on a visually oversized row. Icons sit in one column and labels on one line. A section label sits closer to its own items than to the section above it. Measure the sidebar after the pass.
 - Remove one-off values only when they disrupt rhythm or lack a defensible reason; do not normalize values solely to match the scale in `tokens.md`.
 
 ## 2. Color
