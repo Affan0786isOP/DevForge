@@ -1,5 +1,7 @@
 # Effects
 
+These are optional visual-processing recipes, not a production motion specification. Render effects statically by default. Any ongoing animation loop, interaction, scheduling, timing or reduced-motion behavior must be designed and implemented through Motion Engineering.
+
 Code treatments that turn an image into something made for this page. They are optional. Use one only when it fits the character in the direction, on the main visual only, and never as decoration on other elements.
 
 ## Glyphs
