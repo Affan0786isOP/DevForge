@@ -80,7 +80,7 @@ button, a, [role="button"], .tappable {
 **Feedback on release instead of press.** Native buttons respond the instant your finger lands. A web button that only changes on `click` responds when your finger *leaves*, which reads as lag even at 0ms. Style `:active`, and if you need JavaScript, listen to `pointerdown`, not `click`:
 
 ```css
-.button {
+.button:active {
   transform: scale(0.97);
   background: var(--gray-4);
 }
