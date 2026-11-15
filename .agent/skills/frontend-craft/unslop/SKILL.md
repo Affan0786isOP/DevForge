@@ -53,7 +53,7 @@ Exact values for every pass live in [references/tokens.md](references/tokens.md)
 
 ## Direction
 
-Before touching anything, write five short lines. Derive them from what the page says the product does and who it is for. Never from what is trending.
+Before touching anything, write five short lines when Unslop is the primary skill. When paired with Visual Redesign or another primary design skill, reuse that skill's approved direction and do not create a second plan. Derive the direction from what the page says the product does and who it is for, never from what is trending.
 
 - **Product.** What it does and for whom, in one plain sentence.
 - **Character.** Two or three concrete words, like `calm, exact, a little warm` or `fast, technical, playful`. Words like clean, modern, sleek, minimal and premium are not allowed, because they describe every template.
@@ -70,17 +70,9 @@ If the product already has a real brand, like a logo file, a color or a typeface
 Follow the 9-layer redline pass across the screen as an audit order, not permission to change product behavior or add motion. Load references on demand based on the current task:
 
 1. **9-Layer Redline Pass (Steps 1–9)**
-   - Detailed specifications for:
-     - 1. Spacing (4/8/12/16/24/32/48/64, card paddings, table cells)
-     - 2. Color (tinted neutrals, background layering, borders, single accent)
-     - 3. Icons (stroke weights, sizing, muted tones)
-     - 4. Copy (strip hyping AI adjectives, direct lowercase verbs)
-     - 5. Type (2 fonts max, tracking, line heights)
-     - 6. Layout (align edges, asymmetric hierarchy)
-     - 7. Details (clean borders, subtle shadows, focus rings)
-     - 8. Visuals (hero element, prompt formulas for Midjourney/Recraft/DALL-E)
-     - 9. Motion (springs, duration limits)
-   - **Reference File:** Read [steps.md](references/steps.md).
+   - Use the ordered procedure in [steps.md](references/steps.md) for spacing, color, icons, copy, type, layout, details, visuals and motion review.
+   - Use [tokens.md](references/tokens.md) as the single source for starting values; do not copy a second spacing scale or typography prescription into this guide.
+   - The motion pass is diagnostic only. Route production motion design, implementation, timing and library selection through Motion Engineering.
 
 2. **Tokens, Slop Signs & Effects Reference Library**
    - **Tokens:** CSS variables & Tailwind config values for dark/light themes: [tokens.md](references/tokens.md)
