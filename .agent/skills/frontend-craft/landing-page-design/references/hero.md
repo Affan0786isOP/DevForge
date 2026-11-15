@@ -561,7 +561,7 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 |---|---|
 | Layout adapts cleanly at constrained widths; 768px is a test point, not a fixed breakpoint | |
 | No horizontal overflow | |
-| Touch targets minimum 44px | |
+| Interactive targets meet the shared mobile target guidance in the Mobile Collapse table above | |
 | Heading remains readable at the actual mobile viewport and for the chosen script; no fixed minimum overrides fit or composition | |
 | Text is readable over images (scrim opacity increased if needed) | |
 
