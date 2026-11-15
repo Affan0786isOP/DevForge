@@ -65,7 +65,7 @@ Master dark mode UI design with atmospheric theming, WCAG accessibility, and cro
 | Disabled elements | None required | 2.5:1 | UX consideration |
 | Decorative | None required | - | Pure aesthetic elements |
 
-**Dark Mode Gotcha:** High contrast (21:1 pure white on black) causes more eye strain than moderate contrast (15:1). Target **12:1 to 16:1** for primary text.
+**Dark Mode Gotcha:** Very high contrast can feel harsh in some contexts. A primary-text ratio around **12:1 to 16:1** is an optional comfort target for this example, not a WCAG requirement or universal ceiling; meet the applicable contrast minimum and preserve user choice.
 
 ---
 
