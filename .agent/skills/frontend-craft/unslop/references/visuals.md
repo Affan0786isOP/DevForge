@@ -16,7 +16,7 @@ These examples only show the shape of a good sentence. Do not reuse them, derive
 - A logistics API → one container ship seen from straight above on a calm grey sea
 - A language learning app → a stack of handwritten flashcards on a café table in afternoon sun
 
-Avoid the AI defaults, unless the product is literally about them. No glossy blobs, orbs, nebulas, chrome liquid, floating cubes, neon circuits, holograms, glowing brains, robots, rockets or crystal shapes.
+Avoid generic AI-default imagery unless the product is literally about it: glossy blobs, orbs, nebulas, chrome liquid, floating cubes, neon circuits, holograms, glowing brains, robots and rockets. Crystal or geometric forms are not banned when they are a deliberate, subject-specific material or metaphor rather than floating filler.
 
 ## Styles that work
 
@@ -75,7 +75,7 @@ Build the prompt from these parts, in this order:
 
 - Export as WebP or AVIF at twice the display size, with a real `alt` that says what is shown.
 - Match the image edges to the page background. If they do not match, fade them with a mask, like `mask-image: radial-gradient(closest-side, #000 70%, transparent)`, or a gradient overlay in the page color. A hard rectangle on a page of a different color is a sign of slop.
-- Keep it static or give it one slow, subtle motion that fits the subject. No parallax.
+- Keep it static by default. If motion genuinely improves the subject, describe the intent and route implementation through Motion Engineering; do not add parallax as decoration.
 - A treatment in code, like a duotone into the page palette, can make a generated image feel native. Use one only when it fits the character, and never as new decoration.
 - Load the hero image with high priority and give it fixed dimensions so the layout does not jump.
 
