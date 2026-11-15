@@ -507,7 +507,7 @@ Single-column accordion with smooth expand/collapse. Questions are left-aligned,
 .faq-answer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
 }
 .faq-answer[data-open="true"] {
   grid-template-rows: 1fr;
@@ -579,9 +579,9 @@ A single row: logo on the left, essential links in the center, social icons on t
 [footer: border-t border-white/10, py-8 lg:py-12, px-6]
   [inner: max-w-7xl mx-auto, flex flex-col lg:flex-row items-center justify-between gap-6]
     [logo: h-6 or text-lg font-semibold]
-    [links: flex gap-6, text-sm, muted, hover:text-white transition]
+    [links: flex gap-6, text-sm, muted; optional hover color feedback is capability-gated]
     [right: flex items-center gap-4]
-      [social icons: w-5 h-5 each, muted, hover:text-white]
+      [social icons: w-5 h-5 each, muted; optional hover color feedback is capability-gated]
   [copyright: text-center lg:text-left, text-xs, muted, mt-8 lg:mt-0]
 ```
 
@@ -601,7 +601,7 @@ Multi-column grid with link categories. Logo + tagline on the far left, 3-4 link
       [tagline: text-sm muted, mt-3, max-w-xs]
     [link col: space-y-3]
       [column heading: text-sm font-semibold, mb-4]
-      [link: text-sm muted hover:text-white]
+      [link: text-sm muted; optional hover color feedback is capability-gated]
       ...
     [link col] [link col]
     [newsletter col: lg:col-span-1]
