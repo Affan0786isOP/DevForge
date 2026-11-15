@@ -89,7 +89,7 @@ button, a, [role="button"], .tappable {
 }
 ```
 
-Keep press feedback at 100–160ms and `ease-out`. If the codebase has an established Motion Engineering token system, reuse it; otherwise follow the project's existing transition tokens rather than creating a competing curve.
+Make the pressed state visible immediately on pointer-down. This reference defines the state, not its animation: if a transition is desired, Motion Engineering owns timing/easing and should reuse the project's established motion system.
 
 ### 6. Pull-to-refresh hijacks scroll
 
