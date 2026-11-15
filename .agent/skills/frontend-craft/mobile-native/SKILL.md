@@ -62,8 +62,8 @@ When starting a mobile-facing web app, use this as a baseline and apply each dec
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" <!-- example only; replace with the product’s light browser-chrome surface --> />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" <!-- example only; replace with the product’s dark browser-chrome surface --> />
 ```
 
 ```css
