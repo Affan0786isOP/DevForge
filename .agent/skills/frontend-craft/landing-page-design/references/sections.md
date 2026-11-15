@@ -637,12 +637,12 @@ One massive number or statement centered in a generous vertical space. Nothing e
 
 #### Break Architecture C: The Horizontal Marquee
 
-Use a continuously scrolling strip only when movement communicates a live or time-based sequence, or when the content genuinely benefits from ticker behavior. Do not use it as decorative filler or for ordinary static logos and tags; a static strip is the better default. The animation below illustrates the intended behavior only; route production implementation, timing and reduced-motion handling through Motion Engineering.
+Use a continuously scrolling strip only when movement communicates a live or time-based sequence, or when the content genuinely benefits from ticker behavior. Do not use it as decorative filler or for ordinary static logos and tags; a static strip is the better default. The structure below is static only. If a continuous loop is justified, route implementation, pause behavior and reduced-motion handling through Motion Engineering.
 
 ```
 [section: py-6, overflow-hidden, border-y border-white/5]
   [ticker track: flex gap-8; Motion Engineering supplies any approved loop]
-    [items repeated 2x for seamless loop]
+    [items in their natural reading order; duplicate only if Motion Engineering needs it for a verified seamless loop]
 ```
 
 ```css
