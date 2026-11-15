@@ -661,17 +661,8 @@ The ocean and sky share a visual language:
   height: 100%;
   background-image: var(--cloud-pattern);
   opacity: var(--cloud-opacity, 0.5);
-  animation: drift var(--cloud-speed, 60s) linear infinite;
 }
 
-@keyframes drift {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-```
-
-### Time-Based Theme Switching
 
 ```typescript
 type Atmosphere = 'dawn' | 'day' | 'golden' | 'twilight' | 'night' | 'storm';
