@@ -646,21 +646,15 @@ Use a continuously scrolling strip only when movement communicates a live or tim
 ```
 
 ```css
-/* BLUEPRINT: CSS marquee
-   WHY: Translating the full width then resetting creates a seamless loop.
-   Duplicating the content ensures no gaps during the loop.
-   Use only for meaningful ticker content; do not animate static logos or tags as ambient decoration. */
-@keyframes marquee-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
+/* Static ticker presentation only. If continuous movement is justified,
+   Motion Engineering owns the loop, pause behavior and reduced-motion fallback. */
 .marquee-track {
-  animation: marquee-scroll 30s linear infinite;
+  display: flex;
+  gap: 2rem;
   width: max-content;
 }
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
+```
+
 ```
 
 ---
