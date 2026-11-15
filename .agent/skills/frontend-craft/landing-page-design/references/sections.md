@@ -272,7 +272,7 @@ A single horizontal row of verified client logos, muted to grayscale, on a sligh
 
 *Best for: service businesses, agencies, consumer products - where human voice sells*
 
-Use 2-3 large testimonial cards in an asymmetric layout only when verified testimonials exist. One testimonial may be featured. Use the real name, title and approved portrait only when supplied or verifiable; never fabricate a person, quote, customer relationship or endorsement. For prototypes, label illustrative examples as sample content.
+Use 2-3 large testimonial cards in an asymmetric layout only when verified testimonials exist and one quote has a clear reason to lead (relevance, specificity or evidence). If the quotes are equally important, choose a balanced layout instead. Use the real name, title and approved portrait only when supplied or verifiable; never fabricate a person, quote, customer relationship or endorsement. For prototypes, label illustrative examples as sample content.
 
 ```
 [section container: py-24 lg:py-32, max-w-7xl mx-auto px-6]
@@ -291,7 +291,7 @@ Use 2-3 large testimonial cards in an asymmetric layout only when verified testi
       [author row]
 ```
 
-⚠ **Drift Warning:** Testimonial cards that all look identical with the same padding, same text size, and centered alignment are the #1 AI slop pattern for proof sections. ONE card must be visually dominant. Vary sizes. Consider pulling a single powerful sentence as a large display quote above the grid.
+⚠ **Drift Warning:** This cascade is intentionally asymmetric: one quote must be visually dominant. If no quote deserves that emphasis, do not force a cascade—use a balanced layout for parallel testimonials. Avoid identical centered cards when they obscure meaningful differences; do not invent differences just to vary sizes.
 
 ---
 
