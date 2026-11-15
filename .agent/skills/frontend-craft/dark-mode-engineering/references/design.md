@@ -310,6 +310,8 @@ Instead of shadows, use **lighter surface colors** for elevated elements:
 
 ### Theme Switching with JavaScript
 
+This is a standalone fallback example for projects without an existing theme provider or initializer. Do not copy its `localStorage` key or event listener into an app that already owns theme persistence; integrate with that source of truth instead.
+
 ```typescript
 // Theme manager with persistence
 type Theme = 'light' | 'dark' | 'system';
