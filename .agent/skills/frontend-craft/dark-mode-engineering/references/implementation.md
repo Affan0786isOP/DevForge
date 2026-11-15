@@ -76,11 +76,7 @@ When building cross-platform or dual-surface applications (such as a desktop web
 ### Bug 3: Animation Libraries Overriding Theme Colors
 - **Symptom:** Animated elements (e.g. Framer Motion, GSAP, React Spring) revert to light-mode colors during or after animation.
 - **Root Cause:** Inline animation values like `animate={{ color: '#090D1A' }}` create direct inline CSS styles that take precedence over stylesheet dark classes.
-- **Fix:** Use `currentColor` or CSS custom properties in animation targets:
-  ```tsx
-  // ✅ FIXED — respects CSS dark-mode rules
-  animate={{ color: isUpdated ? ['currentColor', 'var(--accent)', 'currentColor'] : 'currentColor' }}
-  ```
+- **Fix:** Keep animated color values theme-aware: prefer `currentColor` or semantic CSS custom properties such as `var(--accent)` rather than hard-coded RGB/HEX values. This reference diagnoses the theme-token issue; route animation API changes and implementation through Motion Engineering.
 
 ### Bug 4: Modals & Portals Rendering in Default Light Surface
 - **Symptom:** Modal dialogues, popovers, or tooltips rendered in a portal container appear bright white in dark mode.
