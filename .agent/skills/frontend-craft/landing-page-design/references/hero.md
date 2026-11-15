@@ -205,7 +205,7 @@ Multiple visual elements (cards, images, UI mockups) are arranged at different d
 }
 .depth-card {
   transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  /* If this depth composition is animated, route timing and implementation through Motion Engineering. */
   backface-visibility: hidden;
 }
 ```
@@ -458,12 +458,12 @@ const itemVariants = {
 
 ### → Mobile Collapse
 
-Every architecture MUST degrade cleanly below `768px`.
+Every architecture MUST degrade cleanly at widths where its content no longer fits. Use `768px` as a useful test point, not a universal breakpoint.
 
 | Element | Mobile behavior |
 |---|---|
 | **Heading** | Use fluid sizing such as `clamp()` and test the actual copy, script and viewport; `2rem` is a starting reference, not a hard minimum |
-| **Layout** | All multi-column splits collapse to `flex-col` or `grid-cols-1` |
+| **Layout** | Multi-column splits adapt or collapse when their minimum readable width is reached; a single-column stack is one option |
 | **Inline images** (Architecture E) | Either scale proportionally with text or hide (`hidden md:inline-block`) |
 | **3D perspective cards** (Architecture F) | Remove all `rotateY`/`rotateX` transforms below `md`. Stack vertically or show only the focal card |
 | **Full-bleed images** (Architecture C) | Increase scrim gradient opacity for text readability |
@@ -559,7 +559,7 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 
 | Check | PASS/FAIL |
 |---|---|
-| Layout collapses cleanly below 768px | |
+| Layout adapts cleanly at constrained widths; 768px is a test point, not a fixed breakpoint | |
 | No horizontal overflow | |
 | Touch targets minimum 44px | |
 | Heading remains readable at the actual mobile viewport and for the chosen script; no fixed minimum overrides fit or composition | |
