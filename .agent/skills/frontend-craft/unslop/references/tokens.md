@@ -10,7 +10,7 @@ Starting values for each pass. When the project already has a good system, keep 
 - Between related items, like rows in a list: 2 to 8
 - Between groups, like a label and its list or two cards: 12 to 24
 - Between sections: 32 to 64, landing sections 80 to 128
-- Row heights: 32 compact, 36 default, 40 to 44 touch
+- Row heights: 32 compact and 36 default for pointer-first interfaces; touch targets should provide at least 44×44px hit areas (the visual row may remain compact only if its hit area is expanded)
 - Hero: 96 to 128 from the navigation to the headline on desktop, 48 to 64 on mobile
 
 ## App layout
