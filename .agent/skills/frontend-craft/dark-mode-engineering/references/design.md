@@ -642,7 +642,7 @@ The ocean and sky share a visual language:
   box-shadow: none; /* Surface tint and border define elevation; do not use glow as a card shadow. */
 }
 
-/* Optional environmental motion: use only when depicting real weather/live information, not as ambient decoration. Keep the static layer meaningful when motion is off. */
+/* Static environmental layer by default. If the product needs weather/live-data motion, hand the motion intent to Motion Engineering; do not implement the animation in this theme reference. */
 .wave-layer {
   position: absolute;
   bottom: 0;
@@ -673,7 +673,7 @@ The ocean and sky share a visual language:
   }
 }
 
-/* Optional cloud drift: use only when it communicates real environmental movement; otherwise keep the layer static. */
+/* Static cloud pattern by default. Delegate any requested drift to Motion Engineering. */
 .cloud-layer {
   position: absolute;
   width: 100%;
@@ -688,10 +688,6 @@ The ocean and sky share a visual language:
   to { transform: translateX(-50%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wave-layer,
-  .cloud-layer { animation: none; }
-}
 ```
 
 ### Time-Based Theme Switching
