@@ -733,7 +733,7 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 | Section spacing is adjusted for mobile density and hierarchy rather than scaled by a fixed ratio | |
 | No horizontal overflow on any section | |
 | Images scale or hide appropriately | |
-| Touch targets minimum 44px | |
+| Interactive targets meet the shared target guidance in [hero.md](hero.md) | |
 
 ---
 
