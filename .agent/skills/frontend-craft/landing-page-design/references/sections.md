@@ -318,7 +318,7 @@ Use 2-3 large testimonial cards in an asymmetric layout only when verified testi
 
 ```css
 /* BLUEPRINT: Metric counter
-   WHY: Tabular figures prevent layout shift during count-up animations.
+   WHY: Tabular figures keep changing values aligned; only use a count-up animation when it communicates a meaningful update, and route its implementation through Motion Engineering.
    The numbers should feel monumental - they are social proof encoded 
    as typography. */
 .metric-number {
@@ -484,7 +484,7 @@ Kills remaining objections. The last defense before the final CTA.
 
 *Best for: 5-8 common questions*
 
-Single-column accordion with smooth expand/collapse. Questions are left-aligned, answers expand below with gentle height animation. A subtle rotation on the chevron/plus icon.
+Single-column accordion. Questions are left-aligned; answers expand in the document flow when opened. The chevron or plus icon clearly communicates the open/closed state. Animation is optional and, when requested, is implemented through Motion Engineering.
 
 ```
 [section: py-24 lg:py-32, max-w-3xl mx-auto px-6]
