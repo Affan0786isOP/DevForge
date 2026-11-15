@@ -111,17 +111,8 @@ lucide, 16 or 18px, stroke 1.5, color of the muted or secondary text role, 8 to 
 
 ## Motion
 
-Choose one primary easing curve for ordinary timed transitions and use it consistently. A gesture-driven interaction may use an interruptible spring when velocity and momentum matter; that is a deliberate motion model, not a competing default. The value below is an example only.
+Motion values and implementation conventions are owned by Motion Engineering. Reuse the project's existing motion tokens; do not copy a timing table or introduce a second easing system from this visual token reference.
 
-| Use | Duration |
-| --- | --- |
-| Hover, press, toggles | 120 to 180ms |
-| Menus, popovers, tooltips | 160 to 220ms |
-| Entrances, sheets, layout changes | 300 to 500ms |
-| Stagger between items | 40 to 60ms, at most six items |
-
-- Rise distance on enter: 6 to 12px when an entrance has a clear purpose. Press scale: use only when it communicates a real pressed state and remains comfortable on touch devices.
-- Transition color, background, border, opacity and transform only.
 
 ---
 
