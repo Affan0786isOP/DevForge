@@ -4,10 +4,10 @@ Go through every group and note each sign you find with where it lives. Each lin
 
 ## Surfaces and color
 
-- Purple to blue or violet to pink gradients on backgrounds, cards, buttons or the active nav item → one neutral surface, accent only where it means something
-- Gradient text in headings, numbers or the logo → solid primary text color
+- Generic purple-to-blue or violet-to-pink gradients on backgrounds, cards, buttons or active navigation → use neutral surfaces and a purposeful accent; retain a gradient when it is an approved, subject-specific brand treatment.
+- Gradient text in headings, numbers or the logo → prefer solid text when the gradient is decorative or hurts legibility; retain a deliberate brand treatment when contrast remains clear.
 - Decorative colored glows, like `shadow-[0_0_20px_rgba(139,92,246,0.5)]`, `drop-shadow` on emoji or glowing pills → remove; use surface steps and hairlines for depth. Keep a glow only when the element is genuinely emitting light and the effect communicates that.
-- Radial color washes or blurred blobs behind content → remove
+- Radial color washes or blurred blobs behind content → remove generic atmosphere; retain a subject-specific environmental layer only when it depicts the product world and does not obscure content.
 - Neon or high contrast colored borders → hairline at 6 to 10% opacity
 - Many near identical tints of the same hue for text, like five lavenders → three text roles from one neutral ramp
 - Every element highlighted, so nothing stands out → one accent used once or twice per screen
@@ -15,7 +15,7 @@ Go through every group and note each sign you find with where it lives. Each lin
 
 ## Type
 
-- Headings at weight 800 or 900 → 400 to 500 and size for hierarchy
+- Headings at weight 800 or 900 → check whether the weight is generic emphasis; use a lighter display weight unless the typeface, brand or reference calls for heavier.
 - Unmotivated repeated uppercase labels with wide tracking, like `NAVIGATION` or `PAID THIS MONTH` → sentence case at normal or slightly open tracking; keep uppercase when the brand or content gives it a real role
 - Too many sizes and weights on one screen → a few sizes from the scale, weights 400 and 500
 - Numbers in mixed formats, like `$48,210` next to `$124,860.40`, or `07` → one format, tabular figures
@@ -40,11 +40,11 @@ Go through every group and note each sign you find with where it lives. Each lin
 
 ## Copy
 
-- Greeting headlines, like `Welcome back, Damir! 👋` → the page or period as the title
+- Greeting headlines, like `Welcome back, Damir! 👋` → prefer the page or period as the title unless a personal greeting is meaningful to the product and its voice.
 - Repeated or hype-driven exclamation marks, especially `!!` → check whether a plain statement better fits the product voice
 - Changes without a reference, like `+12%!!` or `3 less!!` → `+12% vs last month`, `3 fewer vs last month`
 - Wordy placeholders, like `Search anything...` → `Search`
-- Hype words, like supercharge, seamless, unlock, magic, revolutionize → what the thing actually does
+- Hype words, like supercharge, seamless, unlock, magic, revolutionize → replace generic hype with what the thing actually does; retain a term when it is accurate, product-specific and part of the approved voice.
 - Inconsistent terminal punctuation on short labels and buttons → apply the component's established content and localization convention consistently
 - Fake looking data, like `$123,456` or `[X]` → plausible numbers
 
@@ -53,10 +53,10 @@ Go through every group and note each sign you find with where it lives. Each lin
 - Glowing pills for counts, plans, shortcuts or status → quiet mono text or a keycap
 - `PRO`, `New ✨`, `Beta 🚀` badges everywhere → remove or one quiet text badge
 - Every element a full pill, from search to buttons to cards → radius by size, nested radius math
-- Charts with rainbow bars, glowing bars, pill shaped bars or uppercase day labels → one or two series, muted grid and mono labels, one highlight color
+- Charts with rainbow bars, glowing bars, pill-shaped bars or uppercase day labels → use a muted grid, clear labels and one leading highlight; add distinct accessible series colors when the data genuinely requires them.
 - Every chart or stack in several shades of the accent, so nothing leads → neutral steps with the accent only on the one thing that matters
 - Sparklines, tallies or mini bars added to every stat card → the number, its label and its change
-- Equal cards side by side, each with the same chart or layout → one main chart, compact stats, varied widths
+- Equal cards side by side, each with the same chart or layout → inspect whether they create a generic dashboard template; keep equal dimensions for genuinely parallel comparisons, or establish a clear primary chart and supporting data when hierarchy calls for it.
 - Logo as a gradient tile with a sparkle and a gradient wordmark → product name as text plus a simple flat mark
 - Logo mark as a glossy orb, a gradient ball or a glowing dot → a flat glyph in one solid color, or the wordmark alone
 
@@ -66,7 +66,7 @@ Go through every group and note each sign you find with where it lives. Each lin
 - A headline that could fit any product, like `Supercharge your workflow with AI` → say what the product does for whom
 - Gradient or shimmer on the headline → solid text
 - Floating blobs, orbs, grids and glowing lines behind the hero → plain background or one real product visual
-- Everything stacked and centered, headline, text, buttons and a picture below → an asymmetric split or text over a large product view, see the Layout pass
+- Everything stacked and centered, headline, text, buttons and a picture below → compare it with an asymmetric split or product-led composition; keep a centered stack when the headline, content length and reference make it the clearest choice., see the Layout pass
 - Three or more buttons, or chips and avatars stacked under the buttons → one primary and at most one secondary action
 - `Trusted by 10,000+ teams`, `Loved by 10,000+`, rows of avatar dots or five stars without a source → ask if it is real, then make it quiet and specific or remove it
 - Parallax and elements floating on scroll → static layout, motion only with a purpose
@@ -78,14 +78,14 @@ Go through every group and note each sign you find with where it lives. Each lin
 - Stock robots, glowing brains, circuit lines or holograms for anything AI → remove, or show what the AI actually produces
 - Text, fake buttons or a fake logo baked into an image → real text in the page, a clean image without text
 - An image that does not blend into the page, with a hard edge and a different black → background matched to the page and a soft mask at the edges
-- A visual on every section → one visual where it helps, usually only the hero
+- A decorative visual on every section → remove repetition that adds no information. Landing-page feature sections and case studies may each need a distinct, truthful product visual when it helps explain the content.
 
 ## Motion
 
 - `animate-pulse`, `animate-ping` or breathing glows on things that are not live → static
 - `transition-all` and `hover:scale` on cards and buttons → color or surface step on hover, a tiny scale down on press
 - Bouncy springs and overshoot on simple UI → one ease-out curve
-- Everything flying in on load from different directions → one short fade and rise with a small stagger
+- Everything flying in on load from different directions → remove the decorative scatter. Keep the page static unless an entrance has a clear purpose; if one is needed, describe a single coherent sequence for Motion Engineering.
 - Parallax, floating loops and elements that move on scroll → static layout
 - Animating width, height, top or left → flag for Motion Engineering review; prefer transform/opacity for continuous movement, and use a layout-aware technique only when the interaction requires it and performance is verified
 
