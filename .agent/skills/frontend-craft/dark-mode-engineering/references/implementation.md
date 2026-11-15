@@ -7,6 +7,8 @@ description: Universal guide and bug registry for implementing, auditing, and fi
 
 ## Overview
 
+Choose the strategy that matches the existing project architecture. The code blocks below are alternative patterns, not instructions to introduce both into one component. Prefer an existing theme provider, initializer and persistence key over creating parallel infrastructure.
+
 When building cross-platform or dual-surface applications (such as a desktop web app and a mobile PWA, or a hybrid React + React Native / CSS token architecture), dark mode often spans two distinct styling paradigms:
 
 1. **Utility-Class Strategy (e.g., Tailwind CSS `dark:` classes):** Direct utility classes toggled via an ancestor `.dark` class or media query.
