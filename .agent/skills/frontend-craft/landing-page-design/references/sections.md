@@ -105,15 +105,15 @@ HERO (handled by `references/hero.md`)
 
 ### → Visual Rhythm Rules
 
-These prevent the "wall of same" problem where every section looks identical:
+Use these as **diagnostic prompts, not mandatory quotas**. The content, evidence, brand and page length determine the rhythm. Avoid accidental repetition, but retain repetition when it communicates grouping, continuity or comparison.
 
-| Rule | Why |
+| Consider | Design question |
 |---|---|
-| **Alternate layout direction** | If Section A has content-left / visual-right, Section B must NOT repeat this. Alternate, center, or use full-width |
-| **Alternate background tone every 2-3 sections** | Dark → slightly lighter dark → dark. Or light → very subtle tint → light. Never 5+ sections on identical backgrounds |
-| **One "visual break" section per page** | A full-bleed image, a single giant stat, or a horizontal scroll strip. Breaks the grid pattern |
-| **Typography scale shifts** | Feature headings might be `text-4xl`. The next section heading drops to `text-2xl` with a different weight. Then the CTA banner goes back to `text-5xl`. Monotone scale = monotone page |
-| **Max 2 grid-based sections in a row** | If you used a 3-column grid for features, the next section CANNOT be another 3-column grid. Use asymmetric split, full-width, or centered single-column |
+| **Layout direction** | Would an alternate, centered or full-width composition improve hierarchy, or would repeating the pattern make related content easier to compare? |
+| **Background tone** | Does a tonal change clarify a new chapter or improve contrast? Continuous surfaces are valid when sections belong together. |
+| **Visual break** | Would a full-bleed image, a meaningful statistic or a horizontal sequence improve pacing? It is optional, especially on short or information-dense pages. |
+| **Typography scale** | Does scale variation communicate hierarchy? Repeating a heading role is valid when the sections have equal importance. |
+| **Grid repetition** | Does a repeated grid create monotony, or is it the clearest way to compare related items? Change it only when the content benefits. |
 
 ### ✓ Quality Gate: Sequence
 
