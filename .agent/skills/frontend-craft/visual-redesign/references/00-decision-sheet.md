@@ -82,9 +82,7 @@ Write the actual numbers. See `03-space-surface.md` for scale construction.
   consistency against *that* number rather than against any canon — published rulesets disagree
   wildly here (0, 8–12, 12–16, and 32px are all prescribed by someone), which tells you there is
   no derivation behind any of them.
-- **One elevation policy.** Either separate surfaces by tonal step *or* by shadow. Committing to
-  both on the same element is a named defect and is physically contradictory: a hairline says flat,
-  a wide blur says floating.
+- **One primary elevation policy.** Prefer tonal separation or shadow as the main system for a surface. A border and shadow may coexist when each has a distinct, visible job (for example, edge definition plus separation from a busy background); do not pair them by habit or use a wide diffuse shadow to contradict a deliberately flat surface.
 
 ## MOTION
 
