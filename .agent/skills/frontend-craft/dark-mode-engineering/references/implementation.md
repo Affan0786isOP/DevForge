@@ -71,7 +71,7 @@ When building cross-platform or dual-surface applications (such as a desktop web
 ### Bug 2: Hardcoded SVG Stroke & Fill Colors
 - **Symptom:** Vector graphics, icons, or decorative wave crests display harsh light-colored borders in dark mode.
 - **Root Cause:** SVG inline attributes like `stroke="#FFFFFF"`, `fill="#000"`, or `<stop stop-color="...">` bypass CSS inheritance.
-- **Fix:** Bind SVG color attributes to reactive theme hooks (e.g. `stroke={isDark ? '#22C7D6' : '#E0F2FE'}`) or use CSS `currentColor` / CSS variables inside `svg` paths.
+- **Fix:** Keep SVG colors in the component's chosen theme strategy. With semantic tokens, use `currentColor` or CSS custom properties inside SVG paths. If the project already uses a theme hook for SVG attributes, preserve that established pattern; do not introduce a second theme mechanism or hard-coded colors into a token-driven component.
 
 ### Bug 3: Animation Libraries Overriding Theme Colors
 - **Symptom:** Animated elements (e.g. Framer Motion, GSAP, React Spring) revert to light-mode colors during or after animation.
