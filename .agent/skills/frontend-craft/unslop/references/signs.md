@@ -10,7 +10,7 @@ Go through every group and note each sign you find with where it lives. Each lin
 - Radial color washes or blurred blobs behind content → remove generic atmosphere; retain a subject-specific environmental layer only when it depicts the product world and does not obscure content.
 - Neon or high contrast colored borders → hairline at 6 to 10% opacity
 - Many near identical tints of the same hue for text, like five lavenders → three text roles from one neutral ramp
-- Every element highlighted, so nothing stands out → one accent used once or twice per screen
+- Every element highlighted, so nothing stands out → establish one leading accent; add other hues only when they carry distinct meaning, such as data series or status
 - Glass cards with a white inner highlight and a colored shadow → plain raised surface with a hairline
 
 ## Type
@@ -33,7 +33,7 @@ Go through every group and note each sign you find with where it lives. Each lin
 ## Spacing
 
 - Unexplained one-off values, like `mt-[13px]`, `ml-[7px]`, `h-[31px]` → check whether a coherent scale or existing token would better express the intended rhythm; keep deliberate exceptions
-- Rows in one list with different heights or gaps → one height, one gap
+- Rows in one list with unexplained different heights or gaps → consistent sizing, unless content, state or touch-target requirements justify a difference
 - Groups that sit closer to their neighbours than to their own items → smaller gaps inside groups, bigger between them
 - Uneven padding inside sibling cards → one padding
 - Big empty gaps above a section and cramped space below it → balanced rhythm
@@ -57,16 +57,16 @@ Go through every group and note each sign you find with where it lives. Each lin
 - Every chart or stack in several shades of the accent, so nothing leads → neutral steps with the accent only on the one thing that matters
 - Sparklines, tallies or mini bars added to every stat card → the number, its label and its change
 - Equal cards side by side, each with the same chart or layout → inspect whether they create a generic dashboard template; keep equal dimensions for genuinely parallel comparisons, or establish a clear primary chart and supporting data when hierarchy calls for it.
-- Logo as a gradient tile with a sparkle and a gradient wordmark → product name as text plus a simple flat mark
+- Logo as a generic gradient tile with a sparkle and a gradient wordmark → prefer the product name plus a simple mark; retain a distinct approved brand mark
 - Logo mark as a glossy orb, a gradient ball or a glowing dot → a flat glyph in one solid color, or the wordmark alone
 
 ## Landing pages and heroes
 
 - A pill badge above the headline, like `✨ Introducing X 2.0` → remove, or a quiet text link if it is real news
 - A headline that could fit any product, like `Supercharge your workflow with AI` → say what the product does for whom
-- Gradient or shimmer on the headline → solid text
+- Gradient or shimmer on the headline → prefer solid text when decorative or hard to read; retain a deliberate, legible brand treatment
 - Floating blobs, orbs, grids and glowing lines behind the hero → plain background or one real product visual
-- Everything stacked and centered, headline, text, buttons and a picture below → compare it with an asymmetric split or product-led composition; keep a centered stack when the headline, content length and reference make it the clearest choice., see the Layout pass
+- Everything stacked and centered, headline, text, buttons and a picture below → compare it with an asymmetric split or product-led composition; keep a centered stack when the headline, content length and reference make it the clearest choice. See the Layout pass.
 - Three or more buttons, or chips and avatars stacked under the buttons → one primary and at most one secondary action
 - `Trusted by 10,000+ teams`, `Loved by 10,000+`, rows of avatar dots or five stars without a source → ask if it is real, then make it quiet and specific or remove it
 - Parallax and elements floating on scroll → static layout, motion only with a purpose
