@@ -104,7 +104,6 @@
 
 - Remove motion that loops for no reason, like `animate-pulse` or `animate-ping` on things that are not live, shimmer on headings, breathing glows, floating elements and parallax.
 - Remove `transition-all`, bouncy springs, `hover:scale` on cards and anything that moves more than a few pixels on hover.
-- Keep motion only when it explains a state or spatial change. Color feedback, a subtle press response, a short menu entrance or a number tween are possible patterns, not defaults; use the project's established behavior and route implementation details through Motion Engineering.
-- For short state feedback, transition color, background, border, opacity and transform explicitly rather than using a catch-all. For continuous or spatial animation, prefer transform and opacity. Avoid animating layout-driving properties such as width, height, top, left and margins, or large blurs, because they can stutter on weaker devices.
-- Check whether remaining motion has a consistent, purposeful feel. Reuse the project's established motion tokens; do not invent durations or easing values in this pass.
-- At most one entrance on load, a short fade and rise for the main content with a small stagger. Not every card flying in from a different side.
+- Keep motion only when it explains a state or spatial change. Treat examples such as press feedback, menu entrances and number changes as patterns to evaluate, not defaults.
+- This pass is diagnostic only: flag unmotivated loops, blanket entrances, `transition: all`, hover-only feedback and layout-driven animation. Do not prescribe transition properties, timing values, easing curves or animation code; route approved motion intent and implementation through Motion Engineering.
+- Keep content visible by default. JavaScript may enhance an entrance, but must not be required for the content to appear.
