@@ -51,10 +51,10 @@ When a generated asset is explicitly in scope, a single object can be more usefu
 
 ## Generate it
 
-Look for an image generation tool among the tools you have, for example an MCP server for fal, Replicate, OpenAI images, Higgsfield or a design tool. If there is one:
+Use an image-generation tool only when the user explicitly requests a generated asset or the approved design direction already includes one. Do not invent an image as a prerequisite for a UI task; use a truthful product preview or code-built visual when no asset was requested.
 
-- Show the user the prompt, the model and the size, and ask before running, since generation can cost money.
-- Run once. Judge the result against the one sentence and the palette before trying again, and change the prompt rather than rerolling the same one.
+- If a connected external service incurs a charge, disclose the cost and obtain the required approval before using it. For built-in tools, follow that tool's own interaction and authorization rules; do not add an unnecessary confirmation step.
+- Use sensible model and size defaults unless the user specified them. Judge the result against the approved subject and palette before another attempt; change the prompt rather than rerolling the same one.
 - Save the result into the project's assets, not a temporary URL.
 
 If the user has explicitly requested a generated scene or object and no suitable image tool is available, explain the limitation and offer a connection. If they decline, leave a clearly documented asset slot and provide the prompt separately; do not put placeholder text or a fake image on the page. If no generated asset was requested, continue with a truthful code-built preview instead.
