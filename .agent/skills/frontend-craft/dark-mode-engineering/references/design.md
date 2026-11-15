@@ -632,7 +632,7 @@ The ocean and sky share a visual language:
   --glass-bg: rgba(255, 255, 255, 0.7);
   --glass-border: rgba(0, 0, 0, 0.1);
   /* Only when floating over a busy image: border defines the translucent edge; shadow separates it from the background. Otherwise choose one elevation method. */
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 :root.theme-dark .glass-card,
