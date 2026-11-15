@@ -253,10 +253,7 @@ A single horizontal row of client logos, muted to grayscale, on a slightly diffe
 
 ```css
 /* BLUEPRINT: Logo strip
-   WHY: Grayscale + low opacity prevents logos from competing with 
-   the page's own brand colors. Hover reveals the real logo color, 
-   adding a subtle interactive layer. The strip sits in a band 
-   (border-y) to visually separate it without heavy background changes. */
+   WHY: Grayscale + low opacity prevents logos from competing with the page's own brand colors. Fine-pointer hover raises opacity only; it does not reveal full-color logos. The strip sits in a band (border-y) to visually separate it without heavy background changes. */
 .logo-strip img {
   height: 2rem;
   filter: grayscale(100%);
