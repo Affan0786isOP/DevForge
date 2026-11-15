@@ -32,7 +32,7 @@ Go through every group and note each sign you find with where it lives. Each lin
 
 ## Spacing
 
-- Arbitrary values, like `mt-[13px]`, `ml-[7px]`, `h-[31px]` → steps on the 4px scale
+- Unexplained one-off values, like `mt-[13px]`, `ml-[7px]`, `h-[31px]` → check whether a coherent scale or existing token would better express the intended rhythm; keep deliberate exceptions
 - Rows in one list with different heights or gaps → one height, one gap
 - Groups that sit closer to their neighbours than to their own items → smaller gaps inside groups, bigger between them
 - Uneven padding inside sibling cards → one padding
@@ -41,11 +41,11 @@ Go through every group and note each sign you find with where it lives. Each lin
 ## Copy
 
 - Greeting headlines, like `Welcome back, Damir! 👋` → the page or period as the title
-- Exclamation marks and `!!` → plain statement
+- Repeated or hype-driven exclamation marks, especially `!!` → check whether a plain statement better fits the product voice
 - Changes without a reference, like `+12%!!` or `3 less!!` → `+12% vs last month`, `3 fewer vs last month`
 - Wordy placeholders, like `Search anything...` → `Search`
 - Hype words, like supercharge, seamless, unlock, magic, revolutionize → what the thing actually does
-- Trailing periods on labels and buttons → none
+- Inconsistent terminal punctuation on short labels and buttons → apply the component's established content and localization convention consistently
 - Fake looking data, like `$123,456` or `[X]` → plausible numbers
 
 ## Components
