@@ -83,7 +83,7 @@
 - Vary the sizes. Cards of equal width side by side, each with the same kind of content, read as a template. Give the grid a rhythm, like three or four compact stats in a row above one wide chart, or a wide chart next to a narrow list.
 - Pick the chart type for the data. A trend is a line, a comparison is bars, a share is one stacked bar or a list with bars, a single goal is a progress bar.
 - The active state is a small surface step with a hairline highlight, not a gradient with a glow.
-- Hover and focus states exist and stay inside the palette. A visible focus ring for keyboard users.
+- Hover feedback is gated by input capability as described in Mobile Native; keep `:active` feedback for touch and visible focus for keyboard users. All states stay inside the palette.
 - The logo is the product name in the main family, plus a simple mark if there is one. No gradient wordmark and no sparkle tile.
 - The signature detail from the direction appears where it belongs and nowhere else.
 
