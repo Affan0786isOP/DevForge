@@ -30,8 +30,7 @@ Identical `py-24` on every section produces a page with no structure — a stack
 important things. Real pages breathe unevenly: a tight cluster, then a large break before a change
 of register, then a dense run.
 
-Give at least one section a deliberately different rhythm to mark that something changed. That
-single variation does more than any amount of decoration.
+Test whether a distinct section rhythm marks a real change of register. Keep a consistent rhythm where it expresses continuity, grouping or comparison; do not add variation solely to satisfy an audit quota.
 
 ## Density is a decision
 
