@@ -113,7 +113,7 @@ doubled 2px lines between rows. Pick one direction, or use space.
 The generated pattern is a single-breakpoint mindset: `grid-cols-1 md:grid-cols-3` with nothing
 between, everything stacking on mobile at the same `py-24` rhythm, producing an endless scroll.
 
-- Mobile is not desktop stacked. Compress the vertical rhythm; it should be a different number.
+- Mobile is not simply desktop stacked. Re-evaluate vertical rhythm for the smaller viewport and task; compress it when that improves scanning and fit, but keep spacing when touch, readability or content density needs it.
 - Use fluid type (`clamp()`) rather than only breakpoint jumps.
 - Minimum touch target 44×44px, with spacing between adjacent targets.
 - Check widths *between* your breakpoints. The signature failure is a layout correct at exactly the
