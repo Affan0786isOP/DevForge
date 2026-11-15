@@ -19,8 +19,8 @@ Starting values for each pass. When the project already has a good system, keep 
 - Compact panels and sidebars use around 16px internal padding; cards commonly use 20 to 24px.
 - Top bar or page header 56 to 64 tall.
 - Navigation rows 32 to 36, gap 2 to 4, section labels 24 above and 8 below.
-- Stat cards in a row share one height, usually 3 or 4 compact cards per row on desktop, numbers only.
-- The main chart spans at least two thirds of the content width and is 280 to 360 tall. A second data block next to it is a list or table, narrower, not another chart.
+- Stat cards in a row usually share one height, with 3 or 4 compact cards per row on desktop. Lead with a label, figure and comparison; add a mini trend only when it represents meaningful real data.
+- A common dashboard pattern is a main chart spanning around two thirds of the content width and 280 to 360px tall, with a narrower list or table alongside. Use similarly weighted charts when the task genuinely compares equally important data.
 
 ## Neutral ramps
 
@@ -64,7 +64,7 @@ Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a
 
 ## Buttons
 
-- Hero buttons 44 to 48 tall, navigation buttons 32 to 36, padding 16 to 20 on the sides.
+- Hero buttons 44 to 48 tall, with 16 to 20px horizontal padding. Navigation row sizing is defined in App layout; touch hit areas follow Mobile Native.
 - Primary on dark: an off white from the ramp with dark text, or the accent. Primary on light: the primary text color as a fill with white text, or the accent.
 - Secondary: the raised surface with a hairline, primary text.
 - A soft top highlight like `inset 0 1px 0 rgba(255,255,255,0.12)` on dark buttons gives depth without a glow.
@@ -80,7 +80,7 @@ Pick by the character in the direction. All of these are free, and a partner can
 | Editorial, literary, crafted | Inter or Instrument Sans for the interface | Newsreader, Instrument Serif or Fraunces for headlines |
 | Playful, bold | Space Grotesk, Bricolage Grotesque | a mono for small labels |
 
-A display serif belongs to large headlines only, never to labels or buttons.
+A display serif usually belongs to large headlines; use it in labels or buttons only when the brand and legibility clearly support that role.
 
 ## Type scale
 
