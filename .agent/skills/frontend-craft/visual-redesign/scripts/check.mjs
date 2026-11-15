@@ -61,26 +61,26 @@ rule('gradient-text','color','advisory','Gradient text is often decorative and c
 rule('cream-ground','color','advisory','A timid warm tint on the page ground. Pure white passes and a committed warm color passes; only the undecided middle between them fires.','Commit: true white, a cool neutral, or a warm ground with r-b well past 48.');
 rule('colored-glow','color','advisory','A colored halo can imply a light source rather than surface elevation. It may be appropriate for a genuine emitter or an intentional product-specific effect.','Inspect the rendered role. Use neutral elevation for surfaces; retain the glow only when it communicates a real or deliberate light source.');
 rule('contrast-500-white','color','warn','This Tailwind -500 fill is below 4.5:1 with white text, so normal-size text would fail AA. Large text and non-text UI have different thresholds; the source scan cannot infer the actual rendered role.','Verify the actual size and contrast. Use a darker fill for normal text, or adjust foreground/background tokens to meet the applicable threshold.');
-rule('chart-default-color','assets','warn','An untouched chart library default — the purest evidence a value was never chosen.','Override the series colors from your palette tokens.');
+rule('chart-default-color','assets','advisory','This literal matches a common chart-library default. The source scan cannot tell whether it was inherited or deliberately selected for the data and brand.','Verify the chart palette and legend semantics; keep it when intentional, otherwise map series to the product palette.');
 rule('framework-default-color','assets','advisory','A starter-template default color.','Theme it, or confirm this is intentional brand use.');
 // type
 rule('overused-font','type','advisory','A monoculture face. The rule is share-and-context, not the name, so this needs your judgement: is it doing the display work of a page whose brief never asked for it?','A system stack for body is fine. Pick a display face derived from the subject.');
-rule('leading-tight-display','type','warn','Tailwind v4 sets display line-height to 1, but leading-tight is 1.25 — so this WIDENS display leading versus the default.','Set display leading explicitly, around 1.05-1.15.');
+rule('leading-tight-display','type','advisory','An explicit leading utility on display text may widen the framework default, but the correct value depends on the typeface, line breaks and composition.','Inspect the rendered heading and set leading from the chosen face; do not assume the utility default or a fixed ratio is always right.');
 rule('tracking-crushed','type','advisory','Tracking at or past -0.05em costs legibility. Note this is exactly Tailwind tracking-tighter, so the framework default lands on the trigger.','Tighten optically at the shipping size, around -0.02em.');
 rule('flat-type-scale','type','advisory','Many type sizes span a narrow range. This can flatten hierarchy, but dense interfaces and constrained components may legitimately use a compact range.','Inspect the rendered hierarchy; increase contrast between roles only when the current scale makes them hard to distinguish.');
 // space / surface
 rule('border-plus-shadow','space','advisory','A hairline with a wide shadow can be an inherited pairing, but some components deliberately use both for separate edge-definition and elevation roles. Inspect the rendered purpose before changing it.','Keep both only when each has a distinct role; otherwise prefer the project\'s primary elevation method.');
 rule('monotonous-rhythm','space','advisory','Repeated section padding may indicate inherited rhythm, but source scanning cannot tell section spacing from component spacing or judge whether repetition supports continuity.','Inspect rendered page regions; vary rhythm only when it clarifies a real change of register.');
-rule('padding-conflict','meta','error','Conflicting utilities in one class string. Which wins is decided by emitted-stylesheet order, not by the order written, so the author could not have predicted or checked the result.','Remove one.');
+rule('padding-conflict','meta','error','Two different utilities target the same padding axis in one responsive/state group. The emitted stylesheet order, not class-string order, determines the winner.','Keep one utility per exact axis; intentional shorthand plus axis overrides (for example p-4 with px-2) are valid and are not flagged.');
 rule('display-conflict','meta','error','Two display/position utilities on one element. Same reasoning as above.','Remove one.');
 rule('size-conflict','meta','error','Two font-size utilities on one element.','Remove one.');
-rule('invalid-class','meta','error','This utility does not exist and silently does nothing. A value that cannot render reached production because nothing rendered it.','Use a real value from the scale.');
+rule('invalid-class','meta','warn','This utility is not in the checker\'s known default subset. A project theme, plugin or framework version may define it.','Verify against the installed Tailwind version and project theme before replacing it.');
 // states
 rule('no-active-state','states','advisory','The source scan sees hover styling but no :active rule anywhere in this file. It cannot tell whether feedback is inherited or defined in another stylesheet, nor whether every control is covered.','Inspect the corresponding controls in the rendered interface; add :active feedback where a press has no visible response.')
 rule('outline-none','states','advisory','The source scan sees an outline removal but no :focus-visible rule in this file. A shared focus style may live elsewhere, so verify the resolved cascade before treating this as a defect.','Ensure the rendered control has a clearly visible keyboard focus indicator with sufficient contrast.');
 rule('transition-all','motion','warn','transition-all animates properties you did not choose, including layout properties.','List the properties explicitly.');
 rule('layout-animation','motion','advisory','This property can trigger layout during animation; grid-template-rows is also layout-driven, not a compositor shortcut. A required size transition may still be valid.','Ask Motion Engineering to verify the technique and performance. Prefer transform and opacity for continuous movement.');
-rule('div-onclick','states','warn','A click handler on a non-interactive element has no keyboard access, no focus, and no role.','Use <button> for actions and <a> for navigation.');
+rule('div-onclick','states','advisory','A div is not natively interactive. A role, tabindex and keyboard handler may exist elsewhere, but a semantic control is usually safer.','Prefer <button> for actions and <a> for navigation; if a custom role is necessary, verify keyboard and focus behavior.');
 rule('redundant-aria','states','advisory','ARIA that duplicates a native role is a no-op — it signals accessibility without adding any.','Remove it; the native element already carries the role.');
 // motion
 rule('decorative-motion','motion','advisory','Motion applied because a page should feel alive rather than because something changed.','Give each animation a named purpose, or delete it.');
@@ -179,8 +179,11 @@ function scanFile(path, root) {
 
   // ---- html-only ----
   if (['.html', '.htm'].includes(ext)) {
-    const hi = lines.findIndex(l => /<html\b/i.test(l));
-    if (hi >= 0 && !/\blang\s*=/i.test(lines[hi])) F(hi, 'missing-lang', '<html> without lang');
+    const htmlTag = src.match(/<html\b[^>]*>/i);
+    if (htmlTag && !/\blang\s*=/i.test(htmlTag[0])) {
+      const hi = src.slice(0, htmlTag.index).split('\n').length - 1;
+      F(hi, 'missing-lang', '<html> without lang');
+    }
   }
 
   /* ---- per-line ---- */
@@ -261,9 +264,16 @@ function scanFile(path, root) {
         if (pos.length > 1) F(i, 'display-conflict', pos.join(' + '));
         const ts = toks.filter(x => TW_SIZE[x] !== undefined);
         if (ts.length > 1) F(i, 'size-conflict', ts.join(' + '));
-        const pAll = toks.some(x => /^p-\d/.test(x));
-        const pAxis = toks.filter(x => /^p[xytblr]-\d/.test(x));
-        if (pAll && pAxis.length) F(i, 'padding-conflict', `p-* with ${pAxis.join(' ')}`);
+        const paddingByAxis = new Map();
+        const paddingConflicts = [];
+        for (const token of toks) {
+          const match = /^(p|px|py|pt|pr|pb|pl|ps|pe)-(.+)$/.exec(token);
+          if (!match) continue;
+          const axis = match[1];
+          if (paddingByAxis.has(axis) && paddingByAxis.get(axis) !== token) paddingConflicts.push(token);
+          else paddingByAxis.set(axis, token);
+        }
+        if (paddingConflicts.length) F(i, 'padding-conflict', [...paddingByAxis.values(), ...paddingConflicts].join(' + '));
 
         // invalid utilities
         for (const x of toks) {
