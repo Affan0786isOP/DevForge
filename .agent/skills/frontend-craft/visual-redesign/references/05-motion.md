@@ -1,5 +1,7 @@
 # Motion
 
+This reference defines review principles only. Frontend Craft does not own web animation implementation, timing systems or animation-library selection; route those decisions through Motion Engineering. The examples below are explanatory guardrails, not a competing implementation recipe.
+
 ## What every independent source agrees on
 
 Three unrelated rulesets converge on exactly four rules. That level of agreement is rare in this
