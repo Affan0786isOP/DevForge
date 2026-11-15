@@ -23,7 +23,7 @@ Starting values for each pass. When the project already has a good system, keep 
 
 ## Neutral ramps
 
-For apps and dashboards use graphite, or a ramp just as grey, for every surface. For landing pages pick the ramp whose tint matches the world in the direction. Warm suits paper, wood, food, craft and anything human. Ink suits night, sky, water and anything technical. You can tint your own ramp the same way, keeping saturation very low, so a surface never reads as a color on its own.
+For dense apps and dashboards, start with graphite or a similarly low-chroma neutral ramp. Use a world-tinted surface ramp when the product, brand or brief gives it a clear role and readability/contrast remain strong. For landing pages, choose a ramp whose tint matches the world in the direction. Warm suits paper, wood, food, craft and anything human; ink suits night, sky, water and technical products.
 
 ### Dark
 
