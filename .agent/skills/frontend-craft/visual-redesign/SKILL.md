@@ -14,8 +14,8 @@ Use this skill when an existing interface needs a visual overhaul and its purpos
 ## Authority
 
 1. The user's brief, existing brand, product requirements, technical constraints and approved scope win.
-2. Complete the decision sheet in [`00-decision-sheet.md`](references/00-decision-sheet.md) before choosing new visual tokens.
-3. Use [`anti-slop-foundation.md`](references/anti-slop-foundation.md) for the decision process and task-relevant references for color, type, spacing, states, assets and motion.
+2. When Visual Redesign is primary, complete the decision sheet in [`00-decision-sheet.md`](references/00-decision-sheet.md) before choosing new visual tokens. When supporting another primary skill, reuse its approved direction and omit a second decision sheet; contribute only preservation, consistency and task-relevant checks.
+3. Use [`anti-slop-foundation.md`](references/anti-slop-foundation.md) for the decision process when Visual Redesign is primary; when supporting another skill, read only references needed for behavior preservation, visual consistency or the named issue.
 4. Treat [`prescriptions.md`](references/prescriptions.md) as optional example material only. Its sample values and treatments are not defaults or acceptance criteria.
 5. Use [`surgical-rules.md`](references/surgical-rules.md) for the non-destructive implementation and verification procedure.
 
@@ -31,7 +31,7 @@ Preserve factual copy, approved assets and content order by default. Meaningless
 
 1. Inspect the rendered interface and source. Map high-risk components and behavior before touching styles.
 2. Record the visual and functional baseline. Use screenshots when the environment supports them.
-3. Complete the decision sheet and critique it against the actual product.
+3. If Visual Redesign is primary, complete the decision sheet and critique it against the actual product; otherwise reuse the primary skill's approved direction.
 4. Apply changes in small, reversible layers. Do not add atmosphere or motion merely to fill a layer.
 5. Verify existing flows, states, accessibility and responsive behavior after implementation.
 6. Report what changed, what was deliberately preserved and anything that still needs real-device or visual verification.
