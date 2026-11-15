@@ -95,7 +95,7 @@ HERO (handled by `references/hero.md`)
 
 ### → Section selection rules
 
-| Page type | Minimum sections | Recommended |
+| Page type | Core content to consider | Add when useful |
 |---|---|---|
 | **SaaS landing** | Feature + CTA + Footer | + verified Proof, Pricing, How-it-works or sourced Stats as relevant |
 | **Agency/studio** | Feature (portfolio) + Proof + Process + CTA + Footer | + Case studies + Pricing |
@@ -242,7 +242,7 @@ Answers "who else trusts this?" - the single most powerful conversion element af
 
 *Best for: B2B SaaS with recognizable client logos*
 
-A single horizontal row of client logos, muted to grayscale, on a slightly different background tone. NO "Trusted by" heading in large text - the logos speak for themselves.
+A single horizontal row of verified client logos, muted to grayscale, on a slightly different background tone. A large “Trusted by” heading is usually unnecessary; use a label only when it adds context.
 
 ```
 [section: py-12 lg:py-16, border-y border-white/5 (dark) or border-black/5 (light)]
@@ -258,8 +258,7 @@ A single horizontal row of client logos, muted to grayscale, on a slightly diffe
   height: 2rem;
   filter: grayscale(100%);
   opacity: 0.4;
-  transition: opacity 180ms ease-out;
-}
+  }
 @media (hover: hover) and (pointer: fine) {
   .logo-strip img:hover {
     opacity: 0.8;
@@ -490,7 +489,7 @@ Single-column accordion. Questions are left-aligned; answers expand in the docum
     [item: py-5]
       [trigger: flex justify-between items-center, cursor-pointer, w-full]
         [question: text-base font-medium, text-left]
-        [icon: w-5 h-5, transition rotate, text-muted]
+        [icon: w-5 h-5, text-muted; update its orientation for the open state]
       [answer panel: overflow-hidden; open and closed states]
         [answer text: text-sm muted, pt-4, leading-relaxed, max-w-2xl]
 ```
@@ -517,7 +516,7 @@ Single-column accordion. Questions are left-aligned; answers expand in the docum
 
 ### SECTION TYPE: Final CTA Banner
 
-The last conversion push. This section exists ONLY to get the click.
+The last conversion prompt. Use it when it helps visitors take the page's intended next step; do not force a CTA section when the page has a different goal.
 
 ---
 
@@ -535,7 +534,7 @@ A full-width band with a contrasting background (if the page is dark, consider a
   [CTA button: large pill, px-10 py-4, font-medium]
 ```
 
-⚠ **Drift Warning:** CTA banners with 3 buttons, a form, social links, and a paragraph of text are anti-patterns. ONE heading. ONE button. That's it. The simplicity is the persuasion.
+⚠ **Drift Warning:** Avoid bundling unrelated buttons, forms, social links and long copy into one banner. Lead with one clear heading and primary action; add a secondary action only when it serves a distinct, useful next step.
 
 ---
 
@@ -642,7 +641,7 @@ Use a continuously scrolling strip only when movement communicates a live or tim
 
 ```
 [section: py-6, overflow-hidden, border-y border-white/5]
-  [marquee track: flex gap-8, animate-scroll]
+  [ticker track: flex gap-8; Motion Engineering supplies any approved loop]
     [items repeated 2x for seamless loop]
 ```
 
