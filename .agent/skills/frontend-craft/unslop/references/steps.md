@@ -7,7 +7,7 @@
 - Space shows grouping. Space inside a group is smaller than space between groups, so a list reads as one block and sections read as separate ones.
 - Things line up. Icons sit in one column, labels start on one line, numbers align right in one column. Nothing is nudged off the line with a stray translate or odd margin.
 - Padding follows density. Compact panels and sidebars around 16, cards 20 to 24, page edges 24 to 32.
-- Navigation is the densest part of an app. Rows are 32 to 36 tall with 2 to 4 between them, icons in one column, labels on one line. A section label sits closer to its own items than to the section above it, like 24 above and 8 below. Measure the sidebar after the pass, it is where spacing breaks most often.
+- For dense desktop or pointer-first navigation, rows around 32 to 36px with 2 to 4px between them can work; on touch interfaces, preserve the Mobile Native target guidance (at least 44×44px hit areas) without relying on a visually oversized row. Icons sit in one column and labels on one line. A section label sits closer to its own items than to the section above it. Measure the sidebar after the pass.
 - Remove one-off values only when they disrupt rhythm or lack a defensible reason; do not normalize values solely to match the scale in `tokens.md`.
 
 ## 2. Color
@@ -49,7 +49,7 @@
 
 ## 5. Type
 
-- Choose type for the character in the direction, from the families in the tokens. Keep the project's font when it is part of a real brand. A default like Inter that nobody chose may be swapped when another family fits the character better. One family for the interface, plus at most one partner from any row of the tokens, a mono for figures and meta or a display face for large headlines.
+- Choose type for the character in the direction, from the families in the tokens. Keep the project's font when it is part of a real brand. A default like Inter that nobody chose may be swapped when another family fits the character better. Use the role and family guidance in [tokens.md](tokens.md); do not duplicate its font shortlist or type-scale values here.
 - Use a restrained weight system and a clear type scale. Heavy display weights or gradient text are not defaults, but may be used when the brand and direction justify them.
 - Build hierarchy with size, spacing, color and weight together; do not rely on weight alone.
 - Sentence case is the default. Use uppercase labels only when they carry a real brand, content or navigation role, not as repeated decoration.
@@ -90,14 +90,14 @@
 ## 8. Visuals
 
 - Decorative filler goes. Glossy blobs, orbs, nebulas, floating cubes, glowing grids, holographic brains and robots say nothing about the product.
-- A landing hero gets a visual that shows something true.
+- When a landing hero uses a visual, it must show something true. A headline-led composition, live demo or product preview may be stronger; a visual is not mandatory.
 - Dashboards and app screens almost never need generated images. Their moments come from the product itself: a chart drawn with care, figures set beautifully, real content like product photos or avatars, a status that feels alive. A physical thing the product deals with, like a payment card in a finance app, is usually better built in code with real materials, a soft gradient, a chip, a number.
 - Generate images for an app only for empty states, onboarding and marketing moments, or when the user asks for it.
-- With an image generation tool, the first choice for a landing hero is a scene from the world in the direction, generated wide enough to sit behind the whole hero, with calm empty space where the text goes. It carries the color and the mood, and the chrome stays quiet over it.
+- If a scene-led hero is the chosen architecture, use an image generation tool for a wide scene from the product's world, with calm space for the text. Do not prefer a scene over a product demo, preview or headline-led composition when those communicate better.
 - Under the scene, or as the visual when there is no tool, show the product. Build a preview in code of what the page already promises, with the project's components or careful HTML and clearly labelled plausible sample data, like the main screen, one key card or the result the product produces. Showing what the copy already claims is not inventing a feature. In a scene hero it rises from the bottom edge and runs past it.
 - The product view carries a moment, not just a plain card. A rendered object inside it, like a payment card on a figure, a rich chart or a small object from the world. These are kinds of objects, so using one that fits is fine.
 - Before this pass, look at the references in [refs.md](refs.md). Take qualities from them, like composition, light, restraint and how the moment is placed, never their subject or layout.
-- Rendered objects and scenes come from an image generation tool when you have one. If you do not, build what you can in code, write the prompts for the rest and leave empty slots of the right size.
+- Rendered objects and scenes may come from an image tool when that is the chosen route. Otherwise, build what can be represented truthfully in code; if a required asset cannot be made, leave a clearly documented slot and prompt rather than presenting filler as real.
 - How to pick the subject, the prompt recipe and how to place the image are in [visuals.md](visuals.md). Read it before this pass.
 
 ## 9. Motion
