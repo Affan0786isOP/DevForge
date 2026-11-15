@@ -80,7 +80,7 @@ Select ONE architecture from the six below that best matches the reference. Do n
 The heading sits centered in the viewport. A cinematic visual (3D render, product shot, atmospheric photography) fills the background or floats behind/around the text. The CTA is a single centered pill or ghost button below the heading.
 
 ```
-[viewport container: relative, min-h-[100svh], overflow-hidden]
+[viewport container: relative, min-h-[var(--hero-min-height)], overflow-hidden]
   [background visual: absolute inset-0, object-cover or positioned 3D element]
   [content overlay: relative z-10, flex flex-col items-center justify-center text-center]
     [optional eyebrow: small mono label]
@@ -100,7 +100,7 @@ The background visual uses `position: absolute; inset: 0` with `object-fit: cove
 Massive heading on one side (usually left, occupying 55-65% width). Supporting content (subtext, CTA, or a visual asset) on the other side, vertically offset. The two halves do NOT align to the same baseline - deliberate vertical tension.
 
 ```
-[viewport container: min-h-[100svh], grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] items-end lg:items-center gap-8 lg:gap-0]
+[viewport container: min-h-[var(--hero-min-height)], grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] items-end lg:items-center gap-8 lg:gap-0]
   [left: H1, massive, left-aligned, takes up most of the width]
   [right: subtext + CTA OR visual asset, vertically offset from the H1 baseline]
 ```
@@ -116,7 +116,7 @@ Use `items-end` on the left column and `items-start` on the right (or vice versa
 A full-viewport photograph or 3D render IS the hero. Typography is overlaid directly on the image - either at the top-left, bottom-left, or bleeding across the bottom edge. No separate "text area" - the image and text coexist in the same spatial plane.
 
 ```
-[viewport container: relative, min-h-[100svh], overflow-hidden]
+[viewport container: relative, min-h-[var(--hero-min-height)], overflow-hidden]
   [full-bleed image: absolute inset-0, object-cover]
   [gradient scrim: absolute inset-0, bg-gradient-to-t from-black/70 via-transparent to-black/20]
   [content: absolute bottom-0 left-0 p-12 lg:p-20, z-10]
@@ -135,7 +135,7 @@ The text MUST be readable against the photo. Use either a gradient scrim layer O
 Typography IS the visual. There is no hero image. The heading itself, at viewport-bleeding scale, IS the graphic element. Words may be split across the viewport edges. Different weights, sizes, or italics within the same heading create visual texture.
 
 ```
-[viewport container: min-h-[100svh], flex flex-col justify-between p-8 lg:p-16]
+[viewport container: min-h-[var(--hero-min-height)], flex flex-col justify-between p-8 lg:p-16]
   [top: nav or micro-label]
   [center: H1 at viewport-scale (10vw-15vw), possibly split into multiple positioned lines]
   [bottom: CTA or micro-metadata strip]
@@ -152,7 +152,7 @@ Use `font-size: clamp(4rem, 12vw, 16rem)`. Words can be positioned with `text-al
 Massive typography with small, rounded images embedded BETWEEN words in the headline. The images sit inline at type-height, acting as visual punctuation. The heading reads as a sentence with tiny photo interruptions.
 
 ```
-[viewport container: min-h-[100svh], flex items-center justify-center]
+[viewport container: min-h-[var(--hero-min-height)], flex items-center justify-center]
   [H1: massive, contains <span> wrappers for inline images]
     "Build " [inline-image: w-16 h-10 rounded-full object-cover align-middle mx-1] " a quieter, " [inline-image] " smarter AI agency presence."
 ```
@@ -184,7 +184,7 @@ On mobile, the inline images can either scale down with the text or stack below 
 Multiple visual elements (cards, images, UI mockups) are arranged at different depths using CSS `perspective` and `transform: rotateY() rotateX()`. A single element is "closest" (largest, front-center). Others recede into the background (smaller, rotated, lower opacity). Typography anchors the composition above or below.
 
 ```
-[viewport container: min-h-[100svh], relative, perspective: 1200px on parent]
+[viewport container: min-h-[var(--hero-min-height)], relative, perspective: 1200px on parent]
   [card layer: absolute, multiple cards with varying transform: rotateY(Xdeg) translateZ(Ypx)]
     [front card: scale(1), translateZ(0), centered]
     [left card: rotateY(25deg), translateZ(-200px), scale(0.85), opacity-70]
@@ -378,7 +378,7 @@ If the hero needs an entrance, state the intended order (for example: background
 **Parallax structure (if the approved reference implies it):** This is a DOM-layering illustration only. Keep the background and content as separate layers; route all scroll-linked motion implementation, timing, performance and reduced-motion behavior through Motion Engineering. Do not add `will-change` until the motion implementation has been profiled.
 
 ```html
-<section class="hero relative min-h-[100svh] overflow-hidden">
+<section class="hero relative min-h-[var(--hero-min-height)] overflow-hidden">
   <div class="hero-bg absolute inset-0">
     <img ... class="w-full h-full object-cover" />
   </div>
@@ -429,7 +429,7 @@ Before moving to Phase 4, confirm:
 - Tracking is optically tuned for the chosen face, size and script
 - Line-height supports the heading's size, face and language without clipping
 - Palette is coherent and derived from the brand and subject; add hues when the content or semantics require them
-- For a stable mobile marketing hero, prefer `min-h-[100svh]` (with a `100vh` fallback only if the support matrix requires it); use `100dvh` for app shells or UI that must track the changing visible viewport
+- For a stable mobile marketing hero, prefer `min-h-[var(--hero-min-height)]` (with a `100vh` fallback only if the support matrix requires it); use `100dvh` for app shells or UI that must track the changing visible viewport
 - Add an entry animation only when it has a clear purpose and fits the page's motion budget; a static first render is valid
 - Any animation uses appropriate properties and respects reduced-motion preferences
 - Mobile collapse is explicit
