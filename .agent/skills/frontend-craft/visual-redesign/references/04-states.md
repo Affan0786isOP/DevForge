@@ -104,7 +104,7 @@ The gap between generated forms and real ones is mostly unglamorous correctness:
 - Inputs sized to their expected content. A 2-digit field at full container width is a generated
   signature.
 - Warn before navigating away from unsaved changes.
-- Inputs at 16px minimum on iOS or the viewport zooms on focus.
+- Follow the input zoom and minimum font-size guidance in [Mobile Native](../../mobile-native/SKILL.md) rather than maintaining a second platform-specific value here.
 
 ## Tables and data
 
