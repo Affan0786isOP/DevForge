@@ -642,7 +642,7 @@ The ocean and sky share a visual language:
   box-shadow: none; /* Surface tint and border define elevation; do not use glow as a card shadow. */
 }
 
-/* Static environmental layer by default. If the product needs weather/live-data motion, hand the motion intent to Motion Engineering; do not implement the animation in this theme reference. */
+/* Static environmental layer. If weather/live-data motion is needed, hand off the intent to Motion Engineering. */
 .wave-layer {
   position: absolute;
   bottom: 0;
@@ -650,27 +650,8 @@ The ocean and sky share a visual language:
   width: 200%;
   height: var(--wave-height, 100px);
   background: var(--wave-color);
-  animation: wave var(--wave-duration, 8s) ease-in-out infinite;
   opacity: var(--wave-opacity, 0.6);
 }
-
-@keyframes wave {
-  0%, 100% { transform: translateX(0) translateY(0); }
-  50% { transform: translateX(-25%) translateY(-10px); }
-}
-
-/* Bioluminescent Glow (dark mode only): use only on a real light-emitting element, never as generic surface elevation. */
-:root.theme-dark .glow-element,
-:root.atmosphere-night .glow-element {
-  box-shadow: var(--glow-accent);
-  transition: box-shadow 0.3s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :root.theme-dark .glow-element:hover,
-  :root.atmosphere-night .glow-element:hover {
-    box-shadow: 0 0 30px var(--bio-glow), 0 0 60px rgba(34, 211, 238, 0.2);
-  }
 }
 
 /* Static cloud pattern by default. Delegate any requested drift to Motion Engineering. */
