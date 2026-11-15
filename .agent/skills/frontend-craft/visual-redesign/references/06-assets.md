@@ -68,9 +68,7 @@ honest option — nothing. An empty state or a plain tonal block beats a stock f
 For avatars specifically, a deterministic monogram tile built from initials and your own color
 tokens is better than any face you don't own.
 
-**Never build a fake product UI out of styled `<div>`s** — a fake dashboard, terminal, or task list
-in the hero. One corpus calls this the single most recognisable generated-design tell. Use a real
-screenshot, a real embedded component, or nothing.
+**Never present a fabricated UI as evidence of a shipped product.** Do not pass off a styled `<div>` dashboard, terminal or task list as a real screenshot. A clearly labelled prototype preview is acceptable when the task is to demonstrate a proposed direction; otherwise use a real screenshot, a real embedded component, or nothing.
 
 ## Charts — the layer nobody audits
 
