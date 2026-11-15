@@ -617,7 +617,7 @@ The ocean and sky share a visual language:
    COMPONENT: Atmospheric UI Elements
    ════════════════════════════════════════════════════════════════════ */
 
-/* Glass Card - works in all atmospheres */
+/* Optional translucent surface treatment. Use only when transparency expresses the product's environment and text contrast remains robust; not a default card style. */
 .glass-card {
   background: var(--glass-bg, rgba(255, 255, 255, 0.1));
   backdrop-filter: blur(12px);
