@@ -18,18 +18,18 @@
 - In the chrome, one accent, used rarely. It marks the primary action, the selection or the one number that matters.
 - The moments from the direction are the exception. Inside them color can be rich, several hues in a chart, a rendered object with real materials, an image with its own light, as long as it stays inside the world and each color means something.
 - If the brand has a real color, it becomes the accent and leaves the surfaces. If there is no real brand color, take the accent from the world.
-- Accent with text on it reaches 4.5 to 1 contrast. If it does not, darken it or put dark text on it. Accent used as text or ink on a light surface needs the same contrast, so use a darker shade of it there.
-- On dark themes the primary button can be an off white from the ramp with dark text, and the accent can live in a smaller place like the selection or a key figure. This often looks more deliberate than a colored button.
+- Verify accent/foreground pairs against the contrast guidance in [tokens.md](tokens.md) and the actual rendered text size; darken the accent or switch foreground when needed.
+- Use the button-role patterns in [tokens.md](tokens.md) as starting points; keep accent use purposeful and preserve contrast.
 - Semantic colors only carry meaning, like green for a good change and red for an error, and they are toned down to sit inside the palette.
 - Remove decorative hue gradients on surfaces, gradient text, colored glows and colored shadows, radial color washes and blobs behind content, and neon borders. Preserve light effects only when they represent a real emitter or serve a deliberate product-specific purpose.
-- Borders are quiet hairlines, the text color of the ramp at 6 to 10% opacity.
+- Borders are quiet hairlines using the canonical hairline token in [tokens.md](tokens.md).
 - On dark themes depth comes from surface steps and hairlines, not from shadows. A window or object floating over an image may keep a soft neutral shadow. On light themes shadows are neutral, soft and small.
 - A gradient is allowed only as a small tone shift inside one neutral, like an active row going from #2b2b2b to #1f1f1f. Never from one hue to another.
 
 ## 3. Icons
 
 - Every emoji used as an icon or as decoration in a label becomes a line icon from one set. Use the set the project already has, otherwise lucide.
-- One size and one stroke everywhere, 16 or 18px with a 1.5 stroke.
+- Use the icon size, stroke and spacing values in [tokens.md](tokens.md); keep one coherent set across the interface.
 - Icons take the color of their text role, usually secondary or muted. They never get their own colors.
 - The icon box has the same width in every row and the gap to the label is fixed, 8 or 10, so labels align.
 - Drop icons that add nothing, like an emoji in every card title or before every section label. Categories that need color get a small status dot.
