@@ -33,6 +33,7 @@ Two failure modes, and the first is worse:
 3. **Touch and mouse are not exclusive.** iPads with trackpads, laptops with touchscreens, phones with a mouse. Write for both at once; gate by capability, not by device.
 4. **Never disable zoom.** `user-scalable=no` and `maximum-scale=1` are accessibility failures. Fix the input font size instead, which is what was causing the zoom.
 5. **Test on hardware before calling it done.** Connect the phone, open the dev server by IP, use Safari's Web Inspector or Chrome remote debugging. Emulation cannot reproduce sticky hover, tap delay, rubber-banding, safe areas, or the keyboard.
+6. **Protect touch target size.** Aim for at least 44×44 CSS-pixel hit areas where practical, with adequate separation. A compact visual control may use a larger invisible hit area; do not shrink the interactive target to match its artwork.
 
 ## The Symptom Table
 
