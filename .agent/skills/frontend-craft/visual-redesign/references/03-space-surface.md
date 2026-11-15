@@ -115,7 +115,7 @@ between, everything stacking on mobile at the same `py-24` rhythm, producing an 
 
 - Mobile is not simply desktop stacked. Re-evaluate vertical rhythm for the smaller viewport and task; compress it when that improves scanning and fit, but keep spacing when touch, readability or content density needs it.
 - Use fluid type (`clamp()`) rather than only breakpoint jumps.
-- Minimum touch target 44×44px, with spacing between adjacent targets.
+- Follow the hit-area and separation guidance in Mobile Native; do not duplicate target-size values here.
 - Check widths *between* your breakpoints. The signature failure is a layout correct at exactly the
   widths named in the class strings and broken between them — 320px, 900px, the gap between 640 and
   768.
