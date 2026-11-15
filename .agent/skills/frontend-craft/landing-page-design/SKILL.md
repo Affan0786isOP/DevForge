@@ -24,7 +24,7 @@ Evaluate what part of the landing page is being built or redesigned, and consult
    - Proceed sequentially with [sections.md](references/sections.md) to build subsequent sections following the page-level rhythm and pacing guidelines.
 
 ## Core Universal Invariants
-- **No AI Slop / Generic Grids:** Avoid standard 3-card equal-height grids with centered icon + bold heading + paragraph. Every section must have clear information asymmetry and intentional whitespace.
+- **No AI Slop / Generic Grids:** Avoid defaulting to a standard 3-card equal-height grid with centered icon + bold heading + paragraph. Choose asymmetry when it clarifies hierarchy; equal or repeated layouts remain valid when they make genuinely parallel content easier to compare.
 - **Coherent Color System:** Start with one product-appropriate accent and a coherent neutral ramp; define enough tonal values for accessible text, surfaces and borders. Semantic status colors may be added when the interface needs them. Do not treat this as a limit on the number of tonal values, and do not add unrelated hues or gradients for decoration.
 - **Viewport Typography:** Hero headings use viewport-relative units (clamp(...)) to ensure monumental scale without overflowing.
 - **Content Precedence:** Use verified product content and real evidence where available. For prototypes, use clearly labelled illustrative placeholders. Never fabricate customer logos, testimonials, metrics, performance claims or endorsements.
