@@ -99,7 +99,7 @@ Letter spacing is 0 for anything under 16px, slightly positive like 0.01em is fi
 
 ## Radius
 
-These ranges are examples, not a required radius ladder. Choose a primary radius that suits the product, derive any smaller/larger radii from that choice, and keep nested shapes mathematically coherent. Avoid assigning every component the same radius when hierarchy calls for a distinction.
+These ranges are examples, not a required radius ladder: controls 8 to 10, cards 12 to 16, panels 14 to 20. Choose a primary radius that suits the product, derive any smaller/larger radii from that choice, and keep nested shapes mathematically coherent (inner radius = outer radius minus the padding between them, never less than 4). Avoid assigning every component the same radius when hierarchy calls for a distinction.
 
 ## Icons
 
