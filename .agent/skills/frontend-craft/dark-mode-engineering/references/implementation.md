@@ -85,7 +85,7 @@ When building cross-platform or dual-surface applications (such as a desktop web
 ### Bug 4: Modals & Portals Rendering in Default Light Surface
 - **Symptom:** Modal dialogues, popovers, or tooltips rendered in a portal container appear bright white in dark mode.
 - **Root Cause:** Portals often mount directly to `document.body` outside the DOM subtree that has the `.dark` class, or modal components lack explicit `dark:` background classes.
-- **Fix:** Ensure the `.dark` class is attached to the document root (`document.documentElement` or `document.body`), and ensure modal wrappers include dark surface, header, border, and input styles:
+- **Fix:** Ensure the selected theme strategy reaches the portal. With the utility-class strategy, place the `.dark` class on the document root (`document.documentElement` or `document.body`) and use the following utility-class example. With the token strategy, ensure the portal inherits the root tokens and style it through those tokens instead; do not add a second theme mechanism:
   ```tsx
   className="bg-white dark:bg-[#12161B] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800"
   ```
