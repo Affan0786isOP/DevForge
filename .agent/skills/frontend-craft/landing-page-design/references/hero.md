@@ -355,7 +355,7 @@ A flat background is valid when it serves the product and composition. Add grain
 
 ### → Motion
 
-Motion is optional. Add an entry animation only when it has a clear purpose and fits the page's motion budget; a static mount is valid.
+Motion is optional. Add an entry animation only when it has a clear purpose and fits the page's motion budget; a static mount is valid. The examples below communicate the intended visual sequence only; Motion Engineering owns the actual implementation, library choice, timing, interaction behavior and reduced-motion handling. Do not treat these snippets as a competing motion specification.
 
 ```tsx
 /* BLUEPRINT: Staggered hero entry (Motion / motion-react)
