@@ -44,7 +44,7 @@ Before writing any code, extract design signals from the user's reference images
 | **Typography style** | Serif, sans-serif, or mixed. Massive or restrained. Uppercase or mixed-case. Tight-tracked or normal. Italic presence |
 | **Text-to-image relationship** | Text sits ABOVE image (layered)? BESIDE it (split)? BEHIND a subject (masked)? INSIDE it (clipped)? INTERTWINED with inline images between words? |
 | **Layout gravity** | Where does visual weight sit? Center? Bottom-left? Split across edges? Full-bleed? |
-| **Color count** | Count distinct hues - award-winning heroes almost always use 2-3 max |
+| **Color count** | Count distinct hues. A compact palette often helps a hero stay focused, but choose the number required by the reference, brand, content and semantic roles; do not impose a fixed hue quota |
 | **Navigation style** | Floating pill? Flat horizontal? Split (logo left, links right)? Minimal (logo + menu only)? |
 | **Micro-details** | Rotating text badges, monospace metadata labels, glassmorphic cards, showreel links, CTA pill style |
 
