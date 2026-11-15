@@ -76,7 +76,7 @@ rule('display-conflict','meta','error','Two display/position utilities on one el
 rule('size-conflict','meta','error','Two font-size utilities on one element.','Remove one.');
 rule('invalid-class','meta','warn','This utility is not in the checker\'s known default subset. A project theme, plugin or framework version may define it.','Verify against the installed Tailwind version and project theme before replacing it.');
 // states
-rule('no-active-state','states','advisory','The source scan sees hover styling but no :active rule anywhere in this file. It cannot tell whether feedback is inherited or defined in another stylesheet, nor whether every control is covered.','Inspect the corresponding controls in the rendered interface; add :active feedback where a press has no visible response.')
+rule('no-active-state','states','advisory','The source scan sees hover styling but no :active rule anywhere in this file. It cannot tell whether feedback is inherited or defined in another stylesheet, nor whether every control is covered.','Inspect the corresponding controls in the rendered interface; add :active feedback where a press has no visible response.');
 rule('outline-none','states','advisory','The source scan sees an outline removal but no :focus-visible rule in this file. A shared focus style may live elsewhere, so verify the resolved cascade before treating this as a defect.','Ensure the rendered control has a clearly visible keyboard focus indicator with sufficient contrast.');
 rule('transition-all','motion','warn','transition-all animates properties you did not choose, including layout properties.','List the properties explicitly.');
 rule('layout-animation','motion','advisory','This property can trigger layout during animation; grid-template-rows is also layout-driven, not a compositor shortcut. A required size transition may still be valid.','Ask Motion Engineering to verify the technique and performance. Prefer transform and opacity for continuous movement.');
@@ -84,7 +84,7 @@ rule('div-onclick','states','advisory','A div is not natively interactive. A rol
 rule('redundant-aria','states','advisory','ARIA that duplicates a native role is a no-op — it signals accessibility without adding any.','Remove it; the native element already carries the role.');
 // motion
 rule('decorative-motion','motion','advisory','Motion applied because a page should feel alive rather than because something changed.','Give each animation a named purpose, or delete it.');
-rule('material-default-ease','motion','advisory','cubic-bezier(0.4, 0, 0.2, 1) is the Material default and is the motion equivalent of indigo-500.','Choose a curve and record it in the decision sheet.');
+rule('material-default-ease','motion','advisory','cubic-bezier(0.4, 0, 0.2, 1) is a common framework default and may be inherited rather than chosen for this product.','Have Motion Engineering review it in context; reuse the established motion system rather than creating a competing curve in the design plan.');
 rule('ease-in-ui','motion','advisory','ease-in can make entering or feedback motion feel slow, but may be appropriate for an exit or a specific motion system.','Have Motion Engineering review the transition direction and purpose rather than banning the curve by name.');
 // assets
 rule('placeholder-image','assets','error','A placeholder host. These are the most identifiable artifacts in generated work — shadcn.png in particular is one person\'s face on thousands of unrelated products.','Real screenshot, real photography, generated asset, or an honest empty state.');
@@ -243,7 +243,7 @@ function scanFile(path, root) {
 
     // display leading inversion + tracking
     if (DISPLAY_SIZES.some(s => new RegExp(`(?:^|[\\s"'\`:])${s}(?![\\w-])`).test(line)) && /\bleading-(tight|snug|normal|relaxed)\b/.test(L))
-      F(i, 'leading-tight-display', 'display size with leading-tight (1.25) widens vs the default 1');
+      F(i, 'leading-tight-display', 'display size with an explicit leading utility; compare against the face and framework default');
     if (/\btracking-tighter\b/.test(L)) F(i, 'tracking-crushed', 'tracking-tighter = -0.05em');
     for (const m of line.matchAll(/letter-spacing\s*:\s*(-[\d.]+)em/gi))
       if (parseFloat(m[1]) <= -0.05) F(i, 'tracking-crushed', `letter-spacing ${m[1]}em`);
@@ -279,7 +279,7 @@ function scanFile(path, root) {
         for (const x of toks) {
           if (/^(text|bg|border)-(gray|slate|zinc|neutral|stone)-1000$/.test(x)) F(i, 'invalid-class', x);
           if (/^shadow-([3-9]xl)$/.test(x)) F(i, 'invalid-class', x);
-          if (/^rounded-([4-9]xl)$/.test(x)) F(i, 'invalid-class', x);
+          if (/^rounded-([5-9]xl)$/.test(x)) F(i, 'invalid-class', x);
           if (/^text-(1[0-9])xl$/.test(x)) F(i, 'invalid-class', x);
         }
       }
