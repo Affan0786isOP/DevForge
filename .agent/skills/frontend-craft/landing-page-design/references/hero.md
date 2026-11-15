@@ -429,7 +429,7 @@ Before moving to Phase 4, confirm:
 - Tracking is optically tuned for the chosen face, size and script
 - Line-height supports the heading's size, face and language without clipping
 - Palette is coherent and derived from the brand and subject; add hues when the content or semantics require them
-- For a stable mobile marketing hero, prefer `min-h-[var(--hero-min-height)]` (with a `100vh` fallback only if the support matrix requires it); use `100dvh` for app shells or UI that must track the changing visible viewport
+- Define `--hero-min-height` using the canonical viewport-unit guidance in [Mobile Native](../../mobile-native/references/fixes.md): stable small-viewport sizing for marketing heroes, dynamic sizing only for app shells or UI that must track the changing visible viewport.
 - Add an entry animation only when it has a clear purpose and fits the page's motion budget; a static first render is valid
 - Any animation uses appropriate properties and respects reduced-motion preferences
 - Mobile collapse is explicit
