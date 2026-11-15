@@ -532,8 +532,8 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 |---|---|
 | Palette is compact and coherent; additional hues have a clear product or semantic purpose | |
 | Background treatment follows the brief; flat, textured or atmospheric treatments are all valid when intentional | |
-| No AI-purple/blue gradient backgrounds | |
-| No neon accents, no mesh blobs, no rainbow | |
+| Purple/blue gradients are supported by the brief or brand, not inherited as a default | |
+| Neon, mesh or multi-hue treatments have a clear subject-specific role rather than serving as generic atmosphere | |
 
 ### Component Diff
 
@@ -553,7 +553,7 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 | Any entry animation has a clear purpose; a static mount is valid | |
 | When present, entry motion is brief and does not delay access to content or controls | |
 | `prefers-reduced-motion` is respected | |
-| No animation on `top`, `left`, `width`, or `height` | |
+| Avoid unnecessary layout-driven animation; any essential size/layout transition has a measured purpose and performance check | |
 
 ### Mobile Diff
 
