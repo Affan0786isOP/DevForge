@@ -16,6 +16,7 @@ Starting values for each pass. When the project already has a good system, keep 
 ## App layout
 
 - Sidebar 240 to 280 wide, content fluid with page padding 24 to 32, capped around 1440 to 1600.
+- Compact panels and sidebars use around 16px internal padding; cards commonly use 20 to 24px; page edges use 24 to 32px.
 - Top bar or page header 56 to 64 tall.
 - Navigation rows 32 to 36, gap 2 to 4, section labels 24 above and 8 below.
 - Stat cards in a row share one height, usually 3 or 4 compact cards per row on desktop, numbers only.
