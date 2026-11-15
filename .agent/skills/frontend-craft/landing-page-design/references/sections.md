@@ -261,11 +261,12 @@ A single horizontal row of client logos, muted to grayscale, on a slightly diffe
   height: 2rem;
   filter: grayscale(100%);
   opacity: 0.4;
-  transition: filter 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 180ms ease-out;
 }
-.logo-strip img:hover {
-  filter: grayscale(0%);
-  opacity: 0.8;
+@media (hover: hover) and (pointer: fine) {
+  .logo-strip img:hover {
+    opacity: 0.8;
+  }
 }
 ```
 
