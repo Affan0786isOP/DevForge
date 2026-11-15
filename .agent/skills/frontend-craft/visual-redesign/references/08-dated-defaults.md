@@ -68,8 +68,7 @@ consistent, and don't cite any of them as law:
 
 - **Glassmorphism** — four positions, from outright ban to "use it as a functional layer with
   strict rules" (material weight encodes hierarchy; never stack two translucent surfaces).
-- **Border + shadow** — a named defect in one lineage, the preferred separation device in another;
-  both Material and Carbon ship components using both.
+- **Border + shadow** — contested. Some audits flag the habitual pairing of a hairline with a wide diffuse shadow; established systems also combine edge definition with a restrained elevation shadow when each has a distinct job. Judge the rendered role, not co-occurrence alone.
 - **Radius** — 0, 8–12, 12–16, and 32px each prescribed as correct, none with a derivation.
 - **The eyebrow** — total ban vs a rationed quota.
 - **Easing and duration** — three canonical curves, a 2.3× duration spread.
