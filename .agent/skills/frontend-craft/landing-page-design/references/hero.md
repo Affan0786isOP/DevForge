@@ -352,53 +352,16 @@ A flat background is valid when it serves the product and composition. Add grain
 
 ### → Motion
 
-Motion is optional. Add an entry animation only when it has a clear purpose and fits the page's motion budget; a static mount is valid. The examples below communicate the intended visual sequence only; Motion Engineering owns the actual implementation, library choice, timing, interaction behavior and reduced-motion handling. Do not treat these snippets as a competing motion specification.
+Motion is optional. Describe the intended purpose and sequence only; Motion Engineering owns implementation, library choice, timing, interaction behavior and reduced-motion handling. A static hero is valid.
 
-```tsx
-/* BLUEPRINT: Staggered hero entry (Motion / motion-react)
-   WHY: The stagger (0.12s between children) creates a
-   cascade effect while keeping movement to opacity and transform.
-   Prefer the project's established easing token; the cubic-bezier
-   below is an illustrative fallback when no token exists. */
-const heroVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 }
-  }
-};
+If the hero needs an entrance, state the intended order (for example: background, heading, supporting copy, then CTA) and ensure content and controls are visible immediately. Do not provide animation-library code or CSS transition/animation recipes here.
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
+**CTA state styling:** Keep hover, focus and pressed appearances clear. Hover-only styles must be capability-gated; focus-visible and pressed states remain available to keyboard and touch users. The following shows visual states only. Motion Engineering adds transitions if the brief needs them.
 
-    transition: {
-      duration: 0.8,
-      ease: [0.16, 1, 0.3, 1]  // illustrative fallback; prefer the project's easing token
-    }
-  }
-};
-
-// Apply: <motion.div variants={heroVariants} initial="hidden" animate="visible">
-//          <motion.h1 variants={itemVariants}>...</motion.h1>
-//          <motion.p variants={itemVariants}>...</motion.p>
-//          <motion.div variants={itemVariants}>CTA</motion.div>
-//        </motion.div>
-```
-
-**Optional sequence:** When a deliberate entrance is part of the motion budget, the background may appear first, followed by the heading, supporting text and CTA. Keep the sequence brief, never delay content or controls, and use a static mount when animation adds no value.
-
-**CTA interaction feedback:** State transitions may animate color, background, border, outline and transform. Gate hover-only styling by input capability; keep focus-visible and pressed feedback available to keyboard and touch users.
 ```css
-/* BLUEPRINT: CTA feedback
-   Replace the illustrative token names with the project's existing
-   hover and focus tokens. Keep motion to a brief press response.
-   A hover lift or shadow is not required. */
-.hero-cta {
-  transition: background-color 180ms ease-out, color 180ms ease-out,
-    border-color 180ms ease-out, outline-color 180ms ease-out,
-    transform 120ms ease-out;
+.hero-cta:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) {
   .hero-cta:hover {
@@ -407,25 +370,16 @@ const itemVariants = {
     border-color: var(--button-hover-border);
   }
 }
-.hero-cta:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
-}
 .hero-cta:active {
   transform: scale(0.98);
 }
 ```
 
-**Parallax structure (if reference implies it):** This is a DOM-layering illustration only. Route all scroll-linked motion implementation, animation timing and reduced-motion behavior through Motion Engineering; do not implement a parallel motion system from this example.
+**Parallax structure (if the approved reference implies it):** This is a DOM-layering illustration only. Keep the background and content as separate layers; route all scroll-linked motion implementation, timing, performance and reduced-motion behavior through Motion Engineering. Do not add `will-change` until the motion implementation has been profiled.
+
 ```html
-<!-- BLUEPRINT: Parallax-ready DOM
-     WHY: Separate layers let you apply different scroll 
-     speeds via JS transform. will-change hints the GPU 
-     to prepare for animation. The actual parallax offset 
-     uses useScroll + useTransform from Motion, NOT 
-     window.addEventListener('scroll'). -->
 <section class="hero relative min-h-[100svh] overflow-hidden">
-  <div class="hero-bg absolute inset-0 will-change-transform">
+  <div class="hero-bg absolute inset-0">
     <img ... class="w-full h-full object-cover" />
   </div>
   <div class="hero-content relative z-10">
@@ -434,27 +388,7 @@ const itemVariants = {
 </section>
 ```
 
-**Rotating text badge (if reference shows it):**
-```css
-/* BLUEPRINT: Rotating badge
-   Rotate only when motion communicates meaning or the approved reference requires it; otherwise keep the badge static.
-   Use SVG textPath along a circle for curved text.
-   Place in a bottom corner (absolute bottom-8 left-8), 
-   not floating randomly. */
-.rotating-badge {
-  width: 100px;
-  height: 100px;
-  animation: spin 12s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .rotating-badge { animation: none; }
-}
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-```
-
----
+**Rotating text badge:** Keep it static by default. If rotation communicates meaning or the approved reference requires it, describe that intent and route the animation to Motion Engineering. Use SVG `textPath` for curved text when appropriate; do not ship a permanent rotation loop as decoration.
 
 ### → Mobile Collapse
 
