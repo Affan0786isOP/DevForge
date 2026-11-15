@@ -610,7 +610,7 @@ The ocean and sky share a visual language:
     #9ca3af 100%
   );
   /* Lightning flash animation */
-  --flash-color: rgba(251, 191, 36, 0.3);
+  --flash-color: rgba(251, 191, 36, 0.3); /* Accent token only; any flash animation belongs to Motion Engineering. */
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -651,7 +651,6 @@ The ocean and sky share a visual language:
   height: var(--wave-height, 100px);
   background: var(--wave-color);
   opacity: var(--wave-opacity, 0.6);
-}
 }
 
 /* Static cloud pattern by default. Delegate any requested drift to Motion Engineering. */
