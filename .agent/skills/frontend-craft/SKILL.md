@@ -25,7 +25,7 @@ Use this file as a lightweight router. Do not preload the seven component skills
 2. Load the one skill that most directly owns the task. Add another only when the work genuinely crosses its domain.
 3. For a new general-purpose interface, start with `frontend-design`. Add `pick-ui-library` only when the user asks for a library decision or explicitly authorizes one.
 4. For a landing page, use `landing-page-design`; add `frontend-design` only for broader product/interface decisions beyond the page.
-5. For an existing UI overhaul, use `visual-redesign`; add `unslop` only when generic or templated treatment is a specific part of the problem.
+5. For an existing UI overhaul, use `visual-redesign`; add `unslop` only when generic or templated treatment is a specific part of the problem. **Exception:** when the deliverable is a marketing, product, launch or conversion-focused landing page (including a redesign of an existing one), `landing-page-design` is primary for page narrative and section architecture; add `visual-redesign` as a supporting skill only when preserving an existing implementation's behavior and structure is a material constraint. `visual-redesign` is primary for existing application/product interfaces that are not landing pages.
 6. For dark-theme work, use `dark-mode-engineering`. Add `frontend-design` only when the work also requires broader visual-system decisions.
 7. For mobile-specific work, use `mobile-native`. Add `frontend-design` only when a new overall design direction is also needed.
 8. Prefer the project's existing stack. Do not invoke `pick-ui-library` or introduce a dependency merely because a specialist mentions a preferred library.
