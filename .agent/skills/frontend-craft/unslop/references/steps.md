@@ -37,11 +37,11 @@
 ## 4. Copy
 
 - Headlines say what the product does for whom, in plain words, so they could not fit another product. Use the facts already on the page and do not invent new ones.
-- No exclamation marks in interface text, and never `!!`.
+- Keep punctuation restrained. Avoid repeated exclamation marks as a default, but follow the approved brand voice and the meaning of the message; punctuation is not a pass/fail style ban.
 - No greeting headlines like `Welcome back, Damir! 👋`. The title names the context, like the page name or the period, for example `October 2026`.
 - Short labels. `Search`, not `Search anything...`.
 - A change says what it compares to, like `+12% vs last month` or `3 fewer vs last month`.
-- Headlines, subheads, labels, buttons and captions end without a period. Only paragraphs of several sentences keep their periods.
+- Short UI labels usually omit terminal periods; use punctuation when grammar, localization, accessibility or the product's established voice calls for it. Apply one consistent convention within a component.
 - No hype words like supercharge, seamless, unlock, magic, revolutionize or game-changing, and no `AI-powered` on everything.
 - Claims that cannot be checked, like `Loved by 10,000+ teams` or `10x faster`, become quiet and specific if the user confirms they are real, and are removed otherwise. Ask, and list them in the report.
 - Clearly labelled sample data uses plausible values rather than obvious filler such as `[X]` or `123,456`; never present invented names, metrics or records as real evidence.
@@ -105,6 +105,6 @@
 - Remove motion that loops for no reason, like `animate-pulse` or `animate-ping` on things that are not live, shimmer on headings, breathing glows, floating elements and parallax.
 - Remove `transition-all`, bouncy springs, `hover:scale` on cards and anything that moves more than a few pixels on hover.
 - Keep motion that explains something. A hover is a quick color or surface change, a press is a tiny scale down, a menu fades and rises a few pixels from where it opens, a changed number tweens.
-- Transition color, background, border, opacity and transform, and name them, like `transition-colors` or `transition-[transform,opacity]` in Tailwind, instead of a catch all. Never animate width, height, top, left, margins or large blurs, they stutter on weak devices.
+- For short state feedback, transition color, background, border, opacity and transform explicitly rather than using a catch-all. For continuous or spatial animation, prefer transform and opacity. Avoid animating layout-driving properties such as width, height, top, left and margins, or large blurs, because they can stutter on weaker devices.
 - One easing curve and a few durations across the screen, from the tokens. Short for feedback, a little longer for things that enter.
 - At most one entrance on load, a short fade and rise for the main content with a small stagger. Not every card flying in from a different side.
