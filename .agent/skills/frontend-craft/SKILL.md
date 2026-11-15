@@ -16,7 +16,7 @@ Use this file as a lightweight router. Do not preload the seven component skills
 | `visual-redesign` | An existing interface needs a visual overhaul while retaining its purpose and behavior | Diagnose and improve an existing UI without damaging its behavior |
 | `unslop` | An interface looks generic, templated, repetitive or AI-generated | Remove generic patterns and strengthen product-specific character |
 | `dark-mode-engineering` | Implementing, debugging or auditing dark mode, theme tokens, contrast and consistency | Dark-theme design and implementation |
-| `mobile-native` | Building or refining mobile-first interfaces, touch interactions or mobile browser behavior | Mobile-specific UX and platform implementation |
+| `mobile-native` | Fixing or auditing mobile web-platform behavior such as touch, viewport, safe areas, scrolling or browser chrome | Phone-browser behavior and real-device verification |
 | `pick-ui-library` | The user asks for a UI-library recommendation or explicitly authorizes choosing/changing one | Evaluate and choose a UI library against project constraints |
 
 ## Routing rules
