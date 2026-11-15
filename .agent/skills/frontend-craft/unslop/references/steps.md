@@ -8,7 +8,7 @@
 - Things line up. Icons sit in one column, labels start on one line, numbers align right in one column. Nothing is nudged off the line with a stray translate or odd margin.
 - Padding follows density. Compact panels and sidebars around 16, cards 20 to 24, page edges 24 to 32.
 - Navigation is the densest part of an app. Rows are 32 to 36 tall with 2 to 4 between them, icons in one column, labels on one line. A section label sits closer to its own items than to the section above it, like 24 above and 8 below. Measure the sidebar after the pass, it is where spacing breaks most often.
-- Remove one-off values that break the rhythm, like `mt-[13px]` or `py-[11px]`, and replace them with steps from the scale.
+- Remove one-off values only when they disrupt rhythm or lack a defensible reason; do not normalize values solely to match the scale in `tokens.md`.
 
 ## 2. Color
 
@@ -42,7 +42,7 @@
 - Short labels. `Search`, not `Search anything...`.
 - A change says what it compares to, like `+12% vs last month` or `3 fewer vs last month`.
 - Short UI labels usually omit terminal periods; use punctuation when grammar, localization, accessibility or the product's established voice calls for it. Apply one consistent convention within a component.
-- No hype words like supercharge, seamless, unlock, magic, revolutionize or game-changing, and no `AI-powered` on everything.
+- Avoid habitual hype words such as supercharge, seamless, unlock, magic, revolutionize or game-changing. Keep a term when it is accurate, product-specific and part of the approved voice; do not add `AI-powered` as a generic label.
 - Claims that cannot be checked, like `Loved by 10,000+ teams` or `10x faster`, become quiet and specific if the user confirms they are real, and are removed otherwise. Ask, and list them in the report.
 - Clearly labelled sample data uses plausible values rather than obvious filler such as `[X]` or `123,456`; never present invented names, metrics or records as real evidence.
 - Badges like `PRO`, `New ✨` or `Beta 🚀` go away unless the product really needs them, and then they are quiet text.
@@ -106,5 +106,5 @@
 - Remove `transition-all`, bouncy springs, `hover:scale` on cards and anything that moves more than a few pixels on hover.
 - Keep motion that explains something. A hover is a quick color or surface change, a press is a tiny scale down, a menu fades and rises a few pixels from where it opens, a changed number tweens.
 - For short state feedback, transition color, background, border, opacity and transform explicitly rather than using a catch-all. For continuous or spatial animation, prefer transform and opacity. Avoid animating layout-driving properties such as width, height, top, left and margins, or large blurs, because they can stutter on weaker devices.
-- One easing curve and a few durations across the screen, from the tokens. Short for feedback, a little longer for things that enter.
+- Check whether remaining motion has a consistent, purposeful feel. Reuse the project's established motion tokens; do not invent durations or easing values in this pass.
 - At most one entrance on load, a short fade and rise for the main content with a small stagger. Not every card flying in from a different side.
