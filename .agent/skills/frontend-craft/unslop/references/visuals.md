@@ -39,7 +39,7 @@ What tends to fail:
 
 ## Objects for moments
 
-Besides whole scenes, generate single objects to place into the interface, like a payment card, a phone, a parcel, a coffee cup or a notebook from the product's world. They make a coded preview feel real.
+When a generated asset is explicitly in scope, a single object can be more useful than a whole scene: a payment card, phone, parcel, coffee cup or notebook from the product's world. It can make a coded preview feel real.
 
 - Ask for one object, studio lit, on a plain background in the exact page color, with soft contact shadow and nothing else in frame.
 - Ask for the angle you need in the layout, like "tilted 20 degrees, seen slightly from above".
@@ -57,7 +57,7 @@ Look for an image generation tool among the tools you have, for example an MCP s
 - Run once. Judge the result against the one sentence and the palette before trying again, and change the prompt rather than rerolling the same one.
 - Save the result into the project's assets, not a temporary URL.
 
-If there is no tool and the screen needs a scene or an object, say so before the Visuals pass and offer to connect one, like an MCP server for fal, Replicate, OpenAI images or Higgsfield, then go on once it is connected. If the user skips it, leave the slot empty and put the prompt in your report, not on the page. The empty slot is a plain surface step of the exact size with the radius of the layout and no text inside, so nothing unfinished can ship by accident. Tell the user which kind of service can generate it and the file name to save it under.
+If the user has explicitly requested a generated scene or object and no suitable image tool is available, explain the limitation and offer a connection. If they decline, leave a clearly documented asset slot and provide the prompt separately; do not put placeholder text or a fake image on the page. If no generated asset was requested, continue with a truthful code-built preview instead.
 
 ## Prompt recipe
 
