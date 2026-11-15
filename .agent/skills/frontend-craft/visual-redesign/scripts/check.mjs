@@ -69,8 +69,8 @@ rule('leading-tight-display','type','warn','Tailwind v4 sets display line-height
 rule('tracking-crushed','type','advisory','Tracking at or past -0.05em costs legibility. Note this is exactly Tailwind tracking-tighter, so the framework default lands on the trigger.','Tighten optically at the shipping size, around -0.02em.');
 rule('flat-type-scale','type','warn','Many type sizes spanning a narrow range. The failure is too many steps that all look alike, not too few.','Fewer steps, more contrast. Span more than 2x, and use weight and color for hierarchy.');
 // space / surface
-rule('border-plus-shadow','space','warn','A hairline says flat and defined; a wide blur says floating. Committing to both on one element is physically contradictory.','Pick one: a defined edge, or elevation. In dense UI prefer a tonal surface step.');
-rule('monotonous-rhythm','space','warn','The same section padding repeated down the page asserts that every region has equal weight.','Vary the rhythm. Give at least one section a different value to mark a change of register.');
+rule('border-plus-shadow','space','advisory','A hairline with a wide shadow can be an inherited pairing, but some components deliberately use both for separate edge-definition and elevation roles. Inspect the rendered purpose before changing it.','Keep both only when each has a distinct role; otherwise prefer the project\'s primary elevation method.')
+rule('monotonous-rhythm','space','advisory','Repeated section padding may indicate inherited rhythm, but source scanning cannot tell section spacing from component spacing or judge whether repetition supports continuity.','Inspect rendered page regions; vary rhythm only when it clarifies a real change of register.')
 rule('padding-conflict','meta','error','Conflicting utilities in one class string. Which wins is decided by emitted-stylesheet order, not by the order written, so the author could not have predicted or checked the result.','Remove one.');
 rule('display-conflict','meta','error','Two display/position utilities on one element. Same reasoning as above.','Remove one.');
 rule('size-conflict','meta','error','Two font-size utilities on one element.','Remove one.');
@@ -79,7 +79,7 @@ rule('invalid-class','meta','error','This utility does not exist and silently do
 rule('no-active-state','states','warn','This file styles hover but never :active, so a press has no visual receipt. Rated the strongest single item in the audit.','Add an :active state; respond on pointer-down, not on release.');
 rule('outline-none','states','error','outline removed with no focus replacement in this file. This deletes a working default and strands keyboard users.','Add :focus-visible with a 2px ring at 3:1 contrast.');
 rule('transition-all','motion','warn','transition-all animates properties you did not choose, including layout properties.','List the properties explicitly.');
-rule('layout-animation','motion','warn','Animating a layout-driving property forces layout every frame.','Animate transform and opacity. For height use grid-template-rows.');
+rule('layout-animation','motion','warn','This property can trigger layout during animation; grid-template-rows is also layout-driven, not a compositor shortcut.','Prefer transform and opacity for movement. Keep a size/layout transition only when the behavior requires it and performance has been checked.')
 rule('div-onclick','states','warn','A click handler on a non-interactive element has no keyboard access, no focus, and no role.','Use <button> for actions and <a> for navigation.');
 rule('redundant-aria','states','advisory','ARIA that duplicates a native role is a no-op — it signals accessibility without adding any.','Remove it; the native element already carries the role.');
 // motion
@@ -277,7 +277,7 @@ function scanFile(path, root) {
 
     // states / motion
     if (/transition-all|transition\s*:\s*all\b/.test(L)) F(i, 'transition-all', 'transition-all');
-    if (/(?:transition|animation)[^;]*\b(width|height|top|left|right|bottom|margin|padding)\b/.test(L))
+    if (/(?:transition|animation)[^;]*\b(width|height|top|left|right|bottom|margin|padding|min-width|min-height|max-width|max-height|flex-basis|grid-template-columns|grid-template-rows)\b/.test(L))
       F(i, 'layout-animation', line.trim().slice(0, 70));
     if (/outline\s*:\s*none|outline-none/.test(L) && !hasFocusVis) F(i, 'outline-none', 'outline removed, no :focus-visible in file');
     if (/<div[^>]*\bonclick/i.test(L) || /<div[^>]*\bonClick=/.test(line)) F(i, 'div-onclick', '<div> with click handler');
@@ -363,5 +363,5 @@ if (flags.has('--json')) {
 }
 
 const strict = flags.has('--strict');
-const fail = out.some(f => f.severity === 'error' || (strict && f.severity !== 'advisory') || (strict && f.severity === 'advisory'));
+const fail = out.some(f => f.severity === 'error') || (strict && out.length > 0);
 process.exit(fail ? 1 : 0);
