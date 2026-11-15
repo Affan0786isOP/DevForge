@@ -71,7 +71,7 @@ Select and ORDER sections. The sequence matters more than individual section qua
 
 ### → The Persuasion Sequence Framework
 
-Landing pages follow a conversion psychology order. Not every page needs every section, but the ORDER is non-negotiable:
+Use this as a default narrative order for the sections the page actually needs. Not every page needs every section; retain the relative order of selected sections when that sequence matches the visitor's decisions:
 
 ```
 HERO (handled by `references/hero.md`)
@@ -225,7 +225,7 @@ One massive visual (product screenshot, video embed, interactive demo) centered 
   [eyebrow: mono label]
   [heading: text-3xl lg:text-4xl, max-w-2xl mx-auto, mb-4]
   [subtext: text-lg, muted, max-w-xl mx-auto, mb-12]
-  [visual: rounded-2xl overflow-hidden, shadow-2xl, border border-white/10]
+  [visual: rounded-2xl overflow-hidden, border border-white/10]
     [product screenshot or video, full-width within container]
   [optional floating detail cards: absolute positioned, showing UI details]
 ```
@@ -248,7 +248,7 @@ A single horizontal row of client logos, muted to grayscale, on a slightly diffe
 [section: py-12 lg:py-16, border-y border-white/5 (dark) or border-black/5 (light)]
   [optional small label: "Trusted by teams at" - text-xs, muted, uppercase, tracking-wide, mb-6, text-center]
   [logo row: flex items-center justify-center gap-12 lg:gap-16, flex-wrap]
-    [each logo: h-6 lg:h-8, opacity-40 hover:opacity-80, transition, grayscale]
+    [each logo: h-6 lg:h-8, opacity-40, grayscale; optional hover feedback is capability-gated in CSS]
 ```
 
 ```css
@@ -396,7 +396,7 @@ Large image cards in a 2-column asymmetric grid. One card is taller, creating vi
   [heading + subtext, mb-16]
   [gallery: grid grid-cols-1 lg:grid-cols-2 gap-6]
     [card: group, rounded-2xl, overflow-hidden, aspect-[4/3] or aspect-[3/4] - VARY]
-      [image: w-full h-full object-cover, transition group-hover:scale-105]
+      [image: w-full h-full object-cover; keep static by default, with optional non-motion feedback only when useful]
       [overlay: absolute bottom-0 inset-x-0, p-6, bg-gradient-to-t from-black/60 to-transparent]
         [client name: text-lg font-semibold, text-white]
         [result line: text-sm text-white/70]
@@ -494,7 +494,7 @@ Single-column accordion with smooth expand/collapse. Questions are left-aligned,
       [trigger: flex justify-between items-center, cursor-pointer, w-full]
         [question: text-base font-medium, text-left]
         [icon: w-5 h-5, transition rotate, text-muted]
-      [answer panel: overflow-hidden, transition max-height]
+      [answer panel: overflow-hidden; open and closed states]
         [answer text: text-sm muted, pt-4, leading-relaxed, max-w-2xl]
 ```
 
@@ -645,7 +645,7 @@ One massive number or statement centered in a generous vertical space. Nothing e
 
 #### Break Architecture C: The Horizontal Marquee
 
-Use a continuously scrolling strip only when movement communicates a live or time-based sequence, or when the content genuinely benefits from ticker behavior. Do not use it as decorative filler or for ordinary static logos and tags; a static strip is the better default. Respect reduced-motion preferences.
+Use a continuously scrolling strip only when movement communicates a live or time-based sequence, or when the content genuinely benefits from ticker behavior. Do not use it as decorative filler or for ordinary static logos and tags; a static strip is the better default. The animation below illustrates the intended behavior only; route production implementation, timing and reduced-motion handling through Motion Engineering.
 
 ```
 [section: py-6, overflow-hidden, border-y border-white/5]
@@ -713,9 +713,9 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 | Check | PASS/FAIL |
 |---|---|
 | Persuasion sequence order is maintained (WHAT → PROOF → HOW → RESULTS → PRICE → OBJECTIONS → CTA) | |
-| CTA is repeated max 2-3 times across the full page (hero CTA + final CTA + optionally one mid-page) | |
+| CTA placement is reviewed for unnecessary repetition; a CTA recurs only where it supports a visitor decision, not to satisfy a fixed quota | |
 | The final CTA section exists and is NOT the footer | |
-| No more than 3 sections exist between the hero CTA and the next CTA opportunity | |
+| The distance between CTA opportunities is reviewed for friction; section count is a prompt, not a hard limit | |
 
 ### Anti-Slop Diff
 
@@ -733,8 +733,8 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 
 | Check | PASS/FAIL |
 |---|---|
-| All multi-column layouts collapse to single column below 768px | |
-| Section spacing reduces proportionally on mobile (`py-24 → py-16`) | |
+| Multi-column layouts collapse when their content no longer has sufficient room; 768px is a starting breakpoint, not a universal threshold | |
+| Section spacing is adjusted for mobile density and hierarchy rather than scaled by a fixed ratio | |
 | No horizontal overflow on any section | |
 | Images scale or hide appropriately | |
 | Touch targets minimum 44px | |
@@ -743,7 +743,7 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 
 ## Section Transition Patterns
 
-How sections connect to each other is as important as the sections themselves. Do NOT just stack sections with identical padding.
+How sections connect to each other is as important as the sections themselves. Review repeated padding for accidental monotony, but keep a consistent rhythm when it communicates continuity or grouping.
 
 ### → Background Transitions
 
@@ -752,7 +752,7 @@ How sections connect to each other is as important as the sections themselves. D
 | **Subtle tone shift** | Use when a tonal change clarifies a new section; continuous backgrounds are equally valid |
 | **Border separator** | `border-t border-white/5` between sections. Clean, editorial |
 | **Gradient bleed** | Section A's background gradient bleeds into Section B's top edge. Creates flow |
-| **Hard contrast** | Dark section → light section or vice versa. Use sparingly (max once per page) for dramatic effect |
+| **Hard contrast** | Dark section → light section or vice versa. Use only when the change of register benefits from it; there is no page-wide quota |
 
 ### → Spacing Rhythm
 
@@ -774,8 +774,8 @@ These apply to every section regardless of architecture:
 
 > **Show, don't tell.** Product screenshots beat feature lists. Real metrics beat adjectives. Client logos beat "trusted by thousands." Visual evidence converts harder than written claims.
 
-> **Vary the rhythm.** A page where every section is `py-32, centered heading, 3-column grid, repeat` is a wall. Alternate densities, layout directions, background tones, and content types.
+> **Review the rhythm.** A page where every section is `py-32, centered heading, 3-column grid, repeat` may read as a wall. Test changes in density, layout direction, background tone or content type, but retain repetition when it supports a coherent sequence or comparison.
 
-> **Kill the third card.** If you catch yourself making a 3-equal-card grid for the third time on the same page, stop. Use a different architecture. The 3-card grid is the most overused pattern in web design.
+> **Question repeated card grids.** If a 3-equal-card grid appears for the third time, pause and check whether the content benefits from comparison or whether another architecture would clarify the hierarchy. Keep the grid when it remains the clearest fit.
 
 > **One section, one job.** Each section answers ONE visitor question. If a section is trying to showcase features AND display testimonials AND show pricing, split it into separate sections.
