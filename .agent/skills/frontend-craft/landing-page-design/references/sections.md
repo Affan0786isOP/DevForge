@@ -431,7 +431,7 @@ Answers "what does it cost?" - must feel transparent, not overwhelming.
 
 *Best for: SaaS with 2-3 plans*
 
-2-3 pricing cards side by side. The recommended plan is visually elevated (different background, subtle border glow, or "Popular" badge). Cards are NOT identical height - the popular plan can be slightly taller.
+2-3 pricing cards side by side. If one plan is genuinely recommended, distinguish it with a restrained treatment (different surface, border or "Popular" label). Keep tiers aligned to support comparison; do not force unequal heights when the content is parallel.
 
 ```
 [section: py-24 lg:py-32, max-w-5xl mx-auto px-6]
