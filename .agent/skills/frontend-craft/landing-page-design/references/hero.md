@@ -243,26 +243,23 @@ Hero headings are not "big text." They are architectural elements that structure
 **Heading CSS blueprint:**
 
 ```css
-/* BLUEPRINT: Hero heading
-   WHY: clamp() makes the heading responsive without breakpoints.
-   Negative letter-spacing is critical at large sizes - positive
-   tracking on massive text creates a loose, amateurish feel.
-   line-height below 1.0 lets ascenders and descenders overlap
-   slightly, which looks intentional at display scale. */
+/* BLUEPRINT: Hero heading — illustrative values only.
+   Tune the type size, weight, tracking and leading to the selected face,
+   actual copy, script, viewport and composition. No lower bound is universal. */
 .hero-heading {
-  font-size: clamp(2.5rem, 7vw, 8rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+  font-size: clamp(2rem, 7vw, 8rem); /* starting point; adjust lower bound to fit the brief */
+  font-weight: 500; /* example only; use the chosen display role's appropriate weight */
+  letter-spacing: -0.02em; /* example only; tune optically */
+  line-height: 1.05; /* example only; avoid clipping the chosen face and script */
   text-wrap: balance;
   max-width: 18ch; /* prevents 4+ line wraps */
 }
 
-/* For 1-3 word headings, go larger */
+/* For 1–3 word headings, a larger scale may fit; do not force it */
 .hero-heading--short {
-  font-size: clamp(4rem, 14vw, 18rem);
-  letter-spacing: -0.05em;
-  line-height: 0.85;
+  font-size: clamp(3rem, 14vw, 18rem); /* example only; tune the lower bound */
+  letter-spacing: -0.02em; /* example only; tune optically */
+  line-height: 1.0; /* example only; avoid clipping */
 }
 ```
 
