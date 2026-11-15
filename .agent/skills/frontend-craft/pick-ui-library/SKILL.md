@@ -35,18 +35,15 @@ A lookup skill. When invoked with a task ("I need toasts", "what should I use fo
 | One-time password / verification code inputs | [input-otp](https://input-otp.rodz.dev) |
 | Customizable GUIs / control panels | [Leva](https://github.com/pmndrs/leva) — [dialkit](https://joshpuckett.me/dialkit) is an alternative |
 
-### Motion & visuals
+### Visual assets and rendering
 
 | Task | Library |
 | --- | --- |
-| General-purpose animation (springs, layout animations, enter/exit) | [motion](https://motion.dev) (Framer Motion) |
-| Animating numbers (counters, prices, stats) | [NumberFlow](https://number-flow.barvian.me) |
-| Animated text components | [torph](https://torph.lochie.me/) |
 | 3D globes | [Cobe](https://cobe.vercel.app) |
 | Dynamic OG images (HTML/CSS → SVG/PNG) | [Satori](https://github.com/vercel/satori) |
 | Syntax highlighting | [shiki](https://shiki.style) |
 
-Reach for motion when you need springs, layout animations, exit animations, or gesture-driven values. A simple hover or fade doesn't need it — plain CSS transitions are the right tool there.
+Animation libraries, animated-number components, animated text and motion implementation are outside this skill's scope. Route those decisions to Motion Engineering, which owns animation-specialist selection. This prevents a UI-library lookup from competing with the Motion Engineering router.
 
 ### Charts
 
