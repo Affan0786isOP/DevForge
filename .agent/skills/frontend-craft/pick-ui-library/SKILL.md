@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+When this skill is invoked without a task or specific question, respond only with:
 
 > I'm ready to pick the right library for your task, my picks come from Emil Kowalski's curated list.
 
