@@ -67,7 +67,7 @@ If the product already has a real brand, like a logo file, a color or a typeface
 
 ## Specialized Execution References
 
-Follow the 9-layer redline pass across the screen. Load references on demand based on current task:
+Follow the 9-layer redline pass across the screen as an audit order, not permission to change product behavior or add motion. Load references on demand based on the current task:
 
 1. **9-Layer Redline Pass (Steps 1–9)**
    - Detailed specifications for:
