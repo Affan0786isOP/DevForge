@@ -58,7 +58,7 @@ co-occurring with a diffuse shadow (blur ≥16px). It is physically contradictor
 flat and defined, the blur says floating and soft. Generated output ships both because each was
 recommended separately.
 
-Choose one:
+Choose a primary method, then add a second only when it has a separate, explicit job. A boundary rule can define an edge while a restrained shadow separates the same surface from a busy background; avoid defaulting to a hairline plus a wide shadow on every card.
 
 **Tonal separation** — surfaces differ by lightness step. Material 3 explicitly reversed its own
 earlier guidance here: shadows are no longer applied by default at all elevation levels, and are
