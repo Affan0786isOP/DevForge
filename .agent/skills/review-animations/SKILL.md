@@ -57,7 +57,7 @@ Flag these on sight, hard:
 - `transition: all` (unbounded property animation)
 - `scale(0)` entrances; a fade-only entrance is a finding only when the brief requires spatial continuity and the fade fails to provide it
 - `ease-in` on any UI interaction; weak built-in easing on a deliberate animation
-- Animation on a keyboard shortcut, command-palette toggle, or 100+/day action
+- Decorative animation on a keyboard-triggered or high-frequency action
 - UI timing outside the shared policy without a valid reason
 - `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip
 - Keyframes on toasts, toggles, or anything added/triggered rapidly
@@ -95,12 +95,12 @@ A single markdown table. One row per issue. Never a "Before:/After:" list.
 | --- | --- | --- |
 | `transition: all 300ms` | `transition: transform 200ms var(--ease-out)` | Specify exact properties; `all` animates unintended properties |
 | `transform: scale(0)` | `transform: scale(0.95); opacity: 0` | Nothing appears from nothing — `scale(0)` looks like it came from nowhere |
-| `ease-in` on dropdown | `ease-out` + custom curve | `ease-in` delays the moment the user watches most; feels sluggish |
+| Slow-start easing on a dropdown | The project's appropriate response token | Slow-start easing delays the visible response; reuse established motion tokens |
 | `transform-origin: center` on popover | `var(--transform-origin)` (Base UI) | Popovers scale from their trigger, not center (modals are exempt) |
 
 ### Part 2 — Verdict (REQUIRED)
 
-Group remaining commentary by impact tier, highest first. Omit empty tiers.
+Group remaining commentary by impact tier, highest first. Omit empty tiers. Use only the impact classes and shared thresholds defined by the motion policy.
 
 1. **Feel-breaking regressions** — sluggish easing, comes-from-nowhere, fires on high-frequency/keyboard actions.
 2. **Missed simplifications** — animations that should be removed or drastically reduced.
@@ -111,7 +111,7 @@ Group remaining commentary by impact tier, highest first. Omit empty tiers.
 
 Close with an explicit decision:
 
-- **Block** — any feel-breaking regression, animation on a keyboard/high-frequency action, `scale(0)`/`ease-in` on UI, or a proven high-cost paint/layout animation with a straightforward safe fix.
+- **Block** — any feel-breaking regression, decorative animation on a keyboard/high-frequency action, `scale(0)`/sluggish slow-start easing on ordinary UI, or a proven high-cost paint/layout animation with a straightforward safe fix.
 - **Approve** — no feel-breaking regressions, no obvious motion that should be deleted, durations and easing within bounds, interruptibility handled where needed, reduced-motion respected.
 
 Be specific and cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [STANDARDS.md](STANDARDS.md) rather than approximating.
