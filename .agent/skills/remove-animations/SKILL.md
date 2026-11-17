@@ -54,12 +54,12 @@ Can you name its purpose — feedback, spatial consistency, state indication, pr
 │        └── No → DELETE.
 └── Yes → Is it seen tens of times a day (hover, frequent toggles, list expansion)?
           ├── Yes → REDUCE to the near-imperceptible version (see "Reducing").
-          └── No → Is it over budget (UI animation > 300ms, or a slide/scale where a fade would carry the same meaning)?
+          └── No → Is it outside the shared timing policy without a valid exception, or is the travel/scale greater than the purpose needs?
                    ├── Yes → REDUCE.
                    └── No → KEEP.
 ```
 
-Marketing pages get more latitude than product UI: explanation and a single hero entrance can stay. Repeated scroll reveals on every section still fail — the visitor sees them once per section, on every visit, and they hold content back from people who scroll fast.
+Marketing pages get more latitude than product UI when an editorial sequence is explicitly requested: explanation and a selected hero entrance may stay. Repeated scroll reveals on every section still fail when they add no hierarchy and hold content back from people who scroll fast.
 
 ## Reducing
 
@@ -87,9 +87,9 @@ Sweep for these — each is a known class of motion that rarely survives the gat
 - Table rows that animate in when data loads
 
 **Over-engineering**
-- Spinners on operations that resolve in under 300ms — the flash reads as a glitch
-- Skeleton shimmer on content that loads in under 300ms
-- `transition: all` — delete it and list only the properties that actually need to transition, or none
+- Loading indicators that flash for operations which finish before the indicator can communicate useful progress
+- Skeleton shimmer on content that loads before the shimmer provides value
+- `transition: all` — remove the unbounded transition in subtractive mode; if a narrower transition is still needed, report it for `animation-engineering` rather than adding replacement motion here
 
 Useful sweeps: grep for `transition`, `animation`, `@keyframes`, `motion.`, `animate={`, `whileInView`, `whileHover`, `AnimatePresence`, `layout`, `stagger`, `infinite`, `animate-`, `IntersectionObserver`, `transition: all`.
 
@@ -135,7 +135,7 @@ One row per change, ordered by how often the user hits it:
 | # | Location | Was | Verdict | Deciding branch |
 | --- | --- | --- | --- | --- |
 | 1 | `CommandMenu.tsx:24` | 200ms scale + fade on open/close | Deleted | Keyboard-triggered |
-| 2 | `ProjectCard.tsx:31` | `hover:scale-105` with shadow growth | Reduced → border color, 150ms `ease` | Tens/day hover |
+| 2 | `ProjectCard.tsx:31` | `hover:scale-105` with shadow growth | Removed decorative lift and shadow transition | Frequent hover surface |
 | 3 | `sections/*.tsx` | `whileInView` fade-up on 9 sections | Deleted, `initial` opacity removed | No purpose |
 
 ### Part 2 — Kept (REQUIRED)
