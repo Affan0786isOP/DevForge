@@ -4,17 +4,17 @@ This is an optional editorial palette, not the DevForge default. Follow the shar
 
 ## Phase 2: Choreography
 
-Motion is choreography. Every element has an entrance cue, a duration, an easing curve, and a relationship to the elements around it. This phase creates the timing sheet - the musical score of the page.
+Motion is choreography. Each selected element has an entrance cue, a duration, an easing curve, and a relationship to the other selected elements. This phase creates the timing sheet - the score for the motion the brief actually needs.
 
 ### → The Easing Palette
 
-This is the single most important section in the entire skill. The easing palette defines the emotional language of every animation on the page. Using the wrong curve is like playing a wrong note in a symphony - even non-musicians can feel it.
+This is the central creative option in this reference. The easing palette defines the emotional language of the selected choreography. Using the wrong curve is like playing a wrong note in a symphony - even non-musicians can feel it.
 
 The palette has THREE tiers, ordered by quality. Use the highest tier your browser support allows.
 
 ---
 
-**TIER 1: Spring Physics via CSS `linear()` - THE GOLD STANDARD**
+**TIER 1: Spring Physics via CSS `linear()` — Expressive Option**
 
 CSS `linear()` can approximate a sampled spring response with overshoot and settle. It is one expressive option for supported target browsers, not a universal quality requirement or a substitute for a native spring when direct manipulation is involved.
 
@@ -37,13 +37,13 @@ CSS `linear()` can approximate a sampled spring response with overshoot and sett
      Character: Explosive start, tiny overshoot (~2%), soft settle.
      This is the iOS sheet-present / notification-arrive curve.
      Use selectively on a focal hero entry or one deliberate editorial reveal. It is not the default curve for product UI or every element that appears. */
-  --spring-snappy: linear(
+  --awwwards-spring-snappy: linear(
     0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%,
     0.938 16.7%, 1.017 19.4%, 1.067 22.5%, 1.089 26.0%,
     1.079 30.3%, 1.049 36.0%, 1.024 42.6%, 1.011 50.3%,
     1.004 59.2%, 1.001 69.3%, 1
   );
-  --spring-snappy-duration: 0.55s;
+  --awwwards-spring-snappy-duration: 0.55s;
 
   /* 2. APPLE SMOOTH SPRING - State changes, position shifts
      Physics: mass=1, stiffness=200, damping=24
@@ -51,13 +51,13 @@ CSS `linear()` can approximate a sampled spring response with overshoot and sett
      two-phase settle. Feels like a precision instrument.
      This is the iOS page-transition / tab-switch curve.
      Use selectively for an explicitly choreographed editorial position change. Do not animate frequent primary navigation or routine tab switches. */
-  --spring-smooth: linear(
+  --awwwards-spring-smooth: linear(
     0, 0.004, 0.016 2.3%, 0.063 4.7%, 0.141 7.2%,
     0.25 9.9%, 0.601 16.5%, 0.815 21.0%, 0.929 25.2%,
     0.987 29.0%, 1.025 33.5%, 1.042 38.0%, 1.04 43.5%,
     1.027 50.0%, 1.013 57.5%, 1.005 67.0%, 1.001 79.0%, 1
   );
-  --spring-smooth-duration: 0.7s;
+  --awwwards-spring-smooth-duration: 0.7s;
 
   /* 3. APPLE BOUNCY SPRING - Playful micro-interactions
      Physics: mass=1, stiffness=500, damping=18
@@ -65,13 +65,13 @@ CSS `linear()` can approximate a sampled spring response with overshoot and sett
      bounce-settle. Feels playful, energetic, delightful.
      Use SPARINGLY on: toggles, like buttons, notification pops,
      small badges, emoji reactions. NEVER on large elements. */
-  --spring-bouncy: linear(
+  --awwwards-spring-bouncy: linear(
     0, 0.014, 0.055 1.8%, 0.218 3.7%, 0.867 8.5%,
     1.085 10.7%, 1.212 12.9%, 1.264 15.0%, 1.262 17.0%,
     1.217 19.5%, 1.098 24.0%, 1.035 28.5%, 0.993 33.0%,
     0.981 38.0%, 0.988 45.0%, 0.998 55.0%, 1.001 68.0%, 1
   );
-  --spring-bouncy-duration: 0.5s;
+  --awwwards-spring-bouncy-duration: 0.5s;
 
   /* 4. MATERIAL 3 EMPHASIZED - Google's expressive motion standard
      Source: Material Design 3 motion spec (legacy cubic-bezier fallback)
@@ -79,20 +79,20 @@ CSS `linear()` can approximate a sampled spring response with overshoot and sett
      This is the M3 "emphasized" transition for container transforms,
      shared element transitions, and FAB expansions.
      Use on: container morphs, expand/collapse, shared transitions. */
-  --m3-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1.0);
-  --m3-emphasized-duration: 0.5s;
+  --awwwards-m3-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1.0);
+  --awwwards-m3-emphasized-duration: 0.5s;
 
   /* 5. MATERIAL 3 EMPHASIZED as SPRING - for spring-capable contexts
      Physics: mass=1, stiffness=300, damping=22
      The spring equivalent of M3 Emphasized - with the overshoot
      that Google's spec now recommends via their spring system. */
-  --m3-spring: linear(
+  --awwwards-m3-spring: linear(
     0, 0.007, 0.029 2.0%, 0.118 4.2%, 0.508 10.9%,
     0.797 15.4%, 0.951 19.2%, 1.029 22.2%, 1.074 25.6%,
     1.088 29.2%, 1.075 33.6%, 1.045 39.5%, 1.02 46.5%,
     1.007 55.0%, 1.001 66.0%, 1
   );
-  --m3-spring-duration: 0.6s;
+  --awwwards-m3-spring-duration: 0.6s;
 }
 ```
 
@@ -117,7 +117,7 @@ For supported browsers, these named alternatives can be used when spring oversho
   --awwwards-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* 8. ENERGETIC SNAP - for hover responses, interactive feedback
-     Faster than --ease-out, designed for immediate tactile response.
+     Faster than the Awwwards entry curve, designed for immediate tactile response.
      The curve front-loads 80% of the motion into the first 30% of
      the duration, creating a "snap" sensation. */
   --awwwards-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
@@ -144,10 +144,10 @@ For supported browsers, these named alternatives can be used when spring oversho
 
 | CSS Keyword | Why it's banned | What to use instead |
 |---|---|---|
-| `ease` | Generic curve that matches nothing. The "I didn't think about this" easing. | `--spring-snappy` or `--awwwards-ease-out` |
+| `ease` | Generic curve that matches nothing. The "I didn't think about this" easing. | `--awwwards-spring-snappy` or `--awwwards-ease-out` |
 | `ease-in` | Slow start, fast end - objects accelerating into a wall. Almost never what you want. | `--awwwards-ease-dramatic` (if you need a slow start) |
-| `ease-out` | Better than `ease`, but still a bland, characterless deceleration. | `--spring-snappy` or `--ease-out` (the custom one) |
-| `ease-in-out` | The "I want this to look smooth" default that looks like nothing. | `--spring-smooth` or `--awwwards-ease-in-out` (the custom one) |
+| `ease-out` | Better than `ease`, but still a bland, characterless deceleration. | `--awwwards-spring-snappy` or `--awwwards-ease-out` (the custom one) |
+| `ease-in-out` | The "I want this to look smooth" default that looks like nothing. | `--awwwards-spring-smooth` or `--awwwards-ease-in-out` (the custom one) |
 | `linear` | Objects don't move at constant speed in nature. Feels robotic and dead. | Only acceptable for `animation-timing-function` on infinite loops (marquees, spinners) |
 
 ⚠ **Drift Warning:** If you write `transition: all 0.3s ease` ANYWHERE in the codebase, the implementation has failed the quality bar. Every transition must use a named curve from the palette. No exceptions. No shortcuts. The easing palette is the DNA of the entire motion experience.
@@ -160,27 +160,27 @@ This is an optional creative constraint for an expressly commissioned Awwwards-s
 
 | Personality | Primary (entries, reveals) | Secondary (state changes, transitions) | Utility (hover, feedback, ambient) |
 |---|---|---|---|
-| **Surgical** | `--ease-out` | `--ease-in-out` | `--awwwards-ease-snap` |
-| **Physical** | `--spring-snappy` | `--spring-smooth` | `--ease-snap` |
-| **Cinematic** | `--ease-dramatic` | `--spring-smooth` | `--ease-in-out` |
+| **Surgical** | `--awwwards-ease-out` | `--awwwards-ease-in-out` | `--awwwards-ease-snap` |
+| **Physical** | `--awwwards-spring-snappy` | `--awwwards-spring-smooth` | `--awwwards-ease-snap` |
+| **Cinematic** | `--awwwards-ease-dramatic` | `--awwwards-spring-smooth` | `--awwwards-ease-in-out` |
 
-These are the recommended presets. You MAY substitute one curve if the project demands it (e.g., swap `--spring-bouncy` for `--spring-snappy` on a playful product) but you MUST NOT exceed three total. If you find yourself reaching for a fourth curve, one of your first three was chosen wrong.
+These are the recommended presets. You MAY substitute one curve if the project demands it (e.g., swap `--awwwards-spring-bouncy` for `--awwwards-spring-snappy` on a playful product) but you MUST NOT exceed three total. If you find yourself reaching for a fourth curve, one of your first three was chosen wrong.
 
 **→ How to choose between Tier 1 and Tier 2:**
 
 | Animation type | Use this tier | Why |
 |---|---|---|
-| **Hero entry, page load reveals** | Tier 1 (`--spring-snappy`) | First impression. Must feel physical and premium. |
-| **Scroll reveals** | Tier 1 (`--spring-snappy`) | User sees dozens of these. Each one must feel alive. |
-| **Button/card hover** | Tier 2 (`--ease-snap`) | Hover is fast and functional. Spring overshoot on hover feels jittery. |
-| **Button click/active** | Tier 1 (`--spring-bouncy`) | Click feedback benefits from the satisfying "pop" of a spring bounce. |
-| **Modal/dialog open** | Tier 1 (`--spring-smooth`) | Modals are spatial - they arrive from somewhere. Springs make this feel real. |
-| **Tab switch/carousel** | Tier 1 (`--spring-smooth`) | Position changes need momentum and settle. |
-| **Background color shift** | Tier 2 (`--ease-in-out`) | Color doesn't have mass. Springs on color feel wrong. |
-| **Gradient animation** | Tier 2 (`--ease-in-out`) or `linear` | Ambient motion. No spring needed. |
-| **Page transition** | Tier 1 (`--spring-smooth`) | Page navigation is a major spatial event. Must feel physical. |
-| **Tooltip appear** | Tier 2 (`--ease-snap`) | Fast, functional, non-theatrical. |
-| **Accordion expand** | Tier 1 (`--spring-snappy`) or Tier 1 (`--m3-spring`) | Height changes with spring settle feel premium. |
+| **Hero entry, page load reveals** | Tier 1 (`--awwwards-spring-snappy`) | First impression. Must feel physical and premium. |
+| **Scroll reveals** | Tier 1 (`--awwwards-spring-snappy`) | User sees dozens of these. Each one must feel alive. |
+| **Button/card hover** | Tier 2 (`--awwwards-ease-snap`) | Hover is fast and functional. Spring overshoot on hover feels jittery. |
+| **Button click/active** | Tier 1 (`--awwwards-spring-bouncy`) | Click feedback benefits from the satisfying "pop" of a spring bounce. |
+| **Modal/dialog open** | Tier 1 (`--awwwards-spring-smooth`) | Modals are spatial - they arrive from somewhere. Springs make this feel real. |
+| **Occasional carousel/segmented selection** | Tier 1 (`--awwwards-spring-smooth`) | Position changes may benefit from momentum and settle; not for frequent primary tab navigation. |
+| **Background color shift** | Tier 2 (`--awwwards-ease-in-out`) | Color doesn't have mass. Springs on color feel wrong. |
+| **Gradient animation** | Tier 2 (`--awwwards-ease-in-out`) or `linear` | Ambient motion. No spring needed. |
+| **Page transition** | Tier 1 (`--awwwards-spring-smooth`) | Page navigation is a major spatial event. Must feel physical. |
+| **Tooltip appear** | Tier 2 (`--awwwards-ease-snap`) | Fast, functional, non-theatrical. |
+| **Accordion expand** | Tier 1 (`--awwwards-spring-snappy`) or Tier 1 (`--awwwards-m3-spring`) | Height changes with spring settle feel premium. |
 | **Floating/ambient** | CSS `linear` keyword | Continuous loops don't need easing - constant speed IS correct. |
 
 ---
@@ -195,16 +195,16 @@ These are the recommended presets. You MAY substitute one curve if the project d
    the CSS approximation. These match the FEEL of the CSS palette. */
 
 const springs = {
-  // Matches --spring-snappy: fast, minimal overshoot
+  // Matches --awwwards-spring-snappy: fast, minimal overshoot
   snappy: { type: "spring", stiffness: 400, damping: 30, mass: 1 },
 
-  // Matches --spring-smooth: gentle, visible settle
+  // Matches --awwwards-spring-smooth: gentle, visible settle
   smooth: { type: "spring", stiffness: 200, damping: 24, mass: 1 },
 
-  // Matches --spring-bouncy: playful pop
+  // Matches --awwwards-spring-bouncy: playful pop
   bouncy: { type: "spring", stiffness: 500, damping: 18, mass: 1 },
 
-  // Matches --m3-spring: Material 3 emphasized
+  // Matches --awwwards-m3-spring: Material 3 emphasized
   emphasized: { type: "spring", stiffness: 300, damping: 22, mass: 1 },
 
   // For hover responses (no spring, just fast decel)
@@ -242,28 +242,28 @@ Map every animation in sequence. This is the score.
 
 | Element | Trigger | Delay | Duration | Easing | Transform | Notes |
 |---|---|---|---|---|---|---|
-| Nav | Page load | 0ms | 600ms | --ease-out | opacity 0→1, y -20→0 | First element to appear |
-| Hero eyebrow | Page load | 100ms | 700ms | --ease-out | opacity 0→1, y 20→0, blur 8→0 | Stagger start |
-| Hero heading | Page load | 200ms | 800ms | --ease-out | opacity 0→1, y 30→0, blur 8→0 | Core focal point |
-| Hero subtext | Page load | 320ms | 700ms | --ease-out | opacity 0→1, y 20→0 | After heading lands |
-| Hero CTA | Page load | 440ms | 600ms | --ease-out | opacity 0→1, y 20→0, scale 0.95→1 | Last hero element |
-| Section heading | Scroll (20% visible) | 0ms | 800ms | --ease-out | opacity 0→1, y 40→0 | Per section |
-| Cards | Scroll (15% visible) | 0/80/160ms | 700ms | --ease-out | opacity 0→1, y 30→0 | Stagger per card |
-| CTA buttons | Hover | 0ms | 500ms | --ease-snap | y 0→-2px, shadow increase | Immediate response |
-| Cards | Hover | 0ms | 400ms | --ease-snap | y 0→-4px, shadow increase | Lift effect |
+| Nav | Page load | 0ms | 160ms | --awwwards-ease-out | opacity 0→1, y -8→0 | Only if the nav needs an entrance |
+| Hero eyebrow | Page load | 40ms | 200ms | --awwwards-ease-out | opacity 0→1, y 12→0, blur 4→0 | Supporting cue |
+| Hero heading | Page load | 80ms | 260ms | --awwwards-ease-out | opacity 0→1, y 16→0, blur 3→0 | Main focal point |
+| Hero subtext | Page load | 140ms | 220ms | --awwwards-ease-out | opacity 0→1, y 10→0 | Only if it supports the heading |
+| Hero CTA | Page load | 180ms | 180ms | --awwwards-ease-out | opacity 0→1, y 8→0 | Do not delay access to the CTA |
+| Selected section heading | Scroll (20% visible) | 0ms | 350ms | --awwwards-ease-out | opacity 0→1, y 12→0 | Only for sections that benefit from a reveal |
+| Selected cards | Scroll (15% visible) | 0/60/120ms | 300ms | --awwwards-ease-out | opacity 0→1, y 8→0 | Stagger a small, purposeful group only |
+| CTA buttons | Hover | 0ms | 140ms | --awwwards-ease-snap | y 0→-2px | Fine-pointer devices only |
+| Cards | Hover | 0ms | 140ms | --awwwards-ease-snap | y 0→-2px | Only for interactive cards; fine-pointer devices only |
 
 **Timing Rules:**
 
 | Rule | Value | Why |
 |---|---|---|
 | Maximum total entry sequence | 800ms | Beyond 800ms, the page feels slow to load |
-| Stagger increment | 80-150ms | Below 80ms feels simultaneous. Above 150ms feels sluggish |
+| Stagger increment | 50-100ms | Use a smaller interval for routine content; keep the total sequence short |
 | Hover response | Use the shared UI timing budget | The interaction must feel immediate and must be gated to hover-capable pointers |
 | Selected editorial reveal duration | 300-500ms | Only for a small number of sections; product UI uses the shared policy |
-| Page transition | 300-500ms | Fast enough to not break flow, slow enough to register |
+| Explicit editorial page transition | 300-500ms | Use only when the user requested a cinematic page-level transition; normal product navigation follows the shared policy |
 | Micro-interaction (toggle, checkbox) | 200-350ms | Functional feedback, not theatrical |
 
-⚠ **Drift Warning:** The #1 AI animation failure is making everything too slow. A 1.5-second fade-in on every section makes the page feel like it's loading, not revealing. Keep scroll reveals under 900ms. Keep hover responses within the shared UI timing budget. Keep total page entry under 800ms.
+⚠ **Drift Warning:** The #1 AI animation failure is making everything too slow. A 1.5-second fade-in on every section makes the page feel like it's loading, not revealing. Keep selected editorial reveals concise (normally 300–500ms) and never gate content. Keep hover responses within the shared UI timing budget. Keep total page entry under 800ms.
 
 ### → Stagger Choreography
 
@@ -297,10 +297,10 @@ For a 2x3 grid, group the entrance rather than delaying every card:
 Before moving to Phase 3, confirm:
 - Easing palette is defined (not using CSS keyword easings)
 - Timing sheet covers every moving element
-- No animation exceeds 900ms duration
+- No ordinary product-UI animation exceeds the shared budget; only expressly requested editorial sequences may be longer
 - Total page entry sequence is under 800ms
 - Stagger increments are 50-100ms
 - Stagger follows visual hierarchy, not DOM order
-- No more than 6-8 items are individually staggered
+- No more than 4-6 focal items are individually staggered
 
 ---
