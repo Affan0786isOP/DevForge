@@ -2,7 +2,7 @@
 
 ## Glossary
 
-_A curated snapshot mirroring the project's `/vocabulary` page; keep the two in sync when either changes._
+_A standalone curated reference for naming motion patterns. If the project later adds a public vocabulary page, keep it aligned with this glossary; do not assume that route exists.
 
 ### Entrances & Exits — how elements appear and disappear
 - **Fade in / Fade out** — Element appears or disappears by changing opacity.
@@ -37,7 +37,7 @@ _A curated snapshot mirroring the project's `/vocabulary` page; keep the two in 
 - **Continuity transition** — A change that keeps the user oriented by visually connecting before and after. For example, making the same rectangle bigger and smaller.
 - **Morph** — One shape smoothly turns into another shape, e.g. Dynamic Island.
 - **Shared element transition** — An element travels and transforms from one position into another, like a thumbnail expanding into a card.
-- **Layout animation** — When an element's size or position changes, it animates to the new spot instead of snapping.
+- **Layout animation** — When an element's size or position changes, it animates to the new spot instead of snapping; the implementation may trigger layout work and should be profiled.
 - **Accordion / Collapse** — A section smoothly expands and collapses its height to show or hide content.
 - **Direction-aware transition** — Content slides one way going forward and the opposite way going back, so navigation has a sense of direction.
 
@@ -116,5 +116,5 @@ _A curated snapshot mirroring the project's `/vocabulary` page; keep the two in 
 - **Perceived performance** — The right animation makes an interface feel faster, even when it isn't.
 - **Frequency of use** — The more often a user sees an animation, the shorter and subtler it should be.
 - **Spatial consistency** — Animating so an element keeps its identity and position across states, so users never lose track of where things went.
-- **Hardware acceleration** — Animating transform and opacity lets the GPU keep motion smooth.
+- **Hardware acceleration** — Browser promotion of eligible animation work to a compositor/GPU path; `transform` and `opacity` are the most dependable candidates, but acceleration is not guaranteed.
 - **Reduced motion** — Respecting the user's prefers-reduced-motion setting by toning down or removing motion.
