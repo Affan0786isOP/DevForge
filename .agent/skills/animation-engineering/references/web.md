@@ -30,7 +30,7 @@ Never present motion options as a menu. Make the call, state the reasoning in on
 
 1. **Run the sequence in order.** Steps 1 and 2 gate everything. Don't reach for a curve before you know whether it animates at all.
 2. **No arbitrary values.** Use the project's tokens and the shared [motion policy](../../motion-engineering/references/motion-policy.md) for default timing/easing. Do not copy numeric standards into local references or invent a parallel curve system.
-3. **Extend the codebase's tokens, don't fork them.** If `--ease-out` or a duration scale already exists, use it. Adding a parallel system is a defect.
+3. **Extend the codebase's tokens, don't fork them.** Reuse the project's motion tokens; use the shared defaults only when no suitable token exists. Adding a parallel system is a defect.
 4. **Reduced motion and hover gating ship with the animation**, not as a follow-up.
 5. **Cheapest tool that works.** Don't install a motion library for a fade.
 
@@ -140,15 +140,15 @@ Self-check before you finish. Each of these is an automatic block in `review-ani
 | `transform: scale(0)` entrance | `scale(0.95)` + `opacity: 0` |
 | `ease-in` on a UI element | `ease-out` or a strong custom curve |
 | Built-in `ease-out` on a deliberate animation | `cubic-bezier(0.23, 1, 0.32, 1)` |
-| Animation on a keyboard shortcut or 100+/day action | No animation |
+| Decorative animation on a keyboard-triggered or high-frequency action | Keep the response immediate |
 | UI duration outside the shared timing policy with no reason | Use the shared policy and existing project tokens |
 | `transform-origin: center` on a trigger-anchored popover | `var(--transform-origin)` (modals exempt) |
 | Keyframes on toasts, toggles, rapidly-triggered elements | CSS transitions |
-| Animating `width`/`height`/`margin`/`padding`/`top`/`left` | `transform` / `opacity` |
+| Repeated layout animation without a justified exception | Prefer `transform` / `opacity`; constrain and profile any exception |
 | Assuming Motion shorthand props are accelerated in every version | Check the installed version's documentation and profile the target browser/device |
 | Ungated `:hover` motion | `@media (hover: hover) and (pointer: fine)` |
 | Missing `prefers-reduced-motion` | Gentler variant, not zero |
-| An explicitly requested group entrance with no hierarchy | Consider a restrained stagger only if it helps; no stagger is mandatory |
+| Adding a stagger by default | Stagger only when it clarifies the hierarchy; it is never mandatory |
 
 ## Output
 
