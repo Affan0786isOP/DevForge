@@ -22,7 +22,7 @@ def read_package_file(path: Path) -> str:
 SKILL_PATH = ROOT / "UPSTREAM-SKILL.md"
 SKILL = read_package_file(SKILL_PATH)
 PATTERNS = read_package_file(ROOT / "references" / "patterns.md")
-README = read_package_file(ROOT / "README.md")
+README = read_package_file(ROOT / "UPSTREAM-README.md")
 CHANGELOG = read_package_file(ROOT / "CHANGELOG.md")
 try:
     PLUGIN = json.loads(read_package_file(ROOT / ".claude-plugin" / "plugin.json"))

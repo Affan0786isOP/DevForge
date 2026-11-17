@@ -11,7 +11,7 @@ Audit snapshot: 17 November 2026. Source revisions are pinned below so future up
 
 ## DevForge missing-file repair
 
-The DevForge Humanizer entrypoint matched the PULSE-2.1 copy exactly, but its references and package support files were missing from the DevForge tree. Restored from the pinned PULSE source: references/patterns.md, references/examples.md, AGENTS.md, CHANGELOG.md, LICENSE, README.md, agents/openai.yaml, three plugin/marketplace manifests, three issue templates, the package validation workflow, and the two Python validation scripts. The source prompt is preserved at UPSTREAM-SKILL.md; the active SKILL.md is now a compatibility router.
+The DevForge Humanizer entrypoint matched the PULSE-2.1 copy exactly, but its references and package support files were missing from the DevForge tree. Restored from the pinned PULSE source: references/patterns.md, references/examples.md, AGENTS.md, CHANGELOG.md, LICENSE, README.md, agents/openai.yaml, three plugin/marketplace manifests, three issue templates, the package validation workflow, and the two Python validation scripts. The source prompt is preserved at UPSTREAM-SKILL.md; the active SKILL.md is now a compatibility router. The original README and AGENTS guide are preserved as UPSTREAM snapshots, with local guidance files describing the compatibility-only role.
 
 ## Conflict decisions
 
