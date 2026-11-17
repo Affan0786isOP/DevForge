@@ -23,11 +23,11 @@ Every property enters this pipeline at one of three points, and the cost differs
 
 | Tier | Properties | Cost |
 | --- | --- | --- |
-| Composite only | `transform`, `opacity`, and in current Chrome/Firefox also `filter`, `clip-path`, `background-color` | Cheapest. Browsers promote these to their own layer. |
-| Paint + composite | `box-shadow`, `border-radius`, `color` | No re-measuring, but a redraw every frame. |
-| Layout + paint + composite | `width`, `height`, `padding`, `margin`, `top`, `left`, `border-width` | Most expensive. One growing element can move everything around it. |
+| Reliable compositor candidates | `transform`, `opacity` | Most dependable candidates for compositor-driven motion; promotion is still browser- and context-dependent. |
+| Context-dependent / paint-sensitive | `filter`, `clip-path`, `box-shadow`, `border-radius`, `color`, `background-color` | May require paint or composite differently across browsers, content, and devices. Measure rather than assuming acceleration. |
+| Layout + paint + composite | `width`, `height`, `padding`, `margin`, `top`, `left`, `border-width`, grid/flex dimensions | Can trigger layout and move surrounding content on every frame. Use only for a justified, constrained exception. |
 
-`transform` and `opacity` change how an element looks, not where it sits in the document flow, so nothing needs re-measuring. Anything else in the composite tier needs testing across browsers and devices; support is uneven.
+`transform` and `opacity` change how an element looks, not where it sits in the document flow, so nothing needs re-measuring. Other properties are not a portable 'composite-only' tier. Their cost depends on browser, layer size, content, and rendering conditions; test the target matrix.
 
 **Swapping down a tier:**
 
@@ -36,7 +36,7 @@ Every property enters this pipeline at one of three points, and the cost differs
 | `width` / `height` / `padding` to grow or shrink | `scale()` |
 | `top` / `left` / `margin` to move | `translate()` (percentages are relative to the element's own size) |
 | `display` / `visibility` swaps | `opacity` |
-| `box-shadow` | `filter: drop-shadow(…)` |
+| `box-shadow` | Consider `filter: drop-shadow(…)` only after profiling; neither technique is universally cheaper |
 
 The last one is the one people miss. An animated shadow looks harmless but repaints the element every frame.
 
@@ -55,9 +55,9 @@ Two things follow:
 | Web Animations API (`element.animate()`, Motion's `animate()` and `motion/react` components) | Can be hardware-accelerated |
 | CSS transitions and keyframes | Can be hardware-accelerated |
 
-Hardware acceleration means the animation runs off the main thread, so it stays smooth no matter what JavaScript is doing. "JS" and "main thread" aren't synonyms: a JS library that hands off to WAAPI can be accelerated, a rAF loop can't.
+When the browser promotes a supported animation to the compositor, it can continue while main-thread JavaScript is busy. This is conditional, not guaranteed. "JS" and "main thread" aren't synonyms: a JavaScript library may hand eligible properties to WAAPI, while a requestAnimationFrame loop remains main-thread work.
 
-Reliably accelerated: `transform` and `opacity`. Gaining support: `filter`, `clip-path`, `background-color`.
+Most dependable candidates: `transform` and `opacity`. Acceleration of `filter` and `clip-path` is browser- and effect-dependent; `background-color` commonly requires paint. Profile the actual implementation.
 
 **The pattern to watch for is motion that runs while the page is doing heavy work**: page transitions, tab indicators during navigation, anything that fires alongside data fetching or hydration. Vercel's dashboard animated its active tab indicator with a Framer Motion shared layout animation. The browser was loading the next page at exactly that moment, so it dropped frames. Moving it to a CSS animation fixed it.
 
@@ -117,7 +117,7 @@ A browser can hand an animation from the CPU to the GPU mid-flight, and that han
 
 **Add it only once you see the shift or measured dropped frames.** Browsers already promote elements animating `transform` or `opacity`, so on the common path it does nothing, and every promoted layer costs GPU memory. Put it on the element that animates, never on `*` or large containers.
 
-Where it earns its place is an expensive paint, like a large blurred or filtered element. Promote it and keep the layer small; a small layer is cheaper to composite than a full-screen one.
+Where it may earn its place is a measured layer-promotion shift or expensive localized effect. Keep the layer small and remove the hint when it is no longer needed; promotion consumes memory and does not make an intrinsically expensive effect free.
 
 ## Should You Avoid JS Animation?
 
