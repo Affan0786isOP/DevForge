@@ -83,7 +83,7 @@ Sweep for these seams — each is a known class of genuine opportunity:
 - Draggable/swipeable elements that snap with no physics → use the platform's supported spring for direct manipulation, hand off release velocity, and apply progressive resistance at boundaries; choose dismissal thresholds from the interaction and test them, not from a universal hard-coded velocity ratio
 
 **The delight budget**
-- Rare, high-emotion moments rendered flat — first-run, empty states, success/completion, celebration. These are the only places bounce, stagger generosity, or a longer beat are welcome.
+- Rare, high-emotion moments rendered flat — first-run, empty states, success/completion, celebration. This is where deliberate delight may earn a place. Longer editorial motion is a separate exception and is eligible only when explicitly requested under the shared policy.
 
 Useful sweeps: grep for conditional renders with no transition (`{isOpen &&`, `display: none` toggles), `onClick` handlers on elements with no `:active`/transition styles, `details`/accordion markup, drag handlers, `.map(` renders of entering lists, empty-state and success components.
 
