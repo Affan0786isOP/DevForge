@@ -220,7 +220,7 @@ For destructive actions where a plain click is too easy to fire by accident.
 
 ## Segmented-control indicator
 
-Use this for an occasional segmented-control selection, not frequent primary navigation or high-frequency tab switching. Timing individual color transitions across a segmented control never quite lands. Clip instead.
+Use this for an occasional segmented-control selection, not frequent primary navigation or high-frequency tab switching. Timing individual color transitions across a segmented control never quite lands. A narrow indicator clip can be appropriate, but `clip-path` is paint-sensitive: profile the actual effect and keep the surface small.
 
 Duplicate the tab list. Style the copy as the active state — different background, different text color. Clip the copy so only the active tab shows, and animate the clip on change:
 
@@ -263,9 +263,9 @@ The gesture recipe. Springs, not durations, because the user can reverse mid-mot
 ```js
 // Dismiss on a flick, not just on distance
 const timeTaken = Date.now() - dragStartTime.current;
-const velocity = Math.abs(swipeAmount) / timeTaken;
-
-if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
+const velocity = Math.abs(swipeAmount) / timeTaken; // px/ms
+// Choose this threshold for the component and target devices; do not reuse a universal ratio.
+if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > SWIPE_VELOCITY_THRESHOLD) {
   dismiss();
 }
 ```
