@@ -15,7 +15,7 @@ class TestHumanizerRules(unittest.TestCase):
     def test_em_dash_default_invariant(self):
         """Verify that zero em dashes by default is stated as a primary rule."""
         self.assertIn("Zero Em Dashes by Default", SKILL)
-        self.assertIn("no em dashes", SKILL.lower())
+        self.assertIn("replace em dashes", SKILL.lower())
 
     def test_simple_english_invariant(self):
         """Verify that simple, natural English is required by default."""
