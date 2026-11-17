@@ -2,7 +2,7 @@
 
 ## The Frame Budget
 
-60fps is what the brain reads as fluid motion and matches most refresh rates. It gives the browser **16.7ms** (1000/60) per frame. On a 120Hz screen, now most phones and many laptops, it's **8ms**. Design against the smaller number.
+60fps is what the brain reads as fluid motion and matches most refresh rates. It gives the browser **16.7ms** (1000/60) per frame. On a 120Hz screen, it's **8.3ms**. Design against the smaller number.
 
 For scale: a layout recalculation on a complex page can take over 100ms. That isn't one missed frame, it's a dozen.
 
@@ -42,7 +42,7 @@ The last one is the one people miss. An animated shadow looks harmless but repai
 
 Two things follow:
 
-- **Layout animations don't always drop frames.** An absolutely positioned element, or one with few children, may animate `padding` without visible cost. But a `padding` animation and a `scale()` animation look the same, and only one of them can't regress on a slower device. Pick the one with no downside.
+- **Layout animations can be valid, but need evidence.** A measured accordion or a small, absolutely positioned indicator may justify layout-affecting motion when it materially improves continuity. Constrain its scope and profile it on target devices; do not treat the exception as a general recipe.
 - **Layout properties also move the wrong things.** Animating a sidebar's `margin-left` pushes the content beside it on every frame; `translateX` doesn't. For a dashboard next to an opening sidebar, that's the whole page re-laid-out 60 times a second.
 
 ## Where It Runs
@@ -61,14 +61,9 @@ Most dependable candidates: `transform` and `opacity`. Acceleration of `filter` 
 
 **The pattern to watch for is motion that runs while the page is doing heavy work**: page transitions, tab indicators during navigation, anything that fires alongside data fetching or hydration. Vercel's dashboard animated its active tab indicator with a Framer Motion shared layout animation. The browser was loading the next page at exactly that moment, so it dropped frames. Moving it to a CSS animation fixed it.
 
-Motion hands `opacity`, `transform`, `clip-path` and `filter` to WAAPI, so they can be accelerated. The `x`, `y`, `scale`, `rotate` shorthands depend on the version:
+Motion's rendering behavior depends on the installed version, animated property, and browser. Check the current package documentation and profile the exact implementation rather than relying on a hard-coded version rule.
 
-```jsx
-<motion.div animate={{ x: 100 }} />                          // motion 14.2+: hardware-accelerated. Before: main thread, can jank
-<motion.div animate={{ transform: "translateX(100px)" }} />  // hardware-accelerated in every version
-```
-
-From `motion` 14.2, the shorthands on an HTML element are combined into one accelerated `transform` animation, so keep them. On older versions, switch to the string form when the animation has to survive a busy main thread. In every version, these stay on the main thread: layout animations (`layout`, `layoutId`), `onUpdate`, `transformTemplate`, inertia, and values driven every frame by a motion value (drag, `useTransform`).
+Do not assume a shorthand such as `x`, `y`, `scale`, or `rotate` uses the same rendering path across Motion versions. Likewise, layout animations, update callbacks, inertia, and continuously driven motion values may still require main-thread or JavaScript work. Profile the actual interaction under representative load.
 
 **Acceleration is progressive enhancement.** Browsers silently decline it under conditions that change between versions; Chrome, for example, historically didn't accelerate percentage-based transforms. That's not a reason to stop using `translateY(100%)`. Percentages are the right call for elements of unknown size (it's how Sonner and Vaul position toasts and drawers), and correctness beats a best-effort optimization.
 
@@ -103,7 +98,7 @@ const style = { transform: `translateY(${draggedDistance}px)` };
 
 CSS variables inherit, so changing one on a parent triggers style recalculation for every child. The more content, the slower each frame. Suspect this whenever a `transform` animation degrades as content grows.
 
-**Blur.** `filter: blur()` gets expensive fast, especially in Safari. Keep animated blur under 20px; 2–5px is enough to soften a crossfade.
+**Blur.** `filter: blur()` can become expensive, especially in Safari. Follow the shared policy: keep animated blur localized and usually around 2–5px; treat 20px as an upper warning boundary, not a safe allowance.
 
 ## `will-change`
 
