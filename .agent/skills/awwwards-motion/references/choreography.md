@@ -138,19 +138,19 @@ For supported browsers, these named alternatives can be used when spring oversho
 
 ---
 
-**TIER 3: CSS Keyword Easings - BANNED**
+**TIER 3: Generic Keyword Easings — Use Deliberately**
 
-`ease`, `ease-in`, `ease-out`, `ease-in-out`, `linear` - these CSS keywords are the typographic equivalent of Comic Sans. They have zero character, zero intentionality, zero soul. They exist because browsers needed a default, not because any designer chose them.
+For an explicitly requested Awwwards-style visual direction, prefer a small named palette when it adds cohesion. This is a style preference, not a ban on CSS keywords or on the project's existing tokens. The shared motion policy remains authoritative.
 
-| CSS Keyword | Why it's banned | What to use instead |
+| CSS Keyword | Creative guidance | Preferred Awwwards alternative |
 |---|---|---|
-| `ease` | Generic curve that matches nothing. The "I didn't think about this" easing. | `--awwwards-spring-snappy` or `--awwwards-ease-out` |
-| `ease-in` | Slow start, fast end - objects accelerating into a wall. Almost never what you want. | `--awwwards-ease-dramatic` (if you need a slow start) |
-| `ease-out` | Better than `ease`, but still a bland, characterless deceleration. | `--awwwards-spring-snappy` or `--awwwards-ease-out` (the custom one) |
-| `ease-in-out` | The "I want this to look smooth" default that looks like nothing. | `--awwwards-spring-smooth` or `--awwwards-ease-in-out` (the custom one) |
-| `linear` | Objects don't move at constant speed in nature. Feels robotic and dead. | Only acceptable for `animation-timing-function` on infinite loops (marquees, spinners) |
+| `ease` | Generic; rarely communicates a deliberate feel | `--awwwards-spring-snappy` or `--awwwards-ease-out` |
+| `ease-in` | Slow start can make ordinary UI feel delayed; reserve for an intentional editorial anticipation phase | `--awwwards-ease-dramatic` only for that editorial phase |
+| `ease-out` | A reasonable default when no project token exists, but use the chosen palette for consistent commissioned choreography | `--awwwards-spring-snappy` or `--awwwards-ease-out` |
+| `ease-in-out` | A reasonable option for position changes; project tokens take precedence | `--awwwards-spring-smooth` or `--awwwards-ease-in-out` |
+| `linear` | Correct for constant-speed progress, marquees, and user-controlled hold progress | Keep `linear` for genuinely constant-speed motion |
 
-⚠ **Drift Warning:** If you write `transition: all 0.3s ease` ANYWHERE in the codebase, the implementation has failed the quality bar. Every transition must use a named curve from the palette. No exceptions. No shortcuts. The easing palette is the DNA of the entire motion experience.
+Never use `transition: all`; name the properties intentionally. Reuse project tokens first. A named Awwwards palette is optional and local to the requested creative direction.
 
 ---
 
@@ -164,23 +164,23 @@ This is an optional creative constraint for an expressly commissioned Awwwards-s
 | **Physical** | `--awwwards-spring-snappy` | `--awwwards-spring-smooth` | `--awwwards-ease-snap` |
 | **Cinematic** | `--awwwards-ease-dramatic` | `--awwwards-spring-smooth` | `--awwwards-ease-in-out` |
 
-These are the recommended presets. You MAY substitute one curve if the project demands it (e.g., swap `--awwwards-spring-bouncy` for `--awwwards-spring-snappy` on a playful product) but you MUST NOT exceed three total. If you find yourself reaching for a fourth curve, one of your first three was chosen wrong.
+If the brief explicitly chooses the three-curve constraint, stay within three curves for this optional creative palette. Otherwise, preserve the project's established tokens and do not force a palette count.
 
 **→ How to choose between Tier 1 and Tier 2:**
 
 | Animation type | Use this tier | Why |
 |---|---|---|
-| **Hero entry, page load reveals** | Tier 1 (`--awwwards-spring-snappy`) | First impression. Must feel physical and premium. |
-| **Scroll reveals** | Tier 1 (`--awwwards-spring-snappy`) | User sees dozens of these. Each one must feel alive. |
+| **Selected hero entrance** | Tier 1 (`--awwwards-spring-snappy`) | When the brief calls for a focal, expressive entrance. Static content is also valid. |
+| **Selected scroll reveal** | Tier 1 (`--awwwards-spring-snappy`) | Only for a section where movement clarifies hierarchy or continuity. |
 | **Button/card hover** | Tier 2 (`--awwwards-ease-snap`) | Hover is fast and functional. Spring overshoot on hover feels jittery. |
-| **Button click/active** | Tier 1 (`--awwwards-spring-bouncy`) | Click feedback benefits from the satisfying "pop" of a spring bounce. |
-| **Modal/dialog open** | Tier 1 (`--awwwards-spring-smooth`) | Modals are spatial - they arrive from somewhere. Springs make this feel real. |
+| **Optional button press** | Tier 2 (`--awwwards-ease-snap`) | Use subtle feedback only when it passes the shared frequency gate; a spring bounce is not the default. |
+| **Optional editorial modal** | Tier 2 (`--awwwards-ease-out`) | Use a restrained entrance only when it adds spatial clarity; native/system transitions take precedence. |
 | **Occasional carousel/segmented selection** | Tier 1 (`--awwwards-spring-smooth`) | Position changes may benefit from momentum and settle; not for frequent primary tab navigation. |
 | **Background color shift** | Tier 2 (`--awwwards-ease-in-out`) | Color doesn't have mass. Springs on color feel wrong. |
 | **Gradient animation** | Tier 2 (`--awwwards-ease-in-out`) or `linear` | Ambient motion. No spring needed. |
-| **Page transition** | Tier 1 (`--awwwards-spring-smooth`) | Page navigation is a major spatial event. Must feel physical. |
+| **Requested editorial page transition** | Tier 1 (`--awwwards-spring-smooth`) | Only for a deliberately choreographed, user-requested transition; preserve native navigation where appropriate. |
 | **Tooltip appear** | Tier 2 (`--awwwards-ease-snap`) | Fast, functional, non-theatrical. |
-| **Accordion expand** | Tier 1 (`--awwwards-spring-snappy`) or Tier 1 (`--awwwards-m3-spring`) | Height changes with spring settle feel premium. |
+| **Accordion expand** | Use a bounded layout exception only when needed | Expansion should communicate state; follow the shared property and performance policy. |
 | **Floating/ambient** | CSS `linear` keyword | Continuous loops don't need easing - constant speed IS correct. |
 
 ---
@@ -238,7 +238,7 @@ const springs = {
 
 ### → The Timing Sheet
 
-Map every animation in sequence. This is the score.
+Map only the animations selected in the brief. Static content does not need a timing row.
 
 | Element | Trigger | Delay | Duration | Easing | Transform | Notes |
 |---|---|---|---|---|---|---|
@@ -256,14 +256,14 @@ Map every animation in sequence. This is the score.
 
 | Rule | Value | Why |
 |---|---|---|
-| Maximum total entry sequence | 800ms | Beyond 800ms, the page feels slow to load |
+| Optional editorial entry sequence | Keep it concise (for example, under 800ms total) | A sequence is never allowed to hide or delay primary content or actions |
 | Stagger increment | 50-100ms | Use a smaller interval for routine content; keep the total sequence short |
 | Hover response | Use the shared UI timing budget | The interaction must feel immediate and must be gated to hover-capable pointers |
 | Selected editorial reveal duration | 300-500ms | Only for a small number of sections; product UI uses the shared policy |
 | Explicit editorial page transition | 300-500ms | Use only when the user requested a cinematic page-level transition; normal product navigation follows the shared policy |
 | Micro-interaction (toggle, checkbox) | 200-350ms | Functional feedback, not theatrical |
 
-⚠ **Drift Warning:** The #1 AI animation failure is making everything too slow. A 1.5-second fade-in on every section makes the page feel like it's loading, not revealing. Keep selected editorial reveals concise (normally 300–500ms) and never gate content. Keep hover responses within the shared UI timing budget. Keep total page entry under 800ms.
+⚠ **Drift Warning:** Do not turn a creative sequence into a loading barrier. Follow the shared timing policy for product UI; longer editorial motion is permitted only when explicitly requested and content remains available. Keep selected reveals concise and primary actions immediately usable.
 
 ### → Stagger Choreography
 
@@ -298,7 +298,7 @@ Before moving to Phase 3, confirm:
 - Easing palette is defined (not using CSS keyword easings)
 - Timing sheet covers every moving element
 - No ordinary product-UI animation exceeds the shared budget; only expressly requested editorial sequences may be longer
-- Total page entry sequence is under 800ms
+- Any optional entry sequence stays concise and never delays content or primary actions
 - Stagger increments are 50-100ms
 - Stagger follows visual hierarchy, not DOM order
 - No more than 4-6 focal items are individually staggered
