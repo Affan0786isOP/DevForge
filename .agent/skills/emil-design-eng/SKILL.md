@@ -24,7 +24,7 @@ Load specialized reference files based on the engineering challenge:
    - **Reference File:** Read [css-transforms-and-clip-path.md](references/css-transforms-and-clip-path.md).
 
 4. **Performance Rules & Craft Checklist**
-   - Composite-only rules, CSS variable recalculation caveats, asymmetric enter/exit timing, and the final review checklist.
+   - Shared rendering-cost tiers, CSS variable recalculation caveats, asymmetric enter/exit timing, and the final review checklist.
    - **Reference File:** Read [performance-and-checklist.md](references/performance-and-checklist.md).
 
 ## Craft Invariants
