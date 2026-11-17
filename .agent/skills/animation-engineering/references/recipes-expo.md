@@ -39,9 +39,9 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { scheduleOnRN } from 'react-native-worklets';
 import * as Haptics from 'expo-haptics';
 
-const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);      // strong ease-out for UI
-const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);  // on-screen movement
-const EASE_SHEET = Easing.bezier(0.32, 0.72, 0, 1);    // iOS sheet curve
+const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);      // shared ease-out default
+const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);  // shared on-screen movement default
+const EASE_SHEET = Easing.bezier(0.32, 0.72, 0, 1);    // optional sheet-specific curve
 ```
 
 Three conventions, explained once here instead of in every recipe:
@@ -86,7 +86,7 @@ function rubberband(overshoot, dimension, constant = 0.55) {
 
 ## Press feedback
 
-Every pressable in the app. This passes the frequency gate only because it's near-imperceptible: 120ms and a 3% scale is the ceiling for something touched this often — anything longer or larger belongs to rarer moments, per step 1 in SKILL.md. No gesture, no shared value — a CSS transition is the whole implementation.
+Use this only for a pressable that passes the frequency/purpose gate in `react-native.md`; omit it for high-frequency navigation or controls that should respond immediately. The 120ms/3% example is a subtle discrete transition, not a blanket rule for every control. No gesture or shared value is needed.
 
 ```jsx
 import Animated from 'react-native-reanimated';
@@ -158,7 +158,7 @@ const sheetStyle = useAnimatedStyle(() => ({ transform: [{ translateY: translate
 The four details that separate this from a bad drag:
 
 - **`onStart` captures the current value.** Without it, grabbing a sheet mid-animation teleports it — the animation must continue from where the eye last saw it.
-- **Velocity decides, not distance.** `project()` means a quick flick dismisses even a few pixels down. Requiring 40% travel makes the sheet feel heavy.
+- **Use the projected endpoint, not distance alone.** The threshold compares current position plus release-velocity projection, so a short fast flick can dismiss while a slow drag may need more travel.
 - **Velocity is handed to the spring**, so there's no seam between the finger releasing and the animation continuing. This is the single detail that most separates "fluid" from "fine".
 - **`overshootClamping` on dismissal** — otherwise the sheet springs past the bottom of the screen and flashes a gap.
 
