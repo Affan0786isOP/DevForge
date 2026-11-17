@@ -5,6 +5,8 @@ description: Find the animations an interface doesn't need and remove them — m
 
 # Removing Animations
 
+Apply the shared [motion policy](../motion-engineering/references/motion-policy.md) for frequency, timing, easing, property, and reduced-motion rules. This skill is subtractive by design and must not become an alternate implementation guide.
+
 ## Initial Response
 
 When this skill is first invoked without a specific question, respond only with:
@@ -33,14 +35,14 @@ Deleting everything is also wrong. Motion that bridges a jarring change — a to
 
 ## The Gate
 
-Walk every animation through this tree. Record the branch that decided it — it goes in the report.
+Walk every animation through this tree. Record the branch that decided it — it goes in the report. Use the shared frequency thresholds in `motion-policy.md` rather than maintaining another copy here.
 
 ```
 Is it triggered by the keyboard (shortcut, command palette, focus jump, arrow-key navigation)?
-└── Yes → DELETE. Raycast has no open/close animation; that is the optimal experience.
+└── Yes → DELETE decorative transition. Keep the response immediate and accessible.
 
-Is it seen 100+ times a day (core navigation, tab switches, list rows, route changes inside the app)?
-└── Yes → DELETE. At that frequency any duration reads as delay.
+Is it a high-frequency surface under the shared policy (core navigation, repeated tab changes, list rows, frequent route changes)?
+└── Yes → DELETE decorative motion. Keep only immediate feedback necessary to communicate state.
 
 Is it on functional data the user is reading or acting on (charts, tables, numbers, dashboards)?
 └── Yes → DELETE, unless it shows a real change in value (e.g. a number ticking from old to new on user action).
@@ -61,17 +63,7 @@ Marketing pages get more latitude than product UI: explanation and a single hero
 
 ## Reducing
 
-Reduce means a smaller version of the same motion, never a different animation:
-
-| Today | Reduced to |
-| --- | --- |
-| Hover with scale, lift, or shadow growth | Color/opacity change only, ≤150ms, `ease` |
-| Slide or scale entrance on a frequent surface | Opacity only, 150ms, `ease-out` |
-| UI animation over 300ms | 200–250ms, same curve |
-| Stagger over 80ms per item, or over 300ms total | Cap at 30ms per item, or drop the stagger and fade the group as one |
-| Infinite loop (pulse, shimmer, glow) on a persistent element | Run once, or remove the loop and keep the static end state |
-
-If reducing would leave motion so small it stops carrying its purpose, delete it instead.
+Reduce only when a smaller version still serves the same purpose. First lower travel distance, scale magnitude, animated surface area, or unnecessary repetition. Remove nonessential movement when opacity or an immediate state change preserves the meaning. Do not replace one kind of motion with another unless the original purpose is preserved and the change is explicitly classified as a reduction. Use the shared policy for timing/easing defaults; if the smaller version no longer carries its purpose, delete it instead.
 
 ## Where to Hunt
 
