@@ -153,7 +153,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
     def test_inherited_numeric_seo_rules_are_not_hard_gates(self):
         quality = (SEO / "references" / "quality-gates.md").read_text(encoding="utf-8")
         brief = (SEO / "seo-content-brief" / "SKILL.md").read_text(encoding="utf-8")
-        keyword = (SKILLS / "seo-content-brief" / "references" / "keyword-density.md").read_text(encoding="utf-8")
+        keyword = (SEO / "seo-content-brief" / "references" / "keyword-density.md").read_text(encoding="utf-8")
         programmatic = (SEO / "seo-programmatic" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("not Google policy", quality)
         self.assertIn("optional editorial heuristics", brief.lower())
