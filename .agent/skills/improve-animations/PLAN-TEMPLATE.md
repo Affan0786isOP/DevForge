@@ -41,7 +41,8 @@ configs, media queries. Never "use a nicer easing":
 How this codebase already does it, with one exemplar the executor should
 imitate (token names, file placement, prop patterns):
 
-- Easing tokens live in `src/styles/tokens.css`; add new curves there, e.g. `--ease-out: cubic-bezier(0.23, 1, 0.32, 1);`
+- Easing/duration tokens live in the project's existing token file. Reuse them; only add a token if the codebase has no suitable one and the change requires it.
+- Shared defaults and exceptions: `.agent/skills/motion-engineering/references/motion-policy.md`
 - <exemplar file:line that already does this correctly>
 
 ## Steps
