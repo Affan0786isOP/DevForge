@@ -13,7 +13,7 @@ When this skill is first invoked without a specific question, respond only with:
 
 Do not provide any other information until the user asks a question.
 
-A construction reference for React Native and Expo. The examples in this file target Reanimated 4 and its worklets APIs. First inspect the project's installed Reanimated version, Expo SDK, and architecture; do not upgrade or copy version-specific APIs blindly. For a Reanimated 3 project, use the APIs supported by that installed version. Apply the shared [motion policy](../../motion-engineering/references/motion-policy.md) for common timing, accessibility, and property rules.
+A construction reference for React Native and Expo. The examples in this file target Reanimated 4 and its worklets APIs. First inspect the project's installed Reanimated version, Expo SDK, and architecture; do not upgrade or copy version-specific APIs blindly. For a Reanimated 3 project, use the APIs supported by that installed version. Apply the shared [motion policy](../../motion-engineering/references/motion-policy.md) for frequency, timing, accessibility, and property rules.
 
 Mobile changes three things about animation, and everything in this skill follows from them:
 
@@ -33,8 +33,8 @@ Two failure modes, and the first is worse:
 ## Hard Rules
 
 1. **Run the sequence in order.** Steps 1 and 2 gate everything.
-2. **Reanimated, not core `Animated`.** Core `Animated` can't be driven by a gesture without crossing the bridge, and `useNativeDriver` refuses anything but transform and opacity anyway. Reanimated worklets run on the UI thread and keep running while JS is busy.
-3. **No approximated values.** Curves and spring configs come from the tables below.
+2. **Use the project's supported Reanimated version for gesture-driven work.** Reanimated worklets keep supported motion on the UI runtime; check the installed version and architecture before adopting APIs in these examples.
+3. **No approximated values.** Use the installed version's documented spring configuration and the shared motion policy for common easing/timing.
 4. **Reduced motion ships with the animation**, not as a follow-up.
 5. **Feel is judged on a release build on the slowest device you support.** Nothing else counts as verified.
 
@@ -42,14 +42,9 @@ Two failure modes, and the first is worse:
 
 ### 1. Should this animate at all?
 
-| Frequency | Decision |
-| --- | --- |
-| 100+ times/day — tab switches, keyboard open/close, scrolling, toggles in settings | **No animation.** Platform default or nothing. Stop here. |
-| Tens of times/day — press feedback, list navigation, row selection | Near-imperceptible only: under 150ms, or nothing |
-| Occasional — sheets, modals, toasts, onboarding steps | Standard animation |
-| Rare / first-time — success states, empty-state illustrations, celebration | The delight budget lives here |
+Use the shared frequency and purpose gate in [motion-policy.md](../../motion-engineering/references/motion-policy.md). Keyboard-triggered and high-frequency actions should stay immediate; do not add a timed animation to every pressable just because the API makes it easy.
 
-**Tab switches never slide.** Tabs are peers, not a hierarchy — sliding implies depth that isn't there, and the user pays for it dozens of times a session. `animation: 'none'`.
+**Primary tab switches never slide.** Tabs are peers, not a hierarchy — sliding implies depth that isn't there. Prefer the native tab component and its platform behavior.
 
 If the request fails this gate, say so and don't write it.
 
@@ -105,7 +100,7 @@ Reach for a shared value only when the value is continuous or interruptible. A p
 
 ### 5. Timing or spring
 
-**If a finger was involved, use a spring.** Springs carry velocity through an interruption; timing curves restart. Everything else uses timing.
+**Use a spring when the finger directly manipulates a continuous value or releases a gesture with momentum.** Springs preserve velocity through interruption. A simple press, tap, toggle, or discrete state response can use a short Reanimated CSS transition; it does not need a physics spring.
 
 For the Reanimated 4 examples here, the spring accepts Apple's two designer parameters — use this form, not mass/stiffness/damping. Match the API to the version installed in the project:
 
