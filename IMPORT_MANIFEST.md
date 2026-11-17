@@ -174,3 +174,9 @@ Source: `Affan0786isOP/PULSE-2.1`, branch `main`.
 - Replaced the deleted `writing-plans` handoff with a written implementation-plan step inside brainstorming; `writing-plans` remains absent.
 - Added explicit subagent authorization gates to Subagent-Driven Development, Code Review Workflow, Dispatching Parallel Agents, Diagnosing Superpowers, and the spec-review prompt. Without authorization, those workflows require direct execution rather than implicit dispatch.
 - The nested skills retain their original names and content where possible; only path-dependent handoffs and conflicting delegation instructions were adjusted.
+
+
+## Verification Before Completion dependency restoration
+
+- Restored `.agent/skills/verification-before-completion/references/change-review.md` from PULSE because the standalone verification skill explicitly requires this reference during pre-merge review.
+- The Repowise MCP tools described by that reference are not available in this workspace; the PR is therefore reviewed using the GitHub diff and repository-tree evidence instead.
