@@ -110,7 +110,7 @@ The complete supporting file trees (references, scripts, configuration and asset
 - `.agent/skills/frontend-craft/mobile-native/`
 - `.agent/skills/frontend-craft/pick-ui-library/`
 
-For the other imported skills, this initial migration contains their `SKILL.md` entrypoints only. Their additional references, scripts, examples, and binary assets have not yet been migrated. Do not assume those ancillary files are available until this manifest is updated.
+For the other imported skills, this initial migration contains their `SKILL.md` entrypoints only unless a later migration section below explicitly records supporting files.
 
 
 ## Motion Engineering composite
@@ -120,3 +120,14 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 - Replaced the placeholder `.agent/skills/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The PULSE source remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
 - Motion tasks should load only the selected specialist skill and its required references.
+
+
+## Brag and HyperFrames supporting-file migration
+
+Source: `Affan0786isOP/PULSE-2.1`, branch `main`.
+
+- Migrated all 270 files from the eight HyperFrames skill directories into `.agent/skills/brag/references/hyperframes/<skill-name>/`, preserving their internal relative paths.
+- Migrated Brag's workflow references, `slim.md`, music tracks, cue metadata, analysis metadata, and scripts from `.claude/skills/brag/` into `.agent/skills/brag/`.
+- Restored every Markdown/reference, script, example, palette, frame preset, font, and music/cue file found in the source HyperFrames trees.
+- The Brag sound-effect audio library remains intentionally outside this reference migration: 260 `.ogg`/`.wav` files under `assets/sfx/` have not been copied. The SFX analysis metadata is present.
+- The HyperFrames skill documents are references owned by Brag, not standalone skill entrypoints. Brag's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
