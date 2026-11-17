@@ -4,27 +4,22 @@
 
 Compare your animations against the Motion Brief and Timing Sheet. Walk through every category. Any FAIL blocks delivery.
 
-### ⚡ Coverage Check (MANDATORY - Run First)
+### Coverage Check (Run First — No Animation Quota)
+
+Use the Motion Brief to identify which elements are meant to move. This checklist validates coverage of the agreed choreography; it does not require every static element to animate.
 
 | Check | PASS/FAIL |
 |---|---|
-| **Every heading** on the page has a scroll reveal or entry animation | |
-| **Every paragraph/body text** has at minimum a fade-up reveal | |
-| **Every card** has a scroll reveal AND a hover state (lift + shadow) | |
-| **Every button** has hover (lift/wipe/color) + active (press) + focus-visible states | |
-| **Every link** has a hover underline animation or color shift | |
-| **Every image** has a reveal animation (clip-path, scale-in, or fade) | |
-| **Every input** has a focus state (glow, border shift, or label animation) | |
-| **Every section** has scroll-triggered entry (no section just "sits there") | |
-| **Every decorative element** has ambient motion (float, rotate, pulse) | |
-| **Every divider/line** animates in (scaleX expansion or fade) | |
-| **Every icon** has hover feedback (color, scale, or rotation shift) | |
-| **Stats/numbers** count up from 0 when scrolled into view | |
-| **Nav bar** has an entry animation on page load | |
-| **Footer** has scroll-triggered stagger reveal on its contents | |
-| Scroll the entire page top-to-bottom: ZERO static elements found | |
+| Every animation explicitly requested or justified in the brief is accounted for | |
+| Content remains visible and usable if animation initialization fails | |
+| Functional data and frequently used controls remain immediate unless motion has a clear state/feedback purpose | |
+| Hover-only effects are limited to hover-capable fine pointers | |
+| Focus, keyboard, and touch interactions remain usable without animation | |
+| Scroll motion is selective and does not hold content back | |
+| Reduced-motion behavior is implemented for every movement effect | |
+| No extra motion was added solely to fill a visual gap or satisfy this checklist | |
 
-⚠ **If any row is FAIL, go back and add the missing animation before proceeding.** This is not optional. A page with 90% animation coverage has dead spots that destroy the premium feel.
+A static element is not a failure. Add motion only when the brief and user experience give it a reason.
 
 ### Feel Check
 
@@ -44,24 +39,24 @@ Compare your animations against the Motion Brief and Timing Sheet. Walk through 
 
 | Check | PASS/FAIL |
 |---|---|
-| No CSS keyword easings (ease, ease-in, ease-out) on visible animations | |
-| All entry animations use --ease-out (snappy decel) | |
-| All hover interactions use --ease-snap (energetic out) | |
-| All state transitions use --ease-in-out (smooth) | |
+| Easing uses project tokens or the explicitly selected optional Awwwards palette; constant-speed loops may use linear | |
+| Justified entrances use the selected entry token consistently | |
+| Any hover interactions use the selected utility token and are gated to fine pointers | |
+| State transitions use the selected state-change token consistently | |
 | Easing palette is consistent across the entire page | |
 
 ### Performance Check
 
 | Check | PASS/FAIL |
 |---|---|
-| All animations use ONLY `transform` and `opacity` (except clip-path reveals and filter:blur entries) | |
+| Animated properties follow the shared property tiers; paint/layout exceptions are justified, constrained, and profiled | |
 | No animations on `top`, `left`, `width`, `height`, `margin`, `padding` | |
 | No `transition: all` anywhere - every transition specifies exact properties | |
 | `will-change` is applied only to elements that are actively animating | |
 | `will-change` is removed after animation completes (for one-shot animations) | |
 | No `backdrop-filter` on scrolling elements (only fixed/sticky) | |
 | Scroll listeners use `{ passive: true }` | |
-| Page maintains 60fps during all animations (check DevTools → Performance) | |
+| Motion meets the target device's refresh-rate frame budget under representative load | |
 | No layout thrashing (reading layout → writing layout in a loop) | |
 | Framer Motion: no `x`/`y`/`scale` shorthand props on heavy pages - use `animate={{ transform: "translateX(100px)" }}` for GPU acceleration | |
 | No CSS variable on a parent driving child transforms (e.g., `--swipe-amount`) - set `transform` directly on the element to avoid style recalculation storms | |
@@ -101,9 +96,9 @@ Compare your animations against the Motion Brief and Timing Sheet. Walk through 
 | Ambient motion (floats, gradients) does not compete with interactive motion | |
 | Animation density matches the Motion Brief (minimal/moderate/rich) | |
 | **Personality lock held:** every animation on the page belongs to the locked personality (Surgical/Physical/Cinematic). Zero personality drift. | |
-| **Three-curve maximum held:** only 3 easing curves are used across the entire page. Grep the CSS - if you find a 4th curve, the palette leaked. | |
+| Optional three-curve palette constraint is respected only if it was explicitly chosen for this project | |
 | **Intensity consistency:** scroll reveals all use the SAME transform distance (e.g., all `translateY(24px)`, not a mix of 20/30/40/60). Hover lifts all use the SAME offset (e.g., all `-4px`, not a mix). Stagger delays all use the SAME increment. | |
-| Signature micro-animations are on at most 1-3 focal elements, not scattered everywhere | |
+| Signature micro-animations are limited to zero through three focal elements, only when the brief calls for them | |
 
 ---
 
@@ -136,7 +131,7 @@ A 5-second preloader with elaborate animations before the content appears. **Fix
 No `prefers-reduced-motion` media query anywhere. **Fix:** Every single animation must gate behind `prefers-reduced-motion: reduce` with an opacity-only fallback.
 
 ### ❌ The Layout Animator
-Animating `width`, `height`, `top`, `left`, `padding`, `margin`, or `border-radius`. **Fix:** Only animate `transform` and `opacity`. Use `transform: scale()` instead of `width`/`height`. Use `transform: translate()` instead of `top`/`left`.
+Animating layout properties without a reason, or over a large subtree on every frame. **Fix:** Prefer `transform` and `opacity`; use only the constrained exceptions in the shared motion policy and verify their cost.
 
 ---
 
@@ -146,7 +141,7 @@ Animating `width`, `height`, `top`, `left`, `padding`, `margin`, or `border-radi
 |---|---|
 | **Vanilla HTML/CSS/JS** | CSS keyframes + transitions + IntersectionObserver. Add GSAP only for scroll-pinning or complex timelines |
 | **React (no framework)** | Framer Motion (`motion/react`). It handles AnimatePresence, layout animations, and gesture detection |
-| **Next.js** | Framer Motion + View Transitions API for page transitions |
+| **Next.js** | Existing Motion library + View Transitions API when justified and supported |
 | **Vue** | `<Transition>` / `<TransitionGroup>` components + GSAP for scroll |
 | **Astro** | View Transitions API (built-in) + CSS animations + GSAP for scroll |
 | **Svelte** | Built-in `transition:` and `animate:` directives + GSAP for scroll |
@@ -170,9 +165,9 @@ Animating `width`, `height`, `top`, `left`, `padding`, `margin`, or `border-radi
 
 These are the non-negotiable standards that separate Apple/Awwwards motion from everything else. They apply regardless of framework. Memorize them.
 
-> **Spring physics are mandatory.** Use CSS `linear()` spring curves or Framer Motion springs for EVERY primary animation (entries, reveals, modals, transitions). Cubic-bezier is acceptable only for secondary motion (hovers, color shifts, ambient). If the page feels "digital" instead of "physical," the easing is wrong.
+> **Spring physics are optional, not mandatory.** Use CSS `linear()` or Motion springs when the requested interaction benefits from spring-like arrival or momentum. Discrete state changes and simple entrances may use the project's normal transition tokens.
 
-> **Material 3 Expressive is the baseline.** Google's M3 Expressive easing - `cubic-bezier(0.05, 0.7, 0.1, 1.0)` - is the MINIMUM quality for any transition. If your easing is less intentional than this, replace it.
+> **Every curve needs a reason.** Material 3 Expressive is one possible style reference, not a universal minimum. Preserve project tokens unless the user explicitly requests a different visual direction.
 
 > **Every curve is a conscious choice.** The same 400ms animation with `ease`, `cubic-bezier(0.16, 1, 0.3, 1)`, and a spring `linear()` produces three completely different emotional responses: generic, professional, and alive. You must be able to justify WHY you chose each curve.
 
