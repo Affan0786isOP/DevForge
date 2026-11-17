@@ -113,35 +113,7 @@ For the Reanimated 4 examples here, the spring accepts Apple's two designer para
 
 **Bounce only when the gesture carried momentum.** Overshoot on a menu that faded in feels wrong; overshoot on a card you flicked feels right.
 
-**Easing**, for everything without a finger on it:
-
-| Situation | Easing |
-| --- | --- |
-| Entering or exiting | `ease-out` |
-| Moving / morphing on screen | `ease-in-out` |
-| Constant motion (progress, marquee) | `linear` |
-| Default | `ease-out` |
-
-**Never `ease-in` on UI.** It starts slow, delaying the exact moment the user is watching. Reanimated's built-ins are as weak as CSS's — use these:
-
-```js
-import { Easing } from 'react-native-reanimated';
-
-const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);      // strong ease-out for UI
-const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);  // on-screen movement
-const EASE_SHEET = Easing.bezier(0.32, 0.72, 0, 1);    // iOS sheet curve
-```
-
-**Duration:**
-
-| Element | Duration |
-| --- | --- |
-| Press feedback | 100–150ms |
-| Toggle, chip, small state change | 150–200ms |
-| Sheet, modal, drawer | spring, ~300ms perceived |
-| Screen transition | the platform default — don't override it |
-
-Follow the shared UI timing budget. Preserve native navigation and system-owned transition durations rather than replacing platform motion simply to force a web-style duration.
+**Easing and timing:** Use the shared roles and timing ranges in [motion-policy.md](../../motion-engineering/references/motion-policy.md). Reanimated needs native easing functions; use the single native token mapping in [recipes-expo.md](recipes-expo.md), or the project's existing native motion tokens. Do not copy CSS token values into a second set of platform-specific tables. Preserve native navigation and system-owned transition durations rather than replacing platform motion to match web timing.
 
 ### 6. Keep it off the JS thread
 
