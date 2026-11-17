@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Humanizer's package files without external dependencies."""
+"""Check the preserved upstream Humanizer package in the DevForge compatibility wrapper."""
 
 from __future__ import annotations
 
@@ -18,7 +18,8 @@ def read_package_file(path: Path) -> str:
         raise SystemExit(f"Cannot read {path.relative_to(ROOT)}: {error}")
 
 
-SKILL_PATH = ROOT / "SKILL.md"
+# Adapted for DevForge: validate the preserved upstream prompt, not the compatibility router.
+SKILL_PATH = ROOT / "UPSTREAM-SKILL.md"
 SKILL = read_package_file(SKILL_PATH)
 README = read_package_file(ROOT / "README.md")
 CHANGELOG = read_package_file(ROOT / "CHANGELOG.md")

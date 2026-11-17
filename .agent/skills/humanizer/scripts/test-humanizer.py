@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Regression test suite for Humanizer rule patterns and invariants."""
+"""Regression tests for the preserved upstream Humanizer prompt in DevForge."""
 
 import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+# Adapted for DevForge: the active SKILL.md is a compatibility router.
+SKILL = (ROOT / "UPSTREAM-SKILL.md").read_text(encoding="utf-8")
 
 
 class TestHumanizerRules(unittest.TestCase):
