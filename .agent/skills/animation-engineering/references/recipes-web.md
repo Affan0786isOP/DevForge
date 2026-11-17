@@ -8,7 +8,7 @@ Use the project's established easing tokens; the shared defaults and timing budg
 
 ## Button press
 
-Any pressable element. Instant feedback that the interface heard the user.
+A pressable element that passes the shared frequency/purpose gate. Immediate feedback that the interface heard the user; do not add a timed animation to every control.
 
 ```css
 .button {
@@ -130,8 +130,8 @@ Add drag and it becomes a gesture problem — see **Drag to dismiss** below.
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity 400ms ease,
-    transform 400ms ease;
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
 
   @starting-style {
     opacity: 0;
@@ -218,9 +218,9 @@ For destructive actions where a plain click is too easy to fire by accident.
 
 ---
 
-## Tab indicator with a color transition
+## Segmented-control indicator
 
-Timing individual color transitions across a tab list never quite lands. Clip instead.
+Use this for an occasional segmented-control selection, not frequent primary navigation or high-frequency tab switching. Timing individual color transitions across a segmented control never quite lands. Clip instead.
 
 Duplicate the tab list. Style the copy as the active state — different background, different text color. Clip the copy so only the active tab shows, and animate the clip on change:
 
@@ -241,12 +241,14 @@ Marketing surfaces only. Don't do this to functional UI a user visits daily.
 
 ```css
 .reveal {
-  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translateY(8px);
   transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out);
 }
 
 .reveal[data-visible] {
-  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0);
 }
 ```
 
@@ -312,13 +314,13 @@ Without blur the eye reads two distinct objects swapping. Blur blends them into 
 
 ## Programmatic, without a library
 
-When the motion needs JS control but not a dependency, WAAPI gives you CSS-grade performance:
+When the motion needs JS control but not a dependency, WAAPI provides a programmatic interface. Acceleration depends on the animated property and browser; use the shared timing budget unless this is an explicitly requested editorial sequence:
 
 ```js
 element.animate(
   [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
-  { duration: 1000, fill: 'forwards', easing: 'cubic-bezier(0.77, 0, 0.175, 1)' }
+  { duration: 250, fill: 'forwards', easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
 );
 ```
 
-WAAPI provides programmatic control without a library. Acceleration depends on the animated property and browser; profile it rather than assuming every WAAPI property is compositor-driven.
+Profile the actual WAAPI property on target browsers rather than assuming the API itself guarantees compositor acceleration.
