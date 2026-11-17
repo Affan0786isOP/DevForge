@@ -300,9 +300,9 @@ const pillStyle = useAnimatedStyle(() => ({
 }));
 ```
 
-This is the sanctioned `width` animation: the pill is absolutely positioned with no children, so nothing else re-lays-out, and its corner radius survives — `scaleX` would smear the corners into ovals.
+This is a narrow `width` exception: the pill must be absolutely positioned, out of flow, and childless, so it does not re-layout neighboring content. Keep the measured width updates limited to this indicator; `scaleX` would smear its corner radius.
 
-`ease-in-out`, because the pill is moving across the screen rather than entering or leaving it. Fire `Haptics.selectionAsync()` on the press, not when the pill lands.
+`ease-in-out`, because the pill is moving across the screen rather than entering or leaving it. Do not add a haptic unless it is part of the product's established feedback language; when used, fire it on the user action, not when the pill lands.
 
 ---
 
