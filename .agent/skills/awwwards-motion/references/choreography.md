@@ -24,7 +24,7 @@ CSS `linear()` can approximate a sampled spring response with overshoot and sett
    Objects in the real world don't follow cubic-bezier curves -
    they have mass, momentum, and elasticity. Springs overshoot
    their target and settle back, which reads as "alive" to the
-   human eye. This is why every iOS animation feels tangible.
+   human eye. This can create a tactile feel when the interaction benefits from spring-like movement.
 
    These curves were generated from spring physics simulations
    with specific mass/stiffness/damping parameters. The linear()
