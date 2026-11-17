@@ -1,7 +1,7 @@
 ---
 name: seo-content-brief
 description: >
-  Generate competitive SEO content briefs with per-section word counts,
+  Generate competitive SEO content briefs with optional section-scope estimates,
   competitor scoring, keyword placement guidance, and page-type templates.
   Supports both new page briefs and improve-existing-page briefs.
   Use when user says "content brief", "write a brief", "content outline",
@@ -17,9 +17,13 @@ metadata:
   category: seo
 ---
 
+## DevForge Runtime & Dependency Gate
+
+Before using any command or external prerequisite below, read `.agent/skills/seo/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+
 # SEO Content Brief Generator
 
-Generate research-backed content briefs that help writers produce pages capable of outranking current top results. Briefs include competitor analysis with gap scoring, per-section word count breakdowns, keyword placement rules, and page-type-specific templates.
+Generate research-backed content briefs that help writers create useful pages that satisfy search intent and compete with current results. Briefs include competitor analysis with gap scoring, optional per-section scope estimates, keyword placement rules, and page-type-specific templates.
 
 ## Process
 
@@ -95,6 +99,9 @@ For non-hub pages (single service page, blog post), use site structure to sugges
 
 ## Keyword Placement
 
+**Optional editorial heuristics:** Keyword suggestions, term counts, title/meta character counts, and section word counts are planning aids only. They are not Google requirements or pass/fail gates. Ignore them when they make copy unnatural or less useful. Do not force exact-match terms into a title, heading, URL, or opening paragraph.
+
+
 Read `references/keyword-density.md` for the full rules. Summary:
 
 **Primary keyword use:** Use the primary keyword naturally in high-value locations.
@@ -102,7 +109,7 @@ Read `references/keyword-density.md` for the full rules. Summary:
 - First 1-2 mentions help establish topic context. Diminishing returns after.
 - For a 1,000-word article, avoid forced repetition across headings, body, and alt text.
 
-**Primary keyword must appear in:**
+**Recommended topical signals (not mandatory exact-match placements):**
 1. Title tag (near the front)
 2. H1 tag (near the front)
 3. URL slug
@@ -115,29 +122,25 @@ Image alt text describes the image; it is not a required keyword placement.
 - Every H2 or H3 (subtopics carry context naturally if H1 covers it)
 - Every paragraph or section
 
-**Secondary keywords:**
-- 5-8 closely related supporting terms distributed through body content
-- 10-15 broader semantic terms covering related concepts
-- Use in H2-H6 subheadings where natural
-- Synonyms and close variations improve readability; there is no density target to count them toward
+**Related terms:**
+- Suggest only useful synonyms, entities, and supporting concepts that clarify the topic or address a related user need.
+- Do not target a fixed count, density, or distribution.
+- Use a term in a heading only when it accurately describes the section.
 
-**Per-section keyword guidance:** For each section in the outline, specify:
-- Which keyword (primary or secondary) belongs in the heading
-- Whether the body should include the primary keyword or a variation
-- Example: "Use secondary keyword 'structural drafting services' in H2. Body: mention primary keyword once."
+**Per-section keyword guidance:** Where useful, suggest a relevant topic or phrase for a section. Do not require a keyword in a heading or body paragraph; clarity and accurate section labels take priority.
 
-**Distribution:** Spread the primary keyword evenly. Do not front-load or cluster in one section.
+**Distribution:** Use natural language. Do not repeat the exact phrase just to distribute it evenly.
 
 ## Meta Tag Rules
 
 **Title tag:**
-- 50-60 characters (never under 50, never over 60)
-- Primary keyword first, brand name last
+- Aim for a concise, descriptive title. Character counts are display heuristics; Google truncates by available width and may rewrite the title. Do not force a fixed range.
+- Include the primary topic naturally where relevant; brand name placement should follow the site's established convention.
 - Separate brand with a pipe or dash (match the site's existing pattern)
 - Lead with outcomes, numbers, or specifics when possible
 
 **Meta description:**
-- 130-150 characters (never under 130, never over 150)
+- Write a useful, accurate summary. Character counts are display heuristics; Google may generate a different snippet. Do not force a fixed range.
 - Active voice, expand on the title with USPs and specifics
 - End with a call to action
 - No brand name at the end (it's already in the title)
@@ -145,7 +148,7 @@ Image alt text describes the image; it is not a required keyword placement.
 
 ## Information Gain (non-negotiable)
 
-Every brief must specify EXACTLY what new value this content adds that no current ranking page provides. Must be specific:
+Every brief must explain the distinct value the website can credibly add compared with the reviewed results. Do not claim that no current ranking page provides it unless that was actually verified. Must be specific:
 - Proprietary data or original research
 - Case studies with real outcomes
 - Expert quotes or first-hand experience
@@ -189,10 +192,10 @@ Always output in this exact structure:
 
 **H1:** [H1 with primary keyword]
 **URL Slug:** /[slug]
-**Target Word Count:** ~[X] words (competitor avg: ~[X] words)
+**Optional Planning Scope:** [estimate only when useful; based on task complexity, not a ranking requirement]
 
 [Full H2/H3 outline with:
-- Word count per section
+- Optional section-scope estimates, only where they help writers plan
 - Content format notes (bullet list, table, definition box, etc.)
 - Featured Snippet targets marked with "FS target"
 - Per-section keyword guidance]
@@ -200,10 +203,10 @@ Always output in this exact structure:
 ### Recommended Meta Tags
 
 **Title**
-[title, 60 chars max]
+[concise, descriptive title; no fixed character cap]
 
 **Meta Description**
-[description, 150 chars max]
+[accurate, useful description; no fixed length target]
 
 ### Unique Angle and Information Gain
 [Specific paragraph: what exact new value this piece adds]
@@ -224,9 +227,9 @@ When the user asks for "just an outline" or "content outline" instead of a full 
 
 **H1:** [H1 with primary keyword]
 **URL Slug:** /[slug]
-**Target Word Count:** ~[X] words (competitor avg: ~[X] words)
+**Optional Planning Scope:** [estimate only when useful; do not copy competitor length as a quota]
 
-[Full H2/H3 outline with word counts, format notes, FS targets, keyword guidance, and a 1-2 sentence writing note per section]
+[Full H2/H3 outline with useful format notes, optional scope estimates, relevant featured-snippet opportunities, and a short writing note per section]
 ```
 
 ## DataForSEO Integration (Optional)
@@ -245,7 +248,7 @@ If Ahrefs MCP tools are available, use `keywords-explorer-overview` for keyword 
 | No competitors found after filtering | Broaden the search to include partial-match competitors. Note the thin competitive landscape in the brief. |
 | Sitemap not found | Proceed without site structure context. Note that internal linking suggestions may be incomplete. |
 | Page type not specified | Auto-detect from the keyword intent and SERP format. State the detected type in the brief. |
-| Target word count not specified | Use competitor average as the baseline. Note this in the outline. |
+| Target word count not specified | Use competitor length as context only; do not treat it as a target or requirement. Note this in the outline. |
 
 ## Security
 

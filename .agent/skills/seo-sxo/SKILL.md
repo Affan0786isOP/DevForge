@@ -14,6 +14,10 @@ metadata:
   category: seo
 ---
 
+## DevForge Runtime & Dependency Gate
+
+Before using any command or external prerequisite below, read `.agent/skills/seo/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+
 # Search Experience Optimization (SXO)
 
 SXO bridges the gap between SEO (what Google rewards) and UX (what users need).
@@ -40,8 +44,8 @@ well-optimized it is.
 
 ### Step 1: Target Acquisition
 
-1. Fetch the target URL via `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run render_page.py <URL> --mode auto` (SPA-aware and SSRF-safe)
-2. Parse with `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run parse_html.py <URL>` to extract: title, H1, meta description,
+1. Fetch the target URL using an available safe browser or page-fetch tool. Confirm whether the content is rendered; do not claim SPA-aware or SSRF-safe script behaviour unless the upstream launcher is available.
+2. Inspect the fetched HTML and rendered content with available tools to extract: title, H1, meta description,
    headings hierarchy, word count, schema markup, CTAs, media elements
 3. If no keyword provided, extract primary keyword from title tag + H1 overlap
 4. Validate keyword is non-empty before proceeding
@@ -241,7 +245,7 @@ The SXO score is **separate** from the main SEO Health Score.
 ## Quality Checklist
 
 Before delivering results, verify:
-- [ ] Target URL was fetched via `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run render_page.py <URL> --mode auto` (not raw curl/fetch)
+- [ ] Target URL was inspected using an available safe fetch or browser method, with rendering limitations recorded
 - [ ] Page type classification uses taxonomy from references
 - [ ] At least 5 SERP results were analyzed
 - [ ] User stories cite specific SERP signals as evidence

@@ -14,13 +14,17 @@ metadata:
   category: seo
 ---
 
+## DevForge Runtime & Dependency Gate
+
+Before using any command or external prerequisite below, read `.agent/skills/seo/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+
 # Technical SEO Audit
 
 ## Categories
 
 ### 1. Crawlability
 - robots.txt: exists, valid, not blocking important resources
-- XML sitemap: run `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run sitemap_discovery.py <url> --json`; require a
+- XML sitemap: inspect the sitemap using available browser/fetch tools; automated discovery is unavailable unless the upstream script is installed; require a
   valid entry in `found`, and report stale or unsafe robots.txt declarations
   separately from working fallback locations
 - Noindex tags: intentional vs accidental
@@ -29,7 +33,7 @@ metadata:
 - Crawl budget: for large sites (>10k pages), efficiency matters
 - Googlebot **fetch limits**: Googlebot fetches the first **2MB of HTML** and first **64MB of a PDF** (uncompressed; 15MB is the broader crawler-infra default). Long-standing, not a 2026 change, but inline base64 images, oversized inline CSS/JS, or bloated nav can push critical content/JSON-LD past the cap and out of the index. Keep key content + structured data within the first 2MB.
 - Crawl rate **auto-adjusts** (backs off on 5xx/slow responses); there is **no manual crawl-rate control** (the legacy Search Console setting was removed Jan 2024). Influence crawling via sitemaps, server responsiveness, and robots controls.
-- Google's canonical crawling/robots reference moved to **developers.google.com/crawling** (migrated 2025-11-20); IP-range files relocated to `/crawling/ipranges/` and `googlebot.json` was renamed `common-crawlers.json`.
+- Google's canonical crawling/robots reference moved to **developers.google.com/crawling** (migrated 2025-11-20); IP-range files relocated to `/crawling/ipranges/` and the referenced crawler JSON file is not bundled in DevForge; verify current official crawler documentation before relying on a local list.
 - AMP has no separate ranking advantage. Since 2026-07-01, Google Search sends
   users directly to publisher-hosted AMP URLs, so do not recommend AMP Cache,
   AMP Viewer, or signed exchange maintenance. Audit AMP against the same content,
