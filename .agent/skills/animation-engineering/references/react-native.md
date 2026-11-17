@@ -1,19 +1,6 @@
----
-name: animate-expo
-description: Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation, use the web reference in `animation-engineering`.
----
+# React Native & Expo Animation Implementation Reference
 
-# Building Animations in Expo
-
-## Initial Response
-
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to build animations in Expo and React Native that feel right on a real device, my knowledge comes from Emil Kowalski's animation philosophy.
-
-Do not provide any other information until the user asks a question.
-
-A construction reference for React Native and Expo. The examples in this file target Reanimated 4 and its worklets APIs. First inspect the project's installed Reanimated version, Expo SDK, and architecture; do not upgrade or copy version-specific APIs blindly. For a Reanimated 3 project, use the APIs supported by that installed version. Apply the shared [motion policy](../../motion-engineering/references/motion-policy.md) for frequency, timing, accessibility, and property rules.
+This is the React Native/Expo implementation reference for `animation-engineering`. The examples in this file target Reanimated 4 and its worklets APIs. First inspect the project's installed Reanimated version, Expo SDK, and architecture; do not upgrade or copy version-specific APIs blindly. For a Reanimated 3 project, use the APIs supported by that installed version. Apply the shared [motion policy](../../motion-engineering/references/motion-policy.md) for frequency, timing, accessibility, and property rules.
 
 Mobile changes three things about animation, and everything in this skill follows from them:
 
