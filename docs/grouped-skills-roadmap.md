@@ -19,7 +19,6 @@ A group is an entry-point router, not a reason to merge specialist instructions.
 
 Proposed specialists to consolidate:
 - `brainstorming`
-- `writing-plans`
 - `subagent-driven-development`
 - `dispatching-parallel-agents`
 - `using-git-worktrees`
@@ -172,7 +171,7 @@ A group is complete only when:
 
 ## First implementation target
 
-Start with **Autonomous Development**. Before changing files, perform a complete audit of its ten candidate skills and their supporting material. Produce the proposed file map and routing matrix, then implement and verify that group as an isolated change.
+Start with **Autonomous Development**. Before changing files, perform a complete audit of its nine candidate skills and their supporting material. Produce the proposed file map and routing matrix, then implement and verify that group as an isolated change.
 
 ## Final phase — Repository-wide skill dependency completeness audit
 
