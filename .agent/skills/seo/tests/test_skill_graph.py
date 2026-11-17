@@ -72,7 +72,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
 
     def test_measurement_and_missing_capabilities_are_honest(self):
         self.assertIn("Never invent measurements", self.master)
-        self.assertIn("Never invent", self.operating)
+        self.assertIn("Never substitute guessed data", self.operating)
         self.assertIn("Not shipped in DevForge", self.dependencies)
 
     def test_generative_search_and_agentic_scopes_are_distinct(self):
@@ -131,7 +131,26 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
 
     def test_no_unbundled_schema_template_is_claimed(self):
         schema = (SKILLS / "seo-schema" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertNotIn("schema/templates.json", schema)
+        self.assertNotIn("See `schema/templates.json` for ready-to-use", schema)
+        self.assertIn("Do not rely on an unbundled `schema/templates.json`", schema)
+
+
+    def test_inherited_numeric_seo_rules_are_not_hard_gates(self):
+        quality = (SEO / "references" / "quality-gates.md").read_text(encoding="utf-8")
+        brief = (SKILLS / "seo-content-brief" / "SKILL.md").read_text(encoding="utf-8")
+        keyword = (SKILLS / "seo-content-brief" / "references" / "keyword-density.md").read_text(encoding="utf-8")
+        programmatic = (SKILLS / "seo-programmatic" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("not Google policy", quality)
+        self.assertIn("optional editorial heuristics", brief)
+        self.assertIn("Suggested Placement (Not Mandatory)", keyword)
+        self.assertNotIn("MUST appear in all of these", keyword)
+        self.assertIn("No universal percentage", programmatic)
+
+    def test_google_ai_guidance_is_not_mixed_with_optional_geo_experiments(self):
+        standards = (SEO / "references" / "core-standards.md").read_text(encoding="utf-8")
+        geo = (SKILLS / "seo-geo" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Google does not use llms.txt", standards)
+        self.assertIn("third-party, sample-specific observations", geo)
 
     def test_optional_flow_does_not_claim_missing_prompt_pack(self):
         flow = (SKILLS / "seo-flow" / "SKILL.md").read_text(encoding="utf-8")

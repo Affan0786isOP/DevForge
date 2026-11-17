@@ -8,8 +8,8 @@
 |-----------|-----------|-----------------|-------|
 | Homepage | 500 | 100% | Must clearly communicate value proposition |
 | Service / Feature Page | 800 | 100% | Detailed explanation of offering |
-| Location (Primary) | 600 | 60%+ | City headquarters or main service area |
-| Location (Secondary) | 500 | 40%+ | Satellite locations |
+| Location (Primary) | Scope as needed | Distinct local value | City headquarters or main service area |
+| Location (Secondary) | Scope as needed | Distinct local value | Satellite locations |
 | Blog Post | 1,500 | 100% | In-depth, valuable content |
 | Product Page | 400 | 80%+ | Unique descriptions, specs |
 | Category Page | 400 | 100% | Unique intro, not just product listings |
@@ -71,7 +71,7 @@ Google's doorway page algorithm penalizes programmatic location pages with thin/
 
 | Aspect | Requirement |
 |--------|-------------|
-| Minimum length | 30 characters |
+| Short-title display reference | Around 30 characters; not a strict minimum |
 | Maximum length | 60 characters (a display heuristic: Google cuts titles by pixel width, at roughly 60) |
 | Primary keyword | Near the beginning |
 | Brand name | At end (if included) |
@@ -93,7 +93,7 @@ Google's doorway page algorithm penalizes programmatic location pages with thin/
 
 | Aspect | Requirement |
 |--------|-------------|
-| Minimum length | 120 characters |
+| Short-description display reference | Around 120 characters; not a strict minimum |
 | Maximum length | 160 characters (a display heuristic: snippets are cut at roughly 155-160, and Google often writes its own) |
 | Call-to-action | Include compelling CTA, written for this page |
 | Primary keyword | Include naturally |

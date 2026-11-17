@@ -10,6 +10,10 @@ metadata:
   category: seo
 ---
 
+## DevForge Lifecycle Contract
+
+This specialist produces the site-wide baseline and issue register only. It does not own the master roadmap, programme phase, or progress state; return its evidence and findings to `/seo`, which creates the single prioritized roadmap. Use only the installed specialist routes in `.agent/skills/seo/references/routing-matrix.md`. The upstream launcher and shell examples below are conditional: verify the exact runtime exists before attempting them, otherwise use available safe native tools and report what could not be measured.
+
 # Full Website SEO Audit
 
 ## Process
