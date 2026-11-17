@@ -225,7 +225,7 @@ def test_pattern_catalog_numbering():
     catalog = read(ROOT / "references" / "patterns.md")
     numbers = [int(n) for n in re.findall(r"^### P(\d+)\.", catalog, re.M)]
     assert numbers == list(range(1, 40)), numbers
-    readme = read(ROOT / "README.md")
+    readme = read(ROOT / "UPSTREAM-README.md")
     table_numbers = {int(n) for n in re.findall(r"^\| P(\d+) \|", readme, re.M)}
     assert table_numbers == set(range(1, 40))
     assert "39 patterns" in read(ROOT / "UPSTREAM-SKILL.md")
