@@ -4,16 +4,17 @@ A curated skill library for development and autonomous coding agents.
 
 ## Skill loading model
 
-DevForge uses progressive loading. Composite skills are lightweight indexes and routers; they select individual specialist skills rather than embedding all their instructions. Agents should load only the selected `SKILL.md` files and the references required by the current task.
+DevForge uses progressive loading. Composite skills are lightweight indexes and routers; they select individual specialist skills rather than embedding all their instructions. Agents should load only the selected SKILL.md files and the references required by the current task.
 
 ## Composite skills
 
 - [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — contains seven nested specialist skills and routes frontend work to the smallest relevant set.
 - [Motion Engineering](.agent/skills/motion-engineering/SKILL.md) — routes motion work to ten specialist skills, with Awwwards Motion retained as an optional creative extension.
 - [Humanization](.agent/skills/humanization/SKILL.md) — Blader rewrites, Shir independently validates, and Sloptrim provides local diagnostics.
+- [Search Visibility](.agent/skills/seo/SKILL.md) — the /seo master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
 
 ## Imported from PULSE-2.1
 
-The initial migration includes all 89 skill entrypoint files from `PULSE-2.1/main` (84 unique definitions, preserving duplicate paths), and the complete supporting files for the seven Frontend Craft component skills and ten Motion Engineering component skills, plus the optional Awwwards Motion extension. See [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md) for exact paths and migration coverage.
+The initial migration includes all 89 skill entrypoint files from PULSE-2.1/main (84 unique definitions, preserving duplicate paths), and the complete supporting files for the seven Frontend Craft component skills and ten Motion Engineering component skills, plus the optional Awwwards Motion extension. See [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md) for exact paths and migration coverage.
 
-The remaining skills outside these two composites may still have supporting references, scripts, and assets that are not yet fully migrated. This is an explicit migration limitation, not a claim that the full source skill trees have been copied.
+Other skills outside these composites may still have supporting references, scripts, and assets that are not fully migrated. This is an explicit migration limitation, not a claim that every upstream package runtime has been copied.

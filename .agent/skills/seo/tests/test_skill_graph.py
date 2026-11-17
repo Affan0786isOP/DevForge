@@ -1,0 +1,143 @@
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[4]
+SKILLS = ROOT / ".agent" / "skills"
+SEO = SKILLS / "seo"
+
+
+class SearchVisibilitySkillGraphTests(unittest.TestCase):
+    def setUp(self):
+        self.master = (SEO / "SKILL.md").read_text(encoding="utf-8")
+        self.matrix = (SEO / "references" / "routing-matrix.md").read_text(encoding="utf-8")
+        self.lifecycle = (SEO / "references" / "lifecycle.md").read_text(encoding="utf-8")
+        self.operating = (SEO / "references" / "operating-rules.md").read_text(encoding="utf-8")
+        self.dependencies = (SEO / "references" / "dependency-catalog.md").read_text(encoding="utf-8")
+
+    def test_master_is_the_seo_entry_point(self):
+        self.assertRegex(self.master, r"(?m)^name:\s*seo$")
+        self.assertRegex(self.master, r"(?m)^user-invocable:\s*true$")
+        self.assertIn("Search Visibility Lifecycle", self.master)
+
+    def test_master_references_exist(self):
+        for name in ("lifecycle.md", "routing-matrix.md", "operating-rules.md", "dependency-catalog.md", "core-standards.md"):
+            self.assertTrue((SEO / "references" / name).is_file(), name)
+
+    def test_lifecycle_has_eight_ordered_phases(self):
+        phases = re.findall(r"(?m)^## Phase ([0-7]):", self.lifecycle)
+        self.assertEqual(phases, list("01234567"))
+
+    def test_all_routes_exist(self):
+        names = re.findall(r"(?m)^- (seo-[a-z0-9-]+)$", self.matrix)
+        self.assertEqual(len(set(names)), 21)
+        for name in set(names):
+            self.assertTrue((SKILLS / name / "SKILL.md").is_file(), name)
+
+    def test_every_installed_specialist_has_runtime_gate(self):
+        names = re.findall(r"(?m)^- (seo-[a-z0-9-]+)$", self.matrix)
+        for name in names:
+            skill = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("DevForge Runtime & Dependency Gate", skill, name)
+
+    def test_routing_uses_only_installed_specialists(self):
+        for name in ("seo-performance", "seo-visual", "seo-local", "seo-maps", "seo-matomo", "seo-ecommerce", "seo-hreflang", "seo-posthog", "seo-shopify"):
+            self.assertNotIn(name, self.matrix)
+            self.assertNotIn(name, (SKILLS / "seo-audit" / "SKILL.md").read_text(encoding="utf-8"))
+
+    def test_master_does_not_assume_claude_runtime(self):
+        self.assertNotIn("CLAUDE_PLUGIN_ROOT", self.master)
+        self.assertNotIn("scripts/claude-seo", self.master)
+
+    def test_dependency_limitations_are_explicit(self):
+        for phrase in ("CLAUDE_PLUGIN_ROOT", "scripts/claude-seo", "FLOW prompt library", "optional Banana/Gemini"):
+            self.assertIn(phrase, self.dependencies)
+
+    def test_single_page_requests_bypass_full_programme(self):
+        self.assertIn("A narrow request", self.master)
+        self.assertIn("must be handled directly", self.master)
+        self.assertIn("Do not force the user through all phases", self.master)
+
+    def test_strategy_follows_a_verified_baseline(self):
+        baseline = self.lifecycle.index("## Phase 1: Baseline audit")
+        strategy = self.lifecycle.index("## Phase 2: Strategy")
+        self.assertLess(baseline, strategy)
+        self.assertIn("Run a baseline before proposing broad changes", self.master)
+        self.assertIn("must consume the verified baseline", (SKILLS / "seo-plan" / "SKILL.md").read_text(encoding="utf-8"))
+
+    def test_phase_completion_requires_validation(self):
+        self.assertIn("measurable exit gate", self.master)
+        self.assertIn("task is complete only when the change is checked", self.operating)
+        self.assertIn("task cannot become complete without validation evidence", self.operating)
+
+    def test_measurement_and_missing_capabilities_are_honest(self):
+        self.assertIn("Never invent measurements", self.master)
+        self.assertIn("Never invent", self.operating)
+        self.assertIn("Not shipped in DevForge", self.dependencies)
+
+    def test_generative_search_and_agentic_scopes_are_distinct(self):
+        self.assertIn("GEO", self.matrix)
+        self.assertIn("agentic", self.matrix)
+        self.assertIn("Do not conflate the two", self.matrix)
+
+    def test_first_party_and_third_party_data_are_distinct(self):
+        self.assertIn("Google-owned first-party data and APIs", self.matrix)
+        self.assertIn("third-party keyword, SERP", self.matrix)
+        self.assertIn("Never present the latter as Google first-party data", self.matrix)
+
+    def test_restored_support_files_exist(self):
+        paths = [
+            ".agent/skills/seo/references/quality-gates.md",
+            ".agent/skills/seo/references/cwv-thresholds.md",
+            ".agent/skills/seo/references/schema-types.md",
+            ".agent/skills/seo/references/eeat-framework.md",
+            ".agent/skills/seo/references/eeat-scoring-guide.md",
+            ".agent/skills/seo/references/thinking-framework.md",
+            ".agent/skills/seo/references/thinking-framework-validate-act.md",
+            ".agent/skills/seo/references/backlink-quality.md",
+            ".agent/skills/seo/references/free-backlink-sources.md",
+            ".agent/skills/seo-technical/references/stack-cve-exposure.md",
+            ".agent/skills/seo-geo/references/google-ai-optimization-guide.md",
+            ".agent/skills/seo-geo/references/llmstxt-evidence.md",
+            ".agent/skills/seo-agentic/references/access-policy.md",
+            ".agent/skills/seo-agentic/references/agent-friendly-pages.md",
+            ".agent/skills/seo-agentic/references/discovery-and-markdown.md",
+            ".agent/skills/seo-agentic/references/lighthouse-agentic-category.md",
+            ".agent/skills/seo-agentic/references/vendor-matrix.md",
+            ".agent/skills/seo-agentic/references/webmcp.md",
+            ".agent/skills/seo-sxo/references/page-type-taxonomy.md",
+            ".agent/skills/seo-sxo/references/persona-scoring.md",
+            ".agent/skills/seo-sxo/references/user-story-framework.md",
+            ".agent/skills/seo-sxo/references/wireframe-templates.md",
+            ".agent/skills/seo-cluster/references/execution-workflow.md",
+            ".agent/skills/seo-cluster/references/hub-spoke-architecture.md",
+            ".agent/skills/seo-cluster/references/serp-overlap-methodology.md",
+            ".agent/skills/seo-cluster/templates/cluster-map.html",
+            ".agent/skills/seo-plan/assets/saas.md",
+            ".agent/skills/seo-plan/assets/local-service.md",
+            ".agent/skills/seo-plan/assets/ecommerce.md",
+            ".agent/skills/seo-plan/assets/publisher.md",
+            ".agent/skills/seo-plan/assets/agency.md",
+            ".agent/skills/seo-plan/assets/generic.md",
+            ".agent/skills/seo-content-brief/references/excluded-domains.md",
+            ".agent/skills/seo-content-brief/references/keyword-density.md",
+            ".agent/skills/seo-content-brief/references/page-type-templates.md",
+            ".agent/skills/seo-dataforseo/references/cost-tiers.md",
+            ".agent/skills/seo-dataforseo/references/tool-catalog.md",
+            ".agent/skills/seo-drift/references/comparison-rules.md",
+        ]
+        for relative in paths:
+            self.assertTrue((ROOT / relative).is_file(), relative)
+
+    def test_no_unbundled_schema_template_is_claimed(self):
+        schema = (SKILLS / "seo-schema" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("schema/templates.json", schema)
+
+    def test_optional_flow_does_not_claim_missing_prompt_pack(self):
+        flow = (SKILLS / "seo-flow" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("not bundled in DevForge", flow)
+        self.assertIn("no source prompt text is bundled here", flow)
+
+
+if __name__ == "__main__":
+    unittest.main()

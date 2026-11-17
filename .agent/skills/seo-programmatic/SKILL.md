@@ -15,6 +15,10 @@ metadata:
   category: seo
 ---
 
+## DevForge Runtime & Dependency Gate
+
+Before using any command or external prerequisite below, read `.agent/skills/seo/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+
 # Programmatic SEO Analysis & Planning
 
 Build and audit SEO pages generated at scale from structured data sources.
@@ -67,7 +71,7 @@ Design templates that produce unique, valuable pages:
 - **Breadcrumbs**: Generate BreadcrumbList schema from URL hierarchy
 - **Cross-linking**: Link between programmatic pages sharing attributes (same category, same city, same feature)
 - **Anchor text**: Use descriptive, varied anchor text. Avoid exact-match keyword repetition
-- Link density: 3-5 internal links per 1000 words (match seo-content guidelines)
+- Internal links: add relevant links where they help users navigate related information; do not target a fixed links-per-word ratio.
 
 ## Thin Content Safeguards
 
@@ -75,10 +79,10 @@ Design templates that produce unique, valuable pages:
 
 | Metric | Threshold | Action |
 |--------|-----------|--------|
-| Pages without content review | 100+ | ⚠️ WARNING: require content audit before publishing |
-| Pages without justification | 500+ | 🛑 HARD STOP: require explicit user approval and thin content audit |
-| Unique content per page | <40% | ❌ Flag as thin content (likely penalty risk) |
-| Word count per page | <300 | ⚠️ Flag for review (may lack sufficient value) |
+| Page-set size | No universal count | Match review effort to scale, risk, and quality-review capacity |
+| Business justification | No universal count | Pause expansion where distinct user purpose and value are unclear |
+| Page differentiation | No universal percentage | Review whether pages provide genuinely distinct information and usefulness |
+| Content depth | No universal minimum | Review whether the page fully serves its specific task |
 
 ### Scaled Content Abuse: Enforcement Context (2025-2026)
 
@@ -89,18 +93,18 @@ Google's Scaled Content Abuse policy (introduced March 2024) saw major enforceme
 - **Result:** Google reported 45% reduction in low-quality, unoriginal content in search results post-March 2024 enforcement
 
 **Enhanced quality gates for programmatic pages:**
-- **Content differentiation:** ≥30-40% of content must be genuinely unique between any two programmatic pages (not just city/keyword string replacement)
-- **Human review:** Minimum 5-10% sample review of generated pages before publishing
-- **Progressive rollout:** Publish in batches of 50-100 pages. Monitor indexing and rankings for 2-4 weeks before expanding. Never publish 500+ programmatic pages simultaneously without explicit quality review.
+- **Content differentiation:** every page must offer a distinct, useful reason to exist. Text-overlap percentages can help identify near-duplicates but are not Google policy thresholds.
+- **Human review:** manually review a representative, risk-based sample covering every page template and data pattern before publishing; expand review when variation or risk is high.
+- **Progressive rollout:** start with a small pilot that can be reviewed thoroughly. Expand only after validating page usefulness, technical correctness, and real user/search feedback. Batch size and observation period depend on site scale and crawl/measurement constraints.
 - **Standalone value test:** Each page should pass: "Would this page be worth publishing even if no other similar pages existed?"
 - **Site reputation abuse:** Google clarified site reputation abuse language on 2024-11-19; treat third-party/hosted programmatic content as a policy risk. Since 2026-08-30 (announced 2026-08-28) enforcement depends on the searcher: manual actions apply outside the EEA, while for EEA users the third-party section may be categorized separately from the main domain. Report the risk for both audiences.
 
-> **Recommendation:** The WARNING gate at `<40% unique content` remains appropriate. Consider a HARD STOP at `<30%` unique content to prevent scaled content abuse risk.
+> **Important:** Do not use a universal percentage of unique text as a Google penalty threshold. Any similarity score is an internal triage signal. Review whether each page has distinct purpose, original information, and independent usefulness.
 
 ### Safe Programmatic Pages (OK at scale)
 ✅ Integration pages (with real setup docs, API details, screenshots)
 ✅ Template/tool pages (with downloadable content, usage instructions)
-✅ Glossary pages (200+ word definitions with examples, related terms)
+✅ Glossary pages with distinct definitions, examples, and related terms
 ✅ Product pages (unique specs, reviews, comparison data)
 ✅ Data-driven pages (unique statistics, charts, analysis per record)
 
@@ -109,14 +113,14 @@ Google's Scaled Content Abuse policy (introduced March 2024) saw major enforceme
 ❌ "Best [tool] for [industry]" without industry-specific value
 ❌ "[Competitor] alternative" without real comparison data
 ❌ AI-generated pages without human review and unique value-add
-❌ Pages where >60% of content is shared template boilerplate
+❌ Pages whose content is mostly interchangeable template boilerplate and offers no distinct user value
 
 ### Uniqueness Calculation
 Unique content % = (words unique to this page) / (total words on page) × 100
 
 Measure against all other pages in the programmatic set. Shared headers, footers, and navigation are excluded from the calculation. Template boilerplate text IS included.
 
-**Metadata is scored separately.** This calculation covers body copy only, so a set that passes it can still carry one generated title/description shape on every URL. Run `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run metadata_template.py --pairs-file <file> --json` (heuristic, deterministic string comparison) over the whole set and treat a `site_risk` of `high` as a gate failure regardless of body uniqueness.
+**Metadata is reviewed separately.** Repeated title/description patterns can be a quality concern even when body text differs. Use an available local comparison tool or manually review a representative sample. Do not claim an automated check ran when its script is unavailable.
 
 ## Canonical Strategy
 
@@ -176,8 +180,8 @@ Measure against all other pages in the programmatic set. Shared headers, footers
 |----------|--------|
 | URL unreachable | Report connection error with status code. Suggest verifying URL accessibility and checking for authentication requirements. |
 | No programmatic pages detected | Inform user that no template-generated or data-driven page patterns were found. Suggest checking if pages use client-side rendering or if the URL points to the correct section. |
-| Thin content threshold exceeded | Trigger quality gate warning. Report the unique content percentage and flag pages below 40% uniqueness. Require user acknowledgment before proceeding. |
-| Quality gate violation | Halt analysis at the HARD STOP threshold (500+ pages without justification or <30% unique content). Present findings and require explicit user approval to continue. |
+| Pages appear thin or interchangeable | Explain the evidence and review whether each page adds distinct user value. Do not apply a fixed word-count or uniqueness threshold. |
+| Expansion lacks a credible purpose or useful differentiation | Pause the proposed expansion, show representative examples, and ask the user to approve a revised quality plan before publishing. |
 
 ## Security
 

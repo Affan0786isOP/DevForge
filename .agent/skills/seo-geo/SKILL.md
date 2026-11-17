@@ -14,7 +14,15 @@ metadata:
   category: seo
 ---
 
+## DevForge Runtime & Dependency Gate
+
+Before using any command or external prerequisite below, read `.agent/skills/seo/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+
 # AI Search / GEO Optimization (May 2026)
+
+## DevForge Evidence Guard
+
+Google's current AI Search guidance is the authority for Google AI Overviews and AI Mode: foundational SEO applies, with no extra AI-specific technical requirements or special markup/files required. Google does not use llms.txt as a Search ranking or visibility signal. Keep advice for other AI platforms separate and evidence-based. All numerical statistics and correlation claims below are third-party, sample-specific observations; verify the cited study, date, and methodology before using them, and never treat correlation as causation or a universal ranking factor.
 
 ## Primary Source: Google's AI Optimization Guide
 
@@ -48,9 +56,9 @@ with their source and date, or leave them out.
 | ChatGPT weekly active users | 1 billion+ (reported August 2026; 900 million in February 2026) | OpenAI, via press reporting |
 | Perplexity monthly queries | 500+ million | Perplexity |
 
-## Critical Insight: Brand Mentions > Backlinks
+## Third-Party Visibility Correlations (Exploratory, Not Causal)
 
-**Brand mentions correlate 3x more strongly with AI visibility than backlinks.**
+Some third-party studies report stronger correlations for selected brand-mention signals than backlink metrics in their own samples. This does not establish causation or a universal signal hierarchy; retain each study's methodology and date when citing it.
 (Ahrefs study of 75,000 brands, published 2025-12-12; it follows Ahrefs' May 2025 AI Overviews study)
 
 | Signal | Correlation with AI Citations |
