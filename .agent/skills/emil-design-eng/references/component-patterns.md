@@ -58,7 +58,7 @@ Tooltips should delay before appearing to prevent accidental activation. But onc
 
 ```css
 .tooltip {
-  transition: transform 125ms ease-out, opacity 125ms ease-out;
+  transition: transform 125ms var(--ease-out), opacity 125ms var(--ease-out);
   transform-origin: var(--transform-origin);
 }
 
@@ -81,7 +81,7 @@ CSS transitions can be interrupted and retargeted mid-animation. Keyframes resta
 ```css
 /* Interruptible - good for UI */
 .toast {
-  transition: transform 400ms ease;
+  transition: transform 220ms var(--ease-out);
 }
 
 /* Not interruptible - avoid for dynamic UI */
@@ -97,7 +97,7 @@ CSS transitions can be interrupted and retargeted mid-animation. Keyframes resta
 
 ### Use blur to mask imperfect transitions
 
-When a crossfade between two states feels off despite trying different easings and durations, add subtle `filter: blur(2px)` during the transition.
+When a crossfade between two states still feels off after tuning, consider a localized subtle `filter: blur(2px)` only if the shared performance policy and target-browser profile permit it.
 
 **Why blur works:** Without blur, you see two distinct objects during a crossfade — the old state and the new state overlapping. This looks unnatural. Blur bridges the visual gap by blending the two states together, tricking the eye into perceiving a single smooth transformation instead of two objects swapping.
 
@@ -105,7 +105,7 @@ A small blur can be considered for a stubborn crossfade, but do not combine it a
 
 ```css
 .button {
-  transition: transform 160ms ease-out;
+  transition: transform 160ms var(--ease-out);
 }
 
 .button:active {
@@ -122,7 +122,7 @@ A small blur can be considered for a stubborn crossfade, but do not combine it a
 }
 ```
 
-Keep blur under 20px. Heavy blur is expensive, especially in Safari.
+Follow the shared policy for blur intensity and surface area; profile the effect on the target browsers, especially Safari.
 
 ### Animate enter states with @starting-style
 
@@ -132,7 +132,7 @@ The modern CSS way to animate element entry without JavaScript:
 .toast {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 400ms ease, transform 400ms ease;
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
 
   @starting-style {
     opacity: 0;
