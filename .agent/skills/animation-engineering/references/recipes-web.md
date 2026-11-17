@@ -2,7 +2,7 @@
 
 Ready-to-build implementations for the cases that come up most. Start from the recipe, then adapt — don't rebuild from scratch.
 
-Curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens defined in SKILL.md.
+Use the project's established easing tokens; the shared defaults and timing budget are defined in [motion-policy.md](../../motion-engineering/references/motion-policy.md). Examples below are starting points, not permission to animate every instance.
 
 ---
 
@@ -79,7 +79,7 @@ The initial delay prevents accidental activation. After that, skipping both the 
 
 ## Modal
 
-The one popover that stays centered.
+The one popover that stays centered. Keep the duration within the shared UI timing budget.
 
 ```css
 .modal {
@@ -109,7 +109,7 @@ Animate the backdrop's opacity alongside it so they read as one surface.
 ```css
 .drawer {
   transform: translateY(0);
-  transition: transform 500ms var(--ease-drawer);
+  transition: transform 260ms var(--ease-drawer);
 }
 
 .drawer[data-closed] {
@@ -140,7 +140,7 @@ Add drag and it becomes a gesture problem — see **Drag to dismiss** below.
 }
 ```
 
-- `ease` rather than `ease-out`, slightly slower than typical UI: Sonner reads as elegant partly because its motion is tuned to the component's personality rather than to the generic UI budget.
+- Keep the toast response within the shared UI timing budget. Match easing to the project's tokens and let the exit be quicker than the entrance when that improves responsiveness.
 - If `@starting-style` isn't available, fall back to the mount flag:
 
 ```jsx
@@ -163,7 +163,7 @@ When toasts stack and the list reflows, the opacity change has to work against t
 }
 ```
 
-Keep it short — this is one of the few animations that costs layout on every frame, so a long duration is expensive as well as sluggish. Measure the content height in JS (or use a headless primitive that supplies it) rather than animating to `auto`.
+This is an explicit layout-affecting exception, not a default property choice. Keep the content bounded and the duration short; measure the content height (or use a headless primitive that supplies it) rather than animating to `auto`. Profile it on target devices.
 
 ---
 
@@ -242,7 +242,7 @@ Marketing surfaces only. Don't do this to functional UI a user visits daily.
 ```css
 .reveal {
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 600ms var(--ease-in-out);
+  transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out);
 }
 
 .reveal[data-visible] {
@@ -321,4 +321,4 @@ element.animate(
 );
 ```
 
-Hardware-accelerated, interruptible, no bundle cost.
+WAAPI provides programmatic control without a library. Acceleration depends on the animated property and browser; profile it rather than assuming every WAAPI property is compositor-driven.
