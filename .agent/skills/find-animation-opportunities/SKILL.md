@@ -111,7 +111,7 @@ Every surviving suggestion must name its purpose and use existing project tokens
 
 List 2–5 places you considered and deliberately did **not** suggest, each with the gate question that killed it:
 
-- `CommandMenu.tsx:12` — command palette open/close. **Rejected: keyboard-initiated, 100+/day. Never animate.**
+- `CommandMenu.tsx:12` — command palette open/close. **Rejected: keyboard-triggered and high-frequency under the shared policy; no decorative transition.**
 - `Chart.tsx:88` — animated line drawing on the analytics graph. **Rejected: functional data the user is reading; decoration hinders.**
 
 This section is what separates this skill from an animation wishlist.
