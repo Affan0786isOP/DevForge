@@ -4,8 +4,8 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 
 ## Skill entrypoints
 
-- Imported `89` `SKILL.md` entrypoint files.
-- These represent `84` unique skill definitions by Git blob identity.
+- Imported `88` `SKILL.md` entrypoint files.
+- These represent `83` unique skill definitions by Git blob identity.
 - Duplicate paths were retained exactly as they exist in PULSE: 5 duplicate groups.
 
 - `.agent/skills/animation-engineering/SKILL.md`
@@ -94,7 +94,6 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/verification-before-completion/SKILL.md`
 - `.agent/skills/frontend-craft/visual-redesign/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
-- `.agent/skills/writing-plans/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
 - `.agent/skills/brag/SKILL.md`
 
