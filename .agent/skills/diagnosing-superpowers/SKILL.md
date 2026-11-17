@@ -33,14 +33,7 @@ Create a todo per step. Steps 5–7 run only on their stated condition.
    `~/.superpowers/diagnosing-superpowers/<session-id>/`, tell your
    partner the path, and fill `templates/case.md` there, following its
    provenance rules for environment and skill observations.
-3. **Triage.** Read the region around the reported problem yourself. Then
-   dispatch one analyst subagent per dimension in parallel, each given the
-   case file path, `prompts/analyst-common.md`, and one dimension file from
-   `prompts/`: `skill-timeline.md`,
-   `plan-adherence.md`, `repeated-work.md`, `stumbles.md`,
-   `quality-evidence.md`, `request-conflicts.md`, `cost-and-time.md`.
-   Split a dimension by turn range when the transcript is long. Discard
-   any returned finding without `path:line`.
+3. **Triage.** Read the region around the reported problem yourself. If subagent use is explicitly authorized, dispatch one analyst per dimension in parallel, each given the case file path, `prompts/analyst-common.md`, and one dimension file from `prompts/`: `skill-timeline.md`, `plan-adherence.md`, `repeated-work.md`, `stumbles.md`, `quality-evidence.md`, `request-conflicts.md`, `cost-and-time.md`. Otherwise, perform those seven analyses yourself, sequentially, using the same prompts and evidence rules. Split a dimension by turn range when the transcript is long. Discard any finding without `path:line`.
 4. **Report.** Fill every section of `templates/report.md` in order, write
    it to the workspace, show it, and give the path. Check what cited content
    actually proves and preserve the supporting case; a symlink alias is not a
@@ -57,21 +50,24 @@ Create a todo per step. Steps 5–7 run only on their stated condition.
    scrubbed bundle is available on request, then wait. Ask the redaction
    level, stating what each includes: skeleton (no tool-result bodies),
    evidence (bodies only for cited events), full. Build the bundle per
-   `templates/bundle-README.md`, dispatch `prompts/scrub.md`, then
-   `prompts/scrub-audit.md`, repeating both until the audit returns CLEAN.
+   `templates/bundle-README.md`. If subagents are explicitly authorized,
+   dispatch `prompts/scrub.md`, then `prompts/scrub-audit.md`, repeating both
+   until CLEAN. Otherwise, perform both scrub and audit passes yourself,
+   repeating until CLEAN.
    Complete the bundle template's evidence check and reconciliation before
    showing the final scrub log, file list, and privacy and evidence outcomes.
    Archive (`zip -r` or `tar -czf`) only after approval. With the archive
    path, state what it contains, point at the scrub log for replacements, and
    say scrubbing can miss things: they must review every file before sharing.
 7. **Similar sessions** — when asked. Turn confirmed findings into a
-   signature, list candidates by mtime and size, find marker line numbers,
-   dispatch `prompts/similar-session.md` per candidate in parallel, and
-   append report §9.
+   signature, list candidates by mtime and size, and find marker line numbers.
+   Dispatch `prompts/similar-session.md` per candidate only when subagents are
+   explicitly authorized; otherwise, inspect candidates yourself and append
+   report §9.
 
 ## Quick reference
 
-All seven analysts always run. This table says which region to read
+All seven analytical dimensions always run. If delegation is authorized, analysts may run as subagents; otherwise, run them yourself sequentially. This table says which region to read
 yourself in step 3 and which findings to lead with in the verdict.
 
 | Complaint | Read first, lead with |
@@ -118,3 +114,8 @@ yourself in step 3 and which findings to lead with in the verdict.
 | "They want a bug report, so I'll build the bundle now" | The bundle is their session data, packaged. Build it only when they ask for it. |
 | "Small, targeted edit, no restructuring needed" | Not your call, however small. Report the evidence; the triager decides. |
 | "The price per token is well known" | Numbers you did not compute from the transcript are invented. Cite or drop. |
+
+
+## Mandatory subagent authorization
+
+Every dispatch in this workflow is opt-in. Use subagents only when the user explicitly asks for delegation or the user-approved plan explicitly authorizes it. The gate covers analyst dispatches, scrub and scrub-audit dispatches, and similar-session investigations. When authorization is absent, the primary agent performs the same work directly and sequentially. This rule overrides any example or prompt in the supporting files that depicts automatic dispatch.

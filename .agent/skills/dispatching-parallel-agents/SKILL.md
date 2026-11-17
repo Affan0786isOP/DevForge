@@ -1,9 +1,13 @@
 ---
 name: dispatching-parallel-agents
-description: Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
+description: Use only when the user explicitly authorizes subagents and there are 2+ independent tasks that can be worked on without shared state or sequential dependencies
 ---
 
 # Dispatching Parallel Agents
+
+## Mandatory authorization gate
+
+Dispatch parallel agents only when the user explicitly asks for subagents/delegation or the user-approved plan explicitly specifies subagent-based execution. Two or more tasks, independence, parallelizability, urgency, or efficiency are not authorization. Without authorization, investigate and complete the tasks directly, sequentially, in the primary agent context. Do not invoke this skill's dispatch procedure.
 
 ## Overview
 

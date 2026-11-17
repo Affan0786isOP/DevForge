@@ -63,3 +63,18 @@ If your harness appears here, read its reference file for special instructions:
 ## User Instructions
 
 User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
+
+
+## Nested skill ownership
+
+Load the child entrypoint needed for the current task:
+- `brainstorming/SKILL.md` — design and approval workflow. Its TDD dependency is nested at `brainstorming/test-driven-development/SKILL.md`.
+- `systematic-debugging/SKILL.md` — evidence-led debugging.
+- `subagent-driven-development/SKILL.md` — delegated implementation, only when explicitly authorized.
+- `code-review-workflow/SKILL.md` — requesting or receiving code review.
+
+The general instruction to invoke applicable skills does not transfer ownership of every domain implementation skill into this directory. Skills such as Frontend Craft specialists remain in their domain family. Load only the relevant specialist for the task.
+
+## Mandatory subagent authorization
+
+Subagent use is opt-in. Dispatch or invoke a subagent-capable workflow only when the user explicitly requests delegation or the user-approved plan explicitly specifies subagent-based execution. Skill applicability, task count, parallelizability, urgency, and efficiency do not authorize delegation. This applies to every embedded dispatch, including spec reviewers, implementation agents, code reviewers, analysts, scrubbers, and similar-session investigators. Without authorization, perform the work directly or ask whether the user wants delegation; never dispatch implicitly.

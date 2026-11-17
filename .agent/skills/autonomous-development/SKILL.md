@@ -32,10 +32,10 @@ When authorization is granted, keep delegation within the approved scope. Do not
 ## Workflow selection
 
 1. **Understand the request.** Identify the requested outcome, constraints, existing project context, and acceptance criteria. Reuse available context; ask one focused question only when a missing detail materially affects the result.
-2. **Choose the lightest valid path.** A narrow explanation or read-only investigation does not need a full development lifecycle. For creative or behavior-changing work, use the brainstorming specialist's appropriate path and honor its approval gates. Do not create unnecessary plan documents.
+2. **Choose the lightest valid path.** A narrow explanation or read-only investigation does not need a full development lifecycle. For creative or behavior-changing work, use `using-superpowers/brainstorming/SKILL.md` and honor its approval gates. Do not create unnecessary plan documents.
 3. **Check delegation authorization.** Apply the mandatory boundary above before considering any subagent-based specialist. This check is required even when a specialist description says it is suitable.
 4. **Prepare the workspace only when needed.** Use `using-git-worktrees` when isolation is requested or appropriate, following its consent and environment-detection rules. Do not create worktrees reflexively.
-5. **Implement with evidence.** For features, bug fixes, refactors, and behavior changes, follow `test-driven-development`: write a failing test, verify the expected failure, implement the minimum change, and verify green. Honor any explicit user-approved exception.
+5. **Implement with evidence.** For features, bug fixes, refactors, and behavior changes, follow `using-superpowers/brainstorming/test-driven-development/SKILL.md`: write a failing test, verify the expected failure, implement the minimum change, and verify green. Honor any explicit user-approved exception.
 6. **Verify before claiming completion.** Use the standalone `verification-before-completion` skill before completion claims, commits, PR creation, merges, or moving to the next task. It is a cross-cutting quality gate, not owned by this router.
 7. **Handle Git integration only when relevant.** When implementation is complete and integration is requested or needs a decision, use the standalone `finishing-a-development-branch` skill. Never assume permission to merge, push, create a PR, or discard work.
 
@@ -45,11 +45,11 @@ Load the relevant specialist at the point it is needed. Preserve direct invocati
 
 | Specialist | Use for | Important boundary |
 |---|---|---|
-| `brainstorming` | Clarifying intent, designing a change, selecting spike/bounded/architectural path | Follow its approval gates before implementation |
-| `subagent-driven-development` | Executing an implementation plan through delegated task loops and reviews | **Only with explicit user or approved-plan authorization for subagents** |
+| `using-superpowers/brainstorming` | Clarifying intent, designing a change, selecting spike/bounded/architectural path | Follow its approval gates before implementation |
+| `using-superpowers/subagent-driven-development` | Executing an implementation plan through delegated task loops and reviews | **Only with explicit user or approved-plan authorization for subagents** |
 | `dispatching-parallel-agents` | Splitting independent work across parallel agents | **Only with explicit user or approved-plan authorization for subagents** |
 | `using-git-worktrees` | Creating or entering an isolated Git worktree | Follow consent, native-tool preference, and safety checks |
-| `test-driven-development` | Implementing features, fixes, refactors, or behavior changes | Test-first; verify red and green |
+| `using-superpowers/brainstorming/test-driven-development` | Implementing features, fixes, refactors, or behavior changes | Test-first; verify red and green |
 | `using-superpowers` | Establishing skill discovery and invocation conventions | User instructions take precedence; do not let generic skill routing override the delegation boundary above |
 | `diagnosing-superpowers` | Evidence-based investigation of a problematic Superpowers session | Its analyst-dispatch steps are subagent use and require the same explicit authorization |
 
@@ -62,9 +62,9 @@ Do not move, duplicate, or inline these companion instructions. Their own skill 
 ## Routing sequence examples
 
 - "Explain how this module works" → answer or investigate directly; no delegation and no implementation lifecycle.
-- "Fix this one bug" → `brainstorming` only if design clarification is needed; then `test-driven-development`; verify before claiming completion. Work directly unless the user or approved plan authorizes subagents.
-- "Build a new subsystem" → `brainstorming` and its required design/approval stages; then implement with TDD. Do not assume a plan or subagent execution is authorized.
-- "Implement this approved plan using subagents" → check that the plan authorizes delegation, then `subagent-driven-development`; use `dispatching-parallel-agents` only for independent parallel tasks.
+- "Fix this one bug" → `using-superpowers/brainstorming` only if design clarification is needed; then `using-superpowers/brainstorming/test-driven-development/SKILL.md`; verify before claiming completion. Work directly unless the user or approved plan authorizes subagents.
+- "Build a new subsystem" → `using-superpowers/brainstorming` and its required design/approval stages; then implement with TDD. Do not assume a plan or subagent execution is authorized.
+- "Implement this approved plan using subagents" → check that the plan authorizes delegation, then `using-superpowers/subagent-driven-development`; use `dispatching-parallel-agents` only for independent parallel tasks.
 - "Implement this plan" where the plan does not specify subagents → execute directly. Multiple tasks or potential parallelism do not grant delegation permission.
 - "Why did the previous Superpowers session behave this way?" → `diagnosing-superpowers`; conduct its analysis directly unless the user or approved plan explicitly authorizes its analyst subagents.
 - "The feature is done; prepare the branch for integration" → `verification-before-completion`, then `finishing-a-development-branch`; present choices and wait for the user's decision.
@@ -77,3 +77,14 @@ Do not move, duplicate, or inline these companion instructions. Their own skill 
 - Keep changes scoped; avoid unrelated refactors and unnecessary documentation.
 - Do not claim tests, builds, reviews, or delegated tasks passed without fresh evidence.
 - Keep the user informed at meaningful decision gates, not with routine narration.
+
+
+## Nested skill paths
+
+- `using-superpowers/SKILL.md` is the family router.
+- `using-superpowers/brainstorming/SKILL.md` owns its process references, visual companion, scripts, and nested `test-driven-development/SKILL.md`.
+- `using-superpowers/systematic-debugging/SKILL.md` is sourced from upstream Superpowers.
+- `using-superpowers/subagent-driven-development/SKILL.md` owns its prompts, references, and scripts.
+- `using-superpowers/code-review-workflow/SKILL.md` owns its review prompts and references.
+
+Do not refer to the moved children as root-level skills. Their names remain stable; their filesystem ownership is nested.

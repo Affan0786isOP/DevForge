@@ -1,6 +1,6 @@
 # DevForge Grouped Skills Roadmap
 
-**Status:** In progress — Autonomous Development router created; remaining roadmap groups are still planned  
+**Status:** In progress — Autonomous Development router and nested Superpowers skill-family migration are underway; remaining roadmap groups are still planned  
 **Repository:** `Affan0786isOP/DevForge`  
 **Planning baseline:** Current `.agent/skills/` tree on `main`  
 **Implementation order:** Autonomous Development → Engineering Quality → Agent Efficiency → HyperFrames → Search Visibility
@@ -18,12 +18,12 @@ A group is an entry-point router, not a reason to merge specialist instructions.
 **Target:** `.agent/skills/autonomous-development/`
 
 Specialists routed by `.agent/skills/autonomous-development/SKILL.md` (seven):
-- `brainstorming`
-- `subagent-driven-development`
+- `using-superpowers/brainstorming` (owns nested `test-driven-development`)
+- `using-superpowers/brainstorming/test-driven-development` (nested under brainstorming)
+- `using-superpowers/subagent-driven-development`
 - `dispatching-parallel-agents`
 - `using-git-worktrees`
-- `test-driven-development`
-- `using-superpowers`
+- `using-superpowers` (family router for brainstorming, systematic debugging, subagent-driven development, and code review)
 - `diagnosing-superpowers`
 
 Companion skills retained standalone:
@@ -41,13 +41,12 @@ Companion skills retained standalone:
 Proposed specialists:
 - `bug-hunt`
 - `break-ui`
-- `code-review-workflow`
 - `dead-code-cleanup`
 - `over-engineering-review`
 - `security-audit`
 - `doc-audit-sync`
 
-**Router responsibility:** Route diagnosis, review, security assessment, cleanup, and documentation synchronization to the correct specialist. Keep audit-only, review-only, and implementation permissions explicit.
+**Router responsibility:** Route diagnosis, security assessment, cleanup, and documentation synchronization to the correct specialist. Reuse the canonical Code Review Workflow nested under `using-superpowers/code-review-workflow` rather than creating a second owner or copy. Keep audit-only, review-only, and implementation permissions explicit.
 
 ### 3. Agent Efficiency — P1
 
@@ -175,7 +174,7 @@ A group is complete only when:
 
 ## First implementation target
 
-**Autonomous Development router created** at `.agent/skills/autonomous-development/SKILL.md`. It routes the seven specialists without moving or rewriting their files, keeps verification and branch completion standalone, and enforces explicit opt-in authorization for all subagent-based workflows. Verify routing and references as part of the group implementation review.
+**Autonomous Development router created** at `.agent/skills/autonomous-development/SKILL.md`. The Superpowers dependency migration nests brainstorming, its TDD dependency, systematic debugging, subagent-driven development, and code review beneath `.agent/skills/using-superpowers/`. Supporting references, prompts, scripts, and platform adapters move with their owning skill. `verification-before-completion` and `finishing-a-development-branch` remain standalone. Subagent-based workflows are opt-in at both router and specialist level. Final link, routing, and content-preservation audits remain required.
 
 ## Final phase — Repository-wide skill dependency completeness audit
 

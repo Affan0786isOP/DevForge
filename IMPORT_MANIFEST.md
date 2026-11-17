@@ -4,34 +4,18 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 
 ## Skill entrypoints
 
-- Imported `89` `SKILL.md` entrypoint files.
-- These represent `84` unique skill definitions by Git blob identity.
-- Duplicate paths were retained exactly as they exist in PULSE: 5 duplicate groups.
+- Imported `96` `SKILL.md` entrypoint files.
+- These represent `91` unique skill definitions by Git blob identity.
+- Duplicate paths were retained where they exist in the source tree: 5 duplicate groups.
 
 - `.agent/skills/animation-engineering/SKILL.md`
 - `.agent/skills/animation-performance/SKILL.md`
 - `.agent/skills/animation-vocabulary/SKILL.md`
 - `.agent/skills/apple-design/SKILL.md`
-- `.agent/skills/autonomous-development/SKILL.md`
 - `.agent/skills/ask-sonner/SKILL.md`
+- `.agent/skills/autonomous-development/SKILL.md`
 - `.agent/skills/awwwards-motion/SKILL.md`
-- `.agent/skills/brainstorming/SKILL.md`
-- `.agent/skills/brandkit-gen/SKILL.md`
-- `.agent/skills/break-ui/SKILL.md`
-- `.agent/skills/bug-hunt/SKILL.md`
-- `.agent/skills/code-review-workflow/SKILL.md`
-- `.agent/skills/frontend-craft/dark-mode-engineering/SKILL.md`
-- `.agent/skills/dead-code-cleanup/SKILL.md`
-- `.agent/skills/diagnosing-superpowers/SKILL.md`
-- `.agent/skills/dispatching-parallel-agents/SKILL.md`
-- `.agent/skills/doc-audit-sync/SKILL.md`
-- `.agent/skills/emil-design-eng/SKILL.md`
-- `.agent/skills/find-animation-opportunities/SKILL.md`
-- `.agent/skills/finishing-a-development-branch/SKILL.md`
-- `.agent/skills/fleet-auditor/SKILL.md`
-- `.agent/skills/frontend-craft/frontend-design/SKILL.md`
-- `.agent/skills/gravitas/SKILL.md`
-- `.agent/skills/humanizer/SKILL.md`
+- `.agent/skills/brag/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-animation/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-audio/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-cli/SKILL.md`
@@ -40,13 +24,36 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/brag/references/hyperframes/hyperframes-keyframes/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-registry/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes/SKILL.md`
+- `.agent/skills/brandkit-gen/SKILL.md`
+- `.agent/skills/break-ui/SKILL.md`
+- `.agent/skills/bug-hunt/SKILL.md`
+- `.agent/skills/dead-code-cleanup/SKILL.md`
+- `.agent/skills/diagnosing-superpowers/SKILL.md`
+- `.agent/skills/dispatching-parallel-agents/SKILL.md`
+- `.agent/skills/doc-audit-sync/SKILL.md`
+- `.agent/skills/emil-design-eng/SKILL.md`
+- `.agent/skills/find-animation-opportunities/SKILL.md`
+- `.agent/skills/finishing-a-development-branch/SKILL.md`
+- `.agent/skills/fleet-auditor/SKILL.md`
+- `.agent/skills/frontend-craft/SKILL.md`
+- `.agent/skills/frontend-craft/dark-mode-engineering/SKILL.md`
+- `.agent/skills/frontend-craft/frontend-design/SKILL.md`
+- `.agent/skills/frontend-craft/landing-page-design/SKILL.md`
+- `.agent/skills/frontend-craft/mobile-native/SKILL.md`
+- `.agent/skills/frontend-craft/pick-ui-library/SKILL.md`
+- `.agent/skills/frontend-craft/unslop/SKILL.md`
+- `.agent/skills/frontend-craft/visual-redesign/SKILL.md`
+- `.agent/skills/gravitas/SKILL.md`
+- `.agent/skills/humanization/SKILL.md`
+- `.agent/skills/humanization/blader-rewrite/SKILL.md`
+- `.agent/skills/humanization/shir-validation/SKILL.md`
+- `.agent/skills/humanization/sloptrim-validation/SKILL.md`
+- `.agent/skills/humanizer/SKILL.md`
 - `.agent/skills/imagegen-frontend/SKILL.md`
 - `.agent/skills/improve-animations/SKILL.md`
-- `.agent/skills/frontend-craft/landing-page-design/SKILL.md`
 - `.agent/skills/media-use/SKILL.md`
-- `.agent/skills/frontend-craft/mobile-native/SKILL.md`
+- `.agent/skills/motion-engineering/SKILL.md`
 - `.agent/skills/over-engineering-review/SKILL.md`
-- `.agent/skills/frontend-craft/pick-ui-library/SKILL.md`
 - `.agent/skills/pixel-perfect/SKILL.md`
 - `.agent/skills/precontext/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
@@ -57,6 +64,7 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 - `.agent/skills/scroll-animations/SKILL.md`
 - `.agent/skills/security-audit/SKILL.md`
+- `.agent/skills/seo/SKILL.md`
 - `.agent/skills/seo/seo-agentic/SKILL.md`
 - `.agent/skills/seo/seo-audit/SKILL.md`
 - `.agent/skills/seo/seo-backlinks/SKILL.md`
@@ -78,9 +86,6 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/seo/seo-sitemap/SKILL.md`
 - `.agent/skills/seo/seo-sxo/SKILL.md`
 - `.agent/skills/seo/seo-technical/SKILL.md`
-- `.agent/skills/seo/SKILL.md`
-- `.agent/skills/subagent-driven-development/SKILL.md`
-- `.agent/skills/test-driven-development/SKILL.md`
 - `.agent/skills/token-coach/SKILL.md`
 - `.agent/skills/token-dashboard/SKILL.md`
 - `.agent/skills/token-optimizer/SKILL.md`
@@ -89,14 +94,16 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/token-optimizer/token-coach/SKILL.md`
 - `.agent/skills/token-optimizer/token-dashboard/SKILL.md`
 - `.agent/skills/token-optimizer/token-optimizer/SKILL.md`
-- `.agent/skills/frontend-craft/unslop/SKILL.md`
 - `.agent/skills/using-git-worktrees/SKILL.md`
 - `.agent/skills/using-superpowers/SKILL.md`
+- `.agent/skills/using-superpowers/brainstorming/SKILL.md`
+- `.agent/skills/using-superpowers/brainstorming/test-driven-development/SKILL.md`
+- `.agent/skills/using-superpowers/code-review-workflow/SKILL.md`
+- `.agent/skills/using-superpowers/subagent-driven-development/SKILL.md`
+- `.agent/skills/using-superpowers/systematic-debugging/SKILL.md`
 - `.agent/skills/verification-before-completion/SKILL.md`
-- `.agent/skills/frontend-craft/visual-redesign/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
-- `.agent/skills/brag/SKILL.md`
 
 ## Supporting files
 
@@ -153,3 +160,17 @@ Source: `Affan0786isOP/PULSE-2.1`, branch `main`.
 
 - Restored the complete supporting file tree for `.agent/skills/writing-skills/` from `Affan0786isOP/PULSE-2.1` (branch `main`): five root-level resources, one example, and two reference documents.
 - The `writing-skills` entrypoint was already present and unchanged; only its missing supporting resources were restored.
+
+
+## Superpowers nested skill migration
+
+- `.agent/skills/using-superpowers/SKILL.md` is the family router and retains its platform-specific references under `references/`.
+- Moved the complete brainstorming skill and its process-flow reference, visual companion, scripts, and spec-review prompt to `.agent/skills/using-superpowers/brainstorming/`.
+- Nested Test-Driven Development under brainstorming at `.agent/skills/using-superpowers/brainstorming/test-driven-development/`, including `writing-good-tests.md`.
+- Moved Subagent-Driven Development, its prompts, references, and scripts to `.agent/skills/using-superpowers/subagent-driven-development/`.
+- Moved Code Review Workflow and its requesting, receiving, and reviewer references to `.agent/skills/using-superpowers/code-review-workflow/`.
+- Added the complete Systematic Debugging skill and its supporting references/scripts under `.agent/skills/using-superpowers/systematic-debugging/`, sourced from `obra/superpowers` at commit `22f0b463e7a5e579904dd6211a520321035526f7`.
+- Restored the seven platform reference files for Using Superpowers from PULSE.
+- Replaced the deleted `writing-plans` handoff with a written implementation-plan step inside brainstorming; `writing-plans` remains absent.
+- Added explicit subagent authorization gates to Subagent-Driven Development, Code Review Workflow, Dispatching Parallel Agents, Diagnosing Superpowers, and the spec-review prompt. Without authorization, those workflows require direct execution rather than implicit dispatch.
+- The nested skills retain their original names and content where possible; only path-dependent handoffs and conflicting delegation instructions were adjusted.
