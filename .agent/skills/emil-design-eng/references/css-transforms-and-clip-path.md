@@ -69,7 +69,7 @@ Every element has an anchor point from which transforms execute. The default is 
 /* Reveal from left to right */
 .overlay {
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 200ms ease-out;
+  transition: clip-path 200ms var(--ease-out);
 }
 .button:active .overlay {
   clip-path: inset(0 0 0 0);
@@ -83,7 +83,7 @@ Duplicate the tab list. Style the copy as "active" (different background, differ
 
 ### Hold-to-delete pattern
 
-Use `clip-path: inset(0 100% 0 0)` on a colored overlay. On `:active`, transition to `inset(0 0 0 0)` over 2s with linear timing. On release, snap back with 200ms ease-out. Add `scale(0.97)` on the button for press feedback.
+Use `clip-path: inset(0 100% 0 0)` on a colored overlay. On `:active`, transition to `inset(0 0 0 0)` over 2s with linear timing. On release, snap back promptly using the project's response token. Add `scale(0.97)` on the button for press feedback.
 
 ### Image reveals on scroll
 
@@ -91,13 +91,13 @@ Start with `clip-path: inset(0 0 100% 0)` (hidden from bottom). Animate to `inse
 
 ### Comparison sliders
 
-Overlay two images. Clip the top one with `clip-path: inset(0 50% 0 0)`. Adjust the right inset value based on drag position. No extra DOM elements needed, fully hardware-accelerated.
+Overlay two images. Clip the top one with `clip-path: inset(0 50% 0 0)`. Adjust the right inset value based on drag position. No extra DOM elements are needed. `clip-path` is paint-sensitive and is not guaranteed to be hardware-accelerated; profile the actual effect on target browsers.
 
 ## Gesture and Drag Interactions
 
 ### Momentum-based dismissal
 
-Don't require dragging past a threshold. Calculate velocity: `Math.abs(dragDistance) / elapsedTime`. If velocity exceeds ~0.11, dismiss regardless of distance. A quick flick should be enough.
+Do not rely on distance alone. Calculate release velocity and combine it with the projected endpoint; choose a threshold for this component and test it on target devices. A quick flick may dismiss without a large displacement.
 
 ```js
 const timeTaken = new Date().getTime() - dragStartTime.current.getTime();
