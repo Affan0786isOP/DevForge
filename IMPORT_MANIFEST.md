@@ -4,14 +4,15 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 
 ## Skill entrypoints
 
-- Imported `88` `SKILL.md` entrypoint files.
-- These represent `83` unique skill definitions by Git blob identity.
+- Imported `89` `SKILL.md` entrypoint files.
+- These represent `84` unique skill definitions by Git blob identity.
 - Duplicate paths were retained exactly as they exist in PULSE: 5 duplicate groups.
 
 - `.agent/skills/animation-engineering/SKILL.md`
 - `.agent/skills/animation-performance/SKILL.md`
 - `.agent/skills/animation-vocabulary/SKILL.md`
 - `.agent/skills/apple-design/SKILL.md`
+- `.agent/skills/autonomous-development/SKILL.md`
 - `.agent/skills/ask-sonner/SKILL.md`
 - `.agent/skills/awwwards-motion/SKILL.md`
 - `.agent/skills/brainstorming/SKILL.md`
@@ -119,6 +120,14 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 - Replaced the placeholder `.agent/skills/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The PULSE source remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
 - Motion tasks should load only the selected specialist skill and its required references.
+
+
+## Autonomous Development composite
+
+- Added `.agent/skills/autonomous-development/SKILL.md` as the workflow router for seven existing specialists: `brainstorming`, `subagent-driven-development`, `dispatching-parallel-agents`, `using-git-worktrees`, `test-driven-development`, `using-superpowers`, and `diagnosing-superpowers`.
+- The router explicitly prohibits subagent use unless the user requests it or the user-approved plan specifies it. Task size, parallelizability, and efficiency are not authorization; the rule also covers subagent dispatch embedded inside another specialist.
+- `verification-before-completion` remains a standalone cross-cutting quality gate; `finishing-a-development-branch` remains a standalone Git integration/cleanup workflow. Neither is nested or duplicated.
+- Specialist entrypoints and their supporting material remain in their existing locations; the router loads only what the task needs.
 
 
 ## Search Visibility composite
