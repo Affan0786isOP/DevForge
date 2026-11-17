@@ -53,9 +53,7 @@ The answer must be one of these, named explicitly:
 
 ### 3. Speed — can it stay inside budget?
 
-The suggestion must work within the standard budgets (UI under 300ms):
-
-Use the shared timing ranges in [motion-policy.md](../motion-engineering/references/motion-policy.md). A longer editorial duration is eligible only when the user explicitly asks for that direction and it does not delay reading or interaction.
+Compare the suggestion against the shared timing ranges and exceptions in [motion-policy.md](../motion-engineering/references/motion-policy.md). A longer editorial duration is eligible only when the user explicitly asks for that direction and it does not delay reading or interaction.
 
 ### 4. Function — does motion help or hinder here?
 
