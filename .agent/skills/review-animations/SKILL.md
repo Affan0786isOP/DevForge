@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Reviewing Animations
 
+Use the shared [motion policy](../motion-engineering/references/motion-policy.md) as the normative source for frequency, timing, easing, property tiers, accessibility, and their exceptions. This skill supplies review judgment and output format; it must not maintain competing copies of those values.
+
 ## Initial Response
 
 When this skill is first invoked without a specific question, respond only with:
@@ -32,15 +34,15 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 2. **Frequency-appropriate.** Match motion to how often it's seen. Keyboard-initiated and 100+/day actions get **no** animation. Tens/day gets reduced motion. Occasional gets standard. Rare/first-time can have delight.
 
-3. **Responsive easing.** Entering/exiting elements use `ease-out` or a strong custom curve. `ease-in` on UI is a block — it delays the moment the user watches most. Built-in CSS easings are too weak; expect custom cubic-beziers.
+3. **Responsive easing.** Easing must fit the direction and purpose of the motion and use the project's tokens. Avoid sluggish ease-in behavior on ordinary UI; do not require a custom curve when a correct project token already exists.
 
-4. **Sub-300ms UI.** UI animations stay under 300ms; anything slower on a UI element needs justification or it's a finding. Per-element budgets live in [STANDARDS.md](STANDARDS.md).
+4. **Appropriate timing.** Check the shared UI budget and its explicit exceptions. Longer motion needs a defensible reason and must not delay access to content.
 
 5. **Origin & physical correctness.** Popovers/dropdowns/tooltips scale from their trigger (`transform-origin`), not center. Never animate from `scale(0)` — start from `scale(0.9–0.97)` + opacity (Modals are exempt — they stay centered.)
 
 6. **Interruptibility.** Rapidly-triggered or gesture-driven motion (toasts, toggles, drags) must be interruptible — CSS transitions or springs that retarget from current state, not keyframes that restart from zero.
 
-7. **GPU-only properties.** Animate `transform` and `opacity` only. Animating `width`/`height`/`margin`/`padding`/`top`/`left` (or Motion `x`/`y`/`scale` shorthands under load on versions before 14.2) is a performance finding.
+7. **Rendering cost.** Prefer `transform` and `opacity`; evaluate paint- and layout-sensitive properties using the shared property tiers and the target browser/device. Do not label all non-transform properties as equally expensive or assume compositor promotion.
 
 8. **Accessibility.** `prefers-reduced-motion` is honored (gentler, not zero — keep opacity/color, drop movement). Hover animations are gated behind `@media (hover: hover) and (pointer: fine)`.
 
@@ -59,7 +61,7 @@ Flag these on sight, hard:
 - UI duration > 300ms with no stated reason
 - `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip
 - Keyframes on toasts, toggles, or anything added/triggered rapidly
-- Animating layout properties (`width`/`height`/`margin`/`padding`/`top`/`left`)
+- Repeated layout animation without a constrained, justified exception or performance evidence
 - Motion `x`/`y`/`scale` props (before `motion` 14.2) or layout animations on motion that runs while the page is busy
 - Updating a CSS variable on a parent to drive a child transform (style recalc storm)
 - Missing `prefers-reduced-motion` handling on movement
@@ -78,7 +80,7 @@ When proposing fixes, prefer earlier moves over later ones:
 5. **Make it interruptible** — keyframes → transitions, or a spring for gesture-driven motion.
 6. **Move it to the GPU** — layout props → `transform`/`opacity`; shorthand before Motion 14.2 → upgrade or full `transform` string; WAAPI for programmatic CSS.
 7. **Asymmetric timing** — slow the deliberate phase, snap the response.
-8. **Polish** — blur to mask crossfades, stagger for groups, `@starting-style` for entry, spring for "alive" elements.
+8. **Polish** — optional blur bridges, restrained stagger, `@starting-style`, or springs only when the interaction needs them; none is a default requirement.
 9. **Accessibility & cohesion** — add reduced-motion + hover gating; tune to match the component's personality.
 
 ## Required Output Format
