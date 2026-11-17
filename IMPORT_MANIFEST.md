@@ -147,3 +147,9 @@ Source: `Affan0786isOP/PULSE-2.1`, branch `main`.
 - Restored every Markdown/reference, script, example, palette, frame preset, font, and music/cue file found in the source HyperFrames trees.
 - The Brag sound-effect audio library remains intentionally outside this reference migration: 260 `.ogg`/`.wav` files under `assets/sfx/` have not been copied. The SFX analysis metadata is present.
 - The HyperFrames skill documents are references owned by Brag, not standalone skill entrypoints. Brag's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
+
+
+## Writing Skills supporting files
+
+- Restored the complete supporting file tree for `.agent/skills/writing-skills/` from `Affan0786isOP/PULSE-2.1` (branch `main`): five root-level resources, one example, and two reference documents.
+- The `writing-skills` entrypoint was already present and unchanged; only its missing supporting resources were restored.
