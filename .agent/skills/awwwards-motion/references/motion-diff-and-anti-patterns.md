@@ -161,9 +161,9 @@ Animating layout properties without a reason, or over a large subtree on every f
 
 ---
 
-## The Apple-Level Motion Standards
+## Creative Quality Principles
 
-These are the non-negotiable standards that separate Apple/Awwwards motion from everything else. They apply regardless of framework. Memorize them.
+These principles apply to the optional editorial direction, but the shared motion policy, target platform, and project constraints remain authoritative.
 
 > **Spring physics are optional, not mandatory.** Use CSS `linear()` or Motion springs when the requested interaction benefits from spring-like arrival or momentum. Discrete state changes and simple entrances may use the project's normal transition tokens.
 
