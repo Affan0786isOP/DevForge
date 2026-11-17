@@ -5,7 +5,7 @@ description: This skill encodes Emil Kowalski's philosophy on UI polish, compone
 
 # Design Engineering
 
-Emil Kowalski's philosophy on UI polish, component craft, spring motion, and micro-details.
+Emil Kowalski's philosophy on UI polish, component craft, spring motion, and micro-details. This is a design/craft lens, not a separate animation implementation stack. Use `animation-engineering` when code implementation is requested. Shared thresholds and property exceptions are defined once in [motion-policy.md](../motion-engineering/references/motion-policy.md).
 
 ## When to Use & Routing
 
@@ -27,8 +27,8 @@ Load specialized reference files based on the engineering challenge:
    - Composite-only rules, CSS variable recalculation caveats, asymmetric enter/exit timing, and the final review checklist.
    - **Reference File:** Read [performance-and-checklist.md](references/performance-and-checklist.md).
 
-## Core Universal Invariants
+## Craft Invariants
 1. **Unseen Details Compound:** High craft comes from the accumulation of micro-details that users feel rather than consciously see.
-2. **Never Scale From 0:** Animate entry scale from `0.9` or `0.95`, never `0` (which looks cartoonish and unnatural).
-3. **Origin-Aware Popovers:** Menu and popover origins must match their trigger button position.
-4. **Composite-Only Operations:** Animate only `transform` and `opacity`.
+2. **Avoid `scale(0)`:** When a scale entrance is justified, start above zero and pair it with opacity.
+3. **Origin-Aware Popovers:** Menu and popover origins should match their trigger position; viewport-anchored modals remain centered.
+4. **Property choices:** Follow the shared property budget and its scoped exceptions. Do not impose a local transform/opacity-only rule that contradicts platform or component requirements.
