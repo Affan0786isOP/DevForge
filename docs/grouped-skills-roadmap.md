@@ -18,8 +18,8 @@ A group is an entry-point router, not a reason to merge specialist instructions.
 **Target:** `.agent/skills/autonomous-development/`
 
 Specialists routed by `.agent/skills/autonomous-development/SKILL.md` (seven):
-- `using-superpowers/brainstorming` (owns nested `test-driven-development`)
-- `using-superpowers/brainstorming/test-driven-development` (nested under brainstorming)
+- `using-superpowers/brainstorming`
+- `using-superpowers/test-driven-development` (shared process skill used by Brainstorming and Systematic Debugging)
 - `using-superpowers/subagent-driven-development`
 - `dispatching-parallel-agents`
 - `using-git-worktrees`

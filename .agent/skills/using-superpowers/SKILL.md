@@ -68,7 +68,8 @@ User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take p
 ## Nested skill ownership
 
 Load the child entrypoint needed for the current task:
-- `brainstorming/SKILL.md` — design and approval workflow. Its TDD dependency is nested at `brainstorming/test-driven-development/SKILL.md`.
+- `brainstorming/SKILL.md` — design and approval workflow.
+- `test-driven-development/SKILL.md` — shared test-first implementation workflow used by Brainstorming and Systematic Debugging.
 - `systematic-debugging/SKILL.md` — evidence-led debugging.
 - `subagent-driven-development/SKILL.md` — delegated implementation, only when explicitly authorized.
 - `code-review-workflow/SKILL.md` — requesting or receiving code review.

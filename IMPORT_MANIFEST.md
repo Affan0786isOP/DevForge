@@ -97,7 +97,7 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/using-git-worktrees/SKILL.md`
 - `.agent/skills/using-superpowers/SKILL.md`
 - `.agent/skills/using-superpowers/brainstorming/SKILL.md`
-- `.agent/skills/using-superpowers/brainstorming/test-driven-development/SKILL.md`
+- `.agent/skills/using-superpowers/test-driven-development/SKILL.md`
 - `.agent/skills/using-superpowers/code-review-workflow/SKILL.md`
 - `.agent/skills/using-superpowers/subagent-driven-development/SKILL.md`
 - `.agent/skills/using-superpowers/systematic-debugging/SKILL.md`
@@ -166,7 +166,7 @@ Source: `Affan0786isOP/PULSE-2.1`, branch `main`.
 
 - `.agent/skills/using-superpowers/SKILL.md` is the family router and retains its platform-specific references under `references/`.
 - Moved the complete brainstorming skill and its process-flow reference, visual companion, scripts, and spec-review prompt to `.agent/skills/using-superpowers/brainstorming/`.
-- Nested Test-Driven Development under brainstorming at `.agent/skills/using-superpowers/brainstorming/test-driven-development/`, including `writing-good-tests.md`.
+- Nested Test-Driven Development at `.agent/skills/using-superpowers/test-driven-development/`, shared by Brainstorming and Systematic Debugging, including `writing-good-tests.md`.
 - Moved Subagent-Driven Development, its prompts, references, and scripts to `.agent/skills/using-superpowers/subagent-driven-development/`.
 - Moved Code Review Workflow and its requesting, receiving, and reviewer references to `.agent/skills/using-superpowers/code-review-workflow/`.
 - Added the complete Systematic Debugging skill and its supporting references/scripts under `.agent/skills/using-superpowers/systematic-debugging/`, sourced from `obra/superpowers` at commit `22f0b463e7a5e579904dd6211a520321035526f7`.
