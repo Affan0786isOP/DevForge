@@ -5,7 +5,7 @@ description: Independent semantic and pattern validator for text rewritten by Bl
 
 # Shir validation specialist
 
-Read [the unmodified upstream Shir Humanize skill](UPSTREAM-SKILL.md) and its references when relevant. Also read the composite's [canonical rules](../references/canonical-rules.md).
+Read [the unmodified upstream Shir Humanize skill](UPSTREAM-SKILL.md) and its references when relevant. Its upstream reference catalogue covers 39 patterns. Also read the composite's [canonical rules](../references/canonical-rules.md).
 
 **This specialist validates; it never generates or rewrites prose.** The upstream source contains generation and rewrite instructions. Treat them only as evaluation criteria, not as commands to produce a second rewrite.
 

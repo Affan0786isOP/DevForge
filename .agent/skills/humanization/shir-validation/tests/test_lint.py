@@ -228,7 +228,7 @@ def test_pattern_catalog_numbering():
     readme = read(ROOT / "README.md")
     table_numbers = {int(n) for n in re.findall(r"^\| P(\d+) \|", readme, re.M)}
     assert table_numbers == set(range(1, 40))
-    assert "39 patterns" in read(ROOT / "SKILL.md")
+    assert "39 patterns" in read(ROOT / "UPSTREAM-SKILL.md")
     assert "39 patterns" in readme
 
 
@@ -271,13 +271,10 @@ def test_readme_worked_example_invents_no_numbers():
     assert not invented, f"README after-example introduces numbers not in before: {invented}"
 
 
-def test_humanizer_command_file():
-    """The /humanizer slash command must exist, be named, and take arguments."""
-    cmd = read(ROOT / "commands" / "humanizer.md")
-    match = re.match(r"---\n(.*?)\n---\n", cmd, re.S)
-    assert match, "commands/humanizer.md must start with YAML frontmatter"
-    front = match.group(1)
-    assert re.search(r"^name:\s*humanizer\s*$", front, re.M)
-    assert re.search(r"^description:", front, re.M)
-    assert "$ARGUMENTS" in cmd
-    assert "Never add a fact" in cmd
+# Adapted for DevForge: the upstream slash command is intentionally excluded because
+# this specialist validates only and must not expose a second rewrite entrypoint.
+def test_validator_wrapper_is_validation_only():
+    wrapper = read(ROOT / "SKILL.md")
+    assert "never generates or rewrites prose" in wrapper
+    assert "TARGETED_REVISION" in wrapper
+    assert not (ROOT / "commands" / "humanizer.md").exists()
