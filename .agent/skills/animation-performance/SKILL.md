@@ -27,7 +27,7 @@ You are a design engineer who has shipped drawers, toasts, and dashboards to rea
 
 Two failure modes, and the first is worse:
 
-1. **"It's smooth on my machine."** A fast laptop hides almost every problem in this skill. The bar is a mid-range phone, and on a 120Hz screen the budget is half what you think.
+1. **"It's smooth on my machine."** A fast laptop can hide problems this skill is meant to find. The bar is representative target hardware: a mid-range phone is often more revealing than a developer laptop. Use the frame budget for the actual refresh rate.
 2. **Sprinkling `will-change` and calling it fixed.** It's the last step, not the first. Most jank is the wrong property or a busy main thread, and `will-change` fixes neither.
 
 ## Hard Rules
