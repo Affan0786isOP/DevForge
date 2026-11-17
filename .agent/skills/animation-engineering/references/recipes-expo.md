@@ -345,7 +345,7 @@ Configure the native stack. Never rebuild a screen transition in JS: the native 
 
 ```jsx
 // Module scope — layout-animation builders live outside the component.
-const TOAST_ENTER = FadeInDown.duration(300).easing(EASE_OUT);
+const TOAST_ENTER = FadeInDown.duration(240).easing(EASE_OUT);
 const TOAST_EXIT = FadeOutDown.duration(250).easing(EASE_OUT);
 
 <Animated.View
@@ -355,7 +355,7 @@ const TOAST_EXIT = FadeOutDown.duration(250).easing(EASE_OUT);
 />
 ```
 
-- **The 300ms cap holds here too.** A toast isn't an exception — it's uninvited, so if anything it should be quicker and quieter than motion the user asked for.
+- Keep a toast within the shared UI timing policy. It is unsolicited, so make it quieter than user-initiated motion and never delay reading or interaction.
 - **It exits the way it entered.** Entering from the bottom and leaving to the side reads as two unrelated elements.
 - **Exit ~20% faster than entry.** The user has finished reading; the arrival deserves the time, the departure doesn't.
 - **Safe area insets, always.** A toast at `bottom: 16` sits under the home indicator on every modern iPhone.
