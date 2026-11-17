@@ -13,15 +13,15 @@ These apply to the selected animations in the brief, not to every element on the
 | **Never `scale(0)`** | Start from `scale(0.9)` minimum, paired with `opacity: 0`. Range: `0.9-0.97` for UI, `0.95-0.97` for subtle entries. | Nothing in the physical world appears from absolute nothingness. `scale(0)` reads as a rendering glitch, not an entrance. |
 | **Origin-aware transforms** | Popovers, tooltips, and dropdowns set `transform-origin` to the trigger element's position. **Modals are exempt** - modals stay `transform-origin: center` because they are viewport-anchored, not trigger-anchored. | Elements that grow from their source point create a spatial story. Elements that grow from their own center feel disconnected from the action that summoned them. |
 | **Optional press feedback** | For a pressable that passes the frequency/purpose gate, a subtle scale response may be used with the project's token (or the optional `--awwwards-ease-snap` palette). | Use only where it clarifies an action; do not animate every pressable or add delay to frequent workflows. |
-| **Ban `transition: all`** | Always specify exact properties: `transition: transform 200ms var(--awwwards-ease-out), opacity 200ms var(--ease-out)`. | `transition: all` animates every property that changes - including `background-color`, `box-shadow`, `border` - causing off-GPU paint operations and visual artifacts. |
-| **Asymmetric timing** | Deliberate user actions (press, hold, destructive confirm) = slow. System response (release, dismiss, confirm) = fast. Example: hold-to-delete overlay fills over `2s linear` on press, snaps back in `200ms var(--ease-out)` on release. | Slow where the user is deciding gives them control. Fast where the system responds gives them confidence. Symmetric timing feels mechanical. |
+| **Ban `transition: all`** | Always specify exact properties: `transition: transform 200ms var(--awwwards-ease-out), opacity 200ms var(--awwwards-ease-out)`. | `transition: all` animates every property that changes - including `background-color`, `box-shadow`, `border` - causing off-GPU paint operations and visual artifacts. |
+| **Asymmetric timing** | Deliberate user actions (press, hold, destructive confirm) = slow. System response (release, dismiss, confirm) = fast. Example: hold-to-delete overlay fills over `2s linear` on press, snaps back in `200ms var(--awwwards-ease-out)` on release. | Slow where the user is deciding gives them control. Fast where the system responds gives them confidence. Symmetric timing feels mechanical. |
 
 ---
 
 ### Layer 1: Entry Animations (Page Load)
 Choose only the few above-the-fold elements whose entrance establishes hierarchy or guides focus. Static content is valid and should remain visible if animation setup fails.
 - **Constraint:** When a choreographed entrance is justified, use visual hierarchy (Primary content → Supporting content → CTA); do not stagger every element.
-- **CSS:** Use `@keyframes` with `transform: translateY(24px)` and `filter: blur(6px)` to `0`, applying `--ease-out`. Stagger via `animation-delay`.
+- **CSS:** Use `@keyframes` with `transform: translateY(24px)` and `filter: blur(6px)` to `0`, applying `--awwwards-ease-out`. Stagger via `animation-delay`.
 - **Framer Motion:** Use `staggerChildren: 0.12`. Children should fade-up and deblur.
 - **GSAP:** Use `gsap.timeline()` with `.from()` tweens. Set `ease: "power3.out"`. Overlap tweens with `-=0.5`.
 
@@ -57,7 +57,7 @@ For any draggable, swipeable, or dismissable surface (drawers, sheets, toasts, c
 
 | Principle | Implementation |
 |---|---|
-| **Velocity-based dismissal** | Do not require dragging past a fixed distance threshold. Compute velocity: `Math.abs(dragDistance) / elapsedMs`. If `> 0.11`, dismiss regardless of distance. A quick flick is enough. |
+| **Velocity-based dismissal** | Do not require dragging past a fixed distance threshold. Compute velocity: `Math.abs(dragDistance) / elapsedMs`. A quick flick may dismiss without a large displacement, but the threshold is interaction-specific; calibrate it for this component and test the feel rather than treating a single ratio as universal. |
 | **Momentum projection** | On release, project the resting position using exponential decay: `projectedEnd = current + (velocity / 1000) * decayRate / (1 - decayRate)` where `decayRate ≈ 0.998`. Snap to the nearest target from the projected point, not the release point. |
 | **Rubber-banding at boundaries** | When dragging past a natural edge (e.g., pulling a drawer above its max height), apply progressive resistance: `rubberband(overshoot, dimension, 0.55) = (overshoot * dimension * 0.55) / (dimension + 0.55 * abs(overshoot))`. Never hard-stop - the element should slow continuously like a physical object. |
 | **Pointer capture** | Call `element.setPointerCapture(e.pointerId)` on drag start. This ensures tracking continues even when the pointer leaves the element's bounds. |
