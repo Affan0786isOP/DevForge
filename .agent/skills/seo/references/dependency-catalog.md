@@ -1,13 +1,13 @@
 # DevForge SEO Dependency Catalog
 
-Checked against DevForge main at 12b4e9d on 2026-11-17. The repository originally contained 22 SEO skill folders: the seo master plus 21 specialist entry points. This migration restores 38 referenced support files and adds the local lifecycle references and structural checks.
+Checked against DevForge main at 12b4e9d on 2026-11-17. The repository originally contained 22 SEO skill folders: the seo master plus 21 specialist entry points. This migration restores 53 referenced support files/templates across the core SEO workflow, Google API guidance, and adds local lifecycle references and structural checks.
 
 ## Available locally
 
 - The master /seo orchestrator and four lifecycle/routing/operating references.
 - Shared SEO references for quality gates, Core Web Vitals, schema, E-E-A-T, thinking methodology, and backlink quality.
 - Industry templates for SaaS, local services, e-commerce, publishers, agencies, and general businesses.
-- Specialist references for technical SEO, GEO, agentic readiness, SXO, clusters, content briefs, backlink research, DataForSEO costs/tools, and SEO drift.
+- Specialist references for technical SEO, GEO, agentic readiness, SXO, clusters, content briefs, backlink research, DataForSEO costs/tools, SEO drift, Google API setup/usage, and Google report templates.
 - All 21 existing specialist SKILL.md entry points.
 
 The restored upstream reference files are documented in docs/third-party-notices.md. Do not assume that any file not listed here was imported.
@@ -17,7 +17,7 @@ The restored upstream reference files are documented in docs/third-party-notices
 - The Claude plugin launcher, CLAUDE_PLUGIN_ROOT, and scripts/claude-seo runtime.
 - The upstream Python script suite, local browser/Chromium installation, or the plugin's Python environment.
 - The FLOW prompt library and sync script.
-- The full Google API reference pack and helper scripts.
+- Google API helper scripts, executable API integrations, and user credentials. The Google API reference pack and report templates are bundled.
 - The seo-image-gen prompt/reference pack and its optional Banana/Gemini tooling.
 - Runtime agents named seo-performance, seo-visual, seo-local, seo-maps, seo-matomo, seo-ecommerce, seo-hreflang, seo-posthog, and seo-shopify.
 - Automatic persistent SEO drift storage or an always-on analytics connection.

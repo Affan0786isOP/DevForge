@@ -6,7 +6,7 @@ Source: https://github.com/AgriciDaniel/claude-seo
 License: MIT  
 Copyright: © 2026 AgriciDaniel, except where a source skill carries a separate copyright notice.
 
-The restored materials cover shared SEO references, the technical stack/CVE reference, GEO and agentic references, SXO frameworks, cluster methodology and map template, industry planning templates, content-brief references, DataForSEO references, and SEO drift comparison rules. They are used as reference material; DevForge's /seo lifecycle and routing design are local adaptations.
+The restored materials cover shared SEO references, Google API authentication and endpoint references, Google report templates, the technical stack/CVE reference, GEO and agentic references, SXO frameworks, cluster methodology and map template, industry planning templates, content-brief references, DataForSEO references, and SEO drift comparison rules. They are used as reference material; DevForge's /seo lifecycle and routing design are local adaptations.
 
 The seo-content-brief reference package carries the source notice for © 2026 puneetindersingh. Its source LICENSE.txt states that it is MIT licensed and refers to the upstream repository's root license.
 

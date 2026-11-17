@@ -125,6 +125,21 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
             ".agent/skills/seo-dataforseo/references/cost-tiers.md",
             ".agent/skills/seo-dataforseo/references/tool-catalog.md",
             ".agent/skills/seo-drift/references/comparison-rules.md",
+            ".agent/skills/seo-google/references/auth-setup.md",
+            ".agent/skills/seo-google/references/crux-history-api.md",
+            ".agent/skills/seo-google/references/dma-consent-mode-v2.md",
+            ".agent/skills/seo-google/references/ga4-data-api.md",
+            ".agent/skills/seo-google/references/indexing-api.md",
+            ".agent/skills/seo-google/references/keyword-planner-api.md",
+            ".agent/skills/seo-google/references/nlp-api.md",
+            ".agent/skills/seo-google/references/pagespeed-crux-api.md",
+            ".agent/skills/seo-google/references/rate-limits-quotas.md",
+            ".agent/skills/seo-google/references/search-console-api.md",
+            ".agent/skills/seo-google/references/supplementary-apis.md",
+            ".agent/skills/seo-google/references/youtube-api.md",
+            ".agent/skills/seo-google/assets/templates/cwv-audit-report.md",
+            ".agent/skills/seo-google/assets/templates/gsc-performance-report.md",
+            ".agent/skills/seo-google/assets/templates/indexation-status-report.md",
         ]
         for relative in paths:
             self.assertTrue((ROOT / relative).is_file(), relative)
@@ -142,6 +157,10 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         programmatic = (SKILLS / "seo-programmatic" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("not Google policy", quality)
         self.assertIn("optional editorial heuristics", brief.lower())
+        self.assertNotIn("5-8 closely related", brief)
+        self.assertNotIn("10-15 broader semantic", brief)
+        self.assertNotIn("60 chars max", brief)
+        self.assertNotIn("150 chars max", brief)
         self.assertIn("Suggested Placement (Not Mandatory)", keyword)
         self.assertNotIn("MUST appear in all of these", keyword)
         self.assertIn("No universal percentage", programmatic)

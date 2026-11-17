@@ -26,7 +26,7 @@ The original master, audit, and specialist skills referenced CLAUDE_PLUGIN_ROOT,
 
 The original skill set referenced support material for quality gates, E-E-A-T, schema, Core Web Vitals, industry planning templates, GEO, agentic readiness, SXO, clustering, content briefs, backlinks, DataForSEO, and drift. None of those supporting files existed locally.
 
-**Resolution:** restore 38 selected references and templates from the upstream MIT-licensed source at the pinned revision recorded in docs/third-party-notices.md. Optional Flow prompts, Google API manuals, image-generation references, and external runtime scripts remain unbundled and are explicitly guarded.
+**Resolution:** restore 53 selected references and templates from the upstream MIT-licensed source at the pinned revision recorded in docs/third-party-notices.md. Optional Flow prompts, Google API manuals, image-generation references, and external runtime scripts remain unbundled and are explicitly guarded.
 
 ### High — specialist routes did not match installed skills
 
