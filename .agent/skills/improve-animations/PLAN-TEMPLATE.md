@@ -1,6 +1,6 @@
 # Plan Template
 
-Use the shared [motion policy](../../motion-engineering/references/motion-policy.md) for all common timing, easing, property, accessibility, and verification requirements. Do not restate its numeric rules in each plan; specify the chosen project token or cite the policy exception.
+Use the shared [motion policy](../motion-engineering/references/motion-policy.md) for all common timing, easing, property, accessibility, and verification requirements. Do not restate its numeric rules in each plan; specify the chosen project token or cite the policy exception.
 
 Every plan written by `improve-animations` follows this structure. The executor may be a less capable model with zero context and zero taste — the plan must contain everything, exactly. No references to "the audit above" or "the easing we discussed."
 
