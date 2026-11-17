@@ -70,6 +70,6 @@ imitate (token names, file placement, prop patterns):
 ## Notes for the plan author
 
 - One plan per finding. If two findings share every file and the same fix pattern (e.g. the same easing token swap across components), they may merge into one plan.
-- Pull every shared value and exception from [motion-policy.md](../../motion-engineering/references/motion-policy.md), and every audit category from [AUDIT.md](AUDIT.md). Use existing project tokens where available.
+- Pull every shared value and exception from [motion-policy.md](../motion-engineering/references/motion-policy.md), and every audit category from [AUDIT.md](AUDIT.md). Use existing project tokens where available.
 - The feel check is not optional. Motion can be mechanically correct and still feel wrong; give the executor (or the human reviewing the executor's diff) concrete things to watch for in slow motion.
 - After writing plans, create or update `plans/README.md` with: a table of plans (number, title, severity, status), the recommended execution order, and any dependencies between plans.
