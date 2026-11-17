@@ -25,11 +25,11 @@ A static element is not a failure. Add motion only when the brief and user exper
 
 | Check | PASS/FAIL |
 |---|---|
-| Page entry completes in under 800ms total | |
-| No element "pops" into existence without any animation | |
-| Stagger follows visual hierarchy (heading before subtext before CTA) | |
+| Any optional entry sequence remains concise and never delays content or primary actions | |
+| Essential content remains visible and usable without waiting for an entrance animation | |
+| When a stagger is used, it follows visual hierarchy; static groups are valid | |
 | Scroll reveals trigger at a natural point (~15-20% element visibility) | |
-| Hover feedback is immediate (perceived start ≤ 150ms) | |
+| Hover feedback is prompt and follows the shared timing policy; hover-only behavior is gated to fine pointers | |
 | No animation feels "slow" or makes the user wait | |
 | No animation draws attention to ITSELF rather than to the content | |
 | **Cohesion test:** mute the page to just motion (blur your eyes). Do ALL animations feel like they belong to the same family? Same speed range, same intensity, same personality? | |
@@ -50,7 +50,7 @@ A static element is not a failure. Add motion only when the brief and user exper
 | Check | PASS/FAIL |
 |---|---|
 | Animated properties follow the shared property tiers; paint/layout exceptions are justified, constrained, and profiled | |
-| No animations on `top`, `left`, `width`, `height`, `margin`, `padding` | |
+| Layout-sensitive properties are avoided by default; any exception is constrained and profiled under the shared policy | |
 | No `transition: all` anywhere - every transition specifies exact properties | |
 | `will-change` is applied only to elements that are actively animating | |
 | `will-change` is removed after animation completes (for one-shot animations) | |
@@ -58,7 +58,7 @@ A static element is not a failure. Add motion only when the brief and user exper
 | Scroll listeners use `{ passive: true }` | |
 | Motion meets the target device's refresh-rate frame budget under representative load | |
 | No layout thrashing (reading layout → writing layout in a loop) | |
-| Framer Motion: no `x`/`y`/`scale` shorthand props on heavy pages - use `animate={{ transform: "translateX(100px)" }}` for GPU acceleration | |
+| Motion shorthand acceleration is not assumed; verify the installed version and profile the actual animated properties | |
 | No CSS variable on a parent driving child transforms (e.g., `--swipe-amount`) - set `transform` directly on the element to avoid style recalculation storms | |
 
 ### Accessibility Check
@@ -84,7 +84,7 @@ A static element is not a failure. Add motion only when the brief and user exper
 | No scroll-jacking (overriding native scroll behavior) without clear justification | |
 | Parallax is disabled on mobile (too janky on underpowered devices) | |
 | Custom cursor is disabled on mobile/touch | |
-| Preloader shows content within 3 seconds maximum | |
+| No preloader hides essential content or introduces artificial delay | |
 | No FOUC (flash of unstyled content) before animations initialize | |
 
 ### Composition Check
@@ -97,7 +97,7 @@ A static element is not a failure. Add motion only when the brief and user exper
 | Animation density matches the Motion Brief (minimal/moderate/rich) | |
 | **Personality lock held:** every animation on the page belongs to the locked personality (Surgical/Physical/Cinematic). Zero personality drift. | |
 | Optional three-curve palette constraint is respected only if it was explicitly chosen for this project | |
-| **Intensity consistency:** scroll reveals all use the SAME transform distance (e.g., all `translateY(24px)`, not a mix of 20/30/40/60). Hover lifts all use the SAME offset (e.g., all `-4px`, not a mix). Stagger delays all use the SAME increment. | |
+| **Intensity consistency:** related interactions use a coherent motion language; unrelated components need not share identical distance or delay values. | |
 | Signature micro-animations are limited to zero through three focal elements, only when the brief calls for them | |
 
 ---
@@ -119,16 +119,16 @@ Every selected element has a different animation: this one slides left, that one
 Buttons scale to 1.1x, cards rotate, links flash different colors. **Fix:** Hover effects should be subtle: 2px lift + shadow expansion for cards, background-color shift for buttons. The user shouldn't be startled.
 
 ### ❌ The Parallax Soup
-Five layers of parallax on every section. Foreground, midground, background, all moving at different speeds. **Fix:** Maximum 2 parallax layers per viewport. One subtle background shift, one element float. More is motion sickness.
+Five layers of parallax on every section. Foreground, midground, background, all moving at different speeds. **Fix:** Keep parallax sparse and subtle, respect reduced motion, and test it on representative devices. Remove or reduce it where it affects comfort or frame delivery.
 
 ### ❌ The Text Disassembly
-Every heading character-splits and reassembles from random positions. **Fix:** Character-split maximum ONE heading per page. Use word-reveal on section headings. Use simple fade-up on everything else.
+Every heading character-splits and reassembles from random positions. **Fix:** Treat text splitting as a rare signature technique for one focal heading at most. Other headings and body copy may remain static.
 
 ### ❌ The Infinite Preloader
-A 5-second preloader with elaborate animations before the content appears. **Fix:** Preloader maximum 2.5 seconds. If content loads faster, end sooner. Never add artificial delay.
+A full-screen preloader hides content while decorative choreography plays. **Fix:** Keep a visible page baseline, show only a genuine loading state, and never add artificial delay or wait for an entrance animation before exposing content.
 
 ### ❌ The Missing Reduced Motion
-No `prefers-reduced-motion` media query anywhere. **Fix:** Every single animation must gate behind `prefers-reduced-motion: reduce` with an opacity-only fallback.
+No reduced-motion behavior exists. **Fix:** Follow the shared policy: remove nonessential travel, parallax, overshoot, and choreography while retaining a usable static state; an opacity fade is not mandatory.
 
 ### ❌ The Layout Animator
 Animating layout properties without a reason, or over a large subtree on every frame. **Fix:** Prefer `transform` and `opacity`; use only the constrained exceptions in the shared motion policy and verify their cost.
@@ -171,12 +171,12 @@ These are the non-negotiable standards that separate Apple/Awwwards motion from 
 
 > **Every curve is a conscious choice.** The same 400ms animation with `ease`, `cubic-bezier(0.16, 1, 0.3, 1)`, and a spring `linear()` produces three completely different emotional responses: generic, professional, and alive. You must be able to justify WHY you chose each curve.
 
-> **Stagger creates narrative.** Elements appearing simultaneously is a data dump. Elements appearing in sequence is a story. The stagger order IS your visual hierarchy. Apple staggers with 80-120ms precision.
+> **Stagger is optional.** Use it only when sequence clarifies hierarchy or causality. A static group or simultaneous appearance is often more usable, especially for functional content.
 
 > **Motion is restraint with intensity.** The most awarded sites have fewer animations, not more - but each one is more sophisticated. A single spring-physics text reveal with word masking is worth more than 20 generic fade-ins. Quality over quantity, always.
 
 > **Performance is non-negotiable.** Use the shared property tiers; do not assume `filter` is compositor-only. Test on representative hardware and account for the target refresh rate. If profiling shows missed frames, simplify until the interaction meets the device frame budget. Use `will-change` only when measured evidence justifies it.
 
-> **Reduced motion is not optional.** Every animation gates behind `prefers-reduced-motion`. The reduced version uses opacity-only fades at shorter durations. No transforms, no parallax, no spring overshoot, no scroll-linked sequences.
+> **Reduced motion is not optional.** Every movement effect follows platform reduced-motion preferences. Remove nonessential movement, parallax, overshoot, and scroll choreography; preserve visible content and a useful static state. A fade is optional, not a required fallback.
 
 > **The acid test.** Take a screenshot of your page. Put it next to apple.com, linear.app, vercel.com, or stripe.com. If your motion design looks like it belongs on a different planet, start over. If it looks like it could be a page on one of those sites, you've passed.
