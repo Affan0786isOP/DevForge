@@ -5,7 +5,7 @@ description: "You MUST use this before any creative work - creating features, bu
 
 # Brainstorming Ideas Into Designs
 
-For implementation after the selected design/approval gate, follow the nested [Test-Driven Development](../test-driven-development/SKILL.md) skill. The TDD specialist is owned by this brainstorming family.
+For implementation after the selected design/approval gate, follow the nested [Test-Driven Development](../test-driven-development/SKILL.md) skill. This shared TDD specialist is owned by the surrounding Superpowers family and is also used by Systematic Debugging.
 
 Help turn ideas into fully formed designs and specs through natural collaborative dialogue.
 

@@ -62,7 +62,7 @@ Do not move, duplicate, or inline these companion instructions. Their own skill 
 ## Routing sequence examples
 
 - "Explain how this module works" → answer or investigate directly; no delegation and no implementation lifecycle.
-- "Fix this one bug" → `using-superpowers/brainstorming` only if design clarification is needed; then `using-superpowers/brainstorming/test-driven-development/SKILL.md`; verify before claiming completion. Work directly unless the user or approved plan authorizes subagents.
+- "Fix this one bug" → `using-superpowers/brainstorming` only if design clarification is needed; then `using-superpowers/test-driven-development/SKILL.md`; verify before claiming completion. Work directly unless the user or approved plan authorizes subagents.
 - "Build a new subsystem" → `using-superpowers/brainstorming` and its required design/approval stages; then implement with TDD. Do not assume a plan or subagent execution is authorized.
 - "Implement this approved plan using subagents" → check that the plan authorizes delegation, then `using-superpowers/subagent-driven-development`; use `dispatching-parallel-agents` only for independent parallel tasks.
 - "Implement this plan" where the plan does not specify subagents → execute directly. Multiple tasks or potential parallelism do not grant delegation permission.
@@ -82,7 +82,7 @@ Do not move, duplicate, or inline these companion instructions. Their own skill 
 ## Nested skill paths
 
 - `using-superpowers/SKILL.md` is the family router.
-- `using-superpowers/brainstorming/SKILL.md` owns its process references, visual companion, scripts, and nested `test-driven-development/SKILL.md`.
+- `using-superpowers/brainstorming/SKILL.md` owns its process references, visual companion, and scripts. The shared `using-superpowers/test-driven-development/SKILL.md` is a sibling dependency used by Brainstorming and Systematic Debugging.
 - `using-superpowers/systematic-debugging/SKILL.md` is sourced from upstream Superpowers.
 - `using-superpowers/subagent-driven-development/SKILL.md` owns its prompts, references, and scripts.
 - `using-superpowers/code-review-workflow/SKILL.md` owns its review prompts and references.
