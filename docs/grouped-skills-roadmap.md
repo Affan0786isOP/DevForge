@@ -173,3 +173,19 @@ A group is complete only when:
 ## First implementation target
 
 Start with **Autonomous Development**. Before changing files, perform a complete audit of its ten candidate skills and their supporting material. Produce the proposed file map and routing matrix, then implement and verify that group as an isolated change.
+
+## Final phase — Repository-wide skill dependency completeness audit
+
+**Timing:** Deferred until every other task and migration in this roadmap has been completed. Do not start this phase early or let it block the planned group work.
+
+**Objective:** Ensure no skill in DevForge references supporting material or dependencies that are absent from this repository.
+
+1. Scan every skill in the repository, not just the newly grouped skills. Read each `SKILL.md` and recursively inspect its linked or referenced files, including `references/`, `examples/`, `patterns/`, scripts, agents, templates, assets, and other supporting material.
+2. Build a complete inventory of explicit and implicit file dependencies: relative links, referenced filenames/directories, commands that expect bundled files, and documented companion resources.
+3. Verify each dependency against the actual DevForge repository tree. Distinguish genuinely missing repository files from external tools, packages, URLs, and intentionally external resources; do not copy external dependencies into the repo indiscriminately.
+4. For every confirmed missing in-repository skill dependency, locate the corresponding source in the PULSE repository (`Affan0786isOP/PULSE-2.1`) and retrieve the exact required file or supporting directory structure.
+5. Preserve original content, relative paths, metadata, and directory structure wherever possible. Do not silently substitute, rewrite, or invent missing resources. If a dependency cannot be found in PULSE, record it as unresolved for review.
+6. Re-scan all skill references after retrieval, verify that every internal dependency resolves, and report any remaining broken links, unavailable sources, or ambiguous references.
+7. Commit the completed dependency-completeness pass separately, with a focused commit message and an inventory of files added or still unresolved.
+
+**Completion criteria:** Every skill and its supporting material has been checked; all confirmed missing dependencies available in PULSE have been restored to DevForge at the correct paths; internal references have been revalidated; and unresolved items are explicitly documented.
