@@ -149,13 +149,13 @@ Smoothness is about *what's in the frames*, not just the frame rate.
 
 - Keep the per-frame positional change below the perception threshold to avoid strobing.
 - For very fast motion, a subtle **motion blur / stretch** encodes speed and reads better than a hard sharp streak.
-- `requestAnimationFrame` is the web's display-synced clock (Apple uses `CADisplayLink`). Animate only compositor-friendly properties — `transform` and `opacity` — and hint with `will-change` where motion is imminent.
+- `requestAnimationFrame` is the web's display-synced clock (Apple uses `CADisplayLink`). Prefer `transform` and `opacity`; follow the shared property exceptions and verify rendering cost. Add `will-change` only when profiling or a visible layer-promotion shift justifies it.
 
 ## 12. Materials & depth — translucency conveys hierarchy
 
-Apple uses translucent materials as a floating functional layer that brings structure without stealing focus. On the web, approximate with `backdrop-filter`.
+Apple uses translucent materials as a floating functional layer that brings structure without stealing focus. On the web, approximate with a small `backdrop-filter` surface only when it improves hierarchy; follow the shared blur guidance and profile target devices.
 
-- **Build nav/toolbars/sheets as translucent layers** (`backdrop-filter: blur()` + a semi-transparent background) with content scrolling underneath — not opaque bars that consume a fixed strip.
+- **Consider translucent nav/toolbars/sheets** (`backdrop-filter` + a semi-transparent background) when they clarify hierarchy. Keep the effect bounded, avoid large animated blur regions, and provide a solid-color fallback.
 - **Material weight encodes hierarchy:** darker/heavier materials separate structural regions (sidebars); lighter materials draw attention to interactive elements (buttons). **Never stack a light translucent surface on another** — legibility collapses.
 - **Bigger surfaces should read as thicker:** stronger blur + a deeper shadow than small chips. Consider context-aware shadow — heavier over busy/text content for separation, lighter over plain backgrounds.
 - **Dim to focus, separate to keep flow.** A modal task pairs the surface with a dimming scrim and pushes the background back/down. A parallel, non-blocking panel uses translucency and offset *without* a scrim so the flow isn't broken. For stacked sheets, progressively dim and push back each parent layer.
@@ -166,7 +166,7 @@ Apple uses translucent materials as a floating functional layer that brings stru
 ```css
 .toolbar {
   background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(160%);
   border-top: 1px solid rgba(255, 255, 255, 0.4); /* bright top edge = light catching the material */
 }
 ```
@@ -181,9 +181,9 @@ Three rules for combining senses (from *Designing Audio-Haptic Experiences*):
 
 ## 14. Reduced motion & accessibility
 
-Reduced motion doesn't mean *no* feedback — it means a gentler, non-vestibular equivalent. Respond to three independent signals and bake them into your components:
+Reduced motion must preserve a usable, understandable state. Prefer no movement and a static presentation; use restrained opacity/color feedback only when it materially helps comprehension. Respond to the platform preference and bake it into your components:
 
-- **`prefers-reduced-motion: reduce`** — replace slides/springs/parallax with short opacity **cross-fades or static transitions**. Drop elastic/overshoot. Keep opacity/color changes that aid comprehension.
+- **`prefers-reduced-motion: reduce`** — remove nonessential slides, springs, parallax, travel, and overshoot. Prefer a static state; keep a subtle opacity/color change only when it aids comprehension.
 - **`prefers-reduced-transparency: reduce`** — make translucent surfaces frostier/solid: raise background opacity, drop the blur.
 - **`prefers-contrast: more`** — near-solid backgrounds with a defined, contrasting border.
 
