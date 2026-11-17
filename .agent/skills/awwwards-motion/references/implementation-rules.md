@@ -21,9 +21,9 @@ These apply to the selected animations in the brief, not to every element on the
 ### Layer 1: Entry Animations (Page Load)
 Choose only the few above-the-fold elements whose entrance establishes hierarchy or guides focus. Static content is valid and should remain visible if animation setup fails.
 - **Constraint:** When a choreographed entrance is justified, use visual hierarchy (Primary content → Supporting content → CTA); do not stagger every element.
-- **CSS:** Use `@keyframes` with `transform: translateY(24px)` and `filter: blur(6px)` to `0`, applying `--awwwards-ease-out`. Stagger via `animation-delay`.
-- **Framer Motion:** Use `staggerChildren: 0.12`. Children should fade-up and deblur.
-- **GSAP:** Use `gsap.timeline()` with `.from()` tweens. Set `ease: "power3.out"`. Overlap tweens with `-=0.5`.
+- **CSS:** When an entrance is justified, use a small `transform: translateY(8px)` + `opacity` treatment. Blur is optional, localized, and should normally stay subtle (around 2–5px) under the shared performance policy. Use the project's token or the optional Awwwards token; stagger only a small selected group.
+- **Motion:** Use a restrained stagger only when the sequence clarifies hierarchy. Choose the interval for the actual group and never hold content or controls behind the sequence.
+- **GSAP:** Use `gsap.timeline()` with `.from()` tweens only for a genuinely choreographed sequence. Use the project's chosen easing and keep overlaps short enough that content remains legible and available.
 
 ### Layer 2: Scroll-Triggered Reveals
 Use scroll reveals selectively for sections where they explain hierarchy or continuity. Do not animate every paragraph, card, image, or section by default.
@@ -40,7 +40,7 @@ Animations that can be re-triggered before completing (toasts stacking, toggles,
 | **CSS transitions** | Retargets from current value - smooth mid-flight reversal | Hovers, toggles, accordion expand/collapse, any rapidly-triggered state change |
 | **CSS `@keyframes`** | Restarts from frame 0 - causes jump | One-shot reveals that fire once (scroll reveals with `unobserve`), ambient loops |
 | **CSS `@starting-style`** | Defines entry state without JS - browser transitions from starting values on first render | Element entry animations without `useEffect` hacks. Modern replacement for `data-mounted` patterns |
-| **WAAPI (`element.animate()`)** | JS control with CSS-thread performance. Hardware-accelerated, interruptible, zero library overhead | Programmatic sequences where you need JS timing control but CSS performance |
+| **WAAPI (`element.animate()`)** | Programmatic JS control; rendering/acceleration depends on the animated properties and browser | Programmatic sequences where a library is unnecessary |
 | **Springs (Framer Motion / GSAP)** | Carries velocity through interruption - the gold standard | Gesture-driven motion, drag interactions, anything a user can grab mid-flight |
 
 For any state that can be retriggered rapidly, use an interruptible transition or spring rather than restarting keyframes. Follow the shared motion policy; do not maintain a second numeric retrigger threshold here.
@@ -50,7 +50,7 @@ Smooth transitions between UI states (modals, accordions, tabs).
 - **Modals:** Use the native `<dialog>` element. Fade the `::backdrop` and scale/translate the dialog itself to create a 2-layer lifting effect. Modal scales from `scale(0.95)` + `opacity: 0`, never `scale(0)`. `transform-origin: center` (modals are viewport-anchored).
 - **Accordions:** A bounded grid-row/height transition is a layout-affecting exception. Use it only when the expansion itself communicates state and the result remains responsive at realistic content sizes; otherwise update immediately.
 - **Segmented controls:** For an occasional segmented-control selection, an indicator can move between options. Do not add sliding content transitions to frequent primary navigation or tab switching; follow the shared frequency gate.
-- **Crossfade polish:** When two states visibly overlap during a crossfade (old content and new content both partially visible), add `filter: blur(2px)` during the mid-transition to blend them into one perceived transformation. Keep blur under `16px` - heavy blur is GPU-expensive, especially in Safari.
+- **Crossfade polish:** If overlap materially harms clarity after timing is tuned, consider a localized `filter: blur(2px)` bridge. This is optional and paint-sensitive; follow the shared blur guidance and profile it, especially in Safari.
 
 ### Layer 8.5: Gesture & Drag Physics
 For any draggable, swipeable, or dismissable surface (drawers, sheets, toasts, cards, carousels):
@@ -65,8 +65,8 @@ For any draggable, swipeable, or dismissable surface (drawers, sheets, toasts, c
 | **Velocity handoff** | When the gesture ends and the spring animation begins, pass the finger's release velocity as the spring's initial velocity. There must be zero visual seam between the drag phase and the settle animation. |
 
 ### Layer 9: Loading and Preloader Sequences
-- **Constraint:** Keep preloaders minimal. A simple expanding line (scaleX) with a numeric counter is more premium than a spinning circle.
-- **Timing:** Never enforce artificial minimum load times over 2.5s. When resources (`document.fonts.ready`, images) are loaded, wipe the preloader away (e.g., via `clip-path`) and immediately trigger the Layer 1 Hero Entry.
+- Prefer a visible page skeleton, progress indicator, or static baseline over a full-screen preloader.
+- Never hide essential content until animation or JavaScript initialization finishes, and never add artificial minimum load times. When resources are ready, remove any genuine loading indicator promptly; do not require a hero entrance afterwards.
 
 ### Layer 10: Signature Micro-Animations
 Select **zero to three** of these per page, and only when the brief justifies a signature moment. Restraint is what makes them signature - if everything is special, nothing is. Apply them only to the ONE element that deserves maximum attention (the hero heading, OR the primary CTA, OR the featured visual - not all three). The rest of the page may remain static; a shared reveal is not mandatory. This contrast is what makes the signature moment land.
