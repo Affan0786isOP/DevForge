@@ -17,7 +17,7 @@ A lightweight index for the DevForge motion skill family. This is a router, not 
 | `animation-performance` | Web motion is janky, drops frames, stutters, or needs browser rendering-pipeline diagnosis | Web performance diagnosis and recommendations; not React Native thread diagnosis |
 | `animation-vocabulary` | The user describes an effect but wants its correct motion term | Naming and explanation only |
 | `apple-design` | Applying Apple-like interaction principles to web interfaces: direct manipulation, drag/swipe physics, sheets, momentum, rubber-banding, velocity handoff | Web interaction design lens; pair with `animation-engineering` for implementation |
-| `emil-design-eng` | Applying design-engineering craft to micro-interactions, popovers, buttons, CSS transforms, clip-path, and component polish | Design/implementation guidance and focused references |
+| `emil-design-eng` | Applying design-engineering craft to micro-interactions, popovers, buttons, CSS transforms, clip-path, and component polish | Design guidance; use `animation-engineering` for code implementation |
 | `find-animation-opportunities` | Finding places in an existing interface where motion would genuinely help | Read-only discovery; proposes, does not implement |
 | `improve-animations` | Auditing existing motion and producing a prioritized improvement plan | Audit/planning is read-only on application source; an explicit `execute <plan>` is a separate delegated implementation workflow |
 | `remove-animations` | Reducing over-animation or deleting motion that has no user benefit | Subtractive implementation only; never adds or retunes motion |
