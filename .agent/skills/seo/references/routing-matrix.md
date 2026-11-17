@@ -25,7 +25,7 @@ The /seo skill owns the programme. Specialist skills own bounded analysis or exe
 - **seo-cluster:** search-intent/topic grouping and hub-spoke architecture. **seo-content-brief** handles the individual page brief.
 - **seo-schema:** structured-data detection, validation, and relevant generation. **seo-sitemap** handles XML sitemap coverage and structure.
 - **seo-google:** Google-owned first-party data and APIs. **seo-dataforseo:** third-party keyword, SERP, competitor, and other paid data. Never present the latter as Google first-party data.
-- **seo-geo:** visibility and citability in generative search. **seo-agentic:** technical discoverability and interaction by software agents. Do not conflate the two.
+- **seo-geo:** GEO (Generative Engine Optimization), covering visibility and citability in generative search. **seo-agentic:** technical discoverability and interaction by software agents. Do not conflate the two.
 - **seo-images:** audit and optimise existing image assets. **seo-image-gen:** create new image assets; use only when the required image-generation integration is actually available.
 - **seo-backlinks:** link profile and authority evidence. It must label each data source and must not score metrics it did not measure.
 - **seo-drift:** compare against an available, dated baseline. It cannot invent historical state.

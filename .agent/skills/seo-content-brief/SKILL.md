@@ -1,7 +1,7 @@
 ---
 name: seo-content-brief
 description: >
-  Generate competitive SEO content briefs with per-section word counts,
+  Generate competitive SEO content briefs with optional section-scope estimates,
   competitor scoring, keyword placement guidance, and page-type templates.
   Supports both new page briefs and improve-existing-page briefs.
   Use when user says "content brief", "write a brief", "content outline",
@@ -23,7 +23,7 @@ Before using any command or external prerequisite below, read `.agent/skills/seo
 
 # SEO Content Brief Generator
 
-Generate research-backed content briefs that help writers create useful pages that satisfy search intent and compete with current results. Briefs include competitor analysis with gap scoring, per-section word count breakdowns, keyword placement rules, and page-type-specific templates.
+Generate research-backed content briefs that help writers create useful pages that satisfy search intent and compete with current results. Briefs include competitor analysis with gap scoring, optional per-section scope estimates, keyword placement rules, and page-type-specific templates.
 
 ## Process
 
@@ -136,7 +136,7 @@ Image alt text describes the image; it is not a required keyword placement.
 
 **Title tag:**
 - Aim for a concise, descriptive title. Character counts are display heuristics; Google truncates by available width and may rewrite the title. Do not force a fixed range.
-- Primary keyword first, brand name last
+- Include the primary topic naturally where relevant; brand name placement should follow the site's established convention.
 - Separate brand with a pipe or dash (match the site's existing pattern)
 - Lead with outcomes, numbers, or specifics when possible
 
@@ -193,10 +193,10 @@ Always output in this exact structure:
 
 **H1:** [H1 with primary keyword]
 **URL Slug:** /[slug]
-**Planning Scope:** ~[X] words as an estimate informed by task complexity and competitive context, not a requirement
+**Optional Planning Scope:** [estimate only when useful; based on task complexity, not a ranking requirement]
 
 [Full H2/H3 outline with:
-- Word count per section
+- Optional section-scope estimates, only where they help writers plan
 - Content format notes (bullet list, table, definition box, etc.)
 - Featured Snippet targets marked with "FS target"
 - Per-section keyword guidance]
@@ -204,10 +204,10 @@ Always output in this exact structure:
 ### Recommended Meta Tags
 
 **Title**
-[title, 60 chars max]
+[concise, descriptive title; no fixed character cap]
 
 **Meta Description**
-[description, 150 chars max]
+[accurate, useful description; no fixed length target]
 
 ### Unique Angle and Information Gain
 [Specific paragraph: what exact new value this piece adds]
@@ -228,9 +228,9 @@ When the user asks for "just an outline" or "content outline" instead of a full 
 
 **H1:** [H1 with primary keyword]
 **URL Slug:** /[slug]
-**Target Word Count:** ~[X] words (competitor avg: ~[X] words)
+**Optional Planning Scope:** [estimate only when useful; do not copy competitor length as a quota]
 
-[Full H2/H3 outline with word counts, format notes, FS targets, keyword guidance, and a 1-2 sentence writing note per section]
+[Full H2/H3 outline with useful format notes, optional scope estimates, relevant featured-snippet opportunities, and a short writing note per section]
 ```
 
 ## DataForSEO Integration (Optional)
@@ -249,7 +249,7 @@ If Ahrefs MCP tools are available, use `keywords-explorer-overview` for keyword 
 | No competitors found after filtering | Broaden the search to include partial-match competitors. Note the thin competitive landscape in the brief. |
 | Sitemap not found | Proceed without site structure context. Note that internal linking suggestions may be incomplete. |
 | Page type not specified | Auto-detect from the keyword intent and SERP format. State the detected type in the brief. |
-| Target word count not specified | Use competitor average as the baseline. Note this in the outline. |
+| Target word count not specified | Use competitor length as context only; do not treat it as a target or requirement. Note this in the outline. |
 
 ## Security
 
