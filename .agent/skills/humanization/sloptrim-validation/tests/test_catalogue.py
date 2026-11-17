@@ -122,11 +122,11 @@ def test_befores_and_afters_separate_in_aggregate():
     assert b - a >= 35, f"separation {b - a} too small (before={b}, after={a})"
 
 
-def test_catalogue_matches_skill_index():
+def test_catalogue_matches_upstream_skill_index():
     cat = set(_sections())
     skill = {int(m.group(1)) for m in
-             re.finditer(r"^(\d+)\.\s+\S", (REPO / "SKILL.md").read_text(encoding="utf-8"), re.M)}
+             re.finditer(r"^(\d+)\.\s+\S", (REPO / "SOURCE-SKILL.md").read_text(encoding="utf-8"), re.M)}
     assert cat == skill, (
-        f"catalogue and SKILL.md index disagree, only in catalogue: {sorted(cat - skill)}, "
+        f"catalogue and SOURCE-SKILL.md index disagree, only in catalogue: {sorted(cat - skill)}, "
         f"only in SKILL.md: {sorted(skill - cat)}"
     )
