@@ -66,7 +66,7 @@ A static element is not a failure. Add motion only when the brief and user exper
 | Check | PASS/FAIL |
 |---|---|
 | All motion respects `prefers-reduced-motion: reduce` | |
-| Reduced motion fallback is opacity-only fade (no transforms, no parallax, no spring overshoot) | |
+| Reduced motion removes nonessential travel, parallax, and overshoot; content remains immediately available | |
 | Hover animations gated behind `@media (hover: hover) and (pointer: fine)` - touch devices fire hover on tap, causing false activation | |
 | Split text has `aria-label` preserving the original text | |
 | No essential information is conveyed ONLY through animation | |
@@ -107,13 +107,13 @@ A static element is not a failure. Add motion only when the brief and user exper
 These are the specific failures that turn premium motion into amateur animation. Check for all of them.
 
 ### ❌ The Franken-Motion
-Different sections use different easing families - springs here, dramatic curves there, linear snaps elsewhere. Each animation is fine in isolation but the page feels like a patchwork quilt. **Fix:** Lock a personality in Phase 1 and enforce the Three-Curve Maximum. Every animation must belong to the same easing family. If the hero uses `--spring-snappy`, the scroll reveals use `--spring-snappy`. If the cards hover with `--ease-snap`, ALL interactive elements hover with `--ease-snap`. Cohesion is the #1 predictor of whether a page feels "premium" or "messy."
+Different sections use incompatible easing families and intensities, making the page feel assembled from unrelated parts. **Fix:** Lock a coherent motion personality and reuse existing project tokens. Apply the optional three-curve constraint only if the brief selected it; never create extra tokens merely to satisfy a palette count.
 
 ### ❌ The Slow Reveal
-Everything fades in over 1.5 seconds. The page feels like it's buffering. **Fix:** Keep reveals under 800ms. The user came for content, not a curtain call.
+Everything fades in over 1.5 seconds. The page feels like it's buffering. **Fix:** Use the shared timing budget for product UI; an expressly requested editorial reveal may be longer only while content stays visible and interaction is not delayed.
 
 ### ❌ The Scroll Carnival
-Every element has a different animation: this one slides left, that one bounces, this one rotates in. **Fix:** Use ONE reveal animation (fade-up-deblur) for all scroll reveals. Consistency reads as intentional.
+Every selected element has a different animation: this one slides left, that one bounces, this one rotates in. **Fix:** When scroll reveals are justified, use one restrained pattern for the selected sections. Leaving other content static is correct.
 
 ### ❌ The Hover Disco
 Buttons scale to 1.1x, cards rotate, links flash different colors. **Fix:** Hover effects should be subtle: 2px lift + shadow expansion for cards, background-color shift for buttons. The user shouldn't be startled.
@@ -175,7 +175,7 @@ These are the non-negotiable standards that separate Apple/Awwwards motion from 
 
 > **Motion is restraint with intensity.** The most awarded sites have fewer animations, not more - but each one is more sophisticated. A single spring-physics text reveal with word masking is worth more than 20 generic fade-ins. Quality over quantity, always.
 
-> **Performance is non-negotiable.** A 45fps animation is worse than no animation. Only animate `transform`, `opacity`, and `filter`. Test on a throttled CPU. If it's not 60fps, simplify until it is. Use `will-change` surgically.
+> **Performance is non-negotiable.** Use the shared property tiers; do not assume `filter` is compositor-only. Test on representative hardware and account for the target refresh rate. If profiling shows missed frames, simplify until the interaction meets the device frame budget. Use `will-change` only when measured evidence justifies it.
 
 > **Reduced motion is not optional.** Every animation gates behind `prefers-reduced-motion`. The reduced version uses opacity-only fades at shorter durations. No transforms, no parallax, no spring overshoot, no scroll-linked sequences.
 
