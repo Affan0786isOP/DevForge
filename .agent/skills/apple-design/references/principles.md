@@ -37,7 +37,7 @@ el.addEventListener('pointerdown', (e) => {
 
 > "The thought and the gesture happen in parallel."
 
-Every animation must be interruptible and redirectable at any moment. A user must be able to grab a moving element mid-flight and reverse it without waiting for the animation to finish. A closing modal the user grabs again should follow the finger — not finish closing first, then reopen.
+Animations used for direct manipulation or rapidly changing interactive state must be interruptible and redirectable. A user grabbing a moving element mid-flight should be able to reverse it from its current presentation value. Finite one-shot or ambient animations that do not need retargeting may use keyframes, as defined in the shared motion policy.
 
 - **Never lock out input during a transition.**
 - **Always animate from the *presentation* (current) value, never the target value.** On interrupt, read the element's live on-screen transform and start the new animation from there. Starting from the logical/target value causes a visible jump.
