@@ -21,6 +21,7 @@ def read_package_file(path: Path) -> str:
 # Adapted for DevForge: validate the preserved upstream prompt, not the compatibility router.
 SKILL_PATH = ROOT / "UPSTREAM-SKILL.md"
 SKILL = read_package_file(SKILL_PATH)
+PATTERNS = read_package_file(ROOT / "references" / "patterns.md")
 README = read_package_file(ROOT / "README.md")
 CHANGELOG = read_package_file(ROOT / "CHANGELOG.md")
 try:
@@ -102,12 +103,12 @@ if len(package_descriptions) != 1 or not skill_description.startswith(
 
 skill_patterns = dict(
     (int(number), name)
-    for number, name in re.findall(r"(?m)^### ([0-9]+)\. (.+)$", SKILL)
+    for number, name in re.findall(r"(?m)^### ([0-9]+)\. (.+)$", PATTERNS)
 )
 pattern_numbers = list(skill_patterns)
 pattern_count = len(pattern_numbers)
 if pattern_count == 0 or pattern_numbers != list(range(1, pattern_count + 1)):
-    raise SystemExit(f"Number SKILL.md patterns from 1 upward without gaps: {pattern_numbers}")
+    raise SystemExit(f"Number references/patterns.md entries from 1 upward without gaps: {pattern_numbers}")
 
 readme_patterns = dict(
     (int(number), name)
@@ -123,12 +124,12 @@ renamed = [
     if readme_patterns[number] != name
 ]
 if renamed:
-    raise SystemExit("Match the README pattern names to SKILL.md: " + "; ".join(renamed))
+    raise SystemExit("Match the README pattern names to references/patterns.md: " + "; ".join(renamed))
 if f"## The {pattern_count} patterns" not in README:
     raise SystemExit(f"Title the README pattern section 'The {pattern_count} patterns'")
 
 # A renumber can leave a section reference pointing at the wrong pattern or at
-# nothing. CHANGELOG.md keeps the numbers each release used, so read SKILL.md only.
+# nothing. CHANGELOG.md keeps the numbers each release used, so check the prompt references.
 skill_references = sorted({int(number) for number in re.findall(r"§([0-9]+)", SKILL)})
 missing_patterns = [
     number for number in skill_references if not 1 <= number <= pattern_count

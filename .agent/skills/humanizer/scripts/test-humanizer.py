@@ -8,27 +8,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # Adapted for DevForge: the active SKILL.md is a compatibility router.
 SKILL = (ROOT / "UPSTREAM-SKILL.md").read_text(encoding="utf-8")
+PATTERNS = (ROOT / "references" / "patterns.md").read_text(encoding="utf-8")
 
 
 class TestHumanizerRules(unittest.TestCase):
     def test_em_dash_default_invariant(self):
         """Verify that zero em dashes by default is stated as a primary rule."""
-        self.assertIn("Priority 1: Zero em dashes by default", SKILL)
+        self.assertIn("Zero Em Dashes by Default", SKILL)
         self.assertIn("no em dashes", SKILL.lower())
 
     def test_simple_english_invariant(self):
         """Verify that simple, natural English is required by default."""
-        self.assertIn("Priority 2: Simple, natural English by default", SKILL)
-        self.assertIn("utilize", SKILL)
-        self.assertIn("facilitate", SKILL)
+        self.assertIn("Simple, Natural English", SKILL)
+        self.assertIn("common everyday words", SKILL)
 
     def test_pattern_detection_over_blacklist(self):
         """Verify that pattern evaluation in context is required."""
-        self.assertIn("Priority 3: Detect patterns, not isolated words", SKILL)
+        self.assertIn("Detect Multi-Word Patterns", SKILL)
 
     def test_full_pattern_sequence(self):
-        """Verify that all 32 patterns exist sequentially without gaps."""
-        patterns = re.findall(r"(?m)^### ([0-9]+)\. (.+)$", SKILL)
+        """Verify that the linked 32-pattern catalogue is complete and sequential."""
+        patterns = re.findall(r"(?m)^### ([0-9]+)\. (.+)$", PATTERNS)
         numbers = [int(n) for n, _ in patterns]
         self.assertEqual(numbers, list(range(1, 33)))
 
