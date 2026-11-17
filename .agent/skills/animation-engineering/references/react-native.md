@@ -1,6 +1,6 @@
 ---
 name: animate-expo
-description: Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.
+description: Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation, use the web reference in `animation-engineering`.
 ---
 
 # Building Animations in Expo
@@ -13,7 +13,7 @@ When this skill is first invoked without a specific question, respond only with:
 
 Do not provide any other information until the user asks a question.
 
-A construction skill for React Native. It turns a request for motion into an implementation that survives a strict review on a real device — not in the simulator, not on a flagship phone in dev mode.
+A construction reference for React Native and Expo. The examples in this file target Reanimated 4 and its worklets APIs. First inspect the project's installed Reanimated version, Expo SDK, and architecture; do not upgrade or copy version-specific APIs blindly. For a Reanimated 3 project, use the APIs supported by that installed version. Apply the shared [motion policy](../../motion-engineering/references/motion-policy.md) for common timing, accessibility, and property rules.
 
 Mobile changes three things about animation, and everything in this skill follows from them:
 
@@ -107,7 +107,7 @@ Reach for a shared value only when the value is continuous or interruptible. A p
 
 **If a finger was involved, use a spring.** Springs carry velocity through an interruption; timing curves restart. Everything else uses timing.
 
-Reanimated's spring takes Apple's two designer parameters directly — use this form, not mass/stiffness/damping:
+For the Reanimated 4 examples here, the spring accepts Apple's two designer parameters — use this form, not mass/stiffness/damping. Match the API to the version installed in the project:
 
 | Interaction | Config |
 | --- | --- |
@@ -146,7 +146,7 @@ const EASE_SHEET = Easing.bezier(0.32, 0.72, 0, 1);    // iOS sheet curve
 | Sheet, modal, drawer | spring, ~300ms perceived |
 | Screen transition | the platform default — don't override it |
 
-Mobile UI animations stay under 300ms, same as web. The platform's own transitions are longer (iOS push is 350ms); match the platform for navigation, beat it everywhere else.
+Follow the shared UI timing budget. Preserve native navigation and system-owned transition durations rather than replacing platform motion simply to force a web-style duration.
 
 ### 6. Keep it off the JS thread
 
@@ -224,7 +224,7 @@ Then the frame budget is 8ms, not 16. This is also why a UI-thread animation mat
 
 ## Recipes
 
-For ready-to-build implementations — press feedback, drag-to-dismiss sheet, swipe-to-delete, collapsing header, list entrances, keyboard-synced UI, tab indicator, screen transitions — see [RECIPES.md](RECIPES.md). Load it whenever the request matches one; start from the recipe rather than from a blank file.
+For ready-to-build Expo/React Native implementations — press feedback, drag-to-dismiss sheet, swipe-to-delete, collapsing header, list entrances, keyboard-synced UI, segmented indicator, and screen transitions — see [recipes-expo.md](recipes-expo.md). Load it whenever the request matches one; start from the recipe rather than from a blank file.
 
 ## Never Ship
 
