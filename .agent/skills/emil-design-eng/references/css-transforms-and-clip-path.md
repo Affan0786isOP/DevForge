@@ -101,9 +101,9 @@ Don't require dragging past a threshold. Calculate velocity: `Math.abs(dragDista
 
 ```js
 const timeTaken = new Date().getTime() - dragStartTime.current.getTime();
-const velocity = Math.abs(swipeAmount) / timeTaken;
+const velocity = Math.abs(swipeAmount) / timeTaken; // px/ms; tune SWIPE_VELOCITY_THRESHOLD for this interaction and test it on device
 
-if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
+if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > SWIPE_VELOCITY_THRESHOLD) {
   dismiss();
 }
 ```
