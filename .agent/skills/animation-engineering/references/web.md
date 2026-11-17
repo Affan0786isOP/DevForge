@@ -29,7 +29,7 @@ Never present motion options as a menu. Make the call, state the reasoning in on
 ## Hard Rules
 
 1. **Run the sequence in order.** Steps 1 and 2 gate everything. Don't reach for a curve before you know whether it animates at all.
-2. **No approximated values.** Every curve, duration, and spring config comes from the tables below. Never invent `cubic-bezier(0.4, 0, 0.2, 1)` because it looks familiar.
+2. **No arbitrary values.** Use the project's tokens and the shared [motion policy](../../motion-engineering/references/motion-policy.md) for default timing/easing. Do not copy numeric standards into local references or invent a parallel curve system.
 3. **Extend the codebase's tokens, don't fork them.** If `--ease-out` or a duration scale already exists, use it. Adding a parallel system is a defect.
 4. **Reduced motion and hover gating ship with the animation**, not as a follow-up.
 5. **Cheapest tool that works.** Don't install a motion library for a fade.
@@ -38,14 +38,7 @@ Never present motion options as a menu. Make the call, state the reasoning in on
 
 ### 1. Should this animate at all?
 
-| Frequency | Decision |
-| --- | --- |
-| 100+ times/day (keyboard shortcuts, command palette toggle) | **No animation. Ever.** Stop here. |
-| Tens of times/day (hover effects, list navigation) | Near-imperceptible only — fast and subtle, or nothing |
-| Occasional (modals, drawers, toasts) | Standard animation |
-| Rare / first-time (onboarding, success, celebration) | The delight budget lives here |
-
-**Keyboard-initiated actions are a disqualifier, not a judgment call.** Raycast has no open/close animation — that is correct for something opened hundreds of times a day.
+Apply the frequency and intent gate in [motion-policy.md](../../motion-engineering/references/motion-policy.md) before selecting a technique. Keyboard-triggered and high-frequency actions should remain immediate; do not add a transition just because a control exists.
 
 If the request fails this gate, say so plainly and don't write the animation. Offer the non-motion alternative (instant state change, a static affordance) instead.
 
@@ -109,27 +102,9 @@ If the task needs a *component* rather than an animation — a toast, a drawer, 
 
 **Never `ease-in` on UI.** It starts slow, delaying the exact moment the user is watching. `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
 
-Built-in CSS easings are too weak. Use these:
+Built-in CSS easings are too weak. Use the project's existing easing tokens. When none exist, use the defaults defined in [motion-policy.md](../../motion-engineering/references/motion-policy.md). Do not define a second default curve palette inside this reference.
 
-```css
---ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for UI */
---ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* strong ease-in-out for on-screen movement */
---ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like drawer curve (Ionic) */
-```
-
-Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/). Don't hand-roll one.
-
-**Duration:**
-
-| Element | Duration |
-| --- | --- |
-| Button press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
-| Marketing / explanatory | Can be longer |
-
-**UI animations normally stay within the shared 300ms budget.** A documented native-platform or editorial exception must have a clear reason.
+**Duration:** Follow the shared timing ranges and exceptions in [motion-policy.md](../../motion-engineering/references/motion-policy.md). UI motion normally stays within its default budget; a native-platform or expressly requested editorial exception needs a clear reason.
 
 **Reach for a spring instead** when the motion is drag with momentum, an element that should feel alive, a gesture the user can interrupt or reverse, or decorative mouse-tracking:
 
@@ -183,7 +158,7 @@ Self-check before you finish. Each of these is an automatic block in `review-ani
 | `ease-in` on a UI element | `ease-out` or a strong custom curve |
 | Built-in `ease-out` on a deliberate animation | `cubic-bezier(0.23, 1, 0.32, 1)` |
 | Animation on a keyboard shortcut or 100+/day action | No animation |
-| UI duration over 300ms with no reason | 150–250ms |
+| UI duration outside the shared timing policy with no reason | Use the shared policy and existing project tokens |
 | `transform-origin: center` on a trigger-anchored popover | `var(--transform-origin)` (modals exempt) |
 | Keyframes on toasts, toggles, rapidly-triggered elements | CSS transitions |
 | Animating `width`/`height`/`margin`/`padding`/`top`/`left` | `transform` / `opacity` |
