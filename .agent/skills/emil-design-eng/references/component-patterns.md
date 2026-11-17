@@ -1,14 +1,16 @@
 # Component Craft & Micro-Interactions
 
+Apply the shared [motion policy](../../motion-engineering/references/motion-policy.md) before using these component recipes. They are optional patterns, not a requirement to animate every instance.
+
 ## Component Building Principles
 
 ### Buttons must feel responsive
 
-Add `transform: scale(0.97)` on `:active`. This gives instant feedback, making the UI feel like it is truly listening to the user.
+For a pressable that passes the frequency/purpose gate, a subtle `transform: scale(0.97)` on `:active` can give immediate feedback. Do not add a timed press animation to every control by default.
 
 ```css
 .button {
-  transition: transform 160ms ease-out;
+  transition: transform 160ms var(--ease-out);
 }
 
 .button:active {
@@ -16,7 +18,7 @@ Add `transform: scale(0.97)` on `:active`. This gives instant feedback, making t
 }
 ```
 
-This applies to any pressable element. The scale should be subtle (0.95-0.98).
+Use this only where the feedback improves the interaction; follow the shared policy for timing and reduced-motion behavior. Keep any scale subtle.
 
 ### Never animate from scale(0)
 
@@ -99,7 +101,7 @@ When a crossfade between two states feels off despite trying different easings a
 
 **Why blur works:** Without blur, you see two distinct objects during a crossfade — the old state and the new state overlapping. This looks unnatural. Blur bridges the visual gap by blending the two states together, tricking the eye into perceiving a single smooth transformation instead of two objects swapping.
 
-Combine blur with scale-on-press (`scale(0.97)`) for a polished button state transition:
+A small blur can be considered for a stubborn crossfade, but do not combine it automatically with press feedback. Keep it localized, subtle, and within the shared performance guidance:
 
 ```css
 .button {
@@ -111,7 +113,7 @@ Combine blur with scale-on-press (`scale(0.97)`) for a polished button state tra
 }
 
 .button-content {
-  transition: filter 200ms ease, opacity 200ms ease;
+  transition: filter 200ms var(--ease-out), opacity 200ms var(--ease-out);
 }
 
 .button-content.transitioning {
