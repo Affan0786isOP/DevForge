@@ -1,5 +1,7 @@
 # Easing Palettes, Spring Tiers & Timing Sheets
 
+This is an optional editorial palette, not the DevForge default. Follow the shared [motion policy](../../motion-engineering/references/motion-policy.md) first; preserve project tokens when they exist. Use this creative palette only when the user explicitly requests this style, and never treat the examples as instructions to animate every section.
+
 ## Phase 2: Choreography
 
 Motion is choreography. Every element has an entrance cue, a duration, an easing curve, and a relationship to the elements around it. This phase creates the timing sheet - the musical score of the page.
@@ -14,7 +16,7 @@ The palette has THREE tiers, ordered by quality. Use the highest tier your brows
 
 **TIER 1: Spring Physics via CSS `linear()` - THE GOLD STANDARD**
 
-This is what Apple uses. This is what Material Design 3 Expressive uses. This is what separates $200k studio sites from templates. CSS `linear()` enables true spring physics with overshoot and settle - something `cubic-bezier()` fundamentally cannot achieve.
+CSS `linear()` can approximate a sampled spring response with overshoot and settle. It is one expressive option for supported target browsers, not a universal quality requirement or a substitute for a native spring when direct manipulation is involved.
 
 ```css
 /* BLUEPRINT: Spring-based easing palette via CSS linear()
@@ -34,8 +36,7 @@ This is what Apple uses. This is what Material Design 3 Expressive uses. This is
      Physics: mass=1, stiffness=400, damping=30
      Character: Explosive start, tiny overshoot (~2%), soft settle.
      This is the iOS sheet-present / notification-arrive curve.
-     Use on: hero entries, scroll reveals, modal opens, everything
-     that "arrives" on screen. This is your DEFAULT curve. */
+     Use selectively on a focal hero entry or one deliberate editorial reveal. It is not the default curve for product UI or every element that appears. */
   --spring-snappy: linear(
     0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%,
     0.938 16.7%, 1.017 19.4%, 1.067 22.5%, 1.089 26.0%,
@@ -49,8 +50,7 @@ This is what Apple uses. This is what Material Design 3 Expressive uses. This is
      Character: Gentle acceleration, visible overshoot (~5%),
      two-phase settle. Feels like a precision instrument.
      This is the iOS page-transition / tab-switch curve.
-     Use on: page transitions, tab switches, carousel slides,
-     anything moving from position A to position B. */
+     Use selectively for an explicitly choreographed editorial position change. Do not animate frequent primary navigation or routine tab switches. */
   --spring-smooth: linear(
     0, 0.004, 0.016 2.3%, 0.063 4.7%, 0.141 7.2%,
     0.25 9.9%, 0.601 16.5%, 0.815 21.0%, 0.929 25.2%,
@@ -100,7 +100,7 @@ This is what Apple uses. This is what Material Design 3 Expressive uses. This is
 
 **TIER 2: Premium Cubic-Bezier Curves - STRONG FALLBACK**
 
-For browsers that don't support `linear()`, or for secondary animations where spring overshoot would be inappropriate (ambient motion, background transitions, color shifts).
+For supported browsers, these named alternatives can be used when spring overshoot is inappropriate (ambient motion, background transitions, or color shifts). Prefer the project's existing tokens; these names are local to this optional Awwwards palette.
 
 ```css
 :root {
@@ -108,31 +108,31 @@ For browsers that don't support `linear()`, or for secondary animations where sp
      The best cubic-bezier approximation of the Apple snappy spring,
      minus the overshoot. Still far better than CSS keyword easings.
      Use when linear() is unavailable, or for secondary reveals. */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --awwwards-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* 7. SMOOTH IN-OUT - for ambient position shifts
      Neither Material 3 nor Apple style - this is the Awwwards
      agency standard for smooth lateral movements, carousel
      auto-play, and background panning. */
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --awwwards-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* 8. ENERGETIC SNAP - for hover responses, interactive feedback
      Faster than --ease-out, designed for immediate tactile response.
      The curve front-loads 80% of the motion into the first 30% of
      the duration, creating a "snap" sensation. */
-  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --awwwards-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* 9. DRAMATIC IN-OUT - for hero reveals, cinematic entrances
      Extremely slow start ("winding up"), explosive middle,
      graceful deceleration. Use for the ONE theatrical moment
      per page - the hero heading reveal, a page transition wipe. */
-  --ease-dramatic: cubic-bezier(0.77, 0, 0.175, 1);
+  --awwwards-ease-dramatic: cubic-bezier(0.77, 0, 0.175, 1);
 
   /* 10. CUBIC SPRING APPROXIMATION - bouncy without linear()
       The y2 value exceeds 1.0, causing overshoot. This is the
       closest cubic-bezier can get to a spring. Less natural than
       linear() springs but works everywhere. */
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --awwwards-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 ```
 
@@ -144,10 +144,10 @@ For browsers that don't support `linear()`, or for secondary animations where sp
 
 | CSS Keyword | Why it's banned | What to use instead |
 |---|---|---|
-| `ease` | Generic curve that matches nothing. The "I didn't think about this" easing. | `--spring-snappy` or `--ease-out` |
-| `ease-in` | Slow start, fast end - objects accelerating into a wall. Almost never what you want. | `--ease-dramatic` (if you need a slow start) |
+| `ease` | Generic curve that matches nothing. The "I didn't think about this" easing. | `--spring-snappy` or `--awwwards-ease-out` |
+| `ease-in` | Slow start, fast end - objects accelerating into a wall. Almost never what you want. | `--awwwards-ease-dramatic` (if you need a slow start) |
 | `ease-out` | Better than `ease`, but still a bland, characterless deceleration. | `--spring-snappy` or `--ease-out` (the custom one) |
-| `ease-in-out` | The "I want this to look smooth" default that looks like nothing. | `--spring-smooth` or `--ease-in-out` (the custom one) |
+| `ease-in-out` | The "I want this to look smooth" default that looks like nothing. | `--spring-smooth` or `--awwwards-ease-in-out` (the custom one) |
 | `linear` | Objects don't move at constant speed in nature. Feels robotic and dead. | Only acceptable for `animation-timing-function` on infinite loops (marquees, spinners) |
 
 ⚠ **Drift Warning:** If you write `transition: all 0.3s ease` ANYWHERE in the codebase, the implementation has failed the quality bar. Every transition must use a named curve from the palette. No exceptions. No shortcuts. The easing palette is the DNA of the entire motion experience.
@@ -156,11 +156,11 @@ For browsers that don't support `linear()`, or for secondary animations where sp
 
 **→ The Three-Curve Maximum (CRITICAL)**
 
-This is the constraint that creates cohesion. From the 10 curves above, each project picks exactly **THREE** - one primary, one secondary, one utility. Every animation on the page uses one of these three. No exceptions. Three curves from the same family sound like one voice; ten curves sound like a committee.
+This is an optional creative constraint for an expressly commissioned Awwwards-style page. When the project benefits from a tightly locked palette, choose up to three curves (primary, secondary, utility). It is not a universal engineering rule; preserve existing design tokens and do not reject an otherwise sound animation solely for using another curve.
 
 | Personality | Primary (entries, reveals) | Secondary (state changes, transitions) | Utility (hover, feedback, ambient) |
 |---|---|---|---|
-| **Surgical** | `--ease-out` | `--ease-in-out` | `--ease-snap` |
+| **Surgical** | `--ease-out` | `--ease-in-out` | `--awwwards-ease-snap` |
 | **Physical** | `--spring-snappy` | `--spring-smooth` | `--ease-snap` |
 | **Cinematic** | `--ease-dramatic` | `--spring-smooth` | `--ease-in-out` |
 
@@ -258,12 +258,12 @@ Map every animation in sequence. This is the score.
 |---|---|---|
 | Maximum total entry sequence | 800ms | Beyond 800ms, the page feels slow to load |
 | Stagger increment | 80-150ms | Below 80ms feels simultaneous. Above 150ms feels sluggish |
-| Hover response | ≤ 150ms perceived start | The user must feel instant feedback |
-| Scroll reveal duration | 600-900ms | Long enough to notice, short enough to not obstruct |
+| Hover response | Use the shared UI timing budget | The interaction must feel immediate and must be gated to hover-capable pointers |
+| Selected editorial reveal duration | 300-500ms | Only for a small number of sections; product UI uses the shared policy |
 | Page transition | 300-500ms | Fast enough to not break flow, slow enough to register |
 | Micro-interaction (toggle, checkbox) | 200-350ms | Functional feedback, not theatrical |
 
-⚠ **Drift Warning:** The #1 AI animation failure is making everything too slow. A 1.5-second fade-in on every section makes the page feel like it's loading, not revealing. Keep scroll reveals under 900ms. Keep hover responses under 500ms. Keep total page entry under 800ms.
+⚠ **Drift Warning:** The #1 AI animation failure is making everything too slow. A 1.5-second fade-in on every section makes the page feel like it's loading, not revealing. Keep scroll reveals under 900ms. Keep hover responses within the shared UI timing budget. Keep total page entry under 800ms.
 
 ### → Stagger Choreography
 
@@ -280,17 +280,17 @@ Stagger is not "delay each item by 100ms." Stagger follows visual hierarchy.
 
 **Stagger within grids (cards, features):**
 ```
-For a 3-column grid, stagger left-to-right:
+For a 3-column grid, stagger left-to-right only when the grid's entrance is useful:
   Card 1: 0ms
-  Card 2: 80ms
-  Card 3: 160ms
+  Card 2: 60ms
+  Card 3: 120ms
 
-For a 2x3 grid, stagger top-left to bottom-right:
-  Row 1: 0ms, 80ms, 160ms
-  Row 2: 120ms, 200ms, 280ms
+For a 2x3 grid, group the entrance rather than delaying every card:
+  First row: 0ms, 60ms, 120ms
+  Second row: 120ms, 180ms, 240ms
 ```
 
-⚠ **Drift Warning:** Never stagger more than 6-8 items. If you have 12 cards, stagger the first 4-6, then bring the rest in together. A 12-item stagger takes 1.2+ seconds and the user loses patience watching items appear one by one.
+⚠ **Drift Warning:** Never stagger an entire dense grid. Stagger only a small, purposeful group (at most 4–6 focal items), then reveal the remaining content together or leave it static. A 12-item stagger takes 1.2+ seconds and the user loses patience watching items appear one by one.
 
 ### ✓ Quality Gate: Choreography
 
@@ -299,7 +299,7 @@ Before moving to Phase 3, confirm:
 - Timing sheet covers every moving element
 - No animation exceeds 900ms duration
 - Total page entry sequence is under 800ms
-- Stagger increments are 80-150ms
+- Stagger increments are 50-100ms
 - Stagger follows visual hierarchy, not DOM order
 - No more than 6-8 items are individually staggered
 
