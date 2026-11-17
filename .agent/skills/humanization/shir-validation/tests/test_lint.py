@@ -246,7 +246,7 @@ def test_skill_frontmatter_limits():
 
 def test_readme_worked_example_lints_clean():
     """The credibility test: the README's humanized example must pass its own linter."""
-    readme = read(ROOT / "README.md")
+    readme = read(ROOT / "UPSTREAM-README.md")
     block = re.search(
         r"<!-- lint:after-example:start -->\n(.*?)<!-- lint:after-example:end -->",
         readme, re.S)
@@ -258,7 +258,7 @@ def test_readme_worked_example_lints_clean():
 
 def test_readme_worked_example_invents_no_numbers():
     """Every number in the README's 'after' must appear in its 'before'."""
-    readme = read(ROOT / "README.md")
+    readme = read(ROOT / "UPSTREAM-README.md")
     before = re.search(
         r"<!-- lint:before-example:start -->\n(.*?)<!-- lint:before-example:end -->",
         readme, re.S)
