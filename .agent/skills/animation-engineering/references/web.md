@@ -69,7 +69,7 @@ Walk down; stop at the first that fits.
 | Programmatic control with CSS performance, no library | **WAAPI** (`element.animate()`) |
 | Springs, layout animations, exit animations, gesture-driven values | **Motion** (`motion.dev`) |
 
-CSS animations beat JS under load — they run off the main thread, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. Use CSS for predetermined motion, JS for dynamic and interruptible motion.
+CSS animations and WAAPI can be compositor-driven when the animated properties and browser support it; neither API guarantees off-main-thread execution for every property. Use CSS for predetermined motion, and a library or JS only when dynamic control, layout, exit, or gesture capabilities justify it.
 
 If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — stop and invoke `pick-ui-library`. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
 
@@ -79,30 +79,13 @@ If the task needs a *component* rather than an animation — a toast, a drawer, 
 - **Never `scale(0)`.** Start from `scale(0.9–0.97)` + `opacity: 0`. Nothing in the real world appears from nothing.
 - **`transform-origin` at the trigger** for popovers, dropdowns, menus, tooltips — `var(--transform-origin)` in Base UI. **Modals are exempt**; they're not anchored to a trigger, so they stay centered.
 - **Percentages in `translate()`** are relative to the element's own size — `translateY(100%)` moves by its own height whatever the content. Prefer over hardcoded pixels.
-- **In Motion, newest versions hardware accelerate independent transforms like `x`/`y`/`scale`/`rotate`.**
-
-```jsx
-<motion.div animate={{ x: 100 }} />                          // motion 14.2+: hardware accelerated
-<motion.div animate={{ transform: "translateX(100px)" }} />  // hardware accelerated in every version
-```
+- **Motion transform shorthands are version-dependent.** Check the installed package's documentation and profile the actual implementation; never assume a shorthand or a full `transform` string is accelerated in every version.
 
 - **Never drive a child's transform from a CSS variable on the parent** — it recalculates styles for every child. Set `transform` on the element directly.
 
 ### 5. Easing and duration — or a spring
 
-**Easing**, in decision order:
-
-| Situation | Easing |
-| --- | --- |
-| Entering or exiting | `ease-out` |
-| Moving / morphing on screen | `ease-in-out` |
-| Hover / color change | `ease` |
-| Constant motion (marquee, progress) | `linear` |
-| Default | `ease-out` |
-
-**Never `ease-in` on UI.** It starts slow, delaying the exact moment the user is watching. `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
-
-Built-in CSS easings are too weak. Use the project's existing easing tokens. When none exist, use the defaults defined in [motion-policy.md](../../motion-engineering/references/motion-policy.md). Do not define a second default curve palette inside this reference.
+**Easing:** Use the project's tokens and the shared mappings in [motion-policy.md](../../motion-engineering/references/motion-policy.md). Avoid slow-start easing for ordinary UI; use `linear` only for genuinely constant-speed progress or loops. Do not define another local default palette.
 
 **Duration:** Follow the shared timing ranges and exceptions in [motion-policy.md](../../motion-engineering/references/motion-policy.md). UI motion normally stays within its default budget; a native-platform or expressly requested editorial exception needs a clear reason.
 
@@ -162,10 +145,10 @@ Self-check before you finish. Each of these is an automatic block in `review-ani
 | `transform-origin: center` on a trigger-anchored popover | `var(--transform-origin)` (modals exempt) |
 | Keyframes on toasts, toggles, rapidly-triggered elements | CSS transitions |
 | Animating `width`/`height`/`margin`/`padding`/`top`/`left` | `transform` / `opacity` |
-| Motion `x`/`y`/`scale` props under load on versions before 14.2 | Upgrade to 14.2+, or a full `transform` string |
+| Assuming Motion shorthand props are accelerated in every version | Check the installed version's documentation and profile the target browser/device |
 | Ungated `:hover` motion | `@media (hover: hover) and (pointer: fine)` |
 | Missing `prefers-reduced-motion` | Gentler variant, not zero |
-| Everything entering at once | 30–80ms stagger |
+| An explicitly requested group entrance with no hierarchy | Consider a restrained stagger only if it helps; no stagger is mandatory |
 
 ## Output
 
