@@ -99,6 +99,9 @@ For non-hub pages (single service page, blog post), use site structure to sugges
 
 ## Keyword Placement
 
+**Optional editorial heuristics:** Keyword suggestions, term counts, title/meta character counts, and section word counts are planning aids only. They are not Google requirements or pass/fail gates. Ignore them when they make copy unnatural or less useful. Do not force exact-match terms into a title, heading, URL, or opening paragraph.
+
+
 Read `references/keyword-density.md` for the full rules. Summary:
 
 **Primary keyword use:** Use the primary keyword naturally in high-value locations.
