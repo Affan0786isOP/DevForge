@@ -26,7 +26,8 @@ class HumanizationContractTests(unittest.TestCase):
         self.assertIn("only component allowed to rewrite", blader)
         self.assertIn("never generates or rewrites", shir)
         self.assertIn("Never rewrite", sloptrim)
-        self.assertIn("at most one", router.lower())
+        self.assertIn("one focused correction brief", router.lower())
+        self.assertIn("revalidate once", router.lower())
 
     def test_all_four_catalogue_counts_are_pinned(self):
         legacy = (ROOT.parent / "humanizer/references/patterns.md").read_text(encoding="utf-8")
