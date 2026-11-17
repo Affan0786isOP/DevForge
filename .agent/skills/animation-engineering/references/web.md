@@ -125,7 +125,7 @@ Self-check before you finish. Each of these is an automatic block in `review-ani
 | --- | --- |
 | `transition: all` | Name the exact properties |
 | `transform: scale(0)` entrance | `scale(0.95)` + `opacity: 0` |
-| `ease-in` on a UI element | `ease-out` or a strong custom curve |
+| Slow-start easing on ordinary product UI | The project's appropriate response token |
 | Built-in `ease-out` on a deliberate animation | `cubic-bezier(0.23, 1, 0.32, 1)` |
 | Decorative animation on a keyboard-triggered or high-frequency action | Keep the response immediate |
 | UI duration outside the shared timing policy with no reason | Use the shared policy and existing project tokens |
