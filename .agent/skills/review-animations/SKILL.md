@@ -32,7 +32,7 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 1. **Justified motion.** Every animation must answer "why does this animate?" — spatial consistency, state indication, feedback, explanation, or preventing a jarring change. "It looks cool" on a frequently-seen element is a block.
 
-2. **Frequency-appropriate.** Match motion to how often it's seen. Keyboard-initiated and 100+/day actions get **no** animation. Tens/day gets reduced motion. Occasional gets standard. Rare/first-time can have delight.
+2. **Frequency-appropriate.** Apply the shared frequency gate in [motion-policy.md](../motion-engineering/references/motion-policy.md). Keyboard-triggered and high-frequency actions should remain immediate; do not copy numeric thresholds into the review checklist.
 
 3. **Responsive easing.** Easing must fit the direction and purpose of the motion and use the project's tokens. Avoid sluggish ease-in behavior on ordinary UI; do not require a custom curve when a correct project token already exists.
 
@@ -48,26 +48,26 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 9. **Asymmetric enter/exit.** Deliberate actions (a press, a hold, a destructive confirm) animate slower; system responses snap. Symmetric timing on a press-and-release or hold interaction is a finding.
 
-10. **Cohesion.** Motion matches the component's personality and the rest of the product — playful can be bouncier, a dashboard stays crisp. Mismatched personality, or a jarring crossfade where a subtle blur would bridge two states, is a finding. When unsure whether motion feels right, the strongest move is often to delete it.
+10. **Cohesion.** Motion matches the component's personality and the rest of the product — playful can be bouncier, a dashboard stays crisp. Flag a crossfade only when the overlap materially harms clarity; blur is an optional technique, not the default fix. When unsure whether motion feels right, the strongest move is often to delete it.
 
 ## Aggressive Escalation Triggers
 
 Flag these on sight, hard:
 
 - `transition: all` (unbounded property animation)
-- `scale(0)` or pure-fade entrances with no initial transform
+- `scale(0)` entrances; a fade-only entrance is a finding only when the brief requires spatial continuity and the fade fails to provide it
 - `ease-in` on any UI interaction; weak built-in easing on a deliberate animation
 - Animation on a keyboard shortcut, command-palette toggle, or 100+/day action
-- UI duration > 300ms with no stated reason
+- UI timing outside the shared policy without a valid reason
 - `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip
 - Keyframes on toasts, toggles, or anything added/triggered rapidly
 - Repeated layout animation without a constrained, justified exception or performance evidence
-- Motion `x`/`y`/`scale` props (before `motion` 14.2) or layout animations on motion that runs while the page is busy
+- Unverified assumptions about shorthand acceleration for the installed Motion version, or repeated layout animations while the page is busy
 - Updating a CSS variable on a parent to drive a child transform (style recalc storm)
 - Missing `prefers-reduced-motion` handling on movement
 - Ungated `:hover` motion
 - Symmetric enter/exit timing on a press-and-release or hold interaction
-- Everything-at-once entrance where a 30–80ms stagger belongs
+- A requested group entrance that loses hierarchy because everything appears together; a stagger is optional and must serve that hierarchy
 
 ## Remedial Preference Hierarchy
 
@@ -75,10 +75,10 @@ When proposing fixes, prefer earlier moves over later ones:
 
 1. **Delete the animation** (high-frequency / no purpose / keyboard-triggered).
 2. **Reduce it** — shorter duration, smaller transform, fewer animated properties.
-3. **Fix the easing** — swap `ease-in`→`ease-out`/custom curve; use a strong cubic-bezier.
+3. **Fix the easing** — use the appropriate existing project token; avoid sluggish slow-start easing on ordinary UI.
 4. **Fix the origin/physicality** — correct `transform-origin`; replace `scale(0)` with `scale(0.95)`+opacity.
 5. **Make it interruptible** — keyframes → transitions, or a spring for gesture-driven motion.
-6. **Move it to the GPU** — layout props → `transform`/`opacity`; shorthand before Motion 14.2 → upgrade or full `transform` string; WAAPI for programmatic CSS.
+6. **Reduce rendering cost** — prefer compositor candidates; change paint/layout properties only when the visual meaning is preserved, and verify the result on target devices.
 7. **Asymmetric timing** — slow the deliberate phase, snap the response.
 8. **Polish** — optional blur bridges, restrained stagger, `@starting-style`, or springs only when the interaction needs them; none is a default requirement.
 9. **Accessibility & cohesion** — add reduced-motion + hover gating; tune to match the component's personality.
@@ -93,7 +93,7 @@ A single markdown table. One row per issue. Never a "Before:/After:" list.
 
 | Before | After | Why |
 | --- | --- | --- |
-| `transition: all 300ms` | `transition: transform 200ms ease-out` | Specify exact properties; `all` animates unintended properties off-GPU |
+| `transition: all 300ms` | `transition: transform 200ms var(--ease-out)` | Specify exact properties; `all` animates unintended properties |
 | `transform: scale(0)` | `transform: scale(0.95); opacity: 0` | Nothing appears from nothing — `scale(0)` looks like it came from nowhere |
 | `ease-in` on dropdown | `ease-out` + custom curve | `ease-in` delays the moment the user watches most; feels sluggish |
 | `transform-origin: center` on popover | `var(--transform-origin)` (Base UI) | Popovers scale from their trigger, not center (modals are exempt) |
@@ -104,14 +104,14 @@ Group remaining commentary by impact tier, highest first. Omit empty tiers.
 
 1. **Feel-breaking regressions** — sluggish easing, comes-from-nowhere, fires on high-frequency/keyboard actions.
 2. **Missed simplifications** — animations that should be removed or drastically reduced.
-3. **Performance** — non-GPU properties, dropped-frame risks, recalc storms.
+3. **Performance** — high-cost paint/layout properties without justification, dropped-frame risks, recalc storms.
 4. **Interruptibility & timing** — keyframes where transitions/springs belong; symmetric timing that should be asymmetric.
 5. **Origin, physicality & cohesion** — wrong origin, mismatched personality, jarring crossfades.
 6. **Accessibility** — reduced-motion and pointer/hover gating.
 
 Close with an explicit decision:
 
-- **Block** — any feel-breaking regression, animation on a keyboard/high-frequency action, `scale(0)`/`ease-in` on UI, or a non-GPU animation with an easy GPU fix.
+- **Block** — any feel-breaking regression, animation on a keyboard/high-frequency action, `scale(0)`/`ease-in` on UI, or a proven high-cost paint/layout animation with a straightforward safe fix.
 - **Approve** — no feel-breaking regressions, no obvious motion that should be deleted, durations and easing within bounds, interruptibility handled where needed, reduced-motion respected.
 
 Be specific and cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [STANDARDS.md](STANDARDS.md) rather than approximating.
