@@ -17,13 +17,16 @@ Evaluate the target platform and stack before writing code, then load the approp
    - **Code Recipes:** Read [recipes-web.md](references/recipes-web.md) for copy-paste implementation recipes.
 
 2. **React Native & Expo Animations (iOS, Android)**
-   - **Scope:** UI thread worklet execution, Reanimated 3 (useAnimatedStyle, withSpring, withTiming), Gesture Handler pan/pinch/swipe, Expo Router screen transitions, expo-haptics tactile feedback, and draggable bottom sheets.
+   - **Scope:** UI-thread worklet execution, Reanimated and Gesture Handler gestures, Expo Router screen transitions, expo-haptics tactile feedback, and draggable bottom sheets. Inspect the installed Reanimated/Expo versions before using version-specific APIs; the current Expo recipes target Reanimated 4.
    - **Reference File:** Read [react-native.md](references/react-native.md) for worklet thread rules, gesture handoffs, spring configs, and device degradation.
    - **Code Recipes:** Read [recipes-expo.md](references/recipes-expo.md) for production React Native recipes.
 
 ## Universal Motion Invariants
-1. **Purpose First:** Every animation must justify its existence. It must orient the user, express spatial hierarchy, or provide direct physical feedback.
-2. **Composite-Only Properties:** Only animate 	ransform (scale, translate, rotate) and opacity. Never animate width, height, 	op, margin, or padding.
-3. **Interruptibility:** Running animations must gracefully redirect to new target states without jumping or freezing.
-4. **Physical Springs:** Prefer under-damped or critically-damped spring physics over linear or mechanical easing curves.
-5. **Reduced Motion:** Always respect prefers-reduced-motion on web and accessibility motion reduction settings in native apps.
+
+1. **Purpose First:** Every animation must justify its existence and pass the frequency gate in [motion-policy.md](../motion-engineering/references/motion-policy.md).
+2. **Property Budget:** Prefer `transform` and `opacity`; apply the shared policy's scoped paint/layout exceptions rather than using an absolute transform-only rule.
+3. **Interruptibility:** Running animations must redirect from their current presented state without jumping or freezing.
+4. **Choose the right behavior:** Use springs for direct manipulation and momentum handoff; use short transitions for discrete state changes.
+5. **Reduced Motion:** Always respect web and native accessibility motion settings.
+
+The shared policy is the source of truth for timing, easing, property tiers, and accessibility. Platform references own only implementation-specific APIs.
