@@ -61,20 +61,23 @@ Proposed specialists:
 
 **Router responsibility:** Select context preparation, token analysis/optimization, fleet auditing, project understanding, and continuity workflows. First audit overlaps and existing nested skill relationships; do not duplicate or flatten them blindly.
 
-### 4. HyperFrames — P2
+### 4. HyperFrames — consolidated under Brag
 
-**Target:** Existing `.agent/skills/hyperframes/` as the composite entry point.
+**Status:** Completed as a Brag-specific consolidation (see commit `ea7c874`).
 
-Proposed specialists:
-- `hyperframes-animation`
-- `hyperframes-audio`
-- `hyperframes-cli`
-- `hyperframes-core`
-- `hyperframes-creative`
-- `hyperframes-keyframes`
-- `hyperframes-registry`
+**Target:** `.agent/skills/brag/` is the video workflow entry point. The eight HyperFrames skill documents are preserved as reference modules under `.agent/skills/brag/references/hyperframes/`; they are no longer standalone registered skills.
 
-**Router responsibility:** Route video-production tasks to the relevant HyperFrames capability. Preserve tool-specific and reference instructions; avoid duplicating core usage rules across specialists.
+**Reference modules:**
+- `hyperframes` — capability reference only; do not invoke its generic intent/workflow from Brag.
+- `hyperframes-core` — composition contract.
+- `hyperframes-animation` — motion rules and runtime adapters.
+- `hyperframes-audio` — audio processing.
+- `hyperframes-cli` — project commands, validation, and rendering.
+- `hyperframes-creative` — creative direction and visual design.
+- `hyperframes-keyframes` — seek-safe keyframe implementation and diagnostics.
+- `hyperframes-registry` — reusable blocks and components.
+
+**Router responsibility:** Brag owns project inspection, concept, storyboard, tone, and delivery. It loads only the relevant HyperFrames reference modules for implementation.
 
 ### 5. Search Visibility — P2
 
