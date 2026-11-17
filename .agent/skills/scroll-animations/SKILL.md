@@ -5,6 +5,8 @@ description: Design and implement accessible, performant scroll-triggered and sc
 
 # Scroll Animations
 
+Apply the shared [motion policy](../motion-engineering/references/motion-policy.md) for frequency, timing, properties, reduced motion, and performance exceptions. This is a web-only specialist; use the React Native reference in `animation-engineering` for native scrolling and worklet behavior.
+
 A focused web skill for motion whose progress or activation depends on the page scroll position. Use it to choose the simplest correct technique and implement without hijacking scrolling or making content depend on animation.
 
 ## First classify the behavior
