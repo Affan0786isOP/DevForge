@@ -36,14 +36,7 @@ Every candidate must survive all four questions, in order. Record the answer —
 
 ### 1. Frequency — how often will a user see this?
 
-| Frequency | Verdict |
-| --- | --- |
-| 100+ times/day (keyboard shortcuts, command palette, core navigation) | **Reject. No animation. Ever.** |
-| Tens of times/day (hover states, list navigation, frequent toggles) | Reject, or suggest only near-imperceptible motion (fast, subtle) |
-| Occasional (modals, drawers, toasts, settings) | Eligible — standard animation |
-| Rare / first-time (onboarding, empty states, success, celebration) | Eligible — this is where the delight budget lives |
-
-Keyboard-initiated actions (command palettes, shortcuts, focus jumps) are a disqualifier, not a judgment call — repeated hundreds of times a day, animation makes them feel slow, delayed, and disconnected. Raycast has no open/close animation; that is the optimal experience.
+Apply the shared frequency thresholds in [motion-policy.md](../motion-engineering/references/motion-policy.md). Keyboard-triggered and high-frequency actions are not candidates for decorative motion. Frequent touchpoints should remain immediate or use only feedback that has a clear functional purpose.
 
 ### 2. Purpose — why does this animate?
 
@@ -73,8 +66,8 @@ Decoration on functional, information-dense UI hinders. A decorative mouse-track
 Sweep for these seams — each is a known class of genuine opportunity:
 
 **Feedback gaps**
-- Pressable elements with no `:active` state → `transform: scale(0.97)` with `transition: transform 160ms ease-out` (subtle: 0.95–0.98)
-- Destructive actions confirmed with a plain click where a hold-to-confirm fill would prevent slips → `clip-path: inset(0 100% 0 0)` overlay, 2s linear on press, 200ms ease-out snap-back on release
+- Pressable elements with no `:active` state → when it passes the frequency gate, consider a subtle `transform: scale(0.97)` with the project's press-feedback token and timing
+- Destructive actions confirmed with a plain click where a hold-to-confirm fill would prevent slips → consider a deliberate hold-progress affordance only when it prevents accidental destructive actions; use the project's action-progress pattern and a prompt system response on release
 
 **Teleporting state**
 - Content that swaps, appears, or vanishes instantly (conditional renders, route content, expanding sections) → if a transition is justified, use a small `transform` + `opacity` entrance from a nonzero scale; follow the shared easing/duration defaults and prefer `@starting-style` for CSS entry without JS
@@ -86,10 +79,10 @@ Sweep for these seams — each is a known class of genuine opportunity:
 - Dismissable surfaces (toasts, sheets) that exit a different way than they entered → symmetric paths; `translateY(100%)` percentages, not hardcoded pixels
 
 **Group entrances**
-- A grid or list that pops in all at once on a page users see occasionally → 30–80ms stagger; decorative, must never block interaction
+- A grid or list that pops in all at once on a page users see occasionally → a restrained stagger using the project's established timing; decorative and must never block interaction
 
 **Gesture seams**
-- Draggable/swipeable elements that snap with no physics → springs (`{ type: "spring", duration: 0.5, bounce: 0.2 }`, bounce 0.1–0.3), velocity-based dismissal (`Math.abs(distance)/elapsedMs > ~0.11`), rubber-banding at boundaries instead of hard stops
+- Draggable/swipeable elements that snap with no physics → use the platform's supported spring for direct manipulation, hand off release velocity, and apply progressive resistance at boundaries; choose dismissal thresholds from the interaction and test them, not from a universal hard-coded velocity ratio
 
 **The delight budget**
 - Rare, high-emotion moments rendered flat — first-run, empty states, success/completion, celebration. These are the only places bounce, stagger generosity, or a longer beat are welcome.
@@ -112,7 +105,7 @@ One row per surviving suggestion, ordered by leverage:
 | # | Location | Today | Purpose | Frequency | Suggested motion |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `Toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter via `@starting-style` with `opacity` + a small `translateY`; use project easing tokens, keep within the shared UI budget, and exit through the same edge |
-| 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active { transform: scale(0.97) }`, `transition: transform 160ms ease-out` — subtle enough for the frequency tier |
+| 2 | `Button.tsx:18` | No press feedback | Feedback | Occasional | `:active { transform: scale(0.97) }` with the project's press token — only if this control passes the shared frequency gate |
 
 Every surviving suggestion must name its purpose and use existing project tokens. When the project has no motion tokens, use the shared defaults in `motion-policy.md`; do not duplicate raw curve definitions or create a parallel token set. Prefer `transform` and `opacity`; any paint/layout exception needs an explicit reason and verification. Include reduced-motion behavior and hover gating when relevant.
 
