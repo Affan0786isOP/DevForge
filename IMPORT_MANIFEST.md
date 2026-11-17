@@ -131,7 +131,7 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 
 ## Autonomous Development composite
 
-- Added `.agent/skills/autonomous-development/SKILL.md` as the workflow router for seven existing specialists: `brainstorming`, `subagent-driven-development`, `dispatching-parallel-agents`, `using-git-worktrees`, `test-driven-development`, `using-superpowers`, and `diagnosing-superpowers`.
+- Added `.agent/skills/autonomous-development/SKILL.md` as the workflow router for seven development capabilities: `using-superpowers/brainstorming` (including its nested TDD specialist), `using-superpowers/subagent-driven-development`, `dispatching-parallel-agents`, `using-git-worktrees`, `using-superpowers`, and `diagnosing-superpowers`. The brainstorming and TDD capabilities are separately routed but share nested ownership.
 - The router explicitly prohibits subagent use unless the user requests it or the user-approved plan specifies it. Task size, parallelizability, and efficiency are not authorization; the rule also covers subagent dispatch embedded inside another specialist.
 - `verification-before-completion` remains a standalone cross-cutting quality gate; `finishing-a-development-branch` remains a standalone Git integration/cleanup workflow. Neither is nested or duplicated.
 - Specialist entrypoints and their supporting material remain in their existing locations; the router loads only what the task needs.

@@ -48,7 +48,7 @@ selected path's prerequisites:
 - Architectural: the human partner reviews and approves the written spec,
   then reviews the written implementation plan and selects its execution
   method. Conversational design approval only permits writing the spec;
-  written-spec approval only permits invoking writing-plans.
+  written-spec approval only permits drafting the implementation plan.
 
 A reply approves the stage actually presented. Approval of an idea or
 feature scope does not approve artifacts that do not exist yet. Resume
@@ -83,7 +83,7 @@ override it:
 - **Architectural** — new projects, new subsystems, changes that
   restructure how components fit together or alter interfaces others
   depend on. Follow the full process: questions, approaches, sectioned
-  design, written spec, then the writing-plans skill.
+  design, written spec, then a written implementation plan prepared directly through this workflow.
 
 When in doubt between two paths, take the heavier one. The ratchet is
 one-way: hidden complexity discovered mid-task upgrades the path —
@@ -137,7 +137,7 @@ your path and complete them in order.
 6. **Write design doc** — save to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and commit
 7. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope (see below)
 8. **User reviews written spec** — ask user to review the spec file before proceeding
-9. **Transition to implementation** — invoke writing-plans skill to create implementation plan
+9. **Draft implementation plan** — after spec approval, write `docs/superpowers/plans/YYYY-MM-DD-<topic>-plan.md` with ordered tasks, dependencies, affected files, acceptance criteria, tests, verification commands, and commit boundaries. Present it for user review and obtain approval before implementation. Ask whether they want direct execution or subagent-assisted execution; subagents require explicit authorization.
 
 ## Process Flow & Execution Walkthrough
 For complete ASCII process diagrams, deep execution phases, and architectural handoffs:
