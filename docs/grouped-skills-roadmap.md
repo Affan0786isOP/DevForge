@@ -1,0 +1,172 @@
+# DevForge Grouped Skills Roadmap
+
+**Status:** Proposed — planning only  
+**Repository:** `Affan0786isOP/DevForge`  
+**Planning baseline:** Current `.agent/skills/` tree on `main`  
+**Implementation order:** Autonomous Development → Engineering Quality → Agent Efficiency → HyperFrames → Search Visibility
+
+## Objective
+
+Extend the composite-router architecture already used by Frontend Craft and Motion Engineering to other coherent skill families.
+
+A group is an entry-point router, not a reason to merge specialist instructions. Preserve specialist scope, supporting references, scripts, assets, metadata, and useful direct invocation. The router should load only the minimum specialists needed for a task.
+
+## Proposed groups
+
+### 1. Autonomous Development — P0
+
+**Target:** `.agent/skills/autonomous-development/`
+
+Proposed specialists to consolidate:
+- `brainstorming`
+- `writing-plans`
+- `subagent-driven-development`
+- `dispatching-parallel-agents`
+- `using-git-worktrees`
+- `test-driven-development`
+- `verification-before-completion`
+- `finishing-a-development-branch`
+- `using-superpowers`
+- `diagnosing-superpowers`
+
+**Router responsibility:** Select a suitable workflow for planning, implementation, delegation, testing, verification, and branch completion. Do not force every task through every stage.
+
+### 2. Engineering Quality — P0
+
+**Target:** `.agent/skills/engineering-quality/`
+
+Proposed specialists:
+- `bug-hunt`
+- `break-ui`
+- `code-review-workflow`
+- `dead-code-cleanup`
+- `over-engineering-review`
+- `security-audit`
+- `doc-audit-sync`
+
+**Router responsibility:** Route diagnosis, review, security assessment, cleanup, and documentation synchronization to the correct specialist. Keep audit-only, review-only, and implementation permissions explicit.
+
+### 3. Agent Efficiency — P1
+
+**Target:** `.agent/skills/agent-efficiency/`
+
+Proposed specialists:
+- `token-optimizer`
+- `token-coach`
+- `token-dashboard`
+- `fleet-auditor`
+- `resume-checkpoint`
+- `precontext`
+- `project-intelligence`
+
+**Router responsibility:** Select context preparation, token analysis/optimization, fleet auditing, project understanding, and continuity workflows. First audit overlaps and existing nested skill relationships; do not duplicate or flatten them blindly.
+
+### 4. HyperFrames — P2
+
+**Target:** Existing `.agent/skills/hyperframes/` as the composite entry point.
+
+Proposed specialists:
+- `hyperframes-animation`
+- `hyperframes-audio`
+- `hyperframes-cli`
+- `hyperframes-core`
+- `hyperframes-creative`
+- `hyperframes-keyframes`
+- `hyperframes-registry`
+
+**Router responsibility:** Route video-production tasks to the relevant HyperFrames capability. Preserve tool-specific and reference instructions; avoid duplicating core usage rules across specialists.
+
+### 5. Search Visibility — P2
+
+**Target:** `.agent/skills/search-visibility/`
+
+Proposed specialists:
+- `seo`
+- `seo-agentic`
+- `seo-audit`
+- `seo-backlinks`
+- `seo-cluster`
+- `seo-competitor-pages`
+- `seo-content-brief`
+- `seo-content`
+- `seo-dataforseo`
+- `seo-drift`
+- `seo-flow`
+- `seo-geo`
+- `seo-google`
+- `seo-image-gen`
+- `seo-images`
+- `seo-page`
+- `seo-plan`
+- `seo-programmatic`
+- `seo-schema`
+- `seo-sitemap`
+- `seo-sxo`
+- `seo-technical`
+
+**Router responsibility:** Classify SEO/search-visibility requests and select the smallest relevant specialist set. Audit specialist overlaps and define ownership for shared terminology, technical requirements, and deliverables.
+
+## Keep standalone for now
+
+Do not group every remaining skill merely for symmetry. Initially retain narrow or unrelated capabilities as standalone, including:
+- `write-swift`
+- `writing-skills`
+- `humanizer`
+- `pixel-perfect`
+- `screenshot-driven-ui`
+- `imagegen-frontend`
+- `media-use`
+- `prototype`
+- `ask-sonner`
+
+These may be referenced by routers where appropriate without being moved.
+
+## Required architecture standards
+
+Every new composite must:
+1. Have one concise `SKILL.md` router with clear task classification.
+2. Keep specialist instructions in separate specialist folders/files.
+3. Load specialists progressively; never preload the whole family by default.
+4. Define responsibility boundaries and conflict resolution.
+5. Establish canonical ownership for shared rules; link to the owner instead of copying rules.
+6. Preserve all supporting references, scripts, assets, metadata, and important relative paths.
+7. Preserve useful direct specialist invocation and document the new entry point.
+8. Include realistic routing examples, including ambiguous and multi-skill tasks.
+9. Avoid broad rewrites or unrelated skill changes.
+
+## Migration and verification sequence
+
+For each group, work independently:
+1. Inventory the existing skills, references, scripts, assets, metadata, links, and external references to their paths.
+2. Read every specialist and supporting reference before designing the router.
+3. Map overlap, contradictions, unique responsibilities, and shared-rule ownership.
+4. Propose the target tree and migration map before moving files.
+5. Implement the smallest safe change, preserving content and invocation compatibility.
+6. Check links, paths, frontmatter/metadata, scripts, and references after migration.
+7. Test routing against realistic prompts and negative cases that should not select the group.
+8. Compare pre/post file inventories and confirm no content or capability was lost.
+9. Commit each group separately with a focused commit message.
+
+## Acceptance criteria
+
+A group is complete only when:
+- Every specialist has a clear, non-overlapping responsibility.
+- The router selects the correct specialist(s) for realistic tasks.
+- Unrelated tasks are not captured by the router.
+- References and examples agree with their parent skill instructions.
+- Shared rules have one canonical owner.
+- No broken paths, missing files, or accidental content loss remain.
+- Existing specialist capabilities and supported direct invocation remain usable.
+- Verification results and known limitations are recorded.
+
+## Explicit non-goals
+
+- Do not implement all five groups in one migration.
+- Do not rewrite specialist content just to make files look uniform.
+- Do not merge distinct specialist skills into one large instruction file.
+- Do not move standalone skills without a demonstrated routing benefit.
+- Do not change Frontend Craft or Motion Engineering as part of these migrations unless a concrete dependency or regression requires it.
+
+## First implementation target
+
+Start with **Autonomous Development**. Before changing files, perform a complete audit of its ten candidate skills and their supporting material. Produce the proposed file map and routing matrix, then implement and verify that group as an isolated change.
