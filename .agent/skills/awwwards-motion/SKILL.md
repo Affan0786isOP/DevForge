@@ -1,11 +1,11 @@
 ---
-name: awwwards-motion-design
-description: Motion design pipeline for building Awwwards/Apple-tier animations, micro-interactions, scroll sequences, page transitions, and kinetic typography. Enforces the principles that separate award-winning motion from generic CSS transitions - intentional easing, scroll-linked choreography, staggered reveals, magnetic interactions, text splitting, parallax depth, morphing state transitions, and the invisible micro-animations that make interfaces feel alive. Every animation must justify its existence, respect reduced-motion, and run at 60fps. Motion is choreography, not decoration.
+name: awwwards-motion
+description: Optional creative extension for users who explicitly request award-caliber, editorial, immersive, or highly choreographed web motion. Provides expressive easing palettes, kinetic typography, selective scroll choreography, and signature interactions. It does not replace the shared Motion Engineering policy, does not mandate animation coverage, and must not be used as the default product-UI style.
 ---
 
 # Awwwards-Tier Motion Design
 
-Production pipeline for award-winning choreography, kinetic typography, scroll sequences, and signature micro-interactions.
+An optional creative layer for an explicitly requested editorial direction. Follow the shared [motion policy](../motion-engineering/references/motion-policy.md) and preserve the project's architecture, accessibility, and performance constraints. None of the examples below require an element to animate merely because it exists.
 
 ## When to Use & Phase Routing
 
@@ -23,8 +23,8 @@ Evaluate which motion design phase is active and load references on demand:
    - 7-point motion diff (coverage, feel, easing, performance, accessibility, technical, composition) and hard anti-patterns (Franken-motion, layout animations, hover discos).
    - **Reference File:** Read [motion-diff-and-anti-patterns.md](references/motion-diff-and-anti-patterns.md).
 
-## Core Universal Invariants
-1. **Motion Justification:** Every animation must guide focus, express hierarchy, or confirm action. No decorative filler.
-2. **Composite-Only Properties:** Only animate `transform` and `opacity`. Never animate layout properties (`width`, `height`, `top`, `margin`).
-3. **Respect Reduced Motion:** Always provide `@media (prefers-reduced-motion: reduce)` fallbacks (instant opacity transitions).
-4. **Target 60fps Frame Budget:** Keep animations off the main thread where possible; use WAAPI or GPU-accelerated transforms.
+## Creative Extension Constraints
+1. **Motion Justification:** Animate only selected elements when the choreography has a clear purpose; never add motion to meet a coverage quota.
+2. **Property Budget:** Prefer `transform` and `opacity`; use the shared policy for paint-sensitive and layout exceptions. Do not claim that `clip-path`, `filter`, or every WAAPI animation is automatically GPU accelerated.
+3. **Reduced Motion:** Provide a reduced-motion treatment that removes nonessential travel, parallax, overshoot, and scroll choreography while keeping content available.
+4. **Performance:** Design for the target display/device frame budget and verify with profiling. Do not promise a fixed frame rate from code alone.
