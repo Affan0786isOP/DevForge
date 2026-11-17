@@ -38,7 +38,6 @@ A lightweight index for the DevForge motion skill family. This is a router, not 
 
 - **Build a new web or React Native animation or interaction:** `animation-engineering` (load only the matching platform references).
 - **Web scroll effects:** `scroll-animations`; add `animation-engineering` only when general component or platform-specific implementation guidance is needed.
-- **Find where motion could help:** `find-animation-opportunities` (read-only).
 - **Audit/improve existing motion across a codebase:** `improve-animations` (read-only audit and plans). If the user wants a specific fix implemented now, route to `animation-engineering`; use `improve-animations execute <plan>` only when the user explicitly invokes an existing plan's execution workflow.
 - **Find missing motion opportunities:** `find-animation-opportunities` only when the task is to identify currently static moments that may benefit from motion. If the request is to improve existing motion, use `improve-animations` instead.
 - **Remove unnecessary motion:** `remove-animations` (edits only to delete/reduce and clean up).
