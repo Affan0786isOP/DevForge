@@ -56,27 +56,27 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 - `.agent/skills/scroll-animations/SKILL.md`
 - `.agent/skills/security-audit/SKILL.md`
-- `.agent/skills/seo-agentic/SKILL.md`
-- `.agent/skills/seo-audit/SKILL.md`
-- `.agent/skills/seo-backlinks/SKILL.md`
-- `.agent/skills/seo-cluster/SKILL.md`
-- `.agent/skills/seo-competitor-pages/SKILL.md`
-- `.agent/skills/seo-content-brief/SKILL.md`
-- `.agent/skills/seo-content/SKILL.md`
-- `.agent/skills/seo-dataforseo/SKILL.md`
-- `.agent/skills/seo-drift/SKILL.md`
-- `.agent/skills/seo-flow/SKILL.md`
-- `.agent/skills/seo-geo/SKILL.md`
-- `.agent/skills/seo-google/SKILL.md`
-- `.agent/skills/seo-image-gen/SKILL.md`
-- `.agent/skills/seo-images/SKILL.md`
-- `.agent/skills/seo-page/SKILL.md`
-- `.agent/skills/seo-plan/SKILL.md`
-- `.agent/skills/seo-programmatic/SKILL.md`
-- `.agent/skills/seo-schema/SKILL.md`
-- `.agent/skills/seo-sitemap/SKILL.md`
-- `.agent/skills/seo-sxo/SKILL.md`
-- `.agent/skills/seo-technical/SKILL.md`
+- `.agent/skills/seo/seo-agentic/SKILL.md`
+- `.agent/skills/seo/seo-audit/SKILL.md`
+- `.agent/skills/seo/seo-backlinks/SKILL.md`
+- `.agent/skills/seo/seo-cluster/SKILL.md`
+- `.agent/skills/seo/seo-competitor-pages/SKILL.md`
+- `.agent/skills/seo/seo-content-brief/SKILL.md`
+- `.agent/skills/seo/seo-content/SKILL.md`
+- `.agent/skills/seo/seo-dataforseo/SKILL.md`
+- `.agent/skills/seo/seo-drift/SKILL.md`
+- `.agent/skills/seo/seo-flow/SKILL.md`
+- `.agent/skills/seo/seo-geo/SKILL.md`
+- `.agent/skills/seo/seo-google/SKILL.md`
+- `.agent/skills/seo/seo-image-gen/SKILL.md`
+- `.agent/skills/seo/seo-images/SKILL.md`
+- `.agent/skills/seo/seo-page/SKILL.md`
+- `.agent/skills/seo/seo-plan/SKILL.md`
+- `.agent/skills/seo/seo-programmatic/SKILL.md`
+- `.agent/skills/seo/seo-schema/SKILL.md`
+- `.agent/skills/seo/seo-sitemap/SKILL.md`
+- `.agent/skills/seo/seo-sxo/SKILL.md`
+- `.agent/skills/seo/seo-technical/SKILL.md`
 - `.agent/skills/seo/SKILL.md`
 - `.agent/skills/subagent-driven-development/SKILL.md`
 - `.agent/skills/test-driven-development/SKILL.md`
@@ -120,6 +120,14 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 - Replaced the placeholder `.agent/skills/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The PULSE source remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
 - Motion tasks should load only the selected specialist skill and its required references.
+
+
+## Search Visibility composite
+
+- The `/seo` master skill is the single SEO entry point at `.agent/skills/seo/SKILL.md`.
+- All 21 SEO specialist skills and their complete supporting files are nested under `.agent/skills/seo/<specialist-name>/`.
+- Specialist skill names and their internal reference/asset paths are preserved; the master routes to them through the routing matrix.
+- Load only the selected specialist and its required references.
 
 
 ## Brag and HyperFrames supporting-file migration
