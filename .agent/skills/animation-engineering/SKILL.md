@@ -1,6 +1,6 @@
 ---
 name: animation-engineering
-description: Complete animation engineering pipeline for building high-fidelity animations, micro-interactions, gestures, and transitions across Web and Mobile. Covers web motion (CSS, WAAPI, Motion/Framer Motion, layout transitions, exit choreography) and mobile native motion in React Native and Expo (Reanimated 3, Gesture Handler, Expo Router transitions, expo-haptics, sheet dismissals). Use whenever asked to animate a UI component, build fluid transitions, implement physics springs, wire gesture-driven interactions, or fix stuttering motion.
+description: Complete animation engineering pipeline for building high-fidelity animations, micro-interactions, gestures, and transitions across Web and Mobile. Covers web motion (CSS, WAAPI, Motion/Framer Motion, layout transitions, exit choreography) and mobile native motion in React Native and Expo (Reanimated, Gesture Handler, Expo Router transitions, expo-haptics, sheet dismissals). Use whenever asked to animate a UI component, build fluid transitions, implement physics springs, wire gesture-driven interactions, or fix stuttering motion.
 ---
 
 # Animation Engineering
