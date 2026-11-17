@@ -141,7 +141,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         keyword = (SKILLS / "seo-content-brief" / "references" / "keyword-density.md").read_text(encoding="utf-8")
         programmatic = (SKILLS / "seo-programmatic" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("not Google policy", quality)
-        self.assertIn("optional editorial heuristics", brief)
+        self.assertIn("optional editorial heuristics", brief.lower())
         self.assertIn("Suggested Placement (Not Mandatory)", keyword)
         self.assertNotIn("MUST appear in all of these", keyword)
         self.assertIn("No universal percentage", programmatic)

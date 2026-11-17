@@ -122,16 +122,12 @@ Image alt text describes the image; it is not a required keyword placement.
 - Every H2 or H3 (subtopics carry context naturally if H1 covers it)
 - Every paragraph or section
 
-**Secondary keywords:**
-- 5-8 closely related supporting terms distributed through body content
-- 10-15 broader semantic terms covering related concepts
-- Use in H2-H6 subheadings where natural
-- Synonyms and close variations improve readability; there is no density target to count them toward
+**Related terms:**
+- Suggest only useful synonyms, entities, and supporting concepts that clarify the topic or address a related user need.
+- Do not target a fixed count, density, or distribution.
+- Use a term in a heading only when it accurately describes the section.
 
-**Per-section keyword guidance:** For each section in the outline, specify:
-- Which keyword (primary or secondary) belongs in the heading
-- Whether the body should include the primary keyword or a variation
-- Example: "Use secondary keyword 'structural drafting services' in H2. Body: mention primary keyword once."
+**Per-section keyword guidance:** Where useful, suggest a relevant topic or phrase for a section. Do not require a keyword in a heading or body paragraph; clarity and accurate section labels take priority.
 
 **Distribution:** Use natural language. Do not repeat the exact phrase just to distribute it evenly.
 
