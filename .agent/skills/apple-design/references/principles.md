@@ -84,13 +84,13 @@ animate(el, { y: target }, { type: 'spring', bounce: 0.2, duration: 0.4 });
 
 When a gesture ends, the animation must **continue at the finger's exact velocity**, so there's no visible seam between dragging and animating. This is the detail that most separates "fluid" from "fine."
 
-Pass the pointer's release velocity as the spring's initial velocity. Some spring APIs want **relative** velocity — normalize it by the remaining distance to the target:
+Pass the pointer's release velocity as the spring's initial velocity. Velocity units are API-specific: some spring APIs accept absolute px/s, while others explicitly request **relative** velocity. Normalize by the remaining distance only for APIs that require it:
 
 ```
-relativeVelocity = gestureVelocity / (targetValue − currentValue)
+relativeVelocity = gestureVelocity / (targetValue − currentValue)  // only for APIs that require normalized velocity
 ```
 
-Example: element at `y=50`, target `y=150` (100px to go), finger moving 50px/s → initial spring velocity = `50 / 100 = 0.5`. Framer Motion / Motion take absolute px/s velocity directly (`velocity` option), so you usually hand it the raw value.
+Example: element at `y=50`, target `y=150` (100px to go), finger moving 50px/s → initial spring velocity = `50 / 100 = 0.5`. Motion takes absolute px/s velocity directly (`velocity` option), so pass the raw value there. Never apply the normalization formula to an API that already expects absolute velocity.
 
 ## 6. Momentum projection — animate to where the gesture is *going*
 
@@ -161,7 +161,7 @@ Apple uses translucent materials as a floating functional layer that brings stru
 - **Dim to focus, separate to keep flow.** A modal task pairs the surface with a dimming scrim and pushes the background back/down. A parallel, non-blocking panel uses translucency and offset *without* a scrim so the flow isn't broken. For stacked sheets, progressively dim and push back each parent layer.
 - **Vibrancy keeps text legible over changing backgrounds.** Over blurred/translucent surfaces, don't use flat gray text — use higher-contrast, slightly heavier weight, and a small letter-spacing bump. Put color on a solid layer, not the translucent foreground.
 - **Scroll edge effects, not hard dividers.** Instead of a 1px border under a sticky header, fade a small blur/gradient mask where content meets floating chrome — only where floating UI actually overlaps content.
-- **Materialize, don't just fade.** For glass/blur surfaces, animate blur radius and scale together on enter/exit, so the surface reads as a real material arriving rather than a plain opacity fade.
+- **Materialize only when the surface needs it.** A small blur/scale treatment can help a translucent surface feel like a material arriving, but it is optional. Keep animated blur localized and subtle, and profile it on target browsers/devices; do not animate large-area `backdrop-filter` by default.
 
 ```css
 .toolbar {
