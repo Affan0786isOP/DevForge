@@ -106,8 +106,8 @@ For the Reanimated 4 examples here, the spring accepts Apple's two designer para
 
 | Interaction | Config |
 | --- | --- |
-| Default settle, no overshoot | `{ duration: 400, dampingRatio: 1 }` |
-| Reposition / snap back after a drag | `{ duration: 400, dampingRatio: 0.8, velocity }` |
+| Default settle, no overshoot | `{ duration: 300, dampingRatio: 1 }` |
+| Reposition / snap back after a drag | `{ duration: 300, dampingRatio: 0.8, velocity }` |
 | Sheet, drawer | `{ duration: 300, dampingRatio: 0.8, velocity }` |
 | Must not pass a hard edge | add `overshootClamping: true` |
 
