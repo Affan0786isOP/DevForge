@@ -5,6 +5,8 @@ description: Search a codebase or UI for places that don't animate but should, a
 
 # Finding Animation Opportunities
 
+Apply the shared [motion policy](../motion-engineering/references/motion-policy.md) for frequency, duration, easing, property, and accessibility decisions. This skill proposes only opportunities that pass that policy; its examples are not a mandate to animate every instance.
+
 ## Initial Response
 
 When this skill is first invoked without a specific question, respond only with:
@@ -60,15 +62,7 @@ The answer must be one of these, named explicitly:
 
 The suggestion must work within the standard budgets (UI under 300ms):
 
-| Element | Duration |
-| --- | --- |
-| Press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
-| Marketing / explanatory | Can be longer |
-
-If the moment only "works" as a slow, showy animation, it fails the gate.
+Use the shared timing ranges in [motion-policy.md](../motion-engineering/references/motion-policy.md). A longer editorial duration is eligible only when the user explicitly asks for that direction and it does not delay reading or interaction.
 
 ### 4. Function — does motion help or hinder here?
 
@@ -83,8 +77,8 @@ Sweep for these seams — each is a known class of genuine opportunity:
 - Destructive actions confirmed with a plain click where a hold-to-confirm fill would prevent slips → `clip-path: inset(0 100% 0 0)` overlay, 2s linear on press, 200ms ease-out snap-back on release
 
 **Teleporting state**
-- Content that swaps, appears, or vanishes instantly (conditional renders, route content, expanding sections) → fade/scale entrances from `scale(0.95–0.97)` + `opacity: 0`, `ease-out`, never `scale(0)`; `@starting-style` for entry without JS
-- Accordions/collapses that snap open → height + opacity transition
+- Content that swaps, appears, or vanishes instantly (conditional renders, route content, expanding sections) → if a transition is justified, use a small `transform` + `opacity` entrance from a nonzero scale; follow the shared easing/duration defaults and prefer `@starting-style` for CSS entry without JS
+- Accordions/collapses that snap open → use an explicit, bounded layout exception only when a transform cannot express the needed content expansion; profile the reflow
 - List items added/removed with no bridge (and the list isn't high-frequency) → enter/exit transitions; CSS transitions, not keyframes, so rapid triggers retarget smoothly
 
 **Missing spatial story**
@@ -117,10 +111,10 @@ One row per surviving suggestion, ordered by leverage:
 
 | # | Location | Today | Purpose | Frequency | Suggested motion |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `Toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter via `@starting-style`: `opacity: 0; translateY(100%)` → settled, `transition: 400ms ease`, exit same edge |
+| 1 | `Toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter via `@starting-style` with `opacity` + a small `translateY`; use project easing tokens, keep within the shared UI budget, and exit through the same edge |
 | 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active { transform: scale(0.97) }`, `transition: transform 160ms ease-out` — subtle enough for the frequency tier |
 
-Every "Suggested motion" cell carries exact values — the curve, the duration, the properties — pulled from this repo's shared vocabulary (`--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`), never approximated. Animate `transform` and `opacity` only; include reduced-motion handling (gentler, not zero) and `@media (hover: hover) and (pointer: fine)` gating when the suggestion involves hover.
+Every surviving suggestion must name its purpose and use existing project tokens. When the project has no motion tokens, use the shared defaults in `motion-policy.md`; do not duplicate raw curve definitions or create a parallel token set. Prefer `transform` and `opacity`; any paint/layout exception needs an explicit reason and verification. Include reduced-motion behavior and hover gating when relevant.
 
 ### Part 2 — Rejected candidates (REQUIRED)
 
