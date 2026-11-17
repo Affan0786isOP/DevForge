@@ -1,6 +1,6 @@
 # DevForge Grouped Skills Roadmap
 
-**Status:** Proposed — planning only  
+**Status:** In progress — Autonomous Development router created; remaining roadmap groups are still planned  
 **Repository:** `Affan0786isOP/DevForge`  
 **Planning baseline:** Current `.agent/skills/` tree on `main`  
 **Implementation order:** Autonomous Development → Engineering Quality → Agent Efficiency → HyperFrames → Search Visibility
@@ -17,18 +17,22 @@ A group is an entry-point router, not a reason to merge specialist instructions.
 
 **Target:** `.agent/skills/autonomous-development/`
 
-Proposed specialists to consolidate:
+Specialists routed by `.agent/skills/autonomous-development/SKILL.md` (seven):
 - `brainstorming`
 - `subagent-driven-development`
 - `dispatching-parallel-agents`
 - `using-git-worktrees`
 - `test-driven-development`
-- `verification-before-completion`
-- `finishing-a-development-branch`
 - `using-superpowers`
 - `diagnosing-superpowers`
 
-**Router responsibility:** Select a suitable workflow for planning, implementation, delegation, testing, verification, and branch completion. Do not force every task through every stage.
+Companion skills retained standalone:
+- `verification-before-completion` — cross-cutting quality gate
+- `finishing-a-development-branch` — Git integration and cleanup workflow
+
+`writing-plans` was removed from the repository (see PR #6).
+
+**Router responsibility:** Select the smallest suitable workflow for problem framing, implementation, testing, and handoff. Subagent-based workflows are strictly opt-in: use them only when the user explicitly requests subagents or the user-approved plan explicitly specifies them. Task size, parallelizable work, or efficiency are not authorization. The router applies this boundary to subagent-driven development, parallel-agent dispatch, and any embedded subagent workflow. Verification and branch completion remain owned by their standalone companion skills.
 
 ### 2. Engineering Quality — P0
 
@@ -171,7 +175,7 @@ A group is complete only when:
 
 ## First implementation target
 
-Start with **Autonomous Development**. Before changing files, perform a complete audit of its nine candidate skills and their supporting material. Produce the proposed file map and routing matrix, then implement and verify that group as an isolated change.
+**Autonomous Development router created** at `.agent/skills/autonomous-development/SKILL.md`. It routes the seven specialists without moving or rewriting their files, keeps verification and branch completion standalone, and enforces explicit opt-in authorization for all subagent-based workflows. Verify routing and references as part of the group implementation review.
 
 ## Final phase — Repository-wide skill dependency completeness audit
 
