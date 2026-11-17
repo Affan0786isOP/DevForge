@@ -34,7 +34,7 @@ Two failure modes, and the first is worse:
 
 1. **Run the sequence in order.** Steps 1 and 2 gate everything.
 2. **Use the project's supported Reanimated version for gesture-driven work.** Reanimated worklets keep supported motion on the UI runtime; check the installed version and architecture before adopting APIs in these examples.
-3. **No approximated values.** Use the installed version's documented spring configuration and the shared motion policy for common easing/timing.
+3. **No arbitrary values.** Use the installed version's documented spring configuration and the shared motion policy for common timing/easing; keep version-specific spring configuration in the native examples.
 4. **Reduced motion ships with the animation**, not as a follow-up.
 5. **Feel is judged on a release build on the slowest device you support.** Nothing else counts as verified.
 
@@ -90,7 +90,7 @@ Reach for a shared value only when the value is continuous or interruptible. A p
 
 ### 4. Pick the properties
 
-- **`transform` and `opacity` are free.** Everything else is a layout pass. `width`, `height`, `margin`, `padding`, `flex`, `top`, `left`, `gap` re-run Yoga on every frame for that node *and its siblings*.
+- **Prefer `transform` and `opacity`.** Other properties have different costs: color/filter/clip effects may repaint, while `width`, `height`, `margin`, `padding`, `flex`, `top`, `left`, and `gap` can re-run Yoga and move siblings. Follow the shared property tiers and measure narrow exceptions.
 - **The one exception: an absolutely positioned element with no children** — a tab pill, a progress bar fill. It's out of flow, so nothing else re-lays-out, and animating `width` keeps the corner radius that `scaleX` would smear.
 - **Never `scale(0)`.** Start from `scale(0.9–0.97)` + `opacity: 0`. Nothing in the real world appears from nothing.
 - **`transform` is an array and order matters** — `[{ translateY }, { scale }]` scales after moving; reversed, the translate gets scaled too. Keep translate first unless you want the multiplication.
@@ -209,13 +209,13 @@ Check these first when "the animation just doesn't run":
 
 ## 120fps
 
-On ProMotion iPhones, third-party animations are capped at 60fps unless `CADisableMinimumFrameDurationOnPhone` is set. Recent Expo SDKs set it by default — confirm it's there, and add it if not:
+On supported ProMotion iPhones, verify the app's generated iOS configuration and device support before expecting 120Hz. Check `CADisableMinimumFrameDurationOnPhone` in the built app's `Info.plist`; do not assume the Expo SDK or template set it automatically:
 
 ```json
 { "expo": { "ios": { "infoPlist": { "CADisableMinimumFrameDurationOnPhone": true } } } }
 ```
 
-Then the frame budget is 8ms, not 16. This is also why a UI-thread animation matters more on mobile than it does on web.
+At 120Hz the frame budget is about 8.3ms (versus 16.7ms at 60Hz). Target the device's actual refresh rate and profile on hardware.
 
 ## Recipes
 
@@ -236,7 +236,7 @@ For ready-to-build Expo/React Native implementations — press feedback, drag-to
 | `entering` on a virtualized list row | animate the container, or `itemLayoutAnimation` |
 | A screen transition rebuilt in JS | native stack `animation` |
 | Sliding between tabs | `animation: 'none'` |
-| `Easing.in(...)` on a UI element | `Easing.bezier(0.23, 1, 0.32, 1)` |
+| Slow-start `Easing.in(...)` on ordinary UI | The shared/native ease-out token for the installed Reanimated version |
 | `scale(0)` entrance | `scale(0.95)` + `opacity: 0` |
 | Distance-only dismissal threshold | velocity **or** distance — a flick is enough |
 | Hard stop at a boundary | rubber-band resistance |
