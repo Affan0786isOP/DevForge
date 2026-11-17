@@ -242,7 +242,7 @@ function Row({ item, index }) {
 {items.map((item, i) => <Row key={item.id} item={item} index={i} />)}
 ```
 
-Stagger 30–80ms. Longer feels slow, shorter reads as simultaneous.
+When a stagger is justified, use a restrained, small group cadence that matches the content hierarchy. The interval is a choreography choice, not a global threshold; do not delay access to content.
 
 **Never put `entering` on a row inside `FlatList`, `FlashList`, or any virtualized list.** Rows are recycled, so the animation re-fires every time one scrolls back into view — the list appears to flicker while the user scrolls. Animate the list container once on mount, or use `itemLayoutAnimation` for reflow only.
 
