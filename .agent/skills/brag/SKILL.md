@@ -111,7 +111,14 @@ When music is selected, include a compact `Music cue guidance` section: read the
 
 ## Step 3: Hand off to Hyperframes
 
-**Read:** The Hyperframes domain skills — `hyperframes-core`, `hyperframes-animation`, `hyperframes-creative`, `hyperframes-keyframes`, `hyperframes-cli`. /brag is its own workflow: do not enter the `hyperframes` entry-point intent interview or route into its generic promo / launch-video workflow.
+**Read the relevant HyperFrames reference modules before implementation** (paths are relative to `<skill-dir>`):
+- Always: `references/hyperframes/hyperframes-core/SKILL.md` (composition contract).
+- Motion: `references/hyperframes/hyperframes-animation/SKILL.md` and `references/hyperframes/hyperframes-keyframes/SKILL.md`.
+- Creative direction: `references/hyperframes/hyperframes-creative/SKILL.md`.
+- Audio: `references/hyperframes/hyperframes-audio/SKILL.md`.
+- CLI, validation, and rendering: `references/hyperframes/hyperframes-cli/SKILL.md`.
+- Reusable blocks/effects: `references/hyperframes/hyperframes-registry/SKILL.md` before hand-building a named visual.
+- Consult `references/hyperframes/hyperframes/SKILL.md` only as a capability reference when needed; never run its intent interview or route into its generic workflow. Brag owns intake, concept, storyboard, and delivery.
 **Read:** [references/step-3-compose.md](references/step-3-compose.md)
 **Read:** [references/audio.md](references/audio.md)
 

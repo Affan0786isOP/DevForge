@@ -31,14 +31,14 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/frontend-craft/frontend-design/SKILL.md`
 - `.agent/skills/gravitas/SKILL.md`
 - `.agent/skills/humanizer/SKILL.md`
-- `.agent/skills/hyperframes-animation/SKILL.md`
-- `.agent/skills/hyperframes-audio/SKILL.md`
-- `.agent/skills/hyperframes-cli/SKILL.md`
-- `.agent/skills/hyperframes-core/SKILL.md`
-- `.agent/skills/hyperframes-creative/SKILL.md`
-- `.agent/skills/hyperframes-keyframes/SKILL.md`
-- `.agent/skills/hyperframes-registry/SKILL.md`
-- `.agent/skills/hyperframes/SKILL.md`
+- `.agent/skills/brag/references/hyperframes/hyperframes-animation/SKILL.md`
+- `.agent/skills/brag/references/hyperframes/hyperframes-audio/SKILL.md`
+- `.agent/skills/brag/references/hyperframes/hyperframes-cli/SKILL.md`
+- `.agent/skills/brag/references/hyperframes/hyperframes-core/SKILL.md`
+- `.agent/skills/brag/references/hyperframes/hyperframes-creative/SKILL.md`
+- `.agent/skills/brag/references/hyperframes/hyperframes-keyframes/SKILL.md`
+- `.agent/skills/brag/references/hyperframes/hyperframes-registry/SKILL.md`
+- `.agent/skills/brag/references/hyperframes/hyperframes/SKILL.md`
 - `.agent/skills/imagegen-frontend/SKILL.md`
 - `.agent/skills/improve-animations/SKILL.md`
 - `.agent/skills/frontend-craft/landing-page-design/SKILL.md`
@@ -96,7 +96,7 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-plans/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
-- `.claude/skills/brag/SKILL.md`
+- `.agent/skills/brag/SKILL.md`
 
 ## Supporting files
 
