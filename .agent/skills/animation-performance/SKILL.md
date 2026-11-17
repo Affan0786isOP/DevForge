@@ -5,6 +5,8 @@ description: Keep web animations inside the frame budget — animate composite-o
 
 # Animation Performance
 
+This specialist is for **web/browser** rendering diagnosis. For React Native/Expo frame drops, worklet scheduling, or UI-thread issues, use the React Native reference in `animation-engineering`. Apply shared property and accessibility rules from [motion-policy.md](../motion-engineering/references/motion-policy.md).
+
 ## Initial Response
 
 When this skill is first invoked without a specific question, respond only with:
