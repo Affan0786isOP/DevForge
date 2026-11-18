@@ -2,8 +2,8 @@
 
 **Status:** Active roadmap — updated 2026-11-18  
 **Repository:** `Affan0786isOP/DevForge`  
-**Baseline:** `main` at `df84a17ecbbaee289209936de595e572983f7766`  
-**Branch state:** `main` only; no active feature branches.  
+**Baseline:** `main` at `76d0ac80b8a22aac5b9734a6e0101762625eaaf9`  
+**Branch state:** `main` plus active feature branch `composite/engineering-quality`.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -28,25 +28,21 @@ Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimizat
 
 ### 1. Engineering Quality composite — P1 / next
 
-**Intent:** Determine whether a focused quality-engineering router improves discovery across existing review, debugging, cleanup, and security-audit capabilities. Do not assume every candidate belongs in one composite.
+**Implementation branch:** `composite/engineering-quality`
 
-**Existing candidates confirmed in the current tree:**
-- `.agent/skills/bug-hunt/`
-- `.agent/skills/code-review-workflow/`
-- `.agent/skills/dead-code-cleanup/`
-- `.agent/skills/over-engineering-review/`
-- `.agent/skills/security-audit/`
+**Implemented in the branch:**
+- Added `.agent/skills/engineering-quality/SKILL.md` as a concise router with specialist routing, multi-skill selection rules, shared orchestration ownership, direct-invocation compatibility, and explicit authority boundaries.
+- Nested the five specialists: Bug Hunt, Code Review Workflow, Dead Code Cleanup, Over-Engineering Review, and Security Audit.
+- Restored 29 referenced/supporting files missing from DevForge's prior tree from matching paths in `Affan0786isOP/PULSE-2.1`. This mirror is a recovery source only; original upstream attribution remains unchanged.
+- Preserved Bug Hunt's Hunter → Skeptic → Referee workflow and explicit-invocation metadata.
+- Preserved Code Review and Over-Engineering Review as read-only unless the user authorizes changes.
+- Preserved Dead Code Cleanup's Repowise dependency, `safe_to_delete` gate, dependent-risk check, and user confirmation before deletion.
+- Preserved Security Audit's independent six-phase workflow, source-first evidence requirements, sandboxing, write isolation, and defensive authorization boundaries; repaired malformed relative reference paths.
+- Updated README, import manifest, and source register.
 
-**Audit sequence:**
-1. Read each candidate entrypoint and recursively inspect its references, scripts, templates, examples, and external dependencies.
-2. Map each skill's trigger, authority, inputs, outputs, verification requirements, and overlap with the others.
-3. Decide whether Security Audit should remain a separately invoked specialist or route through a shared quality entrypoint; preserve its security-specific boundaries.
-4. Keep review-only diagnosis distinct from permission to implement changes. A reviewer must not silently become the implementer.
-5. Identify any shared verification or reporting guidance worth centralizing without duplicating specialist content.
-6. Search for relevant upstream improvements only after the local inventory; record source provenance and license constraints.
-7. Present the proposed router, exact target tree, migration scope, and routing/negative examples for approval before implementation.
+**Validation remaining before merge:** Verify all relative references and routing targets, compare specialist content against source blobs, inspect the complete diff, and run available repository checks. Security-audit validators and other checks that require a local repository/runtime must be run by CI or reported as unavailable if no suitable runner is exposed here.
 
-**Out of scope unless the audit establishes a concrete need:** `doc-audit-sync` (owned as a conditional documentation fallback by Autonomous Development), `fleet-auditor` (candidate for Agent Efficiency), and broad repository cleanup.
+**Out of scope:** `doc-audit-sync` remains owned by Autonomous Development; `fleet-auditor` remains a candidate for Agent Efficiency; no broad repository cleanup.
 
 **Completion rule:** Mark complete only after implementation, validation, documentation updates, and merge to `main`.
 
@@ -109,4 +105,4 @@ For each proposed composite, independently:
 
 ## Immediate next step
 
-Begin the **Engineering Quality audit**. First inspect the five confirmed candidates (`bug-hunt`, `code-review-workflow`, `dead-code-cleanup`, `over-engineering-review`, and `security-audit`) in full, including their dependencies. Then present the proposed routing matrix and target tree for approval; do not implement or move files until that plan is reviewed.
+Complete validation and merge of **Engineering Quality** on `composite/engineering-quality`; only then proceed to Agent Efficiency.
