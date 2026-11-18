@@ -71,6 +71,9 @@ These are local routing/orchestration entrypoints assembled around specialist sk
 - `.agent/skills/motion-engineering/SKILL.md`
 - `.agent/skills/brag/SKILL.md`
 
+- `.agent/skills/engineering-quality/SKILL.md` — DevForge-authored quality router. Its five nested specialists retain their individual source relationships documented above; the router does not claim a single external upstream.
+- Supporting files absent from DevForge's prior tree were recovered from the matching paths in [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1). PULSE-2.1 is recorded as a recovery mirror only, not as the original author or upstream source for these materials. Original upstream attribution and pinned source evidence for Bug Hunt, Code Review Workflow, Dead Code Cleanup, Over-Engineering Review, and Security Audit remain as recorded in the tables above.
+
 ## Authored in DevForge
 
 The following skills were identified by the project owner as original work and are not treated as imports:
