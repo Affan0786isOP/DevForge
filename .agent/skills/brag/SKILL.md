@@ -140,10 +140,15 @@ pulled into normal Brag runs.
 **Read:** [references/audio.md](references/audio.md)
 
 If `--real-sfx` is active, also read
-`references/earshot/OPENVERSE.md` and
-`references/earshot/earshot/SKILL.md`. If `--real-soundtrack` is active,
-read `references/earshot/real-sound/SKILL.md` and its supporting modules.
-These are reference modules owned by `/brag`, not separate top-level skills.
+`references/earshot/OPENVERSE.md`,
+`references/earshot/earshot/SKILL.md`,
+`references/earshot/real-sound/references/licences.md`,
+`references/earshot/real-sound/templates/manifest_entry.json`, and the
+vendored `real-sound/scripts/licences.py`, `audit.py`, and `credits.py`
+to apply the upstream source-level policy, manifest schema and publication
+gate. If `--real-soundtrack` is active, read
+`references/earshot/real-sound/SKILL.md` and its supporting modules. These
+are reference modules owned by `/brag`, not separate top-level skills.
 
 Write the composition brief and use Hyperframes to create the video implementation in `<output-dir>/composition/`.
 
