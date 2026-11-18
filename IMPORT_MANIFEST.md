@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Imported `98` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `93` unique skill definitions by Git blob identity.
+- Imported `99` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `94` unique skill definitions by Git blob identity.
 - Five duplicate path groups were retained to preserve the existing directory layout.
 
 - `.agent/skills/autonomous-development/SKILL.md`
@@ -25,7 +25,7 @@
 - `.agent/skills/code-review-workflow/SKILL.md`
 - `.agent/skills/dead-code-cleanup/SKILL.md`
 - `.agent/skills/diagnosing-superpowers/SKILL.md`
-- `.agent/skills/dispatching-parallel-agents/SKILL.md`
+- `.agent/skills/subagent-systems/dispatching-parallel-agents/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
 - `.agent/skills/autonomous-development/finishing-a-development-branch/SKILL.md`
 - `.agent/skills/fleet-auditor/SKILL.md`
@@ -88,7 +88,8 @@
 - `.agent/skills/seo/seo-sitemap/SKILL.md`
 - `.agent/skills/seo/seo-sxo/SKILL.md`
 - `.agent/skills/seo/seo-technical/SKILL.md`
-- `.agent/skills/subagent-driven-development/SKILL.md`
+- `.agent/skills/subagent-systems/SKILL.md`
+- `.agent/skills/subagent-systems/subagent-driven-development/SKILL.md`
 - `.agent/skills/autonomous-development/test-driven-development/SKILL.md`
 - `.agent/skills/token-coach/SKILL.md`
 - `.agent/skills/token-dashboard/SKILL.md`
@@ -186,3 +187,14 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 - Added DevForge-authored `brainstorming/references/process-flow.md` and `verification-before-completion/references/change-review.md` because the entrypoints referenced them but they were absent from the live tree and not present in the pinned upstream tree. These local references are not attributed as upstream imports.
 - Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for Subagent Systems. `using-superpowers`, `diagnosing-superpowers`, and `writing-skills` remain independently owned.
 - Updated canonical paths in this manifest, README, and source register.
+
+
+## Subagent Systems composite
+
+- Added `.agent/skills/subagent-systems/SKILL.md` as the general delegation and orchestration router. It owns delegation eligibility, decomposition, topology selection, handoffs, coordination, and evidence-based acceptance; it does not replace Autonomous Development or domain-specific composites.
+- Moved `subagent-driven-development` and `dispatching-parallel-agents` beneath the composite while preserving their skill names and frontmatter. Parallel Dispatch is byte-for-byte preserved.
+- Repaired Subagent-Driven Development's two previously missing reference targets and added three adaptable prompt templates. The task loop and reviewer separation are documented locally.
+- Added four shared references for delegation/decomposition, orchestration patterns, handoff contracts, and coordination/verification.
+- The SDD adaptation draws on `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7`. Prompts and references are adapted for DevForge's runtime-neutral capability checks and authority boundaries; no upstream scripts were copied.
+- Upstream orchestration sources consulted (not vendored): `vmitsaras/Agent-Skills`, `SkillMedev/skills`, `aws-solutions/konductor`, `Chrike/coding-agent-skills`, `provencher/codex-skills`, and `Moeblack/subagent-orchestration-skill`. Runtime-specific registries and commands were intentionally excluded.
+- Domain-specific orchestration remains under existing owners. The old standalone paths were removed after the nested canonical paths were created.
