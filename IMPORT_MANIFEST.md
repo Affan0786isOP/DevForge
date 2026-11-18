@@ -61,7 +61,7 @@
 - `.agent/skills/motion-engineering/review-animations/SKILL.md`
 - `.agent/skills/motion-engineering/scroll-animations/SKILL.md`
 - `.agent/skills/over-engineering-review/SKILL.md`
-- `.agent/skills/precontext/SKILL.md`
+- `.agent/skills/autonomous-development/precontext/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
 - `.agent/skills/resume-checkpoint/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
