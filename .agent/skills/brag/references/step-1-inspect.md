@@ -6,15 +6,15 @@ Read the project directory to understand what you're bragging about.
 
 Read these in priority order:
 
-1. **`index.html`** — the primary source. Read the full file. Extract: page title, hero headline, tagline, all section headings, CTA text, testimonial copy, nav items. This is the voice and story of the app.
+1. **Entry page** (`index.html` or framework equivalent) — inspect the relevant sections first: title, hero, section headings, CTAs and claims. Read the full file only when it is small or structure cannot be understood selectively.
 
-2. **`styles.css`** or equivalent — extract: primary color palette (look for CSS custom properties / `:root` vars), font families, background colors, accent colors. These become the visual identity of the brag video.
+2. **Styles/tokens** — inspect CSS variables, theme tokens and the styles attached to selected UI. Extract palette, typography and spacing; avoid dumping unrelated stylesheets.
 
 3. **`README.md`** — if present, extract: project name, one-line description, any listed features.
 
 4. **`package.json`** — if present, extract: `name`, `description`.
 
-5. **Subdirectory files** — if this is a multi-page app, scan route files, component files, or page files. Extract key feature names and screen descriptions.
+5. **Relevant routes/components** — open only files needed to understand the chosen user flow and 2–3 strongest product moments. Search filenames/symbols first; do not recursively read every route.
 
 6. **The user flow / happy path** — scan beyond marketing pages. The brag's strongest material is usually the product *in use*, not the product's marketing of itself. Look at:
    - **Routes** (`app/`, `pages/`, route files) — the screens beyond the landing page.
@@ -25,7 +25,7 @@ Read these in priority order:
 
    Identify the 2–3 beats of *using* the product: **entry → key action → result.**
 
-7. **`public/` or `assets/`** — note any images, logos, icons. These can be referenced in the composition.
+7. **Assets** — list filenames/metadata first; inspect only candidate logos, screenshots, images or icons selected for the storyboard.
 
 ## The 9-question rubric
 
@@ -131,3 +131,11 @@ Don't read:
 
 Everything read in this step can end up on screen in a video the user posts publicly. Never carry secrets, API keys, tokens, internal hostnames or URLs, real customer or user names, email addresses, or any personal data into `brag-plan.md`, `composition-brief.md`, the composition, the rendered video, or share copy. If the product's real UI contains such data, substitute plausible fictional stand-ins and say so in the plan.
 
+
+
+## Context discipline
+
+- Start with metadata and targeted searches; expand only when evidence is missing or ambiguous.
+- Prefer concise notes with file paths and exact claims over copying source into the plan.
+- Do not load generated bundles, lockfiles, vendored dependencies or unrelated assets unless a specific question requires them.
+- Record uncertainty. Never infer a feature, customer, metric or capability from a filename alone.
