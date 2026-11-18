@@ -70,10 +70,16 @@ server when it materially improves repeated analysis.
 The upstream `mcp` extra is needed only when configuring Earshot as an MCP
 server. The `llm` extra is deliberately excluded: its optional critique sends
 audio to Google Gemini. Never enable it or upload project audio unless the
-user has explicitly consented to that specific upload. The vendored
-`earshot/SKILL.md` setup instructions are locally adapted to match this rule;
-they use the pinned `uv sync` runtime setup and mention `[mcp]` only for an
-explicit MCP configuration.
+user has explicitly consented to that specific upload.
+
+The vendored `earshot/SKILL.md` setup instructions are locally adapted to
+match this rule: they use the pinned `uv sync` runtime setup and mention
+`[mcp]` only for an explicit MCP configuration. The vendored
+`real-sound/scripts/audit.py` and `credits.py` are also locally adapted:
+the audit requires complete CC BY credit fields, and the generator appends
+missing title, creator, original item-page URL, licence name and licence URL
+independently. All other vendored real-sound scripts were checked against the
+pinned upstream release and match their upstream Git blob SHAs.
 
 ## Updating the integration
 
