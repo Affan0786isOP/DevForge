@@ -2,8 +2,8 @@
 
 **Status:** Active roadmap — updated 2026-11-18  
 **Repository:** `Affan0786isOP/DevForge`  
-**Baseline:** `main` at `76d0ac80b8a22aac5b9734a6e0101762625eaaf9`  
-**Branch state:** `main` plus active feature branch `composite/engineering-quality`.  
+**Baseline:** `main` at `f9e964c685a441d92fbc2f34684d2fbfec0d70e2`  
+**Branch state:** `main` only; Engineering Quality merged as PR #15.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -22,29 +22,27 @@ DevForge uses progressive-loading composite skills: a concise entrypoint routes 
 | Autonomous Development | Complete | Lifecycle coordinator with six nested lifecycle specialists. Precontext is mandatory on every activation; Doc Audit Sync is conditional when required documentation is unavailable or missing. Integrated by PR #13. |
 | Subagent Systems | Complete | Delegation and orchestration router. Subagent-Driven Development and Parallel Dispatch are nested; shared delegation, topology, handoff, and coordination references plus prompt templates are included. Integrated by PR #14. |
 
-Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (Frontend Craft expansion), PR #13 (Autonomous Development), and PR #14 (Subagent Systems).
+Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (Frontend Craft expansion), PR #13 (Autonomous Development), and PR #14 (Subagent Systems), and PR #15 (Engineering Quality).
 
 ## Prioritized remaining work
 
-### 1. Engineering Quality composite — P1 / next
+### 1. Engineering Quality composite — Complete
 
-**Implementation branch:** `composite/engineering-quality`
+**Intent:** Provide a focused router for debugging, review, maintenance, complexity assessment, and security auditing while preserving specialist ownership and permission boundaries.
 
-**Implemented in the branch:**
-- Added `.agent/skills/engineering-quality/SKILL.md` as a concise router with specialist routing, multi-skill selection rules, shared orchestration ownership, direct-invocation compatibility, and explicit authority boundaries.
-- Nested the five specialists: Bug Hunt, Code Review Workflow, Dead Code Cleanup, Over-Engineering Review, and Security Audit.
-- Restored 29 referenced/supporting files missing from DevForge's prior tree from matching paths in `Affan0786isOP/PULSE-2.1`. This mirror is a recovery source only; original upstream attribution remains unchanged.
-- Preserved Bug Hunt's Hunter → Skeptic → Referee workflow and explicit-invocation metadata.
-- Preserved Code Review and Over-Engineering Review as read-only unless the user authorizes changes.
-- Preserved Dead Code Cleanup's Repowise dependency, `safe_to_delete` gate, dependent-risk check, and user confirmation before deletion.
-- Preserved Security Audit's independent six-phase workflow, source-first evidence requirements, sandboxing, write isolation, and defensive authorization boundaries; repaired malformed relative reference paths.
-- Updated README, import manifest, and source register.
+**Delivered:**
+- Added `.agent/skills/engineering-quality/SKILL.md` as the concise quality router.
+- Nested Bug Hunt, Code Review Workflow, Dead Code Cleanup, Over-Engineering Review, and Security Audit beneath the composite while preserving specialist names and frontmatter.
+- Restored 29 missing support files from matching paths in `Affan0786isOP/PULSE-2.1` as a recovery mirror; original upstream attribution remains unchanged.
+- Preserved Bug Hunt's explicit invocation and Hunter → Skeptic → Referee workflow.
+- Preserved read-only review boundaries, Repowise deletion confirmation gates, and Security Audit's independent six-phase defensive workflow and sandboxing rules.
+- Repaired Security Audit's malformed relative reference paths.
+- Updated README, import manifest, source register, and this roadmap.
 
-**Validation remaining before merge:** Verify all relative references and routing targets, compare specialist content against source blobs, inspect the complete diff, and run available repository checks. Security-audit validators and other checks that require a local repository/runtime must be run by CI or reported as unavailable if no suitable runner is exposed here.
+**Validation:** All five specialist entrypoints match their normalized recovery-source counterparts (except the documented Security Audit path repair); all 29 support files are present; local Markdown links in the router and specialist routing documents resolve; former top-level paths are removed; stale repository references were checked.
 
-**Out of scope:** `doc-audit-sync` remains owned by Autonomous Development; `fleet-auditor` remains a candidate for Agent Efficiency; no broad repository cleanup.
+**Merged:** PR #15 at `f9e964c685a441d92fbc2f34684d2fbfec0d70e2`.
 
-**Completion rule:** Mark complete only after implementation, validation, documentation updates, and merge to `main`.
 
 ### 2. Agent Efficiency composite — P2
 
@@ -105,4 +103,4 @@ For each proposed composite, independently:
 
 ## Immediate next step
 
-Complete validation and merge of **Engineering Quality** on `composite/engineering-quality`; only then proceed to Agent Efficiency.
+Begin the **Agent Efficiency** audit. Inspect current ownership, nested relationships, and dependency overlap before proposing any migration.
