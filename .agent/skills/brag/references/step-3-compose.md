@@ -115,8 +115,10 @@ chooses the final visual sync and clip placement.
 For `--real-soundtrack`, do not add music or SFX elements to the Hyperframes
 composition. Render the picture without an audio bed. Before the full vendored
 Earshot workflow, copy that final video-only render to
-`<output-dir>/out/film.mp4` (the upstream real-sound process uses this
-working path for cue extraction and QA). Run the soundtrack workflow against
+`<output-dir>/out/film.mp4` and create `out/cues.json` from the exact
+composition timeline constants (cue frames must come from the implemented
+animation, not estimated by eye). The upstream real-sound process uses these
+working paths for cue extraction and QA. Run the soundtrack workflow against
 that exact picture, audit licences, generate credits, and mux its mastered
 `out/audio/soundtrack.wav` onto `brag.mp4` in Step 4. The
 real-sound module's cue list must be computed from the final picture timing.
