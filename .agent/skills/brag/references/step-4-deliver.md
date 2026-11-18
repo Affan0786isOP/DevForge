@@ -82,6 +82,19 @@ Replace the example paths with the real manifest `file` paths. Then run from
   --desc out/CREDITS_description.txt
 ```
 
+**Review the generated credits before publishing.** In this `--real-sfx`-only
+path, Hyperframes places and mixes the effects; no Earshot sound-design file
+is passed to `credits.py`. Without `--design`, upstream `credits.py` uses a
+generic processing description that can claim equalisation or panning even
+when the composition did not apply them. Correct that sentence in both
+`CREDITS.md` and `out/CREDITS_description.txt` so it describes only the edits
+actually evidenced by the composition (for example, trimming, synchronising
+to picture, layering, or level adjustment). Do not claim EQ, panning,
+mastering, or other processing unless it happened. Keep every CC BY credit
+complete: title, creator, original item-page URL, exact licence name and
+licence URL, plus a statement that the recording was modified. Preserve any
+additional credit wording required by the creator.
+
 Both commands must exit 0. The licence auditor must have read and recorded
 the original item-page licence for every used file; do not set
 `licence_confirmed` for pages that were not personally checked in this run.
