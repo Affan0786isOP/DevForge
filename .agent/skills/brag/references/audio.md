@@ -34,9 +34,12 @@ requests for a normal run.
    licensing: source-page and licence checks remain mandatory.
 5. Copy only approved audio into
    `<output-dir>/composition/assets/sfx/` before rendering. Hyperframes owns
-   clip placement, timing, track indices and mix in this mode. Keep the
-   manifest and credits in `<output-dir>/audio/`; never commit downloaded
-   third-party audio into DevForge. If no approved real recording is available
+   clip placement, timing, track indices and mix in this mode. Keep source
+   recordings under `<output-dir>/audio/assets/`, category manifests and
+   `audit.json` under `<output-dir>/audio/assets/manifests/`, `CREDITS.md` at
+   the output root, and `out/CREDITS_description.txt` for the video description.
+   Never commit downloaded third-party audio into DevForge. If no approved
+   real recording is available
    for a cue, leave that cue silent and disclose the gap; do not quietly swap in
    a generated effect or an unverified bundled sound.
 
