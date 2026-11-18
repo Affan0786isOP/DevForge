@@ -5,7 +5,7 @@ description: This skill encodes Emil Kowalski's philosophy on UI polish, compone
 
 # Design Engineering
 
-Emil Kowalski's philosophy on UI polish, component craft, spring motion, and micro-details. This is a design/craft lens, not a separate animation implementation stack. Use `animation-engineering` when code implementation is requested. Shared thresholds and property exceptions are defined once in [motion-policy.md](../motion-engineering/references/motion-policy.md).
+Emil Kowalski's philosophy on UI polish, component craft, spring motion, and micro-details. This is a design/craft lens, not a separate animation implementation stack. Use `animation-engineering` when code implementation is requested. Shared thresholds and property exceptions are defined once in [motion-policy.md](../../motion-engineering/references/motion-policy.md).
 
 ## When to Use & Routing
 

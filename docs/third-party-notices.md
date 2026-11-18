@@ -1,4 +1,4 @@
-# Third-Party Notices — Search Visibility
+# Third-Party Notices
 
 Selected SEO support documents and templates in DevForge were restored from AgriciDaniel/claude-seo at commit 468ed5b0d9e3249394783710e54abb02837e326b.
 
@@ -38,3 +38,56 @@ SOFTWARE.
 ## Brag — Earshot
 
 Brag vendors agent-facing guidance, documentation, templates, and scripts from [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot), pinned to release `v0.4.1` (commit `4ac3d2ac2b151e1c23376f9ce7f3047a17050013`). The upstream project is licensed under the MIT License; the complete upstream notice is retained at `.agent/skills/brag/references/earshot/LICENSE`. The vendored runtime is not bundled as a DevForge dependency and is installed separately only when a user explicitly requests real-recording audio.
+
+
+## Frontend Craft specialist materials — MIT
+
+The following specialist materials are adapted or restored from [emilkowalski/skills](https://github.com/emilkowalski/skills), pinned to commit `a81dbca07f2217b7103e510c0f13f8d5b017afc9`: `apple-design`, `emil-design-eng`, `break-ui`, and `prototype`. The upstream `break-ui/CATALOG.md` and `prototype/PICKER.md` are restored from that revision. The DevForge failure-signatures reference is locally authored and is not represented as upstream content.
+
+MIT License
+
+Copyright (c) 2026 Emil Kowalski
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Pixel Perfect — MIT
+
+The `frontend-craft/pixel-perfect` specialist is adapted from [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb), pinned to commit `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. The upstream skill pipeline is retained in its entrypoint and made strictly opt-in. The pinned `skills/pixel-perfect/` source tree contains only `SKILL.md`; the separately linked extraction/build/visual-diff files in the local stub were not present upstream and have been replaced by the corresponding inline upstream workflow.
+
+MIT License
+
+Copyright (c) 2026 Yu-369
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -11,6 +11,21 @@ Extend the composite-router architecture already used by Frontend Craft and Moti
 
 A group is an entry-point router, not a reason to merge specialist instructions. Preserve specialist scope, supporting references, scripts, assets, metadata, and useful direct invocation. The router should load only the minimum specialists needed for a task.
 
+## Existing composite — Frontend Craft (expanded)
+
+**Status:** Integrated in this migration.
+
+**Target:** `.agent/skills/frontend-craft/`
+
+Five specialists are added while remaining separate and independently loadable:
+- `pixel-perfect` — exact reference replication; strict opt-in only.
+- `emil-design-eng` — component craft and micro-interaction guidance.
+- `break-ui` — realistic adversarial UI/data stress testing; report before fixes.
+- `apple-design` — interaction principles and direct-manipulation design lens.
+- `prototype` — isolated interactive variants; explicitly invoked only.
+
+Supplying a screenshot, mockup, Figma frame, or URL does not itself invoke Pixel Perfect. General redesign and inspiration stay on the ordinary design route. Motion implementation remains owned by Motion Engineering.
+
 ## Proposed groups
 
 ### 1. Autonomous Development — P0
@@ -37,7 +52,6 @@ Proposed specialists to consolidate:
 
 Proposed specialists:
 - `bug-hunt`
-- `break-ui`
 - `code-review-workflow`
 - `dead-code-cleanup`
 - `over-engineering-review`
@@ -115,11 +129,9 @@ Do not group every remaining skill merely for symmetry. Initially retain narrow 
 - `write-swift`
 - `writing-skills`
 - `humanizer`
-- `pixel-perfect`
 - `screenshot-driven-ui`
 - `imagegen-frontend`
 - `media-use`
-- `prototype`
 - `ask-sonner`
 
 These may be referenced by routers where appropriate without being moved.
@@ -168,7 +180,7 @@ A group is complete only when:
 - Do not rewrite specialist content just to make files look uniform.
 - Do not merge distinct specialist skills into one large instruction file.
 - Do not move standalone skills without a demonstrated routing benefit.
-- Do not change Frontend Craft or Motion Engineering as part of these migrations unless a concrete dependency or regression requires it.
+- Do not change unrelated composites as part of these migrations unless a concrete dependency or regression requires it. Frontend Craft's five-specialist expansion is tracked above; Motion Engineering receives only the canonical-path corrections required by that integration.
 
 ## First implementation target
 

@@ -5,7 +5,7 @@ description: Route frontend design and implementation tasks to the smallest rele
 
 # Frontend Craft — Composite Skill Index
 
-Use this file as a lightweight router. Do not preload the seven component skills. Classify the task, select the minimum relevant skill set, then read only those `SKILL.md` files and the references they explicitly require.
+Use this file as a lightweight router. Do not preload the twelve component skills. Classify the task, select the minimum relevant skill set, then read only those `SKILL.md` files and the references they explicitly require.
 
 ## Skill catalogue
 
@@ -18,6 +18,11 @@ Use this file as a lightweight router. Do not preload the seven component skills
 | `dark-mode-engineering` | Implementing, debugging or auditing dark mode, theme tokens, contrast and consistency | Dark-theme design and implementation |
 | `mobile-native` | Fixing or auditing mobile web-platform behavior such as touch, viewport, safe areas, scrolling or browser chrome | Phone-browser behavior and real-device verification |
 | `pick-ui-library` | The user asks for a UI-library recommendation or explicitly authorizes choosing/changing one | Evaluate and choose a UI library against project constraints |
+| `pixel-perfect` | The user explicitly requests pixel-perfect replication or exact reference matching, or invokes Pixel Perfect by name | Reproduce a supplied reference with a structured extraction/build/visual-diff pipeline; strict opt-in |
+| `emil-design-eng` | A component needs design-engineering critique, micro-interaction craft, or detailed UI polish | Component craft and interaction-detail guidance; Motion Engineering owns production motion implementation |
+| `break-ui` | The user explicitly asks to stress-test a component or try realistic worst-case data | Adversarial data/layout testing; report failures and proposed fixes before changing code |
+| `apple-design` | An interaction needs direct-manipulation, gesture, spatial-consistency, or Apple-style design principles | Interaction-design lens; Motion Engineering owns production motion implementation |
+| `prototype` | The user explicitly asks for distinct interactive alternatives and a live picker, or invokes Prototype by name | Isolated interactive variants; never silently starts during ordinary design work |
 
 ## Routing rules
 
@@ -29,8 +34,16 @@ Use this file as a lightweight router. Do not preload the seven component skills
 6. When dark mode itself is the deliverable (theme initialization, persistence, tokens, contrast or debugging), use `dark-mode-engineering` as primary. When dark mode is one part of a broader new-interface, landing-page or existing-interface redesign, keep that deliverable's skill primary and add `dark-mode-engineering` for theme-system work. Add `mobile-native` only when phone-browser behavior, safe areas or touch-specific theme behavior is in scope.
 7. `mobile-native` owns mobile web-platform behavior, not the whole visual design of a mobile interface. For a new mobile-first interface, use `frontend-design` as primary and add `mobile-native` for touch, viewport and browser behavior. For an existing interface redesign, use `visual-redesign` as primary and add `mobile-native` for those platform concerns. For a landing page, keep `landing-page-design` primary and add `mobile-native` only when the brief includes mobile-browser behavior beyond responsive composition.
 8. Prefer the project's existing stack. Do not invoke `pick-ui-library` or introduce a dependency merely because a specialist mentions a preferred library.
-9. Avoid loading all seven skills by default. Do not read unrelated references, examples or assets.
+9. Avoid loading all twelve skills by default. Do not read unrelated references, examples or assets.
 10. When multiple skills are selected, each owns only its stated domain. The primary task skill leads; supporting skills contribute only within their scope.
+
+## Strict opt-in specialists
+
+- **Pixel Perfect is strictly opt-in.** Load `pixel-perfect` only when the user explicitly asks for pixel-perfect replication, exact reference matching, or invokes Pixel Perfect by name. A supplied screenshot, mockup, Figma frame, or website URL alone is not an invocation. General inspiration, redesign, critique, or improvement requests stay on their ordinary Frontend Craft route. Never silently switch to strict replication.
+- **Prototype is strictly opt-in.** Load `prototype` only when explicitly invoked by name or when the user clearly asks for multiple genuinely distinct interactive variants with a picker. Do not infer a request to prototype from ordinary design or implementation work.
+- **Break UI is task-opt-in.** Load `break-ui` only for an explicit request to stress-test, break, or probe realistic worst-case UI data. It reports findings before fixing.
+- `emil-design-eng` supplies component-craft and micro-interaction guidance; it does not own production motion implementation.
+- `apple-design` supplies Apple-inspired interaction-design principles; use Motion Engineering for production motion implementation.
 
 ## Routing examples
 
@@ -38,6 +51,12 @@ Use these scenarios to resolve common overlaps; load only the listed specialists
 
 | Realistic request | Primary skill | Add only when |
 |---|---|---|
+| “Replicate this screenshot pixel-for-pixel” | `pixel-perfect` | Only because exact replication is explicitly requested |
+| “Here is a screenshot; redesign this page in our brand” | `visual-redesign` or `frontend-design` | Do **not** invoke `pixel-perfect` |
+| “Try realistic worst-case data against this component” | `break-ui` | Report breaks before making fixes |
+| “Build three genuinely different interactive variants with a picker” | `prototype` | Only on this explicit request |
+| “Polish this dropdown and its interaction details” | `emil-design-eng` | Motion implementation remains with Motion Engineering |
+| “Apply direct-manipulation interaction principles to this drag surface” | `apple-design` | Add a Motion Engineering implementer only if code changes are requested |
 | Build a new desktop dashboard | `frontend-design` | `pick-ui-library` for an explicitly requested chart/component library decision; `dark-mode-engineering` if theme implementation is also requested |
 | Build a new mobile-first web app | `frontend-design` | `mobile-native` for touch, viewport, safe-area or browser behavior |
 | Redesign an existing mobile dashboard without changing behavior | `visual-redesign` | `mobile-native` for platform-specific mobile fixes; `unslop` when anti-generic cleanup is an explicit goal |
@@ -82,6 +101,10 @@ Use one canonical owner for rules that recur across references:
 - `unslop` owns diagnosis and removal of generic visual patterns. It may refine copy or assets only within the user's authorization or to replace clearly meaningless placeholders; it does not authorize new features or factual claims.
 - `mobile-native` owns browser/platform behavior on phones: viewport units, touch, safe areas, scrolling and real-device verification.
 - `dark-mode-engineering` owns theme initialization, persistence, token parity and dark-mode accessibility. Reuse an existing provider or initializer rather than adding a second source of truth.
+- `pixel-perfect` is strict opt-in and never activates merely because a reference image or URL is present.
+- `prototype` is strict opt-in; do not silently create a variant picker.
+- `break-ui` is selected only for an explicit adversarial data/stress-test request.
+- `emil-design-eng` and `apple-design` are specialist lenses, not permission to override the user's brief or Motion Engineering's implementation ownership.
 - `pick-ui-library` is opt-in. Do not run it or change dependencies unless the user asks for a library decision or explicitly authorizes one.
 - Motion design, animation implementation and animation-library selection are outside this composite. Route web motion work to Motion Engineering and React Native animation implementation to Animation Engineering. Do not use `pick-ui-library` to choose an animation stack, and do not use a nonexistent `animate` skill name.
 
@@ -101,4 +124,4 @@ Ask a question only when a missing decision materially blocks a sound result. As
 
 ## Scope boundary
 
-This composite contains only these seven skills: `frontend-design`, `landing-page-design`, `visual-redesign`, `unslop`, `dark-mode-engineering`, `mobile-native`, and `pick-ui-library`. Other frontend-adjacent skills in the imported collection remain independent and are not implicitly part of this composite. Web and React Native motion specialists live outside this composite; route to them only when motion work is actually requested.
+This composite contains twelve specialists: `frontend-design`, `landing-page-design`, `visual-redesign`, `unslop`, `dark-mode-engineering`, `mobile-native`, `pick-ui-library`, `pixel-perfect`, `emil-design-eng`, `break-ui`, `apple-design`, and `prototype`. Keep their responsibilities separate and load only the selected specialist. Web and React Native motion specialists live outside this composite; route to them only when motion work is actually requested.
