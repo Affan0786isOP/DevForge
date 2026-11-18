@@ -177,11 +177,17 @@ def audit_entry(e, root, used, old, decode='scope'):
         if not attr_ok:
             problems.append('CC BY needs "attribution" (a ready-to-paste credit line), "author" and "page_url"')
         else:
-            at = e['attribution']
-            if str(e['author']).split(' (')[0].lower() not in at.lower():
-                warnings.append('the attribution line does not name the author')
-            if not re.search(r'cc[ -]?by|attribution|creativecommons\.org', at, re.I):
-                warnings.append('the attribution line does not name the licence (credits.py adds the licence link)')
+            at = str(e['attribution'])
+            required_credit_fields = {
+                'title': e.get('title'),
+                'creator': str(e.get('author') or '').split(' (')[0],
+                'source item URL': e.get('page_url'),
+                'licence name': lic.get('name'),
+                'licence URL': lic.get('url'),
+            }
+            for field, value in required_credit_fields.items():
+                if value and str(value).casefold() not in at.casefold():
+                    problems.append(f'CC BY attribution is missing the {field}; credits.py will complete it in the final output')
     warnings += url_checks(e)
     fc = {'path': f, 'exists': os.path.isfile(path)}
     if not fc['exists']:
