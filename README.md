@@ -8,6 +8,7 @@ DevForge uses progressive loading. Composite skills are lightweight indexes and 
 
 ## Composite skills
 
+- [Engineering Quality](.agent/skills/engineering-quality/SKILL.md) — routes bug hunting, code review, dead-code analysis, over-engineering assessment, and security auditing to five independently invocable specialists; security audit retains its dedicated safety workflow.
 - [Subagent Systems](.agent/skills/subagent-systems/SKILL.md) — coordinates delegation, task decomposition, agent topology, handoffs, failure recovery, and independent verification. It routes to nested Subagent-Driven Development and Parallel Dispatch specialists.
 
 - [Autonomous Development](.agent/skills/autonomous-development/SKILL.md) — coordinates the software-development lifecycle through focused specialists for design, planning, TDD, verification, and branch completion. Runs Precontext on every activation; uses Doc Audit Sync only when required project documentation is unavailable.
