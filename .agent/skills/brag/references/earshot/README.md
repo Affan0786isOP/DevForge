@@ -35,7 +35,12 @@ when the user requests `--real-sfx` or `--real-soundtrack`.
 
 Prerequisites: Git, [uv](https://docs.astral.sh/uv/), Python 3.12, FFmpeg
 (`ffmpeg` and `ffprobe` on PATH); Node.js is required for the final mux
-script. Earshot declares Python >=3.10 and core dependencies including NumPy,
+script. For a soundtrack whose music is tempo-stretched, the FFmpeg build must
+also expose the `rubberband` audio filter (FFmpeg must be built with
+`--enable-librubberband`). Check with `ffmpeg -hide_banner -filters` and look
+for `rubberband`; when it is unavailable, do not attempt tempo stretching—set
+the design's music `stretch` to `none` or select a compatible FFmpeg build.
+Earshot declares Python >=3.10 and core dependencies including NumPy,
 SciPy, soundfile, soxr, librosa, pyloudnorm, scikit-learn, Pillow, Matplotlib,
 CPU PyTorch and Transformers. This is a substantial optional install, not a
 dependency of DevForge itself.
