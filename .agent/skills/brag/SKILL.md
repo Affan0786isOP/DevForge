@@ -40,10 +40,16 @@ Use `brag-output/` unless it already exists or the user requests a fresh run; th
 
 Read [references/step-1-inspect.md](references/step-1-inspect.md).
 
-Choose the evidence path:
-- **Current project:** inspect source using the focused scan in Step 1.
-- **Live product URL / requested capture:** use HyperFrames `capture` or the screenshot-driven UI workflow as appropriate. Verify capture succeeded; partial/blocked captures are not valid evidence.
-- **User-provided screenshots/recordings:** inspect those directly; do not recapture unless asked.
+### Evidence-source routing (choose before inspection)
+
+Choose the route from what the user actually supplied. Do not treat a URL as permission to inspect a local repository, or a repository as a request to browse a deployed site.
+
+- **Current project / repository / local source supplied:** use source inspection only. Follow [references/step-1-inspect.md](references/step-1-inspect.md) to inspect the entry page, styles/tokens, README, package metadata and only relevant routes/components. Do not launch a browser capture unless the user also asks to show the running product or supplies a live URL.
+- **Live website or product URL supplied, or the user explicitly asks to capture the live product:** use the browser-capture route, not source-tree inspection. Read the repository's [screenshot-driven-ui skill](../screenshot-driven-ui/SKILL.md) for its real-browser capture and visual-inspection principles. Capture the actual rendered site with Playwright; use its standard viewport matrix (1440×900, 1366×768, 1280×720, 390×844 and 375×667) when responsive coverage is relevant, and capture important interactive states when they materially show the product. Inspect the resulting screenshots directly before choosing video moments. For an editable HyperFrames video project from the URL, also use `npx hyperframes capture <url> --json` (read `references/hyperframes/hyperframes-cli/references/init-and-scaffold.md` first). Require the current invocation's JSON `ok: true`, no `BLOCKED.md`, and usable artifacts. A non-zero exit, `ok: false`, or `BLOCKED.md` is a hard stop; never build a video from partial/blocked output. Retry only into a fresh output directory.
+- **Both repository and live URL supplied:** use source inspection for product behavior/claims and live capture for rendered appearance. Keep the evidence distinct and reconcile discrepancies; do not infer live appearance from source or source behavior from screenshots.
+- **User-provided screenshots/recordings only:** inspect those assets directly; do not recapture unless asked.
+
+The screenshot-driven UI skill is a capture/inspection reference here, not a request to modify the website. Do not run its code/build loop unless the user also asked for UI changes. HyperFrames `capture` creates the editable video-project input; Playwright screenshots provide independently inspectable visual evidence. They serve related but different purposes.
 
 Extract only what is needed to answer the nine planning-rubric questions. Gate: all nine are answerable.
 
