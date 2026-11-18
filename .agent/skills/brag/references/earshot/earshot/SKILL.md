@@ -14,8 +14,9 @@ handful of calls, use MCP or a short script (`from earshot import api; api.find(
 
 ## Setup (once)
 ```
-pip install -e "/path/to/earshot[mcp,llm]"   # or the repo venv: /path/to/earshot/.venv/bin/python -m earshot ...
-earshot doctor                           # packages, ffmpeg, models (pinned revision, cache state); --load times them
+Use the Brag integration setup in the parent `README.md` to install the pinned runtime with `uv sync` (CLI only; no optional extras). If you configure Earshot as an MCP server, add only the `[mcp]` extra. Do not install the `[llm]` extra for Brag: it enables an audio-upload path and is outside this workflow.
+
+`{{PY}} -m earshot doctor`                           # packages, ffmpeg, models (pinned revision, cache state); --load times them
 ```
 Two ways in, same functions:
 - **CLI**: `earshot <command> ... [--json] [--out result.json]`. Text output starts with a plain summary; times are
