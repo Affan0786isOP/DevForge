@@ -28,7 +28,7 @@
 - `.agent/skills/fleet-auditor/SKILL.md`
 - `.agent/skills/frontend-craft/frontend-design/SKILL.md`
 - `.agent/skills/gravitas/SKILL.md`
-- `.agent/skills/humanizer/SKILL.md`
+- `.agent/skills/humanization/legacy-humanizer/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-animation/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-audio/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-cli/SKILL.md`
@@ -126,6 +126,13 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 - All 21 SEO specialist skills and their complete supporting files are nested under `.agent/skills/seo/<specialist-name>/`.
 - Specialist skill names and their internal reference/asset paths are preserved; the master routes to them through the routing matrix.
 - Load only the selected specialist and its required references.
+
+
+## Humanization legacy package integration
+
+- Moved the complete legacy Humanizer package, including plugin metadata, upstream files, references, scripts, tests, and licence, to `.agent/skills/humanization/legacy-humanizer/`.
+- The package is nested compatibility/reference material, not a second default rewrite engine. Blader remains the sole rewriting engine.
+- Updated the composite contract, catalogue test, CI validation paths, source register, and third-party notice to the nested location.
 
 
 ## Brag composite skill and audio integration

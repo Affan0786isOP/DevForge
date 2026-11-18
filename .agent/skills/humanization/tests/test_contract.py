@@ -30,7 +30,7 @@ class HumanizationContractTests(unittest.TestCase):
         self.assertIn("revalidate once", router.lower())
 
     def test_all_four_catalogue_counts_are_pinned(self):
-        legacy = (ROOT.parent / "humanizer/references/patterns.md").read_text(encoding="utf-8")
+        legacy = (ROOT / "legacy-humanizer/references/patterns.md").read_text(encoding="utf-8")
         blader = (ROOT / "blader-rewrite/UPSTREAM-SKILL.md").read_text(encoding="utf-8")
         shir = (ROOT / "shir-validation/references/patterns.md").read_text(encoding="utf-8")
         sloptrim = (ROOT / "sloptrim-validation/references/patterns.md").read_text(encoding="utf-8")
