@@ -21,9 +21,9 @@
 - `.agent/skills/brag/references/hyperframes/hyperframes/SKILL.md`
 - `.agent/skills/autonomous-development/brainstorming/SKILL.md`
 - `.agent/skills/brandkit-gen/SKILL.md`
-- `.agent/skills/bug-hunt/SKILL.md`
-- `.agent/skills/code-review-workflow/SKILL.md`
-- `.agent/skills/dead-code-cleanup/SKILL.md`
+- `.agent/skills/engineering-quality/bug-hunt/SKILL.md`
+- `.agent/skills/engineering-quality/code-review-workflow/SKILL.md`
+- `.agent/skills/engineering-quality/dead-code-cleanup/SKILL.md`
 - `.agent/skills/diagnosing-superpowers/SKILL.md`
 - `.agent/skills/subagent-systems/dispatching-parallel-agents/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
@@ -60,12 +60,12 @@
 - `.agent/skills/motion-engineering/remove-animations/SKILL.md`
 - `.agent/skills/motion-engineering/review-animations/SKILL.md`
 - `.agent/skills/motion-engineering/scroll-animations/SKILL.md`
-- `.agent/skills/over-engineering-review/SKILL.md`
+- `.agent/skills/engineering-quality/over-engineering-review/SKILL.md`
 - `.agent/skills/autonomous-development/precontext/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
 - `.agent/skills/resume-checkpoint/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
-- `.agent/skills/security-audit/SKILL.md`
+- `.agent/skills/engineering-quality/security-audit/SKILL.md`
 - `.agent/skills/seo/SKILL.md`
 - `.agent/skills/seo/seo-agentic/SKILL.md`
 - `.agent/skills/seo/seo-audit/SKILL.md`
@@ -177,6 +177,17 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 - The Brag sound-effect audio library remains intentionally outside this reference migration: 260 `.ogg`/`.wav` files under `assets/sfx/` have not been copied. The SFX analysis metadata is present.
 - The HyperFrames skill documents are references owned by Brag, not standalone skill entrypoints. Brag's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
 
+
+## Engineering Quality composite
+
+- Added `.agent/skills/engineering-quality/SKILL.md` as the focused router for bug hunting, code review, dead-code cleanup, over-engineering review, and security auditing.
+- Nested all five specialist entrypoints beneath `.agent/skills/engineering-quality/`, preserving their specialist names and frontmatter so direct invocation remains available. Bug Hunt remains explicitly user-invoked.
+- Restored supporting files that were referenced by the DevForge entrypoints but absent from its current tree, using the matching files in `Affan0786isOP/PULSE-2.1` as a recovery mirror. This is a recovery source, not a claim of original authorship; original upstream provenance remains recorded in `SOURCES.md`.
+- Restored Bug Hunt's systematic-debugging reference and Hunter, Skeptic, and Referee prompts; restored Code Review Workflow's requesting, reviewer-role, and receiving references.
+- Restored Security Audit's reconnaissance, hunting, attack-class, validation/reporting, architecture-lane, authorization-verification, false-positive, and web-defense materials; its ten domain companion guides; JSON report schema; and both validation scripts.
+- Repaired the malformed relative `references/` paths in the Security Audit entrypoint while preserving its audit rules, strict sandbox requirements, write isolation, authorization boundaries, and six-phase procedure.
+- Kept Dead Code Cleanup's Repowise integration dependency explicit. Deletion remains gated by `safe_to_delete: true`, dependent-risk checks, and user confirmation.
+- Subagent Systems remains the shared delegation/orchestration owner. Autonomous Development remains the lifecycle owner. No generic orchestration or lifecycle instructions were copied into Engineering Quality.
 
 ## Autonomous Development composite
 
