@@ -49,7 +49,7 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | `brag` audio integration | Optional Earshot `v0.4.1` reference/runtime integration and Openverse discovery adapter; not a default Brag dependency. |
 | `humanization` | DevForge composite router combining Blader rewriting, Shir validation, and Sloptrim diagnostics. |
 | `token-optimizer` family | Five corresponding upstream skills identified in `alexgreensh/token-optimizer`; top-level and nested copies should be reconciled during a later deduplication/provenance pass. |
-| `brainstorming`, `diagnosing-superpowers`, `subagent-driven-development`, `verification-before-completion`, `writing-plans` | Adapted from the corresponding `obra/superpowers` skills. |
+| `autonomous-development/brainstorming`, `autonomous-development/verification-before-completion`, `autonomous-development/writing-plans` | Adapted from corresponding `obra/superpowers` skills; canonical paths are nested under `.agent/skills/autonomous-development/`. |
 | `code-review-workflow` | Composite adaptation of `obra/superpowers` requesting-code-review and receiving-code-review workflows. |
 | `bug-hunt` | Adapted from `b-open-io/prompts`' Hunter / Skeptic / Referee skill and `/bug-hunt` command. |
 | `dead-code-cleanup` | Adapted from `repowise-dev/repowise`; runtime instructions were changed for DevForge. |
@@ -57,10 +57,12 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | `security-audit` | Composite adaptation drawing on `ItsRealAJ/Never-Get-Hacked-Skill` and `TracecatHQ/tracecat`. |
 | `media-use` | Exact file match with `coco-research/coco`'s HyperFrames `media-use` skill. |
 | `writing-skills` | Condensed adaptation corresponding to `derHaken/SuperAntigravity`'s writing-skills guide. |
-| Superpowers development workflow | Five exact skill-file matches confirmed. Other similarly named workflow skills are recorded individually above as adaptations where matched. |
+| Superpowers development workflow | Five exact skill-file matches confirmed. Other similarly named workflow skills are recorded individually above as adaptations where matched. Six lifecycle specialists now live under `.agent/skills/autonomous-development/`; `writing-good-tests.md` is restored from the pinned upstream tree. |
 | `humanization/legacy-humanizer` (legacy package) | Retained `blader/humanizer` v4.1.0 package snapshot, with explicit upstream metadata. Current `SKILL.md` is a legacy entrypoint; use the Humanization composite for current rewriting. |
 
 ## DevForge composite routers
+
+- `.agent/skills/autonomous-development/SKILL.md` — lifecycle router authored for DevForge; its six nested specialists retain their individual upstream relationships.
 
 These are local routing/orchestration entrypoints assembled around specialist skills in the repository. Their component skill origins are recorded separately above; no single external upstream is asserted for the router file itself.
 
@@ -87,6 +89,8 @@ The following two current, non-router skill definitions still have no confirmed 
 ### Candidate checked but not confirmed
 
 - [oakoss/agent-skills — scroll-animations.md](https://github.com/oakoss/agent-skills/blob/main/skills/motion/references/scroll-animations.md) was compared with `.agent/skills/scroll-animations/SKILL.md`. Both discuss scroll-triggered and scroll-linked motion, but the DevForge skill has no long exact matching lines, only 42% unique-token containment of the candidate source, and a different implementation focus (CSS scroll timelines, Intersection Observer, accessibility, and motion-policy integration). This is insufficient evidence to attribute DevForge's skill to this file. It may be a related technical reference, not a confirmed origin.
+
+The two supporting references `autonomous-development/brainstorming/references/process-flow.md` and `autonomous-development/verification-before-completion/references/change-review.md` are DevForge-authored local guidance, not upstream imports.
 
 ## What counts as a source
 

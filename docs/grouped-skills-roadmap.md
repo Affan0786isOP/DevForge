@@ -3,7 +3,7 @@
 **Status:** Active roadmap — updated 2026-11-18  
 **Repository:** `Affan0786isOP/DevForge`  
 **Baseline:** `main` at `83e859cb80f10e152bde38250354d3e963e8ab81`  
-**Branch state:** Only `main` is currently listed; no active feature branches.  
+**Branch state:** `main` plus active feature branch `feat/autonomous-development-composite`.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -24,31 +24,34 @@ Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimizat
 
 ## Prioritized remaining work
 
-### 1. Subagent Systems composite — P0 / next
+### 1. Autonomous Development composite — P0 / implementation in progress
 
-**Intent:** Create a focused composite for subagent design, orchestration, delegation, and coordination. This is a distinct concern from general autonomous-development workflows.
+**Intent:** Establish the lifecycle coordinator for request understanding, design, planning, implementation, verification, and safe branch completion. It owns lifecycle routing, not subagent orchestration.
+
+**Implementation branch:** `feat/autonomous-development-composite`
+
+**Migration decisions:**
+- Six lifecycle specialists are nested beneath `.agent/skills/autonomous-development/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch.
+- Their original content and metadata are preserved; specialist entrypoints remain independently invocable.
+- The upstream TDD reference is restored from the pinned Superpowers source. Two missing DevForge-specific references are supplied locally and attributed as local guidance.
+- `subagent-driven-development` and `dispatching-parallel-agents` remain outside this composite for Subagent Systems.
+- README, import manifest, and source register are updated with the migration.
+
+**Remaining before completion:** Validate the full diff and reference paths, run applicable repository checks, inspect CI, and open a reviewable PR. Do not mark complete until merged into `main`.
+
+### 2. Subagent Systems composite — P0 / next after Autonomous Development
+
+**Intent:** Create a focused composite for subagent design, orchestration, delegation, and coordination. This is distinct from the general autonomous-development lifecycle.
 
 **Next actions:**
 1. Audit the current repository for subagent-related skills, nested references, prompts, templates, scripts, and agent definitions.
 2. Identify which capabilities genuinely belong together and which should remain independent.
-3. Map overlaps with existing composites—especially Motion Engineering, Frontend Craft, Brag, Humanization, and any Superpowers-derived workflows—without duplicating their specialist instructions.
+3. Map overlaps with existing composites—especially Motion Engineering, Frontend Craft, Brag, Humanization, and Superpowers-derived workflows—without duplicating specialist instructions.
 4. Propose the target tree, router responsibilities, and routing matrix before moving anything.
 5. Implement on a dedicated branch, preserving file content, metadata, provenance, direct invocation where useful, and all support paths.
 6. Validate routing, negative cases, authorization boundaries, links, and before/after inventories; update README and import manifest.
 
 **Guardrail:** Do not make this a generic router that intercepts every task involving an agent. Route only explicit subagent architecture/orchestration work and clear delegation needs.
-
-### 2. Autonomous Development workflow — P0 / reassess before implementation
-
-The earlier Autonomous Development proposal is not currently present as a completed composite on `main`. PR #6 was closed without merging, and its branch is not listed among current branches. Do not assume its proposed migration map remains valid.
-
-**Next actions:**
-1. Re-audit the current `main` tree; the earlier candidate list and file paths may have changed.
-2. Separate development lifecycle workflows (brainstorming, planning, implementation, testing, verification, branch completion) from the new Subagent Systems composite.
-3. Reconcile shared dependencies and canonical ownership before proposing any moves.
-4. Produce a fresh plan and routing matrix for approval before implementation.
-
-**Important:** Do not resurrect PR #6's file moves or remove standalone entrypoints based solely on that historical proposal.
 
 ### 3. Engineering Quality composite — P1
 
@@ -115,4 +118,4 @@ For each proposed composite, independently:
 
 ## Immediate next step
 
-Begin the **Subagent Systems composite audit** against the current `main` tree. Return the inventory, overlap analysis, proposed target tree, and routing matrix before changing repository files.
+Complete review and validation of **Autonomous Development** on `feat/autonomous-development-composite`, then merge only after required checks and approval. Begin the **Subagent Systems** audit after Autonomous Development is integrated into `main`.

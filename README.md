@@ -8,6 +8,8 @@ DevForge uses progressive loading. Composite skills are lightweight indexes and 
 
 ## Composite skills
 
+- [Autonomous Development](.agent/skills/autonomous-development/SKILL.md) — coordinates the software-development lifecycle through focused specialists for design, planning, TDD, verification, and branch completion.
+
 - [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — contains seven nested specialist skills and routes frontend work to the smallest relevant set.
 - [Motion Engineering](.agent/skills/motion-engineering/SKILL.md) — contains nine nested specialist skills, with Awwwards Motion retained as an optional creative extension.
 - [Humanization](.agent/skills/humanization/SKILL.md) — Blader rewrites, Shir independently validates, Sloptrim provides local diagnostics, and the legacy Humanizer package is retained as a nested compatibility reference.
