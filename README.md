@@ -13,6 +13,12 @@ DevForge uses progressive loading. Composite skills are lightweight indexes and 
 - [Humanization](.agent/skills/humanization/SKILL.md) — Blader rewrites, Shir independently validates, and Sloptrim provides local diagnostics.
 - [Search Visibility](.agent/skills/seo/SKILL.md) — the /seo master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
 
+## Sources, imports, and licenses
+
+- [Sources and upstream acknowledgements](SOURCES.md) — central register of upstream Git repositories, external skills, references, and how DevForge uses them.
+- [Import manifest](IMPORT_MANIFEST.md) — exact imported skill entrypoint paths and documented migration coverage.
+- [Third-party notices](docs/third-party-notices.md) — license and copyright notices for identified third-party materials.
+
 ## Imported from PULSE-2.1
 
 The initial migration includes all 89 skill entrypoint files from PULSE-2.1/main (84 unique definitions, preserving duplicate paths), and the complete supporting files for the seven Frontend Craft component skills and ten Motion Engineering component skills, plus the optional Awwwards Motion extension. See [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md) for exact paths and migration coverage.
