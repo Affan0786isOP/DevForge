@@ -75,7 +75,7 @@ These are local routing/orchestration entrypoints assembled around specialist sk
 
 The following skills were identified by the project owner as original work and are not treated as imports:
 
-- `.agent/skills/precontext/SKILL.md`
+- `.agent/skills/autonomous-development/precontext/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 
