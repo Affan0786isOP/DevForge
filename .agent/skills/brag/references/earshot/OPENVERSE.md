@@ -9,12 +9,12 @@ apply. Do not scrape Openverse or crawl its catalogue. See the
 
 ## Search
 
-Query the audio endpoint and limit the first pass to CC0 and CC BY candidates:
+Query the audio endpoint and limit the first pass to CC0, Public Domain Mark, and CC BY candidates:
 
 ```bash
 curl --get 'https://api.openverse.org/v1/audio/' \
   --data-urlencode 'q=close recorded mechanical keyboard click' \
-  --data-urlencode 'license=cc0,by' \
+  --data-urlencode 'license=cc0,pdm,by' \
   --data-urlencode 'page_size=20'
 ```
 
@@ -27,12 +27,14 @@ prerequisite to Brag.
 
 ## Verify every candidate at its source
 
-For a candidate, retain the API's `identifier`, `title`, `creator`,
+For a candidate, retain the API result's `id` (the Openverse UUID), `title`, `creator`,
 `creator_url`, `foreign_landing_url`, `url`, `license`,
 `license_version`, `license_url`, `attribution`, `provider`,
 `source`, `duration`, `bit_rate`, `sample_rate` and `filesize` where
-available. Fetch the audio detail endpoint
-`/v1/audio/{identifier}/` when the search result omits required metadata.
+available. The search/detail response exposes the UUID as `id`; pass that value
+as `{identifier}` in the detail endpoint path `/v1/audio/{identifier}/` when
+a search result omits required metadata. Do not expect a literal `identifier`
+property in the search-result JSON.
 
 Then open `foreign_landing_url` (the original provider item page) and inspect
 the actual item-level licence, uploader/creator, description, credit requests
@@ -69,17 +71,32 @@ bypass logins, anti-bot controls, paywalls or provider restrictions. If a
 provider requires a manual download, give the user the item-page link and ask
 them to place the file in the output asset folder.
 
-Map the verified data into the real-sound manifest:
+Map the verified data into the Earshot real-sound manifest (one entry in a
+category JSON file under `audio/assets/manifests/`):
 
+- `id`: a stable unique ID derived from the Openverse result `id`, e.g. `ov-<uuid>`
 - `title`: item title
 - `author`: verified creator/uploader
+- `creator_url`: preserve the API's creator URL as supplemental manifest metadata when present
 - `source`: `openverse` plus the underlying provider
 - `page_url`: original provider item page (`foreign_landing_url`)
 - `download_url`: verified API media URL or provider download URL
-- `license`: full verified licence name and version (for example, `CC BY 4.0`)
+- `license`: full verified licence name and version (for example, map API `license=by` plus `license_version=4.0` to `CC BY 4.0`; map `cc0` to `CC0 1.0`, and `pdm` to `Public Domain Mark 1.0`)
 - `license_url`: canonical licence URL
 - `attribution`: the required, ready-to-paste CC BY credit; null for CC0/public domain
 - `file`: local output-relative audio file path
+- `analysis`: Earshot analysis of the downloaded local file; `analysis.duration` is in seconds. Openverse's API `duration` is in milliseconds, so do not copy it directly into this field. Retain the API value separately as `openverse_duration_ms` only when useful.
+
+The source-page reading record (`licence_seen`, `licence_confirmed`, and
+`agent_notes`) belongs in the separate `audio/assets/manifests/audit.json`
+file, not in the category source manifest. The source manifest holds item
+metadata; `audit.json` holds what was actually checked during this run.
+
+For CC BY, make `attribution` a complete credit line that includes the title,
+creator, original item-page URL, exact licence name and licence URL. Preserve
+any additional wording the creator requires. `credits.py` can append missing
+URLs, but it does not reliably add a missing title or licence name to a
+creator-supplied line; verify the generated text against these requirements.
 
 Do not place downloaded third-party audio in the DevForge source tree or
 commit it. Keep it in the Brag run's output directory, retain the manifest and
