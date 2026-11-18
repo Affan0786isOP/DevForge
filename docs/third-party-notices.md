@@ -33,3 +33,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+## Brag — Earshot
+
+Brag vendors agent-facing guidance, documentation, templates, and scripts from [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot), pinned to release `v0.4.1` (commit `4ac3d2ac2b151e1c23376f9ce7f3047a17050013`). The upstream project is licensed under the MIT License; the complete upstream notice is retained at `.agent/skills/brag/references/earshot/LICENSE`. The vendored runtime is not bundled as a DevForge dependency and is installed separately only when a user explicitly requests real-recording audio.
