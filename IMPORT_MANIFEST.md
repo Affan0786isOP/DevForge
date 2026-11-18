@@ -6,7 +6,7 @@ Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), b
 
 - Imported `89` `SKILL.md` entrypoint files.
 - These represent `84` unique skill definitions by Git blob identity.
-- Duplicate paths were retained exactly as they exist in PULSE: 5 duplicate groups.
+- Five duplicate path groups were retained to preserve the existing directory layout.
 
 - `.agent/skills/animation-engineering/SKILL.md`
 - `.agent/skills/animation-performance/SKILL.md`
@@ -117,7 +117,7 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 
 - Added `.agent/skills/motion-engineering/SKILL.md` as a lightweight index/router for the following ten specialists: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `apple-design`, `emil-design-eng`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`.
 - Imported all supporting reference/configuration files from those ten skill directories.
-- Replaced the placeholder `.agent/skills/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The PULSE source remains unchanged.
+- Replaced the placeholder `.agent/skills/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The original upstream copy remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
 - Motion tasks should load only the selected specialist skill and its required references.
 
