@@ -2,8 +2,8 @@
 
 **Status:** Active roadmap — updated 2026-11-18  
 **Repository:** `Affan0786isOP/DevForge`  
-**Baseline:** `main` at `46493ed2dd4bba3cdc708075c34e6d44d9821258`  
-**Branch state:** `main` plus active feature branch `feat/subagent-systems-composite`.  
+**Baseline:** `main` at `df84a17ecbbaee289209936de595e572983f7766`  
+**Branch state:** `main` only; no active feature branches.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -19,54 +19,44 @@ DevForge uses progressive-loading composite skills: a concise entrypoint routes 
 | Humanization | Complete | Blader is the rewrite engine; Shir independently validates; Sloptrim provides diagnostics; the full legacy Humanizer package is nested as a compatibility reference. Integrated by PR #11. |
 | Brag | Complete | Single video-workflow entrypoint; HyperFrames specialists are embedded as progressive reference modules. Earshot remains optional. Capture routing, token optimization, and final video QA are incorporated. |
 | Search Visibility (/seo) | Complete | Lifecycle coordinator and 21 nested specialist entrypoints, with supporting references and validation. |
+| Autonomous Development | Complete | Lifecycle coordinator with six nested lifecycle specialists. Precontext is mandatory on every activation; Doc Audit Sync is conditional when required documentation is unavailable or missing. Integrated by PR #13. |
+| Subagent Systems | Complete | Delegation and orchestration router. Subagent-Driven Development and Parallel Dispatch are nested; shared delegation, topology, handoff, and coordination references plus prompt templates are included. Integrated by PR #14. |
 
-Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (Frontend Craft expansion), and PR #13 (Autonomous Development).
+Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (Frontend Craft expansion), PR #13 (Autonomous Development), and PR #14 (Subagent Systems).
 
 ## Prioritized remaining work
 
-### 1. Autonomous Development composite — Complete
+### 1. Engineering Quality composite — P1 / next
 
-**Intent:** Establish the lifecycle coordinator for request understanding, design, planning, implementation, verification, and safe branch completion. It owns lifecycle routing, not subagent orchestration.
+**Intent:** Determine whether a focused quality-engineering router improves discovery across existing review, debugging, cleanup, and security-audit capabilities. Do not assume every candidate belongs in one composite.
 
-**Migration decisions:**
-- Six lifecycle specialists are nested beneath `.agent/skills/autonomous-development/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch. Precontext is also nested and mandatory on every activation; Doc Audit Sync is invoked only when required documentation is missing or inaccessible.
-- Their original content and metadata are preserved; specialist entrypoints remain independently invocable.
-- The upstream TDD reference is restored from the pinned Superpowers source. Two missing DevForge-specific references are supplied locally and attributed as local guidance.
-- `subagent-driven-development` and `dispatching-parallel-agents` remain outside this composite for Subagent Systems.
-- README, import manifest, and source register are updated with the migration.
+**Existing candidates confirmed in the current tree:**
+- `.agent/skills/bug-hunt/`
+- `.agent/skills/code-review-workflow/`
+- `.agent/skills/dead-code-cleanup/`
+- `.agent/skills/over-engineering-review/`
+- `.agent/skills/security-audit/`
 
-**Completed:** Merged as PR #13 at commit `46493ed2dd4bba3cdc708075c34e6d44d9821258`. Precontext is mandatory on every activation; Doc Audit Sync is conditional.
+**Audit sequence:**
+1. Read each candidate entrypoint and recursively inspect its references, scripts, templates, examples, and external dependencies.
+2. Map each skill's trigger, authority, inputs, outputs, verification requirements, and overlap with the others.
+3. Decide whether Security Audit should remain a separately invoked specialist or route through a shared quality entrypoint; preserve its security-specific boundaries.
+4. Keep review-only diagnosis distinct from permission to implement changes. A reviewer must not silently become the implementer.
+5. Identify any shared verification or reporting guidance worth centralizing without duplicating specialist content.
+6. Search for relevant upstream improvements only after the local inventory; record source provenance and license constraints.
+7. Present the proposed router, exact target tree, migration scope, and routing/negative examples for approval before implementation.
 
-### 2. Subagent Systems composite — P0 / implementation in progress
+**Out of scope unless the audit establishes a concrete need:** `doc-audit-sync` (owned as a conditional documentation fallback by Autonomous Development), `fleet-auditor` (candidate for Agent Efficiency), and broad repository cleanup.
 
-**Implementation branch:** `feat/subagent-systems-composite`
+**Completion rule:** Mark complete only after implementation, validation, documentation updates, and merge to `main`.
 
-**Intent:** Create a focused composite for subagent design, orchestration, delegation, and coordination. This is distinct from the general autonomous-development lifecycle.
+### 2. Agent Efficiency composite — P2
 
-**Implemented in this branch:**
-- Audited the existing subagent specialists, missing references, upstream dependencies, and domain-specific orchestration overlap.
-- Added a compact root router with explicit activation boundaries and specialist routing.
-- Moved both existing specialists beneath the composite; Parallel Dispatch is preserved byte-for-byte and SDD's missing references are repaired.
-- Added shared delegation, topology, handoff, and coordination references plus three prompt templates.
-- Updated README, source register, import manifest, third-party notices, and this roadmap.
+**Candidate capabilities confirmed in or associated with the current tree:** token optimization/coaching/dashboarding (`token-optimizer`, `token-coach`, `token-dashboard`), fleet auditing (`fleet-auditor`), context/project intelligence (`project-intelligence`), and resume/checkpoint workflows (`resume-checkpoint`).
 
-**Remaining:** Validate branch diff, path/link integrity, source attribution, and CI; then open a reviewable PR. Mark complete only after merge to `main`.
+Audit ownership and existing nested relationships first. In particular, do not absorb Precontext or Doc Audit Sync from Autonomous Development, and do not duplicate lifecycle behavior already owned by Autonomous Development or delegation behavior owned by Subagent Systems. Proceed only if a router materially improves discovery.
 
-**Guardrail:** Do not make this a generic router that intercepts every task involving an agent. Route only explicit subagent architecture/orchestration work and clear delegation needs.
-
-### 3. Engineering Quality composite — P1
-
-**Candidate capabilities to audit:** bug hunting, code review, dead-code cleanup, over-engineering review, security auditing, and documentation synchronization.
-
-First inspect the live tree and identify any already-nested or shared specialists. Keep review/audit-only permissions distinct from implementation authority. Proceed only if a router materially improves discovery and routing.
-
-### 4. Agent Efficiency composite — P2
-
-**Candidate capabilities to audit:** token optimization/coaching/dashboarding, fleet auditing, context preparation, project intelligence, and resume/checkpoint workflows.
-
-This group has a high risk of overlapping with repository-wide context and continuity conventions. Audit current ownership and existing nested relationships first. Do not flatten, duplicate, or move a skill simply to make the family look uniform.
-
-### 5. Repository-wide dependency completeness audit — final phase
+### 3. Repository-wide dependency completeness audit — final phase
 
 Defer until the planned composites and migrations above are complete.
 
@@ -119,4 +109,4 @@ For each proposed composite, independently:
 
 ## Immediate next step
 
-Complete validation and merge of **Subagent Systems** on `feat/subagent-systems-composite`; only then proceed to Engineering Quality.
+Begin the **Engineering Quality audit**. First inspect the five confirmed candidates (`bug-hunt`, `code-review-workflow`, `dead-code-cleanup`, `over-engineering-review`, and `security-audit`) in full, including their dependencies. Then present the proposed routing matrix and target tree for approval; do not implement or move files until that plan is reviewed.
