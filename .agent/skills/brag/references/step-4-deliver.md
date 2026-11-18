@@ -67,6 +67,79 @@ frame. Keep `CREDITS.md` and `out/CREDITS_description.txt` in the output
 directory for the user's publication workflow. Never claim licence-clean
 delivery while any used asset is unconfirmed or blocked.
 
+## Real SFX publication audit (only `--real-sfx`)
+
+Hyperframes places the chosen real recordings, but the licence and credit gate
+is still required. Keep every downloaded source file and its manifest entry
+under `audio/assets/`; the composition may use copies under
+`composition/assets/sfx/`. Create `out/qa/mix_report.json` with a
+`files_used` array containing only the original `audio/assets/...` paths
+whose copies were actually used by the composition. Do not list candidates
+that were auditioned but not used:
+
+```json
+{
+  "files_used": [
+    "audio/assets/ui/fs-1234_trackpad-click.ogg",
+    "audio/assets/impacts/mk-5678_soft-impact.wav"
+  ]
+}
+```
+
+Replace the example paths with the real manifest `file` paths. Then run from
+`<output-dir>/` using the Earshot interpreter configured in
+`references/earshot/README.md`:
+
+```bash
+{{PY}} -I <skill-dir>/references/earshot/real-sound/scripts/audit.py \
+  --root . \
+  --report out/qa/mix_report.json \
+  --manifests audio/assets/manifests \
+  --out audio/assets/manifests/audit.json
+
+{{PY}} -I <skill-dir>/references/earshot/real-sound/scripts/credits.py \
+  --root . \
+  --report out/qa/mix_report.json \
+  --manifests audio/assets/manifests \
+  --audit audio/assets/manifests/audit.json \
+  --out CREDITS.md \
+  --desc out/CREDITS_description.txt
+```
+
+Both commands must exit 0. The licence auditor must have read and recorded
+the original item-page licence for every used file; do not set
+`licence_confirmed` for pages that were not personally checked in this run.
+Keep `CREDITS.md`, `out/CREDITS_description.txt`, the per-category
+manifests and `audit.json` with the delivered output. Never publish while a
+used asset is blocked, missing or unconfirmed.
+
+## Real soundtrack finalization (only `--real-soundtrack`)
+
+Before selecting the poster frame, complete the Earshot gates from
+`references/earshot/real-sound/SKILL.md`: the used-asset licence audit must
+exit 0, credits must be generated from the confirmed audit, and the final mix
+must pass the module's QA/master gates. The upstream workflow writes its
+mastered mix to `out/audio/soundtrack.wav`. The video-only render must have
+been copied to `out/film.mp4` before cue extraction (Step 3).
+
+Then mux that soundtrack onto `brag.mp4` (run from `<output-dir>/`):
+
+```bash
+node <skill-dir>/references/earshot/real-sound/scripts/mux.mjs \
+  --root . \
+  --video brag.mp4 \
+  --audio out/audio/soundtrack.wav \
+  --out brag.mp4 \
+  --keep-old out/superseded/brag-video-only.mp4
+```
+
+Run `earshot critique brag.mp4` on the muxed result and resolve critical /
+major findings. The mux script stream-copies the video and verifies that both
+streams exist. Only after this gate should you extract and bake the poster
+frame. Keep `CREDITS.md` and `out/CREDITS_description.txt` in the output
+directory for the user's publication workflow. Never claim licence-clean
+delivery while any used asset is unconfirmed or blocked.
+
 ## Pick the poster frame
 
 The poster is the still shown before the video plays — the first thing anyone sees when it's idle or unplayed. Don't leave it to the raw first frame or an arbitrary timestamp; those land on fades, mid-transitions, blank intro backgrounds, or half-rendered text.
