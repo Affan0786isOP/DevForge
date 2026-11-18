@@ -65,6 +65,8 @@ Scene summary:
   - [scene/moment] — [typing / beat reveal / counter / card sequence / simulated interaction / final logo]
   - [scene/moment] — [intent]
 - SFX selection guidance: [how sound should match motion and interaction; examples only, not rigid rules]
+- Real-audio mode: [default / real SFX / full real-recording soundtrack]
+- Real SFX manifest: [item page, licence/version, attribution and Earshot trim verdict for each external recording; or none]
 - SFX analysis guidance: [path to sfx-analysis.md/json if present; use lower high-frequency-risk sounds for repeated or polished moments]
 - Exact SFX choice: Hyperframes should choose filenames, timestamps, density, and volume based on the implemented animation.
 - Audio files: copy the chosen music and any Hyperframes-selected SFX into `<output-dir>/composition/assets/`
@@ -77,6 +79,7 @@ Requirements:
 - Keep all text readable in the final render.
 - Keep the video within 15-25 seconds.
 - Include the planned music/SFX layer unless audio was explicitly disabled or documented as intentionally silent.
+- In `--real-soundtrack` mode, keep the Hyperframes render video-only; the separate Earshot mix is the sole soundtrack. In `--real-sfx` mode, use only the licensed, verified recording assets supplied by Brag.
 - Treat `/brag` audio notes as guidance, not a fixed cue sheet. Choose SFX after the visual animation exists.
 - Treat music cue metadata as optional timing hints. Hyperframes decides exact animation timing and should ignore cues that hurt readability, scene pacing, or the product story.
 - Major reveals may move toward nearby strong cues within about 0.15s. Smaller entrances may align to nearby beat points within about 0.10s. Use only 1-3 strong cue locks in a 15-25s video unless the edit clearly benefits from more.
@@ -103,6 +106,22 @@ cp <skill-dir>/assets/music/<track>.mp3 <output-dir>/composition/assets/music/
 `<skill-dir>` is this skill's own directory (see "Skill directory" in `SKILL.md`).
 
 Hyperframes copies any SFX it selects into the same `assets/` tree after choosing exact files.
+
+For `--real-sfx`, only copy approved recordings whose original item pages and
+licences were checked and whose exact trims passed Earshot realness review.
+Keep their manifest and credit data in the output directory; Hyperframes still
+chooses the final visual sync and clip placement.
+
+For `--real-soundtrack`, do not add music or SFX elements to the Hyperframes
+composition. Render the picture without an audio bed. Before the full vendored
+Earshot workflow, copy that final video-only render to
+`<output-dir>/out/film.mp4` and create `out/cues.json` from the exact
+composition timeline constants (cue frames must come from the implemented
+animation, not estimated by eye). The upstream real-sound process uses these
+working paths for cue extraction and QA. Run the soundtrack workflow against
+that exact picture, audit licences, generate credits, and mux its mastered
+`out/audio/soundtrack.wav` onto `brag.mp4` in Step 4. The
+real-sound module's cue list must be computed from the final picture timing.
 
 ---
 

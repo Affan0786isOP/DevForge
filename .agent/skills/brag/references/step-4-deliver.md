@@ -43,6 +43,144 @@ For final delivery:
 npx hyperframes render --quality high --output ../brag.mp4
 ```
 
+## Real SFX publication audit (only `--real-sfx` without `--real-soundtrack`)
+
+Hyperframes places the chosen real recordings, but the licence and credit gate
+is still required. Keep every downloaded source file and its manifest entry
+under `audio/assets/`; the composition may use copies under
+`composition/assets/sfx/`. Create `out/qa/mix_report.json` with a
+`files_used` array containing only the original `audio/assets/...` paths
+whose copies were actually used by the composition. Do not list candidates
+that were auditioned but not used:
+
+```json
+{
+  "files_used": [
+    "audio/assets/ui/fs-1234_trackpad-click.ogg",
+    "audio/assets/impacts/mk-5678_soft-impact.wav"
+  ]
+}
+```
+
+Replace the example paths with the real manifest `file` paths.
+
+**Seed the licence audit before running `audit.py`.** The script does not open
+provider pages or verify rights itself. It reads any existing
+`audio/assets/manifests/audit.json`, preserves the human auditor's fields,
+and recomputes the file/licence checks. Before the command below, open the
+original `page_url` for every file in `files_used`, inspect the exact
+item-level licence and restrictions, and create `audit.json` as a JSON list
+with one record per used manifest `id`. Each record must include:
+
+```json
+[
+  {
+    "id": "<exact-manifest-id>",
+    "licence_seen": "Original provider item page <URL>: exact licence wording '<text>' (read YYYY-MM-DD); page creator '<creator>', title '<title>'",
+    "licence_confirmed": true,
+    "agent_notes": []
+  }
+]
+```
+
+Use the exact Earshot manifest `id` (not an invented identifier), exact page
+wording, and the real date checked. Set `licence_confirmed` to `true` only
+after reading that page during this run. For missing, contradictory, or
+disallowed terms, do not confirm the item: reject it or correct the manifest
+and record the issue. Because `audit.py --out` also reads the existing output
+file as its evidence input, this pre-populated file is merged into the
+computed audit. If the script reports any blocker, fix the source manifest or
+the evidence and rerun it before generating credits.
+
+Then run from `<output-dir>/` using the Earshot interpreter configured in
+`references/earshot/README.md`:
+
+```bash
+{{PY}} -I <skill-dir>/references/earshot/real-sound/scripts/audit.py \
+  --root . \
+  --report out/qa/mix_report.json \
+  --manifests audio/assets/manifests \
+  --out audio/assets/manifests/audit.json
+
+{{PY}} -I <skill-dir>/references/earshot/real-sound/scripts/credits.py \
+  --root . \
+  --report out/qa/mix_report.json \
+  --manifests audio/assets/manifests \
+  --audit audio/assets/manifests/audit.json \
+  --out CREDITS.md \
+  --desc out/CREDITS_description.txt
+```
+
+**Review the generated credits before publishing.** In this `--real-sfx`-only
+path, Hyperframes places and mixes the effects; no Earshot sound-design file
+is passed to `credits.py`. Without `--design`, upstream `credits.py` uses a
+generic processing description that can claim equalisation or panning even
+when the composition did not apply them. Correct that sentence in both
+`CREDITS.md` and `out/CREDITS_description.txt` so it describes only the edits
+actually evidenced by the composition (for example, trimming, synchronising
+to picture, layering, or level adjustment). Do not claim EQ, panning,
+mastering, or other processing unless it happened. Keep every CC BY credit
+complete: title, creator, original item-page URL, exact licence name and
+licence URL, plus a statement that the recording was modified. Preserve any
+additional credit wording required by the creator.
+
+The Earshot report in this mode lists only the external SFX; it does not know
+about the Hyperframes music track. When music is enabled, add the exact
+selected bundled track's credit to both `CREDITS.md` and
+`out/CREDITS_description.txt`, using
+`<skill-dir>/assets/music/README.md`. Include the selected volume/title,
+Sascha Ende, the ende.app source URL, the CC BY 4.0 licence URL, and the
+actual edits made to the track. Do not add this credit when `--no-music` is
+set. If a non-bundled music source was used, add its own verified credit
+instead; never reuse the bundled-track credit for a different source.
+
+In the generated `CREDITS.md`, replace the generic sentence
+`Nothing in the soundtrack is synthesized` with the narrower factual
+statement `The listed sound effects are real recordings.` This avoids
+overclaiming when optional generated narration or other audio is present.
+
+Also replace the generic `## Tools` paragraph from `credits.py`:
+`Edited, mixed and mastered with the real-sound skill (mix.py, master.py)...`
+That statement is false in this mode because Hyperframes, not Earshot's
+`mix.py` / `master.py`, places and mixes the real SFX. Credit only tools
+actually used: identify Earshot for discovery/analysis/licence audit and
+Hyperframes for composition/mix; mention FFmpeg only if actually used for
+audio processing. Do not claim the real-sound mixer or mastering pipeline ran.
+
+Both commands must exit 0. The licence auditor must have read and recorded
+the original item-page licence for every used file; do not set
+`licence_confirmed` for pages that were not personally checked in this run.
+Keep `CREDITS.md`, `out/CREDITS_description.txt`, the per-category
+manifests and `audit.json` with the delivered output. Never publish while a
+used asset is blocked, missing or unconfirmed.
+
+## Real soundtrack finalization (only `--real-soundtrack`)
+
+Before selecting the poster frame, complete the Earshot gates from
+`references/earshot/real-sound/SKILL.md`: the used-asset licence audit must
+exit 0, credits must be generated from the confirmed audit, and the final mix
+must pass the module's QA/master gates. The upstream workflow writes its
+mastered mix to `out/audio/soundtrack.wav`. The video-only render must have
+been copied to `out/film.mp4` before cue extraction (Step 3).
+
+Then mux that soundtrack onto `brag.mp4` (run from `<output-dir>/`):
+
+```bash
+node <skill-dir>/references/earshot/real-sound/scripts/mux.mjs \
+  --root . \
+  --video brag.mp4 \
+  --audio out/audio/soundtrack.wav \
+  --out brag.mp4 \
+  --keep-old out/superseded/brag-video-only.mp4
+```
+
+Run `earshot critique brag.mp4` on the muxed result and resolve critical /
+major findings. The mux script stream-copies the video and verifies that both
+streams exist. Only after this gate should you extract and bake the poster
+frame. Keep `CREDITS.md` and `out/CREDITS_description.txt` in the output
+directory for the user's publication workflow. Never claim licence-clean
+delivery while any used asset is unconfirmed or blocked.
+
 ## Pick the poster frame
 
 The poster is the still shown before the video plays — the first thing anyone sees when it's idle or unplayed. Don't leave it to the raw first frame or an arbitrary timestamp; those land on fades, mid-transitions, blank intro backgrounds, or half-rendered text.

@@ -16,7 +16,8 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | [blader/humanizer](https://github.com/blader/humanizer) | `humanization/blader-rewrite` and legacy `.agent/skills/humanizer` package snapshot | `humanization/blader-rewrite` remains an exact byte-for-byte match by Git blob SHA. The legacy `.agent/skills/humanizer` package explicitly records `blader` as author, links the canonical repository in its plugin manifest and retained upstream README, and contains a 4.1.0 package snapshot. The current public `main` entrypoint is 4.0.0, so do not call the retained 4.1.0 snapshot byte-identical to current upstream. |
 | [shir-danishyar/humanize](https://github.com/shir-danishyar/humanize) | `humanization/shir-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
 | [seyedehsanhadi/sloptrim](https://github.com/seyedehsanhadi/sloptrim) | `humanization/sloptrim-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
-| [latent-spaces/brag](https://github.com/latent-spaces/brag) | `brag` | Strong content match (approximately 88% normalized word overlap). DevForge's workflow should be treated as adapted, not byte-identical. |
+| [latent-spaces/brag](https://github.com/latent-spaces/brag) | `brag` composite | Strong content match (approximately 88% normalized word overlap). DevForge's workflow should be treated as adapted, not byte-identical. The local composite routes to embedded HyperFrames implementation references and optional Earshot/Openverse audio modules. |
+| [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) | Brag's optional real-audio workflow | Vendored agent guidance, real-sound references, templates and scripts from pinned release `v0.4.1` (commit `4ac3d2ac2b151e1c23376f9ce7f3047a17050013`), under MIT; see `.agent/skills/brag/references/earshot/LICENSE`. Runtime is installed separately and only for explicit real-audio requests. |
 | [udaysharmadev/Gravitas](https://github.com/udaysharmadev/Gravitas) | `gravitas` | Upstream skill identified at `skills/gravitas/SKILL.md`, compared at commit `e0d22cd4f7639b1af3899bc3e70d314b2ae6339a`. The DevForge file is an adapted version, not a byte-for-byte match. |
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Brag's embedded HyperFrames references: animation, audio, CLI, core, creative, keyframes, registry, and root reference areas | Compared against upstream commit [`9d148d288aa1ea1ad4ea687fc21d92f8b5008286`](https://github.com/heygen-com/hyperframes/tree/9d148d288aa1ea1ad4ea687fc21d92f8b5008286): 121 of 270 files in the embedded reference tree are byte-for-byte identical. The `hyperframes-animation/SKILL.md` entrypoint is an exact match. |
 | [b-open-io/prompts](https://github.com/b-open-io/prompts) | `bug-hunt` | Adapted from the `/bug-hunt` command and `hunter-skeptic-referee` three-agent workflow. DevForge adds its own root-cause debugging and triage rules. Compared at commit `beb6b1da4ee6e4bf877e9bcf2f21371ab374d01a`. |
@@ -44,7 +45,8 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | `awwwards-motion` | Adapted from `Yu-369/VibeCurb`'s Awwwards motion skill. |
 | `motion-engineering` | DevForge composite router; the underlying animation implementation and review skills have separate upstream mappings. |
 | `seo` | The complete router-and-specialist family originates from `AgriciDaniel/claude-seo`. DevForge's `/seo` lifecycle router is substantially rewritten; specialist skills are adapted. `seo-flow` also credits the separate FLOW framework source. |
-| `brag` | Adapted workflow related to `latent-spaces/brag`; uses embedded HyperFrames reference material from `heygen-com/hyperframes`. |
+| `brag` | DevForge composite router adapted from `latent-spaces/brag`; it owns the launch-video lifecycle and selectively routes to embedded HyperFrames implementation specialists plus optional Earshot/Openverse real-audio modules. |
+| `brag` audio integration | Optional Earshot `v0.4.1` reference/runtime integration and Openverse discovery adapter; not a default Brag dependency. |
 | `humanization` | DevForge composite router combining Blader rewriting, Shir validation, and Sloptrim diagnostics. |
 | `token-optimizer` family | Five corresponding upstream skills identified in `alexgreensh/token-optimizer`; top-level and nested copies should be reconciled during a later deduplication/provenance pass. |
 | `brainstorming`, `diagnosing-superpowers`, `subagent-driven-development`, `verification-before-completion`, `writing-plans` | Adapted from the corresponding `obra/superpowers` skills. |
@@ -65,6 +67,7 @@ These are local routing/orchestration entrypoints assembled around specialist sk
 - `.agent/skills/frontend-craft/SKILL.md`
 - `.agent/skills/humanization/SKILL.md`
 - `.agent/skills/motion-engineering/SKILL.md`
+- `.agent/skills/brag/SKILL.md`
 
 ## Authored in DevForge
 
