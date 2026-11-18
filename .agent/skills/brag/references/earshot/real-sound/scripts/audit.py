@@ -173,9 +173,9 @@ def audit_entry(e, root, used, old, decode='scope'):
             problems.append('licence_seen recorded but licence_confirmed is not true')
     attr_ok = True
     if lic['attribution']:
-        attr_ok = bool(e.get('attribution')) and bool(e.get('author')) and bool(e.get('page_url'))
+        attr_ok = bool(e.get('attribution')) and bool(e.get('title')) and bool(e.get('author')) and bool(e.get('page_url'))
         if not attr_ok:
-            problems.append('CC BY needs "attribution" (a ready-to-paste credit line), "author" and "page_url"')
+            problems.append('CC BY needs "attribution" (a complete credit line), "title", "author" and "page_url"')
         else:
             at = str(e['attribution'])
             required_credit_fields = {
@@ -187,7 +187,7 @@ def audit_entry(e, root, used, old, decode='scope'):
             }
             for field, value in required_credit_fields.items():
                 if value and str(value).casefold() not in at.casefold():
-                    problems.append(f'CC BY attribution is missing the {field}; credits.py will complete it in the final output')
+                    problems.append(f'CC BY manifest attribution is missing the {field}; complete the manifest credit before publishing')
     warnings += url_checks(e)
     fc = {'path': f, 'exists': os.path.isfile(path)}
     if not fc['exists']:
