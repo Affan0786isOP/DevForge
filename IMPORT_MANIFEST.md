@@ -6,12 +6,12 @@
 - These represent `84` unique skill definitions by Git blob identity.
 - Five duplicate path groups were retained to preserve the existing directory layout.
 
-- `.agent/skills/animation-engineering/SKILL.md`
-- `.agent/skills/animation-performance/SKILL.md`
-- `.agent/skills/animation-vocabulary/SKILL.md`
+- `.agent/skills/motion-engineering/animation-engineering/SKILL.md`
+- `.agent/skills/motion-engineering/animation-performance/SKILL.md`
+- `.agent/skills/motion-engineering/animation-vocabulary/SKILL.md`
 - `.agent/skills/apple-design/SKILL.md`
 - `.agent/skills/ask-sonner/SKILL.md`
-- `.agent/skills/awwwards-motion/SKILL.md`
+- `.agent/skills/motion-engineering/awwwards-motion/SKILL.md`
 - `.agent/skills/brainstorming/SKILL.md`
 - `.agent/skills/brandkit-gen/SKILL.md`
 - `.agent/skills/break-ui/SKILL.md`
@@ -23,7 +23,7 @@
 - `.agent/skills/dispatching-parallel-agents/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
 - `.agent/skills/emil-design-eng/SKILL.md`
-- `.agent/skills/find-animation-opportunities/SKILL.md`
+- `.agent/skills/motion-engineering/find-animation-opportunities/SKILL.md`
 - `.agent/skills/finishing-a-development-branch/SKILL.md`
 - `.agent/skills/fleet-auditor/SKILL.md`
 - `.agent/skills/frontend-craft/frontend-design/SKILL.md`
@@ -38,7 +38,7 @@
 - `.agent/skills/brag/references/hyperframes/hyperframes-registry/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes/SKILL.md`
 - `.agent/skills/imagegen-frontend/SKILL.md`
-- `.agent/skills/improve-animations/SKILL.md`
+- `.agent/skills/motion-engineering/improve-animations/SKILL.md`
 - `.agent/skills/frontend-craft/landing-page-design/SKILL.md`
 - `.agent/skills/media-use/SKILL.md`
 - `.agent/skills/frontend-craft/mobile-native/SKILL.md`
@@ -48,11 +48,11 @@
 - `.agent/skills/precontext/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
 - `.agent/skills/prototype/SKILL.md`
-- `.agent/skills/remove-animations/SKILL.md`
+- `.agent/skills/motion-engineering/remove-animations/SKILL.md`
 - `.agent/skills/resume-checkpoint/SKILL.md`
-- `.agent/skills/review-animations/SKILL.md`
+- `.agent/skills/motion-engineering/review-animations/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
-- `.agent/skills/scroll-animations/SKILL.md`
+- `.agent/skills/motion-engineering/scroll-animations/SKILL.md`
 - `.agent/skills/security-audit/SKILL.md`
 - `.agent/skills/seo/seo-agentic/SKILL.md`
 - `.agent/skills/seo/seo-audit/SKILL.md`
@@ -113,7 +113,7 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 
 ## Motion Engineering composite
 
-- Added `.agent/skills/motion-engineering/SKILL.md` as a lightweight index/router for nine specialists: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. The standalone `apple-design` and `emil-design-eng` skills remain available in `.agent/skills/` but are not members of, or routed by, this composite.
+- Added `.agent/skills/motion-engineering/SKILL.md` as the composite entrypoint and nested all nine specialist skill directories beneath `.agent/skills/motion-engineering/`: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. The standalone `apple-design` and `emil-design-eng` skills remain available in `.agent/skills/` but are not members of, or routed by, this composite.
 - Supporting reference/configuration files remain preserved in their respective skill directories.
 - Replaced the placeholder `.agent/skills/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The original upstream copy remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
