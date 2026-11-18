@@ -43,7 +43,7 @@ For final delivery:
 npx hyperframes render --quality high --output ../brag.mp4
 ```
 
-## Real SFX publication audit (only `--real-sfx`)
+## Real SFX publication audit (only `--real-sfx` without `--real-soundtrack`)
 
 Hyperframes places the chosen real recordings, but the licence and credit gate
 is still required. Keep every downloaded source file and its manifest entry
