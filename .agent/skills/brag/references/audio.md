@@ -50,7 +50,7 @@ Keep source audio in the run's output directory only.
 In this mode Hyperframes owns the visual composition and video-only render;
 Earshot owns the soundtrack mix. Do not also add Hyperframes music/SFX clips,
 or the film will contain duplicate audio. Mux the verified
-`audio/soundtrack.wav` onto the rendered picture using the vendored
+`out/audio/soundtrack.wav` onto the rendered picture using the vendored
 `scripts/mux.mjs` after the audio audit and credits gate. Honour
 `--no-music` / `--no-sfx` by omitting those layers in the sound brief.
 
