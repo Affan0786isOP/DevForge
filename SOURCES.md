@@ -8,9 +8,9 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 
 | Upstream repository | DevForge skills / components | Relationship and evidence |
 |---|---|---|
-| [obra/superpowers](https://github.com/obra/superpowers) | `dispatching-parallel-agents`, `finishing-a-development-branch`, `test-driven-development`, `using-git-worktrees`, `using-superpowers` | Five `SKILL.md` files are byte-for-byte identical by Git blob SHA. Other workflow skills may be adapted; see the unresolved list below. |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `ask-sonner`, `break-ui`, `animation-performance`, `animation-vocabulary`, `apple-design`, `emil-design-eng`, `write-swift` | Corresponding upstream skill files and strong content matches were identified. Treat these as adapted/related matches, not all as byte-identical copies. |
-| [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb) | `brandkit-gen`, `imagegen-frontend`, `pixel-perfect`, `frontend-craft/visual-redesign` | Corresponding source skills identified. DevForge copies are shorter/adapted rather than exact copies. |
+| [obra/superpowers](https://github.com/obra/superpowers) | `dispatching-parallel-agents`, `finishing-a-development-branch`, `test-driven-development`, `using-git-worktrees`, `using-superpowers`, `brainstorming`, `diagnosing-superpowers`, `subagent-driven-development`, `verification-before-completion`, `writing-plans`, and `code-review-workflow` | Five files remain byte-for-byte identical by Git blob SHA. The additional listed skills are adaptations; `code-review-workflow` combines the requesting- and receiving-review workflows. Compared against upstream commit `22f0b463e7a5e579904dd6211a520321035526f7`. |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Existing matches plus `prototype`, `mobile-native`, `pick-ui-library`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, and `review-animations`; `animation-engineering` combines the web and Expo animation workflows | Corresponding source files are present at commit `a81dbca07f2217b7103e510c0f13f8d5b017afc9`. DevForge versions are adapted or combined, not byte-identical. |
+| [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb) | Existing matches plus `awwwards-motion` and `frontend-craft/landing-page-design` | The landing-page skill combines the upstream `awwwards-hero` and `awwwards-sections` materials. DevForge's copies are edited/adapted, not byte-identical. Source commit: `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. |
 | [alexgreensh/token-optimizer](https://github.com/alexgreensh/token-optimizer) | `token-optimizer`, `token-coach`, `token-dashboard`, `fleet-auditor`, `resume-checkpoint` | Corresponding upstream skills identified. Content has been edited or expanded; the Resume Checkpoint match is especially close. |
 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | The complete SEO skill family: `seo` router and specialists `seo-agentic`, `seo-audit`, `seo-backlinks`, `seo-cluster`, `seo-competitor-pages`, `seo-content`, `seo-content-brief`, `seo-dataforseo`, `seo-drift`, `seo-flow`, `seo-geo`, `seo-google`, `seo-image-gen`, `seo-images`, `seo-page`, `seo-plan`, `seo-programmatic`, `seo-schema`, `seo-sitemap`, `seo-sxo`, and `seo-technical`. | Source family confirmed across the DevForge SEO directory. Specialist metadata identifies AgriciDaniel as author for the adapted 2.5.x skills; `seo-content-brief` credits Puneetindersingh. DevForge's `/seo` lifecycle router is substantially customized. `seo-flow` retains separate attribution to the FLOW framework at [AgriciDaniel/flow](https://github.com/AgriciDaniel/flow). Previously recorded source commit: `468ed5b0d9e3249394783710e54abb02837e326b`. |
 | [blader/humanizer](https://github.com/blader/humanizer) | `humanization/blader-rewrite` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
@@ -20,19 +20,41 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | [udaysharmadev/Gravitas](https://github.com/udaysharmadev/Gravitas) | `gravitas` | Upstream skill identified at `skills/gravitas/SKILL.md`, compared at commit `e0d22cd4f7639b1af3899bc3e70d314b2ae6339a`. The DevForge file is an adapted version, not a byte-for-byte match. |
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Brag's embedded HyperFrames references: animation, audio, CLI, core, creative, keyframes, registry, and root reference areas | Compared against upstream commit [`9d148d288aa1ea1ad4ea687fc21d92f8b5008286`](https://github.com/heygen-com/hyperframes/tree/9d148d288aa1ea1ad4ea687fc21d92f8b5008286): 121 of 270 files in the embedded reference tree are byte-for-byte identical. The `hyperframes-animation/SKILL.md` entrypoint is an exact match. |
 
+| [b-open-io/prompts](https://github.com/b-open-io/prompts) | `bug-hunt` | Adapted from the `/bug-hunt` command and `hunter-skeptic-referee` three-agent workflow. DevForge adds its own root-cause debugging and triage rules. Compared at commit `beb6b1da4ee6e4bf877e9bcf2f21371ab374d01a`. |
+| [repowise-dev/repowise](https://github.com/repowise-dev/repowise) | `dead-code-cleanup` | Adapted from Repowise's Codex dead-code-cleanup skill. Core description and workflow correspond; DevForge changes the runtime instructions. Compared at commit `aecb74b3b39a3f189afa7fad031cf2b35eb436cb`. |
+| [trailheadtechnology/over-engineering](https://github.com/trailheadtechnology/over-engineering) | `over-engineering-review` | Exact byte-for-byte match by Git blob SHA. |
+| [anthropics/skills](https://github.com/anthropics/skills) | `frontend-craft/frontend-design` | Adapted from the `skills/frontend-design/SKILL.md` skill. DevForge version is edited, not byte-identical. |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | `frontend-craft/unslop` | Condensed adaptation of Damir Sokolovsky's Unslop skill. The source declares CC BY 4.0; retain attribution and comply with that licence. |
+| [coco-research/coco](https://github.com/coco-research/coco) | `media-use` | Exact byte-for-byte match by Git blob SHA at `systems/hyperframes/skills/media-use/SKILL.md`. |
+| [ItsRealAJ/Never-Get-Hacked-Skill](https://github.com/ItsRealAJ/Never-Get-Hacked-Skill) | `security-audit` | One source for the adapted audit-first governing rule and security posture workflow. Compared at commit `1d933416ff5817b77f5bd8da82bfc568019b6762`. |
+| [TracecatHQ/tracecat](https://github.com/TracecatHQ/tracecat) | `security-audit` | Additional source for the trust-boundary, source-evidence, safe-reproduction, and smallest-effective-fix framing. DevForge's security skill is a composite adaptation, not an exact copy. Compared at commit `d10d919d93c5ecb80929512e3181e02104bfae8c`. |
+| [derHaken/SuperAntigravity](https://github.com/derHaken/SuperAntigravity) | `writing-skills` | Corresponding `skills/writing-skills/SKILL.md` found. DevForge keeps a condensed adaptation of the skill-authoring workflow; it is not byte-identical. |
+
 ## Skill-level source relationships
 
 | DevForge skill / area | Upstream relationship |
-|---|---|
-| `frontend-craft/visual-redesign` | Adapted from the corresponding VibeCurb skill. Other Frontend Craft specialists are not yet source-verified. |
-| `gravitas` | Adapted from `udaysharmadev/Gravitas`; not byte-identical. |
-| `motion-engineering` | Composite router over motion specialists. Individual specialist origins remain under investigation. |
-| `screenshot-driven-ui` | Source not yet verified. |
-| `seo` | The complete router-and-specialist family originates from `AgriciDaniel/claude-seo`. DevForge's `/seo` lifecycle router is substantially rewritten; specialist skills are adapted. `seo-flow` also credits the separate FLOW framework source. |
-| `brag` | Adapted workflow related to `latent-spaces/brag`; uses embedded HyperFrames reference material from `heygen-com/hyperframes`. |
-| `humanization` | Combined workflow: rewrite, independent validation, and diagnostics from the three repositories listed above. |
-| Token Optimizer family | Five corresponding upstream skills identified in `alexgreensh/token-optimizer`; top-level and nested copies should be reconciled during a later deduplication/provenance pass. |
-| Superpowers development workflow | Five exact skill-file matches confirmed. Other similarly named workflow skills are not assumed to originate there without a file-level match. |
+| `brainstorming`, `diagnosing-superpowers`, `subagent-driven-development`, `verification-before-completion`, `writing-plans` | Adapted from the corresponding `obra/superpowers` skills. |
+| `code-review-workflow` | Composite adaptation of `obra/superpowers` requesting-code-review and receiving-code-review workflows. |
+| `bug-hunt` | Adapted from `b-open-io/prompts`' Hunter / Skeptic / Referee skill and `/bug-hunt` command. |
+| `dead-code-cleanup` | Adapted from `repowise-dev/repowise`; runtime instructions were changed for DevForge. |
+| `over-engineering-review` | Exact file match with `trailheadtechnology/over-engineering`. |
+| `security-audit` | Composite adaptation drawing on `ItsRealAJ/Never-Get-Hacked-Skill` and `TracecatHQ/tracecat`. |
+| `frontend-craft/frontend-design` | Adapted from `anthropics/skills`' frontend-design skill. |
+| `frontend-craft/landing-page-design` | Composite adaptation of VibeCurb's `awwwards-hero` and `awwwards-sections` materials. |
+| `frontend-craft/mobile-native`, `frontend-craft/pick-ui-library`, `prototype`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations` | Adapted from corresponding `emilkowalski/skills` entries. |
+| `animation-engineering` | Composite adaptation drawing on Emil Kowalski's `animate` and `animate-expo` skills. |
+| `awwwards-motion` | Adapted from `Yu-369/VibeCurb`'s Awwwards motion skill. |
+| `frontend-craft/unslop` | Condensed adaptation of `heydamir/unslop` by Damir Sokolovsky. |
+| `media-use` | Exact file match with `coco-research/coco`'s HyperFrames `media-use` skill. |
+| `writing-skills` | Condensed adaptation corresponding to `derHaken/SuperAntigravity`'s writing-skills guide. |
+
+## DevForge composite routers
+
+These are local routing/orchestration entrypoints assembled around specialist skills in the repository. Their component skill origins are recorded separately above; no single external upstream is asserted for the router file itself.
+
+- `.agent/skills/frontend-craft/SKILL.md`
+- `.agent/skills/humanization/SKILL.md`
+- `.agent/skills/motion-engineering/SKILL.md`
 
 ## Authored in DevForge
 
@@ -43,53 +65,12 @@ The following skills were identified by the project owner as original work and a
 
 ## Skills with no confirmed upstream source yet
 
-The following 32 current `SKILL.md` paths remain without a confirmed upstream source after recording the SEO family and Gravitas attribution. **Not found does not mean original**; it means no reliable upstream match has been established yet.
+The following five current, non-router skill definitions still have no confirmed upstream source after this pass. **Not found does not mean original**; it means no reliable upstream match has been established yet.
 
-### General development and review
-
-- `.agent/skills/brainstorming/SKILL.md`
-- `.agent/skills/bug-hunt/SKILL.md`
-- `.agent/skills/code-review-workflow/SKILL.md`
-- `.agent/skills/dead-code-cleanup/SKILL.md`
-- `.agent/skills/diagnosing-superpowers/SKILL.md`
-- `.agent/skills/over-engineering-review/SKILL.md`
-- `.agent/skills/project-intelligence/SKILL.md`
-- `.agent/skills/prototype/SKILL.md`
-- `.agent/skills/security-audit/SKILL.md`
-- `.agent/skills/subagent-driven-development/SKILL.md`
-- `.agent/skills/verification-before-completion/SKILL.md`
-- `.agent/skills/writing-plans/SKILL.md`
-- `.agent/skills/writing-skills/SKILL.md`
-
-### Frontend Craft
-
-- `.agent/skills/frontend-craft/SKILL.md`
 - `.agent/skills/frontend-craft/dark-mode-engineering/SKILL.md`
-- `.agent/skills/frontend-craft/frontend-design/SKILL.md`
-- `.agent/skills/frontend-craft/landing-page-design/SKILL.md`
-- `.agent/skills/frontend-craft/mobile-native/SKILL.md`
-- `.agent/skills/frontend-craft/pick-ui-library/SKILL.md`
-- `.agent/skills/frontend-craft/unslop/SKILL.md`
-
-### Motion and animation
-
-- `.agent/skills/animation-engineering/SKILL.md`
-- `.agent/skills/awwwards-motion/SKILL.md`
-- `.agent/skills/find-animation-opportunities/SKILL.md`
-- `.agent/skills/improve-animations/SKILL.md`
-- `.agent/skills/remove-animations/SKILL.md`
-- `.agent/skills/review-animations/SKILL.md`
 - `.agent/skills/scroll-animations/SKILL.md`
-
-### Humanization
-
-- `.agent/skills/humanization/SKILL.md`
 - `.agent/skills/humanizer/SKILL.md`
-
-### Other
-
-- `.agent/skills/media-use/SKILL.md`
-- `.agent/skills/motion-engineering/SKILL.md`
+- `.agent/skills/project-intelligence/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 
 ## What counts as a source
@@ -111,4 +92,4 @@ The following 32 current `SKILL.md` paths remain without a confirmed upstream so
 
 ## Audit status
 
-The current tree contains 95 `SKILL.md` paths: 56 have a confirmed upstream relationship recorded above, two are owner-identified original skills, and 32 remain unverified. The remaining five paths are duplicate entrypoint copies of already-counted definitions in the token-optimizer family. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
+The current tree contains 95 `SKILL.md` paths: 80 have a confirmed upstream relationship recorded above, two are owner-identified original skills, three are DevForge composite routers, and five remain unverified. The remaining five paths are duplicate entrypoint copies of already-counted definitions in the token-optimizer family. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
