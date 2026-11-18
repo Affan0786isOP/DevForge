@@ -1,6 +1,6 @@
 ---
 name: motion-engineering
-description: Route animation and motion tasks to the smallest relevant specialist skill for implementation, discovery, review, performance, motion reduction, scroll choreography, or interaction design. Load only the selected skill and its task-relevant references.
+description: Route animation and motion tasks to the smallest relevant specialist skill for implementation, discovery, review, performance, motion reduction, or scroll choreography. Load only the selected skill and its task-relevant references.
 ---
 
 # Motion Engineering
@@ -16,8 +16,6 @@ A lightweight index for the DevForge motion skill family. This is a router, not 
 | `animation-engineering` | Building or implementing component animations, transitions, gestures, springs, micro-interactions, or native/web motion | Implementation; routes by platform and stack |
 | `animation-performance` | Web motion is janky, drops frames, stutters, or needs browser rendering-pipeline diagnosis | Web performance diagnosis and recommendations; not React Native thread diagnosis |
 | `animation-vocabulary` | The user describes an effect but wants its correct motion term | Naming and explanation only |
-| `apple-design` | Applying Apple-like interaction principles to web interfaces: direct manipulation, drag/swipe physics, sheets, momentum, rubber-banding, velocity handoff | Web interaction design lens; pair with `animation-engineering` for implementation |
-| `emil-design-eng` | Applying design-engineering craft to micro-interactions, popovers, buttons, CSS transforms, clip-path, and component polish | Design guidance; use `animation-engineering` for code implementation |
 | `find-animation-opportunities` | Finding places in an existing interface where motion would genuinely help | Read-only discovery; proposes, does not implement |
 | `improve-animations` | Auditing existing motion and producing a prioritized improvement plan | Audit/planning is read-only on application source; an explicit `execute <plan>` is a separate delegated implementation workflow |
 | `remove-animations` | Reducing over-animation or deleting motion that has no user benefit | Subtractive implementation only; never adds or retunes motion |
@@ -44,8 +42,6 @@ A lightweight index for the DevForge motion skill family. This is a router, not 
 - **Review a change or diff:** `review-animations` (review only).
 - **Diagnose web dropped frames/rendering cost:** `animation-performance`. For React Native/Expo frame drops, UI-thread/worklet issues, or device-specific jank, use `animation-engineering` and its React Native reference.
 - **Name an effect:** `animation-vocabulary`.
-- **Apple-like web interaction principles:** `apple-design` as a design lens; use `animation-engineering` as the primary implementation skill. For React Native gestures, start with `animation-engineering` and consult Apple principles only as a supplemental design lens.
-- **Micro-interaction and component craft:** `emil-design-eng` for design guidance; use `animation-engineering` when code implementation is requested.
 - **High-concept marketing/editorial choreography:** optionally add `awwwards-motion`, but only when the user wants that aesthetic.
 
 ## Routing smoke tests
@@ -63,7 +59,6 @@ Use these realistic requests to verify that routing selects the smallest correct
 | "Remove the decorative reveal animations and clean up." | `remove-animations` | No design lens; subtractive edits only |
 | "Find any static moments that genuinely need motion." | `find-animation-opportunities` | Read-only discovery; do not implement |
 | "What is the stretchy snap-back effect called?" | `animation-vocabulary` | `glossary.md` only |
-| "Design an Apple-like drag interaction for the web and implement it." | `animation-engineering` | Add `apple-design` as a web design lens; implementation stays in `animation-engineering` |
 | "Create a cinematic Awwwards-style landing-page sequence." | `awwwards-motion` | Add `scroll-animations` for scroll-linked behavior and `animation-engineering` for code implementation |
 | "Make all animations slower and more dramatic." | Clarify/audit with `improve-animations` | Do not load `awwwards-motion` unless the user confirms an editorial direction |
 
@@ -73,7 +68,7 @@ Use these realistic requests to verify that routing selects the smallest correct
 - Do not ask `find-animation-opportunities` to modify code. It is read-only.
 - Do not ask `review-animations` to fix the findings it reports. Hand implementation to `animation-engineering` or a suitable specialist after the review.
 - `animation-performance` is web-only and diagnoses browser frame delivery; it is not the authority for whether an animation should exist or what its intended feel should be. React Native performance diagnosis belongs to `animation-engineering`.
-- Treat `apple-design`, `emil-design-eng`, and `awwwards-motion` as optional design lenses, not permission to override project architecture, accessibility, performance, or user intent.
+- Treat `awwwards-motion` as an optional creative extension, not permission to override project architecture, accessibility, performance, or user intent.
 - `find-animation-opportunities` is for additive discovery; `improve-animations` is for auditing/fixing existing motion; `remove-animations` is the only subtractive implementation skill. Do not substitute one for another.
 - Never apply Awwwards-style choreography by default. Product UI should remain restrained unless the user asks for a more expressive direction.
 - If two specialist rules appear to conflict, preserve accessibility and user intent first, then project constraints and the narrowest task-specific guidance. Explain material trade-offs rather than silently combining incompatible rules.
