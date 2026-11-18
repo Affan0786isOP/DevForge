@@ -122,9 +122,21 @@ def credits(root='.', report='out/qa/mix_report.json', manifests='audio/assets/m
         if not (r['lic']['attribution'] and r['attribution']):
             return f'"{r["title"]}" by {r["author"]} ({r["url"]}), licensed under {name}' + (f' ({url})' if url else '')
         base = r['attribution'].strip().rstrip('.')
-        if r['url'] and 'http' not in base and 'www.' not in base:
-            base += f' ({r["url"]})'
-        if url and 'creativecommons.org' not in base:
+        # A creator URL is not the source-item URL. Complete each required
+        # attribution field independently instead of treating any URL as enough.
+        title, author, page_url = r.get('title') or '', r.get('author') or '', r.get('url') or ''
+        prefix = []
+        if title and title.lower() not in base.lower():
+            prefix.append(f'"{title}"')
+        if author and author.lower() not in base.lower():
+            prefix.append(f'by {author}')
+        if prefix:
+            base = ' '.join(prefix) + (f'. {base}' if base else '')
+        if page_url and page_url not in base:
+            base += f' ({page_url})'
+        if name and name.lower() not in base.lower():
+            base += f', licensed under {name}'
+        if url and url not in base:
             base += f' ({url})'
         return base
 
