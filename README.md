@@ -19,8 +19,6 @@ DevForge uses progressive loading. Composite skills are lightweight indexes and 
 - [Import manifest](IMPORT_MANIFEST.md) — exact imported skill entrypoint paths and documented migration coverage.
 - [Third-party notices](docs/third-party-notices.md) — license and copyright notices for identified third-party materials.
 
-## Imported from PULSE-2.1
+## Migration coverage
 
-The initial migration includes all 89 skill entrypoint files from PULSE-2.1/main (84 unique definitions, preserving duplicate paths), and the complete supporting files for the seven Frontend Craft component skills and ten Motion Engineering component skills, plus the optional Awwwards Motion extension. See [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md) for exact paths and migration coverage.
-
-Other skills outside these composites may still have supporting references, scripts, and assets that are not fully migrated. This is an explicit migration limitation, not a claim that every upstream package runtime has been copied.
+The import manifest records migrated skill entrypoints, composite skill structures, supporting references, assets, and known migration limitations. See [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md) for exact paths and coverage details.
