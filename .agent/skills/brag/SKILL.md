@@ -15,7 +15,7 @@ Parse all flags before inspecting the project. If `--voice` is present, enable n
 
 Options: `--tone` (preset/freeform; inferred), `--format` (landscape default, vertical, square), `--duration` (auto 15–25s), `--no-music`, `--no-sfx`, `--title`, `--voice`, `--real-sfx`, `--real-soundtrack`.
 
-- Voice uses Kokoro through HyperFrames; do not add provider-selection logic.
+- Voice uses Kokoro through HyperFrames; do not add provider-selection logic. Write concise narration that complements (not reads back) on-screen copy and follows scene pacing.
 - Audio flags are opt-in. `--real-sfx` replaces bundled SFX with item-verified real recordings; music remains on its normal path. `--real-soundtrack` implies `--real-sfx` and routes enabled soundtrack layers through Earshot. Respect `--no-sfx` and `--no-music`. Never silently substitute unverified/synthesized audio for requested real audio.
 - Tones: `default`, `polished`, `yc-parody`, `chaotic`, `deadpan`, `cinematic`, `app-store`, or freeform. Map freeform direction to a pacing preset while preserving the exact intent in the plan.
 
