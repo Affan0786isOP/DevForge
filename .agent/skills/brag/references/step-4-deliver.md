@@ -62,8 +62,37 @@ that were auditioned but not used:
 }
 ```
 
-Replace the example paths with the real manifest `file` paths. Then run from
-`<output-dir>/` using the Earshot interpreter configured in
+Replace the example paths with the real manifest `file` paths.
+
+**Seed the licence audit before running `audit.py`.** The script does not open
+provider pages or verify rights itself. It reads any existing
+`audio/assets/manifests/audit.json`, preserves the human auditor's fields,
+and recomputes the file/licence checks. Before the command below, open the
+original `page_url` for every file in `files_used`, inspect the exact
+item-level licence and restrictions, and create `audit.json` as a JSON list
+with one record per used manifest `id`. Each record must include:
+
+```json
+[
+  {
+    "id": "ov-<uuid>",
+    "licence_seen": "Original provider item page <URL>: exact licence wording '<text>' (read YYYY-MM-DD); page creator '<creator>', title '<title>'",
+    "licence_confirmed": true,
+    "agent_notes": []
+  }
+]
+```
+
+Use the exact Earshot manifest `id` (not an invented identifier), exact page
+wording, and the real date checked. Set `licence_confirmed` to `true` only
+after reading that page during this run. For missing, contradictory, or
+disallowed terms, do not confirm the item: reject it or correct the manifest
+and record the issue. Because `audit.py --out` also reads the existing output
+file as its evidence input, this pre-populated file is merged into the
+computed audit. If the script reports any blocker, fix the source manifest or
+the evidence and rerun it before generating credits.
+
+Then run from `<output-dir>/` using the Earshot interpreter configured in
 `references/earshot/README.md`:
 
 ```bash
