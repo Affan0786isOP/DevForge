@@ -124,6 +124,21 @@ complete: title, creator, original item-page URL, exact licence name and
 licence URL, plus a statement that the recording was modified. Preserve any
 additional credit wording required by the creator.
 
+The Earshot report in this mode lists only the external SFX; it does not know
+about the Hyperframes music track. When music is enabled, add the exact
+selected bundled track's credit to both `CREDITS.md` and
+`out/CREDITS_description.txt`, using
+`<skill-dir>/assets/music/README.md`. Include the selected volume/title,
+Sascha Ende, the ende.app source URL, the CC BY 4.0 licence URL, and the
+actual edits made to the track. Do not add this credit when `--no-music` is
+set. If a non-bundled music source was used, add its own verified credit
+instead; never reuse the bundled-track credit for a different source.
+
+In the generated `CREDITS.md`, replace the generic sentence
+`Nothing in the soundtrack is synthesized` with the narrower factual
+statement `The listed sound effects are real recordings.` This avoids
+overclaiming when optional generated narration or other audio is present.
+
 Both commands must exit 0. The licence auditor must have read and recorded
 the original item-page licence for every used file; do not set
 `licence_confirmed` for pages that were not personally checked in this run.
