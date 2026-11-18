@@ -183,8 +183,16 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 - Added `.agent/skills/engineering-quality/SKILL.md` as the focused router for bug hunting, code review, dead-code cleanup, over-engineering review, and security auditing.
 - Nested all five specialist entrypoints beneath `.agent/skills/engineering-quality/`, preserving their specialist names and frontmatter so direct invocation remains available. Bug Hunt remains explicitly user-invoked.
 - Restored supporting files that were referenced by the DevForge entrypoints but absent from its current tree, using the matching files in `Affan0786isOP/PULSE-2.1` as a recovery mirror. This is a recovery source, not a claim of original authorship; original upstream provenance remains recorded in `SOURCES.md`.
-- Restored Bug Hunt's systematic-debugging reference and Hunter, Skeptic, and Referee prompts; restored Code Review Workflow's requesting, reviewer-role, and receiving references.
-- Restored Security Audit's reconnaissance, hunting, attack-class, validation/reporting, architecture-lane, authorization-verification, false-positive, and web-defense materials; its ten domain companion guides; JSON report schema; and both validation scripts.
+- Restored Bug Hunt support:
+  - `.agent/skills/engineering-quality/bug-hunt/references/systematic-debugging.md`
+  - `.agent/skills/engineering-quality/bug-hunt/prompts/hunter.md`
+  - `.agent/skills/engineering-quality/bug-hunt/prompts/skeptic.md`
+  - `.agent/skills/engineering-quality/bug-hunt/prompts/referee.md`
+- Restored Code Review Workflow support:
+  - `.agent/skills/engineering-quality/code-review-workflow/references/requesting.md`
+  - `.agent/skills/engineering-quality/code-review-workflow/references/code-reviewer.md`
+  - `.agent/skills/engineering-quality/code-review-workflow/references/receiving.md`
+- Restored Security Audit support: `HUNTING.md`, `VALIDATION-AND-REPORTING.md`, `RECONNAISSANCE.md`, `ATTACK-CLASSES.md`; the ten domain guides linked from `ATTACK-CLASSES.md`; `references/web-defense-and-hardening.md`, `references/stage-detection.md`, `references/stack-and-lanes.md`, `references/authz-verification.md`, `references/false-positives.md`; `report-schema.json`; `validate-findings.cjs`; and `validate-coverage-ledger.cjs`. All are nested under `.agent/skills/engineering-quality/security-audit/`.
 - Repaired the malformed relative `references/` paths in the Security Audit entrypoint while preserving its audit rules, strict sandbox requirements, write isolation, authorization boundaries, and six-phase procedure.
 - Kept Dead Code Cleanup's Repowise integration dependency explicit. Deletion remains gated by `safe_to_delete: true`, dependent-risk checks, and user confirmation.
 - Subagent Systems remains the shared delegation/orchestration owner. Autonomous Development remains the lifecycle owner. No generic orchestration or lifecycle instructions were copied into Engineering Quality.
