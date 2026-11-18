@@ -2,7 +2,12 @@ name: Brag fast checks
 
 on:
   push:
-    branches: [brag-earshot]
+    branches: [main, integration/brag-earshot-main-sync]
+    paths:
+      - '.agent/skills/brag/**'
+      - '.github/workflows/brag-earshot-runtime.yml'
+  pull_request:
+    branches: [main]
     paths:
       - '.agent/skills/brag/**'
       - '.github/workflows/brag-earshot-runtime.yml'
@@ -16,8 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: brag-earshot
 
       - uses: actions/setup-python@v5
         with:
