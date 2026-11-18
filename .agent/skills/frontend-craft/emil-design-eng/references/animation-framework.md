@@ -1,6 +1,6 @@
 # Animation Decision Framework & Springs
 
-This reference adds Emil-style decision discipline and spring craft. The shared frequency, timing, easing, accessibility, and property rules live in [motion-policy.md](../../motion-engineering/references/motion-policy.md); use that file rather than maintaining another copy of its tables.
+This reference adds Emil-style decision discipline and spring craft. The shared frequency, timing, easing, accessibility, and property rules live in [motion-policy.md](../../../motion-engineering/references/motion-policy.md); use that file rather than maintaining another copy of its tables.
 
 ## 1. Decide whether motion earns its place
 

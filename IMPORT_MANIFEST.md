@@ -2,33 +2,14 @@
 
 ## Skill entrypoints
 
-- Imported `89` `SKILL.md` entrypoint files.
-- These represent `84` unique skill definitions by Git blob identity.
+- Imported `97` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `92` unique skill definitions by Git blob identity.
 - Five duplicate path groups were retained to preserve the existing directory layout.
 
-- `.agent/skills/motion-engineering/animation-engineering/SKILL.md`
-- `.agent/skills/motion-engineering/animation-performance/SKILL.md`
-- `.agent/skills/motion-engineering/animation-vocabulary/SKILL.md`
-- `.agent/skills/apple-design/SKILL.md`
 - `.agent/skills/ask-sonner/SKILL.md`
-- `.agent/skills/motion-engineering/awwwards-motion/SKILL.md`
-- `.agent/skills/brainstorming/SKILL.md`
-- `.agent/skills/brandkit-gen/SKILL.md`
-- `.agent/skills/break-ui/SKILL.md`
-- `.agent/skills/bug-hunt/SKILL.md`
-- `.agent/skills/code-review-workflow/SKILL.md`
-- `.agent/skills/frontend-craft/dark-mode-engineering/SKILL.md`
-- `.agent/skills/dead-code-cleanup/SKILL.md`
-- `.agent/skills/diagnosing-superpowers/SKILL.md`
-- `.agent/skills/dispatching-parallel-agents/SKILL.md`
-- `.agent/skills/doc-audit-sync/SKILL.md`
-- `.agent/skills/emil-design-eng/SKILL.md`
-- `.agent/skills/motion-engineering/find-animation-opportunities/SKILL.md`
-- `.agent/skills/finishing-a-development-branch/SKILL.md`
-- `.agent/skills/fleet-auditor/SKILL.md`
-- `.agent/skills/frontend-craft/frontend-design/SKILL.md`
-- `.agent/skills/gravitas/SKILL.md`
-- `.agent/skills/humanization/legacy-humanizer/SKILL.md`
+- `.agent/skills/brag/SKILL.md`
+- `.agent/skills/brag/references/earshot/earshot/SKILL.md`
+- `.agent/skills/brag/references/earshot/real-sound/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-animation/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-audio/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-cli/SKILL.md`
@@ -37,23 +18,54 @@
 - `.agent/skills/brag/references/hyperframes/hyperframes-keyframes/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-registry/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes/SKILL.md`
-- `.agent/skills/imagegen-frontend/SKILL.md`
-- `.agent/skills/motion-engineering/improve-animations/SKILL.md`
+- `.agent/skills/brainstorming/SKILL.md`
+- `.agent/skills/brandkit-gen/SKILL.md`
+- `.agent/skills/bug-hunt/SKILL.md`
+- `.agent/skills/code-review-workflow/SKILL.md`
+- `.agent/skills/dead-code-cleanup/SKILL.md`
+- `.agent/skills/diagnosing-superpowers/SKILL.md`
+- `.agent/skills/dispatching-parallel-agents/SKILL.md`
+- `.agent/skills/doc-audit-sync/SKILL.md`
+- `.agent/skills/finishing-a-development-branch/SKILL.md`
+- `.agent/skills/fleet-auditor/SKILL.md`
+- `.agent/skills/frontend-craft/SKILL.md`
+- `.agent/skills/frontend-craft/apple-design/SKILL.md`
+- `.agent/skills/frontend-craft/break-ui/SKILL.md`
+- `.agent/skills/frontend-craft/dark-mode-engineering/SKILL.md`
+- `.agent/skills/frontend-craft/emil-design-eng/SKILL.md`
+- `.agent/skills/frontend-craft/frontend-design/SKILL.md`
 - `.agent/skills/frontend-craft/landing-page-design/SKILL.md`
-- `.agent/skills/media-use/SKILL.md`
 - `.agent/skills/frontend-craft/mobile-native/SKILL.md`
-- `.agent/skills/over-engineering-review/SKILL.md`
 - `.agent/skills/frontend-craft/pick-ui-library/SKILL.md`
-- `.agent/skills/pixel-perfect/SKILL.md`
+- `.agent/skills/frontend-craft/pixel-perfect/SKILL.md`
+- `.agent/skills/frontend-craft/prototype/SKILL.md`
+- `.agent/skills/frontend-craft/unslop/SKILL.md`
+- `.agent/skills/frontend-craft/visual-redesign/SKILL.md`
+- `.agent/skills/gravitas/SKILL.md`
+- `.agent/skills/humanization/SKILL.md`
+- `.agent/skills/humanization/blader-rewrite/SKILL.md`
+- `.agent/skills/humanization/legacy-humanizer/SKILL.md`
+- `.agent/skills/humanization/shir-validation/SKILL.md`
+- `.agent/skills/humanization/sloptrim-validation/SKILL.md`
+- `.agent/skills/imagegen-frontend/SKILL.md`
+- `.agent/skills/media-use/SKILL.md`
+- `.agent/skills/motion-engineering/SKILL.md`
+- `.agent/skills/motion-engineering/animation-engineering/SKILL.md`
+- `.agent/skills/motion-engineering/animation-performance/SKILL.md`
+- `.agent/skills/motion-engineering/animation-vocabulary/SKILL.md`
+- `.agent/skills/motion-engineering/awwwards-motion/SKILL.md`
+- `.agent/skills/motion-engineering/find-animation-opportunities/SKILL.md`
+- `.agent/skills/motion-engineering/improve-animations/SKILL.md`
+- `.agent/skills/motion-engineering/remove-animations/SKILL.md`
+- `.agent/skills/motion-engineering/review-animations/SKILL.md`
+- `.agent/skills/motion-engineering/scroll-animations/SKILL.md`
+- `.agent/skills/over-engineering-review/SKILL.md`
 - `.agent/skills/precontext/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
-- `.agent/skills/prototype/SKILL.md`
-- `.agent/skills/motion-engineering/remove-animations/SKILL.md`
 - `.agent/skills/resume-checkpoint/SKILL.md`
-- `.agent/skills/motion-engineering/review-animations/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
-- `.agent/skills/motion-engineering/scroll-animations/SKILL.md`
 - `.agent/skills/security-audit/SKILL.md`
+- `.agent/skills/seo/SKILL.md`
 - `.agent/skills/seo/seo-agentic/SKILL.md`
 - `.agent/skills/seo/seo-audit/SKILL.md`
 - `.agent/skills/seo/seo-backlinks/SKILL.md`
@@ -75,7 +87,6 @@
 - `.agent/skills/seo/seo-sitemap/SKILL.md`
 - `.agent/skills/seo/seo-sxo/SKILL.md`
 - `.agent/skills/seo/seo-technical/SKILL.md`
-- `.agent/skills/seo/SKILL.md`
 - `.agent/skills/subagent-driven-development/SKILL.md`
 - `.agent/skills/test-driven-development/SKILL.md`
 - `.agent/skills/token-coach/SKILL.md`
@@ -86,15 +97,12 @@
 - `.agent/skills/token-optimizer/token-coach/SKILL.md`
 - `.agent/skills/token-optimizer/token-dashboard/SKILL.md`
 - `.agent/skills/token-optimizer/token-optimizer/SKILL.md`
-- `.agent/skills/frontend-craft/unslop/SKILL.md`
 - `.agent/skills/using-git-worktrees/SKILL.md`
 - `.agent/skills/using-superpowers/SKILL.md`
 - `.agent/skills/verification-before-completion/SKILL.md`
-- `.agent/skills/frontend-craft/visual-redesign/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-plans/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
-- `.agent/skills/brag/SKILL.md`
 
 ## Supporting files
 
@@ -107,13 +115,27 @@ The complete supporting file trees (references, scripts, configuration and asset
 - `.agent/skills/frontend-craft/dark-mode-engineering/`
 - `.agent/skills/frontend-craft/mobile-native/`
 - `.agent/skills/frontend-craft/pick-ui-library/`
+- `.agent/skills/frontend-craft/pixel-perfect/` (upstream pipeline guidance retained inline; no separate source references exist)
+- `.agent/skills/frontend-craft/emil-design-eng/`
+- `.agent/skills/frontend-craft/break-ui/` (restored upstream `CATALOG.md` plus a local failure-signatures guide)
+- `.agent/skills/frontend-craft/apple-design/`
+- `.agent/skills/frontend-craft/prototype/` (restored upstream `PICKER.md`)
 
 For the other imported skills, this initial migration contains their `SKILL.md` entrypoints only unless a later migration section below explicitly records supporting files.
 
 
+## Frontend Craft composite expansion
+
+- Expanded Frontend Craft to twelve specialists while keeping each specialist independently loadable and routing to the smallest relevant set.
+- `pixel-perfect` is strictly opt-in for explicit exact-reference replication; a supplied screenshot or URL alone does not activate it.
+- `prototype` is strictly opt-in; `break-ui` is selected only for explicit worst-case UI/data stress testing.
+- `apple-design` and `emil-design-eng` are canonical Frontend Craft design specialists; Motion Engineering retains ownership of production motion implementation.
+- Preserved the Break UI catalog and failure-signature reference, the Prototype picker, and all Apple Design and Emil Design Engineering supporting references.
+
+
 ## Motion Engineering composite
 
-- Added `.agent/skills/motion-engineering/SKILL.md` as the composite entrypoint and nested all nine specialist skill directories beneath `.agent/skills/motion-engineering/`: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. The standalone `apple-design` and `emil-design-eng` skills remain available in `.agent/skills/` but are not members of, or routed by, this composite.
+- Added `.agent/skills/motion-engineering/SKILL.md` as the composite entrypoint and nested all nine specialist skill directories beneath `.agent/skills/motion-engineering/`: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. `apple-design` and `emil-design-eng` are canonical Frontend Craft specialists under `.agent/skills/frontend-craft/`; Motion Engineering links to those design lenses without adding them to its production-motion specialist roster.
 - Supporting reference/configuration files remain preserved in their respective skill directories.
 - Replaced the placeholder `.agent/skills/motion-engineering/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The original upstream copy remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.

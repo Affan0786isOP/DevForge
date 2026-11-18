@@ -1,6 +1,6 @@
 # Component Performance & Craft Checklist
 
-This file is for component-specific craft and review. Shared property tiers, frame budgets, reduced-motion rules, hover gating, blur limits, and Motion-version caveats live in [motion-policy.md](../../motion-engineering/references/motion-policy.md) and [frame-budget-and-pipeline.md](../../animation-performance/references/frame-budget-and-pipeline.md). Do not copy those shared rules into this checklist.
+This file is for component-specific craft and review. Shared property tiers, frame budgets, reduced-motion rules, hover gating, blur limits, and Motion-version caveats live in [motion-policy.md](../../../motion-engineering/references/motion-policy.md) and [frame-budget-and-pipeline.md](../../../motion-engineering/animation-performance/references/frame-budget-and-pipeline.md). Do not copy those shared rules into this checklist.
 
 ## Component cohesion
 
