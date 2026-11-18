@@ -18,6 +18,17 @@ to the normal no-voice workflow.
 
 `/brag` turns the current project website or app into a short, polished, shareable launch video using Hyperframes. It is narrow, opinionated, and fun.
 
+## Composite skill architecture
+
+Brag is the single top-level composite skill and the only entry point for launch-video work. Its workflow owns intake, product understanding, creative direction, storyboard, audio-mode selection, and delivery. Do not invoke the nested reference modules as separate top-level skills.
+
+- **Brag core:** this file plus `references/step-1-inspect.md` through `step-4-deliver.md`, `references/tones.md`, and `references/audio.md`.
+- **Brag Slim:** `slim.md` is an alternate lightweight execution path selected only by the model-dispatch rule above; it is not a separate top-level skill.
+- **HyperFrames:** `references/hyperframes/<module>/SKILL.md` and their supporting references are implementation specialists. Load only the modules required by the current composition; Brag remains the workflow owner.
+- **Earshot / Openverse:** `references/earshot/earshot/SKILL.md`, `OPENVERSE.md`, and `real-sound/` are optional audio reference modules. Load them only for `--real-sfx` or `--real-soundtrack`; they are not independently discoverable skills and their runtime is not a default dependency.
+
+Keep the routing progressive: read this entrypoint first, then only the step files and specialist references selected by the invocation. Do not preload every nested reference, script, or template.
+
 ## What this skill does
 
 1. Reads the current project code to understand the app.
