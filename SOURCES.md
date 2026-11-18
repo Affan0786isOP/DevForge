@@ -13,7 +13,7 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb) | `brandkit-gen`, `imagegen-frontend`, `pixel-perfect`, `frontend-craft/visual-redesign`, `awwwards-motion`, and `frontend-craft/landing-page-design` | The landing-page skill combines the upstream `awwwards-hero` and `awwwards-sections` materials. DevForge's copies are edited/adapted, not byte-identical. Source commit: `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. |
 | [alexgreensh/token-optimizer](https://github.com/alexgreensh/token-optimizer) | `token-optimizer`, `token-coach`, `token-dashboard`, `fleet-auditor`, `resume-checkpoint` | Corresponding upstream skills identified. Content has been edited or expanded; the Resume Checkpoint match is especially close. |
 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | The complete SEO skill family: `seo` router and specialists `seo-agentic`, `seo-audit`, `seo-backlinks`, `seo-cluster`, `seo-competitor-pages`, `seo-content`, `seo-content-brief`, `seo-dataforseo`, `seo-drift`, `seo-flow`, `seo-geo`, `seo-google`, `seo-image-gen`, `seo-images`, `seo-page`, `seo-plan`, `seo-programmatic`, `seo-schema`, `seo-sitemap`, `seo-sxo`, and `seo-technical`. | Source family confirmed across the DevForge SEO directory. Specialist metadata identifies AgriciDaniel as author for the adapted 2.5.x skills; `seo-content-brief` credits Puneetindersingh. DevForge's `/seo` lifecycle router is substantially customized. `seo-flow` retains separate attribution to the FLOW framework at [AgriciDaniel/flow](https://github.com/AgriciDaniel/flow). Previously recorded source commit: `468ed5b0d9e3249394783710e54abb02837e326b`. |
-| [blader/humanizer](https://github.com/blader/humanizer) | `humanization/blader-rewrite` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
+| [blader/humanizer](https://github.com/blader/humanizer) | `humanization/blader-rewrite` and legacy `.agent/skills/humanizer` package snapshot | `humanization/blader-rewrite` remains an exact byte-for-byte match by Git blob SHA. The legacy `.agent/skills/humanizer` package explicitly records `blader` as author, links the canonical repository in its plugin manifest and retained upstream README, and contains a 4.1.0 package snapshot. The current public `main` entrypoint is 4.0.0, so do not call the retained 4.1.0 snapshot byte-identical to current upstream. |
 | [shir-danishyar/humanize](https://github.com/shir-danishyar/humanize) | `humanization/shir-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
 | [seyedehsanhadi/sloptrim](https://github.com/seyedehsanhadi/sloptrim) | `humanization/sloptrim-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | `brag` | Strong content match (approximately 88% normalized word overlap). DevForge's workflow should be treated as adapted, not byte-identical. |
@@ -54,6 +54,7 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | `media-use` | Exact file match with `coco-research/coco`'s HyperFrames `media-use` skill. |
 | `writing-skills` | Condensed adaptation corresponding to `derHaken/SuperAntigravity`'s writing-skills guide. |
 | Superpowers development workflow | Five exact skill-file matches confirmed. Other similarly named workflow skills are recorded individually above as adaptations where matched. |
+| `humanizer` (legacy package) | Retained `blader/humanizer` v4.1.0 package snapshot, with explicit upstream metadata. Current `SKILL.md` is a legacy entrypoint; use the Humanization composite for current rewriting. |
 
 ## DevForge composite routers
 
@@ -72,11 +73,10 @@ The following skills were identified by the project owner as original work and a
 
 ## Skills with no confirmed upstream source yet
 
-The following five current, non-router skill definitions still have no confirmed upstream source after this pass. **Not found does not mean original**; it means no reliable upstream match has been established yet.
+The following four current, non-router skill definitions still have no confirmed upstream source after this pass. **Not found does not mean original**; it means no reliable upstream match has been established yet.
 
 - `.agent/skills/frontend-craft/dark-mode-engineering/SKILL.md`
 - `.agent/skills/scroll-animations/SKILL.md`
-- `.agent/skills/humanizer/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 
@@ -99,4 +99,4 @@ The following five current, non-router skill definitions still have no confirmed
 
 ## Audit status
 
-The current tree contains 95 `SKILL.md` paths: 80 have a confirmed upstream relationship recorded above, two are owner-identified original skills, three are DevForge composite routers, and five remain unverified. The remaining five paths are duplicate entrypoint copies of already-counted definitions in the token-optimizer family. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
+The current tree contains 95 `SKILL.md` paths: 81 have a confirmed upstream relationship recorded above, two are owner-identified original skills, three are DevForge composite routers, and four remain unverified. The remaining five paths are duplicate entrypoint copies of already-counted definitions in the token-optimizer family. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
