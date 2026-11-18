@@ -2,7 +2,7 @@ name: Humanization validation
 
 on:
   push:
-    branches: [feat/humanization-composite]
+    branches: [main, refactor/humanization-legacy-integration]
   pull_request:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check pytest
       - name: Validate preserved DevForge Humanizer package
         run: |
-          python .agent/skills/humanizer/scripts/validate-package.py
+          python .agent/skills/humanization/legacy-humanizer/scripts/validate-package.py
           python .agent/skills/humanizer/scripts/test-humanizer.py
       - name: Test composite contract and realistic writing cases
         run: python -m unittest discover -s .agent/skills/humanization/tests -p "test_*.py" -v

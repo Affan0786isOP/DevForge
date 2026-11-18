@@ -16,7 +16,7 @@ Every run: read [canonical-rules.md](references/canonical-rules.md) and [routing
 - [Blader rewrite](blader-rewrite/SKILL.md) is the **only** primary rewriting engine.
 - [Shir validation](shir-validation/SKILL.md) independently checks the rewrite. It does not rewrite.
 - [Sloptrim diagnostics](sloptrim-validation/SKILL.md) supplies a second, local detector. It does not rewrite or decide authorship.
-- The existing [DevForge Humanizer](../humanizer/SKILL.md) is retained as a compatibility/reference skill. Consult its recovered catalogues and examples when useful; do not run it as another rewrite pass.
+- [Legacy Humanizer](legacy-humanizer/SKILL.md) is retained as a compatibility/reference package. Consult its catalogues and examples when useful; do not run it as another rewrite pass. New rewrites must use Blader.
 
 ## Workflow
 
