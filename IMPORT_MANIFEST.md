@@ -128,6 +128,16 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 - Load only the selected specialist and its required references.
 
 
+## Brag composite skill and audio integration
+
+- `.agent/skills/brag/SKILL.md` is the sole top-level Brag entrypoint and composite router. It owns intake, planning, storyboard, audio-mode selection, HyperFrames handoff, validation, and delivery.
+- `.agent/skills/brag/slim.md` is an alternate lightweight path selected by Brag's invocation dispatch; it is not a separate top-level skill.
+- The eight HyperFrames `SKILL.md` files under `references/hyperframes/` are embedded implementation specialists, not top-level skill entrypoints. Brag loads only the relevant module(s) per run.
+- `references/earshot/earshot/SKILL.md` and `references/earshot/real-sound/SKILL.md` are optional nested audio modules. They are loaded only for `--real-sfx` / `--real-soundtrack`; Openverse discovery and licence checks are routed through Brag's adapter.
+- Earshot runtime is installed separately at pinned release `v0.4.1`; it is not a DevForge or default Brag dependency. Vendored code and its MIT licence remain under `references/earshot/`.
+- Default Brag remains usable without Earshot. The CI workflows validate both this independence and the opt-in Earshot path on the integration branch and main.
+
+
 ## Brag and HyperFrames supporting-file migration
 
 - Migrated all 270 files from the eight HyperFrames skill directories into `.agent/skills/brag/references/hyperframes/<skill-name>/`, preserving their internal relative paths.
