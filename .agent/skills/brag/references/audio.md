@@ -4,6 +4,65 @@ All SFX are CC0 (Kenney.nl, public domain). Music and SFX should be used by defa
 
 Bias toward a smooth, professional result: one tasteful music bed plus a small number of well-timed SFX usually feels better than silence.
 
+## Real-audio modes (opt-in)
+
+Normal `/brag` runs keep the existing bundled CC0 SFX library, bundled music,
+and Hyperframes-native audio placement. Do not install Earshot or make network
+requests for a normal run.
+
+### `--real-sfx`: real recordings for effects, existing music path
+
+1. Read `references/earshot/OPENVERSE.md`. Use Openverse's free audio API
+   (anonymous requests are sufficient for normal discovery) to find candidates;
+   also use the upstream real-sound sourcing guidance for Freesound/Mixkit when
+   it improves the result. Openverse is a discovery index, not proof of rights.
+2. Open the original provider's item page (`foreign_landing_url` for Openverse)
+   and read the exact licence and item restrictions there. Record the item URL,
+   title, creator, exact licence/version, download URL, and a ready-to-use
+   attribution line in the real-sound manifest. Never mark a licence confirmed
+   from Openverse metadata or a search-result snippet alone.
+3. Accept only CC0 / public domain or CC BY 2.0–4.0 with attribution. Reject
+   NC, ND, SA, Sampling+, personal/editorial/custom, disputed, missing, or
+   unknown terms. For CC BY, preserve title, creator, source URL, licence name
+   and licence URL, and note that the recording was edited. The vendored audit
+   script is the final policy check; do not loosen its allow-list.
+4. Use Earshot `rank`, `find`, `describe`, `match`, and `realness` to
+   shortlist and verify candidates. Run realness on the exact trim used, not
+   only the full multi-take file. A likely-synthesized trim is rejected; an
+   uncertain trim needs its evidence and a trim-level re-check recorded.
+   Earshot's realness model is acoustic evidence, not proof of provenance or
+   licensing: source-page and licence checks remain mandatory.
+5. Copy only approved audio into
+   `<output-dir>/composition/assets/sfx/` before rendering. Hyperframes owns
+   clip placement, timing, track indices and mix in this mode. Keep the
+   manifest and credits in `<output-dir>/audio/`; never commit downloaded
+   third-party audio into DevForge. If no approved real recording is available
+   for a cue, leave that cue silent and disclose the gap; do not quietly swap in
+   a generated effect or an unverified bundled sound.
+
+### `--real-soundtrack`: full real-recording soundtrack
+
+Read `references/earshot/real-sound/SKILL.md` and follow its staged workflow,
+including cue extraction, sourcing, per-item licence audit, deterministic mix,
+mastering, credits and final Earshot QA. Use its vendored scripts and templates.
+Keep source audio in the run's output directory only.
+
+In this mode Hyperframes owns the visual composition and video-only render;
+Earshot owns the soundtrack mix. Do not also add Hyperframes music/SFX clips,
+or the film will contain duplicate audio. Mux the verified
+`audio/soundtrack.wav` onto the rendered picture using the vendored
+`scripts/mux.mjs` after the audio audit and credits gate. Honour
+`--no-music` / `--no-sfx` by omitting those layers in the sound brief.
+
+### Runtime and privacy
+
+Earshot is optional and runs locally on CPU. See
+`references/earshot/README.md` for its pinned install and prerequisites.
+The normal Brag workflow must not install the large PyTorch/Transformers
+dependency set. Do not install or invoke Earshot's optional `llm` extra:
+it can upload audio to Google for critique. Any such upload requires separate,
+explicit user consent for that specific audio and must never happen by default.
+
 ---
 
 ## Audio-reactive visuals
