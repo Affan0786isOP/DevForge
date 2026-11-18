@@ -5,7 +5,7 @@ on:
     branches: [brag-earshot]
     paths:
       - '.agent/skills/brag/**'
-      - '.github/workflows/brag-fast.yml'
+      - '.github/workflows/brag-earshot-runtime.yml'
   workflow_dispatch:
 
 permissions:
