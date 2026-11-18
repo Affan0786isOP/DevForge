@@ -2,8 +2,8 @@
 
 **Status:** Active roadmap — updated 2026-11-18  
 **Repository:** `Affan0786isOP/DevForge`  
-**Baseline:** `main` at `7c21856b1757d5cabd5cc538e8954cd11bc0c3b2`  
-**Branch state:** `main` plus active feature branch `feat/autonomous-development-composite`.  
+**Baseline:** `main` at `46493ed2dd4bba3cdc708075c34e6d44d9821258`  
+**Branch state:** `main` plus active feature branch `feat/subagent-systems-composite`.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -20,15 +20,13 @@ DevForge uses progressive-loading composite skills: a concise entrypoint routes 
 | Brag | Complete | Single video-workflow entrypoint; HyperFrames specialists are embedded as progressive reference modules. Earshot remains optional. Capture routing, token optimization, and final video QA are incorporated. |
 | Search Visibility (/seo) | Complete | Lifecycle coordinator and 21 nested specialist entrypoints, with supporting references and validation. |
 
-Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), and PR #12 (Frontend Craft expansion).
+Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (Frontend Craft expansion), and PR #13 (Autonomous Development).
 
 ## Prioritized remaining work
 
-### 1. Autonomous Development composite — P0 / implementation in progress
+### 1. Autonomous Development composite — Complete
 
 **Intent:** Establish the lifecycle coordinator for request understanding, design, planning, implementation, verification, and safe branch completion. It owns lifecycle routing, not subagent orchestration.
-
-**Implementation branch:** `feat/autonomous-development-composite`
 
 **Migration decisions:**
 - Six lifecycle specialists are nested beneath `.agent/skills/autonomous-development/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch. Precontext is also nested and mandatory on every activation; Doc Audit Sync is invoked only when required documentation is missing or inaccessible.
@@ -37,19 +35,22 @@ Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimizat
 - `subagent-driven-development` and `dispatching-parallel-agents` remain outside this composite for Subagent Systems.
 - README, import manifest, and source register are updated with the migration.
 
-**Remaining before completion:** Validate the full diff and reference paths, run applicable repository checks, inspect CI, and open a reviewable PR. Do not mark complete until merged into `main`.
+**Completed:** Merged as PR #13 at commit `46493ed2dd4bba3cdc708075c34e6d44d9821258`. Precontext is mandatory on every activation; Doc Audit Sync is conditional.
 
-### 2. Subagent Systems composite — P0 / next after Autonomous Development
+### 2. Subagent Systems composite — P0 / implementation in progress
+
+**Implementation branch:** `feat/subagent-systems-composite`
 
 **Intent:** Create a focused composite for subagent design, orchestration, delegation, and coordination. This is distinct from the general autonomous-development lifecycle.
 
-**Next actions:**
-1. Audit the current repository for subagent-related skills, nested references, prompts, templates, scripts, and agent definitions.
-2. Identify which capabilities genuinely belong together and which should remain independent.
-3. Map overlaps with existing composites—especially Motion Engineering, Frontend Craft, Brag, Humanization, and Superpowers-derived workflows—without duplicating specialist instructions.
-4. Propose the target tree, router responsibilities, and routing matrix before moving anything.
-5. Implement on a dedicated branch, preserving file content, metadata, provenance, direct invocation where useful, and all support paths.
-6. Validate routing, negative cases, authorization boundaries, links, and before/after inventories; update README and import manifest.
+**Implemented in this branch:**
+- Audited the existing subagent specialists, missing references, upstream dependencies, and domain-specific orchestration overlap.
+- Added a compact root router with explicit activation boundaries and specialist routing.
+- Moved both existing specialists beneath the composite; Parallel Dispatch is preserved byte-for-byte and SDD's missing references are repaired.
+- Added shared delegation, topology, handoff, and coordination references plus three prompt templates.
+- Updated README, source register, import manifest, third-party notices, and this roadmap.
+
+**Remaining:** Validate branch diff, path/link integrity, source attribution, and CI; then open a reviewable PR. Mark complete only after merge to `main`.
 
 **Guardrail:** Do not make this a generic router that intercepts every task involving an agent. Route only explicit subagent architecture/orchestration work and clear delegation needs.
 
@@ -118,4 +119,4 @@ For each proposed composite, independently:
 
 ## Immediate next step
 
-Complete review and validation of **Autonomous Development** on `feat/autonomous-development-composite`, then merge only after required checks and approval. Begin the **Subagent Systems** audit after Autonomous Development is integrated into `main`.
+Complete validation and merge of **Subagent Systems** on `feat/subagent-systems-composite`; only then proceed to Engineering Quality.

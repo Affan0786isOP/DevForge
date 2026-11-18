@@ -112,3 +112,16 @@ The two supporting references `autonomous-development/brainstorming/references/p
 ## Audit status
 
 The current tree contains 98 `SKILL.md` paths representing 93 unique skill definitions by Git blob identity; five duplicate path groups are retained. The provenance category counts in earlier audit notes have not yet been fully reconciled to this current inventory. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
+
+
+## Subagent Systems provenance
+
+- `.agent/skills/subagent-systems/SKILL.md` and the four shared orchestration references are DevForge-authored, informed by the following reference-only sources. No source code or substantial text from these repositories was vendored:
+  - [vmitsaras/Agent-Skills — Subagent Delegation Router](https://github.com/vmitsaras/Agent-Skills/tree/main/skills/project-planning/subagent-delegation-router): delegation fit, decomposition, dependency mapping, and ownership.
+  - [SkillMedev/skills — Agent Orchestration](https://github.com/SkillMedev/skills/tree/main/skills/agent-orchestration): topology, execution budgets, and failure handling.
+  - [aws-solutions/konductor — Delegation Protocol](https://github.com/aws-solutions/konductor/tree/main/skills/delegation-protocol): structured delegation contracts; runtime registry assumptions excluded.
+  - [Chrike/coding-agent-skills — Agent Workflow](https://github.com/Chrike/coding-agent-skills/tree/main/skills/agent-workflow): evidence handoffs, ownership, coordination, and verification.
+  - [provencher/codex-skills — Orchestrate](https://github.com/provencher/codex-skills/tree/main/orchestrate): coordinator decomposition and synthesis patterns.
+  - [Moeblack/subagent-orchestration-skill](https://github.com/Moeblack/subagent-orchestration-skill): runtime-independent serial fallback patterns.
+- `.agent/skills/subagent-systems/subagent-driven-development/` is adapted from [obra/superpowers](https://github.com/obra/superpowers), pinned to commit `22f0b463e7a5e579904dd6211a520321035526f7`. Its task loop, prompts, and missing references are adapted for DevForge; upstream scripts were inspected but not copied. License notice is in `docs/third-party-notices.md`.
+- `.agent/skills/subagent-systems/dispatching-parallel-agents/SKILL.md` is the existing Superpowers-derived DevForge skill moved without content changes.
