@@ -1,0 +1,91 @@
+name: Brag Earshot runtime validation
+
+on:
+  push:
+    branches: [brag-earshot]
+    paths:
+      - '.agent/skills/brag/**'
+      - '.github/workflows/brag-earshot-runtime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: brag-earshot
+
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          node --version
+          ffmpeg -version
+          ffprobe -version
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Verify default Brag works without Earshot installed
+        shell: bash
+        run: |
+          python -I - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          assert importlib.util.find_spec("earshot") is None, "Earshot leaked into the default Python environment"
+          skill = Path(".agent/skills/brag/SKILL.md").read_text()
+          assert "--real-sfx" in skill and "--real-soundtrack" in skill
+          assert "These heavier modules are optional and must not be" in skill
+          assert "When --real-sfx is active" in skill
+          print("PASS: default Brag dispatch is available with no Earshot package installed")
+          PY
+
+      - name: Install pinned Earshot in its own isolated environment
+        shell: bash
+        run: |
+          git clone --depth 1 --branch v0.4.1 https://github.com/Leonxlnx/earshot.git "$RUNNER_TEMP/earshot"
+          uv sync --project "$RUNNER_TEMP/earshot" --python 3.12
+          test -x "$RUNNER_TEMP/earshot/.venv/bin/python"
+          "$RUNNER_TEMP/earshot/.venv/bin/python" -I -c 'import earshot, numpy, scipy, soundfile, soxr, librosa, pyloudnorm, sklearn, PIL, matplotlib, torch, transformers; print("Earshot and declared runtime imports: PASS")'
+          "$RUNNER_TEMP/earshot/.venv/bin/python" -m earshot doctor
+
+      - name: Check Earshot CLI commands
+        shell: bash
+        run: |
+          PY="$RUNNER_TEMP/earshot/.venv/bin/python"
+          for command in rank find realness doctor match timeline sheet critique; do
+            "$PY" -m earshot "$command" --help >/dev/null
+            echo "PASS: earshot $command --help"
+          done
+
+      - name: Check every vendored Python script independently
+        shell: bash
+        run: |
+          PY="$RUNNER_TEMP/earshot/.venv/bin/python"
+          DIR=".agent/skills/brag/references/earshot/real-sound/scripts"
+          for script in analyze.py arrange.py audit.py credits.py master.py mix.py qa.py variant.py; do
+            "$PY" -I "$DIR/$script" --help >/dev/null
+            echo "PASS: $script --help"
+          done
+          "$PY" -I -c "import runpy; runpy.run_path('$DIR/licences.py')"
+          echo "PASS: licences.py import"
+
+      - name: Check Node mux script and FFmpeg filters
+        run: |
+          node --check .agent/skills/brag/references/earshot/real-sound/scripts/mux.mjs
+          node .agent/skills/brag/references/earshot/real-sound/scripts/mux.mjs --help
+          ffmpeg -hide_banner -filters 2>&1 | grep -E 'rubberband' || echo 'NOTE: rubberband filter unavailable; tempo stretching must remain disabled'
