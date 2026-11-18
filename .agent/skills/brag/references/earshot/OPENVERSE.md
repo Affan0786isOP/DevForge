@@ -43,7 +43,11 @@ read in the real-sound audit manifest. The Openverse `license`,
 `license_version`, `license_url` and `attribution` fields are useful
 cross-checks, but never confirm a licence from aggregator metadata alone.
 Reject the candidate if the original page is unavailable, contradictory,
-missing its licence, or carries restrictions incompatible with the film.
+missing its licence, or carries restrictions incompatible with the film. Also
+reject records without a non-empty title, a source-verifiable creator/uploader,
+and an original item-page URL: Earshot's credit generator reads `title`,
+`author`, and `page_url`, and otherwise can emit incomplete `None` credits even
+for CC0/public-domain works. Do not invent a creator name to fill a blank.
 
 ## Licence policy
 
