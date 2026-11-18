@@ -1,6 +1,10 @@
-# Step 1: Inspect the project
+# Step 1: Inspect the project or capture the live product
 
-Read the project directory to understand what you're bragging about.
+First identify the evidence source. Follow the **Evidence-source routing** in the Brag entrypoint. This reference describes the repository/source path; it is not the default route for a supplied live URL.
+
+## Source-inspection route (repository or local project)
+
+Use this route when the user supplies the current project, a repository/source tree, or asks you to inspect the code. Do not substitute a browser screenshot for source evidence about product behavior, claims or implementation. If a live URL is also supplied, keep the source and browser evidence separate and use both.
 
 ## What to look for
 
