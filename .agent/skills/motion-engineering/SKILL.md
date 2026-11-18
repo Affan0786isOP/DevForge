@@ -5,23 +5,23 @@ description: Route animation and motion tasks to the smallest relevant specialis
 
 # Motion Engineering
 
-A lightweight index for the DevForge motion skill family. This is a router, not a bundle of all motion instructions. The shared rules and cross-skill exceptions live in [motion-policy.md](references/motion-policy.md); consult it whenever a task needs shared timing, accessibility, property, or performance decisions.
+A lightweight composite entrypoint for the DevForge motion skill family. The nine specialist skills and their supporting files are nested beneath this directory; this file routes to them without duplicating their instructions. The shared rules and cross-skill exceptions live in [motion-policy.md](references/motion-policy.md); consult it whenever a task needs shared timing, accessibility, property, or performance decisions.
 
-**Do not preload the component skills.** Identify the user's goal and target platform, select the smallest useful skill set, then read only the selected component `SKILL.md` files and the references they explicitly require.
+**Do not preload the specialist skills.** Identify the user's goal and target platform, select the smallest useful skill set, then read only the selected nested `SKILL.md` files and the references they explicitly require. Specialist entrypoints live at `motion-engineering/<specialist>/SKILL.md`.
 
 ## Specialist skill index
 
 | Specialist | Invoke when | Mode and boundary |
 |---|---|---|
-| `animation-engineering` | Building or implementing component animations, transitions, gestures, springs, micro-interactions, or native/web motion | Implementation; routes by platform and stack |
-| `animation-performance` | Web motion is janky, drops frames, stutters, or needs browser rendering-pipeline diagnosis | Web performance diagnosis and recommendations; not React Native thread diagnosis |
-| `animation-vocabulary` | The user describes an effect but wants its correct motion term | Naming and explanation only |
-| `find-animation-opportunities` | Finding places in an existing interface where motion would genuinely help | Read-only discovery; proposes, does not implement |
-| `improve-animations` | Auditing existing motion and producing a prioritized improvement plan | Audit/planning is read-only on application source; an explicit `execute <plan>` is a separate delegated implementation workflow |
-| `remove-animations` | Reducing over-animation or deleting motion that has no user benefit | Subtractive implementation only; never adds or retunes motion |
-| `review-animations` | Reviewing a motion diff or implementation against explicit craft standards | Review only; does not implement fixes |
-| `scroll-animations` | Designing or implementing scroll-triggered or scroll-linked motion on the web | Scroll-specific implementation; use its platform and accessibility checks |
-| `awwwards-motion` | The user explicitly asks for an award-caliber, editorial, immersive, or highly choreographed motion direction | Optional creative extension; not a default engineering requirement |
+| [`animation-engineering`](animation-engineering/SKILL.md) | Building or implementing component animations, transitions, gestures, springs, micro-interactions, or native/web motion | Implementation; routes by platform and stack |
+| [`animation-performance`](animation-performance/SKILL.md) | Web motion is janky, drops frames, stutters, or needs browser rendering-pipeline diagnosis | Web performance diagnosis and recommendations; not React Native thread diagnosis |
+| [`animation-vocabulary`](animation-vocabulary/SKILL.md) | The user describes an effect but wants its correct motion term | Naming and explanation only |
+| [`find-animation-opportunities`](find-animation-opportunities/SKILL.md) | Finding places in an existing interface where motion would genuinely help | Read-only discovery; proposes, does not implement |
+| [`improve-animations`](improve-animations/SKILL.md) | Auditing existing motion and producing a prioritized improvement plan | Audit/planning is read-only on application source; an explicit `execute <plan>` is a separate delegated implementation workflow |
+| [`remove-animations`](remove-animations/SKILL.md) | Reducing over-animation or deleting motion that has no user benefit | Subtractive implementation only; never adds or retunes motion |
+| [`review-animations`](review-animations/SKILL.md) | Reviewing a motion diff or implementation against explicit craft standards | Review only; does not implement fixes |
+| [`scroll-animations`](scroll-animations/SKILL.md) | Designing or implementing scroll-triggered or scroll-linked motion on the web | Scroll-specific implementation; use its platform and accessibility checks |
+| [`awwwards-motion`](awwwards-motion/SKILL.md) | The user explicitly asks for an award-caliber, editorial, immersive, or highly choreographed motion direction | Optional creative extension; not a default engineering requirement |
 
 ## Routing procedure
 
