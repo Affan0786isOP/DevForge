@@ -61,6 +61,7 @@ landing-page-only, write "none — landing-page only" and rely on Key moments in
 
 ## Audio direction
 - Role: [warm bed / sparse professional accents / cinematic support / dense rhythmic layer / intentional silence]
+- Real-audio mode: [default / real SFX / full real-recording soundtrack; include the requested flag or natural-language intent]
 - Music: [candidate track / mood / none only if disabled, missing, or intentionally silent]
 - Music treatment: [start time, volume posture, fade-in/out intent, beat/swell notes]
 - Music cue guidance: [preset cue file read / unavailable; list 1-3 strongCue timestamps for major moments; list beat-grid windows for sequential events]
@@ -181,6 +182,14 @@ Hyperframes can implement both patterns well — but only if the plan specifies 
 ## Audio planning
 
 Choose the music direction in the plan. Leave exact SFX file selection and exact timestamps to Hyperframes during composition, because SFX should match the actual visual implementation.
+
+When the plan selects real SFX, identify the on-screen cue needs and source
+recordings through Openverse / approved providers before composition. Each used
+asset needs a source-page licence record, attribution where required, and an
+Earshot realness check on the trim used. Do not plan a synthetic fallback for a
+real-recording request. For a full real soundtrack, label the mode explicitly
+and follow the Earshot real-sound brief / process instead of Hyperframes audio
+clips.
 
 Default posture: include audio. Pick a music bed and a few tasteful SFX unless the user passed `--no-music` / `--no-sfx`, the assets are missing, or silence is explicitly part of the concept.
 

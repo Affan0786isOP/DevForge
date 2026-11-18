@@ -1,0 +1,59 @@
+name: Brag fast checks
+
+on:
+  push:
+    branches: [brag-earshot]
+    paths:
+      - '.agent/skills/brag/**'
+      - '.github/workflows/brag-earshot-runtime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: brag-earshot
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify default Brag remains independent of Earshot
+        run: |
+          python -I - <<'PY'
+          import importlib.util
+          from pathlib import Path
+
+          assert importlib.util.find_spec("earshot") is None
+          skill = Path(".agent/skills/brag/SKILL.md").read_text()
+          assert "--real-sfx" in skill and "--real-soundtrack" in skill
+          assert "These heavier modules are optional" in skill
+          assert "must not be" in skill
+          print("PASS: normal Brag does not require Earshot")
+          PY
+
+      - name: Check vendored Python syntax
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+
+          scripts = Path(".agent/skills/brag/references/earshot/real-sound/scripts")
+          files = sorted(scripts.glob("*.py"))
+          assert files, "No vendored Python scripts found"
+          for path in files:
+              ast.parse(path.read_text(), filename=str(path))
+              print(f"PASS: {path.name}")
+          PY
+
+      - name: Check Node syntax
+        run: node --check .agent/skills/brag/references/earshot/real-sound/scripts/mux.mjs

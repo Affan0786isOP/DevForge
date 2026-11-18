@@ -9,7 +9,7 @@ You built it. Now let's brag about it.
 
 ## Invocation dispatch (must happen first)
 
-**Model check.** If you are Claude Opus 5.5 and the invocation doesn't ask for the full workflow (`--full`, "use the full brag") or for voiceover (`--voice`, which brag-slim doesn't do), switch to brag-slim: read `<skill-dir>/slim.md` (the /brag-slim skill, bundled here) and follow it for the rest of this run instead of this file. Pass along the user's input, and pass any other options (`--no-music`, `--title`, …) as plain-language direction. Tell the user in one line first, e.g. "You're on Opus 5.5, so I'm using /brag-slim: I build the whole video myself. Say 'use the full brag' to switch back." If you are any other model, or can't tell which model you are, skip this check.
+**Model check.** If you are Claude Opus 5.5 and the invocation doesn't ask for the full workflow (`--full`, "use the full brag"), voiceover (`--voice`, which brag-slim doesn't do), or real-recording audio (`--real-sfx` / `--real-soundtrack`, which require the full Hyperframes + Earshot workflow), switch to brag-slim: read `<skill-dir>/slim.md` (the /brag-slim skill, bundled here) and follow it for the rest of this run instead of this file. Pass along the user's input, and pass any other supported options (`--no-music`, `--title`, …) as plain-language direction. Never route a real-audio request into brag-slim or silently drop either real-audio flag. Tell the user in one line first, e.g. "You're on Opus 5.5, so I'm using /brag-slim: I build the whole video myself. Say 'use the full brag' to switch back." If you are any other model, or can't tell which model you are, skip this check.
 
 Before inspecting the project, parse the complete `/brag` invocation. If the
 invocation contains `--voice`, set `voice.enabled = true`. Enable narration
@@ -48,10 +48,19 @@ Parse these options:
 | `--no-sfx` | flag | sfx on |
 | `--title` | string | inferred from project |
 | `--voice` | flag | narration off |
+| `--real-sfx` | flag | existing bundled SFX | real licensed recordings for SFX |
+| `--real-soundtrack` | flag | existing Hyperframes audio path | full Earshot real-recording soundtrack path |
 
 Voice is opt-in. If `--voice` is present, use Kokoro via Hyperframes and do
 not add any provider-selection logic. The voice workflow is intentionally
 single-provider.
+
+Audio source flags are opt-in. `--real-sfx` replaces the bundled SFX choices
+with real, item-verified recordings and leaves the existing music workflow
+unchanged. `--real-soundtrack` routes all enabled soundtrack layers through
+Earshot's real-recording workflow and implies `--real-sfx`. `--no-sfx` and
+`--no-music` still disable their respective layers. Do not silently fall back
+to synthesized or unverified audio when a real-audio flag was requested.
 
 Tone can be a preset (`default`, `polished`, `yc-parody`, `chaotic`, `deadpan`, `cinematic`, `app-store`) or a creative direction such as "fake Series A launch from 2016", "museum exhibit", or "overproduced mobile game ad".
 
@@ -105,6 +114,14 @@ Write `<output-dir>/brag-plan.md` (where `<output-dir>` is `brag-output/` or the
 
 When music is selected, include a compact `Music cue guidance` section: read the bundled track's cue preset from `<skill-dir>/assets/music/cues/` if present, otherwise note cues will be detected at composition time (any track now supports beat sync — see `references/audio.md`). Cue metadata is optional timing guidance only: story, readability, pacing, and product clarity stay primary.
 
+When `--real-sfx` is active, read `references/earshot/OPENVERSE.md` and
+`references/earshot/earshot/SKILL.md`; source only real recordings with
+item-page-verified licences, verify the exact used trim with Earshot, and keep
+the attribution manifest with the output. When `--real-soundtrack` is active,
+also read `references/earshot/real-sound/SKILL.md` and its routed references,
+templates, and scripts. These heavier modules are optional and must not be
+pulled into normal Brag runs.
+
 **Gate:** `<output-dir>/brag-plan.md` exists with a full storyboard. Scene durations sum to 15–25 seconds.
 
 ---
@@ -122,6 +139,18 @@ When music is selected, include a compact `Music cue guidance` section: read the
 **Read:** [references/step-3-compose.md](references/step-3-compose.md)
 **Read:** [references/audio.md](references/audio.md)
 
+If `--real-sfx` is active, also read
+`references/earshot/OPENVERSE.md`,
+`references/earshot/earshot/SKILL.md`,
+`references/earshot/real-sound/references/licences.md`,
+`references/earshot/real-sound/templates/manifest_entry.json`,
+`references/earshot/real-sound/templates/prompts/sourcing.md`, and the
+vendored `real-sound/scripts/licences.py`, `audit.py`, and `credits.py`
+to apply the upstream sourcing process, source-level policy, manifest schema
+and publication gate. If `--real-soundtrack` is active, read
+`references/earshot/real-sound/SKILL.md` and its supporting modules. These
+are reference modules owned by `/brag`, not separate top-level skills.
+
 Write the composition brief and use Hyperframes to create the video implementation in `<output-dir>/composition/`.
 
 `/brag` owns the product angle, source material, storyboard, tone, format, audio selection, music cue guidance, and delivery expectations. Hyperframes owns the concrete composition structure, exact animation timing, animation mechanics, runtime choices, linting rules, and render workflow.
@@ -137,6 +166,11 @@ Write the composition brief and use Hyperframes to create the video implementati
 Validate, preview, render to `<output-dir>/brag.mp4`, pick the best poster frame into `<output-dir>/brag.jpg`, bake that poster as the video's frame 0 so it's the idle thumbnail everywhere, and write `<output-dir>/share-copy.txt`.
 
 **Gate:** `<output-dir>/brag.mp4` exists. A best-frame poster `<output-dir>/brag.jpg` is picked (not an arbitrary frame) and baked as frame 0 of `brag.mp4`. Share copy is written.
+
+For `--real-sfx`, every selected external effect must have an item-page licence
+record and an Earshot realness check on the exact trim used. For
+`--real-soundtrack`, the licence audit, credits generation, final mux, and
+Earshot final-film QA are also required before delivery.
 
 ---
 
