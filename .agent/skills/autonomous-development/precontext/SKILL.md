@@ -5,6 +5,10 @@ description: Tells the agent which critical project context, architecture, rules
 
 # Precontext: Mandatory Orientation Before Development
 
+## Autonomous Development integration
+
+When the Autonomous Development composite is active, execute this orientation step on every activation, before task classification, design, planning, or implementation. Scale the depth of inspection to the task, but never skip the orientation pass. First inspect existing project documentation and context; do not create or synchronize documentation merely because this skill activated. Invoke the separately maintained `doc-audit-sync` skill only when required foundational project documentation is genuinely unavailable (missing or inaccessible) and must be bootstrapped before work can proceed. If the relevant documentation exists, read it and continue without invoking `doc-audit-sync`. Do not use `doc-audit-sync` as a substitute for reading existing docs or as a routine post-change documentation sweep.
+
 Before planning, modifying code, refactoring, or authoring features in any codebase, an agent must discover, read, and internalize foundational project context files and leverage the codebase knowledge graph.
 
 This prevents common architectural violations such as:

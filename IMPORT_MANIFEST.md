@@ -2,10 +2,11 @@
 
 ## Skill entrypoints
 
-- Imported `97` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `92` unique skill definitions by Git blob identity.
+- Imported `98` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `93` unique skill definitions by Git blob identity.
 - Five duplicate path groups were retained to preserve the existing directory layout.
 
+- `.agent/skills/autonomous-development/SKILL.md`
 - `.agent/skills/ask-sonner/SKILL.md`
 - `.agent/skills/brag/SKILL.md`
 - `.agent/skills/brag/references/earshot/earshot/SKILL.md`
@@ -18,7 +19,7 @@
 - `.agent/skills/brag/references/hyperframes/hyperframes-keyframes/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes-registry/SKILL.md`
 - `.agent/skills/brag/references/hyperframes/hyperframes/SKILL.md`
-- `.agent/skills/brainstorming/SKILL.md`
+- `.agent/skills/autonomous-development/brainstorming/SKILL.md`
 - `.agent/skills/brandkit-gen/SKILL.md`
 - `.agent/skills/bug-hunt/SKILL.md`
 - `.agent/skills/code-review-workflow/SKILL.md`
@@ -26,7 +27,7 @@
 - `.agent/skills/diagnosing-superpowers/SKILL.md`
 - `.agent/skills/dispatching-parallel-agents/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
-- `.agent/skills/finishing-a-development-branch/SKILL.md`
+- `.agent/skills/autonomous-development/finishing-a-development-branch/SKILL.md`
 - `.agent/skills/fleet-auditor/SKILL.md`
 - `.agent/skills/frontend-craft/SKILL.md`
 - `.agent/skills/frontend-craft/apple-design/SKILL.md`
@@ -60,7 +61,7 @@
 - `.agent/skills/motion-engineering/review-animations/SKILL.md`
 - `.agent/skills/motion-engineering/scroll-animations/SKILL.md`
 - `.agent/skills/over-engineering-review/SKILL.md`
-- `.agent/skills/precontext/SKILL.md`
+- `.agent/skills/autonomous-development/precontext/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
 - `.agent/skills/resume-checkpoint/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
@@ -88,7 +89,7 @@
 - `.agent/skills/seo/seo-sxo/SKILL.md`
 - `.agent/skills/seo/seo-technical/SKILL.md`
 - `.agent/skills/subagent-driven-development/SKILL.md`
-- `.agent/skills/test-driven-development/SKILL.md`
+- `.agent/skills/autonomous-development/test-driven-development/SKILL.md`
 - `.agent/skills/token-coach/SKILL.md`
 - `.agent/skills/token-dashboard/SKILL.md`
 - `.agent/skills/token-optimizer/SKILL.md`
@@ -97,11 +98,11 @@
 - `.agent/skills/token-optimizer/token-coach/SKILL.md`
 - `.agent/skills/token-optimizer/token-dashboard/SKILL.md`
 - `.agent/skills/token-optimizer/token-optimizer/SKILL.md`
-- `.agent/skills/using-git-worktrees/SKILL.md`
+- `.agent/skills/autonomous-development/using-git-worktrees/SKILL.md`
 - `.agent/skills/using-superpowers/SKILL.md`
-- `.agent/skills/verification-before-completion/SKILL.md`
+- `.agent/skills/autonomous-development/verification-before-completion/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
-- `.agent/skills/writing-plans/SKILL.md`
+- `.agent/skills/autonomous-development/writing-plans/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
 
 ## Supporting files
@@ -174,3 +175,14 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 - Restored every Markdown/reference, script, example, palette, frame preset, font, and music/cue file found in the source HyperFrames trees.
 - The Brag sound-effect audio library remains intentionally outside this reference migration: 260 `.ogg`/`.wav` files under `assets/sfx/` have not been copied. The SFX analysis metadata is present.
 - The HyperFrames skill documents are references owned by Brag, not standalone skill entrypoints. Brag's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
+
+
+## Autonomous Development composite
+
+- Added `.agent/skills/autonomous-development/SKILL.md` as the lifecycle router for request understanding, classification, design and approval handoffs, planning, implementation, verification, and safe branch completion.
+- Nested the owner-authored `precontext` skill at `.agent/skills/autonomous-development/precontext/SKILL.md`; the router loads it before every lifecycle step on every activation. The independent `doc-audit-sync` skill is invoked only when required foundational project documentation is missing or inaccessible, not as a routine step.
+- Nested six existing specialist entrypoints beneath `.agent/skills/autonomous-development/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch. Their original content and frontmatter are preserved; each remains independently invocable by its existing name.
+- Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
+- Added DevForge-authored `brainstorming/references/process-flow.md` and `verification-before-completion/references/change-review.md` because the entrypoints referenced them but they were absent from the live tree and not present in the pinned upstream tree. These local references are not attributed as upstream imports.
+- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for Subagent Systems. `using-superpowers`, `diagnosing-superpowers`, and `writing-skills` remain independently owned.
+- Updated canonical paths in this manifest, README, and source register.
