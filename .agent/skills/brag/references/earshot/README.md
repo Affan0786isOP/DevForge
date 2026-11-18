@@ -70,7 +70,10 @@ server when it materially improves repeated analysis.
 The upstream `mcp` extra is needed only when configuring Earshot as an MCP
 server. The `llm` extra is deliberately excluded: its optional critique sends
 audio to Google Gemini. Never enable it or upload project audio unless the
-user has explicitly consented to that specific upload.
+user has explicitly consented to that specific upload. The vendored
+`earshot/SKILL.md` setup instructions are locally adapted to match this rule;
+they use the pinned `uv sync` runtime setup and mention `[mcp]` only for an
+explicit MCP configuration.
 
 ## Updating the integration
 
