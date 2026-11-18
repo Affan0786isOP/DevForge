@@ -24,6 +24,7 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | [trailheadtechnology/over-engineering](https://github.com/trailheadtechnology/over-engineering) | `over-engineering-review` | Exact byte-for-byte match by Git blob SHA. |
 | [anthropics/skills](https://github.com/anthropics/skills) | `frontend-craft/frontend-design` | Adapted from the `skills/frontend-design/SKILL.md` skill. DevForge version is edited, not byte-identical. |
 | [heydamir/unslop](https://github.com/heydamir/unslop) | `frontend-craft/unslop` | Condensed adaptation of Damir Sokolovsky's Unslop skill. The source declares CC BY 4.0; retain attribution and comply with that licence. |
+| [curiositech/some_claude_skills](https://github.com/curiositech/some_claude_skills) | `frontend-craft/dark-mode-engineering` | Confirmed adapted source: `dark-mode-design-expert/SKILL.md`. DevForge's `references/design.md` has 90% unique-token Jaccard similarity to the upstream skill (425 of 427 upstream unique tokens are present); DevForge adds a separate implementation guide and a routing/engineering wrapper. Upstream file blob: `31fd48fd276036467bccc2e8906cb7f79b7d9fce`. |
 | [coco-research/coco](https://github.com/coco-research/coco) | `media-use` | Exact byte-for-byte match by Git blob SHA at `systems/hyperframes/skills/media-use/SKILL.md`. |
 | [ItsRealAJ/Never-Get-Hacked-Skill](https://github.com/ItsRealAJ/Never-Get-Hacked-Skill) | `security-audit` | One source for the adapted audit-first governing rule and security posture workflow. Compared at commit `1d933416ff5817b77f5bd8da82bfc568019b6762`. |
 | [TracecatHQ/tracecat](https://github.com/TracecatHQ/tracecat) | `security-audit` | Additional source for the trust-boundary, source-evidence, safe-reproduction, and smallest-effective-fix framing. DevForge's security skill is a composite adaptation, not an exact copy. Compared at commit `d10d919d93c5ecb80929512e3181e02104bfae8c`. |
@@ -38,6 +39,7 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | `frontend-craft/landing-page-design` | Composite adaptation of VibeCurb's `awwwards-hero` and `awwwards-sections` materials. |
 | `frontend-craft/mobile-native`, `frontend-craft/pick-ui-library`, `prototype`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations` | Adapted from corresponding `emilkowalski/skills` entries. |
 | `frontend-craft/unslop` | Condensed adaptation of `heydamir/unslop` by Damir Sokolovsky. |
+| `frontend-craft/dark-mode-engineering` | Composite adaptation: its `references/design.md` is substantially derived from `curiositech/some_claude_skills`' `dark-mode-design-expert`; the implementation guide and wrapper extend it. |
 | `animation-engineering` | Composite adaptation drawing on Emil Kowalski's `animate` and `animate-expo` skills. |
 | `awwwards-motion` | Adapted from `Yu-369/VibeCurb`'s Awwwards motion skill. |
 | `motion-engineering` | DevForge composite router; the underlying animation implementation and review skills have separate upstream mappings. |
@@ -70,15 +72,18 @@ The following skills were identified by the project owner as original work and a
 
 - `.agent/skills/precontext/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
+- `.agent/skills/screenshot-driven-ui/SKILL.md`
 
 ## Skills with no confirmed upstream source yet
 
-The following four current, non-router skill definitions still have no confirmed upstream source after this pass. **Not found does not mean original**; it means no reliable upstream match has been established yet.
+The following two current, non-router skill definitions still have no confirmed upstream source after this pass. **Not found does not mean original**; it means no reliable upstream match has been established yet.
 
-- `.agent/skills/frontend-craft/dark-mode-engineering/SKILL.md`
 - `.agent/skills/scroll-animations/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
-- `.agent/skills/screenshot-driven-ui/SKILL.md`
+
+### Candidate checked but not confirmed
+
+- [oakoss/agent-skills — scroll-animations.md](https://github.com/oakoss/agent-skills/blob/main/skills/motion/references/scroll-animations.md) was compared with `.agent/skills/scroll-animations/SKILL.md`. Both discuss scroll-triggered and scroll-linked motion, but the DevForge skill has no long exact matching lines, only 42% unique-token containment of the candidate source, and a different implementation focus (CSS scroll timelines, Intersection Observer, accessibility, and motion-policy integration). This is insufficient evidence to attribute DevForge's skill to this file. It may be a related technical reference, not a confirmed origin.
 
 ## What counts as a source
 
@@ -99,4 +104,4 @@ The following four current, non-router skill definitions still have no confirmed
 
 ## Audit status
 
-The current tree contains 95 `SKILL.md` paths: 81 have a confirmed upstream relationship recorded above, two are owner-identified original skills, three are DevForge composite routers, and four remain unverified. The remaining five paths are duplicate entrypoint copies of already-counted definitions in the token-optimizer family. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
+The current tree contains 95 `SKILL.md` paths: 82 have a confirmed upstream relationship recorded above, three are owner-identified original skills, three are DevForge composite routers, and two remain unverified. The remaining five paths are duplicate entrypoint copies of already-counted definitions in the token-optimizer family. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
