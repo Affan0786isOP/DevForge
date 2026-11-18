@@ -113,8 +113,9 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 
 ## Motion Engineering composite
 
-- Added `.agent/skills/motion-engineering/SKILL.md` as a lightweight index/router for the following ten specialists: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `apple-design`, `emil-design-eng`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`.
-- Imported all supporting reference/configuration files from those ten skill directories.
+- Added `.agent/skills/motion-engineering/SKILL.md` as a lightweight index/router for nine specialists: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`.
+- `apple-design` and `emil-design-eng` remain available as standalone skills but are not members of the Motion Engineering composite and are not routed by it.
+- Supporting reference/configuration files remain preserved in their respective skill directories.
 - Replaced the placeholder `.agent/skills/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The original upstream copy remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
 - Motion tasks should load only the selected specialist skill and its required references.
