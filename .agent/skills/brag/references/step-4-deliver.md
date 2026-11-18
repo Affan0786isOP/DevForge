@@ -75,7 +75,7 @@ with one record per used manifest `id`. Each record must include:
 ```json
 [
   {
-    "id": "ov-<uuid>",
+    "id": "<exact-manifest-id>",
     "licence_seen": "Original provider item page <URL>: exact licence wording '<text>' (read YYYY-MM-DD); page creator '<creator>', title '<title>'",
     "licence_confirmed": true,
     "agent_notes": []
@@ -138,6 +138,14 @@ In the generated `CREDITS.md`, replace the generic sentence
 `Nothing in the soundtrack is synthesized` with the narrower factual
 statement `The listed sound effects are real recordings.` This avoids
 overclaiming when optional generated narration or other audio is present.
+
+Also replace the generic `## Tools` paragraph from `credits.py`:
+`Edited, mixed and mastered with the real-sound skill (mix.py, master.py)...`
+That statement is false in this mode because Hyperframes, not Earshot's
+`mix.py` / `master.py`, places and mixes the real SFX. Credit only tools
+actually used: identify Earshot for discovery/analysis/licence audit and
+Hyperframes for composition/mix; mention FFmpeg only if actually used for
+audio processing. Do not claim the real-sound mixer or mastering pipeline ran.
 
 Both commands must exit 0. The licence auditor must have read and recorded
 the original item-page licence for every used file; do not set
