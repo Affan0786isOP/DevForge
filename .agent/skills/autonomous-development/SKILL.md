@@ -1,0 +1,52 @@
+---
+name: autonomous-development
+description: Coordinate software development from request understanding through design, planning, implementation, verification, and safe integration. Load only the specialists required for the task.
+---
+
+# Autonomous Development
+
+Coordinate end-to-end software development without making every request heavyweight. This is the lifecycle router; specialist skills own their detailed procedures.
+
+## Operating contract
+
+1. **Understand the request.** Identify the intended outcome, constraints, project context, and observable success criteria. Ask one focused question at a time when essential information is missing.
+2. **Classify the work.** Use `brainstorming` to select a spike, bounded change, or architectural path. A change is bounded only when the existing flow is present and understood.
+3. **Respect approval gates.** Approval of an idea is not approval of an unwritten specification, implementation plan, implementation, or integration.
+4. **Plan only when warranted.** Architectural and multi-step work uses `writing-plans` after written-spec approval. Bounded work does not need a plan document by default; a spike does not become a retained implementation by default.
+5. **Execute with the right specialists.** Use TDD for production behavior changes. Use a worktree when isolation is useful or required. Invoke domain-specific skills as needed.
+6. **Verify before claims.** Run fresh, relevant checks; inspect the diff and requirements; report failures and unverified items honestly.
+7. **Finish safely.** Use `finishing-a-development-branch` to establish the correct base and present integration choices. Never merge, discard, force-push, or clean up user work without the required authorization.
+
+## Lifecycle routing
+
+| Situation | Specialist | Notes |
+|---|---|---|
+| New behavior, unclear intent, design, feasibility spike | `brainstorming` | Always classify; scale the design artifact |
+| Approved architectural work or multi-step requirements | `writing-plans` | Only after written-spec approval |
+| Feature, bug fix, refactor, or behavior change | `test-driven-development` | Tests first; exceptions require user permission |
+| Isolated implementation or clean baseline needed | `using-git-worktrees` | Respect host-native tools and workspace ownership |
+| Completion claims, commits, PRs, or merges | `verification-before-completion` | Fresh evidence, full relevant checks, diff and blast-radius review |
+| Implementation branch is ready to finish | `finishing-a-development-branch` | Confirm base; present choices; preserve work as directed |
+
+Load only the selected specialist and its required references. All six specialists remain independently invocable by their existing names.
+
+## Task-size policy
+
+- **Spike:** answer a feasibility question with the smallest safe probe; keep code throwaway unless a separately approved implementation follows.
+- **Bounded:** explore the existing flow, ask material questions, present a short in-chat design, and wait for approval. Do not create a spec or plan document by default.
+- **Architectural:** use the full design/specification/plan sequence and its explicit approvals.
+- **Implementation:** use TDD for production behavior. Do not invoke specialists merely to satisfy a checklist.
+- **Verification and integration:** separate decisions. Passing tests does not authorize merging or deleting a branch.
+
+If hidden complexity appears, stop and upgrade the classification. Never silently downgrade to avoid an approval or planning gate.
+
+## Delegation boundary
+
+Autonomous Development owns lifecycle decisions and handoffs, not subagent architecture or orchestration. When specialist delegation, parallel execution, or agent coordination is appropriate, invoke the separate **Subagent Systems** capability. Keep `subagent-driven-development` and `dispatching-parallel-agents` outside this composite. Subagents are not mandatory for ordinary work.
+
+## Explicit exclusions
+
+- Skill authoring belongs to the skill-authoring workflow, not this product-development lifecycle.
+- Past-session diagnosis belongs to `diagnosing-superpowers`.
+- Domain-specific implementation and review skills retain their ownership.
+- This router does not grant permission to install dependencies, access external services, publish, merge, discard, or perform consequential actions beyond the user's authorization.
