@@ -31,7 +31,7 @@ Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimizat
 **Implementation branch:** `feat/autonomous-development-composite`
 
 **Migration decisions:**
-- Six lifecycle specialists are nested beneath `.agent/skills/autonomous-development/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch.
+- Six lifecycle specialists are nested beneath `.agent/skills/autonomous-development/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch. Precontext is also nested and mandatory on every activation; Doc Audit Sync is invoked only when required documentation is missing or inaccessible.
 - Their original content and metadata are preserved; specialist entrypoints remain independently invocable.
 - The upstream TDD reference is restored from the pinned Superpowers source. Two missing DevForge-specific references are supplied locally and attributed as local guidance.
 - `subagent-driven-development` and `dispatching-parallel-agents` remain outside this composite for Subagent Systems.
