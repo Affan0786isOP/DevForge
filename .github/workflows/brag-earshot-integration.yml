@@ -2,7 +2,12 @@ name: Brag Earshot integration checks
 
 on:
   push:
-    branches: [brag-earshot]
+    branches: [main, integration/brag-earshot-main-sync]
+    paths:
+      - '.agent/skills/brag/references/earshot/**'
+      - '.github/workflows/brag-earshot-integration.yml'
+  pull_request:
+    branches: [main]
     paths:
       - '.agent/skills/brag/references/earshot/**'
       - '.github/workflows/brag-earshot-integration.yml'
@@ -17,8 +22,6 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: brag-earshot
 
       - name: Install system tools
         run: |
