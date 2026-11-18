@@ -1,7 +1,5 @@
 # Import manifest
 
-Source: [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1), branch `main`.
-
 ## Skill entrypoints
 
 - Imported `89` `SKILL.md` entrypoint files.
@@ -131,8 +129,6 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 
 
 ## Brag and HyperFrames supporting-file migration
-
-Source: `Affan0786isOP/PULSE-2.1`, branch `main`.
 
 - Migrated all 270 files from the eight HyperFrames skill directories into `.agent/skills/brag/references/hyperframes/<skill-name>/`, preserving their internal relative paths.
 - Migrated Brag's workflow references, `slim.md`, music tracks, cue metadata, analysis metadata, and scripts from `.claude/skills/brag/` into `.agent/skills/brag/`.
