@@ -56,10 +56,12 @@ jobs:
             "$PY" -m earshot "$command" --help >/dev/null
             echo "PASS: earshot $command"
           done
-          for script in analyze.py arrange.py audit.py credits.py licences.py master.py mix.py qa.py variant.py; do
+          for script in analyze.py arrange.py audit.py credits.py master.py mix.py qa.py variant.py; do
             "$PY" -I "$DIR/$script" --help >/dev/null
             echo "PASS: $script"
           done
+          "$PY" -I -c "import runpy; runpy.run_path('$DIR/licences.py')"
+          echo "PASS: licences.py import"
 
       - name: Check mux runtime
         run: |
