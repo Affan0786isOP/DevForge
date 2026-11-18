@@ -21,7 +21,7 @@ jobs:
       - name: Validate preserved DevForge Humanizer package
         run: |
           python .agent/skills/humanization/legacy-humanizer/scripts/validate-package.py
-          python  .agent/skills/humanization/legacy-humanizer/scripts/test-humanizer.py
+          python .agent/skills/humanization/legacy-humanizer/scripts/test-humanizer.py
       - name: Test composite contract and realistic writing cases
         run: python -m unittest discover -s .agent/skills/humanization/tests -p "test_*.py" -v
       - name: Test Shir validator and linter
