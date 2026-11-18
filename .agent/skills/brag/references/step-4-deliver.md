@@ -43,30 +43,6 @@ For final delivery:
 npx hyperframes render --quality high --output ../brag.mp4
 ```
 
-## Real soundtrack finalization (only `--real-soundtrack`)
-
-Before selecting the poster frame, complete the Earshot gates from
-`references/earshot/real-sound/SKILL.md`: the used-asset licence audit must
-exit 0, credits must be generated from the confirmed audit, and the final mix
-must pass the module's QA/master gates. Then mux the audio onto the video-only
-render (run from `<output-dir>/`):
-
-```bash
-node <skill-dir>/references/earshot/real-sound/scripts/mux.mjs \
-  --root . \
-  --video brag.mp4 \
-  --audio audio/soundtrack.wav \
-  --out brag.mp4 \
-  --keep-old out/superseded/brag-video-only.mp4
-```
-
-Run `earshot critique brag.mp4` on the muxed result and resolve critical /
-major findings. The mux script stream-copies the video and verifies that both
-streams exist. Only after this gate should you extract and bake the poster
-frame. Keep `CREDITS.md` and `out/CREDITS_description.txt` in the output
-directory for the user's publication workflow. Never claim licence-clean
-delivery while any used asset is unconfirmed or blocked.
-
 ## Real SFX publication audit (only `--real-sfx`)
 
 Hyperframes places the chosen real recordings, but the licence and credit gate
