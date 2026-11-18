@@ -1,203 +1,118 @@
-# DevForge Grouped Skills Roadmap
+# DevForge Roadmap
 
-**Status:** Proposed — planning only  
+**Status:** Active roadmap — updated 2026-11-18  
 **Repository:** `Affan0786isOP/DevForge`  
-**Planning baseline:** Current `.agent/skills/` tree on `main`  
-**Implementation order:** Autonomous Development → Engineering Quality → Agent Efficiency → HyperFrames → Search Visibility
+**Baseline:** `main` at `83e859cb80f10e152bde38250354d3e963e8ab81`  
+**Branch state:** Only `main` is currently listed; no active feature branches.  
+**Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
-## Objective
+## Current architecture
 
-Extend the composite-router architecture already used by Frontend Craft and Motion Engineering to other coherent skill families.
+DevForge uses progressive-loading composite skills: a concise entrypoint routes a task to the smallest relevant set of specialist skills. Specialists retain their own instructions, support files, and useful direct invocation unless there is a deliberate compatibility reason to change that.
 
-A group is an entry-point router, not a reason to merge specialist instructions. Preserve specialist scope, supporting references, scripts, assets, metadata, and useful direct invocation. The router should load only the minimum specialists needed for a task.
+### Completed composites
 
-## Existing composite — Frontend Craft (expanded)
+| Composite | Current state | Notes |
+|---|---|---|
+| Frontend Craft | Complete | Expanded with Apple Design, Emil Design Engineering, Break UI, Pixel Perfect, and Prototype. Pixel Perfect and Prototype remain explicit opt-in; Break UI is request-driven. Integrated by PR #12. |
+| Motion Engineering | Complete | Specialist skills and their supporting material are nested in the composite. Includes the scroll-animations integration and canonical-path corrections. |
+| Humanization | Complete | Blader is the rewrite engine; Shir independently validates; Sloptrim provides diagnostics; the full legacy Humanizer package is nested as a compatibility reference. Integrated by PR #11. |
+| Brag | Complete | Single video-workflow entrypoint; HyperFrames specialists are embedded as progressive reference modules. Earshot remains optional. Capture routing, token optimization, and final video QA are incorporated. |
+| Search Visibility (/seo) | Complete | Lifecycle coordinator and 21 nested specialist entrypoints, with supporting references and validation. |
 
-**Status:** Integrated in this migration.
+Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), and PR #12 (Frontend Craft expansion).
 
-**Target:** `.agent/skills/frontend-craft/`
+## Prioritized remaining work
 
-Five specialists are added while remaining separate and independently loadable:
-- `pixel-perfect` — exact reference replication; strict opt-in only.
-- `emil-design-eng` — component craft and micro-interaction guidance.
-- `break-ui` — realistic adversarial UI/data stress testing; report before fixes.
-- `apple-design` — interaction principles and direct-manipulation design lens.
-- `prototype` — isolated interactive variants; explicitly invoked only.
+### 1. Subagent Systems composite — P0 / next
 
-Supplying a screenshot, mockup, Figma frame, or URL does not itself invoke Pixel Perfect. General redesign and inspiration stay on the ordinary design route. Motion implementation remains owned by Motion Engineering.
+**Intent:** Create a focused composite for subagent design, orchestration, delegation, and coordination. This is a distinct concern from general autonomous-development workflows.
 
-## Proposed groups
+**Next actions:**
+1. Audit the current repository for subagent-related skills, nested references, prompts, templates, scripts, and agent definitions.
+2. Identify which capabilities genuinely belong together and which should remain independent.
+3. Map overlaps with existing composites—especially Motion Engineering, Frontend Craft, Brag, Humanization, and any Superpowers-derived workflows—without duplicating their specialist instructions.
+4. Propose the target tree, router responsibilities, and routing matrix before moving anything.
+5. Implement on a dedicated branch, preserving file content, metadata, provenance, direct invocation where useful, and all support paths.
+6. Validate routing, negative cases, authorization boundaries, links, and before/after inventories; update README and import manifest.
 
-### 1. Autonomous Development — P0
+**Guardrail:** Do not make this a generic router that intercepts every task involving an agent. Route only explicit subagent architecture/orchestration work and clear delegation needs.
 
-**Target:** `.agent/skills/autonomous-development/`
+### 2. Autonomous Development workflow — P0 / reassess before implementation
 
-Proposed specialists to consolidate:
-- `brainstorming`
-- `writing-plans`
-- `subagent-driven-development`
-- `dispatching-parallel-agents`
-- `using-git-worktrees`
-- `test-driven-development`
-- `verification-before-completion`
-- `finishing-a-development-branch`
-- `using-superpowers`
-- `diagnosing-superpowers`
+The earlier Autonomous Development proposal is not currently present as a completed composite on `main`. PR #6 was closed without merging, and its branch is not listed among current branches. Do not assume its proposed migration map remains valid.
 
-**Router responsibility:** Select a suitable workflow for planning, implementation, delegation, testing, verification, and branch completion. Do not force every task through every stage.
+**Next actions:**
+1. Re-audit the current `main` tree; the earlier candidate list and file paths may have changed.
+2. Separate development lifecycle workflows (brainstorming, planning, implementation, testing, verification, branch completion) from the new Subagent Systems composite.
+3. Reconcile shared dependencies and canonical ownership before proposing any moves.
+4. Produce a fresh plan and routing matrix for approval before implementation.
 
-### 2. Engineering Quality — P0
+**Important:** Do not resurrect PR #6's file moves or remove standalone entrypoints based solely on that historical proposal.
 
-**Target:** `.agent/skills/engineering-quality/`
+### 3. Engineering Quality composite — P1
 
-Proposed specialists:
-- `bug-hunt`
-- `code-review-workflow`
-- `dead-code-cleanup`
-- `over-engineering-review`
-- `security-audit`
-- `doc-audit-sync`
+**Candidate capabilities to audit:** bug hunting, code review, dead-code cleanup, over-engineering review, security auditing, and documentation synchronization.
 
-**Router responsibility:** Route diagnosis, review, security assessment, cleanup, and documentation synchronization to the correct specialist. Keep audit-only, review-only, and implementation permissions explicit.
+First inspect the live tree and identify any already-nested or shared specialists. Keep review/audit-only permissions distinct from implementation authority. Proceed only if a router materially improves discovery and routing.
 
-### 3. Agent Efficiency — P1
+### 4. Agent Efficiency composite — P2
 
-**Target:** `.agent/skills/agent-efficiency/`
+**Candidate capabilities to audit:** token optimization/coaching/dashboarding, fleet auditing, context preparation, project intelligence, and resume/checkpoint workflows.
 
-Proposed specialists:
-- `token-optimizer`
-- `token-coach`
-- `token-dashboard`
-- `fleet-auditor`
-- `resume-checkpoint`
-- `precontext`
-- `project-intelligence`
+This group has a high risk of overlapping with repository-wide context and continuity conventions. Audit current ownership and existing nested relationships first. Do not flatten, duplicate, or move a skill simply to make the family look uniform.
 
-**Router responsibility:** Select context preparation, token analysis/optimization, fleet auditing, project understanding, and continuity workflows. First audit overlaps and existing nested skill relationships; do not duplicate or flatten them blindly.
+### 5. Repository-wide dependency completeness audit — final phase
 
-### 4. HyperFrames — consolidated under Brag
+Defer until the planned composites and migrations above are complete.
 
-**Status:** Completed as a Brag-specific consolidation (see commit `ea7c874`).
+1. Scan every skill entrypoint and recursively inspect its references, examples, patterns, scripts, agents, templates, assets, and documented companion resources.
+2. Inventory explicit and implicit file dependencies, including relative links and commands that expect bundled files.
+3. Verify each dependency against the actual repository tree. Distinguish missing in-repository files from external tools, packages, URLs, and intentionally external resources.
+4. For confirmed missing in-repository dependencies, search the corresponding source in `Affan0786isOP/PULSE-2.1` and retrieve the exact required files and directory structure.
+5. Preserve original content, paths, metadata, and provenance. Do not silently substitute or invent resources; record unresolved dependencies.
+6. Re-scan and validate all internal references, then publish an inventory of restored and unresolved items.
+7. Commit this audit separately.
 
-**Target:** `.agent/skills/brag/` is the video workflow entry point. The eight HyperFrames skill documents are preserved as reference modules under `.agent/skills/brag/references/hyperframes/`; they are no longer standalone registered skills.
+## Keep independent unless evidence supports grouping
 
-**Reference modules:**
-- `hyperframes` — capability reference only; do not invoke its generic intent/workflow from Brag.
-- `hyperframes-core` — composition contract.
-- `hyperframes-animation` — motion rules and runtime adapters.
-- `hyperframes-audio` — audio processing.
-- `hyperframes-cli` — project commands, validation, and rendering.
-- `hyperframes-creative` — creative direction and visual design.
-- `hyperframes-keyframes` — seek-safe keyframe implementation and diagnostics.
-- `hyperframes-registry` — reusable blocks and components.
+Do not create composites for symmetry. Keep narrow, unrelated, or intentionally opt-in capabilities independent. In particular, preserve the explicit opt-in behavior of Pixel Perfect and Prototype, and do not absorb Screenshot-Driven UI or other capture/reference workflows into unrelated composites without a demonstrated routing benefit.
 
-**Router responsibility:** Brag owns project inspection, concept, storyboard, tone, and delivery. It loads only the relevant HyperFrames reference modules for implementation.
+## Standards for every future composite
 
-### 5. Search Visibility — P2
+1. One concise router with clear task classification and explicit exclusions.
+2. Specialist instructions remain separate and progressively loaded.
+3. Clear responsibility boundaries, conflict resolution, and canonical ownership of shared rules.
+4. Preserve references, scripts, assets, metadata, provenance, and relative paths.
+5. Preserve useful direct specialist invocation and document compatibility changes.
+6. Include realistic positive, ambiguous, multi-skill, and negative routing examples.
+7. Avoid unrelated rewrites and broad cleanup.
+8. Verify links, frontmatter, scripts, references, and before/after file inventories.
+9. Run the relevant structural, scenario, and runtime tests; report unavailable checks honestly.
+10. Update README, import manifest, source register, third-party notices, and CI only where the migration actually requires it.
 
-**Target:** `.agent/skills/search-visibility/`
+## Standard migration sequence
 
-Proposed specialists:
-- `seo`
-- `seo-agentic`
-- `seo-audit`
-- `seo-backlinks`
-- `seo-cluster`
-- `seo-competitor-pages`
-- `seo-content-brief`
-- `seo-content`
-- `seo-dataforseo`
-- `seo-drift`
-- `seo-flow`
-- `seo-geo`
-- `seo-google`
-- `seo-image-gen`
-- `seo-images`
-- `seo-page`
-- `seo-plan`
-- `seo-programmatic`
-- `seo-schema`
-- `seo-sitemap`
-- `seo-sxo`
-- `seo-technical`
-
-**Router responsibility:** Classify SEO/search-visibility requests and select the smallest relevant specialist set. Audit specialist overlaps and define ownership for shared terminology, technical requirements, and deliverables.
-
-## Keep standalone for now
-
-Do not group every remaining skill merely for symmetry. Initially retain narrow or unrelated capabilities as standalone, including:
-- `write-swift`
-- `writing-skills`
-- `humanizer`
-- `screenshot-driven-ui`
-- `imagegen-frontend`
-- `media-use`
-- `ask-sonner`
-
-These may be referenced by routers where appropriate without being moved.
-
-## Required architecture standards
-
-Every new composite must:
-1. Have one concise `SKILL.md` router with clear task classification.
-2. Keep specialist instructions in separate specialist folders/files.
-3. Load specialists progressively; never preload the whole family by default.
-4. Define responsibility boundaries and conflict resolution.
-5. Establish canonical ownership for shared rules; link to the owner instead of copying rules.
-6. Preserve all supporting references, scripts, assets, metadata, and important relative paths.
-7. Preserve useful direct specialist invocation and document the new entry point.
-8. Include realistic routing examples, including ambiguous and multi-skill tasks.
-9. Avoid broad rewrites or unrelated skill changes.
-
-## Migration and verification sequence
-
-For each group, work independently:
-1. Inventory the existing skills, references, scripts, assets, metadata, links, and external references to their paths.
-2. Read every specialist and supporting reference before designing the router.
-3. Map overlap, contradictions, unique responsibilities, and shared-rule ownership.
-4. Propose the target tree and migration map before moving files.
-5. Implement the smallest safe change, preserving content and invocation compatibility.
-6. Check links, paths, frontmatter/metadata, scripts, and references after migration.
-7. Test routing against realistic prompts and negative cases that should not select the group.
-8. Compare pre/post file inventories and confirm no content or capability was lost.
-9. Commit each group separately with a focused commit message.
-
-## Acceptance criteria
-
-A group is complete only when:
-- Every specialist has a clear, non-overlapping responsibility.
-- The router selects the correct specialist(s) for realistic tasks.
-- Unrelated tasks are not captured by the router.
-- References and examples agree with their parent skill instructions.
-- Shared rules have one canonical owner.
-- No broken paths, missing files, or accidental content loss remain.
-- Existing specialist capabilities and supported direct invocation remain usable.
-- Verification results and known limitations are recorded.
+For each proposed composite, independently:
+1. Inventory the current tree and all dependencies.
+2. Read every candidate skill and its supporting material.
+3. Map overlaps, contradictions, unique responsibilities, and shared-rule ownership.
+4. Present the proposed target tree and routing matrix for approval.
+5. Implement the smallest safe change on an isolated branch.
+6. Validate paths, links, metadata, routing, negative cases, and content preservation.
+7. Update repository documentation and manifests.
+8. Commit with a focused message; merge only after checks pass.
+9. Remove the feature branch only after successful merge and verification.
 
 ## Explicit non-goals
 
-- Do not implement all five groups in one migration.
-- Do not rewrite specialist content just to make files look uniform.
-- Do not merge distinct specialist skills into one large instruction file.
-- Do not move standalone skills without a demonstrated routing benefit.
-- Do not change unrelated composites as part of these migrations unless a concrete dependency or regression requires it. Frontend Craft's five-specialist expansion is tracked above; Motion Engineering receives only the canonical-path corrections required by that integration.
+- Do not implement all proposed composites in one migration.
+- Do not merge distinct specialist instructions into one oversized skill.
+- Do not move skills solely to achieve a visually uniform directory tree.
+- Do not treat closed/unmerged PRs as completed work.
+- Do not start the repository-wide dependency audit before the final phase.
+- Do not change completed composites unless a concrete dependency, correctness issue, or regression requires it.
 
-## First implementation target
+## Immediate next step
 
-Start with **Autonomous Development**. Before changing files, perform a complete audit of its ten candidate skills and their supporting material. Produce the proposed file map and routing matrix, then implement and verify that group as an isolated change.
-
-## Final phase — Repository-wide skill dependency completeness audit
-
-**Timing:** Deferred until every other task and migration in this roadmap has been completed. Do not start this phase early or let it block the planned group work.
-
-**Objective:** Ensure no skill in DevForge references supporting material or dependencies that are absent from this repository.
-
-1. Scan every skill in the repository, not just the newly grouped skills. Read each `SKILL.md` and recursively inspect its linked or referenced files, including `references/`, `examples/`, `patterns/`, scripts, agents, templates, assets, and other supporting material.
-2. Build a complete inventory of explicit and implicit file dependencies: relative links, referenced filenames/directories, commands that expect bundled files, and documented companion resources.
-3. Verify each dependency against the actual DevForge repository tree. Distinguish genuinely missing repository files from external tools, packages, URLs, and intentionally external resources; do not copy external dependencies into the repo indiscriminately.
-4. For every confirmed missing in-repository skill dependency, locate the corresponding source in the PULSE repository (`Affan0786isOP/PULSE-2.1`) and retrieve the exact required file or supporting directory structure.
-5. Preserve original content, relative paths, metadata, and directory structure wherever possible. Do not silently substitute, rewrite, or invent missing resources. If a dependency cannot be found in PULSE, record it as unresolved for review.
-6. Re-scan all skill references after retrieval, verify that every internal dependency resolves, and report any remaining broken links, unavailable sources, or ambiguous references.
-7. Commit the completed dependency-completeness pass separately, with a focused commit message and an inventory of files added or still unresolved.
-
-**Completion criteria:** Every skill and its supporting material has been checked; all confirmed missing dependencies available in PULSE have been restored to DevForge at the correct paths; internal references have been revalidated; and unresolved items are explicitly documented.
+Begin the **Subagent Systems composite audit** against the current `main` tree. Return the inventory, overlap analysis, proposed target tree, and routing matrix before changing repository files.
