@@ -180,6 +180,7 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 ## Autonomous Development composite
 
 - Added `.agent/skills/autonomous-development/SKILL.md` as the lifecycle router for request understanding, classification, design and approval handoffs, planning, implementation, verification, and safe branch completion.
+- Nested the owner-authored `precontext` skill at `.agent/skills/autonomous-development/precontext/SKILL.md`; the router loads it before every lifecycle step on every activation. The independent `doc-audit-sync` skill is invoked only when required foundational project documentation is missing or inaccessible, not as a routine step.
 - Nested six existing specialist entrypoints beneath `.agent/skills/autonomous-development/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch. Their original content and frontmatter are preserved; each remains independently invocable by its existing name.
 - Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
 - Added DevForge-authored `brainstorming/references/process-flow.md` and `verification-before-completion/references/change-review.md` because the entrypoints referenced them but they were absent from the live tree and not present in the pinned upstream tree. These local references are not attributed as upstream imports.
