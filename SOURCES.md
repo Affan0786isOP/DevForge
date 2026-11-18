@@ -111,4 +111,4 @@ The two supporting references `autonomous-development/brainstorming/references/p
 
 ## Audit status
 
-The current tree contains 95 `SKILL.md` paths: 82 have a confirmed upstream relationship recorded above, three are owner-identified original skills, three are DevForge composite routers, and two remain unverified. The remaining five paths are duplicate entrypoint copies of already-counted definitions in the token-optimizer family. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
+The current tree contains 98 `SKILL.md` paths representing 93 unique skill definitions by Git blob identity; five duplicate path groups are retained. The provenance category counts in earlier audit notes have not yet been fully reconciled to this current inventory. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.

@@ -40,9 +40,21 @@ Load only the selected specialist and its required references. All six specialis
 
 If hidden complexity appears, stop and upgrade the classification. Never silently downgrade to avoid an approval or planning gate.
 
+## Routing sanity checks
+
+| Example request | Route | Do not do |
+|---|---|---|
+| "Can this library support the interaction?" | Brainstorming spike; approve and run the smallest probe | Do not create a retained implementation or full plan |
+| "Fix this existing form validation bug" | Brainstorming bounded path, then TDD after design approval | Do not create an architectural spec or plan by default |
+| "Build a new subsystem with several components" | Brainstorming architectural path, approved spec, writing-plans, then TDD | Do not start implementation after conversational design approval alone |
+| "Design a reusable subagent orchestration framework" | Subagent Systems ownership | Do not route its orchestration design into this lifecycle router |
+| "Implement this feature using three specialist agents" | Autonomous Development lifecycle plus Subagent Systems for delegation, when available | Do not require delegation for ordinary work or duplicate agent protocols here |
+| "The tests pass; merge the branch" | Verification, then branch-finishing and explicit integration authorization | Do not treat passing tests as merge permission |
+
+
 ## Delegation boundary
 
-Autonomous Development owns lifecycle decisions and handoffs, not subagent architecture or orchestration. When specialist delegation, parallel execution, or agent coordination is appropriate, invoke the separate **Subagent Systems** capability. Keep `subagent-driven-development` and `dispatching-parallel-agents` outside this composite. Subagents are not mandatory for ordinary work.
+Autonomous Development owns lifecycle decisions and handoffs, not subagent architecture or orchestration. Keep `subagent-driven-development` and `dispatching-parallel-agents` outside this composite. When the separate **Subagent Systems** composite is available, use it for specialist delegation, parallel execution, and agent coordination; until then, invoke the existing subagent specialists directly when needed. Subagents are not mandatory for ordinary work.
 
 ## Explicit exclusions
 
