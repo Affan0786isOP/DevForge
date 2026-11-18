@@ -1,6 +1,30 @@
-# Step 1: Inspect the project
+# Step 1: Inspect the project or capture the live product
 
-Read the project directory to understand what you're bragging about.
+First identify the evidence source. Follow the **Evidence-source routing** in the Brag entrypoint. This reference describes the repository/source path; it is not the default route for a supplied live URL.
+
+## Source-inspection route (repository or local project)
+
+Use this route when the user supplies the current project, a repository/source tree, or asks you to inspect the code. Do not substitute a browser screenshot for source evidence about product behavior, claims or implementation. If a live URL is also supplied, keep the source and browser evidence separate and use both.
+
+## Live-browser capture route (supplied URL)
+
+Use this route when the user supplies a live website/product URL or explicitly asks to capture the running product. Do not inspect a local source tree unless the user also supplied the repository/project or asked for source analysis.
+
+1. Open the supplied URL in a real browser using Playwright. Capture the rendered page, not a reconstruction based on HTML/CSS inspection.
+2. Cover the standard viewport matrix when responsive behavior matters:
+   - Desktop: 1440 × 900
+   - Laptop: 1366 × 768
+   - Compact laptop: 1280 × 720
+   - Phone: 390 × 844
+   - Compact phone: 375 × 667
+3. At each viewport, wait for navigation and layout to settle and for `document.fonts.ready` before taking a full-resolution PNG. Save captures in the current Brag output directory with filenames that identify route, viewport and state.
+4. Capture meaningful interactive states when they demonstrate the product: open menus/dialogs, selected tabs, expanded panels, carousel advances, or the primary happy-path action/result. Do not capture every possible state; prioritize the 2–3 strongest product moments.
+5. Open and inspect the actual screenshots. Check contrast and legibility, theme consistency, typography and truncation, alignment and responsive wrapping, horizontal overflow, brand assets, touch-target sizing, and interactive-state geometry. Do not claim visual inspection based on DOM/CSS or a successful screenshot command alone.
+6. If the live site visibly fails or blocks capture, record the limitation. Do not silently replace missing content with invented UI or modify the website. For access-denied, authentication, bot-check or incomplete renders, treat the affected view as unavailable and do not present it as verified evidence.
+
+This route is for observation and evidence capture only. Do not run a website code/build/repair loop unless the user separately asks you to change the UI. For an editable HyperFrames project, use the separate HyperFrames capture command and its documented success/blocked-output checks; Playwright screenshots remain the independently inspectable visual evidence.
+
+---
 
 ## What to look for
 

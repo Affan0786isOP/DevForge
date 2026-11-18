@@ -40,10 +40,16 @@ Use `brag-output/` unless it already exists or the user requests a fresh run; th
 
 Read [references/step-1-inspect.md](references/step-1-inspect.md).
 
-Choose the evidence path:
-- **Current project:** inspect source using the focused scan in Step 1.
-- **Live product URL / requested capture:** use HyperFrames `capture` or the screenshot-driven UI workflow as appropriate. Verify capture succeeded; partial/blocked captures are not valid evidence.
-- **User-provided screenshots/recordings:** inspect those directly; do not recapture unless asked.
+### Evidence-source routing (choose before inspection)
+
+Choose the route from what the user actually supplied. Do not treat a URL as permission to inspect a local repository, or a repository as a request to browse a deployed site.
+
+- **Current project / repository / local source supplied:** use source inspection only. Follow [references/step-1-inspect.md](references/step-1-inspect.md) to inspect the entry page, styles/tokens, README, package metadata and only relevant routes/components. Do not launch a browser capture unless the user also asks to show the running product or supplies a live URL.
+- **Live website or product URL supplied, or the user explicitly asks to capture the live product:** use the browser-capture route, not source-tree inspection. Capture the actual rendered site in Playwright; never infer appearance from source code. Use the standard viewport matrix when responsive coverage is relevant: 1440×900 (desktop), 1366×768 (laptop), 1280×720 (compact laptop), 390×844 (phone) and 375×667 (compact phone). At each viewport, wait for the page to settle and fonts to load, then save full-resolution screenshots to the run's artifact directory. Capture meaningful interactive states (for example an opened menu, selected tab, expanded panel or next carousel item) when they reveal important product behavior. Inspect the screenshots themselves before selecting video moments. Check contrast and legibility, theme consistency, typography and truncation, alignment and wrapping, horizontal overflow, brand assets, and the geometry of interactive states. If a defect appears in the live product, record it as observed; do not modify the website as part of Brag. For an editable HyperFrames video project from the URL, also use `npx hyperframes capture <url> --json` (read `references/hyperframes/hyperframes-cli/references/init-and-scaffold.md` first). Require the current invocation's JSON `ok: true`, no `BLOCKED.md`, and usable artifacts. A non-zero exit, `ok: false`, or `BLOCKED.md` is a hard stop; never build a video from partial/blocked output. Retry only into a fresh output directory.
+- **Both repository and live URL supplied:** use source inspection for product behavior/claims and live capture for rendered appearance. Keep the evidence distinct and reconcile discrepancies; do not infer live appearance from source or source behavior from screenshots.
+- **User-provided screenshots/recordings only:** inspect those assets directly; do not recapture unless asked.
+
+This is a capture-and-inspection task, not a website modification task. Do not edit the supplied website, run its build, or start a code/build feedback loop unless the user separately asks for UI changes. HyperFrames `capture` creates the editable video-project input; Playwright screenshots provide independently inspectable visual evidence. They serve related but different purposes.
 
 Extract only what is needed to answer the nine planning-rubric questions. Gate: all nine are answerable.
 
