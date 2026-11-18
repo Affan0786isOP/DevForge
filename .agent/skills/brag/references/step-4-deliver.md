@@ -9,11 +9,13 @@ npx hyperframes check   # brag's single pre-render gate — fix every error it r
 
 Fix all errors. `check` is brag's single pre-render gate — run it and fix everything it reports, including WCAG contrast failures (they gate as errors, not warnings). Each contrast finding carries a suggested compliant color, so apply it or adjust within the palette family and re-run `check` — most fixes need no screenshot. There is no per-element contrast escape hatch for real text; the only bypass is `check --no-contrast`, which skips the entire WCAG pass (all-or-nothing), not a way to accept one borderline element. For exact contrast thresholds, layout escape hatches, and reporting details, follow the current hyperframes-cli `check` guidance. `check`'s layout pass backstops the "keep all text readable" creative law — fix any reported overflow.
 
-For a visual gut-check before rendering, optionally capture key frames:
+Capture and inspect visual evidence before rendering:
 
 ```bash
-npx hyperframes snapshot   # PNG key frames
+npx hyperframes check --snapshots
 ```
+
+Inspect the generated overview PNGs and the crops for relevant findings. The automated gate and human visual inspection are separate requirements: a passing report does not prove the composition looks right. Fix defects and rerun the check. Use `npx hyperframes snapshot` only when you need additional or targeted key frames.
 
 ## Preview
 
@@ -42,6 +44,19 @@ For final delivery:
 ```bash
 npx hyperframes render --quality high --output ../brag.mp4
 ```
+
+## Final exported-video QA
+
+After the final MP4 is rendered, inspect the **exported file**, not just the live composition or preview.
+
+- Extract and inspect representative frames: the opening hook, each key product reveal, transitions where defects are likely, and the settled ending. Use `ffmpeg`/the available media tools to sample frames; increase sampling around any suspicious moment.
+- Check for clipping, overlap, unreadable or truncated typography, missing/black media, flicker, unintended blank frames, incorrect crop/aspect ratio, and timing that differs from the approved storyboard.
+- When audio is present, listen to the final rendered mix. Check voice intelligibility, music/SFX balance, clipping/distortion, unintended silence, and audio/video sync. Use measurements as supporting evidence, not as a substitute for listening.
+- If playback/listening is unavailable, state that explicitly; do not claim the audio was heard or fully QA'd.
+- Fix defects in the composition/mix, rerender, and repeat the affected checks. Do not patch only the extracted QA frames.
+- Record a concise QA result in the delivery notes: inspected timestamps/frames, audio check status, defects fixed, and any limitation.
+
+Only after the exported MP4 passes this review should you choose and bake its poster frame.
 
 ## Real SFX publication audit (only `--real-sfx` without `--real-soundtrack`)
 
