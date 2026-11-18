@@ -7,6 +7,12 @@ description: Coordinate software development from request understanding through 
 
 Coordinate end-to-end software development without making every request heavyweight. This is the lifecycle router; specialist skills own their detailed procedures.
 
+## Mandatory precontext (every activation)
+
+Before any other lifecycle step—including task classification, brainstorming, planning, or implementation—load and execute the nested `precontext` specialist at `autonomous-development/precontext/SKILL.md`. This is mandatory on every activation, including spikes and bounded tasks; scale the depth to the task, but do not skip orientation. Read the existing project rules, context, architecture, decisions, and task-relevant specifications that are available. Prefer the codebase knowledge graph when the repository provides it; if those tools are unavailable, use targeted repository reads and state the limitation rather than pretending graph inspection occurred.
+
+Invoke the independent `doc-audit-sync` skill only when required foundational project documentation is missing or inaccessible and must be bootstrapped for the task to proceed. If relevant docs exist, read them and continue—do not run doc audit sync. Do not invoke it automatically after every change or merely because Autonomous Development activated. `doc-audit-sync` remains independently invocable for explicit documentation-audit requests.
+
 ## Operating contract
 
 1. **Understand the request.** Identify the intended outcome, constraints, project context, and observable success criteria. Ask one focused question at a time when essential information is missing.
