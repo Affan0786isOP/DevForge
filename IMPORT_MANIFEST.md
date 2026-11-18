@@ -9,6 +9,7 @@
 - `.agent/skills/animation-engineering/SKILL.md`
 - `.agent/skills/animation-performance/SKILL.md`
 - `.agent/skills/animation-vocabulary/SKILL.md`
+- `.agent/skills/apple-design/SKILL.md`
 - `.agent/skills/ask-sonner/SKILL.md`
 - `.agent/skills/awwwards-motion/SKILL.md`
 - `.agent/skills/brainstorming/SKILL.md`
@@ -21,6 +22,7 @@
 - `.agent/skills/diagnosing-superpowers/SKILL.md`
 - `.agent/skills/dispatching-parallel-agents/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
+- `.agent/skills/emil-design-eng/SKILL.md`
 - `.agent/skills/find-animation-opportunities/SKILL.md`
 - `.agent/skills/finishing-a-development-branch/SKILL.md`
 - `.agent/skills/fleet-auditor/SKILL.md`
@@ -111,8 +113,7 @@ For the other imported skills, this initial migration contains their `SKILL.md` 
 
 ## Motion Engineering composite
 
-- Added `.agent/skills/motion-engineering/SKILL.md` as a lightweight index/router for nine specialists: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`.
-- `apple-design` and `emil-design-eng` were removed from the repository; neither is part of the composite.
+- Added `.agent/skills/motion-engineering/SKILL.md` as a lightweight index/router for nine specialists: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. The standalone `apple-design` and `emil-design-eng` skills remain available in `.agent/skills/` but are not members of, or routed by, this composite.
 - Supporting reference/configuration files remain preserved in their respective skill directories.
 - Replaced the placeholder `.agent/skills/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The original upstream copy remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
