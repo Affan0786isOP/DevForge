@@ -53,7 +53,7 @@ Read [references/step-2-plan.md](references/step-2-plan.md). Write `<output-dir>
 
 When music is selected, include compact cue guidance. Read only the selected track's cue preset under `assets/music/cues/`; if absent, let composition-time detection handle it. Cue metadata is optional; story and readability take priority.
 
-For `--real-sfx`, read `references/earshot/OPENVERSE.md` and `references/earshot/earshot/SKILL.md`; verify licences on original item pages and the exact used trim. For `--real-soundtrack`, also read `references/earshot/real-sound/SKILL.md` and only the references/scripts it routes to. These modules and runtimes are not default dependencies.
+For `--real-sfx`, read `references/earshot/OPENVERSE.md` and `references/earshot/earshot/SKILL.md`; verify licences on original item pages and the exact used trim. For `--real-soundtrack`, also read `references/earshot/real-sound/SKILL.md` and only the references/scripts it routes to. These heavier modules are optional and must not be pulled into normal Brag runs; their runtimes are not default dependencies.
 
 Gate: the plan exists and scene durations total 15–25 seconds unless the user specifies otherwise.
 
