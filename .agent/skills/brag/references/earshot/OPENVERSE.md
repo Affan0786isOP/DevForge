@@ -98,9 +98,10 @@ metadata; `audit.json` holds what was actually checked during this run.
 
 For CC BY, make `attribution` a complete credit line that includes the title,
 creator, original item-page URL, exact licence name and licence URL. Preserve
-any additional wording the creator requires. `credits.py` can append missing
-URLs, but it does not reliably add a missing title or licence name to a
-creator-supplied line; verify the generated text against these requirements.
+any additional wording the creator requires. The vendored `audit.py` checks
+that all five fields are present in the manifest attribution; `credits.py`
+also completes any missing fields in the final rendered credit line. Do not
+treat that completion as a substitute for a complete source manifest.
 
 Do not place downloaded third-party audio in the DevForge source tree or
 commit it. Keep it in the Brag run's output directory, retain the manifest and
