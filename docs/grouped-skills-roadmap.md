@@ -2,7 +2,7 @@
 
 **Status:** Active roadmap — updated 2026-11-18  
 **Repository:** `Affan0786isOP/DevForge`  
-**Baseline:** `main` at `83e859cb80f10e152bde38250354d3e963e8ab81`  
+**Baseline:** `main` at `7c21856b1757d5cabd5cc538e8954cd11bc0c3b2`  
 **Branch state:** `main` plus active feature branch `feat/autonomous-development-composite`.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 

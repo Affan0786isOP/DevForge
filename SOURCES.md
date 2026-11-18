@@ -49,7 +49,7 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | `brag` audio integration | Optional Earshot `v0.4.1` reference/runtime integration and Openverse discovery adapter; not a default Brag dependency. |
 | `humanization` | DevForge composite router combining Blader rewriting, Shir validation, and Sloptrim diagnostics. |
 | `token-optimizer` family | Five corresponding upstream skills identified in `alexgreensh/token-optimizer`; top-level and nested copies should be reconciled during a later deduplication/provenance pass. |
-| `autonomous-development/brainstorming`, `autonomous-development/verification-before-completion`, `autonomous-development/writing-plans` | Adapted from corresponding `obra/superpowers` skills; canonical paths are nested under `.agent/skills/autonomous-development/`. |
+| `autonomous-development/brainstorming`, `autonomous-development/finishing-a-development-branch`, `autonomous-development/test-driven-development`, `autonomous-development/using-git-worktrees`, `autonomous-development/verification-before-completion`, and `autonomous-development/writing-plans` | Adapted from corresponding `obra/superpowers` skills; canonical paths are nested under `.agent/skills/autonomous-development/`. `diagnosing-superpowers` and the subagent skills remain separately owned. |
 | `code-review-workflow` | Composite adaptation of `obra/superpowers` requesting-code-review and receiving-code-review workflows. |
 | `bug-hunt` | Adapted from `b-open-io/prompts`' Hunter / Skeptic / Referee skill and `/bug-hunt` command. |
 | `dead-code-cleanup` | Adapted from `repowise-dev/repowise`; runtime instructions were changed for DevForge. |
