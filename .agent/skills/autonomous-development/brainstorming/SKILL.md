@@ -62,6 +62,7 @@ classification out loud — "this looks bounded, so I'll present a short
 design here rather than write a spec" — so your human partner can
 override it:
 
+- **Trivial** — a clear, low-risk, localized, mechanical change with an obvious implementation. Execute directly; do not ask unnecessary questions, present a design, or wait for approval. Verify proportionately. If meaningful ambiguity or hidden complexity appears, reclassify before proceeding.
 - **Spike** — a feasibility question ("can we...", "is it possible...",
   "quick and dirty is fine") whose output is an answer, not code you
   keep. Present the question and what you'll try in 2-3 sentences, get
@@ -99,7 +100,7 @@ complete that path's reviews before implementation.
 
 | Thought | Reality |
 |---------|---------|
-| "This is too simple to need a design" | Follow the selected path: a bounded change gets a short chat design; an architectural change gets the written spec and planning handoffs. |
+| "This is a clear, low-risk mechanical change" | Use the trivial path: make the smallest change and verify proportionately; do not manufacture a design gate. |
 | "I'll call it bounded and skip the spec" | Reaching for a label to skip work IS the doubt — take the heavier path. |
 | "It's bounded and the design is obvious — I'll start while they read it" | The gate is the approval, not the design's length. Present, then stop until you hear yes. |
 | "I understand this kind of app, so it's bounded" | Bounded measures the repo, not your familiarity. A new project has no existing flow — it is architectural. |
