@@ -39,8 +39,11 @@ note concise; its accuracy and the opportunity to correct it matter.
 Before taking any implementation action, including invoking an
 implementation skill, writing product code, scaffolding, installing
 product dependencies, or creating an external project, complete the
-selected path's prerequisites:
+selected path's prerequisites. The trivial path is exempt from design
+approval because its scope and implementation are already clear; all
+other paths retain their existing gates:
 
+- Trivial: no design-approval gate; execute the minimal change and verify.
 - Spike: the human partner approves the question and probe.
 - Bounded: the human partner approves the short in-chat design.
 - Architectural: the human partner reviews and approves the written spec,
@@ -90,8 +93,9 @@ stop, say so, and step up. Nothing downgrades mid-task.
 
 ## Anti-Pattern: "Too Simple To Need Approval"
 
-Every path ends with your human partner approving the required design
-before implementation. A bounded change may need only two sentences in
+Every non-trivial path ends with your human partner approving the required
+design before implementation. Trivial changes do not need a design
+ceremony or approval gate. A bounded change may need only two sentences in
 chat. A new todo-list project is architectural and requires the written
 spec and planning handoffs. Scale the artifact to the selected path;
 complete that path's reviews before implementation.
