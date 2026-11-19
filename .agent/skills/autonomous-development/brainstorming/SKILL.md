@@ -39,8 +39,11 @@ note concise; its accuracy and the opportunity to correct it matter.
 Before taking any implementation action, including invoking an
 implementation skill, writing product code, scaffolding, installing
 product dependencies, or creating an external project, complete the
-selected path's prerequisites:
+selected path's prerequisites. The trivial path is exempt from design
+approval because its scope and implementation are already clear; all
+other paths retain their existing gates:
 
+- Trivial: no design-approval gate; execute the minimal change and verify.
 - Spike: the human partner approves the question and probe.
 - Bounded: the human partner approves the short in-chat design.
 - Architectural: the human partner reviews and approves the written spec,
@@ -62,6 +65,7 @@ classification out loud — "this looks bounded, so I'll present a short
 design here rather than write a spec" — so your human partner can
 override it:
 
+- **Trivial** — a clear, low-risk, localized, mechanical change with an obvious implementation. Execute directly; do not ask unnecessary questions, present a design, or wait for approval. Verify proportionately. If meaningful ambiguity or hidden complexity appears, reclassify before proceeding.
 - **Spike** — a feasibility question ("can we...", "is it possible...",
   "quick and dirty is fine") whose output is an answer, not code you
   keep. Present the question and what you'll try in 2-3 sentences, get
@@ -89,8 +93,9 @@ stop, say so, and step up. Nothing downgrades mid-task.
 
 ## Anti-Pattern: "Too Simple To Need Approval"
 
-Every path ends with your human partner approving the required design
-before implementation. A bounded change may need only two sentences in
+Every non-trivial path ends with your human partner approving the required
+design before implementation. Trivial changes do not need a design
+ceremony or approval gate. A bounded change may need only two sentences in
 chat. A new todo-list project is architectural and requires the written
 spec and planning handoffs. Scale the artifact to the selected path;
 complete that path's reviews before implementation.
@@ -99,7 +104,7 @@ complete that path's reviews before implementation.
 
 | Thought | Reality |
 |---------|---------|
-| "This is too simple to need a design" | Follow the selected path: a bounded change gets a short chat design; an architectural change gets the written spec and planning handoffs. |
+| "This is a clear, low-risk mechanical change" | Use the trivial path: make the smallest change and verify proportionately; do not manufacture a design gate. |
 | "I'll call it bounded and skip the spec" | Reaching for a label to skip work IS the doubt — take the heavier path. |
 | "It's bounded and the design is obvious — I'll start while they read it" | The gate is the approval, not the design's length. Present, then stop until you hear yes. |
 | "I understand this kind of app, so it's bounded" | Bounded measures the repo, not your familiarity. A new project has no existing flow — it is architectural. |

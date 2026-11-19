@@ -27,6 +27,7 @@ Invoke the independent `doc-audit-sync` skill only when required foundational pr
 
 | Situation | Specialist | Notes |
 |---|---|---|
+| Clear, low-risk, mechanical change | No brainstorming specialist | Execute directly after mandatory precontext; verify proportionately |
 | New behavior, unclear intent, design, feasibility spike | `brainstorming` | Always classify; scale the design artifact |
 | Approved architectural work or multi-step requirements | `writing-plans` | Only after written-spec approval |
 | Feature, bug fix, refactor, or behavior change | `test-driven-development` | Tests first; exceptions require user permission |
@@ -38,6 +39,7 @@ Load only the selected specialist and its required references. All six specialis
 
 ## Task-size policy
 
+- **Trivial:** when the request is clear, low-risk, localized, and has an obvious implementation (for example, a typo, wording adjustment, or similarly mechanical change), skip brainstorming and plan documents. Make the smallest requested change, then perform proportionate verification. Do not ask for approval of an obvious implementation. This does not waive required safety, permission, or verification checks.
 - **Spike:** answer a feasibility question with the smallest safe probe; keep code throwaway unless a separately approved implementation follows.
 - **Bounded:** explore the existing flow, ask material questions, present a short in-chat design, and wait for approval. Do not create a spec or plan document by default.
 - **Architectural:** use the full design/specification/plan sequence and its explicit approvals.
