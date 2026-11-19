@@ -199,6 +199,21 @@ If SFX are enabled, also pass `<skill-dir>/assets/sfx/sfx-analysis.md` as select
 
 ---
 
+
+## Visual-direction handoff (optional)
+
+If `brag-plan.md` contains a visual concept, treat it as a creative constraint alongside the source product identity—not as permission to replace the product's brand. Load [visual-direction/README.md](visual-direction/README.md) only if its references were not already consulted during planning, then use only the relevant style/choreography notes.
+
+Translate the plan into HyperFrames-native composition:
+- Build depth with deliberate foreground, subject, and background layers; use spatial hierarchy and negative space to direct attention.
+- Use camera language as seek-safe transforms on the appropriate visual wrapper; never animate the timed clip container itself.
+- Give each scene a clear visual action and focal point. Motion should reveal, connect, transform, or emphasize information—not decorate every element.
+- Use restrained, coherent choreography: establish → act → settle. Preserve adequate settled reading time for all text.
+- Keep all motion deterministic and arbitrary-frame seekable under the `hyperframes-core` contract. No wall-clock animation, timers, unseeded randomness, or render-time network dependencies.
+- Prefer existing HyperFrames primitives and runtimes. Do not import BangMotion's standalone player, preview/export scripts, custom render loop, or a second rendering engine.
+
+Visual QA supplement: after the normal HyperFrames check and snapshot review, use [visual-qa.md](visual-qa.md) to assess composition, motion purpose, rhythm, continuity, and anti-slideshow quality. This supplements—not replaces—`npx hyperframes check --snapshots` and exported-MP4 review.
+
 ## Call Hyperframes
 
 After `<output-dir>/brag-plan.md`, `<output-dir>/composition-brief.md`, and selected audio assets exist:
