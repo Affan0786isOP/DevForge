@@ -34,7 +34,7 @@ Use progressive disclosure; do not preload the skill tree.
 
 ## Output directory
 
-Use `brag-output/` unless it already exists or the user requests a fresh run; then create `brag-output-YYYY-MM-DD-HHmmss/`. Generate the timestamp once and use it for every artifact in that run. `<skill-dir>` means the directory containing this file; never guess its installed path.
+Resolve the output directory from the supplied project/repository root (not the skill installation directory or a temporary directory). Use `<project-root>/brag-output/` unless it already exists or the user requests a fresh run; then create `<project-root>/brag-output-YYYY-MM-DD-HHmmss/`. Keep screenshots, recordings, HyperFrames capture inputs and final deliverables inside this directory so the evidence stays with the repository. Generate the timestamp once and use it for every artifact in that run. `<skill-dir>` means the directory containing this file; never guess its installed path.
 
 ## Step 1 — Inspect
 
