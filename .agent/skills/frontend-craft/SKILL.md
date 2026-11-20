@@ -5,7 +5,7 @@ description: Route frontend design and implementation tasks to the smallest rele
 
 # Frontend Craft — Composite Skill Index
 
-Use this file as a lightweight router. Do not preload the twelve component skills. Classify the task, select the minimum relevant skill set, then read only those `SKILL.md` files and the references they explicitly require.
+Use this file as a lightweight router. Do not preload the thirteen specialists. Classify the task, select the minimum relevant skill set, then read only those `SKILL.md` files and the references they explicitly require.
 
 ## Skill catalogue
 
@@ -22,7 +22,8 @@ Use this file as a lightweight router. Do not preload the twelve component skill
 | `emil-design-eng` | A component needs design-engineering critique, micro-interaction craft, or detailed UI polish | Component craft and interaction-detail guidance; Motion Engineering owns production motion implementation |
 | `break-ui` | The user explicitly asks to stress-test a component or try realistic worst-case data | Adversarial data/layout testing; report failures and proposed fixes before changing code |
 | `apple-design` | An interaction needs direct-manipulation, gesture, spatial-consistency, or Apple-style design principles | Interaction-design lens; Motion Engineering owns production motion implementation |
-| `prototype` | The user explicitly asks for distinct interactive alternatives and a live picker, or invokes Prototype by name | Isolated interactive variants; never silently starts during ordinary design work |
+| `prototype` | The user explicitly asks for distinct interactive alternatives and a live picker, or invokes Prototype by name | Isolated interactive variants; never silently starts during ordinary design work  |
+| `web-design-guidelines` | The user explicitly asks to review/audit UI, accessibility, UX or site best-practice compliance | Read-only, line-specific audit against freshly fetched Vercel Web Interface Guidelines |
 
 ## Routing rules
 
@@ -34,7 +35,7 @@ Use this file as a lightweight router. Do not preload the twelve component skill
 6. When dark mode itself is the deliverable (theme initialization, persistence, tokens, contrast or debugging), use `dark-mode-engineering` as primary. When dark mode is one part of a broader new-interface, landing-page or existing-interface redesign, keep that deliverable's skill primary and add `dark-mode-engineering` for theme-system work. Add `mobile-native` only when phone-browser behavior, safe areas or touch-specific theme behavior is in scope.
 7. `mobile-native` owns mobile web-platform behavior, not the whole visual design of a mobile interface. For a new mobile-first interface, use `frontend-design` as primary and add `mobile-native` for touch, viewport and browser behavior. For an existing interface redesign, use `visual-redesign` as primary and add `mobile-native` for those platform concerns. For a landing page, keep `landing-page-design` primary and add `mobile-native` only when the brief includes mobile-browser behavior beyond responsive composition.
 8. Prefer the project's existing stack. Do not invoke `pick-ui-library` or introduce a dependency merely because a specialist mentions a preferred library.
-9. Avoid loading all twelve skills by default. Do not read unrelated references, examples or assets.
+9. Use `web-design-guidelines.md` for explicit UI, accessibility, UX or best-practice audit requests. It is a read-only reviewer: fetch the live Vercel rules before every audit, inspect only the requested scope, and do not apply fixes unless explicitly authorized. Do not invoke it automatically for ordinary design or implementation tasks. Avoid loading all thirteen specialists by default. Do not read unrelated references, examples or assets.
 10. When multiple skills are selected, each owns only its stated domain. The primary task skill leads; supporting skills contribute only within their scope.
 
 ## Strict opt-in specialists
@@ -54,7 +55,9 @@ Use these scenarios to resolve common overlaps; load only the listed specialists
 | “Replicate this screenshot pixel-for-pixel” | `pixel-perfect` | Only because exact replication is explicitly requested |
 | “Here is a screenshot; redesign this page in our brand” | `visual-redesign` or `frontend-design` | Do **not** invoke `pixel-perfect` |
 | “Try realistic worst-case data against this component” | `break-ui` | Report breaks before making fixes |
-| “Build three genuinely different interactive variants with a picker” | `prototype` | Only on this explicit request |
+| “Build three genuinely different interactive variants with a picker” | `prototype` | Only on this explicit request  |
+| “Audit this page against web interface guidelines” | `web-design-guidelines.md` | Fetch the live Vercel rules first; report findings only, without edits  |
+| “Review this form for accessibility and UX issues” | `web-design-guidelines.md` | Add the primary design skill only if a separate design deliverable is requested |
 | “Polish this dropdown and its interaction details” | `emil-design-eng` | Motion implementation remains with Motion Engineering |
 | “Apply direct-manipulation interaction principles to this drag surface” | `apple-design` | Add a Motion Engineering implementer only if code changes are requested |
 | Build a new desktop dashboard | `frontend-design` | `pick-ui-library` for an explicitly requested chart/component library decision; `dark-mode-engineering` if theme implementation is also requested |
@@ -119,9 +122,10 @@ Ask a question only when a missing decision materially blocks a sound result. As
 - Read this index.
 - Select the smallest applicable skill set using the catalogue and routing rules.
 - Read the selected component `SKILL.md` files from `.agent/skills/frontend-craft/<skill-name>/SKILL.md`.
+- For the `web-design-guidelines` reviewer, read `.agent/skills/frontend-craft/web-design-guidelines.md` directly.
 - Follow only the references required by those selected skills and the current task.
 - Report the selected skills briefly when useful; do not expose the full catalogue in routine task output.
 
 ## Scope boundary
 
-This composite contains twelve specialists: `frontend-design`, `landing-page-design`, `visual-redesign`, `unslop`, `dark-mode-engineering`, `mobile-native`, `pick-ui-library`, `pixel-perfect`, `emil-design-eng`, `break-ui`, `apple-design`, and `prototype`. Keep their responsibilities separate and load only the selected specialist. Web and React Native motion specialists live outside this composite; route to them only when motion work is actually requested.
+This composite contains thirteen specialists: `frontend-design`, `landing-page-design`, `visual-redesign`, `unslop`, `dark-mode-engineering`, `mobile-native`, `pick-ui-library`, `pixel-perfect`, `emil-design-eng`, `break-ui`, `apple-design`, `prototype`, and `web-design-guidelines`. The web-design-guidelines reviewer lives directly in this folder as `web-design-guidelines.md`; the other specialists retain their existing directories. Keep responsibilities separate and load only the selected specialists. Web and React Native motion specialists live outside this composite; route to them only when motion work is actually requested.
