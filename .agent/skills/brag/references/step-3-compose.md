@@ -20,7 +20,6 @@ Create a short launch-style brag video for [App Name].
 - Project root: [path]
 - Browser evidence index: `<output-dir>/evidence/evidence-index.md` (when available)
 - Captured screenshots/recordings: cite exact files from `<output-dir>/evidence/`; use genuine recordings/screenshots as product footage where appropriate, and do not present recreated UI as raw capture.
-- Project root: [path]
 - Primary files read: [index.html, styles.css, README, etc.]
 - Product name: [name]
 - Tagline / strongest claim: [line]
