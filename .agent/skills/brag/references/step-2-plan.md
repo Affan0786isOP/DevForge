@@ -4,6 +4,10 @@ Write `<output-dir>/brag-plan.md`. One focused page. This is the creative north 
 
 The plan should specify what the video must communicate and what project material must be used. It should not prescribe low-level Hyperframes implementation details. Hyperframes will decide the concrete composition structure, animation mechanics, and render workflow from the brief in Step 3.
 
+## Evidence handoff
+
+Before writing the plan, review `evidence/evidence-index.md` when present and select only moments verified in the actual browser captures. Reference exact evidence filenames in the relevant storyboard scenes. Prefer real captured UI/interaction footage for the centerpiece; use recreated HyperFrames UI only when capture is unavailable or when a deliberate graphic treatment adds value. Label recreated elements as recreations in the plan—never imply they are raw screen recordings. If the project could not run, state that limitation and ground scenes in source evidence instead.
+
 ## Create the output directory
 
 ```bash
