@@ -298,6 +298,8 @@ Available in 12 metros.
 
 ## Final output structure
 
+Keep the browser evidence used by the video in `<output-dir>/evidence/`, including screenshots, recordings, any successful HyperFrames capture project and `evidence-index.md`. Do not delete evidence after composition; it is the provenance for the product footage and supports future revisions.
+
 After this step, `<output-dir>/` should contain:
 
 ```
