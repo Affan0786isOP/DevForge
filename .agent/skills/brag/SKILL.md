@@ -63,6 +63,11 @@ For `--real-sfx`, read `references/earshot/OPENVERSE.md` and `references/earshot
 
 Gate: the plan exists and scene durations total 15–25 seconds unless the user specifies otherwise.
 
+
+### Optional visual-direction references
+
+For a video that needs a distinct art direction, unusual spatial composition, or choreography beyond the project's established visual language, load only the relevant reference in [references/visual-direction/README.md](references/visual-direction/README.md). This is optional: infer a fitting direction from the product and user brief; do not run a style questionnaire or force a preset on simple videos. Keep HyperFrames as the sole composition and rendering system.
+
 ## Step 3 — Compose
 
 Read [references/step-3-compose.md](references/step-3-compose.md). Load HyperFrames modules only when needed:

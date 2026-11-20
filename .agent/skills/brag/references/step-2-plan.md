@@ -93,6 +93,20 @@ Transition mood: [mood] → Scene 3
 **Audio summary:** [one sentence describing the full audio arc]
 ```
 
+
+## Optional visual direction (use only when it adds value)
+
+Choose a visual direction from the product's own identity and the user's brief. If the default direction is already clear, keep it and skip this section. When a stronger art direction would materially improve the story, consult only the relevant entries in [visual-direction/README.md](visual-direction/README.md).
+
+Record a compact direction in the plan:
+- **Visual concept:** the governing metaphor or art direction, not just a style label.
+- **Style and materials:** 1–2 compatible visual qualities; avoid mixing unrelated aesthetics.
+- **Space and camera:** spatial model (flat, layered, isometric, miniature, etc.) and camera behavior (locked, pan, push-in, orbit, tracking, etc.). Use camera movement only when it clarifies scale, reveals information, or adds emphasis.
+- **Signature choreography:** the 1–3 meaningful object/text entrances, transformations, interactions, or transitions that carry the story.
+- **Restraint:** what stays still, what must remain readable, and what visual clichés to avoid.
+
+Do not prescribe selectors, GSAP code, HTML structure, runtime APIs, or exact frame mechanics here. The plan describes the intended result; HyperFrames implements it. Keep product UI, copy, and brand tokens recognizable even when using a stylized treatment. Never invent product capabilities or imply a mockup is a real captured interface.
+
 ## Planning the scenes
 
 The default pattern is:
