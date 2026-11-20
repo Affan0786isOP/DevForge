@@ -17,7 +17,7 @@ Usage: `/brag-slim [input] [options]`. Options (flags or plain language):
 | `--format landscape\|vertical\|square` | landscape (1920×1080; vertical 1080×1920, square 1080×1080), 30fps |
 | `--duration <s>` | about 20s |
 
-Resolve the output directory from the supplied project/repository root, not the skill installation directory or a temporary directory. Use `<project-root>/brag-output/`, or `<project-root>/brag-output-YYYY-MM-DD-HHmmss/` when that directory already exists or a fresh run is requested. Keep intermediates in `work/` and browser evidence in `evidence/` inside that output directory.
+Resolve the output root from the supplied project/repository root when one exists; otherwise use the current working directory. Never write beside the skill installation or into a temporary directory. Use `<output-root>/brag-output/`, or `<output-root>/brag-output-YYYY-MM-DD-HHmmss/` when that directory already exists or a fresh run is requested. Keep intermediates in `work/` and browser evidence in `evidence/` inside that output directory.
 
 ## 1. Inspect
 
@@ -74,7 +74,7 @@ Also check the tools the build will need: a video encoder (ffmpeg), a headless b
 
 Review `evidence/evidence-index.md` when present. Base real-UI scenes on inspected captures and cite their exact filenames in the storyboard. Prefer actual captured UI/interaction footage for the centerpiece; if you recreate UI in the video, label it as a recreation. If local execution was blocked, say so and ground the plan in source evidence.
 
-Write `brag-plan.md`: the angle, the hook, 2–3 highlights, the punchline, tone, visual identity, and a scene-by-scene storyboard with durations that sum to the target, with the music's tempo chosen now and every cut on a beat.
+Write `brag-plan.md`: the angle, the hook, 2–3 highlights, the punchline, tone, visual identity, and a scene-by-scene storyboard with durations that sum to the target, with the music's tempo chosen now and every cut on a beat. If `--duration <s>` was supplied, use that exact total and do not force the default 15–25-second range; otherwise target 15–25 seconds (18–22 is the sweet spot).
 
 If the user points at one part — a new version, a new feature, one angle — make this the focus of the video.
 
