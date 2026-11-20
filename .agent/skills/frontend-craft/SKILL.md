@@ -22,7 +22,8 @@ Use this file as a lightweight router. Do not preload the thirteen specialists. 
 | `emil-design-eng` | A component needs design-engineering critique, micro-interaction craft, or detailed UI polish | Component craft and interaction-detail guidance; Motion Engineering owns production motion implementation |
 | `break-ui` | The user explicitly asks to stress-test a component or try realistic worst-case data | Adversarial data/layout testing; report failures and proposed fixes before changing code |
 | `apple-design` | An interaction needs direct-manipulation, gesture, spatial-consistency, or Apple-style design principles | Interaction-design lens; Motion Engineering owns production motion implementation |
-| `prototype` | The user explicitly asks for distinct interactive alternatives and a live picker, or invokes Prototype by name | Isolated interactive variants; never silently starts during ordinary design work |\n| `web-design-guidelines` | The user explicitly asks to review/audit UI, accessibility, UX or site best-practice compliance | Read-only, line-specific audit against freshly fetched Vercel Web Interface Guidelines |
+| `prototype` | The user explicitly asks for distinct interactive alternatives and a live picker, or invokes Prototype by name | Isolated interactive variants; never silently starts during ordinary design work 
+| `web-design-guidelines` | The user explicitly asks to review/audit UI, accessibility, UX or site best-practice compliance | Read-only, line-specific audit against freshly fetched Vercel Web Interface Guidelines |
 
 ## Routing rules
 
@@ -54,7 +55,9 @@ Use these scenarios to resolve common overlaps; load only the listed specialists
 | “Replicate this screenshot pixel-for-pixel” | `pixel-perfect` | Only because exact replication is explicitly requested |
 | “Here is a screenshot; redesign this page in our brand” | `visual-redesign` or `frontend-design` | Do **not** invoke `pixel-perfect` |
 | “Try realistic worst-case data against this component” | `break-ui` | Report breaks before making fixes |
-| “Build three genuinely different interactive variants with a picker” | `prototype` | Only on this explicit request |\n| “Audit this page against web interface guidelines” | `web-design-guidelines.md` | Fetch the live Vercel rules first; report findings only, without edits |\n| “Review this form for accessibility and UX issues” | `web-design-guidelines.md` | Add the primary design skill only if a separate design deliverable is requested |
+| “Build three genuinely different interactive variants with a picker” | `prototype` | Only on this explicit request 
+| “Audit this page against web interface guidelines” | `web-design-guidelines.md` | Fetch the live Vercel rules first; report findings only, without edits 
+| “Review this form for accessibility and UX issues” | `web-design-guidelines.md` | Add the primary design skill only if a separate design deliverable is requested |
 | “Polish this dropdown and its interaction details” | `emil-design-eng` | Motion implementation remains with Motion Engineering |
 | “Apply direct-manipulation interaction principles to this drag surface” | `apple-design` | Add a Motion Engineering implementer only if code changes are requested |
 | Build a new desktop dashboard | `frontend-design` | `pick-ui-library` for an explicitly requested chart/component library decision; `dark-mode-engineering` if theme implementation is also requested |
@@ -119,6 +122,7 @@ Ask a question only when a missing decision materially blocks a sound result. As
 - Read this index.
 - Select the smallest applicable skill set using the catalogue and routing rules.
 - Read the selected component `SKILL.md` files from `.agent/skills/frontend-craft/<skill-name>/SKILL.md`.
+- For the `web-design-guidelines` reviewer, read `.agent/skills/frontend-craft/web-design-guidelines.md` directly.
 - Follow only the references required by those selected skills and the current task.
 - Report the selected skills briefly when useful; do not expose the full catalogue in routine task output.
 
