@@ -18,6 +18,9 @@ Create a short launch-style brag video for [App Name].
 
 ## Source Material
 - Project root: [path]
+- Browser evidence index: `<output-dir>/evidence/evidence-index.md` (when available)
+- Captured screenshots/recordings: cite exact files from `<output-dir>/evidence/`; use genuine recordings/screenshots as product footage where appropriate, and do not present recreated UI as raw capture.
+- Project root: [path]
 - Primary files read: [index.html, styles.css, README, etc.]
 - Product name: [name]
 - Tagline / strongest claim: [line]
@@ -75,6 +78,8 @@ Scene summary:
 Load the composition-building Hyperframes domain skills — `hyperframes-core` (composition contract + `data-*` timing), `hyperframes-animation` (motion), `hyperframes-creative` (design spec, beats, audio-reactive), `hyperframes-keyframes` (seek-safe keyframes), and `hyperframes-cli` (lint/check/render). /brag is its own workflow: do not enter the `hyperframes` entry-point intent interview and do not route into its generic promo / launch-video workflow. Prefer native Hyperframes conventions over anything in `/brag`.
 
 Requirements:
+- When browser evidence exists, use the strongest genuine screenshots/recordings as the visual source for product moments; preserve them in the final output and reference their paths in the composition.
+- Do not fabricate interaction footage or imply that a recreated UI is a genuine browser recording.
 - Show at least one real UI, copy, or visual element from the source project.
 - Keep all text readable in the final render.
 - Keep the video within 15-25 seconds.
