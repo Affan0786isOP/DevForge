@@ -2,17 +2,7 @@
 
 These workflows are shared project rules, not callable skills. Apply the relevant section directly when creating, refining, redesigning, prototyping or replicating interfaces. Follow explicit user instructions and existing project constraints first. Load specialist skills only for auditing, platform engineering, interaction lenses or library selection.
 
-# frontend-design
-
-> Migrated from `.agent/skills/frontend-craft/frontend-design/SKILL.md`. This is shared creation guidance, not a callable specialist skill.
-
----
-name: frontend-design
-description: Guidance for distinctive, intentional visual design when building a new interface or setting broad product-level visual direction. For an existing interface overhaul, use visual-redesign; for a marketing or conversion landing page, use landing-page-design. Helps with aesthetic direction, typography, and choices that do not read as templated defaults.
-license: Complete terms in LICENSE.txt
----
-
-# Frontend Design
+## Frontend Design
 
 Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has already rejected proposals that felt cliché or templated, and is paying for a distinctive point of view: make deliberate, opinionated choices about palette, typography, and layout that are specific to this brief, and take aesthetic risk if justified.
 
@@ -81,16 +71,7 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 
 ---
 
-# landing-page-design
-
-> Migrated from `.agent/skills/frontend-craft/landing-page-design/SKILL.md`. This is shared creation guidance, not a callable specialist skill.
-
----
-name: landing-page-design
-description: Complete landing page design and section architecture pipeline for building award-winning, conversion-optimized web pages. Combines hero section engineering (viewport typography, focal hierarchy, design direction extraction) with below-the-fold section systems (feature showcases, social proof, pricing matrices, process flows, metrics, CTA banners, footers). Use when creating, redesigning, or refining full landing pages, hero banners, or below-the-fold web sections.
----
-
-# Landing Page Design
+## Landing Page Design
 
 Unified architecture for building Awwwards/FWA-tier landing pages and high-impact web sections.
 
@@ -100,15 +81,15 @@ Evaluate what part of the landing page is being built or redesigned, and consult
 
 1. **Hero Section Development & Extraction**
    - **Scope:** First-screen experience, viewport-scale typography, visual direction from reference images, dominant focal points, and hero layout architectures (Split Editorial, Massive Type, Kinetic Canvas, Card Cloud, Minimal Monolith, Asymmetric Grid).
-   - **Reference File:** Read [hero.md](references/hero.md) for full blueprints, CSS rules, and quality gates.
+   - **Reference File:** Read [hero.md](frontend-creation/landing-page-design/references/hero.md) for full blueprints, CSS rules, and quality gates.
 
 2. **Below-The-Fold Sections & Full-Page Choreography**
    - **Scope:** Feature showcases, social proof & testimonials, pricing comparison tables, process/how-it-works flows, case study carousels, stat counters, visual break sections, and conversion CTA footers.
-   - **Reference File:** Read [sections.md](references/sections.md) for architectural blueprints, rhythm rules, and section transition diffs.
+   - **Reference File:** Read [sections.md](frontend-creation/landing-page-design/references/sections.md) for architectural blueprints, rhythm rules, and section transition diffs.
 
 3. **Full Landing Page Projects**
-   - Start with [hero.md](references/hero.md) to establish typography scale, color tokens, and focal points.
-   - Proceed sequentially with [sections.md](references/sections.md) to build subsequent sections following the page-level rhythm and pacing guidelines.
+   - Start with [hero.md](frontend-creation/landing-page-design/references/hero.md) to establish typography scale, color tokens, and focal points.
+   - Proceed sequentially with [sections.md](frontend-creation/landing-page-design/references/sections.md) to build subsequent sections following the page-level rhythm and pacing guidelines.
 
 ## Core Universal Invariants
 - **No AI Slop / Generic Grids:** Avoid defaulting to a standard 3-card equal-height grid with centered icon + bold heading + paragraph. Choose asymmetry when it clarifies hierarchy; equal or repeated layouts remain valid when they make genuinely parallel content easier to compare.
@@ -119,30 +100,21 @@ Evaluate what part of the landing page is being built or redesigned, and consult
 
 ---
 
-# visual-redesign
-
-> Migrated from `.agent/skills/frontend-craft/visual-redesign/SKILL.md`. This is shared creation guidance, not a callable specialist skill.
-
----
-name: visual-redesign
-description: A non-destructive visual improvement process for existing interfaces. Preserves application behavior while deriving design choices from the product, brief and existing constraints.
----
-
-# Visual Redesign
+## Visual Redesign
 
 Improve the visual quality of an existing interface without changing what the product does. Diagnose before styling; derive the visual direction from the product and user brief rather than applying a preset aesthetic.
 
 ## When to use
 
-Use this skill when an existing interface needs a visual overhaul and its purpose, flows and behavior should remain intact. For a primarily new interface, use `frontend-design`. Add `unslop` only when generic or templated treatment is a specific part of the problem. For a marketing landing page, use `landing-page-design` as the primary skill.
+Use this workflow when an existing interface needs a visual overhaul and its purpose, flows and behavior should remain intact. For a primarily new interface, use `frontend-design`. Add `unslop` only when generic or templated treatment is a specific part of the problem. For a marketing landing page, use `landing-page-design` as the primary workflow.
 
 ## Authority
 
 1. The user's brief, existing brand, product requirements, technical constraints and approved scope win.
-2. When Visual Redesign is primary, complete the decision sheet in [`00-decision-sheet.md`](references/00-decision-sheet.md) before choosing new visual tokens. When supporting another primary skill, reuse its approved direction and omit a second decision sheet; contribute only preservation, consistency and task-relevant checks.
-3. Use [`anti-slop-foundation.md`](references/anti-slop-foundation.md) for the decision process when Visual Redesign is primary; when supporting another skill, read only references needed for behavior preservation, visual consistency or the named issue.
-4. Treat [`prescriptions.md`](references/prescriptions.md) as optional example material only. Its sample values and treatments are not defaults or acceptance criteria.
-5. Use [`surgical-rules.md`](references/surgical-rules.md) for the non-destructive implementation and verification procedure.
+2. When Visual Redesign is primary, complete the decision sheet in [`00-decision-sheet.md`](frontend-creation/visual-redesign/references/00-decision-sheet.md) before choosing new visual tokens. When supporting another primary workflow, reuse its approved direction and omit a second decision sheet; contribute only preservation, consistency and task-relevant checks.
+3. Use [`anti-slop-foundation.md`](frontend-creation/visual-redesign/references/anti-slop-foundation.md) for the decision process when Visual Redesign is primary; when supporting another workflow, read only references needed for behavior preservation, visual consistency or the named issue.
+4. Treat [`prescriptions.md`](frontend-creation/visual-redesign/references/prescriptions.md) as optional example material only. Its sample values and treatments are not defaults or acceptance criteria.
+5. Use [`surgical-rules.md`](frontend-creation/visual-redesign/references/surgical-rules.md) for the non-destructive implementation and verification procedure.
 
 ## Scope and sacred invariant
 
@@ -156,7 +128,7 @@ Preserve factual copy, approved assets and content order by default. Meaningless
 
 1. Inspect the rendered interface and source. Map high-risk components and behavior before touching styles.
 2. Record the visual and functional baseline. Use screenshots when the environment supports them.
-3. If Visual Redesign is primary, complete the decision sheet and critique it against the actual product; otherwise reuse the primary skill's approved direction.
+3. If Visual Redesign is primary, complete the decision sheet and critique it against the actual product; otherwise reuse the primary workflow's approved direction.
 4. Apply changes in small, reversible layers. Do not add atmosphere or motion merely to fill a layer.
 5. Verify existing flows, states, accessibility and responsive behavior after implementation.
 6. Report what changed, what was deliberately preserved and anything that still needs real-device or visual verification.
@@ -166,21 +138,7 @@ A page can be distinctive without grain, blur, gradients, scroll reveals, hover 
 
 ---
 
-# unslop
-
-> Migrated from `.agent/skills/frontend-craft/unslop/SKILL.md`. This is shared creation guidance, not a callable specialist skill.
-
----
-name: unslop
-description: Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can prepare or generate a hero visual when the user explicitly requests an image asset or approves an image-led direction. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, "New ✨" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.
-license: CC-BY-4.0
-metadata:
-  author: Damir Sokolovsky
-  x: https://x.com/heydamir
-  site: https://heydamir.design/unslop
----
-
-# Unslop
+## Unslop Workflow
 
 unslop was created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X. It is licensed under CC BY 4.0, so keep this credit in any copy or adaptation.
 
@@ -200,19 +158,19 @@ Work like a designer doing a redline pass, one layer at a time, across the whole
 - **Text on calm space.** The headline sits on a part of the image or layout that was left empty for it, short and specific, with one primary and one secondary action and nothing stacked under them.
 - **Real product, real material.** Previews use actual product content or clearly labelled sample data; objects look like real things with weight, light and shadow.
 
-Which visual styles tend to work, and which fail, is in [references/visuals.md](references/visuals.md). Finished examples to learn from are in [references/refs.md](references/refs.md), and code treatments like drawing an image in glyphs are in [references/effects.md](references/effects.md).
+Which visual styles tend to work, and which fail, is in [references/visuals.md](frontend-creation/unslop/references/visuals.md). Finished examples to learn from are in [references/refs.md](frontend-creation/unslop/references/refs.md), and code treatments like drawing an image in glyphs are in [references/effects.md](frontend-creation/unslop/references/effects.md).
 
-## When supporting another skill
+## When supporting another workflow
 
-When Unslop supports `landing-page-design`, `visual-redesign` or `frontend-design`, use [`signs.md`](references/signs.md) and only the relevant diagnostic checks. Reuse the primary skill's approved direction, tokens and implementation order; do not create a second direction sheet, run a competing full 9-pass process or replace the primary skill's design system. If the user explicitly asks for a distinct, comprehensive anti-generic cleanup pass, apply the relevant Unslop steps within the primary skill's approved system.
+When this workflow supports Landing Page Design, Visual Redesign or Frontend Design, use [`signs.md`](frontend-creation/unslop/references/signs.md) and only the relevant diagnostic checks. Reuse the primary workflow's approved direction, tokens and implementation order; do not create a second direction sheet, run a competing full 9-pass process or replace the primary workflow's design system. If the user explicitly asks for a distinct, comprehensive anti-generic cleanup pass, apply the relevant Unslop steps within the primary workflow's approved system.
 
 ## Run it
 
 1. **Look at the screen.** Find the files that render it. If you can run the app or open the file in a browser and take a screenshot, do it, so you judge what people see and not only the code.
-   - Only a link to a live site, no code? Save the page with `node <skill folder>/scripts/snapshot.mjs <url> unslop/original.html` and work on a copy of that file. A local HTML file works in place of the URL. Add `--dark` or `--light` to match the theme the user sees. It also saves `original.live.png`, a screenshot of the live page, so render the saved copy and compare the two before you start. The script scrolls through the page first, so lazy-loaded sections and images are captured. Animated backgrounds drawn by scripts do not survive, so describe them in the audit from the live page.
+   - Only a link to a live site, no code? Save the page with `.agent/rules/frontend-creation/unslop/scripts/snapshot.mjs <url> unslop/original.html` and work on a copy of that file. A local HTML file works in place of the URL. Add `--dark` or `--light` to match the theme the user sees. It also saves `original.live.png`, a screenshot of the live page, so render the saved copy and compare the two before you start. The script scrolls through the page first, so lazy-loaded sections and images are captured. Animated backgrounds drawn by scripts do not survive, so describe them in the audit from the live page.
    - Only a screenshot? Rebuild the screen as one static HTML file first, matching it closely, and treat that as the original.
    - In both cases the result is a redesigned page in code that the user can hand to whoever owns the real site, so say that in the report.
-2. **Audit.** Go through [references/signs.md](references/signs.md) and list every sign you find, one line each with where it lives.
+2. **Audit.** Go through [references/signs.md](frontend-creation/unslop/references/signs.md) and list every sign you find, one line each with where it lives.
 3. **Decide how much to change.** Read the audit honestly before planning anything.
    - **Heavy slop**, many signs across color, type, icons and copy. Run the full process below.
    - **Light slop**, a screen that is mostly designed with a few signs left. Polish mode. Fix only what the audit found, take the direction from the existing brand instead of inventing a new one, and keep the palette, type, layout and visual. Bigger ideas, like a moment that is missing or a scene for the hero, go into the report as suggestions, not changes.
@@ -225,11 +183,11 @@ When Unslop supports `landing-page-design`, `visual-redesign` or `frontend-desig
 
 Keep a run quick. Render the screen to check it at most three times. When you generate an image, start it right after the direction is confirmed and keep doing the first passes while it runs, instead of waiting for it.
 
-Exact values for every pass live in [references/tokens.md](references/tokens.md).
+Exact values for every pass live in [references/tokens.md](frontend-creation/unslop/references/tokens.md).
 
 ## Direction
 
-Before touching anything, write five short lines when Unslop is the primary skill. When paired with Visual Redesign or another primary design skill, reuse that skill's approved direction and do not create a second plan. Derive the direction from what the page says the product does and who it is for, never from what is trending.
+Before touching anything, write five short lines when Unslop is the primary workflow. When paired with Visual Redesign or another primary design skill, reuse that skill's approved direction and do not create a second plan. Derive the direction from what the page says the product does and who it is for, never from what is trending.
 
 - **Product.** What it does and for whom, in one plain sentence.
 - **Character.** Two or three concrete words, like `calm, exact, a little warm` or `fast, technical, playful`. Words like clean, modern, sleek, minimal and premium are not allowed, because they describe every template.
@@ -246,19 +204,19 @@ If the product already has a real brand, like a logo file, a color or a typeface
 Follow the 9-layer redline pass across the screen as an audit order, not permission to change product behavior or add motion. Load references on demand based on the current task:
 
 1. **9-Layer Redline Pass (Steps 1–9)**
-   - Use the ordered procedure in [steps.md](references/steps.md) for spacing, color, icons, copy, type, layout, details, visuals and motion review.
-   - Use [tokens.md](references/tokens.md) as the single source for starting values; do not copy a second spacing scale or typography prescription into this guide.
+   - Use the ordered procedure in [steps.md](frontend-creation/unslop/references/steps.md) for spacing, color, icons, copy, type, layout, details, visuals and motion review.
+   - Use [tokens.md](frontend-creation/unslop/references/tokens.md) as the single source for starting values; do not copy a second spacing scale or typography prescription into this guide.
    - The motion pass is diagnostic only. Route production motion design, implementation, timing and library selection through Motion Engineering.
 
 2. **Tokens, Slop Signs & Effects Reference Library**
-   - **Tokens:** CSS variables & Tailwind config values for dark/light themes: [tokens.md](references/tokens.md)
-   - **Slop Signs:** Full taxonomy of AI tells (blobs, glows, emoji labels, uppercase tracking): [signs.md](references/signs.md)
-   - **Effects:** CSS recipes for subtle borders, inner shadows, and grain: [effects.md](references/effects.md)
-   - **Visuals:** Hero generation prompts and direction templates: [visuals.md](references/visuals.md)
-   - **Case Studies / Before-After:** Verified before/after visual breakdowns: [refs.md](references/refs.md)
+   - **Tokens:** CSS variables & Tailwind config values for dark/light themes: [tokens.md](frontend-creation/unslop/references/tokens.md)
+   - **Slop Signs:** Full taxonomy of AI tells (blobs, glows, emoji labels, uppercase tracking): [signs.md](frontend-creation/unslop/references/signs.md)
+   - **Effects:** CSS recipes for subtle borders, inner shadows, and grain: [effects.md](frontend-creation/unslop/references/effects.md)
+   - **Visuals:** Hero generation prompts and direction templates: [visuals.md](frontend-creation/unslop/references/visuals.md)
+   - **Case Studies / Before-After:** Verified before/after visual breakdowns: [refs.md](frontend-creation/unslop/references/refs.md)
 
 3. **Viral Story Video Walkthrough (Optional)**
-   - Morphing CSS step-by-step video script with redline annotations: [story-video.md](references/story-video.md)
+   - Morphing CSS step-by-step video script with redline annotations: [story-video.md](frontend-creation/unslop/references/story-video.md)
 
 ## Do not
 
@@ -291,17 +249,7 @@ Follow the 9-layer redline pass across the screen as an audit order, not permiss
 
 ---
 
-# prototype
-
-> Migrated from `.agent/skills/frontend-craft/prototype/SKILL.md`. This is shared creation guidance, not a callable specialist skill.
-
----
-name: prototype
-description: Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. Only runs when explicitly invoked; it does not trigger on its own.
-disable-model-invocation: true
----
-
-# Prototyping Variants
+## Prototype Workflow
 
 ## Initial Response
 
@@ -324,7 +272,7 @@ Divergence is not an excuse to drop the craft bar. Every variant individually me
 1. **Never touch production code during exploration.** Everything lives in an isolated prototype surface (see Phase 4). Integration happens only in Phase 6, only for the variant the user picked.
 2. **Variants diverge on a named axis** — layout, density, personality, motion, interaction model. Before building, you must be able to state each variant's axis in a phrase. Sharing the project's tokens is not convergence; variants *should* feel native to the product.
 3. **Every variant fully works.** Real interactions, real motion, realistic content — actual product-shaped copy, plausible names and numbers. No lorem ipsum, no dead buttons, no "imagine this part".
-4. **The picker is chrome, not a contestant.** Its exact markup, styles, and behavior are specified in [PICKER.md](PICKER.md) — copy them verbatim. Its look is not a design decision and never adapts to the project.
+4. **The picker is chrome, not a contestant.** Its exact markup, styles, and behavior are specified in [prototype variant-picker reference](#prototype-variant-picker-reference) — copy them verbatim. Its look is not a design decision and never adapts to the project.
 5. **Clean up after the choice.** When a winner is promoted, delete the prototype surface unless the user asks to keep it.
 
 ## Workflow
@@ -397,16 +345,7 @@ Sell each variant honestly — one line on when it wins, one on what it costs. N
 
 ---
 
-# pixel-perfect
-
-> Migrated from `.agent/skills/frontend-craft/pixel-perfect/SKILL.md`. This is shared creation guidance, not a callable specialist skill.
-
----
-name: pixel-perfect-replication
-description: Exact image-to-code replication pipeline. Activate only when the user explicitly requests pixel-perfect replication, exact reference matching, or invokes Pixel Perfect by name; supplying a screenshot, mockup, Figma frame, design image, or URL alone never activates this skill.
----
-
-# Pixel-Perfect Design Replication
+## Pixel-perfect Replication
 
 > This skill fires only when the user explicitly asks for pixel-perfect replication, exact reference matching, or invokes Pixel Perfect by name. The reference image is the specification. Your role is translator, not designer. Every visual decision - font size, spacing, color, radius, shadow, layout proportion - comes from the image, not from your preferences. This skill is strictly opt-in: activate it only when the user explicitly requests pixel-perfect replication, exact reference matching, or invokes Pixel Perfect by name. Merely supplying a screenshot, mockup, Figma export, design image, or website URL is not sufficient. For general redesign, inspiration, critique, or improvement, use the ordinary Frontend Craft route.
 
@@ -1306,7 +1245,7 @@ If you spot shadcn/ui, Radix, Material, or another library:
 
 ---
 
-# Prototype variant-picker reference
+## Prototype Variant-Picker Reference
 
 > Migrated from `.agent/skills/frontend-craft/prototype/PICKER.md`.
 
