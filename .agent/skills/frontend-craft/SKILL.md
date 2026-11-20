@@ -1,6 +1,6 @@
 ---
 name: frontend-craft
-description: Route frontend audits, testing, platform engineering and specialist interaction work to the smallest relevant callable skill. Shared creation guidance lives in .agent/rules/frontend-creation-workflows.md.
+description: Route frontend creation, visual redesign, UI audits, testing and platform-specific work to the smallest relevant shared rule or callable specialist. Creation workflows live in .agent/rules/frontend-creation-workflows.md; this skill only routes and exposes auditors and specialists.
 ---
 
 # Frontend Craft — Specialist Index
