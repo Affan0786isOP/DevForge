@@ -17,6 +17,8 @@ npx hyperframes check --snapshots
 
 Inspect the generated overview PNGs and the crops for relevant findings. The automated gate and human visual inspection are separate requirements: a passing report does not prove the composition looks right. Fix defects and rerun the check. Use `npx hyperframes snapshot` only when you need additional or targeted key frames.
 
+Inspect the contrast coverage in the JSON report as well as the pass/fail status. If visible DOM text is present but the report shows `0/0 text checks` or zero audited elements, contrast is unverified. Inspect sampled frames and skipped elements; if unsupported `oklch()` colors prevent analysis, convert only the affected colors to equivalent sRGB `hex` or `rgb()` values, verify the palette visually, and rerun. Do not use `--no-contrast` to bypass this requirement.
+
 ## Preview
 
 ```bash
@@ -297,6 +299,8 @@ Available in 12 metros.
 ```
 
 ## Final output structure
+
+Keep the browser evidence used by the video in `<output-dir>/evidence/`, including screenshots, recordings, any successful HyperFrames capture project and `evidence-index.md`. Do not delete evidence after composition; it is the provenance for the product footage and supports future revisions.
 
 After this step, `<output-dir>/` should contain:
 
