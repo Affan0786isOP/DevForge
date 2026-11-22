@@ -5,7 +5,7 @@ description: Route frontend creation, visual redesign, UI audits, testing and pl
 
 # Frontend Craft — Specialist Index
 
-Frontend creation and redesign workflows are shared rules, not callable skills. Read `.agent/rules/frontend-design.md` for general quality defaults and `.agent/rules/frontend-creation-workflows.md` for the relevant landing-page, redesign, anti-generic, prototype or reference-replication workflow. Do not look for or invoke creation-based skills in this directory.
+Frontend creation and redesign workflows are shared rules, not callable skills. Read `.agent/rules/frontend-design-defaults.md` for general quality defaults and `.agent/rules/frontend-creation-workflows.md` for the relevant landing-page, redesign, anti-generic, prototype or reference-replication workflow. Do not look for or invoke creation-based skills in this directory.
 
 ## Callable specialist catalogue
 
