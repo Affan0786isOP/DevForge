@@ -34,7 +34,6 @@
 - `.agent/skills/frontend-craft/break-ui/SKILL.md`
 - `.agent/skills/frontend-craft/dark-mode-engineering/SKILL.md`
 - `.agent/skills/frontend-craft/emil-design-eng/SKILL.md`
-- `.agent/skills/frontend-craft/frontend-design/SKILL.md`
 - `.agent/skills/frontend-craft/landing-page-design/SKILL.md`
 - `.agent/skills/frontend-craft/mobile-native/SKILL.md`
 - `.agent/skills/frontend-craft/pick-ui-library/SKILL.md`
@@ -110,7 +109,6 @@
 
 The complete supporting file trees (references, scripts, configuration and assets) have been imported and are nested under `.agent/skills/frontend-craft/` for these component skills:
 
-- `.agent/skills/frontend-craft/frontend-design/`
 - `.agent/skills/frontend-craft/landing-page-design/`
 - `.agent/skills/frontend-craft/visual-redesign/`
 - `.agent/skills/frontend-craft/unslop/`
@@ -123,7 +121,7 @@ The complete supporting file trees (references, scripts, configuration and asset
 - `.agent/skills/frontend-craft/apple-design/`
 - `.agent/skills/frontend-craft/prototype/` (restored upstream `PICKER.md`)
 
-For the other imported skills, this initial migration contains their `SKILL.md` entrypoints only unless a later migration section below explicitly records supporting files.
+The former Anthropic-derived Frontend Design workflow was removed; its standalone skill directory and migrated workflow instructions are no longer part of Frontend Craft.
 
 
 ## Frontend Craft composite expansion
