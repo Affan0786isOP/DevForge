@@ -23,7 +23,6 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | [b-open-io/prompts](https://github.com/b-open-io/prompts) | `bug-hunt` | Adapted from the `/bug-hunt` command and `hunter-skeptic-referee` three-agent workflow. DevForge adds its own root-cause debugging and triage rules. Compared at commit `beb6b1da4ee6e4bf877e9bcf2f21371ab374d01a`. |
 | [repowise-dev/repowise](https://github.com/repowise-dev/repowise) | `dead-code-cleanup` | Adapted from Repowise's Codex dead-code-cleanup skill. Core description and workflow correspond; DevForge changes the runtime instructions. Compared at commit `aecb74b3b39a3f189afa7fad031cf2b35eb436cb`. |
 | [trailheadtechnology/over-engineering](https://github.com/trailheadtechnology/over-engineering) | `over-engineering-review` | Exact byte-for-byte match by Git blob SHA. |
-| [anthropics/skills](https://github.com/anthropics/skills) | `frontend-craft/frontend-design` | Adapted from the `skills/frontend-design/SKILL.md` skill. DevForge version is edited, not byte-identical. |
 | [heydamir/unslop](https://github.com/heydamir/unslop) | `frontend-craft/unslop` | Condensed adaptation of Damir Sokolovsky's Unslop skill. The source declares CC BY 4.0; retain attribution and comply with that licence. |
 | [curiositech/some_claude_skills](https://github.com/curiositech/some_claude_skills) | `frontend-craft/dark-mode-engineering` | Confirmed adapted source: `dark-mode-design-expert/SKILL.md`. DevForge's `references/design.md` has 90% unique-token Jaccard similarity to the upstream skill (425 of 427 upstream unique tokens are present); DevForge adds a separate implementation guide and a routing/engineering wrapper. Upstream file blob: `31fd48fd276036467bccc2e8906cb7f79b7d9fce`. |
 | [coco-research/coco](https://github.com/coco-research/coco) | `media-use` | Exact byte-for-byte match by Git blob SHA at `systems/hyperframes/skills/media-use/SKILL.md`. |
@@ -36,7 +35,6 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | DevForge skill / area | Upstream relationship |
 |---|---|
 | `frontend-craft/visual-redesign` | Adapted from the corresponding `Yu-369/VibeCurb` skill. |
-| `frontend-craft/frontend-design` | Adapted from `anthropics/skills`' frontend-design skill. |
 | `frontend-craft/landing-page-design` | Composite adaptation of VibeCurb's `awwwards-hero` and `awwwards-sections` materials. |
 | `frontend-craft/mobile-native`, `frontend-craft/pick-ui-library`, `prototype`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations` | Adapted from corresponding `emilkowalski/skills` entries. |
 | `frontend-craft/unslop` | Condensed adaptation of `heydamir/unslop` by Damir Sokolovsky. |
