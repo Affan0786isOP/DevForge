@@ -13,7 +13,7 @@ DevForge uses progressive loading. Composite skills are lightweight indexes and 
 
 - [Autonomous Development](.agent/skills/autonomous-development/SKILL.md) — coordinates the software-development lifecycle through focused specialists for design, planning, TDD, verification, and branch completion. Runs Precontext on every activation; uses Doc Audit Sync only when required project documentation is unavailable.
 
-- [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — contains thirteen specialists, including the directly nested Vercel Web Design Guidelines reviewer and routes frontend work to the smallest relevant set.
+- [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — routes frontend creation, visual redesign, UI audits and platform-specific work to the relevant workflow and specialists.
 - [Motion Engineering](.agent/skills/motion-engineering/SKILL.md) — contains nine nested specialist skills, with Awwwards Motion retained as an optional creative extension.
 - [Humanization](.agent/skills/humanization/SKILL.md) — Blader rewrites, Shir independently validates, Sloptrim provides local diagnostics, and the legacy Humanizer package is retained as a nested compatibility reference.
 - [Search Visibility](.agent/skills/seo/SKILL.md) — the /seo master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
