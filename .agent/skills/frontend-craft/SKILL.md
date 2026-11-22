@@ -24,7 +24,7 @@ Frontend creation and redesign workflows are shared rules, not callable skills. 
 
 1. Start with the requested deliverable and project constraints. Read only the relevant shared rule or specialist.
 2. For landing pages, visual redesigns, anti-generic refinement, prototypes or exact reference replication, use the relevant section in `.agent/rules/frontend-creation-workflows.md`. Load only the relevant workflow and supporting specialist.
-4. Load `.agent/rules/frontend-creation/visual-redesign/references/02-type.md` whenever typeface selection, font pairing, type hierarchy, reading comfort, responsive type or web-font delivery is material. It is the single typography authority; do not create a parallel scale or duplicate its rules.
+3. Load `.agent/rules/frontend-creation/visual-redesign/references/02-type.md` whenever typeface selection, font pairing, type hierarchy, reading comfort, responsive type or web-font delivery is material. It is the single typography authority; do not create a parallel scale or duplicate its rules.
 4. Add `dark-mode-engineering` for theme-system implementation; add `mobile-native` only for phone-browser/platform behavior.
 5. Use `apple-design` and `emil-design-eng` as supporting interaction/component lenses when relevant. Motion Engineering owns production motion implementation.
 6. Use `web-design-guidelines.md` only for explicit audit requests. Fetch the live Vercel rules before each audit; report findings only unless fixes are authorized.
