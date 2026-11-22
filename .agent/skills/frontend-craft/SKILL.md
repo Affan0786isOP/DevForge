@@ -5,7 +5,7 @@ description: Route frontend creation, visual redesign, UI audits, testing and pl
 
 # Frontend Craft — Specialist Index
 
-Frontend creation and redesign workflows are shared rules, not callable skills. Read `.agent/rules/frontend-design.md` for universal defaults and `.agent/rules/frontend-creation-workflows.md` for the relevant creation workflow. Do not look for or invoke creation-based skills in this directory.
+Frontend creation and redesign workflows are shared rules, not callable skills. Read `.agent/rules/frontend-design.md` for general quality defaults and `.agent/rules/frontend-creation-workflows.md` for the relevant landing-page, redesign, anti-generic, prototype or reference-replication workflow. Do not look for or invoke creation-based skills in this directory.
 
 ## Callable specialist catalogue
 
@@ -22,7 +22,7 @@ Frontend creation and redesign workflows are shared rules, not callable skills. 
 ## Routing
 
 1. Start with the requested deliverable and project constraints. Read only the relevant shared rule or specialist.
-2. For new interfaces, landing pages, visual redesigns, anti-generic refinement, prototypes or exact reference replication, use `.agent/rules/frontend-creation-workflows.md`. The workflow sections retain the former frontend-design, landing-page-design, visual-redesign, unslop, prototype and pixel-perfect guidance.
+2. For landing pages, visual redesigns, anti-generic refinement, prototypes or exact reference replication, use the relevant section in `.agent/rules/frontend-creation-workflows.md`. Load only the relevant workflow and supporting specialist.
 3. Add `dark-mode-engineering` for theme-system implementation; add `mobile-native` only for phone-browser/platform behavior.
 4. Use `apple-design` and `emil-design-eng` as supporting interaction/component lenses when relevant. Motion Engineering owns production motion implementation.
 5. Use `web-design-guidelines.md` only for explicit audit requests. Fetch the live Vercel rules before each audit; report findings only unless fixes are authorized.
