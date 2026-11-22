@@ -18,17 +18,19 @@ Frontend creation and redesign workflows are shared rules, not callable skills. 
 | `pick-ui-library` | The user asks for a UI-library recommendation or explicitly authorizes choosing/changing one | Evaluate libraries against project constraints |
 | `break-ui` | The user explicitly asks to stress-test a component or probe realistic worst-case data | Adversarial layout/data testing; report findings before fixes |
 | `web-design-guidelines.md` | The user asks for a UI, accessibility, UX or web best-practice audit | Read-only audit against freshly fetched Vercel Web Interface Guidelines |
+| `.agent/rules/frontend-creation/visual-redesign/references/02-type.md` | Choosing, pairing, implementing or auditing typefaces, type scales, readability, responsive typography or web-font performance | Authoritative shared typography reference |
 
 ## Routing
 
 1. Start with the requested deliverable and project constraints. Read only the relevant shared rule or specialist.
 2. For landing pages, visual redesigns, anti-generic refinement, prototypes or exact reference replication, use the relevant section in `.agent/rules/frontend-creation-workflows.md`. Load only the relevant workflow and supporting specialist.
-3. Add `dark-mode-engineering` for theme-system implementation; add `mobile-native` only for phone-browser/platform behavior.
-4. Use `apple-design` and `emil-design-eng` as supporting interaction/component lenses when relevant. Motion Engineering owns production motion implementation.
-5. Use `web-design-guidelines.md` only for explicit audit requests. Fetch the live Vercel rules before each audit; report findings only unless fixes are authorized.
-6. Use `break-ui` only for explicit adversarial stress-testing requests. Report failures and proposed fixes before changing code.
-7. `pick-ui-library` is opt-in. Prefer the existing stack and do not add or replace dependencies without authorization.
-8. Preserve behavior, data meaning, approved branding and content during visual changes unless the user authorizes otherwise. Keep work proportionate; do not over-engineer.
+4. Load `.agent/rules/frontend-creation/visual-redesign/references/02-type.md` whenever typeface selection, font pairing, type hierarchy, reading comfort, responsive type or web-font delivery is material. It is the single typography authority; do not create a parallel scale or duplicate its rules.
+4. Add `dark-mode-engineering` for theme-system implementation; add `mobile-native` only for phone-browser/platform behavior.
+5. Use `apple-design` and `emil-design-eng` as supporting interaction/component lenses when relevant. Motion Engineering owns production motion implementation.
+6. Use `web-design-guidelines.md` only for explicit audit requests. Fetch the live Vercel rules before each audit; report findings only unless fixes are authorized.
+7. Use `break-ui` only for explicit adversarial stress-testing requests. Report failures and proposed fixes before changing code.
+8. `pick-ui-library` is opt-in. Prefer the existing stack and do not add or replace dependencies without authorization.
+9. Preserve behavior, data meaning, approved branding and content during visual changes unless the user authorizes otherwise. Keep work proportionate; do not over-engineer.
 
 ## Authority
 
