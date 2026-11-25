@@ -216,7 +216,7 @@ Translate the plan into HyperFrames-native composition:
 - Keep all motion deterministic and arbitrary-frame seekable under the `hyperframes-core` contract. No wall-clock animation, timers, unseeded randomness, or render-time network dependencies.
 - Prefer existing HyperFrames primitives and runtimes. Do not import BangMotion's standalone player, preview/export scripts, custom render loop, or a second rendering engine.
 
-Visual QA supplement: after the normal HyperFrames check and snapshot review, use [visual-qa.md](visual-qa.md) to assess composition, motion purpose, rhythm, continuity, and anti-slideshow quality. This supplements—not replaces—`npx hyperframes check --snapshots` and exported-MP4 review.
+Visual QA supplement: after the normal HyperFrames check and snapshot review, use [story-and-visual-qa.md](visual-direction/story-and-visual-qa.md) to assess composition, motion purpose, rhythm, continuity, and anti-slideshow quality. This supplements—not replaces—`npx hyperframes check --snapshots` and exported-MP4 review.
 
 ## Call Hyperframes
 

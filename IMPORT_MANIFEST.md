@@ -215,3 +215,10 @@ The former Anthropic-derived Frontend Design workflow was removed; its standalon
 - The SDD adaptation draws on `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7`. Prompts and references are adapted for DevForge's runtime-neutral capability checks and authority boundaries; no upstream scripts were copied.
 - Upstream orchestration sources consulted (not vendored): `vmitsaras/Agent-Skills`, `SkillMedev/skills`, `aws-solutions/konductor`, `Chrike/coding-agent-skills`, `provencher/codex-skills`, and `Moeblack/subagent-orchestration-skill`. Runtime-specific registries and commands were intentionally excluded.
 - Domain-specific orchestration remains under existing owners. The old standalone paths were removed after the nested canonical paths were created.
+
+## Repository-wide dependency restoration and link resolution
+
+- Restored missing references, scripts, templates, and assets across 20 skills (`ask-sonner`, `brandkit-gen`, `imagegen-frontend`, `project-intelligence`, `write-swift`, `using-superpowers`, `diagnosing-superpowers`, `gravitas`, `writing-skills`, `media-use`, `autonomous-development/brainstorming`, `autonomous-development/writing-plans`, `subagent-systems/subagent-driven-development`, `engineering-quality/bug-hunt`, `engineering-quality/security-audit`, `brag/references/hyperframes/hyperframes`, `fleet-auditor`, `token-coach`, `resume-checkpoint`, and `token-optimizer`).
+- Repaired broken relative documentation links in `brag/references/step-3-compose.md` (`story-and-visual-qa.md`) and `humanization/legacy-humanizer/README.md` (`../SKILL.md`).
+- Repaired cross-module HyperFrames path references in `hyperframes-audio`, `hyperframes-cli`, and `hyperframes-keyframes` to target `../hyperframes-core/references/creator-editing-recipes.md`.
+- Re-audited all 94 installed skill entrypoints and confirmed 0 broken markdown links across the repository.
