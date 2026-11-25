@@ -193,6 +193,7 @@ The former Anthropic-derived Frontend Design workflow was removed; its standalon
 - Restored Security Audit support: `HUNTING.md`, `VALIDATION-AND-REPORTING.md`, `RECONNAISSANCE.md`, `ATTACK-CLASSES.md`; the ten domain guides linked from `ATTACK-CLASSES.md`; `references/web-defense-and-hardening.md`, `references/stage-detection.md`, `references/stack-and-lanes.md`, `references/authz-verification.md`, `references/false-positives.md`; `report-schema.json`; `validate-findings.cjs`; and `validate-coverage-ledger.cjs`. All are nested under `.agent/skills/engineering-quality/security-audit/`.
 - Repaired the malformed relative `references/` paths in the Security Audit entrypoint while preserving its audit rules, strict sandbox requirements, write isolation, authorization boundaries, and six-phase procedure.
 - Replaced the Repowise-dependent Dead Code Cleanup specialist with upstream `RusticStack/skills` `prune-dead-code`, pinned to commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`. Added its `references/hidden-uses.md` and retained the upstream proof-first deletion safeguards.
+- Added `.agent/skills/engineering-quality/prune-dead-code/references/hidden-uses.md` as the required false-positive/hidden-reference checklist.
 - Subagent Systems remains the shared delegation/orchestration owner. Autonomous Development remains the lifecycle owner. No generic orchestration or lifecycle instructions were copied into Engineering Quality.
 
 ## Autonomous Development composite
