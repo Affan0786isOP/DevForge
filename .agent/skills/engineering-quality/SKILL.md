@@ -26,7 +26,7 @@ For a broad engineering-quality review, first establish the change scope and the
 - Review readiness: Code Review; add Over-Engineering Review when complexity is a stated concern or the change is unusually broad.
 - Defect investigation: Bug Hunt; use Code Review only when the user also wants a review of the resulting change.
 - Security-sensitive change: Security Audit; add Code Review only for a separate review-readiness assessment.
-- Maintenance assessment: Dead Code Cleanup only when unused-code analysis is requested; use Over-Engineering Review for unnecessary complexity.
+- Maintenance assessment: Prune Dead Code only when unused-code analysis is requested; use Over-Engineering Review for unnecessary complexity.
 
 Do not conflate a diagnostic finding with permission to modify code. Present findings and proposed changes first unless the user has explicitly authorized implementation.
 
