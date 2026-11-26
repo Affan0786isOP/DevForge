@@ -149,3 +149,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+## Engineering Quality — Prune Dependencies, Docs/Comments, and Tests
+
+DevForge imports `prune-dependencies`, `prune-docs-and-comments`, `prune-tests`, and their supporting reference files from [RusticStack/skills](https://github.com/RusticStack/skills), pinned to commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`, under the MIT License. The complete MIT license text and copyright attribution for RusticStack appear in the Prune Dead Code notice above and apply to these additional files as well.
