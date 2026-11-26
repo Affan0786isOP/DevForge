@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Imported `99` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `94` unique skill definitions by Git blob identity.
+- Imported `102` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `97` unique skill definitions by Git blob identity.
 - Five duplicate path groups were retained to preserve the existing directory layout.
 
 - `.agent/skills/autonomous-development/SKILL.md`
@@ -24,6 +24,9 @@
 - `.agent/skills/engineering-quality/bug-hunt/SKILL.md`
 - `.agent/skills/engineering-quality/code-review-workflow/SKILL.md`
 - `.agent/skills/engineering-quality/prune-dead-code/SKILL.md`
+- `.agent/skills/engineering-quality/prune-dependencies/SKILL.md`
+- `.agent/skills/engineering-quality/prune-docs-and-comments/SKILL.md`
+- `.agent/skills/engineering-quality/prune-tests/SKILL.md`
 - `.agent/skills/diagnosing-superpowers/SKILL.md`
 - `.agent/skills/subagent-systems/dispatching-parallel-agents/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
@@ -106,6 +109,8 @@
 - `.agent/skills/writing-skills/SKILL.md`
 
 ## Supporting files
+
+- Imported the complete supporting reference trees for `engineering-quality/prune-dependencies`, `engineering-quality/prune-docs-and-comments`, and `engineering-quality/prune-tests` from the pinned RusticStack source; see `SOURCES.md` and `docs/third-party-notices.md`.
 
 The complete supporting file trees (references, scripts, configuration and assets) have been imported and are nested under `.agent/skills/frontend-craft/` for these component skills:
 
