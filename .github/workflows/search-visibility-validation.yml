@@ -1,4 +1,4 @@
-name: Search visibility validation
+name: RankForge validation
 
 on:
   push:
@@ -17,4 +17,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate search visibility skill graph
-        run: python -m unittest discover -s .agent/skills/seo/tests -p "test_*.py" -v
+        run: python -m unittest discover -s .agent/skills/RankForge/tests -p "test_*.py" -v

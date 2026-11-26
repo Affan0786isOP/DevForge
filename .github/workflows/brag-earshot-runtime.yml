@@ -1,15 +1,15 @@
-name: Brag fast checks
+name: DemoForge fast checks
 
 on:
   push:
     branches: [main, integration/brag-earshot-main-sync]
     paths:
-      - '.agent/skills/brag/**'
+      - '.agent/skills/DemoForge/**'
       - '.github/workflows/brag-earshot-runtime.yml'
   pull_request:
     branches: [main]
     paths:
-      - '.agent/skills/brag/**'
+      - '.agent/skills/DemoForge/**'
       - '.github/workflows/brag-earshot-runtime.yml'
   workflow_dispatch:
 
@@ -30,18 +30,18 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Verify default Brag remains independent of Earshot
+      - name: Verify default DemoForge remains independent of Earshot
         run: |
           python -I - <<'PY'
           import importlib.util
           from pathlib import Path
 
           assert importlib.util.find_spec("earshot") is None
-          skill = Path(".agent/skills/brag/SKILL.md").read_text()
+          skill = Path(".agent/skills/DemoForge/SKILL.md").read_text()
           assert "--real-sfx" in skill and "--real-soundtrack" in skill
           assert "These heavier modules are optional" in skill
           assert "must not be" in skill
-          print("PASS: normal Brag does not require Earshot")
+          print("PASS: normal DemoForge does not require Earshot")
           PY
 
       - name: Check vendored Python syntax
@@ -50,7 +50,7 @@ jobs:
           import ast
           from pathlib import Path
 
-          scripts = Path(".agent/skills/brag/references/earshot/real-sound/scripts")
+          scripts = Path(".agent/skills/DemoForge/references/earshot/real-sound/scripts")
           files = sorted(scripts.glob("*.py"))
           assert files, "No vendored Python scripts found"
           for path in files:
@@ -59,4 +59,4 @@ jobs:
           PY
 
       - name: Check Node syntax
-        run: node --check .agent/skills/brag/references/earshot/real-sound/scripts/mux.mjs
+        run: node --check .agent/skills/DemoForge/references/earshot/real-sound/scripts/mux.mjs

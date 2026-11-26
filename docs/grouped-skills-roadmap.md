@@ -31,7 +31,7 @@ Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token
 **Intent:** Provide a focused router for debugging, review, maintenance, complexity assessment, and security auditing while preserving specialist ownership and permission boundaries.
 
 **Delivered:**
-- Added `.agent/skills/engineering-quality/SKILL.md` as the concise quality router.
+- Added `.agent/skills/QualityForge/SKILL.md` as the concise quality router.
 - Nested Bug Hunt, Code Review Workflow, Dead Code Cleanup, Over-Engineering Review, and Security Audit beneath the composite while preserving specialist names and frontmatter.
 - Restored 29 missing support files from matching paths in `Affan0786isOP/PULSE-2.1` as a recovery mirror; original upstream attribution remains unchanged.
 - Preserved Bug Hunt's explicit invocation and Hunter → Skeptic → Referee workflow.
