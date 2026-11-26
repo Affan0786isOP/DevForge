@@ -18,7 +18,7 @@ and nothing acknowledges the press; the state change only appears when the actio
 on a slow network is hundreds of milliseconds of dead interface.
 
 ```css
-.btn:active { transform: scale(0.97); } /* State styling only; Motion Engineering owns any transition. */
+.btn:active { transform: scale(0.97); } /* State styling only; AnimForge owns any transition. */
 ```
 
 The principle behind it: **respond on pointer-down, not on release.** Waiting for the click event

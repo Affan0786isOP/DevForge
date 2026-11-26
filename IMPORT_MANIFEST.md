@@ -69,27 +69,27 @@
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 - `.agent/skills/engineering-quality/security-audit/SKILL.md`
 - `.agent/skills/seo/SKILL.md`
-- `.agent/skills/seo/seo-agentic/SKILL.md`
-- `.agent/skills/seo/seo-audit/SKILL.md`
-- `.agent/skills/seo/seo-backlinks/SKILL.md`
-- `.agent/skills/seo/seo-cluster/SKILL.md`
-- `.agent/skills/seo/seo-competitor-pages/SKILL.md`
-- `.agent/skills/seo/seo-content-brief/SKILL.md`
-- `.agent/skills/seo/seo-content/SKILL.md`
-- `.agent/skills/seo/seo-dataforseo/SKILL.md`
-- `.agent/skills/seo/seo-drift/SKILL.md`
-- `.agent/skills/seo/seo-flow/SKILL.md`
-- `.agent/skills/seo/seo-geo/SKILL.md`
-- `.agent/skills/seo/seo-google/SKILL.md`
-- `.agent/skills/seo/seo-image-gen/SKILL.md`
-- `.agent/skills/seo/seo-images/SKILL.md`
-- `.agent/skills/seo/seo-page/SKILL.md`
-- `.agent/skills/seo/seo-plan/SKILL.md`
-- `.agent/skills/seo/seo-programmatic/SKILL.md`
-- `.agent/skills/seo/seo-schema/SKILL.md`
-- `.agent/skills/seo/seo-sitemap/SKILL.md`
-- `.agent/skills/seo/seo-sxo/SKILL.md`
-- `.agent/skills/seo/seo-technical/SKILL.md`
+- `.agent/skills/seo/rankforge-agentic/SKILL.md`
+- `.agent/skills/seo/rankforge-audit/SKILL.md`
+- `.agent/skills/seo/rankforge-backlinks/SKILL.md`
+- `.agent/skills/seo/rankforge-cluster/SKILL.md`
+- `.agent/skills/seo/rankforge-competitor-pages/SKILL.md`
+- `.agent/skills/seo/rankforge-content-brief/SKILL.md`
+- `.agent/skills/seo/rankforge-content/SKILL.md`
+- `.agent/skills/seo/rankforge-dataforseo/SKILL.md`
+- `.agent/skills/seo/rankforge-drift/SKILL.md`
+- `.agent/skills/seo/rankforge-flow/SKILL.md`
+- `.agent/skills/seo/rankforge-geo/SKILL.md`
+- `.agent/skills/seo/rankforge-google/SKILL.md`
+- `.agent/skills/seo/rankforge-image-gen/SKILL.md`
+- `.agent/skills/seo/rankforge-images/SKILL.md`
+- `.agent/skills/seo/rankforge-page/SKILL.md`
+- `.agent/skills/seo/rankforge-plan/SKILL.md`
+- `.agent/skills/seo/rankforge-programmatic/SKILL.md`
+- `.agent/skills/seo/rankforge-schema/SKILL.md`
+- `.agent/skills/seo/rankforge-sitemap/SKILL.md`
+- `.agent/skills/seo/rankforge-sxo/SKILL.md`
+- `.agent/skills/seo/rankforge-technical/SKILL.md`
 - `.agent/skills/subagent-systems/SKILL.md`
 - `.agent/skills/subagent-systems/subagent-driven-development/SKILL.md`
 - `.agent/skills/autonomous-development/test-driven-development/SKILL.md`
@@ -126,62 +126,62 @@ The complete supporting file trees (references, scripts, configuration and asset
 - `.agent/skills/frontend-craft/apple-design/`
 - `.agent/skills/frontend-craft/prototype/` (restored upstream `PICKER.md`)
 
-The former Anthropic-derived Frontend Design workflow was removed; its standalone skill directory and migrated workflow instructions are no longer part of Frontend Craft.
+The former Anthropic-derived Frontend Design workflow was removed; its standalone skill directory and migrated workflow instructions are no longer part of UIForge.
 
 
-## Frontend Craft composite expansion
+## UIForge composite expansion
 
-- Expanded Frontend Craft to twelve specialists while keeping each specialist independently loadable and routing to the smallest relevant set.
+- Expanded UIForge to twelve specialists while keeping each specialist independently loadable and routing to the smallest relevant set.
 - `pixel-perfect` is strictly opt-in for explicit exact-reference replication; a supplied screenshot or URL alone does not activate it.
 - `prototype` is strictly opt-in; `break-ui` is selected only for explicit worst-case UI/data stress testing.
-- `apple-design` and `emil-design-eng` are canonical Frontend Craft design specialists; Motion Engineering retains ownership of production motion implementation.
+- `apple-design` and `emil-design-eng` are canonical UIForge design specialists; AnimForge retains ownership of production motion implementation.
 - Preserved the Break UI catalog and failure-signature reference, the Prototype picker, and all Apple Design and Emil Design Engineering supporting references.
 
 
-## Motion Engineering composite
+## AnimForge composite
 
-- Added `.agent/skills/motion-engineering/SKILL.md` as the composite entrypoint and nested all nine specialist skill directories beneath `.agent/skills/motion-engineering/`: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. `apple-design` and `emil-design-eng` are canonical Frontend Craft specialists under `.agent/skills/frontend-craft/`; Motion Engineering links to those design lenses without adding them to its production-motion specialist roster.
+- Added `.agent/skills/motion-engineering/SKILL.md` as the composite entrypoint and nested all nine specialist skill directories beneath `.agent/skills/motion-engineering/`: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. `apple-design` and `emil-design-eng` are canonical UIForge specialists under `.agent/skills/frontend-craft/`; AnimForge links to those design lenses without adding them to its production-motion specialist roster.
 - Supporting reference/configuration files remain preserved in their respective skill directories.
 - Replaced the placeholder `.agent/skills/motion-engineering/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The original upstream copy remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
 - Motion tasks should load only the selected specialist skill and its required references.
 
 
-## Search Visibility composite
+## RankForge composite
 
-- The `/seo` master skill is the single SEO entry point at `.agent/skills/seo/SKILL.md`.
+- The `/rankforge` master skill is the single SEO entry point at `.agent/skills/seo/SKILL.md`.
 - All 21 SEO specialist skills and their complete supporting files are nested under `.agent/skills/seo/<specialist-name>/`.
 - Specialist skill names and their internal reference/asset paths are preserved; the master routes to them through the routing matrix.
 - Load only the selected specialist and its required references.
 
 
-## Humanization legacy package integration
+## VoiceForge legacy package integration
 
 - Moved the complete legacy Humanizer package, including plugin metadata, upstream files, references, scripts, tests, and licence, to `.agent/skills/humanization/legacy-humanizer/`.
 - The package is nested compatibility/reference material, not a second default rewrite engine. Blader remains the sole rewriting engine.
 - Updated the composite contract, catalogue test, CI validation paths, source register, and third-party notice to the nested location.
 
 
-## Brag composite skill and audio integration
+## DemoForge composite skill and audio integration
 
-- `.agent/skills/brag/SKILL.md` is the sole top-level Brag entrypoint and composite router. It owns intake, planning, storyboard, audio-mode selection, HyperFrames handoff, validation, and delivery.
-- `.agent/skills/brag/slim.md` is an alternate lightweight path selected by Brag's invocation dispatch; it is not a separate top-level skill.
-- The eight HyperFrames `SKILL.md` files under `references/hyperframes/` are embedded implementation specialists, not top-level skill entrypoints. Brag loads only the relevant module(s) per run.
-- `references/earshot/earshot/SKILL.md` and `references/earshot/real-sound/SKILL.md` are optional nested audio modules. They are loaded only for `--real-sfx` / `--real-soundtrack`; Openverse discovery and licence checks are routed through Brag's adapter.
-- Earshot runtime is installed separately at pinned release `v0.4.1`; it is not a DevForge or default Brag dependency. Vendored code and its MIT licence remain under `references/earshot/`.
-- Default Brag remains usable without Earshot. The CI workflows validate both this independence and the opt-in Earshot path on the integration branch and main.
+- `.agent/skills/brag/SKILL.md` is the sole top-level DemoForge entrypoint and composite router. It owns intake, planning, storyboard, audio-mode selection, HyperFrames handoff, validation, and delivery.
+- `.agent/skills/brag/slim.md` is an alternate lightweight path selected by DemoForge's invocation dispatch; it is not a separate top-level skill.
+- The eight HyperFrames `SKILL.md` files under `references/hyperframes/` are embedded implementation specialists, not top-level skill entrypoints. DemoForge loads only the relevant module(s) per run.
+- `references/earshot/earshot/SKILL.md` and `references/earshot/real-sound/SKILL.md` are optional nested audio modules. They are loaded only for `--real-sfx` / `--real-soundtrack`; Openverse discovery and licence checks are routed through DemoForge's adapter.
+- Earshot runtime is installed separately at pinned release `v0.4.1`; it is not a DevForge or default DemoForge dependency. Vendored code and its MIT licence remain under `references/earshot/`.
+- Default DemoForge remains usable without Earshot. The CI workflows validate both this independence and the opt-in Earshot path on the integration branch and main.
 
 
-## Brag and HyperFrames supporting-file migration
+## DemoForge and HyperFrames supporting-file migration
 
 - Migrated all 270 files from the eight HyperFrames skill directories into `.agent/skills/brag/references/hyperframes/<skill-name>/`, preserving their internal relative paths.
-- Migrated Brag's workflow references, `slim.md`, music tracks, cue metadata, analysis metadata, and scripts from `.claude/skills/brag/` into `.agent/skills/brag/`.
+- Migrated DemoForge's workflow references, `slim.md`, music tracks, cue metadata, analysis metadata, and scripts from `.claude/skills/brag/` into `.agent/skills/brag/`.
 - Restored every Markdown/reference, script, example, palette, frame preset, font, and music/cue file found in the source HyperFrames trees.
-- The Brag sound-effect audio library remains intentionally outside this reference migration: 260 `.ogg`/`.wav` files under `assets/sfx/` have not been copied. The SFX analysis metadata is present.
-- The HyperFrames skill documents are references owned by Brag, not standalone skill entrypoints. Brag's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
+- The DemoForge sound-effect audio library remains intentionally outside this reference migration: 260 `.ogg`/`.wav` files under `assets/sfx/` have not been copied. The SFX analysis metadata is present.
+- The HyperFrames skill documents are references owned by DemoForge, not standalone skill entrypoints. DemoForge's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
 
 
-## Engineering Quality composite
+## QualityForge composite
 
 - Added `.agent/skills/engineering-quality/SKILL.md` as the focused router for bug hunting, code review, dead-code cleanup, over-engineering review, and security auditing.
 - Nested all five specialist entrypoints beneath `.agent/skills/engineering-quality/`, preserving their specialist names and frontmatter so direct invocation remains available. Bug Hunt remains explicitly user-invoked.
@@ -199,22 +199,22 @@ The former Anthropic-derived Frontend Design workflow was removed; its standalon
 - Repaired the malformed relative `references/` paths in the Security Audit entrypoint while preserving its audit rules, strict sandbox requirements, write isolation, authorization boundaries, and six-phase procedure.
 - Replaced the Repowise-dependent Dead Code Cleanup specialist with upstream `RusticStack/skills` `prune-dead-code`, pinned to commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`. Added its `references/hidden-uses.md` and retained the upstream proof-first deletion safeguards.
 - Added `.agent/skills/engineering-quality/prune-dead-code/references/hidden-uses.md` as the required false-positive/hidden-reference checklist.
-- Subagent Systems remains the shared delegation/orchestration owner. Autonomous Development remains the lifecycle owner. No generic orchestration or lifecycle instructions were copied into Engineering Quality.
+- AgentForge remains the shared delegation/orchestration owner. AutoForge remains the lifecycle owner. No generic orchestration or lifecycle instructions were copied into QualityForge.
 
-## Autonomous Development composite
+## AutoForge composite
 
 - Added `.agent/skills/autonomous-development/SKILL.md` as the lifecycle router for request understanding, classification, design and approval handoffs, planning, implementation, verification, and safe branch completion.
 - Nested the owner-authored `precontext` skill at `.agent/skills/autonomous-development/precontext/SKILL.md`; the router loads it before every lifecycle step on every activation. The independent `doc-audit-sync` skill is invoked only when required foundational project documentation is missing or inaccessible, not as a routine step.
 - Nested six existing specialist entrypoints beneath `.agent/skills/autonomous-development/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch. Their original content and frontmatter are preserved; each remains independently invocable by its existing name.
 - Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
 - Added DevForge-authored `brainstorming/references/process-flow.md` and `verification-before-completion/references/change-review.md` because the entrypoints referenced them but they were absent from the live tree and not present in the pinned upstream tree. These local references are not attributed as upstream imports.
-- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for Subagent Systems. `using-superpowers`, `diagnosing-superpowers`, and `writing-skills` remain independently owned.
+- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `using-superpowers`, `diagnosing-superpowers`, and `writing-skills` remain independently owned.
 - Updated canonical paths in this manifest, README, and source register.
 
 
-## Subagent Systems composite
+## AgentForge composite
 
-- Added `.agent/skills/subagent-systems/SKILL.md` as the general delegation and orchestration router. It owns delegation eligibility, decomposition, topology selection, handoffs, coordination, and evidence-based acceptance; it does not replace Autonomous Development or domain-specific composites.
+- Added `.agent/skills/subagent-systems/SKILL.md` as the general delegation and orchestration router. It owns delegation eligibility, decomposition, topology selection, handoffs, coordination, and evidence-based acceptance; it does not replace AutoForge or domain-specific composites.
 - Moved `subagent-driven-development` and `dispatching-parallel-agents` beneath the composite while preserving their skill names and frontmatter. Parallel Dispatch is byte-for-byte preserved.
 - Repaired Subagent-Driven Development's two previously missing reference targets and added three adaptable prompt templates. The task loop and reviewer separation are documented locally.
 - Added four shared references for delegation/decomposition, orchestration patterns, handoff contracts, and coordination/verification.

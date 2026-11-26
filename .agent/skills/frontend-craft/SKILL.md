@@ -1,9 +1,9 @@
 ---
-name: frontend-craft
+name: uiforge
 description: Route frontend creation, visual redesign, UI audits, testing and platform-specific work to the smallest relevant shared rule or callable specialist. Creation workflows live in .agent/rules/frontend-creation-workflows.md; this skill only routes and exposes auditors and specialists.
 ---
 
-# Frontend Craft — Specialist Index
+# UIForge
 
 Frontend creation and redesign workflows are shared rules, not callable skills. Read `.agent/rules/frontend-design-defaults.md` for general quality defaults and `.agent/rules/frontend-creation-workflows.md` for the relevant landing-page, redesign, anti-generic, prototype or reference-replication workflow. Do not look for or invoke creation-based skills in this directory.
 
@@ -26,7 +26,7 @@ Frontend creation and redesign workflows are shared rules, not callable skills. 
 2. For landing pages, visual redesigns, anti-generic refinement, prototypes or exact reference replication, use the relevant section in `.agent/rules/frontend-creation-workflows.md`. Load only the relevant workflow and supporting specialist.
 3. Load `.agent/rules/frontend-creation/visual-redesign/references/02-type.md` whenever typeface selection, font pairing, type hierarchy, reading comfort, responsive type or web-font delivery is material. It is the single typography authority; do not create a parallel scale or duplicate its rules.
 4. Add `dark-mode-engineering` for theme-system implementation; add `mobile-native` only for phone-browser/platform behavior.
-5. Use `apple-design` and `emil-design-eng` as supporting interaction/component lenses when relevant. Motion Engineering owns production motion implementation.
+5. Use `apple-design` and `emil-design-eng` as supporting interaction/component lenses when relevant. AnimForge owns production motion implementation.
 6. Use `web-design-guidelines.md` only for explicit audit requests. Fetch the live Vercel rules before each audit; report findings only unless fixes are authorized.
 7. Use `break-ui` only for explicit adversarial stress-testing requests. Report failures and proposed fixes before changing code.
 8. `pick-ui-library` is opt-in. Prefer the existing stack and do not add or replace dependencies without authorization.

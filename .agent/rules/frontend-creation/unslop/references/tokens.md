@@ -112,7 +112,7 @@ lucide, 16 or 18px, stroke 1.5, color of the muted or secondary text role, 8 to 
 
 ## Motion
 
-Motion values and implementation conventions are owned by Motion Engineering. Reuse the project's existing motion tokens; do not copy a timing table or introduce a second easing system from this visual token reference.
+Motion values and implementation conventions are owned by AnimForge. Reuse the project's existing motion tokens; do not copy a timing table or introduce a second easing system from this visual token reference.
 
 
 ---

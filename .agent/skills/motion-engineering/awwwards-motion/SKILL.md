@@ -1,6 +1,6 @@
 ---
 name: awwwards-motion
-description: Optional creative extension for users who explicitly request award-caliber, editorial, immersive, or highly choreographed web motion. Provides expressive easing palettes, kinetic typography, selective scroll choreography, and signature interactions. It does not replace the shared Motion Engineering policy, does not mandate animation coverage, and must not be used as the default product-UI style.
+description: Optional creative extension for users who explicitly request award-caliber, editorial, immersive, or highly choreographed web motion. Provides expressive easing palettes, kinetic typography, selective scroll choreography, and signature interactions. It does not replace the shared AnimForge policy, does not mandate animation coverage, and must not be used as the default product-UI style.
 ---
 
 # Awwwards-Tier Motion Design

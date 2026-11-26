@@ -1,9 +1,9 @@
 ---
-name: motion-engineering
+name: animforge
 description: Route animation and motion tasks to the smallest relevant specialist skill for implementation, discovery, review, performance, motion reduction, or scroll choreography. Load only the selected skill and its task-relevant references.
 ---
 
-# Motion Engineering
+# AnimForge
 
 A lightweight composite entrypoint for the DevForge motion skill family. The nine specialist skills and their supporting files are nested beneath this directory; this file routes to them without duplicating their instructions. The shared rules and cross-skill exceptions live in [motion-policy.md](references/motion-policy.md); consult it whenever a task needs shared timing, accessibility, property, or performance decisions.
 

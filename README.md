@@ -8,16 +8,16 @@ DevForge uses progressive loading. Composite skills are lightweight indexes and 
 
 ## Composite skills
 
-- [Engineering Quality](.agent/skills/engineering-quality/SKILL.md) — routes bug hunting, code review, dead-code analysis, over-engineering assessment, and security auditing to five independently invocable specialists; security audit retains its dedicated safety workflow.
-- [Subagent Systems](.agent/skills/subagent-systems/SKILL.md) — coordinates delegation, task decomposition, agent topology, handoffs, failure recovery, and independent verification. It routes to nested Subagent-Driven Development and Parallel Dispatch specialists.
+- [QualityForge](.agent/skills/engineering-quality/SKILL.md) — routes bug hunting, code review, dead-code analysis, over-engineering assessment, and security auditing to eight independently invocable specialists; security audit retains its dedicated safety workflow.
+- [AgentForge](.agent/skills/subagent-systems/SKILL.md) — coordinates delegation, task decomposition, agent topology, handoffs, failure recovery, and independent verification. It routes to nested Subagent-Driven Development and Parallel Dispatch specialists.
 
-- [Autonomous Development](.agent/skills/autonomous-development/SKILL.md) — coordinates the software-development lifecycle through focused specialists for design, planning, TDD, verification, and branch completion. Runs Precontext on every activation; uses Doc Audit Sync only when required project documentation is unavailable.
+- [AutoForge](.agent/skills/autonomous-development/SKILL.md) — coordinates the software-development lifecycle through focused specialists for design, planning, TDD, verification, and branch completion. Runs Precontext on every activation; uses Doc Audit Sync only when required project documentation is unavailable.
 
-- [Frontend Craft](.agent/skills/frontend-craft/SKILL.md) — routes frontend creation, visual redesign, UI audits and platform-specific work to the relevant workflow and specialists.
-- [Motion Engineering](.agent/skills/motion-engineering/SKILL.md) — contains nine nested specialist skills, with Awwwards Motion retained as an optional creative extension.
-- [Humanization](.agent/skills/humanization/SKILL.md) — Blader rewrites, Shir independently validates, Sloptrim provides local diagnostics, and the legacy Humanizer package is retained as a nested compatibility reference.
-- [Search Visibility](.agent/skills/seo/SKILL.md) — the /seo master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
-- [Brag](.agent/skills/brag/SKILL.md) — the single launch-video composite owns planning and delivery, routing selectively to embedded HyperFrames specialists and optional Earshot/Openverse audio modules.
+- [UIForge](.agent/skills/frontend-craft/SKILL.md) — routes frontend creation, visual redesign, UI audits and platform-specific work to the relevant workflow and specialists.
+- [AnimForge](.agent/skills/motion-engineering/SKILL.md) — contains nine nested specialist skills, with Awwwards Motion retained as an optional creative extension.
+- [VoiceForge](.agent/skills/humanization/SKILL.md) — Blader rewrites, Shir independently validates, Sloptrim provides local diagnostics, and the legacy Humanizer package is retained as a nested compatibility reference.
+- [RankForge](.agent/skills/seo/SKILL.md) — the /rankforge master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
+- [DemoForge](.agent/skills/brag/SKILL.md) — the single launch-video composite owns planning and delivery, routing selectively to embedded HyperFrames specialists and optional Earshot/Openverse audio modules.
 
 ## Sources, imports, and licenses
 

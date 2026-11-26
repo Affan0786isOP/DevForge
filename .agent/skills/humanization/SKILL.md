@@ -1,11 +1,11 @@
 ---
-name: humanization
+name: voiceforge
 description: Route humanization through Blader for rewriting and Shir for independent validation, with Sloptrim as a local diagnostic detector. Preserve facts, voice, and protected text.
 metadata:
   version: "1.0.0"
 ---
 
-# Humanization
+# VoiceForge
 
 Use for explicit humanization, de-AI editing, or polishing audience-facing prose. This is a router, not a fourth rewrite engine.
 

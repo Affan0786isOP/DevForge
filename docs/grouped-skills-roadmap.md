@@ -3,7 +3,7 @@
 **Status:** Active roadmap — updated 2026-11-18  
 **Repository:** `Affan0786isOP/DevForge`  
 **Baseline:** `main` at `f9e964c685a441d92fbc2f34684d2fbfec0d70e2`  
-**Branch state:** `main` only; Engineering Quality merged as PR #15.  
+**Branch state:** `main` only; QualityForge merged as PR #15.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -14,19 +14,19 @@ DevForge uses progressive-loading composite skills: a concise entrypoint routes 
 
 | Composite | Current state | Notes |
 |---|---|---|
-| Frontend Craft | Complete | Expanded with Apple Design, Emil Design Engineering, Break UI, Pixel Perfect, and Prototype. Pixel Perfect and Prototype remain explicit opt-in; Break UI is request-driven. Integrated by PR #12. |
-| Motion Engineering | Complete | Specialist skills and their supporting material are nested in the composite. Includes the scroll-animations integration and canonical-path corrections. |
-| Humanization | Complete | Blader is the rewrite engine; Shir independently validates; Sloptrim provides diagnostics; the full legacy Humanizer package is nested as a compatibility reference. Integrated by PR #11. |
-| Brag | Complete | Single video-workflow entrypoint; HyperFrames specialists are embedded as progressive reference modules. Earshot remains optional. Capture routing, token optimization, and final video QA are incorporated. |
-| Search Visibility (/seo) | Complete | Lifecycle coordinator and 21 nested specialist entrypoints, with supporting references and validation. |
-| Autonomous Development | Complete | Lifecycle coordinator with six nested lifecycle specialists. Precontext is mandatory on every activation; Doc Audit Sync is conditional when required documentation is unavailable or missing. Integrated by PR #13. |
-| Subagent Systems | Complete | Delegation and orchestration router. Subagent-Driven Development and Parallel Dispatch are nested; shared delegation, topology, handoff, and coordination references plus prompt templates are included. Integrated by PR #14. |
+| UIForge | Complete | Expanded with Apple Design, Emil Design Engineering, Break UI, Pixel Perfect, and Prototype. Pixel Perfect and Prototype remain explicit opt-in; Break UI is request-driven. Integrated by PR #12. |
+| AnimForge | Complete | Specialist skills and their supporting material are nested in the composite. Includes the scroll-animations integration and canonical-path corrections. |
+| VoiceForge | Complete | Blader is the rewrite engine; Shir independently validates; Sloptrim provides diagnostics; the full legacy Humanizer package is nested as a compatibility reference. Integrated by PR #11. |
+| DemoForge | Complete | Single video-workflow entrypoint; HyperFrames specialists are embedded as progressive reference modules. Earshot remains optional. Capture routing, token optimization, and final video QA are incorporated. |
+| RankForge (/rankforge) | Complete | Lifecycle coordinator and 21 nested specialist entrypoints, with supporting references and validation. |
+| AutoForge | Complete | Lifecycle coordinator with six nested lifecycle specialists. Precontext is mandatory on every activation; Doc Audit Sync is conditional when required documentation is unavailable or missing. Integrated by PR #13. |
+| AgentForge | Complete | Delegation and orchestration router. Subagent-Driven Development and Parallel Dispatch are nested; shared delegation, topology, handoff, and coordination references plus prompt templates are included. Integrated by PR #14. |
 
-Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (Frontend Craft expansion), PR #13 (Autonomous Development), and PR #14 (Subagent Systems), and PR #15 (Engineering Quality).
+Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (UIForge expansion), PR #13 (AutoForge), and PR #14 (AgentForge), and PR #15 (QualityForge).
 
 ## Prioritized remaining work
 
-### 1. Engineering Quality composite — Complete
+### 1. QualityForge composite — Complete
 
 **Intent:** Provide a focused router for debugging, review, maintenance, complexity assessment, and security auditing while preserving specialist ownership and permission boundaries.
 
@@ -48,7 +48,7 @@ Recent merged milestones: PR #8 (Brag composite/CI), PR #9 (Brag token optimizat
 
 **Candidate capabilities confirmed in or associated with the current tree:** token optimization/coaching/dashboarding (`token-optimizer`, `token-coach`, `token-dashboard`), fleet auditing (`fleet-auditor`), context/project intelligence (`project-intelligence`), and resume/checkpoint workflows (`resume-checkpoint`).
 
-Audit ownership and existing nested relationships first. In particular, do not absorb Precontext or Doc Audit Sync from Autonomous Development, and do not duplicate lifecycle behavior already owned by Autonomous Development or delegation behavior owned by Subagent Systems. Proceed only if a router materially improves discovery.
+Audit ownership and existing nested relationships first. In particular, do not absorb Precontext or Doc Audit Sync from AutoForge, and do not duplicate lifecycle behavior already owned by AutoForge or delegation behavior owned by AgentForge. Proceed only if a router materially improves discovery.
 
 ### 3. Repository-wide dependency completeness audit — final phase
 

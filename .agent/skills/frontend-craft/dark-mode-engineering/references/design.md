@@ -610,7 +610,7 @@ The ocean and sky share a visual language:
     #9ca3af 100%
   );
   /* Lightning flash animation */
-  --flash-color: rgba(251, 191, 36, 0.3); /* Accent token only; any flash animation belongs to Motion Engineering. */
+  --flash-color: rgba(251, 191, 36, 0.3); /* Accent token only; any flash animation belongs to AnimForge. */
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -643,7 +643,7 @@ The ocean and sky share a visual language:
   box-shadow: none; /* Surface tint and border define elevation; do not use glow as a card shadow. */
 }
 
-/* Static environmental layer. If weather/live-data motion is needed, hand off the intent to Motion Engineering. */
+/* Static environmental layer. If weather/live-data motion is needed, hand off the intent to AnimForge. */
 .wave-layer {
   position: absolute;
   bottom: 0;
@@ -654,7 +654,7 @@ The ocean and sky share a visual language:
   opacity: var(--wave-opacity, 0.6);
 }
 
-/* Static cloud pattern by default. Delegate any requested drift to Motion Engineering. */
+/* Static cloud pattern by default. Delegate any requested drift to AnimForge. */
 .cloud-layer {
   position: absolute;
   width: 100%;

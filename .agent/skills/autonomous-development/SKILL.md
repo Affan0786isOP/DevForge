@@ -1,9 +1,9 @@
 ---
-name: autonomous-development
+name: autoforge
 description: Coordinate software development from request understanding through design, planning, implementation, verification, and safe integration. Load only the specialists required for the task.
 ---
 
-# Autonomous Development
+# AutoForge
 
 Coordinate end-to-end software development without making every request heavyweight. This is the lifecycle router; specialist skills own their detailed procedures.
 
@@ -11,7 +11,7 @@ Coordinate end-to-end software development without making every request heavywei
 
 Before any other lifecycle step—including task classification, brainstorming, planning, or implementation—load and execute the nested `precontext` specialist at `autonomous-development/precontext/SKILL.md`. This is mandatory on every activation, including spikes and bounded tasks; scale the depth to the task, but do not skip orientation. Read the existing project rules, context, architecture, decisions, and task-relevant specifications that are available. Prefer the codebase knowledge graph when the repository provides it; if those tools are unavailable, use targeted repository reads and state the limitation rather than pretending graph inspection occurred.
 
-Invoke the independent `doc-audit-sync` skill only when required foundational project documentation is missing or inaccessible and must be bootstrapped for the task to proceed. If relevant docs exist, read them and continue—do not run doc audit sync. Do not invoke it automatically after every change or merely because Autonomous Development activated. `doc-audit-sync` remains independently invocable for explicit documentation-audit requests.
+Invoke the independent `doc-audit-sync` skill only when required foundational project documentation is missing or inaccessible and must be bootstrapped for the task to proceed. If relevant docs exist, read them and continue—do not run doc audit sync. Do not invoke it automatically after every change or merely because AutoForge activated. `doc-audit-sync` remains independently invocable for explicit documentation-audit requests.
 
 ## Operating contract
 
@@ -55,14 +55,14 @@ If hidden complexity appears, stop and upgrade the classification. Never silentl
 | "Can this library support the interaction?" | Brainstorming spike; approve and run the smallest probe | Do not create a retained implementation or full plan |
 | "Fix this existing form validation bug" | Brainstorming bounded path, then TDD after design approval | Do not create an architectural spec or plan by default |
 | "Build a new subsystem with several components" | Brainstorming architectural path, approved spec, writing-plans, then TDD | Do not start implementation after conversational design approval alone |
-| "Design a reusable subagent orchestration framework" | Subagent Systems ownership | Do not route its orchestration design into this lifecycle router |
-| "Implement this feature using three specialist agents" | Autonomous Development lifecycle plus Subagent Systems for delegation, when available | Do not require delegation for ordinary work or duplicate agent protocols here |
+| "Design a reusable subagent orchestration framework" | AgentForge ownership | Do not route its orchestration design into this lifecycle router |
+| "Implement this feature using three specialist agents" | AutoForge lifecycle plus AgentForge for delegation, when available | Do not require delegation for ordinary work or duplicate agent protocols here |
 | "The tests pass; merge the branch" | Verification, then branch-finishing and explicit integration authorization | Do not treat passing tests as merge permission |
 
 
 ## Delegation boundary
 
-Autonomous Development owns lifecycle decisions and handoffs, not subagent architecture or orchestration. Keep `subagent-driven-development` and `dispatching-parallel-agents` outside this composite. When the separate **Subagent Systems** composite is available, use it for specialist delegation, parallel execution, and agent coordination; until then, invoke the existing subagent specialists directly when needed. Subagents are not mandatory for ordinary work.
+AutoForge owns lifecycle decisions and handoffs, not subagent architecture or orchestration. Keep `subagent-driven-development` and `dispatching-parallel-agents` outside this composite. When the separate **AgentForge** composite is available, use it for specialist delegation, parallel execution, and agent coordination; until then, invoke the existing subagent specialists directly when needed. Subagents are not mandatory for ordinary work.
 
 ## Explicit exclusions
 

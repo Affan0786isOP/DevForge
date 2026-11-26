@@ -5,9 +5,9 @@ description: Below-the-fold landing page sections pipeline. Companion to `hero.m
 
 # Awwwards-Tier Landing Page Sections
 
-> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use `hero.md` for that) or animations/micro-interactions (route through the Motion Engineering composite at `.agent/skills/motion-engineering/SKILL.md`). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
+> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use `hero.md` for that) or animations/micro-interactions (route through the AnimForge composite at `.agent/skills/motion-engineering/SKILL.md`). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
 
-> **Pairing rule:** When building a full landing page, run `hero.md` for the hero, then this skill for every section below it. If motion is requested, let Motion Engineering select the appropriate specialist and layer its guidance on top.
+> **Pairing rule:** When building a full landing page, run `hero.md` for the hero, then this skill for every section below it. If motion is requested, let AnimForge select the appropriate specialist and layer its guidance on top.
 
 ---
 
@@ -314,7 +314,7 @@ Use 2-3 large testimonial cards in an asymmetric layout only when verified testi
 
 ```css
 /* BLUEPRINT: Metric counter
-   WHY: Tabular figures keep changing values aligned; only use a count-up animation when it communicates a meaningful update, and route its implementation through Motion Engineering.
+   WHY: Tabular figures keep changing values aligned; only use a count-up animation when it communicates a meaningful update, and route its implementation through AnimForge.
    The numbers should feel monumental - they are social proof encoded 
    as typography. */
 .metric-number {
@@ -480,7 +480,7 @@ Kills remaining objections. The last defense before the final CTA.
 
 *Best for: 5-8 common questions*
 
-Single-column accordion. Questions are left-aligned; answers expand in the document flow when opened. The chevron or plus icon clearly communicates the open/closed state. Animation is optional and, when requested, is implemented through Motion Engineering.
+Single-column accordion. Questions are left-aligned; answers expand in the document flow when opened. The chevron or plus icon clearly communicates the open/closed state. Animation is optional and, when requested, is implemented through AnimForge.
 
 ```
 [section: py-24 lg:py-32, max-w-3xl mx-auto px-6]
@@ -497,7 +497,7 @@ Single-column accordion. Questions are left-aligned; answers expand in the docum
 ```css
 /* BLUEPRINT: Accordion states
    This snippet defines open/closed layout only. If animated expansion
-   is useful, route implementation through Motion Engineering.
+   is useful, route implementation through AnimForge.
    grid-template-rows is layout-driven, not compositor-only. */
 .faq-answer {
   display: grid;
@@ -637,17 +637,17 @@ One massive number or statement centered in a generous vertical space. Nothing e
 
 #### Break Architecture C: The Horizontal Marquee
 
-Use a continuously scrolling strip only when movement communicates a live or time-based sequence, or when the content genuinely benefits from ticker behavior. Do not use it as decorative filler or for ordinary static logos and tags; a static strip is the better default. The structure below is static only. If a continuous loop is justified, route implementation, pause behavior and reduced-motion handling through Motion Engineering.
+Use a continuously scrolling strip only when movement communicates a live or time-based sequence, or when the content genuinely benefits from ticker behavior. Do not use it as decorative filler or for ordinary static logos and tags; a static strip is the better default. The structure below is static only. If a continuous loop is justified, route implementation, pause behavior and reduced-motion handling through AnimForge.
 
 ```
 [section: py-6, overflow-hidden, border-y border-white/5]
-  [ticker track: flex gap-8; Motion Engineering supplies any approved loop]
-    [items in their natural reading order; duplicate only if Motion Engineering needs it for a verified seamless loop]
+  [ticker track: flex gap-8; AnimForge supplies any approved loop]
+    [items in their natural reading order; duplicate only if AnimForge needs it for a verified seamless loop]
 ```
 
 ```css
 /* Static ticker presentation only. If continuous movement is justified,
-   Motion Engineering owns the loop, pause behavior and reduced-motion fallback. */
+   AnimForge owns the loop, pause behavior and reduced-motion fallback. */
 .marquee-track {
   display: flex;
   gap: 2rem;
