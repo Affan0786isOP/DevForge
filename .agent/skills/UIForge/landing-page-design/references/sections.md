@@ -5,7 +5,7 @@ description: Below-the-fold landing page sections pipeline. Companion to `hero.m
 
 # Awwwards-Tier Landing Page Sections
 
-> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use `hero.md` for that) or animations/micro-interactions (route through the AnimForge composite at `.agent/skills/motion-engineering/SKILL.md`). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
+> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use `hero.md` for that) or animations/micro-interactions (route through the AnimForge composite at `.agent/skills/AnimForge/SKILL.md`). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
 
 > **Pairing rule:** When building a full landing page, run `hero.md` for the hero, then this skill for every section below it. If motion is requested, let AnimForge select the appropriate specialist and layer its guidance on top.
 

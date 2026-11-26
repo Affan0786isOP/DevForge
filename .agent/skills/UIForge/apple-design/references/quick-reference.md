@@ -1,6 +1,6 @@
 # Apple Motion Quick Reference
 
-Apply the shared [motion policy](../../../motion-engineering/references/motion-policy.md) for frequency, timing, accessibility, and rendering constraints. This table is a gesture/interactions reference, not a second global timing standard; spring values are starting points to validate against the actual API and target device.
+Apply the shared [motion policy](../../../AnimForge/references/motion-policy.md) for frequency, timing, accessibility, and rendering constraints. This table is a gesture/interactions reference, not a second global timing standard; spring values are starting points to validate against the actual API and target device.
 
 ## Quick Reference
 

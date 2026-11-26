@@ -1,6 +1,6 @@
 # Component Craft & Micro-Interactions
 
-Apply the shared [motion policy](../../../motion-engineering/references/motion-policy.md) before using these component recipes. They are optional patterns, not a requirement to animate every instance.
+Apply the shared [motion policy](../../../AnimForge/references/motion-policy.md) before using these component recipes. They are optional patterns, not a requirement to animate every instance.
 
 ## Component Building Principles
 
