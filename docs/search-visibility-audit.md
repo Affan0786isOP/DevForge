@@ -14,7 +14,7 @@ The original SEO set contained 22 directories under .agent/skills: the seo maste
 
 The original seo skill primarily routed clear tasks to individual specialists. It did not define a persistent, user-guided lifecycle with discovery, evidence-based prioritisation, phase gates, progress tracking, or measured iteration. Its behaviour did not match the requested /seo experience.
 
-**Resolution:** replace the master instructions while retaining .agent/skills/seo/SKILL.md as the /seo command entry point.
+**Resolution:** replace the master instructions while retaining .agent/skills/RankForge/SKILL.md as the /seo command entry point.
 
 ### High — Claude-specific runtime assumptions
 
@@ -48,7 +48,7 @@ GEO and agentic readiness, Google APIs and DataForSEO, image optimisation and im
 
 ## Architecture decision
 
-Keep the existing paths. The command remains .agent/skills/seo/SKILL.md. The master reads shared lifecycle references from its own references folder. The 21 specialists remain independently invocable and are loaded only when relevant. No new search-visibility directory or duplicate /search-visibility command is introduced.
+Keep the existing paths. The command remains .agent/skills/RankForge/SKILL.md. The master reads shared lifecycle references from its own references folder. The 21 specialists remain independently invocable and are loaded only when relevant. No new search-visibility directory or duplicate /search-visibility command is introduced.
 
 ## Known limitations retained
 

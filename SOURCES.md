@@ -10,22 +10,22 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 |---|---|---|
 | [obra/superpowers](https://github.com/obra/superpowers) | `dispatching-parallel-agents`, `finishing-a-development-branch`, `test-driven-development`, `using-git-worktrees`, `using-superpowers`, `brainstorming`, `diagnosing-superpowers`, `subagent-driven-development`, `verification-before-completion`, `writing-plans`, and `code-review-workflow` | Five files remain byte-for-byte identical by Git blob SHA. The additional listed skills are adaptations; `code-review-workflow` combines the requesting- and receiving-review workflows. Compared against upstream commit `22f0b463e7a5e579904dd6211a520321035526f7`. |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `ask-sonner`, `break-ui`, `animation-performance`, `animation-vocabulary`, `apple-design`, `emil-design-eng`, `write-swift`, `prototype`, `mobile-native`, `pick-ui-library`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, and `review-animations`; `animation-engineering` combines `animate` and `animate-expo` | Corresponding source files are present at commit `a81dbca07f2217b7103e510c0f13f8d5b017afc9`. DevForge versions are adapted or combined, not byte-identical. |
-| [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb) | `brandkit-gen`, `imagegen-frontend`, `pixel-perfect`, `frontend-craft/visual-redesign`, `awwwards-motion`, and `frontend-craft/landing-page-design` | The landing-page skill combines the upstream `awwwards-hero` and `awwwards-sections` materials. DevForge's copies are edited/adapted, not byte-identical. Source commit: `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. |
+| [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb) | `brandkit-gen`, `imagegen-frontend`, `pixel-perfect`, `.agent/rules/frontend-creation/visual-redesign`, `awwwards-motion`, and `.agent/rules/frontend-creation/landing-page-design` | The landing-page skill combines the upstream `awwwards-hero` and `awwwards-sections` materials. DevForge's copies are edited/adapted, not byte-identical. Source commit: `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. |
 | [alexgreensh/token-optimizer](https://github.com/alexgreensh/token-optimizer) | `token-optimizer`, `token-coach`, `token-dashboard`, `fleet-auditor`, `resume-checkpoint` | Corresponding upstream skills identified. Content has been edited or expanded; the Resume Checkpoint match is especially close. |
 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | The complete SEO skill family: `seo` router and specialists `seo-agentic`, `seo-audit`, `seo-backlinks`, `seo-cluster`, `seo-competitor-pages`, `seo-content`, `seo-content-brief`, `seo-dataforseo`, `seo-drift`, `seo-flow`, `seo-geo`, `seo-google`, `seo-image-gen`, `seo-images`, `seo-page`, `seo-plan`, `seo-programmatic`, `seo-schema`, `seo-sitemap`, `seo-sxo`, and `seo-technical`. | Source family confirmed across the DevForge SEO directory. Specialist metadata identifies AgriciDaniel as author for the adapted 2.5.x skills; `seo-content-brief` credits Puneetindersingh. DevForge's `/seo` lifecycle router is substantially customized. `seo-flow` retains separate attribution to the FLOW framework at [AgriciDaniel/flow](https://github.com/AgriciDaniel/flow). Previously recorded source commit: `468ed5b0d9e3249394783710e54abb02837e326b`. |
-| [blader/humanizer](https://github.com/blader/humanizer) | `humanization/blader-rewrite` and legacy `.agent/skills/humanization/legacy-humanizer` package snapshot | `humanization/blader-rewrite` remains an exact byte-for-byte match by Git blob SHA. The legacy `.agent/skills/humanization/legacy-humanizer` package explicitly records `blader` as author, links the canonical repository in its plugin manifest and retained upstream README, and contains a 4.1.0 package snapshot. The current public `main` entrypoint is 4.0.0, so do not call the retained 4.1.0 snapshot byte-identical to current upstream. |
-| [shir-danishyar/humanize](https://github.com/shir-danishyar/humanize) | `humanization/shir-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
-| [seyedehsanhadi/sloptrim](https://github.com/seyedehsanhadi/sloptrim) | `humanization/sloptrim-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
+| [blader/humanizer](https://github.com/blader/humanizer) | `VoiceForge/blader-rewrite` and legacy `.agent/skills/VoiceForge/legacy-humanizer` package snapshot | `VoiceForge/blader-rewrite` remains an exact byte-for-byte match by Git blob SHA. The legacy `.agent/skills/VoiceForge/legacy-humanizer` package explicitly records `blader` as author, links the canonical repository in its plugin manifest and retained upstream README, and contains a 4.1.0 package snapshot. The current public `main` entrypoint is 4.0.0, so do not call the retained 4.1.0 snapshot byte-identical to current upstream. |
+| [shir-danishyar/humanize](https://github.com/shir-danishyar/humanize) | `VoiceForge/shir-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
+| [seyedehsanhadi/sloptrim](https://github.com/seyedehsanhadi/sloptrim) | `VoiceForge/sloptrim-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | `brag` composite | Strong content match (approximately 88% normalized word overlap). DevForge's workflow should be treated as adapted, not byte-identical. The local composite routes to embedded HyperFrames implementation references and optional Earshot/Openverse audio modules. |
-| [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) | DemoForge's optional real-audio workflow | Vendored agent guidance, real-sound references, templates and scripts from pinned release `v0.4.1` (commit `4ac3d2ac2b151e1c23376f9ce7f3047a17050013`), under MIT; see `.agent/skills/brag/references/earshot/LICENSE`. Runtime is installed separately and only for explicit real-audio requests. |
+| [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) | DemoForge's optional real-audio workflow | Vendored agent guidance, real-sound references, templates and scripts from pinned release `v0.4.1` (commit `4ac3d2ac2b151e1c23376f9ce7f3047a17050013`), under MIT; see `.agent/skills/DemoForge/references/earshot/LICENSE`. Runtime is installed separately and only for explicit real-audio requests. |
 | [udaysharmadev/Gravitas](https://github.com/udaysharmadev/Gravitas) | `gravitas` | Upstream skill identified at `skills/gravitas/SKILL.md`, compared at commit `e0d22cd4f7639b1af3899bc3e70d314b2ae6339a`. The DevForge file is an adapted version, not a byte-for-byte match. |
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | DemoForge's embedded HyperFrames references: animation, audio, CLI, core, creative, keyframes, registry, and root reference areas | Compared against upstream commit [`9d148d288aa1ea1ad4ea687fc21d92f8b5008286`](https://github.com/heygen-com/hyperframes/tree/9d148d288aa1ea1ad4ea687fc21d92f8b5008286): 121 of 270 files in the embedded reference tree are byte-for-byte identical. The `hyperframes-animation/SKILL.md` entrypoint is an exact match. |
 | [b-open-io/prompts](https://github.com/b-open-io/prompts) | `bug-hunt` | Adapted from the `/bug-hunt` command and `hunter-skeptic-referee` three-agent workflow. DevForge adds its own root-cause debugging and triage rules. Compared at commit `beb6b1da4ee6e4bf877e9bcf2f21371ab374d01a`. |
-| [RusticStack/skills](https://github.com/RusticStack/skills) | `engineering-quality/prune-dead-code` | Imported `skills/prune-dead-code/SKILL.md` and `references/hidden-uses.md` at commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`. The skill is retained with its proof-first workflow and MIT notice. |
-| [RusticStack/skills](https://github.com/RusticStack/skills) | `engineering-quality/prune-dependencies`, `prune-docs-and-comments`, `prune-tests` | Imported each skill and its complete supporting references from the same pinned commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`; MIT licensed. |
+| [RusticStack/skills](https://github.com/RusticStack/skills) | `QualityForge/prune-dead-code` | Imported `skills/prune-dead-code/SKILL.md` and `references/hidden-uses.md` at commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`. The skill is retained with its proof-first workflow and MIT notice. |
+| [RusticStack/skills](https://github.com/RusticStack/skills) | `QualityForge/prune-dependencies`, `prune-docs-and-comments`, `prune-tests` | Imported each skill and its complete supporting references from the same pinned commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`; MIT licensed. |
 | [trailheadtechnology/over-engineering](https://github.com/trailheadtechnology/over-engineering) | `over-engineering-review` | Exact byte-for-byte match by Git blob SHA. |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | `frontend-craft/unslop` | Condensed adaptation of Damir Sokolovsky's Unslop skill. The source declares CC BY 4.0; retain attribution and comply with that licence. |
-| [curiositech/some_claude_skills](https://github.com/curiositech/some_claude_skills) | `frontend-craft/dark-mode-engineering` | Confirmed adapted source: `dark-mode-design-expert/SKILL.md`. DevForge's `references/design.md` has 90% unique-token Jaccard similarity to the upstream skill (425 of 427 upstream unique tokens are present); DevForge adds a separate implementation guide and a routing/engineering wrapper. Upstream file blob: `31fd48fd276036467bccc2e8906cb7f79b7d9fce`. |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | `.agent/rules/frontend-creation/unslop` | Condensed adaptation of Damir Sokolovsky's Unslop skill. The source declares CC BY 4.0; retain attribution and comply with that licence. |
+| [curiositech/some_claude_skills](https://github.com/curiositech/some_claude_skills) | `UIForge/dark-mode-engineering` | Confirmed adapted source: `dark-mode-design-expert/SKILL.md`. DevForge's `references/design.md` has 90% unique-token Jaccard similarity to the upstream skill (425 of 427 upstream unique tokens are present); DevForge adds a separate implementation guide and a routing/engineering wrapper. Upstream file blob: `31fd48fd276036467bccc2e8906cb7f79b7d9fce`. |
 | [coco-research/coco](https://github.com/coco-research/coco) | `media-use` | Exact byte-for-byte match by Git blob SHA at `systems/hyperframes/skills/media-use/SKILL.md`. |
 | [ItsRealAJ/Never-Get-Hacked-Skill](https://github.com/ItsRealAJ/Never-Get-Hacked-Skill) | `security-audit` | One source for the adapted audit-first governing rule and security posture workflow. Compared at commit `1d933416ff5817b77f5bd8da82bfc568019b6762`. |
 | [TracecatHQ/tracecat](https://github.com/TracecatHQ/tracecat) | `security-audit` | Additional source for the trust-boundary, source-evidence, safe-reproduction, and smallest-effective-fix framing. DevForge's security skill is a composite adaptation, not an exact copy. Compared at commit `d10d919d93c5ecb80929512e3181e02104bfae8c`. |
@@ -35,49 +35,49 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 
 | DevForge skill / area | Upstream relationship |
 |---|---|
-| `frontend-craft/visual-redesign` | Adapted from the corresponding `Yu-369/VibeCurb` skill. |
-| `frontend-craft/landing-page-design` | Composite adaptation of VibeCurb's `awwwards-hero` and `awwwards-sections` materials. |
-| `frontend-craft/mobile-native`, `frontend-craft/pick-ui-library`, `prototype`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations` | Adapted from corresponding `emilkowalski/skills` entries. |
-| `frontend-craft/unslop` | Condensed adaptation of `heydamir/unslop` by Damir Sokolovsky. |
-| `frontend-craft/dark-mode-engineering` | Composite adaptation: its `references/design.md` is substantially derived from `curiositech/some_claude_skills`' `dark-mode-design-expert`; the implementation guide and wrapper extend it. |
+| `.agent/rules/frontend-creation/visual-redesign` | Adapted from the corresponding `Yu-369/VibeCurb` skill. |
+| `.agent/rules/frontend-creation/landing-page-design` | Composite adaptation of VibeCurb's `awwwards-hero` and `awwwards-sections` materials. |
+| `UIForge/mobile-native`, `UIForge/pick-ui-library`, `prototype`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations` | Adapted from corresponding `emilkowalski/skills` entries. |
+| `.agent/rules/frontend-creation/unslop` | Condensed adaptation of `heydamir/unslop` by Damir Sokolovsky. |
+| `UIForge/dark-mode-engineering` | Composite adaptation: its `references/design.md` is substantially derived from `curiositech/some_claude_skills`' `dark-mode-design-expert`; the implementation guide and wrapper extend it. |
 | `animation-engineering` | Composite adaptation drawing on Emil Kowalski's `animate` and `animate-expo` skills. |
 | `awwwards-motion` | Adapted from `Yu-369/VibeCurb`'s Awwwards motion skill. |
-| `motion-engineering` | DevForge composite router; the underlying animation implementation and review skills have separate upstream mappings. |
+| `AnimForge` | DevForge composite router; the underlying animation implementation and review skills have separate upstream mappings. |
 | `seo` | The complete router-and-specialist family originates from `AgriciDaniel/claude-seo`. DevForge's `/seo` lifecycle router is substantially rewritten; specialist skills are adapted. `seo-flow` also credits the separate FLOW framework source. |
-| `brag` | DevForge composite router adapted from `latent-spaces/brag`; it owns the launch-video lifecycle and selectively routes to embedded HyperFrames implementation specialists plus optional Earshot/Openverse real-audio modules. |
+| `DemoForge` | DevForge composite router adapted from `latent-spaces/brag`; it owns the launch-video lifecycle and selectively routes to embedded HyperFrames implementation specialists plus optional Earshot/Openverse real-audio modules. |
 | `demoforge` audio integration | Optional Earshot `v0.4.1` reference/runtime integration and Openverse discovery adapter; not a default DemoForge dependency. |
-| `humanization` | DevForge composite router combining Blader rewriting, Shir validation, and Sloptrim diagnostics. |
+| `VoiceForge` | DevForge composite router combining Blader rewriting, Shir validation, and Sloptrim diagnostics. |
 | `token-optimizer` family | Five corresponding upstream skills identified in `alexgreensh/token-optimizer`; top-level and nested copies should be reconciled during a later deduplication/provenance pass. |
-| `autonomous-development/brainstorming`, `autonomous-development/finishing-a-development-branch`, `autonomous-development/test-driven-development`, `autonomous-development/using-git-worktrees`, `autonomous-development/verification-before-completion`, and `autonomous-development/writing-plans` | Adapted from corresponding `obra/superpowers` skills; canonical paths are nested under `.agent/skills/autonomous-development/`. `diagnosing-superpowers` and the subagent skills remain separately owned. |
+| `AutoForge/brainstorming`, `AutoForge/finishing-a-development-branch`, `AutoForge/test-driven-development`, `AutoForge/using-git-worktrees`, `AutoForge/verification-before-completion`, and `AutoForge/writing-plans` | Adapted from corresponding `obra/superpowers` skills; canonical paths are nested under `.agent/skills/AutoForge/`. `diagnosing-superpowers` and the subagent skills remain separately owned. |
 | `code-review-workflow` | Composite adaptation of `obra/superpowers` requesting-code-review and receiving-code-review workflows. |
 | `bug-hunt` | Adapted from `b-open-io/prompts`' Hunter / Skeptic / Referee skill and `/bug-hunt` command. |
-| `engineering-quality/prune-dead-code` | Imported from `RusticStack/skills` at pinned commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`; entrypoint and hidden-use reference are retained. |
+| `QualityForge/prune-dead-code` | Imported from `RusticStack/skills` at pinned commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`; entrypoint and hidden-use reference are retained. |
 | `over-engineering-review` | Exact file match with `trailheadtechnology/over-engineering`. |
 | `security-audit` | Composite adaptation drawing on `ItsRealAJ/Never-Get-Hacked-Skill` and `TracecatHQ/tracecat`. |
 | `media-use` | Exact file match with `coco-research/coco`'s HyperFrames `media-use` skill. |
 | `writing-skills` | Condensed adaptation corresponding to `derHaken/SuperAntigravity`'s writing-skills guide. |
-| Superpowers development workflow | Five exact skill-file matches confirmed. Other similarly named workflow skills are recorded individually above as adaptations where matched. Six lifecycle specialists now live under `.agent/skills/autonomous-development/`; `writing-good-tests.md` is restored from the pinned upstream tree. |
-| `humanization/legacy-humanizer` (legacy package) | Retained `blader/humanizer` v4.1.0 package snapshot, with explicit upstream metadata. Current `SKILL.md` is a legacy entrypoint; use the VoiceForge composite for current rewriting. |
+| Superpowers development workflow | Five exact skill-file matches confirmed. Other similarly named workflow skills are recorded individually above as adaptations where matched. Six lifecycle specialists now live under `.agent/skills/AutoForge/`; `writing-good-tests.md` is restored from the pinned upstream tree. |
+| `VoiceForge/legacy-humanizer` (legacy package) | Retained `blader/humanizer` v4.1.0 package snapshot, with explicit upstream metadata. Current `SKILL.md` is a legacy entrypoint; use the VoiceForge composite for current rewriting. |
 
 ## DevForge composite routers
 
-- `.agent/skills/autonomous-development/SKILL.md` — lifecycle router authored for DevForge; its six development specialists retain their individual upstream relationships. The owner-authored `precontext` specialist is nested here and runs on every activation. The separately owned `doc-audit-sync` skill is a conditional fallback only when required project documentation is missing or inaccessible.
+- `.agent/skills/AutoForge/SKILL.md` — lifecycle router authored for DevForge; its six development specialists retain their individual upstream relationships. The owner-authored `precontext` specialist is nested here and runs on every activation. The separately owned `doc-audit-sync` skill is a conditional fallback only when required project documentation is missing or inaccessible.
 
 These are local routing/orchestration entrypoints assembled around specialist skills in the repository. Their component skill origins are recorded separately above; no single external upstream is asserted for the router file itself.
 
-- `.agent/skills/frontend-craft/SKILL.md`
-- `.agent/skills/humanization/SKILL.md`
-- `.agent/skills/motion-engineering/SKILL.md`
-- `.agent/skills/brag/SKILL.md`
+- `.agent/skills/UIForge/SKILL.md`
+- `.agent/skills/VoiceForge/SKILL.md`
+- `.agent/skills/AnimForge/SKILL.md`
+- `.agent/skills/DemoForge/SKILL.md`
 
-- `.agent/skills/engineering-quality/SKILL.md` — DevForge-authored quality router. Its five nested specialists retain their individual source relationships documented above; the router does not claim a single external upstream.
+- `.agent/skills/QualityForge/SKILL.md` — DevForge-authored quality router. Its eight nested specialists retain their individual source relationships documented above; the router does not claim a single external upstream.
 - Supporting files absent from DevForge's prior tree were recovered from the matching paths in [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1). PULSE-2.1 is recorded as a recovery mirror only, not as the original author or upstream source for these materials. Original upstream attribution and pinned source evidence for Bug Hunt, Code Review Workflow, Prune Dead Code, Over-Engineering Review, and Security Audit remain as recorded in the tables above.
 
 ## Authored in DevForge
 
 The following skills were identified by the project owner as original work and are not treated as imports:
 
-- `.agent/skills/autonomous-development/precontext/SKILL.md`
+- `.agent/skills/AutoForge/precontext/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 
@@ -92,7 +92,7 @@ The following two current, non-router skill definitions still have no confirmed 
 
 - [oakoss/agent-skills — scroll-animations.md](https://github.com/oakoss/agent-skills/blob/main/skills/motion/references/scroll-animations.md) was compared with `.agent/skills/scroll-animations/SKILL.md`. Both discuss scroll-triggered and scroll-linked motion, but the DevForge skill has no long exact matching lines, only 42% unique-token containment of the candidate source, and a different implementation focus (CSS scroll timelines, Intersection Observer, accessibility, and motion-policy integration). This is insufficient evidence to attribute DevForge's skill to this file. It may be a related technical reference, not a confirmed origin.
 
-The two supporting references `autonomous-development/brainstorming/references/process-flow.md` and `autonomous-development/verification-before-completion/references/change-review.md` are DevForge-authored local guidance, not upstream imports.
+The two supporting references `AutoForge/brainstorming/references/process-flow.md` and `AutoForge/verification-before-completion/references/change-review.md` are DevForge-authored local guidance, not upstream imports.
 
 ## What counts as a source
 
@@ -113,17 +113,17 @@ The two supporting references `autonomous-development/brainstorming/references/p
 
 ## Audit status
 
-The current tree contains 98 `SKILL.md` paths representing 93 unique skill definitions by Git blob identity; five duplicate path groups are retained. The provenance category counts in earlier audit notes have not yet been fully reconciled to this current inventory. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
+The current tree contains 97 `SKILL.md` paths representing 92 unique skill definitions by Git blob identity; five duplicate path groups are retained. The provenance category counts in earlier audit notes have not yet been fully reconciled to this current inventory. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
 
 
 ## AgentForge provenance
 
-- `.agent/skills/subagent-systems/SKILL.md` and the four shared orchestration references are DevForge-authored, informed by the following reference-only sources. No source code or substantial text from these repositories was vendored:
+- `.agent/skills/AgentForge/SKILL.md` and the four shared orchestration references are DevForge-authored, informed by the following reference-only sources. No source code or substantial text from these repositories was vendored:
   - [vmitsaras/Agent-Skills — Subagent Delegation Router](https://github.com/vmitsaras/Agent-Skills/tree/main/skills/project-planning/subagent-delegation-router): delegation fit, decomposition, dependency mapping, and ownership.
   - [SkillMedev/skills — Agent Orchestration](https://github.com/SkillMedev/skills/tree/main/skills/agent-orchestration): topology, execution budgets, and failure handling.
   - [aws-solutions/konductor — Delegation Protocol](https://github.com/aws-solutions/konductor/tree/main/skills/delegation-protocol): structured delegation contracts; runtime registry assumptions excluded.
   - [Chrike/coding-agent-skills — Agent Workflow](https://github.com/Chrike/coding-agent-skills/tree/main/skills/agent-workflow): evidence handoffs, ownership, coordination, and verification.
   - [provencher/codex-skills — Orchestrate](https://github.com/provencher/codex-skills/tree/main/orchestrate): coordinator decomposition and synthesis patterns.
   - [Moeblack/subagent-orchestration-skill](https://github.com/Moeblack/subagent-orchestration-skill): runtime-independent serial fallback patterns.
-- `.agent/skills/subagent-systems/subagent-driven-development/` is adapted from [obra/superpowers](https://github.com/obra/superpowers), pinned to commit `22f0b463e7a5e579904dd6211a520321035526f7`. Its task loop, prompts, and missing references are adapted for DevForge; upstream scripts were inspected but not copied. License notice is in `docs/third-party-notices.md`.
-- `.agent/skills/subagent-systems/dispatching-parallel-agents/SKILL.md` is the existing Superpowers-derived DevForge skill moved without content changes.
+- `.agent/skills/AgentForge/subagent-driven-development/` is adapted from [obra/superpowers](https://github.com/obra/superpowers), pinned to commit `22f0b463e7a5e579904dd6211a520321035526f7`. Its task loop, prompts, and missing references are adapted for DevForge; upstream scripts were inspected but not copied. License notice is in `docs/third-party-notices.md`.
+- `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md` is the existing Superpowers-derived DevForge skill moved without content changes.
