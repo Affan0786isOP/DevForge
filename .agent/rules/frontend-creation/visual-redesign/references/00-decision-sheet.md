@@ -87,7 +87,7 @@ Write the actual numbers. See `03-space-surface.md` for scale construction.
 
 ## MOTION
 
-Describe the motion intent and budget — for example, none, brief state feedback or one orchestrated entrance. Do not specify an animation library or duplicate precise timing tokens here. Motion Engineering owns implementation, easing and duration; see `05-motion.md` for review principles.
+Describe the motion intent and budget — for example, none, brief state feedback or one orchestrated entrance. Do not specify an animation library or duplicate precise timing tokens here. AnimForge owns implementation, easing and duration; see `05-motion.md` for review principles.
 
 ## SIGNATURE
 

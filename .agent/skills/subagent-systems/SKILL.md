@@ -1,17 +1,17 @@
 ---
-name: subagent-systems
+name: agentforge
 description: Use when designing, selecting, delegating, coordinating, or verifying work performed by subagents; not for ordinary single-agent tasks.
 ---
 
-# Subagent Systems
+# AgentForge
 
 Coordinate subagent work without taking ownership of the development lifecycle or domain-specific implementation workflows.
 
 ## Ownership boundary
-- **Autonomous Development** selects the next development lifecycle action and owns lifecycle sequencing, approval gates, and branch completion.
-- **Subagent Systems** decides whether work should be delegated, how to decompose it, which available agent capabilities fit, how execution is coordinated, and how returned work is verified and integrated.
+- **AutoForge** selects the next development lifecycle action and owns lifecycle sequencing, approval gates, and branch completion.
+- **AgentForge** decides whether work should be delegated, how to decompose it, which available agent capabilities fit, how execution is coordinated, and how returned work is verified and integrated.
 - **Specialist skills** own their domain procedures. Load them only when needed; do not copy their implementation rules into this router.
-- Domain composites (Brag, Motion Engineering, Frontend Craft, Humanization, Search Visibility, Security Audit, and others) retain their own delegation policies. Use this router only when general orchestration is actually needed.
+- Domain composites (DemoForge, AnimForge, UIForge, VoiceForge, RankForge, Security Audit, and others) retain their own delegation policies. Use this router only when general orchestration is actually needed.
 
 ## Activation
 Activate for explicit subagent/orchestration requests, multi-workstream tasks with meaningful independent work, or workflows requiring agent handoffs and coordination. Do not activate merely because a task is complex or mentions agents. For bounded work one capable agent can complete safely, work directly.
@@ -54,5 +54,5 @@ The router owns shared orchestration policy. Specialists own detailed procedures
 - **Activate:** A repository migration has independent implementation and test workstreams.
 - **Activate:** A plan has multiple independent modules with clear ownership and an integration gate.
 - **Do not activate:** A small isolated bug fix can be completed safely by one agent.
-- **Do not activate:** A Brag video request; Brag's workflow is authoritative.
+- **Do not activate:** A DemoForge video request; DemoForge's workflow is authoritative.
 - **Do not activate:** A specialist mentions agents internally but does not need general orchestration help.

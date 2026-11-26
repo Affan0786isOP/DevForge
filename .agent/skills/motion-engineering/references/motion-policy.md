@@ -1,6 +1,6 @@
 # Motion Policy — Shared Baseline
 
-This file is the single source of truth for rules shared by the Motion Engineering skill family. Specialist skills own their narrow subject matter; they must not redefine these shared thresholds. When a specialist example conflicts with this policy, the policy wins unless the user explicitly requests a different direction and the change remains accessible, technically sound, and within the project's constraints.
+This file is the single source of truth for rules shared by the AnimForge skill family. Specialist skills own their narrow subject matter; they must not redefine these shared thresholds. When a specialist example conflicts with this policy, the policy wins unless the user explicitly requests a different direction and the change remains accessible, technically sound, and within the project's constraints.
 
 ## Authority and routing precedence
 

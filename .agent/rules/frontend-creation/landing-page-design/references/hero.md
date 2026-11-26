@@ -205,7 +205,7 @@ Multiple visual elements (cards, images, UI mockups) are arranged at different d
 }
 .depth-card {
   transform-style: preserve-3d;
-  /* If this depth composition is animated, route timing and implementation through Motion Engineering. */
+  /* If this depth composition is animated, route timing and implementation through AnimForge. */
   backface-visibility: hidden;
 }
 ```
@@ -352,11 +352,11 @@ A flat background is valid when it serves the product and composition. Add grain
 
 ### → Motion
 
-Motion is optional. Describe the intended purpose and sequence only; Motion Engineering owns implementation, library choice, timing, interaction behavior and reduced-motion handling. A static hero is valid.
+Motion is optional. Describe the intended purpose and sequence only; AnimForge owns implementation, library choice, timing, interaction behavior and reduced-motion handling. A static hero is valid.
 
 If the hero needs an entrance, state the intended order (for example: background, heading, supporting copy, then CTA) and ensure content and controls are visible immediately. Do not provide animation-library code or CSS transition/animation recipes here.
 
-**CTA state styling:** Keep hover, focus and pressed appearances clear. Hover-only styles must be capability-gated; focus-visible and pressed states remain available to keyboard and touch users. The following shows visual states only. Motion Engineering adds transitions if the brief needs them.
+**CTA state styling:** Keep hover, focus and pressed appearances clear. Hover-only styles must be capability-gated; focus-visible and pressed states remain available to keyboard and touch users. The following shows visual states only. AnimForge adds transitions if the brief needs them.
 
 ```css
 .hero-cta:focus-visible {
@@ -375,7 +375,7 @@ If the hero needs an entrance, state the intended order (for example: background
 }
 ```
 
-**Parallax structure (if the approved reference implies it):** This is a DOM-layering illustration only. Keep the background and content as separate layers; route all scroll-linked motion implementation, timing, performance and reduced-motion behavior through Motion Engineering. Do not add `will-change` until the motion implementation has been profiled.
+**Parallax structure (if the approved reference implies it):** This is a DOM-layering illustration only. Keep the background and content as separate layers; route all scroll-linked motion implementation, timing, performance and reduced-motion behavior through AnimForge. Do not add `will-change` until the motion implementation has been profiled.
 
 ```html
 <section class="hero relative min-h-[var(--mobile-marketing-hero-min-height)] overflow-hidden">
@@ -388,7 +388,7 @@ If the hero needs an entrance, state the intended order (for example: background
 </section>
 ```
 
-**Rotating text badge:** Keep it static by default. If rotation communicates meaning or the approved reference requires it, describe that intent and route the animation to Motion Engineering. Use SVG `textPath` for curved text when appropriate; do not ship a permanent rotation loop as decoration.
+**Rotating text badge:** Keep it static by default. If rotation communicates meaning or the approved reference requires it, describe that intent and route the animation to AnimForge. Use SVG `textPath` for curved text when appropriate; do not ship a permanent rotation loop as decoration.
 
 ### → Mobile Collapse
 
@@ -411,7 +411,7 @@ Every architecture MUST degrade cleanly at widths where its content no longer fi
 | Rule | Why |
 |---|---|
 | For continuous or spatial animation, prefer `transform` and `opacity` | Avoid animating layout-driving properties such as `top`, `left`, `width` and `height`. Short state-feedback transitions may also use color, background, border and outline when useful and accessible |
-| If Motion Engineering uses `will-change`, apply it only while an element is actively animating | Persistent or broad `will-change` wastes GPU memory |
+| If AnimForge uses `will-change`, apply it only while an element is actively animating | Persistent or broad `will-change` wastes GPU memory |
 | Avoid large `backdrop-filter` blur on scrolling full-bleed backgrounds | Small, bounded translucent surfaces may use blur when it serves the design; profile the actual surface rather than treating fixed/sticky positioning as a requirement |
 | Hero image uses `loading="eager"` (or `priority` in Next.js) | The hero image is above-the-fold - lazy loading causes LCP failure |
 | Noise/grain on `position: fixed` pseudo-element | Never on a scrolling container - it repaints on every frame |
