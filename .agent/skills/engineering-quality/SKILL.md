@@ -13,7 +13,7 @@ Use this entrypoint to identify the smallest relevant quality workflow. This is 
 |---|---|
 | Unexpected behavior, suspected defects, root-cause investigation, or explicit bug hunt | `bug-hunt` |
 | Prepare a change for review, request a review, or evaluate incoming review feedback | `code-review-workflow` |
-| Find unused files, exports, or packages; reduce dead code | `dead-code-cleanup` |
+| Find unused files, exports, or packages; reduce dead code | `prune-dead-code` |
 | Assess whether a change or codebase is unnecessarily complex | `over-engineering-review` |
 | Assess vulnerabilities, trust boundaries, authorization, application security, or request a security audit | `security-audit` |
 
@@ -26,7 +26,7 @@ For a broad engineering-quality review, first establish the change scope and the
 - Review readiness: Code Review; add Over-Engineering Review when complexity is a stated concern or the change is unusually broad.
 - Defect investigation: Bug Hunt; use Code Review only when the user also wants a review of the resulting change.
 - Security-sensitive change: Security Audit; add Code Review only for a separate review-readiness assessment.
-- Maintenance assessment: Dead Code Cleanup only when unused-code analysis is requested; use Over-Engineering Review for unnecessary complexity.
+- Maintenance assessment: Prune Dead Code only when unused-code analysis is requested; use Over-Engineering Review for unnecessary complexity.
 
 Do not conflate a diagnostic finding with permission to modify code. Present findings and proposed changes first unless the user has explicitly authorized implementation.
 
@@ -42,7 +42,7 @@ Autonomous Development owns the overall development lifecycle. Engineering Quali
 
 - **Bug Hunt:** Investigate and report verified, actionable defects. Do not silently implement fixes or elevate speculative low-risk cases.
 - **Code Review Workflow:** Review and verify. Do not blindly accept review feedback or modify code unless the user asks.
-- **Dead Code Cleanup:** Requires the Repowise integration. Recommend deletion only when `safe_to_delete: true`; check dependents and obtain user confirmation before deleting anything. If Repowise is unavailable, explain the dependency rather than inventing analysis.
+- **Prune Dead Code:** Follow `prune-dead-code`'s proof-first workflow. Treat detector output as candidates, account for dynamic/conventional/external uses, and keep uncertain or public-API candidates. Require a clean tree, baseline checks, workspace-wide textual search, relevant builds/tests/runtime checks, and a complete evidence report. Never change behavior, add suppressions, or delete without the user's authorization.
 - **Over-Engineering Review:** Read-only. Compare implementation with the actual requirement, scale facts, and architecture decisions. Do not modify code unless asked.
 - **Security Audit:** Retain its source-first, defensive-only scope, sandbox requirements, write isolation, authorization boundaries, evidence standards, and six-phase audit procedure. Never claim the application is completely secure. If required sandbox controls cannot be enforced, do not execute target-controlled code; record the validation blocker.
 
@@ -52,7 +52,7 @@ The nested specialist names and frontmatter are preserved. They remain independe
 
 - `bug-hunt`
 - `code-review-workflow`
-- `dead-code-cleanup`
+- `prune-dead-code`
 - `over-engineering-review`
 - `security-audit`
 
