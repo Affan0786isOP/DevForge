@@ -4,7 +4,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[4]
 SKILLS = ROOT / ".agent" / "skills"
-SEO = SKILLS / "seo"
+SEO = SKILLS / "RankForge"
 
 
 class SearchVisibilitySkillGraphTests(unittest.TestCase):
