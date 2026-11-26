@@ -15,10 +15,11 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         self.operating = (SEO / "references" / "operating-rules.md").read_text(encoding="utf-8")
         self.dependencies = (SEO / "references" / "dependency-catalog.md").read_text(encoding="utf-8")
 
-    def test_master_is_the_seo_entry_point(self):
-        self.assertRegex(self.master, r"(?m)^name:\s*seo$")
+    def test_master_is_the_rankforge_entry_point(self):
+        self.assertRegex(self.master, r"(?m)^name:\s*rankforge$")
         self.assertRegex(self.master, r"(?m)^user-invocable:\s*true$")
-        self.assertIn("Search Visibility Lifecycle", self.master)
+        self.assertIn("# RankForge", self.master)
+        self.assertIn("/rankforge", self.master)
 
     def test_master_references_exist(self):
         for name in ("lifecycle.md", "routing-matrix.md", "operating-rules.md", "dependency-catalog.md", "core-standards.md"):
