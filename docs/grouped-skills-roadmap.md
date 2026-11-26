@@ -8,13 +8,13 @@
 
 ## Current architecture
 
-DevForge uses progressive-loading composite skills: a concise entrypoint routes a task to the smallest relevant set of specialist skills. Specialists retain their own instructions, support files, and useful direct invocation unless there is a deliberate compatibility reason to change that.
+DevForge uses progressive loading. Broad lifecycle/domain areas may retain concise composite routers; focused capabilities remain independently invocable top-level skills. Load only the relevant entrypoint and its required references.
 
-### Completed composites
+### Composite history
 
 | Composite | Current state | Notes |
 |---|---|---|
-| UIForge | Complete | Expanded with Apple Design, Emil Design Engineering, Break UI, Pixel Perfect, and Prototype. Pixel Perfect and Prototype remain explicit opt-in; Break UI is request-driven. Integrated by PR #12. |
+| Frontend skill set (formerly UIForge) | Disbanded | The composite router was removed. Its six specialists, five creation workflows and audit entrypoint were promoted to standalone skills; UI UX Pro Max and Impeccable are also standalone. The repository-wide frontend defaults remain shared. |
 | AnimForge | Complete | Specialist skills and their supporting material are nested in the composite. Includes the scroll-animations integration and canonical-path corrections. |
 | VoiceForge | Complete | Blader is the rewrite engine; Shir independently validates; Sloptrim provides diagnostics; the full legacy Humanizer package is nested as a compatibility reference. Integrated by PR #11. |
 | DemoForge | Complete | Single video-workflow entrypoint; HyperFrames specialists are embedded as progressive reference modules. Earshot remains optional. Capture routing, token optimization, and final video QA are incorporated. |
@@ -22,7 +22,7 @@ DevForge uses progressive-loading composite skills: a concise entrypoint routes 
 | AutoForge | Complete | Lifecycle coordinator with six nested lifecycle specialists. Precontext is mandatory on every activation; Doc Audit Sync is conditional when required documentation is unavailable or missing. Integrated by PR #13. |
 | AgentForge | Complete | Delegation and orchestration router. Subagent-Driven Development and Parallel Dispatch are nested; shared delegation, topology, handoff, and coordination references plus prompt templates are included. Integrated by PR #14. |
 
-Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (UIForge expansion), PR #13 (AutoForge), and PR #14 (AgentForge), and PR #15 (QualityForge).
+Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (former UIForge expansion, later disbanded), PR #13 (AutoForge), PR #14 (AgentForge), and PR #15 (QualityForge).
 
 ## Prioritized remaining work
 

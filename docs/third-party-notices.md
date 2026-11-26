@@ -40,7 +40,7 @@ SOFTWARE.
 DemoForge vendors agent-facing guidance, documentation, templates, and scripts from [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot), pinned to release `v0.4.1` (commit `4ac3d2ac2b151e1c23376f9ce7f3047a17050013`). The upstream project is licensed under the MIT License; the complete upstream notice is retained at `.agent/skills/DemoForge/references/earshot/LICENSE`. The vendored runtime is not bundled as a DevForge dependency and is installed separately only when a user explicitly requests real-recording audio.
 
 
-## UIForge specialist materials — MIT
+## Standalone frontend specialist materials — MIT
 
 The following specialist materials are adapted or restored from [emilkowalski/skills](https://github.com/emilkowalski/skills), pinned to commit `a81dbca07f2217b7103e510c0f13f8d5b017afc9`: `apple-design`, `emil-design-eng`, `break-ui`, and `prototype`. The upstream `break-ui/CATALOG.md` and `prototype/PICKER.md` are restored from that revision. The DevForge failure-signatures reference is locally authored and is not represented as upstream content.
 
@@ -68,7 +68,7 @@ SOFTWARE.
 
 ## Pixel Perfect — MIT
 
-The `frontend-craft/pixel-perfect` specialist is adapted from [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb), pinned to commit `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. The upstream skill pipeline is retained in its entrypoint and made strictly opt-in. The pinned `skills/pixel-perfect/` source tree contains only `SKILL.md`; the separately linked extraction/build/visual-diff files in the local stub were not present upstream and have been replaced by the corresponding inline upstream workflow.
+The `.agent/skills/pixel-perfect` specialist is adapted from [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb), pinned to commit `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. The upstream skill pipeline is retained in its entrypoint and made strictly opt-in. The pinned `skills/pixel-perfect/` source tree contains only `SKILL.md`; the separately linked extraction/build/visual-diff files in the local stub were not present upstream and have been replaced by the corresponding inline upstream workflow.
 
 MIT License
 
@@ -121,8 +121,20 @@ SOFTWARE.
 
 ## Web Design Guidelines reviewer — independently authored
 
-`.agent/skills/UIForge/web-design-guidelines.md` is an independently authored reviewer informed by the workflow of [Vercel's web-design-guidelines skill](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines). No upstream skill text or code is vendored. The upstream repository README states MIT, but no root LICENSE file or copyright notice was present when checked; this notice therefore does not assert a license or copyright grant for upstream material. The live [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) are fetched at audit time and are not copied into this repository.
+`.agent/skills/web-design-guidelines/SKILL.md` is an independently authored reviewer informed by the workflow of [Vercel's web-design-guidelines skill](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines). No upstream skill text or code is vendored. The upstream repository README states MIT, but no root LICENSE file or copyright notice was present when checked; this notice therefore does not assert a license or copyright grant for upstream material. The live [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) are fetched at audit time and are not copied into this repository.
 
+
+## UI UX Pro Max — MIT
+
+`.agent/skills/ui-ux-pro-max/` imports the Antigravity-compatible UI UX Pro Max skill and its local datasets, search/design-system scripts, references, fixtures and tests from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), pinned to `a0d04109f4193a04ec6959549cd735d95ecaa90a`. The upstream MIT license and copyright notice are retained at `.agent/skills/ui-ux-pro-max/LICENSE`.
+
+## Impeccable — Apache 2.0
+
+`.agent/skills/impeccable/` imports the Antigravity skill, playbooks, detector launcher, scripts and supporting resources from [pbakaus/impeccable](https://github.com/pbakaus/impeccable), pinned to `2fc5e1459efbbf06d92c7306517c286bf12490cf`. The Apache License 2.0 and required copyright notices are retained at `.agent/skills/impeccable/LICENSE`. DevForge's adaptation delegates production motion implementation to AnimForge.
+
+## Unslop — CC BY 4.0
+
+The Unslop adaptation is now independently invocable at `.agent/skills/unslop/`. It retains attribution to Damir Sokolovsky, links to the upstream repository, identifies the DevForge adaptation, and includes the upstream license at `.agent/skills/unslop/LICENSE`.
 
 ## QualityForge — Prune Dead Code
 

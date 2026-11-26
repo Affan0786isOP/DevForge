@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Imported `97` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `92` unique skill definitions by Git blob identity.
+- Imported `104` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `99` unique skill definitions by Git blob identity.
 - 5 duplicate path groups are retained to preserve the existing directory layout.
 
 - `.agent/skills/AgentForge/SKILL.md`
@@ -69,27 +69,30 @@
 - `.agent/skills/RankForge/seo-sitemap/SKILL.md`
 - `.agent/skills/RankForge/seo-sxo/SKILL.md`
 - `.agent/skills/RankForge/seo-technical/SKILL.md`
-- `.agent/skills/UIForge/SKILL.md`
-- `.agent/skills/UIForge/apple-design/SKILL.md`
-- `.agent/skills/UIForge/break-ui/SKILL.md`
-- `.agent/skills/UIForge/dark-mode-engineering/SKILL.md`
-- `.agent/skills/UIForge/emil-design-eng/SKILL.md`
-- `.agent/skills/UIForge/mobile-native/SKILL.md`
-- `.agent/skills/UIForge/pick-ui-library/SKILL.md`
 - `.agent/skills/VoiceForge/SKILL.md`
 - `.agent/skills/VoiceForge/blader-rewrite/SKILL.md`
 - `.agent/skills/VoiceForge/legacy-humanizer/SKILL.md`
 - `.agent/skills/VoiceForge/shir-validation/SKILL.md`
 - `.agent/skills/VoiceForge/sloptrim-validation/SKILL.md`
+- `.agent/skills/apple-design/SKILL.md`
 - `.agent/skills/ask-sonner/SKILL.md`
 - `.agent/skills/brandkit-gen/SKILL.md`
+- `.agent/skills/break-ui/SKILL.md`
+- `.agent/skills/dark-mode-engineering/SKILL.md`
 - `.agent/skills/diagnosing-superpowers/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
+- `.agent/skills/emil-design-eng/SKILL.md`
 - `.agent/skills/fleet-auditor/SKILL.md`
 - `.agent/skills/gravitas/SKILL.md`
 - `.agent/skills/imagegen-frontend/SKILL.md`
+- `.agent/skills/impeccable/SKILL.md`
+- `.agent/skills/landing-page-design/SKILL.md`
 - `.agent/skills/media-use/SKILL.md`
+- `.agent/skills/mobile-native/SKILL.md`
+- `.agent/skills/pick-ui-library/SKILL.md`
+- `.agent/skills/pixel-perfect/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
+- `.agent/skills/prototype/SKILL.md`
 - `.agent/skills/resume-checkpoint/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 - `.agent/skills/token-coach/SKILL.md`
@@ -100,9 +103,14 @@
 - `.agent/skills/token-optimizer/token-coach/SKILL.md`
 - `.agent/skills/token-optimizer/token-dashboard/SKILL.md`
 - `.agent/skills/token-optimizer/token-optimizer/SKILL.md`
+- `.agent/skills/ui-ux-pro-max/SKILL.md`
+- `.agent/skills/unslop/SKILL.md`
 - `.agent/skills/using-superpowers/SKILL.md`
+- `.agent/skills/visual-redesign/SKILL.md`
+- `.agent/skills/web-design-guidelines/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
+
 ## Supporting files
 
 - Imported the complete supporting reference trees for `QualityForge/prune-dependencies`, `QualityForge/prune-docs-and-comments`, and `QualityForge/prune-tests` from the pinned RusticStack source; see `SOURCES.md` and `docs/third-party-notices.md`.
@@ -119,12 +127,13 @@ UIForge currently keeps six callable specialist skills and their supporting mate
 
 Landing-page creation, visual redesign, anti-generic refinement, prototypes, and exact-reference replication use shared workflows in `.agent/rules/frontend-creation-workflows.md`, supported by `.agent/rules/frontend-creation/`. They are not separate callable UIForge skill entrypoints.
 
-## UIForge composite
+## Standalone frontend skills
 
-- UIForge exposes six nested callable specialists: `apple-design`, `break-ui`, `dark-mode-engineering`, `emil-design-eng`, `mobile-native`, and `pick-ui-library`.
-- `web-design-guidelines.md` provides read-only audit guidance; fetch the live guidelines before each audit.
-- Creation workflows remain in the shared frontend rules; AnimForge owns production motion implementation.
-- `break-ui` is used only for explicit adversarial stress testing; `pick-ui-library` is opt-in.
+- Six former UIForge specialists are now top-level skills: `apple-design`, `break-ui`, `dark-mode-engineering`, `emil-design-eng`, `mobile-native`, and `pick-ui-library`.
+- `web-design-guidelines` is an independent read-only audit skill.
+- Landing Page Design, Visual Redesign, Unslop, Prototype, and Pixel Perfect were extracted from the shared workflow file into independent skill entrypoints. Their references, scripts, and assets were moved with them.
+- UI UX Pro Max and Impeccable are independent upstream skills at their own top-level paths. Impeccable delegates production motion implementation to AnimForge.
+- `.agent/rules/frontend-design-defaults.md` remains the concise repository-wide default rule; there is no frontend composite router.
 
 ## AnimForge composite
 
