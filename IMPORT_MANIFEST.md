@@ -77,22 +77,26 @@
 - `.agent/skills/apple-design/SKILL.md`
 - `.agent/skills/ask-sonner/SKILL.md`
 - `.agent/skills/brandkit-gen/SKILL.md`
-- `.agent/skills/break-ui/SKILL.md`
-- `.agent/skills/dark-mode-engineering/SKILL.md`
+- `.agent/skills/UIForge/SKILL.md`
+- `.agent/skills/UIForge/apple-design/SKILL.md`
+- `.agent/skills/UIForge/break-ui/SKILL.md`
+- `.agent/skills/UIForge/dark-mode-engineering/SKILL.md`
+- `.agent/skills/UIForge/landing-page-design/SKILL.md`
+- `.agent/skills/UIForge/mobile-native/SKILL.md`
+- `.agent/skills/UIForge/pick-ui-library/SKILL.md`
+- `.agent/skills/UIForge/pixel-perfect/SKILL.md`
+- `.agent/skills/UIForge/prototype/SKILL.md`
+- `.agent/skills/UIForge/ui-craft/SKILL.md`
+- `.agent/skills/UIForge/ui-ux-pro-max/SKILL.md`
+- `.agent/skills/UIForge/visual-redesign/SKILL.md`
+- `.agent/skills/UIForge/web-design-guidelines/SKILL.md`
 - `.agent/skills/diagnosing-superpowers/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
-- `.agent/skills/emil-design-eng/SKILL.md`
 - `.agent/skills/fleet-auditor/SKILL.md`
 - `.agent/skills/gravitas/SKILL.md`
 - `.agent/skills/imagegen-frontend/SKILL.md`
-- `.agent/skills/impeccable/SKILL.md`
-- `.agent/skills/landing-page-design/SKILL.md`
 - `.agent/skills/media-use/SKILL.md`
-- `.agent/skills/mobile-native/SKILL.md`
-- `.agent/skills/pick-ui-library/SKILL.md`
-- `.agent/skills/pixel-perfect/SKILL.md`
 - `.agent/skills/project-intelligence/SKILL.md`
-- `.agent/skills/prototype/SKILL.md`
 - `.agent/skills/resume-checkpoint/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 - `.agent/skills/token-coach/SKILL.md`
@@ -103,11 +107,7 @@
 - `.agent/skills/token-optimizer/token-coach/SKILL.md`
 - `.agent/skills/token-optimizer/token-dashboard/SKILL.md`
 - `.agent/skills/token-optimizer/token-optimizer/SKILL.md`
-- `.agent/skills/ui-ux-pro-max/SKILL.md`
-- `.agent/skills/unslop/SKILL.md`
 - `.agent/skills/using-superpowers/SKILL.md`
-- `.agent/skills/visual-redesign/SKILL.md`
-- `.agent/skills/web-design-guidelines/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
 
@@ -115,25 +115,11 @@
 
 - Imported the complete supporting reference trees for `QualityForge/prune-dependencies`, `QualityForge/prune-docs-and-comments`, and `QualityForge/prune-tests` from the pinned RusticStack source; see `SOURCES.md` and `docs/third-party-notices.md`.
 
-UIForge currently keeps six callable specialist skills and their supporting material under `.agent/skills/UIForge/`:
+## UIForge composite
 
-- `apple-design/`
-- `break-ui/`
-- `dark-mode-engineering/`
-- `emil-design-eng/`
-- `mobile-native/`
-- `pick-ui-library/`
-- `web-design-guidelines.md` (a separate read-only audit entrypoint, not a `SKILL.md` specialist)
-
-Landing-page creation, visual redesign, anti-generic refinement, prototypes, and exact-reference replication use shared workflows in `.agent/rules/frontend-creation-workflows.md`, supported by `.agent/rules/frontend-creation/`. They are not separate callable UIForge skill entrypoints.
-
-## Standalone frontend skills
-
-- Six former UIForge specialists are now top-level skills: `apple-design`, `break-ui`, `dark-mode-engineering`, `emil-design-eng`, `mobile-native`, and `pick-ui-library`.
-- `web-design-guidelines` is an independent read-only audit skill.
-- Landing Page Design, Visual Redesign, Unslop, Prototype, and Pixel Perfect were extracted from the shared workflow file into independent skill entrypoints. Their references, scripts, and assets were moved with them.
-- UI UX Pro Max and Impeccable are independent upstream skills at their own top-level paths. Impeccable delegates production motion implementation to AnimForge.
-- `.agent/rules/frontend-design-defaults.md` remains the concise repository-wide default rule; there is no frontend composite router.
+- Added `.agent/skills/UIForge/SKILL.md` as the composite entrypoint and nested 12 specialist directories beneath `.agent/skills/UIForge/`: `apple-design`, `break-ui`, `dark-mode-engineering`, `landing-page-design`, `mobile-native`, `pick-ui-library`, `pixel-perfect`, `prototype`, `ui-craft`, `ui-ux-pro-max`, `visual-redesign`, and `web-design-guidelines`.
+- `ui-craft` merges `impeccable`, `unslop`, and `emil-design-eng` into five core modes (`critique`, `audit`, `polish`, `unslop`, `component-craft`), preserving `scripts/impeccable`, `scripts/snapshot.mjs`, and progressive `references/`.
+- `.agent/rules/frontend-design-defaults.md` remains the concise repository-wide default rule.
 
 ## AnimForge composite
 

@@ -14,7 +14,7 @@ DevForge uses progressive loading. Broad lifecycle/domain areas may retain conci
 
 | Composite | Current state | Notes |
 |---|---|---|
-| Frontend skill set (formerly UIForge) | Disbanded | The composite router was removed. Its six specialists, five creation workflows and audit entrypoint were promoted to standalone skills; UI UX Pro Max and Impeccable are also standalone. The repository-wide frontend defaults remain shared. |
+| UIForge | Complete | Nested composite router at `.agent/skills/UIForge/SKILL.md` with 12 nested specialists, including `ui-craft` (merging Impeccable, Unslop, and Emil Design Engineering). |
 | AnimForge | Complete | Specialist skills and their supporting material are nested in the composite. Includes the scroll-animations integration and canonical-path corrections. |
 | VoiceForge | Complete | Blader is the rewrite engine; Shir independently validates; Sloptrim provides diagnostics; the full legacy Humanizer package is nested as a compatibility reference. Integrated by PR #11. |
 | DemoForge | Complete | Single video-workflow entrypoint; HyperFrames specialists are embedded as progressive reference modules. Earshot remains optional. Capture routing, token optimization, and final video QA are incorporated. |
@@ -44,13 +44,7 @@ Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token
 **Merged:** PR #15 at `f9e964c685a441d92fbc2f34684d2fbfec0d70e2`.
 
 
-### 2. Agent Efficiency composite — P2
-
-**Candidate capabilities confirmed in or associated with the current tree:** token optimization/coaching/dashboarding (`token-optimizer`, `token-coach`, `token-dashboard`), fleet auditing (`fleet-auditor`), context/project intelligence (`project-intelligence`), and resume/checkpoint workflows (`resume-checkpoint`).
-
-Audit ownership and existing nested relationships first. In particular, do not absorb Precontext or Doc Audit Sync from AutoForge, and do not duplicate lifecycle behavior already owned by AutoForge or delegation behavior owned by AgentForge. Proceed only if a router materially improves discovery.
-
-### 3. Repository-wide dependency completeness audit — final phase
+### 2. Repository-wide dependency completeness audit — final phase
 
 Defer until the planned composites and migrations above are complete.
 
@@ -103,4 +97,4 @@ For each proposed composite, independently:
 
 ## Immediate next step
 
-Begin the **Agent Efficiency** audit. Inspect current ownership, nested relationships, and dependency overlap before proposing any migration.
+Begin the repository-wide dependency completeness audit.

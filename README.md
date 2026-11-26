@@ -17,23 +17,7 @@ DevForge uses progressive loading. Composite skills are lightweight indexes and 
 - [VoiceForge](.agent/skills/VoiceForge/SKILL.md) — Blader rewrites, Shir independently validates, Sloptrim provides local diagnostics, and the legacy Humanizer package is retained as a nested compatibility reference.
 - [RankForge](.agent/skills/RankForge/SKILL.md) — the /rankforge master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
 - [DemoForge](.agent/skills/DemoForge/SKILL.md) — the single launch-video composite owns planning and delivery, routing selectively to embedded HyperFrames specialists and optional Earshot/Openverse audio modules.
-
-## Standalone frontend skills
-
-- [UI UX Pro Max](.agent/skills/ui-ux-pro-max/SKILL.md) — searchable design-system intelligence, palettes, typography, UX guidance and stack-specific references.
-- [Impeccable](.agent/skills/impeccable/SKILL.md) — focused design commands, critique, technical audits, polish, hardening and deterministic design detection.
-- [Unslop](.agent/skills/unslop/SKILL.md) — product-specific anti-generic design diagnosis and refinement.
-- [Landing Page Design](.agent/skills/landing-page-design/SKILL.md) — high-impact landing-page and hero composition.
-- [Visual Redesign](.agent/skills/visual-redesign/SKILL.md) — behavior-preserving redesign of existing interfaces.
-- [Prototype](.agent/skills/prototype/SKILL.md) — isolated, interactive exploration of genuinely different UI variants.
-- [Pixel Perfect](.agent/skills/pixel-perfect/SKILL.md) — high-fidelity UI recreation from visual references.
-- [Apple Design](.agent/skills/apple-design/SKILL.md) — direct manipulation and Apple-inspired interaction principles.
-- [Emil Design Engineering](.agent/skills/emil-design-eng/SKILL.md) — component craft and micro-interaction design.
-- [Break UI](.agent/skills/break-ui/SKILL.md) — request-driven adversarial layout and data stress testing.
-- [Dark Mode Engineering](.agent/skills/dark-mode-engineering/SKILL.md) — dark-theme implementation and auditing.
-- [Mobile Native](.agent/skills/mobile-native/SKILL.md) — phone-browser behavior and real-device verification.
-- [Pick UI Library](.agent/skills/pick-ui-library/SKILL.md) — opt-in UI-library evaluation.
-- [Web Design Guidelines](.agent/skills/web-design-guidelines/SKILL.md) — read-only audits against current Vercel interface guidelines.
+- [UIForge](.agent/skills/UIForge/SKILL.md) — routes frontend design, UI craft (`ui-craft`, combining Impeccable, Unslop, and Emil Design Engineering), landing pages, redesigns, prototyping, pixel-perfect recreation, dark mode, mobile web, stress testing, library selection, and interface audits to 12 nested specialists.
 ## Sources, imports, and licenses
 
 - [Sources and upstream acknowledgements](SOURCES.md) — central register of upstream Git repositories, external skills, references, and how DevForge uses them.
