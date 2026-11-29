@@ -182,16 +182,16 @@
 - Repaired the malformed relative `references/` paths in the Security Audit entrypoint while preserving its audit rules, strict sandbox requirements, write isolation, authorization boundaries, and six-phase procedure.
 - Replaced the Repowise-dependent Dead Code Cleanup specialist with upstream `RusticStack/skills` `prune-dead-code`, pinned to commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`. Added its `references/hidden-uses.md` and retained the upstream proof-first deletion safeguards.
 - Added `.agent/skills/QualityForge/prune-dead-code/references/hidden-uses.md` as the required false-positive/hidden-reference checklist.
-- AgentForge remains the shared delegation/orchestration owner. AutoForge remains the lifecycle owner. No generic orchestration or lifecycle instructions were copied into QualityForge.
+- AutoForge is the universal intake and routing owner; QualityForge remains the domain owner for engineering-quality procedures. AgentForge owns delegated-work coordination only after AutoForge selects actual subagent dispatch.
 
 ## AutoForge composite
 
-- Added `.agent/skills/AutoForge/SKILL.md` as the lifecycle router for request understanding, classification, design and approval handoffs, planning, implementation, verification, and safe branch completion.
-- Nested the owner-authored `precontext` skill at `.agent/skills/AutoForge/precontext/SKILL.md`; the router loads it before every lifecycle step on every activation. The independent `doc-audit-sync` skill is invoked only when required foundational project documentation is missing or inaccessible, not as a routine step.
+- Expanded `.agent/skills/AutoForge/SKILL.md` into DevForge's universal intake and routing layer. It routes domain-owned tasks to their existing owners and applies the full lifecycle only to software-development work.
+- Nested the owner-authored `precontext` skill at `.agent/skills/AutoForge/precontext/SKILL.md`; the software-development lane loads this canonical path before project-dependent planning or source/configuration changes. Pure writing, media, video, SEO audits, skill-authoring, and past-session diagnosis do not run project precontext. The independent `doc-audit-sync` skill is invoked only when explicitly requested or when required foundational documentation is missing or inaccessible.
 - Nested six existing specialist entrypoints beneath `.agent/skills/AutoForge/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch. Their original content and frontmatter are preserved; each remains independently invocable by its existing name.
 - Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
 - Added DevForge-authored `brainstorming/references/process-flow.md` and `verification-before-completion/references/change-review.md` because the entrypoints referenced them but they were absent from the live tree and not present in the pinned upstream tree. These local references are not attributed as upstream imports.
-- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `using-superpowers`, `diagnosing-superpowers`, and `writing-skills` remain independently owned.
+- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `using-superpowers`, `diagnosing-superpowers`, and `writing-skills` retain their own procedures; AutoForge routes to them without forcing the software-development lifecycle.
 - Updated canonical paths in this manifest, README, and source register.
 
 
@@ -210,4 +210,13 @@
 - Restored missing references, scripts, templates, and assets across 20 skills (`ask-sonner`, `brandkit-gen`, `imagegen-frontend`, `project-intelligence`, `write-swift`, `using-superpowers`, `diagnosing-superpowers`, `gravitas`, `writing-skills`, `media-use`, `AutoForge/brainstorming`, `AutoForge/writing-plans`, `AgentForge/subagent-driven-development`, `QualityForge/bug-hunt`, `QualityForge/security-audit`, `DemoForge/references/hyperframes/hyperframes`, `fleet-auditor`, `token-coach`, `resume-checkpoint`, and `token-optimizer`).
 - Repaired broken relative documentation links in `DemoForge/references/step-3-compose.md` (`story-and-visual-qa.md`) and `VoiceForge/legacy-humanizer/README.md` (`../SKILL.md`).
 - Repaired cross-module HyperFrames path references in `hyperframes-audio`, `hyperframes-cli`, and `hyperframes-keyframes` to target `../hyperframes-core/references/creator-editing-recipes.md`.
-- Re-audited all 94 installed skill entrypoints and confirmed 0 broken markdown links across the repository.
+- Re-audited all 95 `SKILL.md` files in the current tree and confirmed 0 broken markdown links across the repository.
+
+
+## Universal AutoForge orchestration
+
+- Every directly invoked DevForge skill hands off to AutoForge once for universal intake and routing. A skill invoked by an active AutoForge workflow continues without re-entry.
+- AutoForge routes work to the owning domain workflow (including UIForge, AnimForge, DemoForge, RankForge, VoiceForge, QualityForge, and focused standalone specialists) rather than replacing their technical procedures.
+- The full project precontext and software-development lifecycle run only for software-project work. Skill authoring, past-session diagnosis, pure content/media/video tasks, and read-only domain audits use their dedicated workflows.
+- AgentForge is invoked only after AutoForge decides that one or more subagents will actually be dispatched. AutoForge retains the delegation decision; AgentForge owns coordination after dispatch is selected.
+- The four upstream/source snapshots under VoiceForge remain source material and are not modified with DevForge routing instructions.

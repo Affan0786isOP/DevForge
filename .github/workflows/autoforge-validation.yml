@@ -1,0 +1,29 @@
+name: AutoForge universal-routing validation
+
+on:
+  push:
+    paths:
+      - ".agent/skills/**"
+      - "IMPORT_MANIFEST.md"
+      - "README.md"
+      - ".github/workflows/autoforge-validation.yml"
+  pull_request:
+    paths:
+      - ".agent/skills/**"
+      - "IMPORT_MANIFEST.md"
+      - "README.md"
+      - ".github/workflows/autoforge-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate universal orchestration contract and complete skill coverage
+        run: python -m unittest discover -s .agent/skills/AutoForge/tests -p "test_*.py" -v

@@ -104,9 +104,3 @@ These patterns are statistical signals, not proof of anything. Apply them with j
 - **Humans use these too.** An em dash or a three-item list is not a crime; the density of many patterns together is the tell. Fix the cluster, not every isolated instance.
 - **Not signs at all.** Wikipedia's list of ineffective indicators: perfect grammar, a mix of casual and formal register, prose that merely feels bland, formal vocabulary in general, one transition word, unsourced claims, curly quotes alone. Leave them.
 - **Wordiness is human.** "In order to" and "the fact that" are more common in human text than AI text. Trim them for concision if you like; don't mistake it for humanizing.
-
-
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.

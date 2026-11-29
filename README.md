@@ -4,7 +4,7 @@ A curated skill library for development and autonomous coding agents.
 
 ## Skill loading model
 
-DevForge uses progressive loading. Composite skills are lightweight indexes and routers; they select individual specialist skills rather than embedding all their instructions. Agents should load only the selected SKILL.md files and the references required by the current task.
+DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and mandatory project precontext. Specialists retain their own procedures, safety limits, and verification standards.
 
 ## Composite skills
 

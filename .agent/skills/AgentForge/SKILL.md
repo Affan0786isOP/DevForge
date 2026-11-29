@@ -1,6 +1,6 @@
 ---
 name: agentforge
-description: Use when designing, selecting, delegating, coordinating, or verifying work performed by subagents; not for ordinary single-agent tasks.
+description: Use only after AutoForge decides that one or more subagents will actually be dispatched for delegation, coordination, or independent review.
 ---
 
 # AgentForge
@@ -8,18 +8,18 @@ description: Use when designing, selecting, delegating, coordinating, or verifyi
 Coordinate subagent work without taking ownership of the development lifecycle or domain-specific implementation workflows.
 
 ## Ownership boundary
-- **AutoForge** selects the next development lifecycle action and owns lifecycle sequencing, approval gates, and branch completion.
-- **AgentForge** decides whether work should be delegated, how to decompose it, which available agent capabilities fit, how execution is coordinated, and how returned work is verified and integrated.
+- **AutoForge** decides whether subagent dispatch is warranted and owns universal routing, lifecycle sequencing, approval gates, and branch completion.
+- **AgentForge** owns decomposition, agent-capability matching, topology, handoffs, coordination, failure recovery, and acceptance only after AutoForge has selected actual subagent dispatch.
 - **Specialist skills** own their domain procedures. Load them only when needed; do not copy their implementation rules into this router.
 - Domain composites (DemoForge, AnimForge, VoiceForge, RankForge, Security Audit, and others) retain their own delegation policies. Focused frontend capabilities are standalone skills, not a frontend composite. Use this router only when general orchestration is actually needed.
 
 ## Activation
-Activate for explicit subagent/orchestration requests, multi-workstream tasks with meaningful independent work, or workflows requiring agent handoffs and coordination. Do not activate merely because a task is complex or mentions agents. For bounded work one capable agent can complete safely, work directly.
+Activate only after AutoForge has decided that one or more subagents will actually be dispatched for independent work, delegation, coordination, or a subagent review loop. Do not activate to decide hypothetically whether to delegate, for conceptual discussion, merely because a task is complex or mentions agents, or for single-agent work.
 
 ## Routing
 | Need | Load |
 |---|---|
-| Decide whether to delegate; decompose tasks; map dependencies and ownership | This router + `references/delegation-and-task-decomposition.md` |
+| Decompose already-approved delegated work; map dependencies and ownership | This router + `references/delegation-and-task-decomposition.md` |
 | Choose sequential, parallel, staged, or coordinator/worker topology | `references/orchestration-patterns.md` |
 | Prepare self-contained task instructions and define outputs | `references/handoff-contracts.md` |
 | Coordinate progress, recover failures, reconcile results, verify and integrate | `references/coordination-and-verification.md` |
