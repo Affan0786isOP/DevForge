@@ -6,6 +6,6 @@
     "name": "Affan0786isOP"
   },
   "skills": [
-    "./.agent/skills"
+    "./claude/skills"
   ]
 }
