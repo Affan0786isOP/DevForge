@@ -94,7 +94,7 @@ Read [references/step-4-deliver.md](references/step-4-deliver.md).
 3. Render `<output-dir>/demoforge.mp4`.
 4. Inspect representative frames from the **exported MP4**, not only the source composition: hook, key product moments, transitions and ending. Check for clipping, overlap, illegible type, missing/black media, flicker and timing defects.
 5. Listen to the final audio mix when audio is present. Check intelligibility, balance, clipping, unwanted silence and sync. Do not claim listening if playback was unavailable; report that limitation.
-6. Pick a settled, shareable poster frame, save `brag.jpg`, and bake it as frame 0 without changing remaining video timing/audio.
+6. Pick a settled, shareable poster frame, save `demoforge.jpg`, and bake it as frame 0 without changing remaining video timing/audio.
 7. Write `share-copy.txt`.
 
 For `--real-sfx`, every used external effect needs item-page licence evidence and an exact-trim realness check. For `--real-soundtrack`, complete the licence audit, credits, final mux and Earshot final-film QA. Never deliver with an unconfirmed/blocked used asset.
