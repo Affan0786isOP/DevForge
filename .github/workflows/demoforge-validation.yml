@@ -1,0 +1,32 @@
+name: DemoForge validator tests
+
+on:
+  push:
+    paths:
+      - ".agent/skills/DemoForge/scripts/**"
+      - ".agent/skills/DemoForge/references/step-2-plan.md"
+      - ".agent/skills/DemoForge/references/step-4-deliver.md"
+      - ".agent/skills/DemoForge/SKILL.md"
+      - ".github/workflows/demoforge-validation.yml"
+  pull_request:
+    paths:
+      - ".agent/skills/DemoForge/scripts/**"
+      - ".agent/skills/DemoForge/references/step-2-plan.md"
+      - ".agent/skills/DemoForge/references/step-4-deliver.md"
+      - ".agent/skills/DemoForge/SKILL.md"
+      - ".github/workflows/demoforge-validation.yml"
+
+jobs:
+  validator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run standard-library tests
+        working-directory: .agent/skills/DemoForge/scripts
+        run: python -m unittest discover -s . -p "test_validate_run.py" -v
+      - name: Check validator syntax
+        working-directory: .agent/skills/DemoForge/scripts
+        run: python -m py_compile validate_run.py test_validate_run.py
