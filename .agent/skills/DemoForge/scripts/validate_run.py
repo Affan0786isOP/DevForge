@@ -29,7 +29,7 @@ EXPECTED_DIMENSIONS = {
 DELIVERABLES = ("demoforge.mp4", "demoforge.jpg", "share-copy.txt")
 
 
-def parse_plan(path: Path) -> dict:
+def parse_plan(path: Path, allow_custom_duration: bool = False) -> dict:
     if not path.is_file():
         raise ValueError(f"Plan not found: {path}")
     text = path.read_text(encoding="utf-8")
@@ -111,11 +111,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True, help="Path to demoforge-plan.md")
     parser.add_argument("--output-dir", type=Path, default=Path("."), help="Delivery directory (default: current directory)")
-    parser.add_argument("--require-rendered", action="store_true", help="Require non-empty MP4, poster and share copy; inspect MP4 with ffprobe when available")
+    parser.add_argument("--require-rendered", action="store_true", help="Require non-empty MP4, poster and share copy; inspect MP4 with ffprobe when available")\n    parser.add_argument("--allow-custom-duration", action="store_true", help="Permit a target outside 15–25s only when the user explicitly requested it")
     args = parser.parse_args()
 
     try:
-        plan_result = parse_plan(args.plan)
+        plan_result = parse_plan(args.plan, allow_custom_duration=args.allow_custom_duration)
     delivery_result = validate_delivery(args.output_dir, args.require_rendered)
     result = {"ok": not (plan_result["errors"] or delivery_result["errors"]), "plan": plan_result, "delivery": delivery_result}
     print(json.dumps(result, indent=2, sort_keys=True))
