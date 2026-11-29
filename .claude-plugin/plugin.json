@@ -1,0 +1,11 @@
+{
+  "name": "devforge",
+  "version": "1.0.0",
+  "description": "A curated skill library for development and autonomous coding agents, with eight composite Forge skills and nested specialists.",
+  "author": {
+    "name": "Affan0786isOP"
+  },
+  "skills": [
+    "./.agent/skills"
+  ]
+}
