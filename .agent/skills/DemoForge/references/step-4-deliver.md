@@ -47,6 +47,17 @@ For final delivery:
 npx hyperframes render --quality high --output ../demoforge.mp4
 ```
 
+## Automated delivery check
+
+After rendering and creating `demoforge.jpg` and `share-copy.txt`, run:
+
+```bash
+python <skill-dir>/scripts/validate_run.py --plan <output-dir>/demoforge-plan.md --output-dir <output-dir> --require-rendered
+python -m unittest discover -s <skill-dir>/scripts -p 'test_validate_run.py'
+```
+
+The validator checks storyboard timing, the selected aspect-ratio profile, required non-empty deliverables, and the MP4 video stream through ffprobe when available. For a duration explicitly requested outside 15–25 seconds, pass `--allow-custom-duration` to the plan validation step. A missing ffprobe is reported as a skipped metadata check, not a false pass.
+
 ## Final exported-video QA
 
 After the final MP4 is rendered, inspect the **exported file**, not just the live composition or preview.
