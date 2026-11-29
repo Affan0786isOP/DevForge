@@ -1,0 +1,16 @@
+{
+  "name": "devforge",
+  "owner": {
+    "name": "Affan0786isOP"
+  },
+  "metadata": {
+    "description": "Development and autonomous coding agent skills by DevForge."
+  },
+  "plugins": [
+    {
+      "name": "devforge",
+      "source": "./",
+      "description": "Eight composite Forge skills plus nested specialist skills for software development, engineering quality, UI, motion, humanization, SEO, product demos, and agent orchestration."
+    }
+  ]
+}
