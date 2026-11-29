@@ -12,7 +12,7 @@ Create a short launch-style DemoForge video for [App Name].
 
 ## Output
 - Composition directory: `<output-dir>/composition/`
-- Rendered video: `<output-dir>/demoforge.mp4`
+- Rendered video: `<output-dir>/demoforge.mp4` (MP4 delivery; aspect ratio is selected by the plan)
 - Format: [landscape / vertical / square] — [width]x[height]
 - Duration: [15-25 seconds]
 
