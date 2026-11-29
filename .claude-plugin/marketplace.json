@@ -1,16 +1,14 @@
 {
   "name": "devforge",
+  "description": "DevForge's curated skill library for software development and autonomous coding agents.",
   "owner": {
     "name": "Affan0786isOP"
-  },
-  "metadata": {
-    "description": "Development and autonomous coding agent skills by DevForge."
   },
   "plugins": [
     {
       "name": "devforge",
-      "source": "./",
-      "description": "Eight composite Forge skills plus nested specialist skills for software development, engineering quality, UI, motion, humanization, SEO, product demos, and agent orchestration."
+      "source": ".",
+      "description": "Eight composite Forge skills, nested specialists, and standalone development skills."
     }
   ]
 }
