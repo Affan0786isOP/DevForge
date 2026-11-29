@@ -70,3 +70,9 @@ AutoForge owns lifecycle decisions and handoffs, not subagent architecture or or
 - Past-session diagnosis belongs to `diagnosing-superpowers`.
 - Domain-specific implementation and review skills retain their ownership.
 - This router does not grant permission to install dependencies, access external services, publish, merge, discard, or perform consequential actions beyond the user's authorization.
+
+
+## Orchestration Boundary (Mandatory)
+- AutoForge is the central orchestrator; do not invoke AutoForge recursively.
+- Invoke `AgentForge` only when the workflow actually uses subagents for delegation, coordination, or subagent review loops. Do not invoke AgentForge for single-agent work.
+- When AutoForge invokes a specialist skill, that active workflow satisfies the specialist's AutoForge routing requirement; do not re-enter AutoForge.

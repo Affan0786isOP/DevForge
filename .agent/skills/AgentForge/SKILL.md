@@ -56,3 +56,9 @@ The router owns shared orchestration policy. Specialists own detailed procedures
 - **Do not activate:** A small isolated bug fix can be completed safely by one agent.
 - **Do not activate:** A DemoForge video request; DemoForge's workflow is authoritative.
 - **Do not activate:** A specialist mentions agents internally but does not need general orchestration help.
+
+
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.

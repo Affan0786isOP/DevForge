@@ -113,3 +113,9 @@ Delivery gate: MP4 exists and is non-empty; poster matches the video and is bake
 A useful shape is hook → reveal → 2–3 highlights → punchline/outro. Adapt it to the product; it is not a fixed template.
 
 Full tone definitions: [references/tones.md](references/tones.md). Read only when the selected tone needs more detail.
+
+
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.

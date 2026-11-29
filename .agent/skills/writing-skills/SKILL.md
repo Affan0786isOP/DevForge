@@ -23,3 +23,9 @@ Load specialized reference files based on the development phase:
 1. **Trigger Clarity in Frontmatter:** The `description` field must state exact activation conditions ("Use when...") and avoid workflow summaries.
 2. **Progressive Disclosure:** Keep `SKILL.md` under 1,500 tokens. Move heavy catalogs, recipes, and edge cases into `references/`.
 3. **Verification Before Claiming Complete:** Every new or edited skill must pass automated structural and relative link checks.
+
+
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.

@@ -31,3 +31,9 @@ Identify the current design phase and load specialized references on demand:
 1. **Never Clone Reference Images:** Extract atmosphere, typography, and palette DNA; never replicate client logos or symbols.
 2. **Anti-Slop Restraint:** Strict 3-color discipline maximum. No floating 3D glass or generic purple gradients.
 3. **Favicon Legibility:** The core mark must remain completely legible down to 16x16 pixels.
+
+
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
