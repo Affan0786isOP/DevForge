@@ -11,7 +11,7 @@ You built it. Now let's brag about it.
 
 Parse all flags before inspecting the project. If `--voice` is present, enable narration for this run only; narration is otherwise off.
 
-**Model dispatch:** On Claude Opus 5.5, Sonnet 5.5 or Fable 5.2, use the bundled Slim workflow unless the invocation requests `--full` / full DemoForge, `--voice`, `--real-sfx`, or `--real-soundtrack`. Read `slim.md` and follow it for the rest of the run; pass through all compatible options and user direction. Never route voice or real-audio requests to Slim or silently drop those flags. Briefly tell the user which path is active and how to request `--full`. For every other model, or when the model is unknown, use full DemoForge.
+**Production path:** Always use the full DemoForge workflow below. There is no model-dependent dispatch or alternate Slim path. Parse every supported option and preserve all user direction; never silently drop a requested flag.
 
 Options: `--tone` (preset/freeform; inferred), `--format` (landscape default, vertical, square), `--duration <seconds>` (auto 15–25s unless explicitly set), `--no-music`, `--no-sfx`, `--title`, `--voice`, `--real-sfx`, `--real-soundtrack`. Parse the complete invocation before inspection; explicit duration overrides the default range and storyboard scene durations must sum to it.
 
