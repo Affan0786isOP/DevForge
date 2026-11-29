@@ -132,11 +132,11 @@ But adapt it. These are the right scene counts for each tone:
 
 ## Duration guidance
 
-Scene durations must sum to 15-25 seconds. Count them.
+Scene durations must sum exactly to the target duration. Default target is 15–25 seconds; an explicit user duration overrides that range. Count them, then run the bundled validator:
 
 - Under 15 seconds: too thin, add a scene or lengthen holds.
 - Over 25 seconds: cut a scene or tighten timing.
-- 18-22 seconds is the sweet spot for most product videos.
+- 18–22 seconds is the sweet spot for most product videos.\n\nValidate the plan before composition:\n\n```bash\npython <skill-dir>/scripts/validate_run.py --plan <output-dir>/demoforge-plan.md\n```\n\nFor a user-requested duration outside the default range, add `--allow-custom-duration`. The plan format line must use one of the supported aspect-ratio profiles: landscape 1920x1080, vertical 1080x1920, or square 1080x1080.
 
 ## Reading time (keep the pace, not at text's expense)
 
