@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "devforge",
-      "source": ".",
+      "source": "./",
       "description": "Eight composite Forge skills, nested specialists, and standalone development skills."
     }
   ]
