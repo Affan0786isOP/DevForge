@@ -89,7 +89,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
         manifest = (ROOT / "IMPORT_MANIFEST.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("Universal AutoForge orchestration", manifest)
-        self.assertIn("universal intake/dispatch", readme)
+        self.assertIn("universal AutoForge intake/dispatch", readme)
 
 
 if __name__ == "__main__":
