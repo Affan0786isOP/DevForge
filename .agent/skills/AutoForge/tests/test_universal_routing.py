@@ -157,7 +157,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
     def test_agentforge_is_conditional_on_actual_subagent_dispatch(self):
         self.assertIn("only after deciding that one or more subagents will actually be dispatched", self.autoforge)
         agentforge = (SKILLS_ROOT / "AgentForge" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("only after AutoForge has decided", agentforge)
+        self.assertIn("Activate only after AutoForge has selected real subagent dispatch", agentforge)
         self.assertIn("one or more subagents will actually be dispatched", agentforge)
 
     def test_upstream_source_snapshots_do_not_receive_devforge_routing(self):

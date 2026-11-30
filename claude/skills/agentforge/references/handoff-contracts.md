@@ -15,10 +15,10 @@ A useful handoff is self-contained without copying the coordinator's full conver
 - **Escalation:** uncertainty, missing permissions, or failure that requires a pause and question.
 - **Side effects:** external state or actions the worker may affect.
 
-Omit irrelevant optional fields instead of filling them with \`N/A\`. Never omit a constraint that materially affects correctness, privacy, safety, or authority.
+Omit irrelevant optional fields instead of filling them with `N/A`. Never omit a constraint that materially affects correctness, privacy, safety, or authority.
 
 ## Output contract
-Require a status (\`DONE\`, \`DONE_WITH_CONCERNS\`, \`BLOCKED\`, or \`NEEDS_CONTEXT\`), concise summary and key decisions, changed paths/resources or produced artifacts, exact checks/results (or why unavailable), evidence/change identifiers, risks/assumptions/unresolved questions, and a recommended next action. The worker does not claim coordinator acceptance.
+Require a status (`DONE`, `DONE_WITH_CONCERNS`, `BLOCKED`, or `NEEDS_CONTEXT`), concise summary and key decisions, changed paths/resources or produced artifacts, exact checks/results (or why unavailable), evidence/change identifiers, risks/assumptions/unresolved questions, and a recommended next action. The worker does not claim coordinator acceptance.
 
 ## Keep prompts efficient
 Link canonical project documents where accessible. Prefer a short task-specific context over copied plans or generic instructions. Preserve essential constraints, acceptance evidence, and escalation conditions.

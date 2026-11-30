@@ -17,7 +17,7 @@ Do not parallelize merely because there are multiple files, tests, or tasks. Dis
 
 ## Verify host support
 1. Inspect the tools and capabilities available in the current session. Confirm that separate subagent contexts and concurrent execution are actually available.
-2. If a host-specific adapter exists under \`.agent/skills/using-superpowers/references/\`, consult only the adapter for the active host to learn its invocation syntax. An adapter is documentation, not proof that the mapped tool is available now.
+2. If a host-specific adapter exists under `.agent/skills/using-superpowers/references/`, consult only the adapter for the active host to learn its invocation syntax. An adapter is documentation, not proof that the mapped tool is available now.
 3. Confirm that the host explicitly documents or exposes concurrent dispatch semantics. Do not infer concurrency merely because multiple calls can be written in one response.
 4. Check relevant concurrency limits, permissions, isolation guarantees, and cancellation behavior before dispatch.
 
@@ -61,6 +61,6 @@ Use a concise, self-contained brief for each worker:
 In these cases, use a sequential topology or return to AutoForge when the required agent capability is unavailable.
 
 ## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the \`AutoForge\` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
 - If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- \`AgentForge\` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
