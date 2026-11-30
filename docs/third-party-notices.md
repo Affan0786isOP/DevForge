@@ -166,3 +166,30 @@ SOFTWARE.
 ## QualityForge — Prune Dependencies, Docs/Comments, and Tests
 
 DevForge imports `prune-dependencies`, `prune-docs-and-comments`, `prune-tests`, and their supporting reference files from [RusticStack/skills](https://github.com/RusticStack/skills), pinned to commit `a67c23eb342bdbc5f93788d06a612cf78eb5f372`, under the MIT License. The complete MIT license text and copyright attribution for RusticStack appear in the Prune Dead Code notice above and apply to these additional files as well.
+
+
+## AutoForge — ADHD-aware interaction mode (MIT)
+
+DevForge adapts the optional interaction protocol from [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), specifically `skills/i-have-adhd/SKILL.md`, pinned to commit `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`. The adapted protocol is integrated inline in `.agent/skills/AutoForge/SKILL.md`; it is explicitly opt-in and does not override higher-priority instructions, safety requirements, specialist workflows, or tool/harness constraints.
+
+MIT License
+
+Copyright (c) 2026 Ayoub Ghriss
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
