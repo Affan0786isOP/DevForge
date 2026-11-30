@@ -118,10 +118,20 @@ class UniversalRoutingContractTests(unittest.TestCase):
             "project-intelligence", "doc-audit-sync", "resume-checkpoint",
             "write-swift", "imagegen-frontend", "brandkit-gen", "media-use",
             "screenshot-driven-ui", "ask-sonner", "fleet-auditor",
-            "token-coach", "token-dashboard", "token-optimizer", "AgentForge",
+            "AgentForge",
         ):
             with self.subTest(route=route):
                 self.assertIn(route, self.autoforge)
+
+    def test_autoforge_does_not_route_to_missing_token_skills(self):
+        for missing_skill in ("token-coach", "token-dashboard", "token-optimizer"):
+            with self.subTest(skill=missing_skill):
+                self.assertNotIn(missing_skill, self.autoforge)
+
+        for available_skill in ("fleet-auditor", "resume-checkpoint"):
+            with self.subTest(skill=available_skill):
+                self.assertIn(available_skill, self.autoforge)
+                self.assertTrue((SKILLS_ROOT / available_skill / "SKILL.md").is_file())
 
     def test_skill_authoring_and_session_diagnosis_bypass_software_precontext(self):
         self.assertIn("do not run software precontext", self.autoforge)
