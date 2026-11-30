@@ -88,7 +88,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
     def test_skill_authoring_and_session_diagnosis_bypass_software_precontext(self):
         self.assertIn("do not run software precontext", self.autoforge)
         self.assertIn("strict read-only boundary", self.autoforge)
-        self.assertIn("AutoForge routed a pure writing", self.autoforge)
+        self.assertIn("Do not run this procedure for pure writing", self.autoforge)
 
     def test_agentforge_is_conditional_on_actual_subagent_dispatch(self):
         self.assertIn("only after deciding that one or more subagents will actually be dispatched", self.autoforge)
