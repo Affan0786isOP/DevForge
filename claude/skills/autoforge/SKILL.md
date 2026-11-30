@@ -59,7 +59,7 @@ Invoke the separately maintained `doc-audit-sync` skill only when required found
 
 #### 1. Codebase Knowledge Graph Orientation (codebase-memory-mcp)
 
-Before jumping into manual file searches or grepping, **always prefer `codebase-memory-mcp` tools** to discover the project structure, symbol graph, and call paths:
+Before broad manual searching, first check whether `codebase-memory-mcp` tools are available in the active environment and whether this project has a current index. If both are available, prefer them for project topology, symbol discovery, and call-path tracing. If the tools are absent or the index is missing, stale, or incomplete, use focused repository reads and search instead; do not block the task or claim graph coverage you did not obtain:
 
 1. **High-Level Topology:**
    - Call `get_architecture` or `index_status` / `list_projects` to review the architectural layers, module breakdown, and indexing generation.
@@ -124,7 +124,7 @@ Depending on the specific area of development, discover and inspect the relevant
 
 Before proposing or executing code changes:
 
-- [ ] Have you queried `codebase-memory-mcp` (`get_architecture`, `search_graph`, `trace_path`) to understand relationships and callers?
+- [ ] If `codebase-memory-mcp` is available and the project index is current, have you used it for relevant topology, symbol, and caller discovery? Otherwise, have you used focused repository reads/search instead and avoided claiming graph coverage?
 - [ ] Have you checked for active vs deprecated routes, functions, or parameters to avoid re-introducing dead patterns?
 - [ ] Are data mutations routed through authoritative backend/API handlers rather than untrusted client-side direct calls?
 - [ ] Are project-specific precision, performance, or timing constraints preserved?

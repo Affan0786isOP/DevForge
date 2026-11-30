@@ -72,6 +72,15 @@ class UniversalRoutingContractTests(unittest.TestCase):
             with self.subTest(invariant=invariant):
                 self.assertIn(invariant, self.autoforge)
 
+        for invariant in (
+            "check whether",
+            "If both are available",
+            "use focused repository reads and search instead",
+            "If `codebase-memory-mcp` is available and the project index is current",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, self.autoforge)
+
         separate_entrypoint = SKILLS_ROOT / "AutoForge" / "precontext" / "SKILL.md"
         self.assertFalse(separate_entrypoint.exists())
         self.assertNotIn(".agent/skills/AutoForge/precontext/SKILL.md", self.autoforge)
