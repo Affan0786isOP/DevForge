@@ -233,9 +233,3 @@ Removing AI patterns is half the job; fill the space with patterns a person writ
 ## Reference
 
 The catalogue folds publicly documented signs of AI writing with newer model-specific tells; all worked examples in `references/patterns.md` are original, and the lexical layer (#1) is the refresh point as model vocabularies shift. Scope is rewriting, not detection; defeating institutional integrity systems is out of scope. Version **0.9.7**.
-
-
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
