@@ -115,9 +115,9 @@ class UniversalRoutingContractTests(unittest.TestCase):
         for route in (
             "UIForge", "AnimForge", "DemoForge", "RankForge", "VoiceForge",
             "QualityForge", "writing-skills", "diagnosing-superpowers",
-            "project-intelligence", "doc-audit-sync", "resume-checkpoint",
+            "project-intelligence", "doc-audit-sync",
             "write-swift", "imagegen-frontend", "brandkit-gen", "media-use",
-            "screenshot-driven-ui", "ask-sonner", "fleet-auditor",
+            "screenshot-driven-ui", "ask-sonner",
             "AgentForge",
         ):
             with self.subTest(route=route):
@@ -128,10 +128,9 @@ class UniversalRoutingContractTests(unittest.TestCase):
             with self.subTest(skill=missing_skill):
                 self.assertNotIn(missing_skill, self.autoforge)
 
-        for available_skill in ("fleet-auditor", "resume-checkpoint"):
-            with self.subTest(skill=available_skill):
-                self.assertIn(available_skill, self.autoforge)
-                self.assertTrue((SKILLS_ROOT / available_skill / "SKILL.md").is_file())
+        for removed_route in ("fleet-auditor", "resume-checkpoint"):
+            with self.subTest(skill=removed_route):
+                self.assertNotIn(removed_route, self.autoforge)
 
     def test_skill_authoring_and_session_diagnosis_bypass_software_precontext(self):
         self.assertIn("do not run software precontext", self.autoforge)
