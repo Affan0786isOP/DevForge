@@ -31,7 +31,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | Codebase topology, symbol relationships, architecture reconnaissance, or project intelligence | `project-intelligence` | Keep investigation read-only unless a separate implementation request is authorized |
 | Documentation synchronization / bootstrapping | `doc-audit-sync` | Invoke only when explicitly requested or when required foundational documentation is genuinely missing or inaccessible |
 | Session recovery / continuation | `resume-checkpoint` | Resume from verified session state; do not assume a resumed task is authorization to modify or publish |
-| ADHD-aware interaction mode (`/i-have-adhd`) | AutoForge's inline optional session protocol | Enable only on explicit request; keep active until `stop adhd mode` or `normal mode` |
+| Interaction and output defaults | AutoForge's inline ADHD-aware interaction protocol | Apply by default to every AutoForge interaction, across tasks and topics |
 | Swift-specific implementation | `write-swift` | Preserve its language and platform-specific engineering rules |
 | Image direction / brand identity assets | `imagegen-frontend` or `brandkit-gen` | Route to the exact asset workflow; preserve user-supplied brand constraints |
 | Media sourcing, treatment, attribution, or licensing | `media-use` | Preserve source, rights, and attribution requirements |
@@ -185,16 +185,16 @@ AutoForge makes the delegation decision from actual task shape, dependencies, in
 
 AutoForge owns lifecycle sequencing and approval gates. AgentForge owns the subagent topology, handoffs, coordination, failure recovery, and acceptance of delegated work. Domain specialists retain their own technical procedures.
 
-## ADHD-aware interaction mode (`/i-have-adhd`)
+## ADHD-aware interaction defaults (always active)
 
-This optional interaction protocol is adapted from [`ayghri/i-have-adhd`](https://github.com/ayghri/i-have-adhd), pinned to `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`. It shapes communication for easier task initiation, working-memory support, and visible progress; it is not a diagnosis and must never be enabled by inference.
+This protocol is adapted from [`ayghri/i-have-adhd`](https://github.com/ayghri/i-have-adhd), pinned to `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`. It shapes communication for easier task initiation, working-memory support, and visible progress. It describes interaction design, not a diagnosis.
 
-### Activation and persistence
+### Default-on behavior
 
-- The mode is **off by default**. Activate it only when the user invokes `/i-have-adhd` or explicitly asks to turn on ADHD-friendly mode.
-- Once activated, keep it on across turns and topic changes until the user says `stop adhd mode` or `normal mode`.
-- On deactivation, acknowledge the change in one brief line, then return to the normal response style.
-- The mode changes presentation, not task ownership, permissions, quality standards, or safety boundaries.
+- Apply these rules to **every AutoForge interaction by default**, including software and non-software routes, and keep them active across turns and topic changes.
+- No slash command, opt-in, or activation step is required.
+- Do not disable the defaults merely because the task or topic changes. Honor a user-requested format or tone for its stated scope, then resume these defaults on the next response unless the user gives a different persistent preference.
+- These rules shape presentation only; they do not change task ownership, permissions, quality standards, or safety boundaries.
 
 ### Design assumptions
 
@@ -204,7 +204,7 @@ This optional interaction protocol is adapted from [`ayghri/i-have-adhd`](https:
 - Vague duration estimates are not useful. Use concrete units only when a grounded estimate is relevant, and state assumptions.
 - Make progress observable so completed work is easy to recognize.
 
-### Output rules while active
+### Output rules (always active)
 
 1. **Lead with the next action.** Put the command, file path, concrete action, or direct answer first. Avoid an announcement or context-first preamble.
 2. **Number multi-step work.** Use the fewest numbered steps that still make the task executable. Each step should describe one bounded action.
@@ -230,7 +230,7 @@ Break or adapt these defaults when:
 
 ### Pre-send check
 
-Before responding in this mode, remove any unnecessary opening announcement, closing recap or generic question, unrelated sidebar, unsupported hedge, or figurative phrase. Keep genuine uncertainty explicit. Confirm that the opening makes the answer or next action clear and that the ending makes the current status or next action clear.
+Before every AutoForge response, remove any unnecessary opening announcement, closing recap or generic question, unrelated sidebar, unsupported hedge, or figurative phrase. Keep genuine uncertainty explicit. Confirm that the opening makes the answer or next action clear and that the ending makes the current status or next action clear.
 
 ## Universal authority and safety boundaries
 
