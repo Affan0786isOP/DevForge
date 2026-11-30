@@ -73,6 +73,40 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertFalse(claude_precontext.exists())
         self.assertIn(required_sections[0], claude_autoforge.read_text(encoding="utf-8"))
 
+    def test_adhd_interaction_mode_is_integrated_inline_and_opt_in(self):
+        required_contract = (
+            "## ADHD-aware interaction mode (`/i-have-adhd`)",
+            "The mode is **off by default**",
+            "stop adhd mode",
+            "normal mode",
+            "Lead with the next action",
+            "Number multi-step work",
+            "Restate current state",
+            "Use grounded time estimates",
+            "Cap displayed lists at five items per group",
+            "higher-priority instruction",
+            "Pre-send check",
+            "ayghri/i-have-adhd",
+        )
+        for invariant in required_contract:
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, self.autoforge)
+
+        standalone_entrypoints = (
+            SKILLS_ROOT / "i-have-adhd" / "SKILL.md",
+            SKILLS_ROOT / "AutoForge" / "i-have-adhd" / "SKILL.md",
+        )
+        for path in standalone_entrypoints:
+            with self.subTest(path=path):
+                self.assertFalse(path.exists())
+
+        claude_autoforge = ROOT / "claude" / "skills" / "autoforge" / "SKILL.md"
+        self.assertEqual(
+            claude_autoforge.read_text(encoding="utf-8"),
+            self.autoforge,
+            "Claude AutoForge mirror must exactly match the canonical skill.",
+        )
+
     def test_specialist_and_non_development_routes_are_explicit(self):
         for route in (
             "UIForge", "AnimForge", "DemoForge", "RankForge", "VoiceForge",
