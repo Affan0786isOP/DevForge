@@ -157,23 +157,35 @@ All context gathering, prompt authoring, tool invocations, and response generati
 - **Long-Context Management:** Maintain compact, structured working notes containing decisions, current state, unresolved issues, and next steps. Retain critical facts when summarising.
 - **Budget Awareness:** When a model or tool has a known token limit or cost constraint, adjust response length and investigation depth accordingly without sacrificing essential verification.
 
+### Capability-aware workflow selection
+
+Use the active agent environment's native capabilities for general-purpose work whenever they provide the required functionality. This includes design exploration, planning, test creation/execution, code review, browser validation, Git operations, and workspace isolation.
+
+1. **Discover, do not assume.** Check the active harness's available tools, commands, skills, and documented workflows. Do not assume a product-specific slash command or feature exists merely because another agent provides it.
+2. **Prefer native capability.** Use the native workflow when it is available, suitable, and safe. Do not invoke a DevForge skill merely to repeat generic instructions already supplied by the harness.
+3. **Retain DevForge policy.** Native capabilities do not replace DevForge's scope classification, user approvals, test-quality expectations, workspace safety, verification evidence, or integration authorization.
+4. **Use fallbacks selectively.** Apply the relevant compact DevForge policy when native functionality is absent, insufficient, or conflicts with DevForge's requirements.
+5. **Avoid duplicate execution.** Do not create a second plan, run a second review, or establish another worktree when the active environment already provides an adequate equivalent.
+
+The visual companion remains available for genuinely visual design decisions when the environment does not provide an equivalent interactive visual comparison. Offer it just in time and obtain approval before starting its local server or opening a browser session.
+
 ### Operating contract
 
-1. **Understand.** Identify the intended result, constraints, project context, authorization, and observable success criteria. Ask one focused question only when essential information is missing.
-2. **Classify.** Use `brainstorming` when the design or scope is materially uncertain. Choose a spike, bounded change, or architectural path.
-3. **Respect approvals.** Approval of an idea is not approval of an unwritten specification, implementation plan, implementation, or integration.
-4. **Plan proportionately.** Architectural and multi-step work uses `writing-plans` after written-spec approval. Bounded work does not need a plan document by default; a spike does not become a retained implementation by default.
-5. **Execute with owners.** Use TDD for production behavior changes. Use worktrees when isolation is useful or required. Load only the necessary domain and implementation specialists. Pure visual changes may use their owning visual/runtime validation rather than inventing irrelevant unit tests.
-6. **Verify.** Run fresh, relevant checks; inspect the diff, requirements, and blast radius; report failures and unverified items honestly.
-7. **Finish safely.** Use `finishing-a-development-branch` when a development branch is ready to finish. Confirm the base and present integration choices. Never merge, discard, force-push, or clean up user work without authorization.
+1. **Understand and classify.** After project precontext, identify the requested outcome, constraints, success criteria, and task size. Use the agent's native reasoning and discovery capabilities; do not invoke a separate generic brainstorming workflow.
+2. **Respect approval boundaries.** Trivial work needs no design ceremony. A spike, bounded change, or architectural change follows the relevant approval requirements described below. An approval applies only to the stage actually presented.
+3. **Plan proportionately.** Prefer the environment's native planning capability. Architectural and genuinely multi-step work requires an actionable plan after approval of its written specification. Keep plans in the repository when they are durable project artifacts or are needed for execution/review. Do not create plan documents for trivial work or a bounded change that can be safely executed without one.
+4. **Isolate when useful.** Use a native worktree/workspace feature when isolation is warranted and available. Otherwise use the compact `using-git-worktrees` policy. Never create isolation by default for every task.
+5. **Implement with appropriate tests.** Production behavior changes and bug fixes follow the DevForge test-first policy. Use native test runners and tooling. Load `test-driven-development` for the detailed policy when needed; don't duplicate generic testing tutorials in AutoForge.
+6. **Verify with evidence.** Run fresh, relevant checks after the final material change. Scale checks to risk and impact. Inspect the diff and acceptance criteria; read `references/change-review.md` for substantial, security-sensitive, cross-cutting, or pre-merge changes.
+7. **Finish safely.** Use `finishing-a-development-branch` when branch integration is actually in scope. Confirm the target and authorization before merging, pushing, deleting, or cleaning up.
 
 ## Task-size policy
 
-- **Trivial:** Clear, low-risk, localized mechanical changes may skip brainstorming and plan documents. Make the smallest change and verify proportionately.
-- **Spike:** Answer feasibility with the smallest safe probe. Keep code throwaway unless a separate implementation is approved.
-- **Bounded:** Understand the existing flow, present a short in-chat design when behavior or scope warrants approval, then proceed only within the user's authorization.
-- **Architectural:** Use the full design/specification/plan sequence and explicit approvals.
-- **Verification / integration:** Treat them as separate decisions. Passing tests does not authorize merging or deleting a branch.
+- **Trivial:** Make the smallest clear change. Skip design documents, durable plans, and worktree creation unless a concrete safety need exists. Verify proportionately.
+- **Spike:** Answer the feasibility question with the smallest safe probe. Keep experimental code disposable unless a separate implementation is approved.
+- **Bounded:** Work within an understood existing flow. Clarify material uncertainty and obtain the approval required for a consequential behavior or scope decision; do not manufacture a design ceremony for an obvious low-risk edit.
+- **Architectural:** Obtain design approval, produce and review a written specification, then create and approve an actionable implementation plan. Use native planning when available.
+- **Verification / integration:** Treat technical correctness, readiness for review, integration, and cleanup as distinct decisions.
 
 If hidden complexity appears, stop and upgrade the classification. Never silently downgrade to avoid an approval or planning gate.
 

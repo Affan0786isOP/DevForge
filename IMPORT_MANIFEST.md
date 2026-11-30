@@ -2,9 +2,9 @@
 
 ## Skill entrypoints
 
-- Imported `103` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `98` unique skill definitions by Git blob identity.
-- 5 duplicate path groups are retained to preserve the existing directory layout.
+- Imported `92` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `92` unique skill definitions by Git blob identity.
+- No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
 
 - `.agent/skills/AgentForge/SKILL.md`
 - `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
@@ -20,12 +20,10 @@
 - `.agent/skills/AnimForge/review-animations/SKILL.md`
 - `.agent/skills/AnimForge/scroll-animations/SKILL.md`
 - `.agent/skills/AutoForge/SKILL.md`
-- `.agent/skills/AutoForge/brainstorming/SKILL.md`
 - `.agent/skills/AutoForge/finishing-a-development-branch/SKILL.md`
 - `.agent/skills/AutoForge/test-driven-development/SKILL.md`
 - `.agent/skills/AutoForge/using-git-worktrees/SKILL.md`
-- `.agent/skills/AutoForge/verification-before-completion/SKILL.md`
-- `.agent/skills/AutoForge/writing-plans/SKILL.md`
+- `.agent/skills/AutoForge/visual-companion/SKILL.md`
 - `.agent/skills/DemoForge/SKILL.md`
 - `.agent/skills/DemoForge/references/earshot/earshot/SKILL.md`
 - `.agent/skills/DemoForge/references/earshot/real-sound/SKILL.md`
@@ -68,14 +66,6 @@
 - `.agent/skills/RankForge/seo-sitemap/SKILL.md`
 - `.agent/skills/RankForge/seo-sxo/SKILL.md`
 - `.agent/skills/RankForge/seo-technical/SKILL.md`
-- `.agent/skills/VoiceForge/SKILL.md`
-- `.agent/skills/VoiceForge/blader-rewrite/SKILL.md`
-- `.agent/skills/VoiceForge/legacy-humanizer/SKILL.md`
-- `.agent/skills/VoiceForge/shir-validation/SKILL.md`
-- `.agent/skills/VoiceForge/sloptrim-validation/SKILL.md`
-- `.agent/skills/apple-design/SKILL.md`
-- `.agent/skills/ask-sonner/SKILL.md`
-- `.agent/skills/brandkit-gen/SKILL.md`
 - `.agent/skills/UIForge/SKILL.md`
 - `.agent/skills/UIForge/apple-design/SKILL.md`
 - `.agent/skills/UIForge/break-ui/SKILL.md`
@@ -89,6 +79,13 @@
 - `.agent/skills/UIForge/ui-ux-pro-max/SKILL.md`
 - `.agent/skills/UIForge/visual-redesign/SKILL.md`
 - `.agent/skills/UIForge/web-design-guidelines/SKILL.md`
+- `.agent/skills/VoiceForge/SKILL.md`
+- `.agent/skills/VoiceForge/blader-rewrite/SKILL.md`
+- `.agent/skills/VoiceForge/legacy-humanizer/SKILL.md`
+- `.agent/skills/VoiceForge/shir-validation/SKILL.md`
+- `.agent/skills/VoiceForge/sloptrim-validation/SKILL.md`
+- `.agent/skills/ask-sonner/SKILL.md`
+- `.agent/skills/brandkit-gen/SKILL.md`
 - `.agent/skills/diagnosing-superpowers/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
 - `.agent/skills/fleet-auditor/SKILL.md`
@@ -98,14 +95,6 @@
 - `.agent/skills/project-intelligence/SKILL.md`
 - `.agent/skills/resume-checkpoint/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
-- `.agent/skills/token-coach/SKILL.md`
-- `.agent/skills/token-dashboard/SKILL.md`
-- `.agent/skills/token-optimizer/SKILL.md`
-- `.agent/skills/token-optimizer/fleet-auditor/SKILL.md`
-- `.agent/skills/token-optimizer/resume-checkpoint/SKILL.md`
-- `.agent/skills/token-optimizer/token-coach/SKILL.md`
-- `.agent/skills/token-optimizer/token-dashboard/SKILL.md`
-- `.agent/skills/token-optimizer/token-optimizer/SKILL.md`
 - `.agent/skills/using-superpowers/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
@@ -188,9 +177,10 @@
 - Expanded `.agent/skills/AutoForge/SKILL.md` into DevForge's universal intake and routing layer. It routes domain-owned tasks to their existing owners and applies the full lifecycle only to software-development work.
 - Integrated the complete owner-authored project-precontext procedure directly into `.agent/skills/AutoForge/SKILL.md`; there is no separate Precontext entrypoint.
 - Adapted `ayghri/i-have-adhd` into inline, always-active ADHD-aware interaction and output defaults in AutoForge; there is no separate ADHD skill entrypoint or activation command. The defaults apply across software and non-software tasks, while preserving AutoForge's authority, safety, specialist-ownership, and harness constraints. The procedure runs only in the software-development lane, before project-dependent classification, design, planning, implementation, or source/configuration changes. Pure writing, media, video, SEO, skill-authoring, and past-session diagnosis retain their non-development routes. The independent `doc-audit-sync` skill remains conditional on genuinely missing or inaccessible foundational documentation.
-- Nested six existing specialist entrypoints beneath `.agent/skills/AutoForge/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch. Their original content and frontmatter are preserved; each remains independently invocable by its existing name.
+- Retained three compact lifecycle policy skills beneath `.agent/skills/AutoForge/`: test-driven-development, using-git-worktrees, and finishing-a-development-branch. Generic design exploration, planning, and completion-verification procedures are consolidated into AutoForge's capability-aware lifecycle policy rather than duplicated as standalone skills.
+- Preserved the browser visual companion as the optional `.agent/skills/AutoForge/visual-companion/SKILL.md` package, including its scripts, HTML template, session handling, and cleanup procedure.
 - Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
-- Added DevForge-authored `brainstorming/references/process-flow.md` and `verification-before-completion/references/change-review.md` because the entrypoints referenced them but they were absent from the live tree and not present in the pinned upstream tree. These local references are not attributed as upstream imports.
+- Moved the DevForge-authored pre-merge change-review checklist to `.agent/skills/AutoForge/references/change-review.md` and moved the spec/plan reviewer prompt templates to AgentForge references. These local references are not attributed as upstream imports.
 - Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `using-superpowers`, `diagnosing-superpowers`, and `writing-skills` retain their own procedures; AutoForge routes to them without forcing the software-development lifecycle.
 - Updated canonical paths in this manifest, README, and source register.
 
@@ -200,14 +190,14 @@
 - Added `.agent/skills/AgentForge/SKILL.md` as the general delegation and orchestration router. It owns delegation eligibility, decomposition, topology selection, handoffs, coordination, and evidence-based acceptance; it does not replace AutoForge or domain-specific composites.
 - Moved `subagent-driven-development` and `dispatching-parallel-agents` beneath the composite while preserving their skill names and frontmatter. Parallel Dispatch is byte-for-byte preserved.
 - Repaired Subagent-Driven Development's two previously missing reference targets and added three adaptable prompt templates. The task loop and reviewer separation are documented locally.
-- Added four shared references for delegation/decomposition, orchestration patterns, handoff contracts, and coordination/verification.
+- Added four shared references for delegation/decomposition, orchestration patterns, handoff contracts, and coordination/verification. The spec-document and plan-document reviewer prompt templates are also owned here because they are used only when AgentForge actually dispatches independent reviewers.
 - The SDD adaptation draws on `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7`. Prompts and references are adapted for DevForge's runtime-neutral capability checks and authority boundaries; no upstream scripts were copied.
 - Upstream orchestration sources consulted (not vendored): `vmitsaras/Agent-Skills`, `SkillMedev/skills`, `aws-solutions/konductor`, `Chrike/coding-agent-skills`, `provencher/codex-skills`, and `Moeblack/subagent-orchestration-skill`. Runtime-specific registries and commands were intentionally excluded.
 - Domain-specific orchestration remains under existing owners. The old standalone paths were removed after the nested canonical paths were created.
 
 ## Repository-wide dependency restoration and link resolution
 
-- Restored missing references, scripts, templates, and assets across 20 skills (`ask-sonner`, `brandkit-gen`, `imagegen-frontend`, `project-intelligence`, `write-swift`, `using-superpowers`, `diagnosing-superpowers`, `gravitas`, `writing-skills`, `media-use`, `AutoForge/brainstorming`, `AutoForge/writing-plans`, `AgentForge/subagent-driven-development`, `QualityForge/bug-hunt`, `QualityForge/security-audit`, `DemoForge/references/hyperframes/hyperframes`, `fleet-auditor`, `token-coach`, `resume-checkpoint`, and `token-optimizer`).
+- Restored missing references, scripts, templates, and assets across 20 skills (`ask-sonner`, `brandkit-gen`, `imagegen-frontend`, `project-intelligence`, `write-swift`, `using-superpowers`, `diagnosing-superpowers`, `gravitas`, `writing-skills`, `media-use`, `AutoForge/visual-companion`, `AgentForge lifecycle review templates`, `AgentForge/subagent-driven-development`, `QualityForge/bug-hunt`, `QualityForge/security-audit`, `DemoForge/references/hyperframes/hyperframes`, `fleet-auditor`, `token-coach`, `resume-checkpoint`, and `token-optimizer`).
 - Repaired broken relative documentation links in `DemoForge/references/step-3-compose.md` (`story-and-visual-qa.md`) and `VoiceForge/legacy-humanizer/README.md` (`../SKILL.md`).
 - Repaired cross-module HyperFrames path references in `hyperframes-audio`, `hyperframes-cli`, and `hyperframes-keyframes` to target `../hyperframes-core/references/creator-editing-recipes.md`.
 - Re-audited all 95 `SKILL.md` files in the current tree and confirmed 0 broken markdown links across the repository.

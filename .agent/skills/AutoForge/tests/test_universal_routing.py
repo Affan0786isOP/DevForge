@@ -164,6 +164,87 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertIn("Universal AutoForge orchestration", manifest)
         self.assertIn("universal AutoForge intake/dispatch", readme)
 
+    def test_lifecycle_uses_native_capabilities_with_devforge_policy_fallbacks(self):
+        for invariant in (
+            "### Capability-aware workflow selection",
+            "Discover, do not assume",
+            "Prefer native capability",
+            "Retain DevForge policy",
+            "Use fallbacks selectively",
+            "Avoid duplicate execution",
+            "native planning capability",
+            "test-first policy",
+            "references/change-review.md",
+            "finishing-a-development-branch",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, self.autoforge)
+
+    def test_redundant_generic_workflow_entrypoints_are_removed(self):
+        removed = (
+            "brainstorming/SKILL.md",
+            "writing-plans/SKILL.md",
+            "verification-before-completion/SKILL.md",
+        )
+        for suffix in removed:
+            for root in (
+                SKILLS_ROOT / "AutoForge",
+                ROOT / "claude" / "skills" / "autoforge",
+            ):
+                with self.subTest(root=root, suffix=suffix):
+                    self.assertFalse((root / suffix).exists())
+
+        for retained in (
+            "test-driven-development/SKILL.md",
+            "using-git-worktrees/SKILL.md",
+            "finishing-a-development-branch/SKILL.md",
+            "visual-companion/SKILL.md",
+        ):
+            with self.subTest(retained=retained):
+                self.assertTrue((SKILLS_ROOT / "AutoForge" / retained).is_file())
+
+    def test_visual_companion_is_preserved_as_an_optional_skill(self):
+        canonical = SKILLS_ROOT / "AutoForge" / "visual-companion"
+        claude = ROOT / "claude" / "skills" / "autoforge" / "visual-companion"
+        self.assertTrue((canonical / "SKILL.md").is_file())
+        self.assertTrue((canonical / "scripts" / "server.cjs").is_file())
+        self.assertTrue((canonical / "scripts" / "start-server.sh").is_file())
+        self.assertTrue((canonical / "scripts" / "stop-server.sh").is_file())
+        self.assertTrue((canonical / "scripts" / "frame-template.html").is_file())
+        self.assertEqual(
+            (canonical / "SKILL.md").read_text(encoding="utf-8"),
+            (claude / "SKILL.md").read_text(encoding="utf-8"),
+        )
+        self.assertIn("Obtain approval before starting", (canonical / "SKILL.md").read_text(encoding="utf-8"))
+
+    def test_review_templates_are_owned_by_agentforge(self):
+        refs = SKILLS_ROOT / "AgentForge" / "references"
+        self.assertTrue((refs / "spec-document-reviewer-prompt.md").is_file())
+        self.assertTrue((refs / "plan-document-reviewer-prompt.md").is_file())
+        agentforge = (SKILLS_ROOT / "AgentForge" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Lifecycle review prompt references", agentforge)
+        self.assertIn("Do not dispatch a reviewer solely because a template exists", agentforge)
+
+    def test_change_review_reference_is_owned_by_autoforge(self):
+        change_review = SKILLS_ROOT / "AutoForge" / "references" / "change-review.md"
+        self.assertTrue(change_review.is_file())
+        self.assertFalse((SKILLS_ROOT / "AutoForge" / "verification-before-completion").exists())
+        self.assertIn("references/change-review.md", self.autoforge)
+
+    def test_retained_lifecycle_policy_mirrors_match(self):
+        pairs = (
+            ("test-driven-development/SKILL.md", "test-driven-development/SKILL.md"),
+            ("using-git-worktrees/SKILL.md", "using-git-worktrees/SKILL.md"),
+            ("finishing-a-development-branch/SKILL.md", "finishing-a-development-branch/SKILL.md"),
+        )
+        claude_root = ROOT / "claude" / "skills" / "autoforge"
+        for canonical_rel, mirror_rel in pairs:
+            with self.subTest(skill=canonical_rel):
+                self.assertEqual(
+                    (SKILLS_ROOT / "AutoForge" / canonical_rel).read_text(encoding="utf-8"),
+                    (claude_root / mirror_rel).read_text(encoding="utf-8"),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

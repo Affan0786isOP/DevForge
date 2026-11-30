@@ -58,6 +58,15 @@ The router owns shared orchestration policy. Specialists own detailed procedures
 - **Do not activate:** A specialist mentions agents internally but does not need general orchestration help.
 
 
+## Lifecycle review prompt references
+
+When an independent reviewer subagent is actually selected, use the narrow template that matches the artifact:
+
+- [Spec document reviewer](references/spec-document-reviewer-prompt.md)
+- [Plan document reviewer](references/plan-document-reviewer-prompt.md)
+
+These are prompt templates, not additional review workflows. Adapt them to the actual host, pass the source artifact and relevant context, and use the existing AgentForge review/acceptance contract. Do not dispatch a reviewer solely because a template exists; AutoForge decides whether actual subagent use is warranted.
+
 ## DevForge Orchestration (Mandatory)
 - When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
 - If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
