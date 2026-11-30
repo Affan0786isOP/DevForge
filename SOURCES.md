@@ -60,7 +60,7 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | `writing-skills` | Condensed adaptation corresponding to `derHaken/SuperAntigravity`'s writing-skills guide. |
 | Superpowers development workflow | Five exact skill-file matches confirmed. Other similarly named workflow skills are recorded individually above as adaptations where matched. Six lifecycle specialists now live under `.agent/skills/AutoForge/`; `writing-good-tests.md` is restored from the pinned upstream tree. |
 | `VoiceForge/legacy-humanizer` (legacy package) | Retained `blader/humanizer` v4.1.0 package snapshot, with explicit upstream metadata. Current `SKILL.md` is a legacy entrypoint; use the VoiceForge composite for current rewriting. |
-| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | AutoForge's inline ADHD-aware interaction mode | Adapted from `skills/i-have-adhd/SKILL.md`, pinned to commit `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`, under MIT. The mode remains opt-in and session-persistent; its presentation rules are adapted to preserve DevForge's approval, safety, specialist-ownership, and agent-harness constraints. |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | AutoForge's inline ADHD-aware interaction mode | Adapted from `skills/i-have-adhd/SKILL.md`, pinned to commit `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`, under MIT. The mode is always active by default in AutoForge, without an activation command; its presentation rules are adapted to preserve DevForge's approval, safety, specialist-ownership, and agent-harness constraints. |
 
 ## DevForge composite routers
 
