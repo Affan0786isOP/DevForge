@@ -30,14 +30,12 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | Diagnosis of a previous agent session or transcript | `diagnosing-superpowers` | Preserve its intake requirements and strict read-only boundary; do not run project precontext |
 | Codebase topology, symbol relationships, architecture reconnaissance, or project intelligence | `project-intelligence` | Keep investigation read-only unless a separate implementation request is authorized |
 | Documentation synchronization / bootstrapping | `doc-audit-sync` | Invoke only when explicitly requested or when required foundational documentation is genuinely missing or inaccessible |
-| Session recovery / continuation | `resume-checkpoint` | Resume from verified session state; do not assume a resumed task is authorization to modify or publish |
 | Interaction and output defaults | AutoForge's inline ADHD-aware interaction protocol | Apply by default to every AutoForge interaction, across tasks and topics |
 | Swift-specific implementation | `write-swift` | Preserve its language and platform-specific engineering rules |
 | Image direction / brand identity assets | `imagegen-frontend` or `brandkit-gen` | Route to the exact asset workflow; preserve user-supplied brand constraints |
 | Media sourcing, treatment, attribution, or licensing | `media-use` | Preserve source, rights, and attribution requirements |
 | Browser screenshot-driven UI investigation | `screenshot-driven-ui` | Use its evidence-based browser workflow |
 | Sonner toast setup or troubleshooting | `ask-sonner` | Use the focused library-specific workflow |
-| Infrastructure, tool, or fleet cost/efficiency audit | `fleet-auditor` | Keep findings evidence-based and respect the audit's execution boundaries |
 | Token/context optimization or token tooling | Use only token tools verified to exist in the repository or active environment; do not route to absent skills |
 | Subagent decomposition, dispatch, coordination, or independent subagent review | `AgentForge`, but only after real subagent use is selected | AutoForge decides whether delegation is warranted; AgentForge owns coordination only after one or more subagents will actually be dispatched |
 
