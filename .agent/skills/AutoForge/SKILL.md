@@ -46,15 +46,117 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 
 Use this lane for work that changes or builds a software project. Domain-owned skills may contribute, but AutoForge retains lifecycle sequencing and approval boundaries.
 
-### Mandatory project precontext
 
-Before project-dependent planning or any source/configuration modification, load and execute:
+### Project precontext: mandatory orientation before development
 
-`.agent/skills/AutoForge/precontext/SKILL.md`
+#### Execution contract
 
-This path is canonical. Precontext is mandatory for software-development work, including bounded changes and spikes; scale its depth to the task. Do **not** run it merely because AutoForge routed a pure writing, media, video, SEO audit, skill-authoring, or past-session diagnosis task. If a domain workflow will modify project code, perform precontext before the first write while keeping that domain's procedure authoritative.
+Run this orientation pass once after AutoForge routes a request into the software-development lane, and before project-dependent task classification, design, planning, implementation, or source/configuration changes. It is mandatory for software-project work, including spikes and bounded changes; scale the depth to the task's risk and scope without skipping the orientation pass. A trivial mechanical change may use a brief, targeted pass. Do not run this procedure for pure writing, media, video, SEO, skill-authoring, or past-session diagnosis tasks that remain in their non-development owner workflows.
 
-Invoke `doc-audit-sync` only when required foundational project documentation is missing or inaccessible and must be bootstrapped. Existing relevant documentation must be read, not replaced by an automatic documentation sweep.
+Discover, read, and internalize the project's foundational context before deciding how to change it. Prefer existing project documentation and context; do not create or synchronize documentation merely because this procedure ran. Use the codebase knowledge graph when available. If the graph tools are unavailable, the project is not indexed, or coverage is stale/incomplete, fall back to focused repository reads and state the limitation rather than pretending graph inspection occurred.
+
+Invoke the separately maintained `doc-audit-sync` skill only when required foundational project documentation is genuinely missing or inaccessible and must be bootstrapped before work can proceed. If relevant documentation exists, read it and continue. Do not use `doc-audit-sync` as a substitute for reading existing documentation or as a routine post-change sweep.
+---
+
+#### 1. Codebase Knowledge Graph Orientation (codebase-memory-mcp)
+
+Before jumping into manual file searches or grepping, **always prefer `codebase-memory-mcp` tools** to discover the project structure, symbol graph, and call paths:
+
+1. **High-Level Topology:**
+   - Call `get_architecture` or `index_status` / `list_projects` to review the architectural layers, module breakdown, and indexing generation.
+2. **Symbol & Dependency Tracing:**
+   - Use `search_graph` to locate handlers, classes, routes, models, or core services by pattern.
+   - Use `trace_path` (`direction="inbound"` or `"outbound"`) to map callers and dependencies before proposing any structural changes.
+   - Use `get_code_snippet` to retrieve targeted implementation snippets without dumping whole files.
+3. **Coverage Verification:**
+   - Run `check_index_coverage` on candidate paths. If a section is unindexed, stale, or excluded, fall back to targeted reads or grep.
+4. **Cypher Querying:**
+   - Use `query_graph` for multi-hop relationship queries (e.g. endpoints to database models).
+
+---
+
+#### 2. Primary Required Reading (Discover & Read First)
+
+Every agent must inspect core guidance files in the repository root, `docs/`, or `.ai/`/`.github/` directories prior to authoring non-trivial changes:
+
+1. **AI Development Rules & Invariants:**
+   - Look for: `RULES.md`, `.ai/RULES.md`, `.cursorrules`, `CLAUDE.md`, or `.agent/rules/`.
+   - *Key topics to extract:* Architecture boundaries, data mutation rules, security invariants, design token constraints, and verification requirements.
+
+2. **System Context & Technology Stack:**
+   - Look for: `CONTEXT.md`, `.ai/CONTEXT.md`, `README.md`, or `docs/ARCHITECTURE.md`.
+   - *Key topics to extract:* Platform architecture, authentication models, directory structure, dependency baselines, and deployment targets.
+
+3. **Architectural Decisions Ledger:**
+   - Look for: `DECISIONS.md`, `.ai/DECISIONS.md`, or `docs/decisions/` (ADRs).
+   - *Key topics to extract:* Past architectural compromises, decommissioned endpoints, data flow designs, and why specific patterns were chosen.
+
+---
+
+#### 3. Domain-Specific Reading (Read Based on Task Scope)
+
+Depending on the specific area of development, discover and inspect the relevant repository specifications:
+
+##### A. Core Architecture & Environment
+- **Architecture Overview:** `docs/ARCHITECTURE.md` or system diagrams in `docs/`.
+- **Development Setup & Commands:** `docs/DEVELOPMENT.md`, `CONTRIBUTING.md`, or `README.md`.
+- **Package & Dependency Manifests:** `package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, or equivalent.
+
+##### B. Data Models, Schemas & Security
+- **Data Model & Database Schemas:** `docs/DATA_MODEL.md`, Prisma/Drizzle/SQL schemas, or ORM model directories.
+- **Security Boundaries & Retention:** `docs/SECURITY.md`, `security_spec.md`, or API auth middleware.
+- **Access Rules & Permissions:** `firestore.rules`, PostgreSQL RLS policies, IAM policies, or RBAC definitions.
+- **Data Provenance & Ingestion Specs:** Specifications governing data ingestion, provenance signing, and audit trails.
+
+##### C. Domain Logic & Business Rules
+- **Core Domain Specifications:** Functional specifications in `docs/specs/` or equivalent domain folders.
+- **Validation Rules & Contracts:** Input validators, schema validations (Zod, Joi, Pydantic), and shared interfaces.
+- **Server Engines & Core Processing:** Backend calculation engines, worker queues, and orchestration layers.
+
+##### D. UI, Styling & Design System
+- **Design System & Theme Tokens:** `docs/DESIGN_SYSTEM.md`, Tailwind config, CSS custom properties, or component library tokens.
+- **Brand Guidelines:** `docs/BRAND_GUIDELINES.md` or visual specifications.
+- **Canonical Navigation & Layouts:** Primary navigation shells and shared layouts.
+- **Multi-Surface Structure:** Separate surface directories (e.g. `src/` for web, `mobile/src/` for mobile, `admin/` for internal tooling).
+
+---
+
+#### 4. Universal Pre-Modification Checklist
+
+Before proposing or executing code changes:
+
+- [ ] Have you queried `codebase-memory-mcp` (`get_architecture`, `search_graph`, `trace_path`) to understand relationships and callers?
+- [ ] Have you checked for active vs deprecated routes, functions, or parameters to avoid re-introducing dead patterns?
+- [ ] Are data mutations routed through authoritative backend/API handlers rather than untrusted client-side direct calls?
+- [ ] Are project-specific precision, performance, or timing constraints preserved?
+- [ ] If modifying shared components or layouts, did you check responsive viewports, multi-surface parity, and theme compatibility?
+- [ ] Are all dependency versions and package manager commands aligned with repository requirements?
+- [ ] Are your context notes, prompts, and tool calls compliant with the token optimization and context efficiency invariants?
+
+---
+
+#### 5. Token Optimization & Context Efficiency Protocol
+
+All context gathering, prompt authoring, tool invocations, and response generation must obey strict token efficiency invariants:
+
+##### A. Strict Optimization Rule
+- **Core Invariant:** Optimise for the fewest tokens that preserve the full meaning, correctness, and usefulness of the task. Shorter is not automatically better if it causes ambiguity, missing requirements, or implementation errors.
+- **Adaptive Application:** Simple tasks should receive minimal context and instructions; complex engineering tasks should retain sufficient detail for reliable execution.
+- **Prevent Over-Compression:** Do not omit necessary implementation details, safety checks, test requirements, user constraints, or evidence. Never replace concrete instructions with vague phrases such as "fix everything" or "make it better."
+
+##### B. Context & Information Prioritization
+- **Context Efficiency:** Include only information relevant to the current task. Exclude unrelated history, repetition, redundant explanations, and unnecessary background.
+- **Context Prioritization:** Prioritise the current request, explicit constraints, recent decisions, relevant project state, and essential historical context.
+- **Preserve Critical Details:** Never remove requirements, filenames, paths, API contracts, error messages, edge cases, acceptance criteria, security constraints, or other information needed for correctness.
+
+##### C. Agent, Prompt & Tool Execution Efficiency
+- **Prompt Compression:** Use direct instructions, concise wording, compact bullet points, and clear labels. Prefer simple English over unnecessarily complex language.
+- **Output Efficiency:** Avoid repeating the user's prompt, excessive introductions, unnecessary summaries, and verbose explanations. Deliver the requested result directly.
+- **Agent and Tool Efficiency:** Avoid unnecessary tool calls, repeated searches, redundant file reads, duplicate investigations, and repeated work. Reuse verified findings and existing context whenever possible.
+- **Coding-Task Efficiency:** Keep implementation instructions precise. Specify scope, required changes, constraints, validation commands, and completion criteria without unnecessary prose.
+- **Planning and Auditing:** Consolidate overlapping findings, distinguish blockers from minor improvements, and provide actionable recommendations instead of repeating observations.
+- **Long-Context Management:** Maintain compact, structured working notes containing decisions, current state, unresolved issues, and next steps. Retain critical facts when summarising.
+- **Budget Awareness:** When a model or tool has a known token limit or cost constraint, adjust response length and investigation depth accordingly without sacrificing essential verification.
 
 ### Operating contract
 

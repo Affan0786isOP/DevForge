@@ -63,7 +63,7 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 
 ## DevForge composite routers
 
-- `.agent/skills/AutoForge/SKILL.md` — lifecycle router authored for DevForge; its six development specialists retain their individual upstream relationships. The owner-authored `precontext` specialist is nested here and runs on every activation. The separately owned `doc-audit-sync` skill is a conditional fallback only when required project documentation is missing or inaccessible.
+- `.agent/skills/AutoForge/SKILL.md` — universal intake and routing orchestrator authored for DevForge; its six development specialists retain their individual upstream relationships. The owner-authored project-precontext procedure is integrated directly into the software-development lane and does not run for non-development routes. The separately owned `doc-audit-sync` skill is a conditional fallback only when required project documentation is missing or inaccessible.
 
 These are local routing/orchestration entrypoints assembled around specialist skills in the repository. Their component skill origins are recorded separately above; no single external upstream is asserted for the router file itself.
 
@@ -78,7 +78,7 @@ These are local routing/orchestration entrypoints assembled around specialist sk
 
 The following skills were identified by the project owner as original work and are not treated as imports:
 
-- `.agent/skills/AutoForge/precontext/SKILL.md`
+- AutoForge's inline project-precontext procedure in `.agent/skills/AutoForge/SKILL.md` (formerly maintained as a separate nested skill).
 - `.agent/skills/doc-audit-sync/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 

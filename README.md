@@ -4,14 +4,14 @@ A curated skill library for development and autonomous coding agents.
 
 ## Skill loading model
 
-DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and mandatory project precontext. Specialists retain their own procedures, safety limits, and verification standards.
+DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and its inline project-precontext procedure. Specialists retain their own procedures, safety limits, and verification standards.
 
 ## Composite skills
 
 - [QualityForge](.agent/skills/QualityForge/SKILL.md) — routes bug hunting, code review, dead-code analysis, over-engineering assessment, and security auditing to eight independently invocable specialists; security audit retains its dedicated safety workflow.
 - [AgentForge](.agent/skills/AgentForge/SKILL.md) — coordinates delegation, task decomposition, agent topology, handoffs, failure recovery, and independent verification. It routes to nested Subagent-Driven Development and Parallel Dispatch specialists.
 
-- [AutoForge](.agent/skills/AutoForge/SKILL.md) — universal intake and dispatch across DevForge's domain workflows, plus the software-development lifecycle for project changes. Runs project Precontext only in the software-development lane; uses Doc Audit Sync only when required foundational documentation is missing or inaccessible.
+- [AutoForge](.agent/skills/AutoForge/SKILL.md) — universal intake and dispatch across DevForge's domain workflows, plus the software-development lifecycle for project changes. Contains the full project-precontext procedure inline, runs it only in the software-development lane, and uses Doc Audit Sync only when required foundational documentation is missing or inaccessible.
 
 - [AnimForge](.agent/skills/AnimForge/SKILL.md) — contains nine nested specialist skills, with Awwwards Motion retained as an optional creative extension.
 - [VoiceForge](.agent/skills/VoiceForge/SKILL.md) — Blader rewrites, Shir independently validates, Sloptrim provides local diagnostics, and the legacy Humanizer package is retained as a nested compatibility reference.

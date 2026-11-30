@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Imported `104` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `99` unique skill definitions by Git blob identity.
+- Imported `103` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `98` unique skill definitions by Git blob identity.
 - 5 duplicate path groups are retained to preserve the existing directory layout.
 
 - `.agent/skills/AgentForge/SKILL.md`
@@ -22,7 +22,6 @@
 - `.agent/skills/AutoForge/SKILL.md`
 - `.agent/skills/AutoForge/brainstorming/SKILL.md`
 - `.agent/skills/AutoForge/finishing-a-development-branch/SKILL.md`
-- `.agent/skills/AutoForge/precontext/SKILL.md`
 - `.agent/skills/AutoForge/test-driven-development/SKILL.md`
 - `.agent/skills/AutoForge/using-git-worktrees/SKILL.md`
 - `.agent/skills/AutoForge/verification-before-completion/SKILL.md`
@@ -187,7 +186,7 @@
 ## AutoForge composite
 
 - Expanded `.agent/skills/AutoForge/SKILL.md` into DevForge's universal intake and routing layer. It routes domain-owned tasks to their existing owners and applies the full lifecycle only to software-development work.
-- Nested the owner-authored `precontext` skill at `.agent/skills/AutoForge/precontext/SKILL.md`; the software-development lane loads this canonical path before project-dependent planning or source/configuration changes. Pure writing, media, video, SEO audits, skill-authoring, and past-session diagnosis do not run project precontext. The independent `doc-audit-sync` skill is invoked only when explicitly requested or when required foundational documentation is missing or inaccessible.
+- Integrated the complete owner-authored project-precontext procedure directly into `.agent/skills/AutoForge/SKILL.md`; there is no separate Precontext entrypoint. The procedure runs only in the software-development lane, before project-dependent classification, design, planning, implementation, or source/configuration changes. Pure writing, media, video, SEO, skill-authoring, and past-session diagnosis retain their non-development routes. The independent `doc-audit-sync` skill remains conditional on genuinely missing or inaccessible foundational documentation.
 - Nested six existing specialist entrypoints beneath `.agent/skills/AutoForge/`: brainstorming, writing-plans, test-driven-development, verification-before-completion, using-git-worktrees, and finishing-a-development-branch. Their original content and frontmatter are preserved; each remains independently invocable by its existing name.
 - Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
 - Added DevForge-authored `brainstorming/references/process-flow.md` and `verification-before-completion/references/change-review.md` because the entrypoints referenced them but they were absent from the live tree and not present in the pinned upstream tree. These local references are not attributed as upstream imports.

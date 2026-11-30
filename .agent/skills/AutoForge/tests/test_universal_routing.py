@@ -42,10 +42,36 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertIn("Every directly invoked DevForge skill", self.autoforge)
         self.assertNotIn("autonomous-development/precontext/SKILL.md", self.autoforge)
 
-    def test_canonical_precontext_path_exists_and_is_used(self):
-        canonical = ".agent/skills/AutoForge/precontext/SKILL.md"
-        self.assertTrue((ROOT / canonical).is_file())
-        self.assertIn(canonical, self.autoforge)
+    def test_project_precontext_is_integrated_inline(self):
+        required_sections = (
+            "### Project precontext: mandatory orientation before development",
+            "#### 1. Codebase Knowledge Graph Orientation",
+            "#### 2. Primary Required Reading",
+            "#### 3. Domain-Specific Reading",
+            "#### 4. Universal Pre-Modification Checklist",
+            "#### 5. Token Optimization & Context Efficiency Protocol",
+        )
+        for section in required_sections:
+            with self.subTest(section=section):
+                self.assertIn(section, self.autoforge)
+
+        for invariant in (
+            "codebase-memory-mcp", "get_architecture", "search_graph",
+            "trace_path", "get_code_snippet", "check_index_coverage",
+            "query_graph", "RULES.md", "DECISIONS.md", "DATA_MODEL.md",
+            "firestore.rules", "fewest tokens",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, self.autoforge)
+
+        separate_entrypoint = SKILLS_ROOT / "AutoForge" / "precontext" / "SKILL.md"
+        self.assertFalse(separate_entrypoint.exists())
+        self.assertNotIn(".agent/skills/AutoForge/precontext/SKILL.md", self.autoforge)
+
+        claude_autoforge = ROOT / "claude" / "skills" / "autoforge" / "SKILL.md"
+        claude_precontext = ROOT / "claude" / "skills" / "autoforge" / "precontext" / "SKILL.md"
+        self.assertFalse(claude_precontext.exists())
+        self.assertIn(required_sections[0], claude_autoforge.read_text(encoding="utf-8"))
 
     def test_specialist_and_non_development_routes_are_explicit(self):
         for route in (
