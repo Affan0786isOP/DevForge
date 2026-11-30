@@ -99,6 +99,12 @@
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
 
+## Repository-wide engineering guidelines
+
+- `docs/skill-design-guidelines.md` is the canonical, human-readable Native-Capability-First Skill Design guideline for creating, auditing, optimizing, consolidating, and retiring DevForge skills.
+- `.agent/rules/skill-design-native-capabilities.md` makes the guideline discoverable during project orientation and skill-authoring work.
+- `.agent/skills/writing-skills/SKILL.md` routes skill creation and maintenance through the canonical guideline.
+
 ## Supporting files
 
 - Imported the complete supporting reference trees for `QualityForge/prune-dependencies`, `QualityForge/prune-docs-and-comments`, and `QualityForge/prune-tests` from the pinned RusticStack source; see `SOURCES.md` and `docs/third-party-notices.md`.

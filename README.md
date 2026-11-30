@@ -19,6 +19,11 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 - [RankForge](.agent/skills/RankForge/SKILL.md) — the /rankforge master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
 - [DemoForge](.agent/skills/DemoForge/SKILL.md) — the single launch-video composite owns planning and delivery, routing selectively to embedded HyperFrames specialists and optional Earshot/Openverse audio modules.
 - [UIForge](.agent/skills/UIForge/SKILL.md) — routes frontend design, UI craft (`ui-craft`, combining Impeccable, Unslop, and Emil Design Engineering), landing pages, redesigns, prototyping, pixel-perfect recreation, dark mode, mobile web, stress testing, library selection, and interface audits to 12 nested specialists.
+## Engineering and skill-authoring guidelines
+
+- [Native-Capability-First Skill Design](docs/skill-design-guidelines.md) — canonical policy for auditing, creating, and optimizing skills around verified native AI capabilities while preserving DevForge-specific standards and unique functionality.
+- [Minimal & Robust Engineering](.agent/rules/minimal-robust-engineering.md) — repository-wide KISS, DRY, YAGNI, preservation, and scope invariants.
+
 ## Sources, imports, and licenses
 
 - [Sources and upstream acknowledgements](SOURCES.md) — central register of upstream Git repositories, external skills, references, and how DevForge uses them.
