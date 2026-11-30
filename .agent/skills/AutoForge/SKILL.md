@@ -38,7 +38,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | Browser screenshot-driven UI investigation | `screenshot-driven-ui` | Use its evidence-based browser workflow |
 | Sonner toast setup or troubleshooting | `ask-sonner` | Use the focused library-specific workflow |
 | Infrastructure, tool, or fleet cost/efficiency audit | `fleet-auditor` | Keep findings evidence-based and respect the audit's execution boundaries |
-| Token/context optimization or token tooling | The matching `token-coach`, `token-dashboard`, or `token-optimizer` skill | Use only the requested or relevant token workflow |
+| Token/context optimization or token tooling | Use only token tools verified to exist in the repository or active environment; do not route to absent skills |
 | Subagent decomposition, dispatch, coordination, or independent subagent review | `AgentForge`, but only after real subagent use is selected | AutoForge decides whether delegation is warranted; AgentForge owns coordination only after one or more subagents will actually be dispatched |
 
 **Exact specialist invocation takes precedence over a broader composite** when the named specialist is valid for the request. Do not load every composite, run every specialist, or create parallel roadmaps. For other non-code requests with no matching DevForge owner, answer directly rather than forcing them into the software lifecycle.
