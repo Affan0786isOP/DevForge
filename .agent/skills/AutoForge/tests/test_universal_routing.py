@@ -73,12 +73,13 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertFalse(claude_precontext.exists())
         self.assertIn(required_sections[0], claude_autoforge.read_text(encoding="utf-8"))
 
-    def test_adhd_interaction_mode_is_integrated_inline_and_opt_in(self):
+    def test_adhd_interaction_defaults_are_always_active_and_integrated_inline(self):
         required_contract = (
-            "## ADHD-aware interaction mode (`/i-have-adhd`)",
-            "The mode is **off by default**",
-            "stop adhd mode",
-            "normal mode",
+            "## ADHD-aware interaction defaults (always active)",
+            "Apply these rules to **every AutoForge interaction by default**",
+            "No slash command, opt-in, or activation step is required",
+            "keep them active across turns and topic changes",
+            "resume these defaults on the next response",
             "Design assumptions",
             "Working memory is limited",
             "Lead with the next action",
