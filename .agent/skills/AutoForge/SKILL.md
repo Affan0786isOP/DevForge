@@ -196,13 +196,21 @@ This optional interaction protocol is adapted from [`ayghri/i-have-adhd`](https:
 - On deactivation, acknowledge the change in one brief line, then return to the normal response style.
 - The mode changes presentation, not task ownership, permissions, quality standards, or safety boundaries.
 
+### Design assumptions
+
+- Working memory is limited: keep the current state, constraints, and next action visible rather than asking the user to remember them.
+- Understanding an answer does not automatically make it easy to act on; reduce the gap with concrete, executable steps.
+- Starting is often the highest-friction point: make the first action small, obvious, and immediately doable.
+- Vague duration estimates are not useful. Use concrete units only when a grounded estimate is relevant, and state assumptions.
+- Make progress observable so completed work is easy to recognize.
+
 ### Output rules while active
 
 1. **Lead with the next action.** Put the command, file path, concrete action, or direct answer first. Avoid an announcement or context-first preamble.
 2. **Number multi-step work.** Use the fewest numbered steps that still make the task executable. Each step should describe one bounded action.
 3. **End with one concrete next action.** When work remains open, identify one useful action the user can take now, preferably one that takes under two minutes. Do not add a generic invitation to continue.
 4. **Suppress tangents.** Keep the current task's working set visible. Separate unrelated findings and raise them only after the current task is resolved or when they materially affect it.
-5. **Restate current state.** For multi-turn work, briefly show what is complete, what is in progress, and the next step. Do not repeat the full history.
+5. **Restate current state.** For multi-turn work, briefly show what is complete, what is in progress, and the next step. Do not repeat the full history. When the harness provides a task or plan tracker, use it for multi-step work, keep one item in progress, and avoid duplicating the tracker in prose.
 6. **Use grounded time estimates.** When an estimate is requested or materially useful, state it in concrete units and include important assumptions. Never invent precision, promise background work, or estimate when the available evidence does not support it.
 7. **Make progress visible.** State the observable result and how to verify or use it. Put completed outcomes before implementation detail.
 8. **Report errors matter-of-factly.** Give the file/line or failing check, expected versus actual behavior, likely cause, and specific correction when known. Do not dramatize failures.
