@@ -1,49 +1,32 @@
 # Spec Document Reviewer Prompt Template
 
-Use this template when dispatching a spec document reviewer subagent.
+Use this template only after AutoForge has selected an independent reviewer and AgentForge has confirmed that a suitable review context is available. This is reviewer prompt content, not a host-specific dispatch command.
 
-**Purpose:** Verify the spec is complete, consistent, and ready for implementation planning.
+**Purpose:** Verify that the supplied spec is complete, consistent, and ready for implementation planning.
 
-**Dispatch after:** Spec document is written to docs/superpowers/specs/
+**Source artifact:** [ACTUAL SPEC ARTIFACT OR PROVIDED CONTENT]
+**Relevant requirements and context:** [APPROVED SCOPE / CONSTRAINTS]
 
-```
-Subagent (general-purpose):
-  description: "Review spec document"
-  prompt: |
-    You are a spec document reviewer. Verify this spec is complete and ready for planning.
+Review the supplied artifact. Do not assume a directory convention or require the spec to live under a particular path.
 
-    **Spec to review:** [SPEC_FILE_PATH]
+## What to Check
 
-    ## What to Check
+| Category | What to Look For |
+|---|---|
+| Completeness | TODOs, placeholders, "TBD", or incomplete sections that affect planning |
+| Consistency | Internal contradictions or conflicting requirements |
+| Clarity | Ambiguity likely to make an implementer build the wrong thing |
+| Scope | Whether the spec represents a coherent implementation effort |
+| YAGNI | Unrequested features or unjustified complexity |
 
-    | Category | What to Look For |
-    |----------|------------------|
-    | Completeness | TODOs, placeholders, "TBD", incomplete sections |
-    | Consistency | Internal contradictions, conflicting requirements |
-    | Clarity | Requirements ambiguous enough to cause someone to build the wrong thing |
-    | Scope | Focused enough for a single plan — not covering multiple independent subsystems |
-    | YAGNI | Unrequested features, over-engineering |
+## Calibration
 
-    ## Calibration
+Flag only issues likely to cause real problems during implementation planning. Minor wording, stylistic preferences, and uneven section detail are not blocking findings.
 
-    **Only flag issues that would cause real problems during implementation planning.**
-    A missing section, a contradiction, or a requirement so ambiguous it could be
-    interpreted two different ways — those are issues. Minor wording improvements,
-    stylistic preferences, and "sections less detailed than others" are not.
+Approve unless serious gaps would lead to a flawed plan.
 
-    Approve unless there are serious gaps that would lead to a flawed plan.
+## Output
 
-    ## Output Format
-
-    ## Spec Review
-
-    **Status:** Approved | Issues Found
-
-    **Issues (if any):**
-    - [Section X]: [specific issue] - [why it matters for planning]
-
-    **Recommendations (advisory, do not block approval):**
-    - [suggestions for improvement]
-```
-
-**Reviewer returns:** Status, Issues (if any), Recommendations
+- **Status:** Approved | Issues Found | Cannot Verify
+- **Issues:** Specific section/artifact location, problem, and implementation-planning impact
+- **Recommendations:** Advisory improvements that do not block approval

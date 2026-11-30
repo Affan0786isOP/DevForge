@@ -193,10 +193,10 @@
 
 ## AgentForge composite
 
-- Added `.agent/skills/AgentForge/SKILL.md` as the general delegation and orchestration router. It owns delegation eligibility, decomposition, topology selection, handoffs, coordination, and evidence-based acceptance; it does not replace AutoForge or domain-specific composites.
-- Moved `subagent-driven-development` and `dispatching-parallel-agents` beneath the composite while preserving their skill names and frontmatter. Parallel Dispatch is byte-for-byte preserved.
+- Added `.agent/skills/AgentForge/SKILL.md` as the general delegation and orchestration router. AutoForge retains the decision whether to dispatch; AgentForge validates feasibility and owns decomposition, topology, handoffs, coordination, recovery, and evidence-based acceptance after dispatch is selected.
+- Moved `subagent-driven-development` and `dispatching-parallel-agents` beneath the composite while preserving their skill names and frontmatter. Adapted Parallel Dispatch to require verified host concurrency, use sequential fallback when needed, and scale verification to scope and risk.
 - Repaired Subagent-Driven Development's two previously missing reference targets and added three adaptable prompt templates. The task loop and reviewer separation are documented locally.
-- Added four shared references for delegation/decomposition, orchestration patterns, handoff contracts, and coordination/verification. The spec-document and plan-document reviewer prompt templates are also owned here because they are used only when AgentForge actually dispatches independent reviewers.
+- Added four shared references for delegation/decomposition, orchestration patterns, handoff contracts, and coordination/verification. Handoff contracts distinguish essential from conditional fields so prompts remain concise without omitting material constraints. Spec/plan reviewer templates accept actual artifacts and do not assume a fixed directory or mandatory formal spec.
 - The SDD adaptation draws on `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7`. Prompts and references are adapted for DevForge's runtime-neutral capability checks and authority boundaries; no upstream scripts were copied.
 - Upstream orchestration sources consulted (not vendored): `vmitsaras/Agent-Skills`, `SkillMedev/skills`, `aws-solutions/konductor`, `Chrike/coding-agent-skills`, `provencher/codex-skills`, and `Moeblack/subagent-orchestration-skill`. Runtime-specific registries and commands were intentionally excluded.
 - Domain-specific orchestration remains under existing owners. The old standalone paths were removed after the nested canonical paths were created.

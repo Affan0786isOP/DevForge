@@ -263,5 +263,81 @@ class UniversalRoutingContractTests(unittest.TestCase):
                 )
 
 
+class AgentForgeContractTests(unittest.TestCase):
+    AGENTFORGE = SKILLS_ROOT / "AgentForge"
+    CLAUDE_AGENTFORGE = ROOT / "claude" / "skills" / "agentforge"
+
+    def setUp(self):
+        self.router = (self.AGENTFORGE / "SKILL.md").read_text(encoding="utf-8")
+        self.parallel = (self.AGENTFORGE / "dispatching-parallel-agents" / "SKILL.md").read_text(encoding="utf-8")
+        self.delegation = (self.AGENTFORGE / "references" / "delegation-and-task-decomposition.md").read_text(encoding="utf-8")
+        self.handoffs = (self.AGENTFORGE / "references" / "handoff-contracts.md").read_text(encoding="utf-8")
+        self.spec_prompt = (self.AGENTFORGE / "references" / "spec-document-reviewer-prompt.md").read_text(encoding="utf-8")
+        self.plan_prompt = (self.AGENTFORGE / "references" / "plan-document-reviewer-prompt.md").read_text(encoding="utf-8")
+
+    def test_autoforge_owns_dispatch_decision(self):
+        self.assertIn("AutoForge** owns the decision whether subagents should be dispatched", self.router)
+        self.assertIn("does not independently reopen the dispatch decision", self.router)
+        self.assertIn("return the finding and recommendation to AutoForge", self.router)
+        self.assertIn("Validate the approved delegation", self.delegation)
+        self.assertNotIn("Decide whether to delegate", self.delegation)
+        self.assertNotIn("Assess delegation value", self.router)
+
+    def test_parallel_dispatch_requires_verified_host_concurrency(self):
+        self.assertIn("active host explicitly supports concurrent dispatch", self.parallel)
+        self.assertIn("Confirm that the host explicitly documents or exposes concurrent dispatch semantics", self.parallel)
+        self.assertIn("Do not infer concurrency", self.parallel)
+        self.assertIn("sequential topology", self.parallel)
+        self.assertNotIn("Subagent (general-purpose)", self.parallel)
+        self.assertNotIn("Multiple dispatch calls in one response = parallel execution", self.parallel)
+
+    def test_parallel_dispatch_does_not_claim_serial_work_is_parallel(self):
+        self.assertIn("Never label serial work as parallel", self.parallel)
+        self.assertIn("return the limitation to AutoForge", self.parallel)
+
+    def test_verification_scales_to_scope_instead_of_always_running_full_suite(self):
+        self.assertIn("Run focused checks for each changed area", self.parallel)
+        self.assertIn("Run the full suite only when", self.parallel)
+        self.assertNotIn("- Run full test suite", self.parallel)
+
+    def test_handoff_contract_allows_concise_task_specific_fields(self):
+        self.assertIn("Essential fields", self.handoffs)
+        self.assertIn("Include when relevant", self.handoffs)
+        self.assertIn("Omit irrelevant optional fields", self.handoffs)
+
+    def test_reviewer_templates_use_actual_artifacts_not_fixed_directories(self):
+        self.assertIn("[ACTUAL SPEC ARTIFACT OR PROVIDED CONTENT]", self.spec_prompt)
+        self.assertNotIn("docs/superpowers/specs/", self.spec_prompt)
+        self.assertIn("[ACTUAL PLAN ARTIFACT OR PROVIDED CONTENT]", self.plan_prompt)
+        self.assertIn("Spec reference (optional)", self.plan_prompt)
+        self.assertIn("When no formal spec exists", self.plan_prompt)
+        self.assertNotIn("[SPEC_FILE_PATH]", self.plan_prompt)
+
+    def test_manifest_and_sources_reflect_current_ownership_and_adaptation(self):
+        manifest = (ROOT / "IMPORT_MANIFEST.md").read_text(encoding="utf-8")
+        sources = (ROOT / "SOURCES.md").read_text(encoding="utf-8")
+        self.assertIn("does not decide whether to dispatch", manifest)
+        self.assertNotIn("owns delegation eligibility", manifest)
+        self.assertIn("host-verified concurrent dispatch", manifest)
+        self.assertIn("adapted for host-verified concurrent dispatch", sources)
+        self.assertNotIn("moved without content changes", sources)
+
+    def test_changed_agentforge_files_match_claude_mirrors(self):
+        mirrored = (
+            "SKILL.md",
+            "dispatching-parallel-agents/SKILL.md",
+            "references/delegation-and-task-decomposition.md",
+            "references/handoff-contracts.md",
+            "references/spec-document-reviewer-prompt.md",
+            "references/plan-document-reviewer-prompt.md",
+        )
+        for relative in mirrored:
+            with self.subTest(path=relative):
+                self.assertEqual(
+                    (self.AGENTFORGE / relative).read_text(encoding="utf-8"),
+                    (self.CLAUDE_AGENTFORGE / relative).read_text(encoding="utf-8"),
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

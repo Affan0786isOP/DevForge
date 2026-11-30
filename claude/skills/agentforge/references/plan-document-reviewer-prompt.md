@@ -1,49 +1,32 @@
 # Plan Document Reviewer Prompt Template
 
-Use this template when dispatching a plan document reviewer subagent.
+Use this template only after AutoForge has selected an independent reviewer and AgentForge has confirmed that a suitable review context is available. This is reviewer prompt content, not a host-specific dispatch command.
 
-**Purpose:** Verify the plan is complete, matches the spec, and has proper task decomposition.
+**Purpose:** Verify that the supplied plan is complete, actionable, and aligned with the approved requirements.
 
-**Dispatch after:** The complete plan is written.
+**Plan artifact:** [ACTUAL PLAN ARTIFACT OR PROVIDED CONTENT]
+**Spec reference (optional):** [ACTUAL SPEC ARTIFACT, IF ONE EXISTS; OTHERWISE OMIT]
 
-```
-Subagent (general-purpose):
-  description: "Review plan document"
-  prompt: |
-    You are a plan document reviewer. Verify this plan is complete and ready for implementation.
+When no formal spec exists, assess the plan against the user's approved scope, explicit constraints, and accepted requirements. Do not treat the absence of a separate spec document as a defect.
 
-    **Plan to review:** [PLAN_FILE_PATH]
-    **Spec for reference:** [SPEC_FILE_PATH]
+## What to Check
 
-    ## What to Check
+| Category | What to Look For |
+|---|---|
+| Completeness | TODOs, placeholders, incomplete tasks, or missing steps |
+| Requirements alignment | Coverage of the approved scope without material scope creep |
+| Task decomposition | Clear boundaries, dependencies, and actionable steps |
+| Buildability | Whether an implementer can follow the plan without consequential ambiguity |
+| Verification | Observable acceptance criteria and suitable evidence |
 
-    | Category | What to Look For |
-    |----------|------------------|
-    | Completeness | TODOs, placeholders, incomplete tasks, missing steps |
-    | Spec Alignment | Plan covers spec requirements, no major scope creep |
-    | Task Decomposition | Tasks have clear boundaries, steps are actionable |
-    | Buildability | Could an engineer follow this plan without getting stuck? |
+## Calibration
 
-    ## Calibration
+Flag only issues likely to cause implementation failure, scope drift, or material rework. Minor wording and stylistic preferences are not blocking findings.
 
-    **Only flag issues that would cause real problems during implementation.**
-    An implementer building the wrong thing or getting stuck is an issue.
-    Minor wording, stylistic preferences, and "nice to have" suggestions are not.
+Approve unless serious gaps, contradictions, placeholder content, or unusable tasks remain.
 
-    Approve unless there are serious gaps — missing requirements from the spec,
-    contradictory steps, placeholder content, or tasks so vague they can't be acted on.
+## Output
 
-    ## Output Format
-
-    ## Plan Review
-
-    **Status:** Approved | Issues Found
-
-    **Issues (if any):**
-    - [Task X, Step Y]: [specific issue] - [why it matters for implementation]
-
-    **Recommendations (advisory, do not block approval):**
-    - [suggestions for improvement]
-```
-
-**Reviewer returns:** Status, Issues (if any), Recommendations
+- **Status:** Approved | Issues Found | Cannot Verify
+- **Issues:** Specific task/step, problem, and implementation impact
+- **Recommendations:** Advisory improvements that do not block approval
