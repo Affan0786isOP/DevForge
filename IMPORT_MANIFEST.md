@@ -148,7 +148,7 @@
 ## DemoForge composite skill and audio integration
 
 - `.agent/skills/DemoForge/SKILL.md` is the sole top-level DemoForge entrypoint and composite router. It owns intake, planning, storyboard, audio-mode selection, HyperFrames handoff, validation, and delivery.
-- `.agent/skills/DemoForge/slim.md` is an alternate lightweight path selected by DemoForge's invocation dispatch; it is not a separate top-level skill.
+- DemoForge now has one production path; the former alternate `slim.md` workflow has been removed.
 - The eight HyperFrames `SKILL.md` files under `references/hyperframes/` are embedded implementation specialists, not top-level skill entrypoints. DemoForge loads only the relevant module(s) per run.
 - `references/earshot/earshot/SKILL.md` and `references/earshot/real-sound/SKILL.md` are optional nested audio modules. They are loaded only for `--real-sfx` / `--real-soundtrack`; Openverse discovery and licence checks are routed through DemoForge's adapter.
 - Earshot runtime is installed separately at pinned release `v0.4.1`; it is not a DevForge or default DemoForge dependency. Vendored code and its MIT licence remain under `references/earshot/`.
@@ -158,7 +158,7 @@
 ## DemoForge and HyperFrames supporting-file migration
 
 - Migrated all 270 files from the eight HyperFrames skill directories into `.agent/skills/DemoForge/references/hyperframes/<skill-name>/`, preserving their internal relative paths.
-- Migrated DemoForge's workflow references, `slim.md`, music tracks, cue metadata, analysis metadata, and scripts from `.claude/skills/brag/` into `.agent/skills/DemoForge/`.
+- Migrated DemoForge's workflow references, music tracks, cue metadata, analysis metadata, and scripts from `.claude/skills/brag/` into `.agent/skills/DemoForge/`.
 - Restored every Markdown/reference, script, example, palette, frame preset, font, and music/cue file found in the source HyperFrames trees.
 - The DemoForge sound-effect audio library remains intentionally outside this reference migration: 260 `.ogg`/`.wav` files under `assets/sfx/` have not been copied. The SFX analysis metadata is present.
 - The HyperFrames skill documents are references owned by DemoForge, not standalone skill entrypoints. DemoForge's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
