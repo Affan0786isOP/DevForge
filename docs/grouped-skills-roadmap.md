@@ -1,9 +1,9 @@
 # DevForge Roadmap
 
-**Status:** Active roadmap — updated 2026-11-18  
+**Status:** Active roadmap — updated 2026-12-01  
 **Repository:** `Affan0786isOP/DevForge`  
-**Baseline:** `main` at `f9e964c685a441d92fbc2f34684d2fbfec0d70e2`  
-**Branch state:** `main` remains the delivery baseline; REAForge is being integrated on `feat/reaforge-composite` and is not complete until merged.  
+**Baseline:** `main` at `9a0a9df6e418c618321efb5ae5021140dc06877a`  
+**Branch state:** `main` is the delivery baseline. RustForge (PR #30), REAForge (PR #31), and 3DForge (PR #32) are merged; no composite integration is currently recorded as in progress.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -21,8 +21,12 @@ DevForge uses progressive loading. Broad lifecycle/domain areas may retain conci
 | RankForge (/rankforge) | Complete | Lifecycle coordinator and 21 nested specialist entrypoints, with supporting references and validation. |
 | AutoForge | Complete | Lifecycle coordinator with six nested lifecycle specialists. Precontext is mandatory on every activation; Doc Audit Sync is conditional when required documentation is unavailable or missing. Integrated by PR #13. |
 | AgentForge | Complete | Delegation and orchestration router. Subagent-Driven Development and Parallel Dispatch are nested; shared delegation, topology, handoff, and coordination references plus prompt templates are included. Integrated by PR #14. |
+| QualityForge | Complete | Quality router with eight focused specialists for debugging, review, security, maintenance, and complexity work. Integrated by PR #15. |
+| RustForge | Complete | Rust-specific decision router and pinned specialist map; upstream specialist files remain linked references rather than vendored skills. Integrated by PR #30. |
+| REAForge | Complete | Authorized reverse-engineering router with six focused entrypoints and pinned source references. Integrated by PR #31. |
+| 3DForge | Complete | Game-engine, web 3D, modeling, Blender, rigging, animation, texturing, optimization, and shader router with 11 focused specialists. Integrated by PR #32. |
 
-Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (former UIForge expansion, later disbanded), PR #13 (AutoForge), PR #14 (AgentForge), and PR #15 (QualityForge).
+Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (former UIForge expansion, later disbanded), PR #13 (AutoForge), PR #14 (AgentForge), PR #15 (QualityForge), PR #30 (RustForge), PR #31 (REAForge), and PR #32 (3DForge).
 
 ## Prioritized remaining work
 
@@ -46,7 +50,7 @@ Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token
 
 ### 2. Repository-wide dependency completeness audit — final phase
 
-Defer until the planned composites and migrations above are complete.
+Now unblocked: the currently planned composite migrations are present on `main` through PR #32. Keep this audit open until its repository-wide inventory, unresolved-dependency register, and validation evidence are published.
 
 1. Scan every skill entrypoint and recursively inspect its references, examples, patterns, scripts, agents, templates, assets, and documented companion resources.
 2. Inventory explicit and implicit file dependencies, including relative links and commands that expect bundled files.
@@ -102,12 +106,21 @@ For each proposed composite, independently:
 - Updated AutoForge routing, README, import manifest, source register, and third-party notices.
 - Merged as PR #30; structural and reference checks passed. Independent behavior testing and repository CI were not run.
 
-### REAForge composite — In progress on `feat/reaforge-composite`
+### REAForge composite — Complete
 
 - Integrates REA — Reverse Engineer Anything — as a capability-first router for shipped-artifact and runtime-evidence investigations, plus REA's own engineering and maintenance specialists.
 - Preserves the primary investigation workflow and five focused specialists as independently invocable entrypoints, with progressive references and responsible-use constraints.
 - Pinned to `morluto/rea` commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9`; runtime code and analysis engines are not vendored.
-- Structural, routing, provenance, and link validation remain in progress. This work is not yet delivered on `main`.
+- Merged as PR #31 at `2b14b7647896426d368ab2e2ff3cd472d3e00c93`.
+
+### 3DForge composite — Complete
+
+- Added a focused router and 11 specialists for game development, web 3D, Three.js, React Three Fiber, modeling, Blender Python, rigging, 3D animation, texturing, asset optimization, and shader programming.
+- Applied DevForge's native-capability-first, progressive-loading, source-provenance, and target-specific verification guidelines. Blender Python references are locally authored against official Blender API documentation; no Blender runtime is bundled.
+- Kept CAD/3D printing and BlenderProc synthetic-data automation outside the composite.
+- Updated AutoForge routing, tests, README, source register, import manifest, and third-party notices. Canonical/Claude mirror parity was verified for all 22 Markdown files in the 3DForge tree.
+- CI passed on the final PR head, including AutoForge universal-routing, skill-graph, RankForge, VoiceForge, and GitGuardian checks. Live engine/browser execution and an AgentForge subagent pressure test were not performed.
+- Merged as PR #32 at `9a0a9df6e418c618321efb5ae5021140dc06877a`; `feat/3dforge-composite` was deleted after merge.
 
 ## Immediate next step
 
