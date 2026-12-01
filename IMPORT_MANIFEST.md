@@ -109,6 +109,7 @@
 ## Supporting files
 
 - Imported the complete supporting reference trees for `QualityForge/prune-dependencies`, `QualityForge/prune-docs-and-comments`, and `QualityForge/prune-tests` from the pinned RusticStack source; see `SOURCES.md` and `docs/third-party-notices.md`.
+- RustForge includes a local routing entrypoint, specialist map, and BSD-3-Clause license. Its 28 upstream specialist files are pinned external links, not vendored files.
 
 ## UIForge composite
 
