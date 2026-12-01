@@ -23,6 +23,8 @@ RENAMES = {
     "AutoForge": "autoforge",
     "DemoForge": "demoforge",
     "QualityForge": "qualityforge",
+    "REAForge": "reaforge",
+    "RustForge": "rustforge",
     "RankForge": "rankforge",
     "UIForge": "uiforge",
     "VoiceForge": "voiceforge",
@@ -82,7 +84,7 @@ def main() -> None:
             )
         copied += 1
 
-    if copied != 22:
+    if copied != 24:
         raise SystemExit(f"Expected 22 skill entrypoints, copied {copied}")
     print(f"Synced {copied} Claude-compatible skill packages to {DESTINATION}")
 

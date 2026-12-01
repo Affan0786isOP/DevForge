@@ -117,7 +117,7 @@ The two supporting references `AutoForge/brainstorming/references/process-flow.m
 
 ## Audit status
 
-The current tree contains 97 `SKILL.md` paths representing 92 unique skill definitions by Git blob identity; five duplicate path groups are retained. The provenance category counts in earlier audit notes have not yet been fully reconciled to this current inventory. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
+The current repository tree contains 200 `SKILL.md` paths: 100 canonical `.agent/skills/` entries and 100 generated `claude/skills/` mirror entries. These represent 106 unique skill definitions by Git blob identity; 94 mirror entrypoints are byte-identical to their canonical definitions. Six canonical/mirror pairs retain distinct content and are not normalized by this REAForge integration. The canonical 100-path inventory is listed in `IMPORT_MANIFEST.md`. This inventory does not establish complete upstream provenance.
 
 
 ## AgentForge provenance
@@ -131,3 +131,13 @@ The current tree contains 97 `SKILL.md` paths representing 92 unique skill defin
   - [Moeblack/subagent-orchestration-skill](https://github.com/Moeblack/subagent-orchestration-skill): runtime-independent serial fallback patterns.
 - `.agent/skills/AgentForge/subagent-driven-development/` is adapted from [obra/superpowers](https://github.com/obra/superpowers), pinned to commit `22f0b463e7a5e579904dd6211a520321035526f7`. Its task loop, prompts, and missing references are adapted for DevForge; upstream scripts were inspected but not copied. License notice is in `docs/third-party-notices.md`.
 - `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md` is adapted for host-verified concurrent dispatch from the Superpowers-derived skill: capability-aware sequential fallback, explicit ownership, and risk-scaled verification replace runtime-specific assumptions.
+
+
+## REAForge — REA (MIT)
+
+- DevForge's `.agent/skills/REAForge/SKILL.md` is a local, capability-first composite router. It routes to six adapted REA entrypoints while preserving each upstream specialist's responsibility and evidence rules.
+- Source: [morluto/rea](https://github.com/morluto/rea), pinned to commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9` (2026-12-01), skill snapshot version `63`.
+- Adapted entrypoints: `.agents/skills/reverse-engineer-anything/SKILL.md`, `.agents/skills/rea-analysis-optimization/SKILL.md`, `.agents/skills/rea-bug-fix/SKILL.md`, `.agents/skills/rea-changelog-update/SKILL.md`, `.agents/skills/rea-ci-tests-audit/SKILL.md`, and `.agents/skills/rea-tool-design/SKILL.md`. DevForge integration notes were added, and source-relative links to REA root documentation were converted to pinned upstream links.
+- Supporting references preserve the eight `reverse-engineer-anything` reference files, the `rea-analysis-optimization` Kuna case study, and the `rea-ci-tests-audit` measurement/CI guide. The upstream disclaimer is retained at `.agent/skills/REAForge/references/responsible-use.md`. Internal reference links remain local; REA documentation/source links are pinned to the same commit.
+- Host-specific `agents/openai.yaml` files, runtime source, npm packages, provider binaries, vendor executables, and the broader upstream dependency/license inventory were inspected but not imported. REA setup and tool registration are not performed by this skill.
+- The upstream MIT license and copyright notice are retained at `.agent/skills/REAForge/LICENSE`; complete license terms are also recorded in `docs/third-party-notices.md`.
