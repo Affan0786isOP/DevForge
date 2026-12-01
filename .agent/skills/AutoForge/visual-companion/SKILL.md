@@ -1,4 +1,9 @@
-# Visual Companion Guide
+---
+name: visual-companion
+description: Use when a design decision is materially visual and an interactive browser mockup or comparison is useful; preserve as an optional fallback when native visual tooling is insufficient.
+---
+
+# Visual Companion
 
 Browser-based visual brainstorming companion for showing mockups, diagrams, and options.
 
@@ -297,3 +302,12 @@ If the session used `--project-dir`, mockup files persist in `.superpowers/brain
 
 - Frame template (CSS reference): `scripts/frame-template.html`
 - Helper script (client-side): `scripts/helper.js`
+
+
+## DevForge Orchestration (Mandatory)
+
+- When invoked directly, route through `AutoForge` once for shared lifecycle, capability selection, and authorization.
+- When invoked inside an active AutoForge workflow, continue without re-entering AutoForge.
+- Use this companion only when the visual question is clearer to inspect than describe. Prefer an equivalent native interactive visual capability when available.
+- Obtain approval before starting its local server, opening a browser session, or exposing a session URL.
+- Use `AgentForge` only after actual subagent dispatch has been selected.

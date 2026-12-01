@@ -60,10 +60,11 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | `writing-skills` | Condensed adaptation corresponding to `derHaken/SuperAntigravity`'s writing-skills guide. |
 | Superpowers development workflow | Five exact skill-file matches confirmed. Other similarly named workflow skills are recorded individually above as adaptations where matched. Six lifecycle specialists now live under `.agent/skills/AutoForge/`; `writing-good-tests.md` is restored from the pinned upstream tree. |
 | `VoiceForge/legacy-humanizer` (legacy package) | Retained `blader/humanizer` v4.1.0 package snapshot, with explicit upstream metadata. Current `SKILL.md` is a legacy entrypoint; use the VoiceForge composite for current rewriting. |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | AutoForge's inline ADHD-aware interaction mode | Adapted from `skills/i-have-adhd/SKILL.md`, pinned to commit `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`, under MIT. The mode is always active by default in AutoForge, without an activation command; its presentation rules are adapted to preserve DevForge's approval, safety, specialist-ownership, and agent-harness constraints. |
 
 ## DevForge composite routers
 
-- `.agent/skills/AutoForge/SKILL.md` — lifecycle router authored for DevForge; its six development specialists retain their individual upstream relationships. The owner-authored `precontext` specialist is nested here and runs on every activation. The separately owned `doc-audit-sync` skill is a conditional fallback only when required project documentation is missing or inaccessible.
+- `.agent/skills/AutoForge/SKILL.md` — universal intake and routing orchestrator authored for DevForge; its six development specialists retain their individual upstream relationships. The owner-authored project-precontext procedure is integrated directly into the software-development lane and does not run for non-development routes. The separately owned `doc-audit-sync` skill is a conditional fallback only when required project documentation is missing or inaccessible.
 
 These are local routing/orchestration entrypoints assembled around specialist skills in the repository. Their component skill origins are recorded separately above; no single external upstream is asserted for the router file itself.
 
@@ -78,7 +79,7 @@ These are local routing/orchestration entrypoints assembled around specialist sk
 
 The following skills were identified by the project owner as original work and are not treated as imports:
 
-- `.agent/skills/AutoForge/precontext/SKILL.md`
+- AutoForge's inline project-precontext procedure in `.agent/skills/AutoForge/SKILL.md` (formerly maintained as a separate nested skill).
 - `.agent/skills/doc-audit-sync/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 
@@ -127,4 +128,4 @@ The current tree contains 97 `SKILL.md` paths representing 92 unique skill defin
   - [provencher/codex-skills — Orchestrate](https://github.com/provencher/codex-skills/tree/main/orchestrate): coordinator decomposition and synthesis patterns.
   - [Moeblack/subagent-orchestration-skill](https://github.com/Moeblack/subagent-orchestration-skill): runtime-independent serial fallback patterns.
 - `.agent/skills/AgentForge/subagent-driven-development/` is adapted from [obra/superpowers](https://github.com/obra/superpowers), pinned to commit `22f0b463e7a5e579904dd6211a520321035526f7`. Its task loop, prompts, and missing references are adapted for DevForge; upstream scripts were inspected but not copied. License notice is in `docs/third-party-notices.md`.
-- `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md` is the existing Superpowers-derived DevForge skill moved without content changes.
+- `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md` is adapted for host-verified concurrent dispatch from the Superpowers-derived skill: capability-aware sequential fallback, explicit ownership, and risk-scaled verification replace runtime-specific assumptions.

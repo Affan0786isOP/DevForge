@@ -4,20 +4,26 @@ A curated skill library for development and autonomous coding agents.
 
 ## Skill loading model
 
-DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and mandatory project precontext. Specialists retain their own procedures, safety limits, and verification standards.
+DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and its inline project-precontext procedure. Specialists retain their own procedures, safety limits, and verification standards.
 
 ## Composite skills
 
 - [QualityForge](.agent/skills/QualityForge/SKILL.md) — routes bug hunting, code review, dead-code analysis, over-engineering assessment, and security auditing to eight independently invocable specialists; security audit retains its dedicated safety workflow.
 - [AgentForge](.agent/skills/AgentForge/SKILL.md) — coordinates delegation, task decomposition, agent topology, handoffs, failure recovery, and independent verification. It routes to nested Subagent-Driven Development and Parallel Dispatch specialists.
 
-- [AutoForge](.agent/skills/AutoForge/SKILL.md) — universal intake and dispatch across DevForge's domain workflows, plus the software-development lifecycle for project changes. Runs project Precontext only in the software-development lane; uses Doc Audit Sync only when required foundational documentation is missing or inaccessible.
+- [AutoForge](.agent/skills/AutoForge/SKILL.md) — universal intake, dispatch, and software-development lifecycle. Prefers active-agent native capabilities for design, planning, testing, review, Git, and isolation while preserving DevForge-specific approvals, test-first expectations, verification evidence, and integration authorization. Contains mandatory project precontext for software work and always-active interaction defaults.
+- [Visual Companion](.agent/skills/AutoForge/visual-companion/SKILL.md) — optional browser-based interactive mockups and visual comparisons when native visual tooling is insufficient.
 
 - [AnimForge](.agent/skills/AnimForge/SKILL.md) — contains nine nested specialist skills, with Awwwards Motion retained as an optional creative extension.
 - [VoiceForge](.agent/skills/VoiceForge/SKILL.md) — Blader rewrites, Shir independently validates, Sloptrim provides local diagnostics, and the legacy Humanizer package is retained as a nested compatibility reference.
 - [RankForge](.agent/skills/RankForge/SKILL.md) — the /rankforge master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
 - [DemoForge](.agent/skills/DemoForge/SKILL.md) — the single launch-video composite owns planning and delivery, routing selectively to embedded HyperFrames specialists and optional Earshot/Openverse audio modules.
 - [UIForge](.agent/skills/UIForge/SKILL.md) — routes frontend design, UI craft (`ui-craft`, combining Impeccable, Unslop, and Emil Design Engineering), landing pages, redesigns, prototyping, pixel-perfect recreation, dark mode, mobile web, stress testing, library selection, and interface audits to 12 nested specialists.
+## Engineering and skill-authoring guidelines
+
+- [Native-Capability-First Skill Design](docs/skill-design-guidelines.md) — canonical policy for auditing, creating, and optimizing skills around verified native AI capabilities while preserving DevForge-specific standards and unique functionality.
+- [Minimal & Robust Engineering](.agent/rules/minimal-robust-engineering.md) — repository-wide KISS, DRY, YAGNI, preservation, and scope invariants.
+
 ## Sources, imports, and licenses
 
 - [Sources and upstream acknowledgements](SOURCES.md) — central register of upstream Git repositories, external skills, references, and how DevForge uses them.
