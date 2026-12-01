@@ -267,23 +267,25 @@ This composite contains condensed, selectively adapted guidance attributed to th
 | [emalorenzo/three-agent-skills](https://github.com/emalorenzo/three-agent-skills/tree/f950f95ae3b13581546e6d6d8b2f88a08eb3e577) | Three.js and React Three Fiber specialist guidance | MIT |
 | [MonumentalSystems/Atlas-Agent-Teams](https://github.com/MonumentalSystems/Atlas-Agent-Teams/tree/826a409e23fde79a322d8e7680d0a23ff5cad9d5) | Selected 3D asset workflow/role concepts | MIT |
 | [omer-metin/skills-for-antigravity](https://github.com/omer-metin/skills-for-antigravity/tree/e8dcf4e8737921a10088bd5c9eb65e81f74c051f) | Modeling, topology, UV, retopology | Apache-2.0 |
-| [Andrew1326/dominations](https://github.com/Andrew1326/dominations/tree/26047587c0f247d3405c5099353c6497f8ceafa8) | Blender Python/procedural workflow concepts | Apache-2.0 |
 | [TheMystic07/OpenWalc](https://github.com/TheMystic07/OpenWalc/tree/40398699ec16c1cd66c35bc1232fe8a0448472de) | Shader engineering and optimization concepts | MIT |
 
 ### Upstream copyright notices
 
 - Jeffallan/claude-skills: Copyright (c) 2025.
-- emalorenzo/three-agent-skills: upstream skill attribution is `three-agent-skills`; see the pinned repository for its copyright notice.
+- emalorenzo/three-agent-skills: pinned package metadata identifies `emalorenzo` as author and declares MIT; the pinned README also states MIT. The copyright notice is recorded in the MIT attribution block below.
 - MonumentalSystems/Atlas-Agent-Teams: Copyright (c) 2026 Monumental Systems.
 - TheMystic07/OpenWalc: Copyright (c) 2025 OpenClaw Contributors.
-- omer-metin/skills-for-antigravity and Andrew1326/dominations: retain the copyright and NOTICE metadata from the respective pinned upstream files where present; see the Apache-2.0 source links above.
+- omer-metin/skills-for-antigravity: its README identifies the original source copyright as Vibeship (vibeforge1111); see the Apache-2.0 attribution below.
 
 ## MIT License attribution
 
-The MIT-licensed upstream materials listed above retain their upstream copyright and permission notices. The upstream notice for OpenWalc is reproduced here; the same MIT license terms apply to the other MIT-licensed source materials as identified in their respective repositories.
+The MIT-licensed upstream materials listed above retain their upstream copyright and permission notices. The following copyright notices apply to the selected 3DForge material; the shared MIT permission terms follow.
 
 MIT License
 
+Copyright (c) 2025
+Copyright (c) emalorenzo
+Copyright (c) 2026 Monumental Systems
 Copyright (c) 2025 OpenClaw Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -307,7 +309,7 @@ SOFTWARE.
 
 ## Apache License 2.0
 
-The modeling and Blender procedural source materials identified above are Apache-2.0 licensed. The complete Apache License 2.0 text is reproduced from the modeling source's upstream license file below; it applies to the adapted portions from both Apache-2.0 sources.
+The modeling material from omer-metin/skills-for-antigravity is Apache-2.0 licensed. Its README identifies the original source copyright as Vibeship (vibeforge1111). The complete Apache License 2.0 text is reproduced from the pinned modeling source's upstream license file below and applies only to that adapted modeling material.
 
                                  Apache License
                            Version 2.0, January 2004

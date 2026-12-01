@@ -1,10 +1,24 @@
 ---
 name: 3dforge-blender-python
-description: Blender workflows, bpy/bmesh scripting, procedural modeling, batch processing, and headless automation.
+description: Use when automating Blender or scripting scene, object, mesh, material, import/export, batch, or headless workflows with bpy or bmesh.
 ---
 # Blender Python
-Check Blender runtime version and context. Prefer data API for repeatable edits; use operators when context is required. Make scripts idempotent where practical, isolate generated objects in a dedicated collection, and never delete or overwrite unrelated source assets. Validate active object/mode/selection for context-sensitive operators; use bmesh for mesh operations when appropriate and recalculate/check normals. Avoid fragile UI overrides in headless runs. Pin Blender for automation and test with the target executable.
-**OBJ compatibility:** Blender 4.0+ uses `bpy.ops.wm.obj_import/obj_export`; older versions such as 3.6 use legacy `bpy.ops.import_scene.obj/export_scene.obj` when enabled. Detect version or state minimum; do not claim the 4.0 API supports Blender 3.0+.
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
 
+Confirm the Blender executable/version, interactive versus background execution, file state, and intended output before scripting. Use `bpy.data` for direct data-block work; use `bpy.ops` when operator behavior is required. Operators are context-sensitive: inspect the active object, mode, selection, and area, and use `.poll()` or a deliberate context override where applicable.
 
-Load [procedural-patterns.md](references/procedural-patterns.md) for procedural mesh and batch/headless patterns.
+Use explicit object/data references instead of depending on whichever object happens to be active. Keep generated data in a clearly named collection, make reruns predictable, and restrict cleanup to objects created or explicitly selected by the task. Avoid overwriting source files; write to a temporary destination, validate the result, then promote it.
+
+For mesh operations, choose the data API or BMesh based on the operation. When using a standalone BMesh, create it, populate it from the mesh, write the result back, and free it. In Edit Mode, use the edit-mesh BMesh access/update path instead of treating it as an independent mesh copy.
+
+For background automation, run the exact target Blender executable with explicit input/output paths, capture logs and exit status, and validate generated files. Test one representative scene before processing a batch.
+
+**OBJ compatibility:** Blender 4.0 removed the previous Python OBJ importer/exporter; use `bpy.ops.wm.obj_import` and `bpy.ops.wm.obj_export` on Blender 4.0+. Older versions such as 3.6 may expose `bpy.ops.import_scene.obj` and `bpy.ops.export_scene.obj` when the legacy add-on is enabled. Check the actual runtime and available operators before choosing an API.
+
+Official references:
+- [Blender Python API quickstart](https://docs.blender.org/api/current/info_quickstart.html)
+- [BMesh API](https://docs.blender.org/api/current/bmesh.html)
+- [Blender 4.0 Python API release notes](https://developer.blender.org/docs/release_notes/4.0/python_api/)

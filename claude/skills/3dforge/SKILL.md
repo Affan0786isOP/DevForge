@@ -1,8 +1,14 @@
 ---
 name: 3dforge
-description: Route game-engine development, real-time web 3D, 3D asset production, Blender, rigging, 3D animation, and shader engineering to focused specialists.
+description: Use when a task involves real-time 3D, game-engine development, browser-based 3D, or a 3D asset pipeline and a focused specialist must be selected.
 ---
 # 3DForge
+
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+
 
 Domain router for real-time 3D and DCC workflows. Direct invocation hands off to AutoForge once; within an active AutoForge workflow do not recurse. AgentForge is used only after actual subagent dispatch is selected and available.
 

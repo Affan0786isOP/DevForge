@@ -134,7 +134,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
             "QualityForge", "writing-skills", "diagnosing-superpowers",
             "project-intelligence", "doc-audit-sync",
             "write-swift", "imagegen-frontend", "brandkit-gen", "media-use",
-            "screenshot-driven-ui", "ask-sonner",
+            "screenshot-driven-ui", "ask-sonner", "3DForge",
             "AgentForge",
         ):
             with self.subTest(route=route):
@@ -148,6 +148,83 @@ class UniversalRoutingContractTests(unittest.TestCase):
         for removed_route in ("fleet-auditor", "resume-checkpoint"):
             with self.subTest(skill=removed_route):
                 self.assertNotIn(removed_route, self.autoforge)
+
+    def test_3dforge_entrypoints_use_activation_descriptions(self):
+        entrypoints = (
+            "3DForge/SKILL.md",
+            "3DForge/game-development/SKILL.md",
+            "3DForge/web-3d/SKILL.md",
+            "3DForge/web-3d/three-best-practices/SKILL.md",
+            "3DForge/web-3d/r3f-best-practices/SKILL.md",
+            "3DForge/3d-modeling/SKILL.md",
+            "3DForge/blender-python/SKILL.md",
+            "3DForge/rigging/SKILL.md",
+            "3DForge/3d-animation/SKILL.md",
+            "3DForge/texturing/SKILL.md",
+            "3DForge/asset-optimization/SKILL.md",
+            "3DForge/shader-programming/SKILL.md",
+        )
+        for relative in entrypoints:
+            content = (SKILLS_ROOT / relative).read_text(encoding="utf-8")
+            description = next(line for line in content.splitlines() if line.startswith("description:"))
+            with self.subTest(skill=relative):
+                self.assertTrue(description.startswith("description: Use when "))
+
+    def test_3dforge_routing_and_domain_boundaries(self):
+        router = (SKILLS_ROOT / "3DForge" / "SKILL.md").read_text(encoding="utf-8")
+        auto_route = "| Real-time 3D, game-engine development, web 3D, asset pipelines, Blender, rigging, and shader engineering |"
+        self.assertIn(auto_route, self.autoforge)
+        for route in (
+            "game-development/SKILL.md",
+            "web-3d/SKILL.md",
+            "3d-modeling/SKILL.md",
+            "blender-python/SKILL.md",
+            "rigging/SKILL.md",
+            "3d-animation/SKILL.md",
+            "texturing/SKILL.md",
+            "asset-optimization/SKILL.md",
+            "shader-programming/SKILL.md",
+        ):
+            with self.subTest(route=route):
+                self.assertIn(route, router)
+                self.assertTrue((SKILLS_ROOT / "3DForge" / route).is_file())
+        self.assertIn("Three.js / WebGL / WebGPU", router)
+        self.assertIn("React Three Fiber", router)
+        self.assertIn("General UI/UX and game menus remain UIForge", router)
+        self.assertIn("General web/mobile product motion remains AnimForge", router)
+        self.assertIn("CAD, parametric manufacturing, 3D printing", router)
+
+    def test_3dforge_application_scenarios_retain_target_specific_checks(self):
+        game = (SKILLS_ROOT / "3DForge" / "game-development" / "SKILL.md").read_text(encoding="utf-8")
+        web = (SKILLS_ROOT / "3DForge" / "web-3d" / "SKILL.md").read_text(encoding="utf-8")
+        three = (SKILLS_ROOT / "3DForge" / "web-3d" / "three-best-practices" / "SKILL.md").read_text(encoding="utf-8")
+        r3f = (SKILLS_ROOT / "3DForge" / "web-3d" / "r3f-best-practices" / "SKILL.md").read_text(encoding="utf-8")
+        blender = (SKILLS_ROOT / "3DForge" / "blender-python" / "SKILL.md").read_text(encoding="utf-8")
+        modeling = (SKILLS_ROOT / "3DForge" / "3d-modeling" / "SKILL.md").read_text(encoding="utf-8")
+        optimizing = (SKILLS_ROOT / "3DForge" / "asset-optimization" / "SKILL.md").read_text(encoding="utf-8")
+        shader = (SKILLS_ROOT / "3DForge" / "shader-programming" / "SKILL.md").read_text(encoding="utf-8")
+
+        # Scenario: a Unity ECS or Unreal multiplayer task must discover the installed engine model.
+        self.assertIn("Entities version", game)
+        self.assertIn("replication", game)
+        self.assertIn("representative player/build", game)
+
+        # Scenario: choose imperative Three.js or R3F without introducing React or loading both stacks.
+        self.assertIn("Do not load both by default", web)
+        self.assertIn("high-frequency transforms", r3f)
+        self.assertIn("resource lifecycle", three)
+
+        # Scenario: run a repeatable Blender script headlessly and export an OBJ safely.
+        self.assertIn("Blender 4.0+", blender)
+        self.assertIn("bpy.ops.wm.obj_import", blender)
+        self.assertIn("temporary destination", blender)
+        self.assertIn("background automation", blender.lower())
+
+        # Scenario: prepare an asset for a specific engine, then optimize only measured bottlenecks.
+        self.assertIn("destination export", modeling)
+        self.assertIn("Profile representative scene and target device first", optimizing)
+        self.assertIn("target backends", shader)
+        self.assertIn("not universal", optimizing)
 
     def test_skill_authoring_and_session_diagnosis_bypass_software_precontext(self):
         self.assertIn("do not run software precontext", self.autoforge)

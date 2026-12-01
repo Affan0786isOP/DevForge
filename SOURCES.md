@@ -84,6 +84,7 @@ The following skills were identified by the project owner as original work and a
 - AutoForge's inline project-precontext procedure in `.agent/skills/AutoForge/SKILL.md` (formerly maintained as a separate nested skill).
 - `.agent/skills/doc-audit-sync/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
+- `.agent/skills/3DForge/blender-python/SKILL.md` and `.agent/skills/3DForge/blender-python/references/procedural-patterns.md`
 
 ## Skills with no confirmed upstream source yet
 
@@ -150,7 +151,7 @@ The current repository tree contains 224 `SKILL.md` paths: 112 canonical `.agent
 - Web 3D source: [emalorenzo/three-agent-skills](https://github.com/emalorenzo/three-agent-skills/tree/f950f95ae3b13581546e6d6d8b2f88a08eb3e577). Three.js and R3F are separate entrypoints. This integration retains concise routing and lifecycle/performance rules rather than duplicating large compiled guides.
 - Modeling source: [omer-metin/skills-for-antigravity](https://github.com/omer-metin/skills-for-antigravity/tree/e8dcf4e8737921a10088bd5c9eb65e81f74c051f). Topology, UV, retopology, and export ideas were adapted; fixed topology rules were downgraded to review heuristics.
 - Asset pipeline source: [MonumentalSystems/Atlas-Agent-Teams](https://github.com/MonumentalSystems/Atlas-Agent-Teams/tree/826a409e23fde79a322d8e7680d0a23ff5cad9d5). Only relevant asset workflow/role boundaries were synthesized; generic overlapping skills, hard-coded Claude tool names, telemetry, and inactive MCP configuration were not imported.
-- Blender source: [Andrew1326/dominations](https://github.com/Andrew1326/dominations/tree/26047587c0f247d3405c5099353c6497f8ceafa8). bpy/bmesh and procedural workflow concepts were adapted. Blender OBJ operator compatibility is explicitly version-gated.
+- Blender Python: `.agent/skills/3DForge/blender-python/` and its procedural reference are locally authored guidance. The official [Python API quickstart](https://docs.blender.org/api/current/info_quickstart.html), [BMesh API](https://docs.blender.org/api/current/bmesh.html), and [Blender 4.0 Python API release notes](https://developer.blender.org/docs/release_notes/4.0/python_api/) are technical references only; no third-party Blender skill or runtime was imported.
 - Shader source: [TheMystic07/OpenWalc](https://github.com/TheMystic07/OpenWalc/tree/40398699ec16c1cd66c35bc1232fe8a0448472de). GLSL/HLSL/ShaderLab and optimization concepts were adapted; compiler/GPU-dependent rules are diagnostic prompts, not automatic defect tests.
 - Excluded from v1: [phuetz/code-buddy](https://github.com/phuetz/code-buddy) BlenderProc synthetic-data automation (specialized pipeline and BSL-1.1), and [clawd-maf/cad-agent](https://github.com/clawd-maf/cad-agent) / CAD-agent runtime (separate CAD service and restrictive Perimeter license). CAD/printing remains outside 3DForge scope.
 - The imported guidance is selectively adapted, not copied verbatim. The central third-party notice records identified licenses and attribution; no upstream runtime, executable, or proprietary service was vendored.
