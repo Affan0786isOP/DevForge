@@ -1,5 +1,5 @@
 ---
-name: REAForge
+name: reaforge
 description: Use when a task requires REA to inspect shipped binaries, packaged applications, firmware, or runtime/network evidence, or to maintain REA's own tools, providers, Evidence, tests, performance, or release notes.
 ---
 

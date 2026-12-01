@@ -117,7 +117,7 @@ The two supporting references `AutoForge/brainstorming/references/process-flow.m
 
 ## Audit status
 
-The current tree contains 104 `SKILL.md` paths representing 99 unique skill definitions by Git blob identity; five duplicate path groups are retained. The provenance category counts in earlier audit notes have not yet been fully reconciled to this current inventory. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
+The current repository tree contains 200 `SKILL.md` paths: 100 canonical `.agent/skills/` entries and 100 generated `claude/skills/` mirror entries. These represent 107 unique skill definitions by Git blob identity; 93 mirror entrypoints are byte-identical to their canonical definitions. The canonical 100-path inventory is listed in `IMPORT_MANIFEST.md`. This inventory does not establish complete upstream provenance.
 
 
 ## AgentForge provenance
