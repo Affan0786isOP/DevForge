@@ -212,7 +212,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
         # Scenario: choose imperative Three.js or R3F without introducing React or loading both stacks.
         self.assertIn("Do not load both by default", web)
         self.assertIn("high-frequency transforms", r3f)
-        self.assertIn("resource lifecycle", three)
+        self.assertIn("Resource lifecycle", three)
 
         # Scenario: run a repeatable Blender script headlessly and export an OBJ safely.
         self.assertIn("Blender 4.0+", blender)
