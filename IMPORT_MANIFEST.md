@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Imported `100` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `100` unique skill definitions by Git blob identity.
+- Imported `112` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `112` unique skill definitions by Git blob identity.
 - No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
 
 - `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
@@ -106,6 +106,19 @@
 - `.agent/skills/VoiceForge/sloptrim-validation/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
+
+- `.agent/skills/3DForge/SKILL.md`
+- `.agent/skills/3DForge/game-development/SKILL.md`
+- `.agent/skills/3DForge/web-3d/SKILL.md`
+- `.agent/skills/3DForge/web-3d/three-best-practices/SKILL.md`
+- `.agent/skills/3DForge/web-3d/r3f-best-practices/SKILL.md`
+- `.agent/skills/3DForge/3d-modeling/SKILL.md`
+- `.agent/skills/3DForge/blender-python/SKILL.md`
+- `.agent/skills/3DForge/rigging/SKILL.md`
+- `.agent/skills/3DForge/3d-animation/SKILL.md`
+- `.agent/skills/3DForge/texturing/SKILL.md`
+- `.agent/skills/3DForge/asset-optimization/SKILL.md`
+- `.agent/skills/3DForge/shader-programming/SKILL.md`
 
 ## Repository-wide engineering guidelines
 
