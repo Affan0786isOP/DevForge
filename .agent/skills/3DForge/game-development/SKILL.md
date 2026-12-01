@@ -12,3 +12,6 @@ Identify engine/version, target platform, render pipeline, packages, project con
 - Profile representative builds before optimization; avoid per-frame allocations/scene searches only where justified by evidence.
 - Use target-specific budgets. 60 FPS is 16.67 ms/frame, but total frame time includes CPU/GPU synchronization and variance.
 Verify in editor and representative player/build; tests alone do not validate scenes, input, physics, or replication.
+
+
+Load [performance-and-profiling.md](references/performance-and-profiling.md) for target budgets and profiling/optimization work.
