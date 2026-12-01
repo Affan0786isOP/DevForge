@@ -270,6 +270,14 @@ This composite contains condensed, selectively adapted guidance attributed to th
 | [Andrew1326/dominations](https://github.com/Andrew1326/dominations/tree/26047587c0f247d3405c5099353c6497f8ceafa8) | Blender Python/procedural workflow concepts | Apache-2.0 |
 | [TheMystic07/OpenWalc](https://github.com/TheMystic07/OpenWalc/tree/40398699ec16c1cd66c35bc1232fe8a0448472de) | Shader engineering and optimization concepts | MIT |
 
+### Upstream copyright notices
+
+- Jeffallan/claude-skills: Copyright (c) 2025.
+- emalorenzo/three-agent-skills: upstream skill attribution is `three-agent-skills`; see the pinned repository for its copyright notice.
+- MonumentalSystems/Atlas-Agent-Teams: Copyright (c) 2026 Monumental Systems.
+- TheMystic07/OpenWalc: Copyright (c) 2025 OpenClaw Contributors.
+- omer-metin/skills-for-antigravity and Andrew1326/dominations: retain the copyright and NOTICE metadata from the respective pinned upstream files where present; see the Apache-2.0 source links above.
+
 ## MIT License attribution
 
 The MIT-licensed upstream materials listed above retain their upstream copyright and permission notices. The upstream notice for OpenWalc is reproduced here; the same MIT license terms apply to the other MIT-licensed source materials as identified in their respective repositories.
