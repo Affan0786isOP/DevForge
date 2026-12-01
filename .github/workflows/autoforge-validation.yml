@@ -7,12 +7,16 @@ on:
       - "IMPORT_MANIFEST.md"
       - "README.md"
       - ".github/workflows/autoforge-validation.yml"
+      - "scripts/sync-claude-skills.py"
+      - "claude/skills/**"
   pull_request:
     paths:
       - ".agent/skills/**"
       - "IMPORT_MANIFEST.md"
       - "README.md"
       - ".github/workflows/autoforge-validation.yml"
+      - "scripts/sync-claude-skills.py"
+      - "claude/skills/**"
 
 permissions:
   contents: read
@@ -27,3 +31,7 @@ jobs:
           python-version: "3.12"
       - name: Validate universal orchestration contract and complete skill coverage
         run: python -m unittest discover -s .agent/skills/AutoForge/tests -p "test_*.py" -v
+      - name: Regenerate and verify Claude skill mirror
+        run: |
+          python scripts/sync-claude-skills.py
+          git diff --exit-code -- claude/skills
