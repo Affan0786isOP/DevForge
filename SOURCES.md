@@ -117,7 +117,7 @@ The two supporting references `AutoForge/brainstorming/references/process-flow.m
 
 ## Audit status
 
-The current repository tree contains 200 `SKILL.md` paths: 100 canonical `.agent/skills/` entries and 100 generated `claude/skills/` mirror entries. These represent 107 unique skill definitions by Git blob identity; 93 mirror entrypoints are byte-identical to their canonical definitions. The canonical 100-path inventory is listed in `IMPORT_MANIFEST.md`. This inventory does not establish complete upstream provenance.
+The current repository tree contains 200 `SKILL.md` paths: 100 canonical `.agent/skills/` entries and 100 generated `claude/skills/` mirror entries. These represent 106 unique skill definitions by Git blob identity; 94 mirror entrypoints are byte-identical to their canonical definitions. Six canonical/mirror pairs retain distinct content and are not normalized by this REAForge integration. The canonical 100-path inventory is listed in `IMPORT_MANIFEST.md`. This inventory does not establish complete upstream provenance.
 
 
 ## AgentForge provenance
