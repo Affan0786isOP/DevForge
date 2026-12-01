@@ -5,6 +5,10 @@ description: Use when a task requires REA to inspect shipped binaries, packaged 
 
 # REAForge
 
+## DevForge integration
+
+On direct invocation, route through AutoForge once. When invoked from an active AutoForge workflow, continue without re-entering AutoForge. AutoForge retains task classification, approval, lifecycle, and integration ownership.
+
 REAForge is DevForge's domain router for **REA — Reverse Engineer Anything**. It connects REA's target-investigation workflow with its focused engineering and maintenance specialists. It does not duplicate REA's tool catalog, install the REA runtime, or replace AutoForge's lifecycle and approval ownership.
 
 ## Scope
@@ -39,7 +43,7 @@ The five engineering specialists are specific to REA's own codebase and release 
 ## Routing examples
 
 **Positive**
-- “Explain how this Windows executable implements its license dialog, with evidence” → `reverse-engineer-anything`, subject to lawful-use limits and target authorization.
+- “Explain how this application parses its own file format from a supplied binary, with evidence” → `reverse-engineer-anything`, subject to lawful-use limits and target authorization.
 - “Audit whether REA's MCP tool returns complete Evidence after a partial provider result” → `rea-tool-design`.
 - “Fix the reproduced cancellation-state bug in REA's provider bridge” → `rea-bug-fix`.
 - “Measure and reduce repeated decoding in REA without changing output coverage” → `rea-analysis-optimization`.
