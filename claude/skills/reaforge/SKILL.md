@@ -1,13 +1,14 @@
 ---
-name: REAForge
+name: reaforge
 description: Use when a task requires REA to inspect shipped binaries, packaged applications, firmware, or runtime/network evidence, or to maintain REA's own tools, providers, Evidence, tests, performance, or release notes.
 ---
 
 # REAForge
 
-## DevForge integration
-
-On direct invocation, route through AutoForge once. When invoked from an active AutoForge workflow, continue without re-entering AutoForge. AutoForge retains task classification, approval, lifecycle, and integration ownership.
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
 
 REAForge is DevForge's domain router for **REA — Reverse Engineer Anything**. It connects REA's target-investigation workflow with its focused engineering and maintenance specialists. It does not duplicate REA's tool catalog, install the REA runtime, or replace AutoForge's lifecycle and approval ownership.
 

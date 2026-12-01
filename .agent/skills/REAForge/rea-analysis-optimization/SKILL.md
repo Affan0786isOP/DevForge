@@ -7,10 +7,10 @@ description: Optimize REA providers and shared analysis workflows for agent cont
 
 # REA analysis optimization
 
-## DevForge integration
-
-On direct invocation, route through AutoForge once. When invoked by REAForge or an active AutoForge workflow, continue without re-entering AutoForge. AutoForge retains lifecycle, approval, and integration ownership.
-
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
 
 Find a concrete source of unnecessary work, change it at its owner, and verify
 equivalent completed investigations. A useful outcome can also be a measured

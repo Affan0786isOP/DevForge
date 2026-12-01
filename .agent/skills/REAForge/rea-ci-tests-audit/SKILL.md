@@ -7,10 +7,10 @@ description: Audit REA CI and test suites for correctness, fixture drift, false 
 
 # REA CI and tests audit
 
-## DevForge integration
-
-On direct invocation, route through AutoForge once. When invoked by REAForge or an active AutoForge workflow, continue without re-entering AutoForge. AutoForge retains lifecycle, approval, and integration ownership.
-
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
 
 Establish which checks still catch real regressions and which costs can be
 removed without losing that protection. The outcome may be a verified fix,

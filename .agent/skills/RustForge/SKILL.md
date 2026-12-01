@@ -5,6 +5,11 @@ description: Use when working on Rust code, Rust-specific design or review, Rust
 
 # RustForge
 
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+
 RustForge adds Rust-specific decision guidance and routes to the smallest relevant upstream specialist. It is not a second software lifecycle or a generic coding tutorial.
 
 ## Entry contract

@@ -7,10 +7,10 @@ description: Prepare or rewrite REA release changelogs and GitHub release notes 
 
 # REA changelog update
 
-## DevForge integration
-
-On direct invocation, route through AutoForge once. When invoked by REAForge or an active AutoForge workflow, continue without re-entering AutoForge. AutoForge retains lifecycle, approval, and integration ownership.
-
+## DevForge Orchestration (Mandatory)
+- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
+- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
 
 Use this for release-note preparation and contributor attribution. Read
 [docs/development/releasing.md](https://github.com/morluto/rea/blob/9258370c14e8dd5ea11b4c9aa57843e65bd72dd9/docs/development/releasing.md) from the repository root for
