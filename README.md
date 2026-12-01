@@ -8,6 +8,7 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 
 ## Composite skills
 
+- [3DForge](.agent/skills/3DForge/SKILL.md) — routes game-engine development, web 3D, modeling, Blender, rigging, 3D asset animation, texturing, asset optimization, and shader work to focused specialists.
 - [QualityForge](.agent/skills/QualityForge/SKILL.md) — routes bug hunting, code review, dead-code analysis, over-engineering assessment, and security auditing to eight independently invocable specialists; security audit retains its dedicated safety workflow.
 - [REAForge](.agent/skills/REAForge/SKILL.md) — routes authorized reverse-engineering work through REA's shipped-artifact and runtime-evidence workflow, with focused specialists for REA tool design, defects, performance, CI/tests, and release notes. Includes pinned references and the MIT notice; it does not install REA or its analysis engines.
 - [RustForge](.agent/skills/RustForge/SKILL.md) — Rust-specific decision router for idioms, ownership, API/type/error design, async/concurrency, unsafe, testing/review, performance, docs, supply chain, and porting. Loads only the relevant pinned upstream reference; AutoForge retains the software lifecycle.
