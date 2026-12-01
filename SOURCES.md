@@ -117,7 +117,7 @@ The two supporting references `AutoForge/brainstorming/references/process-flow.m
 
 ## Audit status
 
-The current repository tree contains 200 `SKILL.md` paths: 100 canonical `.agent/skills/` entries and 100 generated `claude/skills/` mirror entries. These represent 106 unique skill definitions by Git blob identity; 94 mirror entrypoints are byte-identical to their canonical definitions. Six canonical/mirror pairs retain distinct content and are not normalized by this REAForge integration. The canonical 100-path inventory is listed in `IMPORT_MANIFEST.md`. This inventory does not establish complete upstream provenance.
+The current repository tree contains 224 `SKILL.md` paths: 112 canonical `.agent/skills/` entries and 112 generated `claude/skills/` mirror entries. These represent 118 unique skill definitions by Git blob identity; 106 mirror entrypoints are byte-identical to their canonical definitions. Six canonical/mirror pairs retain distinct content and are not normalized by this 3DForge integration. The canonical 112-path inventory is listed in `IMPORT_MANIFEST.md`. This inventory does not establish complete upstream provenance.
 
 
 ## AgentForge provenance
@@ -141,3 +141,16 @@ The current repository tree contains 200 `SKILL.md` paths: 100 canonical `.agent
 - Supporting references preserve the eight `reverse-engineer-anything` reference files, the `rea-analysis-optimization` Kuna case study, and the `rea-ci-tests-audit` measurement/CI guide. The upstream disclaimer is retained at `.agent/skills/REAForge/references/responsible-use.md`. Internal reference links remain local; REA documentation/source links are pinned to the same commit.
 - Host-specific `agents/openai.yaml` files, runtime source, npm packages, provider binaries, vendor executables, and the broader upstream dependency/license inventory were inspected but not imported. REA setup and tool registration are not performed by this skill.
 - The upstream MIT license and copyright notice are retained at `.agent/skills/REAForge/LICENSE`; complete license terms are also recorded in `docs/third-party-notices.md`.
+
+
+## 3DForge — selected game, web 3D, DCC, and shader guidance
+
+- DevForge's `.agent/skills/3DForge/SKILL.md` is a local composite router with 11 focused nested entrypoints. The content is selectively adapted and condensed for DevForge's native-capability-first design, progressive loading, runtime-neutral routing, and target-specific verification; it is not a byte-for-byte import of any upstream skill.
+- Game-development source: [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills/tree/111c923e6f2dd4ce293265af55662f1c36deb823), reviewed at the pinned revision supplied in the source audit. Used as foundational game-engine coverage; absolute performance targets were converted to target-dependent guidance.
+- Web 3D source: [emalorenzo/three-agent-skills](https://github.com/emalorenzo/three-agent-skills/tree/f950f95ae3b13581546e6d6d8b2f88a08eb3e577). Three.js and R3F are separate entrypoints. This integration retains concise routing and lifecycle/performance rules rather than duplicating large compiled guides.
+- Modeling source: [omer-metin/skills-for-antigravity](https://github.com/omer-metin/skills-for-antigravity/tree/e8dcf4e8737921a10088bd5c9eb65e81f74c051f). Topology, UV, retopology, and export ideas were adapted; fixed topology rules were downgraded to review heuristics.
+- Asset pipeline source: [MonumentalSystems/Atlas-Agent-Teams](https://github.com/MonumentalSystems/Atlas-Agent-Teams/tree/826a409e23fde79a322d8e7680d0a23ff5cad9d5). Only relevant asset workflow/role boundaries were synthesized; generic overlapping skills, hard-coded Claude tool names, telemetry, and inactive MCP configuration were not imported.
+- Blender source: [Andrew1326/dominations](https://github.com/Andrew1326/dominations/tree/26047587c0f247d3405c5099353c6497f8ceafa8). bpy/bmesh and procedural workflow concepts were adapted. Blender OBJ operator compatibility is explicitly version-gated.
+- Shader source: [TheMystic07/OpenWalc](https://github.com/TheMystic07/OpenWalc/tree/40398699ec16c1cd66c35bc1232fe8a0448472de). GLSL/HLSL/ShaderLab and optimization concepts were adapted; compiler/GPU-dependent rules are diagnostic prompts, not automatic defect tests.
+- Excluded from v1: [phuetz/code-buddy](https://github.com/phuetz/code-buddy) BlenderProc synthetic-data automation (specialized pipeline and BSL-1.1), and [clawd-maf/cad-agent](https://github.com/clawd-maf/cad-agent) / CAD-agent runtime (separate CAD service and restrictive Perimeter license). CAD/printing remains outside 3DForge scope.
+- The imported guidance is selectively adapted, not copied verbatim. The central third-party notice records identified licenses and attribution; no upstream runtime, executable, or proprietary service was vendored.
