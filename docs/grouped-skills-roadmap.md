@@ -3,7 +3,7 @@
 **Status:** Active roadmap — updated 2026-11-18  
 **Repository:** `Affan0786isOP/DevForge`  
 **Baseline:** `main` at `f9e964c685a441d92fbc2f34684d2fbfec0d70e2`  
-**Branch state:** `main` only; QualityForge merged as PR #15.  
+**Branch state:** `main` remains the delivery baseline; REAForge is being integrated on `feat/reaforge-composite` and is not complete until merged.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -101,6 +101,13 @@ For each proposed composite, independently:
 - Applied the DevForge native-capability-first, progressive-loading, ownership-boundary, and proportionate-verification guidelines.
 - Updated AutoForge routing, README, import manifest, source register, and third-party notices.
 - Merged as PR #30; structural and reference checks passed. Independent behavior testing and repository CI were not run.
+
+### REAForge composite — In progress on `feat/reaforge-composite`
+
+- Integrates REA — Reverse Engineer Anything — as a capability-first router for shipped-artifact and runtime-evidence investigations, plus REA's own engineering and maintenance specialists.
+- Preserves the primary investigation workflow and five focused specialists as independently invocable entrypoints, with progressive references and responsible-use constraints.
+- Pinned to `morluto/rea` commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9`; runtime code and analysis engines are not vendored.
+- Structural, routing, provenance, and link validation remain in progress. This work is not yet delivered on `main`.
 
 ## Immediate next step
 
