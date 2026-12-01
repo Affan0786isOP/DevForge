@@ -40,6 +40,13 @@ These links point to the exact upstream skill at the pinned revision. They are e
 - [setup-rust-ci](https://github.com/rewrite-rs/skills/blob/3401e9684565e101c8da6c196f66c01160f77c9a/skills/misc/setup-rust-ci/SKILL.md) — CI workflow.
 - [setup-rust-pre-commit](https://github.com/rewrite-rs/skills/blob/3401e9684565e101c8da6c196f66c01160f77c9a/skills/misc/setup-rust-pre-commit/SKILL.md) — local commit-time checks.
 
+## Routing examples
+
+- **Positive:** "Make this Rust async operation cancellation-safe" → `async-rust`; add `rust-concurrency` only if a separate synchronization concern is present.
+- **Ambiguous / broad review:** "Audit this repository for security and quality" → `QualityForge`; add a Rust specialist only for a concrete Rust-specific concern.
+- **Multi-skill:** "Port this Python parser to Rust without behavior changes" → `port-to-rust` + `port-from-python` + parity/differential testing where practical; add craft specialists only as decisions arise.
+- **Negative:** "Build a React component in a TypeScript app" → UIForge / AutoForge as appropriate; RustForge does not apply.
+
 ## Typical flows
 
 1. **New Rust repository:** inspect the repository's existing tooling and conventions; use `setup-rust-skills` only when requested or needed; consult craft skills as decisions arise; then select project-appropriate tests/docs/review.
