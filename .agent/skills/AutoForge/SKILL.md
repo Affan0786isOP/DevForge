@@ -31,6 +31,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | Codebase topology, symbol relationships, architecture reconnaissance, or project intelligence | `project-intelligence` | Keep investigation read-only unless a separate implementation request is authorized |
 | Documentation synchronization / bootstrapping | `doc-audit-sync` | Invoke only when explicitly requested or when required foundational documentation is genuinely missing or inaccessible |
 | Interaction and output defaults | AutoForge's inline ADHD-aware interaction protocol | Apply by default to every AutoForge interaction, across tasks and topics |
+| Rust-specific implementation, Rust review/testing/design/porting | `RustForge` or the explicitly named Rust specialist | Route Rust-specific decisions; AutoForge retains software lifecycle, approvals, and integration gates |
 | Swift-specific implementation | `write-swift` | Preserve its language and platform-specific engineering rules |
 | Image direction / brand identity assets | `imagegen-frontend` or `brandkit-gen` | Route to the exact asset workflow; preserve user-supplied brand constraints |
 | Media sourcing, treatment, attribution, or licensing | `media-use` | Preserve source, rights, and attribution requirements |

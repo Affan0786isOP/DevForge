@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Imported `92` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `92` unique skill definitions by Git blob identity.
+- Imported `93` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `93` unique skill definitions by Git blob identity.
 - No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
 
 - `.agent/skills/AgentForge/SKILL.md`
@@ -79,6 +79,7 @@
 - `.agent/skills/UIForge/ui-ux-pro-max/SKILL.md`
 - `.agent/skills/UIForge/visual-redesign/SKILL.md`
 - `.agent/skills/UIForge/web-design-guidelines/SKILL.md`
+- `.agent/skills/RustForge/SKILL.md`
 - `.agent/skills/VoiceForge/SKILL.md`
 - `.agent/skills/VoiceForge/blader-rewrite/SKILL.md`
 - `.agent/skills/VoiceForge/legacy-humanizer/SKILL.md`
@@ -108,6 +109,7 @@
 ## Supporting files
 
 - Imported the complete supporting reference trees for `QualityForge/prune-dependencies`, `QualityForge/prune-docs-and-comments`, and `QualityForge/prune-tests` from the pinned RusticStack source; see `SOURCES.md` and `docs/third-party-notices.md`.
+- RustForge includes a local routing entrypoint, specialist map, and BSD-3-Clause license. Its 28 upstream specialist files are pinned external links, not vendored files.
 
 ## UIForge composite
 
