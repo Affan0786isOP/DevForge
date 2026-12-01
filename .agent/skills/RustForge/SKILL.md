@@ -1,6 +1,6 @@
 ---
 name: rustforge
-description: Use for Rust-specific implementation, review, testing, design, configuration, or porting; routes to the smallest relevant specialist while preserving DevForge policy and native capabilities.
+description: Use when working on Rust code, Rust-specific design or review, Rust tests or tooling, or porting software into Rust.
 ---
 
 # RustForge
