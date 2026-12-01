@@ -95,6 +95,13 @@ For each proposed composite, independently:
 - Do not start the repository-wide dependency audit before the final phase.
 - Do not change completed composites unless a concrete dependency, correctness issue, or regression requires it.
 
+### RustForge composite — Complete
+
+- Added the RustForge composite and pinned specialist map based on `rewrite-rs/skills`.
+- Applied the DevForge native-capability-first, progressive-loading, ownership-boundary, and proportionate-verification guidelines.
+- Updated AutoForge routing, README, import manifest, source register, and third-party notices.
+- Merged as PR #30; structural and reference checks passed. Independent behavior testing and repository CI were not run.
+
 ## Immediate next step
 
 Begin the repository-wide dependency completeness audit.
