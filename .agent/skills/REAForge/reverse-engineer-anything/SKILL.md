@@ -5,12 +5,14 @@ metadata:
   version: "63"
 ---
 
+
+
+# REA
+
 ## DevForge integration
 
 On direct invocation, route through AutoForge once. When invoked by REAForge or an active AutoForge workflow, continue without re-entering AutoForge. AutoForge retains lifecycle, approval, and integration ownership.
 
-
-# REA
 
 Use REA when a claim depends on a shipped binary or package, decompilation,
 requested runtime evidence, or comparison with

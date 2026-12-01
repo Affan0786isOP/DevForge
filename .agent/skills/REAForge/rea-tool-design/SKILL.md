@@ -3,12 +3,14 @@ name: rea-tool-design
 description: Audit, investigate, design, or change REA investigation tools, CLI/MCP contracts, provider capabilities, and Evidence semantics.
 ---
 
+
+
+# REA tool design
+
 ## DevForge integration
 
 On direct invocation, route through AutoForge once. When invoked by REAForge or an active AutoForge workflow, continue without re-entering AutoForge. AutoForge retains lifecycle, approval, and integration ownership.
 
-
-# REA tool design
 
 Use the [tool-design guide](https://github.com/morluto/rea/blob/9258370c14e8dd5ea11b4c9aa57843e65bd72dd9/docs/development/tool-design.md) for tool boundaries,
 contract semantics, provider ownership, and discoverability. Inspect the current

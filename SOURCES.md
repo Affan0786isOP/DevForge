@@ -117,7 +117,7 @@ The two supporting references `AutoForge/brainstorming/references/process-flow.m
 
 ## Audit status
 
-The current tree contains 97 `SKILL.md` paths representing 92 unique skill definitions by Git blob identity; five duplicate path groups are retained. The provenance category counts in earlier audit notes have not yet been fully reconciled to this current inventory. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
+The current tree contains 104 `SKILL.md` paths representing 99 unique skill definitions by Git blob identity; five duplicate path groups are retained. The provenance category counts in earlier audit notes have not yet been fully reconciled to this current inventory. This is a search snapshot, not proof that unverified skills are original. Continue the provenance audit before claiming complete source coverage.
 
 
 ## AgentForge provenance

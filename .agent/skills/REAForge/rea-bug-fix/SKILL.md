@@ -3,12 +3,14 @@ name: rea-bug-fix
 description: Fix a reproduced REA defect at its owning boundary; use when a tool, contract, recovery, lifecycle, or result is wrong, not for new features or suite-wide CI audits.
 ---
 
+
+
+# REA bug fix
+
 ## DevForge integration
 
 On direct invocation, route through AutoForge once. When invoked by REAForge or an active AutoForge workflow, continue without re-entering AutoForge. AutoForge retains lifecycle, approval, and integration ownership.
 
-
-# REA bug fix
 
 Fix the cause once, where the fact is produced, and remove what the fix makes
 redundant. Follow the checkout's `AGENTS.md`, the

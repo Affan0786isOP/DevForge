@@ -3,12 +3,14 @@ name: rea-changelog-update
 description: Prepare or rewrite REA release changelogs and GitHub release notes from pinned Git history, with verified contributor thanks and Release Please synchronization.
 ---
 
+
+
+# REA changelog update
+
 ## DevForge integration
 
 On direct invocation, route through AutoForge once. When invoked by REAForge or an active AutoForge workflow, continue without re-entering AutoForge. AutoForge retains lifecycle, approval, and integration ownership.
 
-
-# REA changelog update
 
 Use this for release-note preparation and contributor attribution. Read
 [docs/development/releasing.md](https://github.com/morluto/rea/blob/9258370c14e8dd5ea11b4c9aa57843e65bd72dd9/docs/development/releasing.md) from the repository root for
