@@ -16,7 +16,20 @@ Use what the user provides: an existing script or narration, storyboard, edit br
 
 ## Production handoff
 
-Always create production-brief.md as a factual input/output manifest—not a creative plan. Include the approved brief/script/storyboard and exact location; source media and prepared copies; required text/assets; technical constraints and permissions/licensing; unresolved blockers; and these machine-readable headings copied from the user's requested output: Format: landscape — 1920x1080 (replace with the actual profile) and Duration: 18s (replace with the actual duration). Do not add scene/story headings or invent a storyboard.
+Always create production-brief.md as a factual input/output manifest—not a creative plan. Include the approved brief/script/storyboard and exact location; source media and prepared copies; required text/assets; technical constraints and permissions/licensing; unresolved blockers; and these machine-readable delivery fields. Replace the example values with the actual user-approved output specification; do not invent creative material:
+
+```markdown
+## Format: landscape — 1920x1080
+## Duration: 18s
+## Frame rate: 30/1
+## Frame count: 540
+## Audio mode: music=enabled; sfx=enabled; voiceover=disabled
+## Audio profile: codec=aac; sample_rate=48000; channels=2
+## Required asset: composition/assets/music/selected-track.mp3
+## Required asset: composition/assets/fonts/project-font.woff2
+```
+
+Frame rate uses a rational value such as `30/1` or `30000/1001`. Frame count is the exact expected decoded video-frame count; keep it and duration consistent with the requested frame rate. The audio-mode line must record all three flags. When all layers are disabled, set all three to `disabled` and omit Audio profile. When any layer is enabled, declare the final mixed-track codec, sample rate and channel count. Add one Required asset line for every local composition asset that must exist; include assets referenced dynamically from code as well as fonts/media. Static HTML/CSS references are also inspected automatically. Do not add scene/story headings or invent a storyboard.
 
 Do not convert this manifest into a new creative plan. Do not rewrite supplied copy. If no approved editorial direction exists, stop and ask for it.
 

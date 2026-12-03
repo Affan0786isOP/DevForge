@@ -71,8 +71,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - name: Exercise vendored FFmpeg/ffprobe integration
-        run: python -m unittest discover -s .agent/skills/DemoForge/scripts -p "test_ffmpeg_integration.py" -v
+      - name: Exercise real-media validator and vendored FFmpeg/ffprobe integration
+        run: python -m unittest discover -s .agent/skills/DemoForge/scripts -p "test_*integration.py" -v
 
   sfx-restore:
     runs-on: ubuntu-latest

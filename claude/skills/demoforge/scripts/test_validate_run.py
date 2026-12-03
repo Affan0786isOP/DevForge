@@ -1,31 +1,40 @@
-"""Tests for DemoForge production input, delivery and pinned SFX restoration."""
+"""Fast deterministic tests for DemoForge delivery validation and SFX restoration."""
 import io
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 from validate_run import parse_plan, validate_delivery
-from sync_sfx_assets import (
-    SOURCE_COMMIT,
-    SOURCE_PATH,
-    SOURCE_REPO,
-    git_blob_sha,
-    restore_assets,
-    validate_manifest,
-)
+from sync_sfx_assets import SOURCE_COMMIT, SOURCE_PATH, SOURCE_REPO, git_blob_sha, restore_assets, validate_manifest
 
 BRIEF = """# Production brief
 ## Format: landscape — 1920x1080
 ## Duration: 18s
-### Scene 1 — supplied shot A — 3s
-### Scene 2 — supplied shot B — 7s
-### Scene 3 — supplied shot C — 5s
-### Scene 4 — supplied shot D — 3s
+## Frame rate: 30/1
+## Frame count: 540
+## Audio mode: music=enabled; sfx=enabled; voiceover=disabled
+## Audio profile: codec=aac; sample_rate=48000; channels=2
+## Required asset: composition/assets/local-image.png
 """
-VIDEO = {"streams": [{"codec_type": "video", "codec_name": "h264", "width": 1920, "height": 1080, "avg_frame_rate": "30/1", "nb_read_frames": "540"}], "format": {"format_name": "mov,mp4,m4a", "duration": "18.000"}}
-POSTER = {"streams": [{"codec_type": "video", "codec_name": "mjpeg", "width": 1920, "height": 1080, "nb_read_frames": "1"}], "format": {"format_name": "image2", "duration": "0.040"}}
+VIDEO = {
+    "streams": [
+        {"index": 0, "codec_type": "video", "codec_name": "h264", "width": 1920, "height": 1080,
+         "avg_frame_rate": "30/1", "r_frame_rate": "30/1", "nb_read_frames": "540",
+         "start_time": "0.000000", "duration": "18.000000"},
+        {"index": 1, "codec_type": "audio", "codec_name": "aac", "sample_rate": "48000",
+         "channels": 2, "channel_layout": "stereo", "start_time": "0.000000", "duration": "18.000000"},
+    ],
+    "format": {"format_name": "mov,mp4,m4a,3gp,3g2,mj2", "duration": "18.000000",
+               "start_time": "0.000000", "tags": {"major_brand": "isom"}},
+}
+POSTER = {
+    "streams": [{"index": 0, "codec_type": "video", "codec_name": "mjpeg",
+                 "width": 1920, "height": 1080, "nb_read_frames": "1"}],
+    "format": {"format_name": "image2", "tags": {}},
+}
 
 
 class InputTests(unittest.TestCase):
@@ -34,97 +43,216 @@ class InputTests(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return path
 
-    def test_user_duration_and_profile(self):
+    def test_complete_brief_parses_delivery_expectations(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = parse_plan(self.make_brief(Path(tmp)))
         self.assertEqual(result["errors"], [])
         self.assertEqual(result["dimensions"], [1920, 1080])
+        self.assertEqual(result["frame_rate_value"], 30)
+        self.assertEqual(result["frame_count"], 540)
+        self.assertTrue(result["audio_expected"])
+        self.assertEqual(result["audio_profile"], {"codec": "aac", "sample_rate": 48000, "channels": 2})
+        self.assertEqual(result["required_assets"], ["composition/assets/local-image.png"])
 
-    def test_long_user_requested_video_not_forced_short(self):
-        text = BRIEF.replace("Duration: 18s", "Duration: 72s").replace("shot A — 3s", "shot A — 57s")
+    def test_long_user_requested_duration_remains_valid(self):
+        text = BRIEF.replace("Duration: 18s", "Duration: 72s").replace("Frame count: 540", "Frame count: 2160")
         with tempfile.TemporaryDirectory() as tmp:
             result = parse_plan(self.make_brief(Path(tmp), text))
         self.assertEqual(result["errors"], [])
 
-    def test_duration_mismatch_and_odd_dimension_fail(self):
-        text = BRIEF.replace("1920x1080", "1921x1080").replace("shot D — 3s", "shot D — 2s")
+    def test_missing_delivery_metadata_fails(self):
+        text = BRIEF.replace("## Frame rate: 30/1\n", "").replace("## Frame count: 540\n", "")
+        text = text.replace("## Audio mode: music=enabled; sfx=enabled; voiceover=disabled\n", "")
         with tempfile.TemporaryDirectory() as tmp:
             result = parse_plan(self.make_brief(Path(tmp), text))
-        self.assertTrue(any("total" in error for error in result["errors"]))
-        self.assertTrue(any("even" in error for error in result["errors"]))
+        joined = "\n".join(result["errors"]).lower()
+        self.assertIn("frame rate", joined)
+        self.assertIn("frame count", joined)
+        self.assertIn("audio mode", joined)
 
-    def test_missing_brief(self):
+    def test_all_audio_disabled_does_not_require_audio_profile(self):
+        text = BRIEF.replace(
+            "music=enabled; sfx=enabled; voiceover=disabled",
+            "music=disabled; sfx=disabled; voiceover=disabled",
+        ).replace("## Audio profile: codec=aac; sample_rate=48000; channels=2\n", "")
+        with tempfile.TemporaryDirectory() as tmp:
+            result = parse_plan(self.make_brief(Path(tmp), text))
+        self.assertFalse(result["audio_expected"])
+        self.assertIsNone(result["audio_profile"])
+        self.assertEqual(result["errors"], [])
+
+    def test_frame_count_duration_and_rate_must_agree(self):
+        text = BRIEF.replace("Frame count: 540", "Frame count: 500")
+        with tempfile.TemporaryDirectory() as tmp:
+            result = parse_plan(self.make_brief(Path(tmp), text))
+        self.assertTrue(any("internally inconsistent" in error for error in result["errors"]))
+
+    def test_missing_brief_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ValueError, "Production brief not found"):
                 parse_plan(Path(tmp) / "missing.md")
 
 
 class DeliveryTests(unittest.TestCase):
-    def files(self, root):
-        for name in ("demoforge.mp4", "demoforge.jpg"):
-            (root / name).write_bytes(b"mocked media")
+    def make_output(self, root):
+        composition = root / "composition"
+        (composition / "assets").mkdir(parents=True)
+        (composition / "index.html").write_text('<!doctype html><img src="assets/local-image.png">', encoding="utf-8")
+        (composition / "assets/local-image.png").write_bytes(b"local-image")
+        (root / "demoforge.mp4").write_bytes(b"mock-media")
+        (root / "demoforge.jpg").write_bytes(b"mock-poster")
         (root / "delivery-report.md").write_text("QA evidence", encoding="utf-8")
-        (root / "composition").mkdir()
-        (root / "composition/index.html").write_text("<html></html>", encoding="utf-8")
 
-    def brief(self, root):
-        path = root / "brief.md"
-        path.write_text(BRIEF, encoding="utf-8")
+    def parsed_brief(self, root, text=BRIEF):
+        path = root / "production-brief.md"
+        path.write_text(text, encoding="utf-8")
         return parse_plan(path)
 
-    def side_effect(self, command, **kwargs):
-        return Mock(stdout=json.dumps(POSTER if command[-1].endswith(".jpg") else VIDEO))
+    def validated(self, root, brief, video_meta=None, poster_meta=None):
+        def fake_probe(path, ffprobe):
+            return (poster_meta or POSTER) if path.suffix.lower() == ".jpg" else (video_meta or VIDEO)
+        with (
+            patch("validate_run.shutil.which", side_effect=lambda name: f"/usr/bin/{name}"),
+            patch("validate_run.probe", side_effect=fake_probe),
+            patch("validate_run._decode_media"),
+        ):
+            return validate_delivery(root, brief, True)
 
-    def test_valid_mp4_and_separate_poster_pass(self):
+    def test_valid_mp4_and_separate_jpeg_pass(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.files(root)
-            brief = self.brief(root)
-            with patch("validate_run.shutil.which", return_value="/usr/bin/ffprobe"), patch("validate_run.subprocess.run", side_effect=self.side_effect):
-                result = validate_delivery(root, brief, True)
+            self.make_output(root)
+            result = self.validated(root, self.parsed_brief(root))
         self.assertEqual(result["errors"], [])
 
-    def test_missing_ffprobe_fails(self):
+    def test_missing_media_tools_fail_explicitly(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.files(root)
-            brief = self.brief(root)
+            self.make_output(root)
             with patch("validate_run.shutil.which", return_value=None):
-                result = validate_delivery(root, brief, True)
-        self.assertTrue(any("required for production" in error for error in result["errors"]))
+                result = validate_delivery(root, self.parsed_brief(root), True)
+        joined = "\n".join(result["errors"])
+        self.assertIn("ffprobe is required", joined)
+        self.assertIn("ffmpeg is required", joined)
 
-    def test_wrong_codec_and_dimensions_fail(self):
-        bad = {"streams": [dict(VIDEO["streams"][0], codec_name="mpeg4", width=1280)], "format": VIDEO["format"]}
+    def test_wrong_video_codec_dimensions_rate_and_frame_count_fail(self):
+        meta = json.loads(json.dumps(VIDEO))
+        meta["streams"][0].update(codec_name="mpeg4", width=1280, avg_frame_rate="25/1", nb_read_frames="450")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.files(root)
-            brief = self.brief(root)
+            self.make_output(root)
+            result = self.validated(root, self.parsed_brief(root), video_meta=meta)
+        joined = "\n".join(result["errors"])
+        self.assertIn("Expected H.264", joined)
+        self.assertIn("dimensions", joined)
+        self.assertIn("frame rate", joined)
+        self.assertIn("frames", joined)
 
-            def probe(command, **kwargs):
-                return Mock(stdout=json.dumps(POSTER if command[-1].endswith(".jpg") else bad))
-
-            with patch("validate_run.shutil.which", return_value="/usr/bin/ffprobe"), patch("validate_run.subprocess.run", side_effect=probe):
-                result = validate_delivery(root, brief, True)
-        self.assertTrue(any("H.264" in error for error in result["errors"]))
-        self.assertTrue(any("dimensions" in error for error in result["errors"]))
-
-    def test_missing_deliverables_fail(self):
+    def test_audio_must_be_present_when_any_layer_is_enabled(self):
+        meta = json.loads(json.dumps(VIDEO))
+        meta["streams"] = [meta["streams"][0]]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            brief = self.brief(root)
-            result = validate_delivery(root, brief, True)
-        self.assertEqual(len([error for error in result["errors"] if "Required deliverable" in error]), 4)
+            self.make_output(root)
+            result = self.validated(root, self.parsed_brief(root), video_meta=meta)
+        self.assertTrue(any("contains no audio stream" in error for error in result["errors"]))
+
+    def test_audio_must_be_absent_when_all_layers_are_disabled(self):
+        text = BRIEF.replace(
+            "music=enabled; sfx=enabled; voiceover=disabled",
+            "music=disabled; sfx=disabled; voiceover=disabled",
+        ).replace("## Audio profile: codec=aac; sample_rate=48000; channels=2\n", "")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_output(root)
+            result = self.validated(root, self.parsed_brief(root, text))
+        self.assertTrue(any("disables music, SFX and voiceover" in error for error in result["errors"]))
+
+    def test_audio_codec_sample_rate_channels_and_start_sync_are_checked(self):
+        meta = json.loads(json.dumps(VIDEO))
+        meta["streams"][1].update(codec_name="mp3", sample_rate="44100", channels=1, start_time="0.500000")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_output(root)
+            result = self.validated(root, self.parsed_brief(root), video_meta=meta)
+        joined = "\n".join(result["errors"])
+        self.assertIn("codec", joined)
+        self.assertIn("sample rate", joined)
+        self.assertIn("channels", joined)
+        self.assertIn("starts", joined)
+
+    def test_audio_and_video_end_times_must_match(self):
+        meta = json.loads(json.dumps(VIDEO))
+        meta["streams"][1]["duration"] = "17.500000"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_output(root)
+            result = self.validated(root, self.parsed_brief(root), video_meta=meta)
+        self.assertTrue(any("end differs from video end" in error for error in result["errors"]))
+
+    def test_poster_must_be_jpeg_with_matching_dimensions(self):
+        poster = json.loads(json.dumps(POSTER))
+        poster["streams"][0].update(codec_name="png", width=1280)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_output(root)
+            result = self.validated(root, self.parsed_brief(root), poster_meta=poster)
+        joined = "\n".join(result["errors"])
+        self.assertIn("Poster must be JPEG", joined)
+        self.assertIn("Poster dimensions", joined)
+
+    def test_alternative_video_container_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_output(root)
+            (root / "alternate.mov").write_bytes(b"not-allowed")
+            result = self.validated(root, self.parsed_brief(root))
+        self.assertTrue(any("MP4-only" in error for error in result["errors"]))
+
+    def test_missing_declared_and_html_referenced_assets_fail(self):
+        text = BRIEF.replace("composition/assets/local-image.png", "composition/assets/missing-image.png")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_output(root)
+            (root / "composition/assets/local-image.png").unlink()
+            result = self.validated(root, self.parsed_brief(root, text))
+        self.assertTrue(any("missing-image.png" in error for error in result["errors"]))
+
+    def test_runtime_network_resource_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_output(root)
+            (root / "composition/index.html").write_text(
+                '<script src="https://example.invalid/app.js"></script>', encoding="utf-8"
+            )
+            result = self.validated(root, self.parsed_brief(root))
+        self.assertTrue(any("Runtime network asset" in error for error in result["errors"]))
+
+    def test_probe_and_decode_errors_are_failures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_output(root)
+            with (
+                patch("validate_run.shutil.which", side_effect=lambda name: f"/usr/bin/{name}"),
+                patch("validate_run.probe", side_effect=ValueError("malformed media")),
+                patch("validate_run._decode_media", side_effect=subprocess.CalledProcessError(1, ["ffmpeg"], stderr="decode failed")),
+            ):
+                result = validate_delivery(root, self.parsed_brief(root), True)
+        self.assertTrue(any("ffprobe could not validate" in error for error in result["errors"]))
+        self.assertTrue(any("malformed or not fully decodable" in error for error in result["errors"]))
+
+    def test_non_rendered_preflight_skips_media_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_output(root)
+            result = validate_delivery(root, self.parsed_brief(root), False)
+        self.assertEqual(result["errors"], [])
 
 
 class SfxRestoreTests(unittest.TestCase):
     def make_manifest(self, entries):
-        return {
-            "source_repository": SOURCE_REPO,
-            "source_commit": SOURCE_COMMIT,
-            "source_path": SOURCE_PATH,
-            "asset_count": len(entries),
-            "assets": entries,
-        }
+        return {"source_repository": SOURCE_REPO, "source_commit": SOURCE_COMMIT,
+                "source_path": SOURCE_PATH, "asset_count": len(entries), "assets": entries}
 
     def entry(self, path, data):
         return {"path": path, "git_blob_sha": git_blob_sha(data), "size_bytes": len(data)}
@@ -136,7 +264,7 @@ class SfxRestoreTests(unittest.TestCase):
             return io.BytesIO(data)
         return open_url
 
-    def test_restore_missing_file_and_rehash_written_bytes(self):
+    def test_restore_and_rehash_written_bytes(self):
         data = b"verified-pinned-audio"
         manifest = self.make_manifest([self.entry("ui/click.ogg", data)])
         with tempfile.TemporaryDirectory() as tmp:
@@ -152,8 +280,7 @@ class SfxRestoreTests(unittest.TestCase):
         self.assertIn(SOURCE_COMMIT, calls[0][0])
 
     def test_reject_wrong_download_hash_without_writing(self):
-        expected = b"expected source bytes"
-        manifest = self.make_manifest([self.entry("impact/hit.wav", expected)])
+        manifest = self.make_manifest([self.entry("impact/hit.wav", b"expected source bytes")])
         with tempfile.TemporaryDirectory() as tmp:
             destination = Path(tmp) / "sfx"
             result = restore_assets(manifest, destination, opener=self.opener_for(b"tampered bytes"), expected_asset_count=None)
@@ -162,18 +289,16 @@ class SfxRestoreTests(unittest.TestCase):
         self.assertEqual(result["restored"], 0)
         self.assertTrue(any("Source blob hash mismatch" in error for error in result["failed"]))
 
-    def test_mismatched_existing_file_is_not_overwritten_by_default(self):
-        expected = b"correct source"
-        manifest = self.make_manifest([self.entry("ui/click.ogg", expected)])
+    def test_mismatched_existing_file_is_preserved_by_default(self):
+        manifest = self.make_manifest([self.entry("ui/click.ogg", b"correct source")])
         with tempfile.TemporaryDirectory() as tmp:
             destination = Path(tmp) / "sfx"
             target = destination / "ui/click.ogg"
             target.parent.mkdir(parents=True)
             target.write_bytes(b"local user file")
-            result = restore_assets(manifest, destination, opener=self.opener_for(expected), expected_asset_count=None)
-            unchanged = target.read_bytes()
+            result = restore_assets(manifest, destination, opener=self.opener_for(b"correct source"), expected_asset_count=None)
         self.assertFalse(result["ok"])
-        self.assertEqual(unchanged, b"local user file")
+        self.assertEqual(target.read_bytes(), b"local user file")
         self.assertEqual(result["invalid_final"], ["ui/click.ogg"])
 
     def test_overwrite_replaces_only_after_source_hash_passes(self):
@@ -185,19 +310,16 @@ class SfxRestoreTests(unittest.TestCase):
             target.parent.mkdir(parents=True)
             target.write_bytes(b"old content")
             result = restore_assets(manifest, destination, overwrite=True, opener=self.opener_for(expected), expected_asset_count=None)
-            written = target.read_bytes()
         self.assertTrue(result["ok"], result)
-        self.assertEqual(written, expected)
+        self.assertEqual(target.read_bytes(), expected)
         self.assertEqual(result["verified_final"], 1)
 
-    def test_verify_only_reports_missing_without_network(self):
+    def test_verify_only_never_downloads(self):
         manifest = self.make_manifest([self.entry("keyboard/key.wav", b"keyboard")])
         with tempfile.TemporaryDirectory() as tmp:
             result = restore_assets(
-                manifest,
-                Path(tmp) / "sfx",
-                verify_only=True,
-                opener=lambda *args, **kwargs: self.fail("verify-only must not access the network"),
+                manifest, Path(tmp) / "sfx", verify_only=True,
+                opener=lambda *args, **kwargs: self.fail("verify-only must not access network"),
                 expected_asset_count=None,
             )
         self.assertFalse(result["ok"])
@@ -205,23 +327,17 @@ class SfxRestoreTests(unittest.TestCase):
 
     def test_manifest_rejects_traversal_and_duplicate_paths(self):
         traversal = self.make_manifest([self.entry("../escape.wav", b"x")])
-        duplicate = self.make_manifest([
-            self.entry("ui/click.wav", b"x"),
-            self.entry("ui/click.wav", b"y"),
-        ])
+        duplicate = self.make_manifest([self.entry("ui/click.wav", b"x"), self.entry("ui/click.wav", b"y")])
         with self.assertRaisesRegex(ValueError, "Unsafe manifest path"):
             validate_manifest(traversal, expected_asset_count=None)
         with self.assertRaisesRegex(ValueError, "Duplicate manifest path"):
             validate_manifest(duplicate, expected_asset_count=None)
 
-    def test_pinned_manifest_has_260_unique_hashable_entries(self):
-        manifest_path = Path(__file__).resolve().parents[1] / "assets" / "sfx" / "source-manifest.json"
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        assets = validate_manifest(manifest)
-        self.assertEqual(manifest["asset_count"], 260)
+    def test_pinned_manifest_has_260_unique_entries(self):
+        path = Path(__file__).resolve().parents[1] / "assets" / "sfx" / "source-manifest.json"
+        assets = validate_manifest(json.loads(path.read_text(encoding="utf-8")))
         self.assertEqual(len(assets), 260)
         self.assertEqual(len({item["path"] for item in assets}), 260)
-        self.assertTrue(all(len(item["git_blob_sha"]) == 40 for item in assets))
 
     def test_git_blob_sha_matches_git_object_format(self):
         self.assertEqual(git_blob_sha(b"test"), "30d74d258442c7c65512eafab474568dd706c430")

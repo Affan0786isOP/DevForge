@@ -60,7 +60,23 @@ python <skill-dir>/scripts/validate_run.py --plan <output-dir>/production-brief.
 python -m unittest discover -s <skill-dir>/scripts -p 'test_validate_run.py'
 ```
 
-The validator checks the supplied production brief's target, required non-empty deliverables, and MP4/poster metadata. FFprobe is mandatory for production delivery; missing FFprobe is a failure, not a skipped pass. Do not fabricate a plan just to satisfy the validator.
+The validator requires the brief's dimensions, duration, frame rate, exact frame count, audio mode and—when any audio is enabled—final audio codec/sample-rate/channel profile. It checks exactly one H.264 video stream in an MP4 container, requested dimensions/frame rate/frame count/duration, stream/container timing, audio presence or absence and A/V stream start/end alignment, a separately decodable JPEG poster with matching dimensions, required/local asset references, and the absence of alternative root-level video deliverables. It fully decodes the exported MP4 and poster. Both FFprobe and FFmpeg are mandatory for production delivery; missing tools are failures, not skipped passes. List dynamic/runtime assets as `## Required asset: <path-relative-to-output-dir>` in the factual production brief.
+
+The MP4 contains a final mixed audio stream, so metadata validation can verify whether audio is present or absent and validate its codec/profile/timing. It cannot infer which individual source layers (music, SFX or voiceover) were mixed into that one stream; verify those flags in the composition/project and the final listening pass. Do not fabricate a plan just to satisfy the validator.
+
+Fast deterministic checks:
+
+```bash
+python -m unittest discover -s <skill-dir>/scripts -p 'test_validate_run.py' -v
+```
+
+Real encoded-media validator tests generate disposable H.264/AAC MP4 and JPEG files, then run the validator against actual FFprobe and FFmpeg binaries:
+
+```bash
+python -m unittest discover -s <skill-dir>/scripts -p 'test_*integration.py' -v
+```
+
+Those fixtures exercise real media parsing/decoding, but do not replace a HyperFrames-rendered production fixture and visual review.
 
 ## Final exported-video QA
 
