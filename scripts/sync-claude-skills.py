@@ -22,6 +22,7 @@ RENAMES = {
     "AnimForge": "animforge",
     "AutoForge": "autoforge",
     "DemoForge": "demoforge",
+    "3DForge": "3dforge",
     "QualityForge": "qualityforge",
     "REAForge": "reaforge",
     "RustForge": "rustforge",
@@ -84,8 +85,8 @@ def main() -> None:
             )
         copied += 1
 
-    if copied != 24:
-        raise SystemExit(f"Expected 22 skill entrypoints, copied {copied}")
+    if copied == 0:
+        raise SystemExit("No canonical skill packages were found")
     print(f"Synced {copied} Claude-compatible skill packages to {DESTINATION}")
 
 

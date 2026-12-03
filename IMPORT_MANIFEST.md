@@ -224,18 +224,28 @@
 - Upstream orchestration sources consulted (not vendored): `vmitsaras/Agent-Skills`, `SkillMedev/skills`, `aws-solutions/konductor`, `Chrike/coding-agent-skills`, `provencher/codex-skills`, and `Moeblack/subagent-orchestration-skill`. Runtime-specific registries and commands were intentionally excluded.
 - Domain-specific orchestration remains under existing owners. The old standalone paths were removed after the nested canonical paths were created.
 
+## 3DForge composite
+
+- Added `.agent/skills/3DForge/SKILL.md` as the 3D/game-development router with 11 independently invocable focused specialists: game development, web 3D, Three.js, React Three Fiber, 3D modeling, Blender Python, rigging, 3D animation, texturing, asset optimization, and shader programming.
+- Preserved progressive loading and target-specific engineering constraints. The router excludes CAD/3D printing and BlenderProc synthetic-data automation; these remain separate capabilities rather than implicit 3DForge routes.
+- Blender Python guidance and its procedural-pattern reference are locally authored and use official Blender API documentation as technical references. No Blender runtime or third-party Blender skill was imported.
+- Updated AutoForge routing and universal-routing regression scenarios for Unity/Unreal, Three.js/R3F, Blender background OBJ workflows, modeling, asset optimization, shaders, and the CAD exclusion.
+- Canonical and Claude-compatible trees contain the same 12 3DForge `SKILL.md` entrypoints. All 22 Markdown files in the 3DForge subtree were verified byte-identical between `.agent/skills/3DForge/` and `claude/skills/3dforge/`.
+- CI for the final 3DForge head passed AutoForge universal-routing validation, skill-graph validation, RankForge and VoiceForge validation, and GitGuardian. Engine/browser runtime execution and a live subagent pressure test were not performed; automated scenarios are structural routing checks, not substitutes for runtime QA.
+- Provenance is recorded in `SOURCES.md`; identified upstream licenses and copyright notices are recorded in `docs/third-party-notices.md`.
+
 ## Repository-wide dependency restoration and link resolution
 
 - Restored missing references, scripts, templates, and assets across 20 skills (`ask-sonner`, `brandkit-gen`, `imagegen-frontend`, `project-intelligence`, `write-swift`, `using-superpowers`, `diagnosing-superpowers`, `gravitas`, `writing-skills`, `media-use`, `AutoForge/visual-companion`, `AgentForge lifecycle review templates`, `AgentForge/subagent-driven-development`, `QualityForge/bug-hunt`, `QualityForge/security-audit`, `DemoForge/references/hyperframes/hyperframes`, `fleet-auditor`, `token-coach`, `resume-checkpoint`, and `token-optimizer`).
 - Repaired broken relative documentation links in `DemoForge/references/step-3-compose.md` (`story-and-visual-qa.md`) and `VoiceForge/legacy-humanizer/README.md` (`../SKILL.md`).
 - Repaired cross-module HyperFrames path references in `hyperframes-audio`, `hyperframes-cli`, and `hyperframes-keyframes` to target `../hyperframes-core/references/creator-editing-recipes.md`.
-- Re-audited all 95 `SKILL.md` files in the current tree and confirmed 0 broken markdown links across the repository.
+- At the time of this recovery pass, 95 `SKILL.md` entrypoints were present; the recorded zero-broken-link result is a historical snapshot, not a current-tree count. The current canonical tree contains 112 entrypoints; use current CI/link validation for present-state verification.
 
 
 ## Universal AutoForge orchestration
 
 - Every directly invoked DevForge skill hands off to AutoForge once for universal intake and routing. A skill invoked by an active AutoForge workflow continues without re-entry.
-- AutoForge routes work to the owning domain workflow (including UIForge, AnimForge, DemoForge, RankForge, VoiceForge, QualityForge, and focused standalone specialists) rather than replacing their technical procedures.
+- AutoForge routes work to the owning domain workflow (including 3DForge, UIForge, AnimForge, DemoForge, RankForge, VoiceForge, QualityForge, RustForge, REAForge, and focused standalone specialists) rather than replacing their technical procedures.
 - The full project precontext and software-development lifecycle run only for software-project work. Skill authoring, past-session diagnosis, pure content/media/video tasks, and read-only domain audits use their dedicated workflows.
 - AgentForge is invoked only after AutoForge decides that one or more subagents will actually be dispatched. AutoForge retains the delegation decision; AgentForge owns coordination after dispatch is selected.
 - The four upstream/source snapshots under VoiceForge remain source material and are not modified with DevForge routing instructions.
