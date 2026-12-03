@@ -171,6 +171,7 @@
 - `references/earshot/earshot/SKILL.md` and `references/earshot/real-sound/SKILL.md` are optional nested audio modules. They are loaded only for `--real-sfx` / `--real-soundtrack`; Openverse discovery and licence checks are routed through DemoForge's adapter.
 - Earshot runtime is installed separately at pinned release `v0.4.1`; it is not a DevForge or default DemoForge dependency. Vendored code and its MIT licence remain under `references/earshot/`.
 - Default DemoForge remains usable without Earshot. The CI workflows validate both this independence and the opt-in Earshot path on the integration branch and main.
+- Added the locally authored `references/production-craft-standard.md` as the shared production/reliability contract; its Claude mirror is byte-identical. This is one supporting reference, not a new skill entrypoint, so the 113-entrypoint manifest count is unchanged.
 
 
 ## DemoForge and HyperFrames supporting-file migration
@@ -178,7 +179,10 @@
 - Migrated all 270 files from the eight HyperFrames skill directories into `.agent/skills/DemoForge/references/hyperframes/<skill-name>/`, preserving their internal relative paths.
 - Migrated DemoForge's workflow references, music tracks, cue metadata, analysis metadata, and scripts from `.claude/skills/brag/` into `.agent/skills/DemoForge/`.
 - Restored every Markdown/reference, script, example, palette, frame preset, font, and music/cue file found in the source HyperFrames trees.
-- The DemoForge sound-effect audio library remains intentionally outside this reference migration: 260 `.ogg`/`.wav` files under `assets/sfx/` have not been copied. The SFX analysis metadata is present.
+- The pinned SFX source manifest inventories 260 Kenney CC0 recordings from `latent-spaces/brag` commit `06379432a9243c951dfcc051153be18d2d261044`; nine casino clips are tracked in the repository and the remaining 251 are restored into isolated run/CI workspaces on demand.
+- Added `scripts/sync_sfx_assets.py`, which restores missing source files and verifies every asset against its pinned Git blob SHA-1 and byte count; the CI restore job independently re-hashes all 260 files.
+- Added locally authored `scripts/run_hyperframes_render_tests.py` and `scripts/test_validator_integration.py`; strengthened the existing `scripts/validate_run.py` and `scripts/test_validate_run.py`. These five scripts have byte-identical Claude mirrors.
+- The HyperFrames integration fixture renders four modes (normal, no-music, no-SFX, and both disabled) at a user-selected frame-aligned duration. CI publishes the MP4, separate JPEG poster, editable fixture project, snapshots, contact sheets, and factual QA reports as an expiring artifact; generated media binaries are not committed.
 - The HyperFrames skill documents are references owned by DemoForge, not standalone skill entrypoints. DemoForge's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
 
 
