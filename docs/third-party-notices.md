@@ -488,3 +488,30 @@ The modeling material from omer-metin/skills-for-antigravity is Apache-2.0 licen
 
    END OF TERMS AND CONDITIONS
 
+
+
+## DemoForge — FFmpeg Skill — MIT
+
+DemoForge vendors the local media-tool runtime and reference documentation from [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), pinned to commit `e710a9a822c13cba25374fc2529f2322eeab501b` (2026-12-01). The upstream `SKILL.md`, `scripts/`, `references/`, and complete MIT license are retained under `.agent/skills/DemoForge/references/ffmpeg/upstream/`. The integration is an optional source-media preparation and read-only final-MP4 QA module; HyperFrames remains DemoForge's sole composition, audio-mix, and final-render system. Upstream source files are retained verbatim; DemoForge-specific routing and boundaries are documented in `.agent/skills/DemoForge/references/ffmpeg/SKILL.md`.
+
+MIT License
+
+Copyright (c) 2026 kajisho5
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

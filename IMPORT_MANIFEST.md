@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Imported `112` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `112` unique skill definitions by Git blob identity.
+- Imported `113` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `113` unique skill definitions by Git blob identity.
 - No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
 
 - `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
@@ -28,6 +28,7 @@
 - `.agent/skills/brandkit-gen/SKILL.md`
 - `.agent/skills/DemoForge/references/earshot/earshot/SKILL.md`
 - `.agent/skills/DemoForge/references/earshot/real-sound/SKILL.md`
+- `.agent/skills/DemoForge/references/ffmpeg/SKILL.md`
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes-animation/SKILL.md`
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes-audio/SKILL.md`
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes-cli/SKILL.md`
@@ -249,3 +250,11 @@
 - The full project precontext and software-development lifecycle run only for software-project work. Skill authoring, past-session diagnosis, pure content/media/video tasks, and read-only domain audits use their dedicated workflows.
 - AgentForge is invoked only after AutoForge decides that one or more subagents will actually be dispatched. AutoForge retains the delegation decision; AgentForge owns coordination after dispatch is selected.
 - The four upstream/source snapshots under VoiceForge remain source material and are not modified with DevForge routing instructions.
+
+
+## DemoForge FFmpeg media module
+
+- `.agent/skills/DemoForge/references/ffmpeg/SKILL.md` is the local DevForge wrapper and independently invocable optional specialist. It contains the mandatory AutoForge handoff contract.
+- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is intentionally excluded from the 113-entrypoint inventory and universal routing checks.
+- The upstream `scripts/`, `references/`, `SKILL.md`, and MIT `LICENSE` remain unchanged at the pinned source commit. The Claude-compatible mirror retains the same FFmpeg module files.
+- The CI smoke test exercises the vendored `probe.py`, `look.py`, and `loudness.py` tools against generated disposable media with FFmpeg/ffprobe installed.

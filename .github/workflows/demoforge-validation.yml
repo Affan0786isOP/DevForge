@@ -7,6 +7,9 @@ on:
       - ".agent/skills/DemoForge/references/step-2-plan.md"
       - ".agent/skills/DemoForge/references/step-4-deliver.md"
       - ".agent/skills/DemoForge/SKILL.md"
+      - ".agent/skills/DemoForge/references/ffmpeg/**"
+      - "claude/skills/demoforge/references/ffmpeg/**"
+      - "claude/skills/demoforge/scripts/test_ffmpeg_integration.py"
       - ".github/workflows/demoforge-validation.yml"
   pull_request:
     paths:
@@ -14,6 +17,9 @@ on:
       - ".agent/skills/DemoForge/references/step-2-plan.md"
       - ".agent/skills/DemoForge/references/step-4-deliver.md"
       - ".agent/skills/DemoForge/SKILL.md"
+      - ".agent/skills/DemoForge/references/ffmpeg/**"
+      - "claude/skills/demoforge/references/ffmpeg/**"
+      - "claude/skills/demoforge/scripts/test_ffmpeg_integration.py"
       - ".github/workflows/demoforge-validation.yml"
 
 jobs:
@@ -30,3 +36,18 @@ jobs:
       - name: Check validator syntax
         working-directory: .agent/skills/DemoForge/scripts
         run: python -m py_compile validate_run.py test_validate_run.py
+
+
+  ffmpeg-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg and a deterministic text-rendering font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Exercise vendored FFmpeg/ffprobe integration
+        run: python -m unittest discover -s .agent/skills/DemoForge/scripts -p "test_ffmpeg_integration.py" -v
