@@ -1,10 +1,12 @@
 from pathlib import Path
+import hashlib
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[4]
 SKILLS_ROOT = ROOT / ".agent" / "skills"
 AUTOFORGE_PATH = SKILLS_ROOT / "AutoForge" / "SKILL.md"
+FFMPEG_UPSTREAM_SKILL_PATH = SKILLS_ROOT / "DemoForge" / "references" / "ffmpeg" / "upstream" / "SKILL.md"
 
 MIXED_ENDING_REPAIRS = (
     ".agent/skills/ask-sonner/SKILL.md",
@@ -26,7 +28,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertGreater(len(entrypoints), 0, "No skill entrypoints were found.")
 
         for path in entrypoints:
-            if path == AUTOFORGE_PATH:
+            if path in (AUTOFORGE_PATH, FFMPEG_UPSTREAM_SKILL_PATH):
                 continue
             with self.subTest(skill=path.relative_to(SKILLS_ROOT)):
                 content = path.read_text(encoding="utf-8")
@@ -240,10 +242,18 @@ class UniversalRoutingContractTests(unittest.TestCase):
     def test_upstream_source_snapshots_do_not_receive_devforge_routing(self):
         snapshots = list(SKILLS_ROOT.rglob("*UPSTREAM-SKILL.md"))
         snapshots += list(SKILLS_ROOT.rglob("*SOURCE-SKILL.md"))
+        snapshots.append(FFMPEG_UPSTREAM_SKILL_PATH)
         for path in snapshots:
             with self.subTest(snapshot=path.relative_to(SKILLS_ROOT)):
                 content = path.read_text(encoding="utf-8")
                 self.assertNotIn("## DevForge Orchestration (Mandatory)", content)
+
+    def test_vendored_ffmpeg_upstream_skill_is_preserved_verbatim(self):
+        content = FFMPEG_UPSTREAM_SKILL_PATH.read_bytes()
+        git_blob = hashlib.sha1(
+            f"blob {len(content)}\0".encode("ascii") + content
+        ).hexdigest()
+        self.assertEqual(git_blob, "f95299b2a786d5c220866e187cefabf1bd101dee")
 
     def test_mixed_line_endings_are_removed_from_affected_skills(self):
         for relative in MIXED_ENDING_REPAIRS:

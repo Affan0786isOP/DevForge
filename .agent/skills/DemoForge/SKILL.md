@@ -31,6 +31,7 @@ Use progressive disclosure; do not preload the skill tree.
 - Read the narrowest relevant reference section. Do not recursively load a module's references or duplicate documentation into handoffs.
 - Keep the plan/brief as the source of truth. For reproducible composition, use the same captured evidence, local media assets, plan and composition source; avoid runtime network fetches, wall-clock-dependent behavior and unseeded randomness. Seed any intentional randomness and record the seed in the brief. A consistent edit is expected from identical inputs; byte-identical MP4 output is not guaranteed across browser, OS or encoder versions. Pass forward concise product facts, approved storyboard, design constraints, chosen assets and unresolved decisions; do not restate established context.
 - Preserve user approval, licensing, safety and QA gates. Token savings never justify skipping verification.
+- Keep the FFmpeg toolkit dormant by default. Load [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md) only for concrete preparation of supplied media or independent technical QA of the exported MP4; never preload its upstream scripts or references.
 
 ## Output directory
 
@@ -87,6 +88,8 @@ Read [references/step-3-compose.md](references/step-3-compose.md). Load HyperFra
 
 DemoForge owns product angle, source evidence, storyboard, tone, format, audio selection and delivery expectations. HyperFrames owns composition structure, exact animation timing, runtime, linting and render mechanics.
 
+When supplied source video/audio needs a specific preparation step before composition, load [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md) and keep its outputs under the run directory. Do not use it for scene composition, music/SFX mixing, or the final render.
+
 Write `<output-dir>/composition-brief.md`, then implement in `<output-dir>/composition/`.
 
 Gate: `npx hyperframes check --snapshots` passes with zero errors. Inspect overview PNGs and relevant finding crops; command success alone is not visual approval. Fix findings and rerun.
@@ -94,6 +97,8 @@ Gate: `npx hyperframes check --snapshots` passes with zero errors. Inspect overv
 ## Step 4 — Validate, render and deliver
 
 Read [references/step-4-deliver.md](references/step-4-deliver.md).
+
+For optional independent media measurements and frame sampling, follow [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md). The final MP4 is read-only to FFmpeg; HyperFrames remains the sole renderer.
 
 1. Complete the pre-render check and inspect its snapshots.
 2. Run preview; obtain user approval before rendering.

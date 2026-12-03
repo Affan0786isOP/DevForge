@@ -71,6 +71,24 @@ After the final MP4 is rendered, inspect the **exported file**, not just the liv
 
 Only after the exported MP4 passes this review should you choose and bake its poster frame.
 
+## Optional FFmpeg media preparation and technical QA
+
+The vendored FFmpeg toolkit is optional. Load `references/ffmpeg/SKILL.md` before using it. It may prepare explicitly supplied source assets and independently inspect the final export; it does not replace HyperFrames or the standard DemoForge validator.
+
+For final-export checks, create `<output-dir>/qa/` and use the vendored scripts:
+
+```bash
+python <skill-dir>/references/ffmpeg/upstream/scripts/probe.py <output-dir>/demoforge.mp4 --json
+python <skill-dir>/references/ffmpeg/upstream/scripts/look.py <output-dir>/demoforge.mp4 --tiles 4x3 --width 1280 -o <output-dir>/qa/final-contact.png
+python <skill-dir>/references/ffmpeg/upstream/scripts/loudness.py <output-dir>/demoforge.mp4 --measure-only --json
+```
+
+Inspect the generated image(s), compare measured duration/dimensions/frame rate/codec with the approved plan, and review loudness/true-peak results when audio is present. Run the upstream `check.py` only when a named delivery platform has a documented matching profile. Measurements are supporting evidence, not proof of visual quality or intelligibility.
+
+If a final-export defect is found, fix it in the HyperFrames composition or audio mix, rerender, and repeat QA. Never edit, normalize, mux, crop, caption, overlay, or re-encode `demoforge.mp4` with FFmpeg. The final export is read-only to this module. Do not use raw `ffmpeg`/`ffprobe` commands; use the upstream scripts and their documented contracts.
+
+For supplied input clips/audio, upstream preparation tools may be used only when needed for a concrete user-directed operation. Save prepared copies under `<output-dir>/media/` and preserve every original. Prefer HyperFrames for work that belongs in the final composition. Do not run both paths for the same operation.
+
 ## Real SFX publication audit (only `--real-sfx` without `--real-soundtrack`)
 
 Hyperframes places the chosen real recordings, but the licence and credit gate
