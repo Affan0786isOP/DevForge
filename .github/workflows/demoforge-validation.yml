@@ -66,6 +66,8 @@ jobs:
       - name: Check validator syntax
         working-directory: .agent/skills/DemoForge/scripts
         run: python -m py_compile validate_run.py test_validate_run.py run_hyperframes_render_tests.py
+      - name: Check canonical and Claude render-runner parity
+        run: cmp .agent/skills/DemoForge/scripts/run_hyperframes_render_tests.py claude/skills/demoforge/scripts/run_hyperframes_render_tests.py
 
 
   ffmpeg-smoke:
