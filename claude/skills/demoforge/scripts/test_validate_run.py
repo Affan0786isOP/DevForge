@@ -297,8 +297,9 @@ class SfxRestoreTests(unittest.TestCase):
             target.parent.mkdir(parents=True)
             target.write_bytes(b"local user file")
             result = restore_assets(manifest, destination, opener=self.opener_for(b"correct source"), expected_asset_count=None)
+            unchanged = target.read_bytes()
         self.assertFalse(result["ok"])
-        self.assertEqual(target.read_bytes(), b"local user file")
+        self.assertEqual(unchanged, b"local user file")
         self.assertEqual(result["invalid_final"], ["ui/click.ogg"])
 
     def test_overwrite_replaces_only_after_source_hash_passes(self):
@@ -310,8 +311,9 @@ class SfxRestoreTests(unittest.TestCase):
             target.parent.mkdir(parents=True)
             target.write_bytes(b"old content")
             result = restore_assets(manifest, destination, overwrite=True, opener=self.opener_for(expected), expected_asset_count=None)
+            written = target.read_bytes()
         self.assertTrue(result["ok"], result)
-        self.assertEqual(target.read_bytes(), expected)
+        self.assertEqual(written, expected)
         self.assertEqual(result["verified_final"], 1)
 
     def test_verify_only_never_downloads(self):
