@@ -1,3 +1,8 @@
+---
+name: demoforge
+description: Produce polished, editor-grade videos from project material using autonomous creative direction, bespoke editing, HyperFrames, and existing media skills. Use for "/demoforge", launch-video requests, or showing off a project.
+---
+
 # DemoForge
 
 A small-project autonomous creative editor and post-production engine. Users should not need to learn editing software—or arrive with an editor's vocabulary—to get a distinctive, finished video.
