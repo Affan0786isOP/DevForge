@@ -143,11 +143,11 @@ class SfxRestoreTests(unittest.TestCase):
             destination = Path(tmp) / "sfx"
             calls = []
             result = restore_assets(manifest, destination, opener=self.opener_for(data, calls), expected_asset_count=None)
-            written = destination / "ui/click.ogg"
+            written_sha = git_blob_sha((destination / "ui/click.ogg").read_bytes())
         self.assertTrue(result["ok"], result)
         self.assertEqual(result["restored"], 1)
         self.assertEqual(result["verified_final"], 1)
-        self.assertEqual(git_blob_sha(written.read_bytes()), manifest["assets"][0]["git_blob_sha"])
+        self.assertEqual(written_sha, manifest["assets"][0]["git_blob_sha"])
         self.assertEqual(len(calls), 1)
         self.assertIn(SOURCE_COMMIT, calls[0][0])
 
