@@ -45,7 +45,7 @@ HTML = """<!doctype html>
 #scene-three .eyebrow{color:#c6d8ae}#scene-three .headline{max-width:960px}#scene-three .subline{color:#d2d9de}
 .signal-mark{position:absolute;width:150px;height:150px;right:102px;top:112px;opacity:.88}
 .rule{display:block;width:150px;height:5px;margin-top:38px;border-radius:5px;background:#b7c9a3;transform-origin:left center}
-#progress{position:absolute;z-index:10;left:0;bottom:0;width:100%;height:4px;background:#b7c9a3;transform:scaleX(0);transform-origin:left center}
+#progress{position:absolute;z-index:10;left:0;bottom:0;width:100%;height:4px;background:#b7c9a3;transform-origin:left center}
 </style></head>
 <body>
 <div id="root" data-composition-id="demoforge-fixture" data-start="0" data-width="1280" data-height="720" data-duration="__DURATION__">
