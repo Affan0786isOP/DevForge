@@ -1,6 +1,14 @@
 name: DemoForge validator tests
 
 on:
+  workflow_dispatch:
+    inputs:
+      duration_seconds:
+        description: User-selected HyperFrames fixture duration in seconds
+        required: true
+        default: "24"
+        type: string
+
   push:
     paths:
       - ".agent/skills/DemoForge/scripts/**"
@@ -74,6 +82,38 @@ jobs:
       - name: Exercise real-media validator and vendored FFmpeg/ffprobe integration
         run: python -m unittest discover -s .agent/skills/DemoForge/scripts -p "test_*integration.py" -v
 
+  hyperframes-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+      - name: Install FFmpeg, fonts and image inspection dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --disable-pip-version-check Pillow
+      - name: Render all audio modes through HyperFrames
+        env:
+          REQUESTED_DURATION: ${{ github.event.inputs.duration_seconds || vars.DEMOFORGE_RENDER_TEST_DURATION_SECONDS || '24' }}
+        run: |
+          python .agent/skills/DemoForge/scripts/run_hyperframes_render_tests.py \
+            --suite \
+            --duration "$REQUESTED_DURATION" \
+            --output-dir "$RUNNER_TEMP/demoforge-hyperframes"
+      - name: Publish HyperFrames videos, posters, contact sheets and QA reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demoforge-hyperframes-renders-${{ github.run_id }}
+          path: ${{ runner.temp }}/demoforge-hyperframes/
+          if-no-files-found: warn
+          retention-days: 14
   sfx-restore:
     runs-on: ubuntu-latest
     steps:
