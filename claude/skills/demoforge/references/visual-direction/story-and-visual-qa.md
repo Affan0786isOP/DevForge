@@ -72,10 +72,12 @@ If a scene feels like a slideshow, first improve the relationship between elemen
 
 
 ## Editor-grade continuity and anti-template pass
-- [ ] The edit follows supplied creative direction; DemoForge did not generate a script, storyboard or copy.
+- [ ] The edit has a clear creative thesis and purposeful story progression; DemoForge authored missing creative direction instead of treating its absence as a blocker.
 - [ ] The video has a specific visual language rather than a generic AI preset or repeated card/fade pattern.
 - [ ] Transitions connect adjacent scenes through motion, shape, action, space, or sound rather than acting as decorative interruptions.
 - [ ] There is purposeful variation in shot scale, composition, pace, and stillness.
-- [ ] At least one execution choice is distinctive and grounded in source material—not a random effect or invented claim.
+- [ ] Visual language, scene composition, pacing and transition choreography are specific to the source—not interchangeable template choices.
+- [ ] A memorable visual moment or signature device was considered; any restraint is an intentional editorial choice.
+- [ ] Creative invention remains truthful: no fake features, UI states, metrics, users, testimonials or outcomes.
 - [ ] Every transition was inspected in the exported file at its boundary and settles cleanly.
 - [ ] No poster frame was baked into frame zero; the final video was not needlessly re-encoded after QA.

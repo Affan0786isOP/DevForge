@@ -66,9 +66,17 @@ Read these in priority order:
 
 7. **Assets** — list filenames/metadata first; inspect only candidate logos, screenshots, images or icons selected for the user's supplied edit.
 
-## Production-only evidence
+## Creative discovery
 
-Collect only the product/source facts and actual media needed to execute the supplied edit. Do not answer creative-planning questions, write a hook, select a narrative angle, storyboard scenes, draft captions, or invent a user flow. If the user supplied only a project/URL and no creative direction, ask what video material or editing intent they want rather than planning it for them.
+Inspection is not only fact extraction. Look for the material that can make this particular video memorable.
+
+- Find the strongest real product moments, source footage, interactions, visual details, gestures, shapes, data relationships and changes over time. Do not limit the edit to the landing page or the first few assets.
+- Identify the viewer's likely question, the most compelling reveal, the emotional/functional payoff and the strongest evidence that supports it.
+- Look for visual motifs and relationships that can become a story device: a cursor path, repeated geometry, a progress state, a shape, a color, a physical object, a camera direction, a sound or a transformation.
+- Separate verified source facts from proposed visual interpretation. Record what must remain exact and what may be creatively reimagined.
+- Infer an appropriate tone, rhythm and visual ambition from the project, audience, brief and source material. Do not make the user choose from a style questionnaire.
+- When the user has not supplied a storyboard or edit plan, treat that as creative room—not as a blocker. DemoForge creates the treatment in Step 2.
+- Do not invent product behavior, claims, metrics, people, testimonials or outcomes to make a shot more exciting. Use clearly illustrative metaphors when genuine evidence is unavailable.
 
 ## Color extraction
 
