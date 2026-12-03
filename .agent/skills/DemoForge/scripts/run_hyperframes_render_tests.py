@@ -34,7 +34,7 @@ HTML = """<!doctype html>
 #root{position:relative;width:100%;height:100%;overflow:hidden}.clip{position:absolute;inset:0;overflow:hidden}.scene{display:grid;place-items:center}
 .scene-inner{position:relative;width:100%;height:100%;padding:76px 96px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .eyebrow{margin:0 0 28px;font-size:18px;line-height:1.2;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#a8c4bd}
-.headline{max-width:1000px;margin:0;font-size:82px;line-height:.99;letter-spacing:-.045em;font-weight:750}
+.headline{max-width:1000px;margin:0;font-size:82px;line-height:.99;letter-spacing:-.045em;font-weight:750}.headline>span{display:block}
 .subline{max-width:760px;margin:28px 0 0;color:#c7d2ce;font-size:28px;line-height:1.42;font-weight:400}
 .scene-number{position:absolute;right:96px;bottom:76px;font-size:15px;letter-spacing:.16em;color:#b9c5c1}
 #scene-one{z-index:1;background:radial-gradient(ellipse at 82% 18%,rgba(83,135,124,.34),transparent 38%),linear-gradient(128deg,#101820,#1b2c31)}
@@ -51,7 +51,7 @@ HTML = """<!doctype html>
 <div id="root" data-composition-id="demoforge-fixture" data-start="0" data-width="1280" data-height="720" data-duration="__DURATION__">
 <section id="scene-one" class="clip scene" data-start="0" data-duration="__SCENE_ONE_END__" data-track-index="1">
 <div class="scene-inner"><p id="scene-one-eyebrow" class="eyebrow">DemoForge / Production fixture</p>
-<h1 id="scene-one-title" class="headline">A clear signal.<br>One frame at a time.</h1>
+<h1 id="scene-one-title" class="headline"><span>A clear signal.</span><span>One frame at a time.</span></h1>
 <p id="scene-one-subline" class="subline">A deterministic composition built to test real project checks, snapshots and delivery.</p><span class="scene-number">01 / 03</span></div></section>
 <section id="scene-two" class="clip scene" data-start="__TWO_START__" data-duration="__TWO_DURATION__" data-track-index="2">
 <div id="scene-two-panel" class="scene-inner"><p id="scene-two-eyebrow" class="eyebrow">Transition 01 / Directional wipe</p>
