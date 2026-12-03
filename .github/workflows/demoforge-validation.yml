@@ -4,6 +4,17 @@ on:
   push:
     paths:
       - ".agent/skills/DemoForge/scripts/**"
+      - ".agent/skills/DemoForge/assets/sfx/**"
+      - ".agent/skills/DemoForge/references/production-craft-standard.md"
+      - ".agent/skills/DemoForge/references/step-3-compose.md"
+      - ".agent/skills/DemoForge/references/visual-direction/story-and-visual-qa.md"
+      - "claude/skills/demoforge/assets/sfx/**"
+      - "claude/skills/demoforge/scripts/**"
+      - "claude/skills/demoforge/references/production-craft-standard.md"
+      - "claude/skills/demoforge/references/step-3-compose.md"
+      - "claude/skills/demoforge/references/step-4-deliver.md"
+      - "claude/skills/demoforge/references/visual-direction/story-and-visual-qa.md"
+      - "claude/skills/demoforge/SKILL.md"
       - ".agent/skills/DemoForge/references/step-2-plan.md"
       - ".agent/skills/DemoForge/references/step-4-deliver.md"
       - ".agent/skills/DemoForge/SKILL.md"
@@ -14,6 +25,17 @@ on:
   pull_request:
     paths:
       - ".agent/skills/DemoForge/scripts/**"
+      - ".agent/skills/DemoForge/assets/sfx/**"
+      - ".agent/skills/DemoForge/references/production-craft-standard.md"
+      - ".agent/skills/DemoForge/references/step-3-compose.md"
+      - ".agent/skills/DemoForge/references/visual-direction/story-and-visual-qa.md"
+      - "claude/skills/demoforge/assets/sfx/**"
+      - "claude/skills/demoforge/scripts/**"
+      - "claude/skills/demoforge/references/production-craft-standard.md"
+      - "claude/skills/demoforge/references/step-3-compose.md"
+      - "claude/skills/demoforge/references/step-4-deliver.md"
+      - "claude/skills/demoforge/references/visual-direction/story-and-visual-qa.md"
+      - "claude/skills/demoforge/SKILL.md"
       - ".agent/skills/DemoForge/references/step-2-plan.md"
       - ".agent/skills/DemoForge/references/step-4-deliver.md"
       - ".agent/skills/DemoForge/SKILL.md"
@@ -51,3 +73,20 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-dejavu-core
       - name: Exercise vendored FFmpeg/ffprobe integration
         run: python -m unittest discover -s .agent/skills/DemoForge/scripts -p "test_ffmpeg_integration.py" -v
+
+  sfx-restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Restore all 260 pinned SFX assets into an isolated directory
+        run: |
+          python .agent/skills/DemoForge/scripts/sync_sfx_assets.py \
+            --destination "$RUNNER_TEMP/demoforge-sfx"
+      - name: Re-hash all restored assets from disk
+        run: |
+          python .agent/skills/DemoForge/scripts/sync_sfx_assets.py \
+            --destination "$RUNNER_TEMP/demoforge-sfx" \
+            --verify-only

@@ -71,6 +71,12 @@ After the final MP4 is rendered, inspect the **exported file**, not just the liv
 - When audio is present, listen to the final rendered mix. Check voice intelligibility, music/SFX balance, clipping/distortion, unintended silence, and audio/video sync. Use measurements as supporting evidence, not as a substitute for listening.
 - If playback/listening is unavailable, state that explicitly; do not claim the audio was heard or fully QA'd.
 - Fix defects in the composition/mix, rerender, and repeat the affected checks. Do not patch only the extracted QA frames.
+
+- Verify typography at the final output size: project font/fallback loaded, supplied copy preserved, no clipping/overlap/truncation, platform-safe margins, readable contrast and adequate settled reading time.
+- Review continuity across the full sequence: screen direction, spatial anchors, source identity, shot scale and pace. Inspect the boundary and settled frame of every transition.
+- Confirm motion works from cold start and arbitrary frame seeks; no history-dependent, wall-clock, blank, stale, or flickering states remain.
+- Confirm audio flags were honored exactly. When audio is enabled, listen to the complete export for intelligibility, music/SFX balance, clipping, unwanted silence and sync; state explicitly when listening was unavailable.
+- Confirm all used media/fonts are local and verified and that source files were not modified.
 - Record a concise QA result in the delivery notes: inspected timestamps/frames, audio check status, defects fixed, and any limitation.
 
 Only after the exported MP4 passes this review should you choose a separate poster frame. Do not bake the poster into frame zero or re-encode the video solely for thumbnail control.

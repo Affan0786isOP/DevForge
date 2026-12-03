@@ -1,12 +1,16 @@
 # Audio reference
 
-All SFX are CC0 (Kenney.nl, public domain). Music and SFX should be used by default unless the user passes `--no-music`, `--no-sfx`, the required assets are missing, or the plan explicitly chooses silence as the strongest creative move.
+All bundled SFX are CC0 (Kenney.nl, public domain). Music and SFX may be used by default unless the user passes `--no-music`, `--no-sfx`, required assets are missing, or the supplied edit explicitly calls for silence.
 
-Bias toward a smooth, professional result: one tasteful music bed plus a small number of well-timed SFX usually feels better than silence.
+`--no-music` and `--no-sfx` are hard opt-outs across planning, asset selection, composition, restoration and rendering. Never add a replacement layer, audio-reactive treatment derived from a disabled music bed, or a fallback sound for a disabled category. A disabled layer must be absent from the final MP4.
+
+Voiceover is opt-in only. Use a supplied voiceover or exact user-approved narration text; do not invent or rewrite narration. When voice is enabled, keep it intelligible, duck music only as needed, and listen to the final mix.
+
+Bias toward a smooth, professional result: one tasteful music bed plus a small number of well-timed SFX usually feels better than silence. Keep effects subordinate to the edit and synchronize them with the visual events they reinforce.
 
 ## Real-audio modes (opt-in)
 
-Normal `/brag` runs keep the existing bundled CC0 SFX library, bundled music,
+Normal `/DemoForge` runs keep the existing bundled CC0 SFX library, bundled music,
 and Hyperframes-native audio placement. Do not install Earshot or make network
 requests for a normal run.
 
@@ -61,7 +65,7 @@ or the film will contain duplicate audio. Mux the verified
 
 Earshot is optional and runs locally on CPU. See
 `references/earshot/README.md` for its pinned install and prerequisites.
-The normal Brag workflow must not install the large PyTorch/Transformers
+The normal DemoForge workflow must not install the large PyTorch/Transformers
 dependency set. Do not install or invoke Earshot's optional `llm` extra:
 it can upload audio to Google for critique. Any such upload requires separate,
 explicit user consent for that specific audio and must never happen by default.
@@ -89,7 +93,7 @@ Suggested plan notation:
 Audio-reactive treatment: subtle; use music RMS/bass to make the hero glow and product card presence breathe. No waveform/equalizer visuals.
 ```
 
-Hyperframes implementation note: follow the audio-reactive guidance owned by the `hyperframes-creative` skill (let that skill locate its own files), to extract per-frame audio data and sample it synchronously inside the composition timeline. The extraction helper ships with that skill — `/brag` does not provide it, so don't hardcode a path to it.
+Hyperframes implementation note: follow the audio-reactive guidance owned by the `hyperframes-creative` skill (let that skill locate its own files), to extract per-frame audio data and sample it synchronously inside the composition timeline. The extraction helper ships with that skill — `/DemoForge` does not provide it, so don't hardcode a path to it.
 
 ---
 

@@ -38,6 +38,23 @@ Use this after the existing HyperFrames automated check and snapshot review. It 
 - [ ] Transitions preserve spatial or narrative continuity where appropriate.
 - [ ] Text gets its planned settled reading time; beat sync never outruns comprehension.
 
+### Typography and text
+
+- [ ] Correct project fonts/weights load from local, available assets; fallback is deliberate and licensed.
+- [ ] User-supplied copy remains verbatim; no invented claims, labels, metrics, or CTA text appears.
+- [ ] Hierarchy, line breaks, line height, tracking and alignment remain consistent across scenes.
+- [ ] Text stays inside platform/output safe areas with no clipping, overlap, truncation or collision.
+- [ ] Contrast and small-size legibility pass at the final resolution.
+- [ ] Every required line receives enough settled screen time to be read.
+
+### Audio and mix
+
+- [ ] `--no-music` and `--no-sfx` are hard opt-outs; no disabled or substitute layer is present.
+- [ ] Voiceover appears only when explicitly requested and uses supplied/approved text.
+- [ ] Enabled music supports rather than competes with voice/product sounds; ducking is deliberate.
+- [ ] SFX are sparse, purposeful, licensed and synchronized to their visual events.
+- [ ] The complete final mix has been listened to for intelligibility, balance, clipping, silence and sync—or unavailable listening is disclosed.
+
 ### Story and rhythm
 - [ ] The opening earns attention with a product-specific hook.
 - [ ] Visuals add evidence or meaning rather than simply restating narration.

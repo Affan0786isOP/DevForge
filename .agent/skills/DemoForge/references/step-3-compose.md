@@ -32,6 +32,18 @@ Implementation principles:
 - Use local assets, explicit fallbacks and source-preserving media preparation.
 - Use existing AnimForge/UIForge/3DForge skills only when the technique benefits; no new skill creation.
 
+## Production craft gates
+
+Apply [production-craft-standard.md](production-craft-standard.md) during implementation, not only during final review:
+
+- **Transitions and continuity:** choose transitions from the actual adjacent shots; preserve screen direction, spatial anchors, project identity and pacing. Do not default to crossfade/card templates.
+- **Motion:** make animation absolute-time/frame driven, deterministic and seek-safe. Preserve establish/action/settle and test transition boundaries and midpoints at arbitrary seeks.
+- **Typography:** use project fonts when available, otherwise a licensed local fallback. Preserve approved copy verbatim; maintain hierarchy, contrast, safe margins, clean wrapping and enough settled reading time.
+- **Visual specificity:** use genuine source evidence and project-specific visual language. Do not invent product states, metrics, features, claims, scripts or narrative beats.
+- **Audio:** treat `--no-music` and `--no-sfx` as hard opt-outs. Voiceover remains opt-in and uses supplied or explicitly approved text. Balance enabled music/effects/voice, sync SFX to their visual events, and review the final mix.
+- **Reliability:** preserve originals, use verified local assets/fonts, and avoid runtime network dependencies. HyperFrames remains the composition and final renderer.
+
+
 ## Audio asset preparation
 
 Read [audio.md](audio.md). Copy the planned music into `<output-dir>/composition/assets/music/` before building the composition.
@@ -172,6 +184,11 @@ Before moving to delivery, verify:
 - [ ] `<output-dir>/composition-brief.md` exists.
 - [ ] The brief clearly identifies the exact product moments to show.
 - [ ] The composition uses the current Hyperframes workflow, not a hardcoded `/DemoForge` template.
+- [ ] Every transition is motivated and seek-safe; screen direction, spatial anchors and pacing stay coherent.
+- [ ] All typography uses stable local fonts, exact approved copy, readable hierarchy, safe margins and settled reading time.
+- [ ] Genuine product evidence is not fabricated or confused with illustration.
+- [ ] `--no-music` and `--no-sfx` remove their layers completely; voiceover is never enabled without explicit user intent.
+- [ ] Original media remains untouched and every used local asset is verified.
 - [ ] Music is used only when requested or consistent with the supplied brief; disabled audio stays disabled.
 - [ ] Audio-reactive treatment is used only when it serves the supplied edit; otherwise document that it was unnecessary.
 - [ ] Beat alignment is used only when it improves the supplied edit and preserves readability.
