@@ -1,25 +1,21 @@
 ---
 name: demoforge
-description: Turn a project website or app into a short, polished, shareable launch video using Hyperframes. Use for "/demoforge", launch-video requests, or showing off a project.
+description: Produce polished, editor-grade videos from supplied creative material using HyperFrames and existing media skills. Use for "/demoforge", launch-video requests, or showing off a project.
 ---
 
 # DemoForge
 
-You built it. Now let's brag about it.
+A small-project video production and post-production engine. Users should not need to learn editing software to get a polished result.
 
 ## Dispatch and invocation
 
-Parse all flags before inspecting the project. If `--voice` is present, enable narration for this run only; narration is otherwise off.
+DemoForge makes the actual video. It does not write scripts, narration, story concepts, creative plans, storyboards, or promotional copy. Start from the user's existing script, storyboard, edit brief, reference video, source footage, or explicit edit instructions. If essential creative intent is missing, ask rather than invent it.
 
-**Production path:** Always use the full DemoForge workflow below. There is no model-dependent dispatch or alternate Slim path. Parse every supported option and preserve all user direction; never silently drop a requested flag.
+Parse all flags before processing. Preserve constraints. Options control production only: format, duration, no-music, no-sfx, supplied title, supplied narration/voiceover, real-sfx, and real-soundtrack. Style direction may guide visual treatment but cannot authorize scriptwriting or planning. Do not generate share-copy.
 
-Options: `--tone` (preset/freeform; inferred), `--format` (landscape default, vertical, square), `--duration <seconds>` (auto 15–25s unless explicitly set), `--no-music`, `--no-sfx`, `--title`, `--voice`, `--real-sfx`, `--real-soundtrack`. Parse the complete invocation before inspection; explicit duration overrides the default range and storyboard scene durations must sum to it.
+DemoForge owns media ingestion, preparation, editing implementation, composition, transitions, sound placement, rendering, technical/visual/audio QA and delivery. The user's approved creative material remains the editorial source of truth.
 
-- Voice uses Kokoro through HyperFrames; do not add provider-selection logic. Write concise narration that complements (not reads back) on-screen copy and follows scene pacing.
-- Audio flags are opt-in. `--real-sfx` replaces bundled SFX with item-verified real recordings; music remains on its normal path. `--real-soundtrack` implies `--real-sfx` and routes enabled soundtrack layers through Earshot. Respect `--no-sfx` and `--no-music`. Never silently substitute unverified/synthesized audio for requested real audio.
-- Tones: `default`, `polished`, `yc-parody`, `chaotic`, `deadpan`, `cinematic`, `app-store`, or freeform. Map freeform direction to a pacing preset while preserving the exact intent in the plan.
-
-DemoForge is the only top-level launch-video entrypoint. It owns intake, product understanding, creative direction, storyboard, audio-mode selection and delivery. Nested HyperFrames/Earshot modules are implementation references, not separate workflows.
+Read references/production-craft-standard.md before production decisions. Use existing specialist skills and references when needed; do not create a new skill.
 
 ## Token-efficient loading
 
@@ -29,7 +25,7 @@ Use progressive disclosure; do not preload the skill tree.
 - Load only the selected tone, music cue JSON, frame preset, template or example. Never read whole asset directories.
 - Run scripts and CLI commands directly; inspect their source only when debugging, auditing or modifying them.
 - Read the narrowest relevant reference section. Do not recursively load a module's references or duplicate documentation into handoffs.
-- Keep the plan/brief as the source of truth. For reproducible composition, use the same captured evidence, local media assets, plan and composition source; avoid runtime network fetches, wall-clock-dependent behavior and unseeded randomness. Seed any intentional randomness and record the seed in the brief. A consistent edit is expected from identical inputs; byte-identical MP4 output is not guaranteed across browser, OS or encoder versions. Pass forward concise product facts, approved storyboard, design constraints, chosen assets and unresolved decisions; do not restate established context.
+- Keep the supplied editorial brief and factual production manifest as source of truth. For reproducible composition, use the same captured evidence, local media assets, and composition source; avoid runtime network fetches, wall-clock-dependent behavior and unseeded randomness. Seed any intentional randomness and record the seed in the brief. A consistent edit is expected from identical inputs; byte-identical MP4 output is not guaranteed across browser, OS or encoder versions. Pass forward concise product facts, user-supplied storyboard, design constraints, chosen assets and unresolved decisions; do not restate established context.
 - Preserve user approval, licensing, safety and QA gates. Token savings never justify skipping verification.
 - Keep the FFmpeg toolkit dormant by default. Load [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md) only for concrete preparation of supplied media or independent technical QA of the exported MP4; never preload its upstream scripts or references.
 
@@ -52,23 +48,25 @@ Choose the route from what the user actually supplied. Do not treat a URL as per
 
 This is a capture-and-inspection task, not a website modification task. Do not edit the supplied website or start a code/build feedback loop. For a repository app, run only the existing install/start commands needed to serve it locally; do not run production builds unless required by its documented local workflow. HyperFrames `capture` creates the editable video-project input; Playwright screenshots and browser video recordings provide independently inspectable evidence of the real running product. They serve related but different purposes. Store all evidence inside `<output-dir>/evidence/` and keep the evidence index with the final deliverables.
 
-Extract only what is needed to answer the nine planning-rubric questions. Gate: all nine are answerable.
+Do not extract material for a creative plan. Gather only production facts, assets, technical constraints, and source evidence needed to execute the approved direction
 
-## Step 2 — Plan
+## Step 2 — Prepare inputs
 
-Read [references/step-2-plan.md](references/step-2-plan.md). Write `<output-dir>/demoforge-plan.md`: product, creative angle, hook, 2–3 specific highlights, outro, scene-by-scene text/timing/transitions and audio cues. Keep implementation details out; HyperFrames owns them.
+Read [references/step-2-plan.md](references/step-2-plan.md). This is production-input/preflight, not creative planning. Use the supplied script, storyboard, edit brief or reference as source of truth; do not author a new plan
 
 When music is selected, include compact cue guidance. Read only the selected track's cue preset under `assets/music/cues/`; if absent, let composition-time detection handle it. Cue metadata is optional; story and readability take priority.
 
 For `--real-sfx`, read `references/earshot/OPENVERSE.md` and `references/earshot/earshot/SKILL.md`; verify licences on original item pages and the exact used trim. For `--real-soundtrack`, also read `references/earshot/real-sound/SKILL.md` and only the references/scripts it routes to. These heavier modules are optional and must not be pulled into normal DemoForge runs; their runtimes are not default dependencies.
 
-Gate: the plan exists and scene durations total the target duration (15–25 seconds by default). Run the bundled validator before composition:
+When supplied source video/audio needs a specific preparation step before composition, load [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md) and keep its outputs under the run directory. Do not use it for scene composition, music/SFX mixing, or the final render.
+
+Gate: source intent, required assets, output specs and constraints are clear. Do not impose a 15–25 second default on supplied material. Validate the existing production brief or supplied timeline where possible
 
 ```bash
-python <skill-dir>/scripts/validate_run.py --plan <output-dir>/demoforge-plan.md
+python <skill-dir>/scripts/validate_run.py --plan <output-dir>/production-brief.md
 ```
 
-The validator checks storyboard arithmetic and the supported aspect-ratio/export-dimension contract. If the user explicitly requested a duration outside 15–25 seconds, pass `--allow-custom-duration`.
+The validator checks factual output specs and media metadata; the production brief is not a storyboard.
 
 
 ### Optional visual-direction references
@@ -81,14 +79,12 @@ Read [references/step-3-compose.md](references/step-3-compose.md). Load HyperFra
 - **Always:** `hyperframes-core/SKILL.md` (composition contract).
 - **Motion authored:** `hyperframes-animation` and/or `hyperframes-keyframes`.
 - **Visual-system or typography decisions:** `hyperframes-creative`.
-- **Audio placed/mixed:** `hyperframes-audio` and [references/audio.md](references/audio.md).
+- **Audio placed/mixed:** `hyperframes-audio` and [references/audio.md](references/audio.md). If a selected bundled SFX file is missing, use the pinned `scripts/sync_sfx_assets.py` utility to restore and hash-verify it; if offline, use available assets and disclose the limitation.
 - **CLI command being used:** `hyperframes-cli`; consult only relevant command guidance.
 - **Reusable block/effect search:** `hyperframes-registry` before hand-building it.
 - Generic `hyperframes/SKILL.md` is capability lookup only; never invoke its intent interview or generic workflow.
 
-DemoForge owns product angle, source evidence, storyboard, tone, format, audio selection and delivery expectations. HyperFrames owns composition structure, exact animation timing, runtime, linting and render mechanics.
-
-When supplied source video/audio needs a specific preparation step before composition, load [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md) and keep its outputs under the run directory. Do not use it for scene composition, music/SFX mixing, or the final render.
+DemoForge implements the user's approved creative intent. It may choose technically necessary edit details—timing, trims, motion, transitions, compositing and sound placement—but must not invent the angle, script, storyboard, narrative order or claims. HyperFrames owns composition structure, exact animation timing, runtime, linting and render mechanics
 
 Write `<output-dir>/composition-brief.md`, then implement in `<output-dir>/composition/`.
 
@@ -101,34 +97,27 @@ Read [references/step-4-deliver.md](references/step-4-deliver.md).
 For optional independent media measurements and frame sampling, follow [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md). The final MP4 is read-only to FFmpeg; HyperFrames remains the sole renderer.
 
 1. Complete the pre-render check and inspect its snapshots.
-2. Run preview; obtain user approval before rendering.
+2. Run preview and inspect it. Render automatically once the production gates pass; ask only for unresolved creative intent or destructive operations.
 3. Render `<output-dir>/demoforge.mp4`. DemoForge's supported delivery container is MP4 (H.264-compatible); `--format` selects aspect ratio, not a container. Do not promise or produce alternate container formats as part of this workflow.
 4. Inspect representative frames from the **exported MP4**, not only the source composition: hook, key product moments, transitions and ending. Check for clipping, overlap, illegible type, missing/black media, flicker and timing defects.
 5. Listen to the final audio mix when audio is present. Check intelligibility, balance, clipping, unwanted silence and sync. Do not claim listening if playback was unavailable; report that limitation.
-6. Pick a settled, shareable poster frame, save `demoforge.jpg`, and bake it as frame 0 without changing remaining video timing/audio.
-7. Write `share-copy.txt`.
+6. Pick a settled poster frame and save `demoforge.jpg` as a separate image; never bake it into frame zero.
+7. Write `delivery-report.md` with actual checks, inspected timestamps, issues fixed and unavailable QA
 
 For `--real-sfx`, every used external effect needs item-page licence evidence and an exact-trim realness check. For `--real-soundtrack`, complete the licence audit, credits, final mux and Earshot final-film QA. Never deliver with an unconfirmed/blocked used asset.
 
 After finalizing the MP4, run the standard-library delivery validator:
 
 ```bash
-python <skill-dir>/scripts/validate_run.py --plan <output-dir>/demoforge-plan.md --output-dir <output-dir> --require-rendered
+python <skill-dir>/scripts/validate_run.py --plan <output-dir>/production-brief.md --output-dir <output-dir> --require-rendered
 python -m unittest discover -s <skill-dir>/scripts -p 'test_validate_run.py'
 ```
 
-Delivery gate: MP4, poster and share copy exist and are non-empty; ffprobe verifies a video stream when installed; poster matches the video and is baked as frame 0; visual and audio review is complete or unavailable checks are explicitly disclosed; all applicable licensing gates pass. The validator supplements—not replaces—visual/audio review.
+Delivery gate: MP4, poster and delivery report exist and are non-empty; FFprobe verifies a decodable MP4/H.264 stream, dimensions, duration and poster dimensions; FFprobe is mandatory for production delivery; poster matches the video and remains a separate thumbnail; visual and audio review is complete or unavailable checks are explicitly disclosed; all applicable licensing gates pass. The validator supplements—not replaces—visual/audio review.
 
-## Creative laws
+## Production craft
 
-- **Short:** 15–25 seconds by default; exceed only with a reason or user direction.
-- **Readable:** motion and cuts create pace, not flashing text. Hold short labels about 0.8s settled and sentences about 0.3s per word; fast-in, then hold.
-- **Specific:** show this exact product. At least one scene contains real UI, copy or a key product visual.
-- **No generic SaaS filler:** use actual product claims and language; never invent capabilities.
-- **Hook first:** the first 2 seconds earn the next 20.
-- **Earn the humour:** use the project's own absurdity/personality; don't force jokes.
-
-A useful shape is hook → reveal → 2–3 highlights → punchline/outro. Adapt it to the product; it is not a fixed template.
+Follow references/production-craft-standard.md. Use intentional visual language, surprising but grounded execution, motivated transitions, readable motion, continuity and frame-accurate reliability. Do not force a fixed structure or short-form duration when supplied material does not call for it.
 
 Full tone definitions: [references/tones.md](references/tones.md). Read only when the selected tone needs more detail.
 

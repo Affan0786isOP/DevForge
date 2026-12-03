@@ -64,64 +64,11 @@ Read these in priority order:
 
    Identify the 2–3 beats of *using* the product: **entry → key action → result.**
 
-7. **Assets** — list filenames/metadata first; inspect only candidate logos, screenshots, images or icons selected for the storyboard.
+7. **Assets** — list filenames/metadata first; inspect only candidate logos, screenshots, images or icons selected for the user's supplied edit.
 
-## The 9-question rubric
+## Production-only evidence
 
-After reading, answer all nine. Write these down before moving to Step 2.
-
-```
-1. What is the app?
-   One sentence. What does it actually do (or claim to do)?
-
-2. What is the funniest or most impressive claim?
-   The one line from the site that earns a reaction.
-
-3. What is the visual hook?
-   The strongest CSS visual: a color palette moment, a UI element, a diagram, a card.
-
-4. What should be shown from the actual UI?
-   Which section of the site has the most video-worthy content?
-   (Hero? Feature section? Testimonial? The UI mockup?)
-
-5. What is the shortest satisfying video?
-   Would 15 seconds work? 20? What's the minimum to land the joke/claim?
-
-6. What tone fits best?
-   If the user specified a preset, use it.
-   If the user gave freeform direction, preserve it and map it to the nearest preset.
-   If the user did not specify, infer both:
-   - Tone preset: one of the known presets
-   - Creative direction: a short custom phrase for this project
-   Examples:
-   - Absurd product → preset: yc-parody; direction: fake startup launch
-   - Earnest product → preset: polished; direction: quiet premium product film
-   - Chaotic product → preset: chaotic; direction: overproduced social ad
-
-7. What should the audio feel like?
-   Decide the audio role and music direction before picking exact SFX files.
-   Bias toward a polished audio layer: include music and tasteful SFX unless
-   the user disabled them, assets are missing, or silence is clearly the
-   strongest creative choice.
-   Examples:
-   - Warm corporate bed; SFX chosen later to match real UI motion
-   - Low music bed with final fade; one dry logo hit if the composition supports it
-   - Dense chaotic music; Hyperframes may align text/card reveals to beats
-   - Cinematic bed with a low swell, restrained motion-matched accents, and subtle audio-reactive glow/presence if it supports the visual style
-
-8. What should the share caption say?
-   Draft one sentence. This becomes share-copy.txt.
-
-9. What's the user flow worth showing?
-   The 2–3 beats a real user goes through: entry → key action → result.
-   Not the landing page's section list — the working app.
-   Examples:
-   - Upload long video → see it processing with progress → see 3 vertical clips ready
-   - Type a message → assistant types back → user clicks "mark resolved"
-   - Swipe right on Thunder's profile → match animation → chat opens
-   If the project is a landing-page-only static site with no app, write
-   "none — landing-page only" and rely on the strongest visual (Q3) instead.
-```
+Collect only the product/source facts and actual media needed to execute the supplied edit. Do not answer creative-planning questions, write a hook, select a narrative angle, storyboard scenes, draft captions, or invent a user flow. If the user supplied only a project/URL and no creative direction, ask what video material or editing intent they want rather than planning it for them.
 
 ## Color extraction
 
@@ -168,7 +115,7 @@ Don't read:
 
 ## Rule: nothing secret leaves this step
 
-Everything read in this step can end up on screen in a video the user posts publicly. Never carry secrets, API keys, tokens, internal hostnames or URLs, real customer or user names, email addresses, or any personal data into `demoforge-plan.md`, `composition-brief.md`, the composition, the rendered video, or share copy. If the product's real UI contains such data, substitute plausible fictional stand-ins and say so in the plan.
+Everything read in this step can end up on screen in a video the user posts publicly. Never carry secrets, API keys, tokens, internal hostnames or URLs, real customer or user names, email addresses, or any personal data into `production-brief.md`, `composition-brief.md`, the composition, or rendered video. If the product's real UI contains such data, substitute plausible fictional stand-ins and note that in the delivery report.
 
 
 

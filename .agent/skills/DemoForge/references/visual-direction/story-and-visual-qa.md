@@ -52,3 +52,13 @@ Use this after the existing HyperFrames automated check and snapshot review. It 
 - [ ] Final audio and sync are reviewed when available; disclose unavailable listening.
 
 If a scene feels like a slideshow, first improve the relationship between elements: show an action, transformation, spatial connection, or purposeful camera move. Do not simply add more transitions or random motion.
+
+
+## Editor-grade continuity and anti-template pass
+- [ ] The edit follows supplied creative direction; DemoForge did not generate a script, storyboard or copy.
+- [ ] The video has a specific visual language rather than a generic AI preset or repeated card/fade pattern.
+- [ ] Transitions connect adjacent scenes through motion, shape, action, space, or sound rather than acting as decorative interruptions.
+- [ ] There is purposeful variation in shot scale, composition, pace, and stillness.
+- [ ] At least one execution choice is distinctive and grounded in source material—not a random effect or invented claim.
+- [ ] Every transition was inspected in the exported file at its boundary and settles cleanly.
+- [ ] No poster frame was baked into frame zero; the final video was not needlessly re-encoded after QA.

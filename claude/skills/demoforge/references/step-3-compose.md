@@ -1,102 +1,36 @@
-# Step 3: Hand off to Hyperframes
+# Step 3: Edit and compose with HyperFrames
 
-## Create the composition brief
+Read production-craft-standard.md. Implement the approved material; do not plan or rewrite it.
 
-Write `<output-dir>/composition-brief.md` before creating or editing the Hyperframes composition.
+## Create the production/composition brief
 
-```markdown
-# Hyperframes Composition Brief: [App Name]
+Write output-dir/composition-brief.md before creating or editing the HyperFrames composition. This is an implementation handoff, not a creative plan.
 
-## Objective
-Create a short launch-style DemoForge video for [App Name].
+Include:
+- User's approved source brief/script/storyboard/edit instructions and exact file path.
+- Required text, shots, sequence and timing copied from supplied material; preserve verbatim copy.
+- Source project, genuine screenshots/recordings, prepared media and source mapping.
+- Output profile: Format: landscape — 1920x1080 (or the requested supported profile); Duration: the user's target or supplied edit duration.
+- Existing visual identity and user-provided style direction only.
+- Technical editing decisions: transitions, motion, compositing, cuts, audio placement and fallbacks.
+- QA requirements and unresolved blockers.
 
-## Output
-- Composition directory: `<output-dir>/composition/`
-- Rendered video: `<output-dir>/demoforge.mp4` (MP4 delivery; aspect ratio is selected by the plan)
-- Format: [landscape / vertical / square] — [width]x[height]
-- Duration: [15-25 seconds]
+Do not include a generated angle, hook, narrative, storyboard, outro, narration, CTA, or promotional copy. If the user has not supplied creative direction, pause and ask.
 
-## Source Material
-- Project root: [path]
-- Browser evidence index: `<output-dir>/evidence/evidence-index.md` (when available)
-- Captured screenshots/recordings: cite exact files from `<output-dir>/evidence/`; use genuine recordings/screenshots as product footage where appropriate, and do not present recreated UI as raw capture.
-- Primary files read: [index.html, styles.css, README, etc.]
-- Product name: [name]
-- Tagline / strongest claim: [line]
-- Key UI or visual moment to recreate: [specific element]
-- Copy that must appear verbatim:
-  - [line 1]
-  - [line 2]
+## Approved edit material
 
-## Creative Direction
-- Tone preset: [default / polished / yc-parody / chaotic / deadpan / cinematic / app-store]
-- Creative direction: [freeform phrase, inferred or user-provided]
-- Interpretation: [how tone affects pacing, writing, visual energy, and restraint]
-- Angle: [one paragraph from demoforge-plan.md]
-- Hook: [first 2-3 seconds]
-- Outro / punchline: [final line]
-- Avoid:
-  - Generic SaaS language
-  - Abstract filler visuals
-  - Unrelated visual redesign
+Use the user's supplied storyboard, script or edit brief as the creative contract. If none exists, ask for it rather than creating one.
 
-## Visual Identity
-- Background: [exact value from project]
-- Text: [exact value from project]
-- Accent: [exact value from project]
-- Display font: [font or fallback decision]
-- Body font: [font or fallback decision]
-- Visual references from the project: [short list]
+## HyperFrames implementation
 
-## Storyboard
-Use the storyboard in `<output-dir>/demoforge-plan.md` as the creative contract.
+Load existing HyperFrames modules only as needed: core composition contract; animation/keyframes for seek-safe motion; creative for visual implementation; audio when mixing; CLI for lint/check/render; registry before hand-building reusable blocks. DemoForge remains the production workflow; do not invoke a generic planning or intent-interview flow.
 
-Scene summary:
-1. [Scene name] — [duration]s — [what must be seen / read]
-2. [Scene name] — [duration]s — [what must be seen / read]
-3. [...]
-
-## Audio
-- Audio role: [warm bed / sparse professional accents / cinematic support / dense rhythmic layer / intentional silence]
-- Audio arc: [how sound changes across the video]
-- Music: [filename, or none only if disabled, missing, or intentionally silent]
-- Music treatment: [volume posture, fade-in/out intent, beat/swell notes; e.g. fade under final logo]
-- Music cue guidance: [cue source — bundled preset path, or "detect at composition via analyze_music_cues.py / hyperframes beats" — plus concise optional timing hints; or unavailable]
-- Audio-reactive treatment: [none / subtle / expressive; what visual qualities may respond to RMS/frequency energy]
-- Audio-coupled moments:
-  - [scene/moment] — [typing / beat reveal / counter / card sequence / simulated interaction / final logo]
-  - [scene/moment] — [intent]
-- SFX selection guidance: [how sound should match motion and interaction; examples only, not rigid rules]
-- Real-audio mode: [default / real SFX / full real-recording soundtrack]
-- Real SFX manifest: [item page, licence/version, attribution and Earshot trim verdict for each external recording; or none]
-- SFX analysis guidance: [path to sfx-analysis.md/json if present; use lower high-frequency-risk sounds for repeated or polished moments]
-- Exact SFX choice: Hyperframes should choose filenames, timestamps, density, and volume based on the implemented animation.
-- Audio files: copy the chosen music and any Hyperframes-selected SFX into `<output-dir>/composition/assets/`
-
-## Hyperframes Instructions
-Load the composition-building Hyperframes domain skills — `hyperframes-core` (composition contract + `data-*` timing), `hyperframes-animation` (motion), `hyperframes-creative` (design spec, beats, audio-reactive), `hyperframes-keyframes` (seek-safe keyframes), and `hyperframes-cli` (lint/check/render). /DemoForge is its own workflow: do not enter the `hyperframes` entry-point intent interview and do not route into its generic promo / launch-video workflow. Prefer native Hyperframes conventions over anything in `/DemoForge`.
-
-Requirements:
-- When browser evidence exists, use the strongest genuine screenshots/recordings as the visual source for product moments; preserve them in the final output and reference their paths in the composition.
-- Do not fabricate interaction footage or imply that a recreated UI is a genuine browser recording.
-- Show at least one real UI, copy, or visual element from the source project.
-- Keep all text readable in the final render.
-- Keep the video within 15-25 seconds.
-- Include the planned music/SFX layer unless audio was explicitly disabled or documented as intentionally silent.
-- In `--real-soundtrack` mode, keep the Hyperframes render video-only; the separate Earshot mix is the sole soundtrack. In `--real-sfx` mode, use only the licensed, verified recording assets supplied by DemoForge.
-- Treat `/DemoForge` audio notes as guidance, not a fixed cue sheet. Choose SFX after the visual animation exists.
-- Treat music cue metadata as optional timing hints. Hyperframes decides exact animation timing and should ignore cues that hurt readability, scene pacing, or the product story.
-- Major reveals may move toward nearby strong cues within about 0.15s. Smaller entrances may align to nearby beat points within about 0.10s. Use only 1-3 strong cue locks in a 15-25s video unless the edit clearly benefits from more.
-- Use SFX to support motion and interaction: card sounds for card-like reveals, short announcement cues for major payoffs, key/click sounds for text or user actions, and restraint when the edit is already busy.
-- Honor planned music treatment such as fade-outs, ducking, beat-aligned reveals, or letting a final SFX ring over the music, using the best Hyperframes-supported implementation.
-- When music is present and the treatment is not `none`, consider Hyperframes audio-reactive workflow: extract audio data and use RMS/frequency bands for subtle, brand-specific motion. Good targets are glow, depth, background warmth, card presence, title emphasis, or other existing visual elements. Avoid waveform/equalizer visuals, musical-note graphics, generic particle systems, strobing, or heavy pulsing.
-- Use local assets for audio and any required runtime/media dependencies when possible.
-- Run `hyperframes check` before render — it is DemoForge's single gate.
-```
-
-The brief is the boundary: if a detail belongs to product positioning, copy, tone, source material, or selection of moments, `/DemoForge` should specify it. If a detail belongs to composition implementation, Hyperframes should decide it.
-
----
+Implementation principles:
+- Keep the approved order and copy unless the user explicitly authorizes a change.
+- Build transitions that connect adjacent shots; avoid default crossfades and repeated card templates.
+- Make motion purposeful, distinctive, readable, deterministic and arbitrary-frame seekable.
+- Use local assets, explicit fallbacks and source-preserving media preparation.
+- Use existing AnimForge/UIForge/3DForge skills only when the technique benefits; no new skill creation.
 
 ## Audio asset preparation
 
@@ -139,8 +73,7 @@ When voice is disabled, do not write a voiceover script, generate narration,
 transcribe audio, duck music, add a voice track, or merge narration into the
 video. The normal video export must remain entirely voice-agnostic.
 
-When voice is enabled, write the narration lines into `demoforge-plan.md` under a
-`## Voiceover script` section, then generate the audio through Kokoro:
+When voice is enabled, use only user-supplied narration or a supplied voiceover file. Do not write narration. Generate audio from the exact approved text through Kokoro:
 
 ```bash
 npx hyperframes tts "<narration text or path to script>" \
@@ -206,7 +139,7 @@ If SFX are enabled, also pass `<skill-dir>/assets/sfx/sfx-analysis.md` as select
 
 ## Visual-direction handoff (optional)
 
-If `demoforge-plan.md` contains a visual concept, treat it as a creative constraint alongside the source product identity—not as permission to replace the product's brand. Load [visual-direction/README.md](visual-direction/README.md) only if its references were not already consulted during planning, then use only the relevant style/choreography notes.
+If the user supplied a visual concept, treat it as a creative constraint alongside source identity—not as permission to replace the brand. Load [visual-direction/README.md](visual-direction/README.md) only when a relevant existing reference is needed.
 
 Translate the plan into HyperFrames-native composition:
 - Build depth with deliberate foreground, subject, and background layers; use spatial hierarchy and negative space to direct attention.
@@ -220,7 +153,7 @@ Visual QA supplement: after the normal HyperFrames check and snapshot review, us
 
 ## Call Hyperframes
 
-After `<output-dir>/demoforge-plan.md`, `<output-dir>/composition-brief.md`, and selected audio assets exist:
+After the user-approved edit material, factual production brief, composition-brief.md, and selected audio assets exist:
 
 1. Load the Hyperframes domain skills (`hyperframes-core`, `hyperframes-animation`, `hyperframes-creative`, `hyperframes-keyframes`, `hyperframes-cli`) to create or update `<output-dir>/composition/`. /DemoForge is its own workflow — do not enter the `hyperframes` entry-point intent interview or route into its generic promo / launch-video workflow.
 2. Pass Hyperframes the composition brief, the DemoForge plan, and the source files it should reference.
@@ -239,10 +172,15 @@ Before moving to delivery, verify:
 - [ ] `<output-dir>/composition-brief.md` exists.
 - [ ] The brief clearly identifies the exact product moments to show.
 - [ ] The composition uses the current Hyperframes workflow, not a hardcoded `/DemoForge` template.
-- [ ] Music file is copied into `<output-dir>/composition/assets/music/`.
-- [ ] At least one visual element subtly reacts to the music (audio-reactive treatment present), or extraction failure is documented.
-- [ ] At least 1 major tween is beat-locked to a strong cue (a `strongCue`, or the highest-`strength` beat from `hyperframes beats`) within ±0.15s, marked `// beat-locked` (or natural timing was chosen for readability).
-- [ ] Sequential events (cards, stats, list items) snap to consecutive `beats[]` timestamps (±0.10s), marked `// beat-grid` (or natural timing was chosen for readability).
+- [ ] Music is used only when requested or consistent with the supplied brief; disabled audio stays disabled.
+- [ ] Audio-reactive treatment is used only when it serves the supplied edit; otherwise document that it was unnecessary.
+- [ ] Beat alignment is used only when it improves the supplied edit and preserves readability.
+- [ ] Sequential events have deliberate timing; they are not forced onto beats when it harms the cut.
 - [ ] The composition shows at least one real UI, copy, or visual element from the project.
-- [ ] Total duration is 15-25 seconds.
+- [ ] Duration matches the supplied edit or user's target.
 - [ ] Hyperframes check passes, or any blocker is documented for the user.
+
+
+## Editor-grade transition and motion gate
+
+Inspect every scene boundary as a connected edit. Use a motivated match, spatial handoff, action cut, transform, camera continuation, graphic bridge or audio bridge when it serves the supplied material. Avoid default crossfades and unrelated preset transitions. Vary shot scale and visual rhythm, but keep a coherent motion language. Every transition must seek/render correctly at arbitrary timestamps and must not leave stale state, blank frames, or clipped elements. Load existing AnimForge/UIForge/3DForge specialists only when needed; search the existing skill catalog before considering a missing capability.

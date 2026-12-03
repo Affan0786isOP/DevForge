@@ -27,7 +27,7 @@ npx hyperframes preview
 
 Tell the user the preview is running and give them the localhost URL. Invite them to check it before rendering.
 
-If the user approves or asks to render:
+When the production gates pass, render the final output; do not make the user manually operate an editor or approve routine rendering.
 
 ## Render
 
@@ -47,47 +47,33 @@ For final delivery:
 npx hyperframes render --quality high --output ../demoforge.mp4
 ```
 
+## Optional FFmpeg technical QA
+
+When source media needs a specific preparation operation or the final export needs independent technical inspection, read references/ffmpeg/SKILL.md and only the upstream section it routes to. Use it for source-media copies and read-only export probe/contact-sheet/loudness measurement. HyperFrames remains the sole composition and final-render engine. Do not use FFmpeg to edit or re-encode the finished MP4; fix the composition/mix and rerender. The final MP4 remains read-only except the separately documented Earshot audio mux workflow.
+
 ## Automated delivery check
 
-After rendering and creating `demoforge.jpg` and `share-copy.txt`, run:
+After rendering and creating a separate poster (if required) and delivery-report.md, run:
 
 ```bash
-python <skill-dir>/scripts/validate_run.py --plan <output-dir>/demoforge-plan.md --output-dir <output-dir> --require-rendered
+python <skill-dir>/scripts/validate_run.py --plan <output-dir>/production-brief.md --output-dir <output-dir> --require-rendered
 python -m unittest discover -s <skill-dir>/scripts -p 'test_validate_run.py'
 ```
 
-The validator checks storyboard timing, the selected aspect-ratio profile, required non-empty deliverables, and the MP4 video stream through ffprobe when available. For a duration explicitly requested outside 15–25 seconds, pass `--allow-custom-duration` to the plan validation step. A missing ffprobe is reported as a skipped metadata check, not a false pass.
+The validator checks the supplied production brief's target, required non-empty deliverables, and MP4/poster metadata. FFprobe is mandatory for production delivery; missing FFprobe is a failure, not a skipped pass. Do not fabricate a plan just to satisfy the validator.
 
 ## Final exported-video QA
 
 After the final MP4 is rendered, inspect the **exported file**, not just the live composition or preview.
 
 - Extract and inspect representative frames: the opening hook, each key product reveal, transitions where defects are likely, and the settled ending. Use `ffmpeg`/the available media tools to sample frames; increase sampling around any suspicious moment.
-- Check for clipping, overlap, unreadable or truncated typography, missing/black media, flicker, unintended blank frames, incorrect crop/aspect ratio, and timing that differs from the approved storyboard.
+- Check for clipping, overlap, unreadable or truncated typography, missing/black media, flicker, unintended blank frames, incorrect crop/aspect ratio, and timing that differs from the supplied approved edit material.
 - When audio is present, listen to the final rendered mix. Check voice intelligibility, music/SFX balance, clipping/distortion, unintended silence, and audio/video sync. Use measurements as supporting evidence, not as a substitute for listening.
 - If playback/listening is unavailable, state that explicitly; do not claim the audio was heard or fully QA'd.
 - Fix defects in the composition/mix, rerender, and repeat the affected checks. Do not patch only the extracted QA frames.
 - Record a concise QA result in the delivery notes: inspected timestamps/frames, audio check status, defects fixed, and any limitation.
 
-Only after the exported MP4 passes this review should you choose and bake its poster frame.
-
-## Optional FFmpeg media preparation and technical QA
-
-The vendored FFmpeg toolkit is optional. Load `references/ffmpeg/SKILL.md` before using it. It may prepare explicitly supplied source assets and independently inspect the final export; it does not replace HyperFrames or the standard DemoForge validator.
-
-For final-export checks, create `<output-dir>/qa/` and use the vendored scripts:
-
-```bash
-python <skill-dir>/references/ffmpeg/upstream/scripts/probe.py <output-dir>/demoforge.mp4 --json
-python <skill-dir>/references/ffmpeg/upstream/scripts/look.py <output-dir>/demoforge.mp4 --tiles 4x3 --width 1280 -o <output-dir>/qa/final-contact.png
-python <skill-dir>/references/ffmpeg/upstream/scripts/loudness.py <output-dir>/demoforge.mp4 --measure-only --json
-```
-
-Inspect the generated image(s), compare measured duration/dimensions/frame rate/codec with the approved plan, and review loudness/true-peak results when audio is present. Run the upstream `check.py` only when a named delivery platform has a documented matching profile. Measurements are supporting evidence, not proof of visual quality or intelligibility.
-
-If a final-export defect is found, fix it in the HyperFrames composition or audio mix, rerender, and repeat QA. Never edit, normalize, mux, crop, caption, overlay, or re-encode `demoforge.mp4` with FFmpeg. The final export is read-only to this module. Do not use raw `ffmpeg`/`ffprobe` commands; use the upstream scripts and their documented contracts.
-
-For supplied input clips/audio, upstream preparation tools may be used only when needed for a concrete user-directed operation. Save prepared copies under `<output-dir>/media/` and preserve every original. Prefer HyperFrames for work that belongs in the final composition. Do not run both paths for the same operation.
+Only after the exported MP4 passes this review should you choose a separate poster frame. Do not bake the poster into frame zero or re-encode the video solely for thumbnail control.
 
 ## Real SFX publication audit (only `--real-sfx` without `--real-soundtrack`)
 
@@ -222,16 +208,15 @@ node <skill-dir>/references/earshot/real-sound/scripts/mux.mjs \
 
 Run `earshot critique demoforge.mp4` on the muxed result and resolve critical /
 major findings. The mux script stream-copies the video and verifies that both
-streams exist. Only after this gate should you extract and bake the poster
-frame. Keep `CREDITS.md` and `out/CREDITS_description.txt` in the output
+streams exist. Only after this gate should you extract a separate poster image. Never bake it into frame zero. Keep `CREDITS.md` and `out/CREDITS_description.txt` in the output
 directory for the user's publication workflow. Never claim licence-clean
 delivery while any used asset is unconfirmed or blocked.
 
 ## Pick the poster frame
 
-The poster is the still shown before the video plays — the first thing anyone sees when it's idle or unplayed. Don't leave it to the raw first frame or an arbitrary timestamp; those land on fades, mid-transitions, blank intro backgrounds, or half-rendered text.
+The poster is a separate still used by video embeds or platforms that accept thumbnails. Choose a settled, fully rendered moment—not a fade, transition, or half-animated frame.
 
-You built this composition, so you already know its strongest moment and exactly when it lands — the hook line, the hero reveal, or the final logo. Pick that beat at a **settled** point: text fully animated in, before it exits (the storyboard timings tell you the safe window). Then extract that one frame full-res with ffmpeg. From `<output-dir>/composition`:
+Choose a settled frame that represents the supplied edit, at a timestamp confirmed by inspecting the rendered video. Extract it using the available media tool or FFmpeg reference. Keep the image separate from the MP4.
 
 ```bash
 # use the timestamp of your strongest settled beat, e.g. 3.2s
@@ -240,92 +225,13 @@ ffmpeg -ss 3.2 -i ../demoforge.mp4 -frames:v 1 -q:v 2 ../demoforge.jpg
 
 Aim for a frame that's postable on its own (the "show the thing" law — any frozen frame should be shareable). If the pulled frame lands on a transition or mid-animation, nudge the timestamp a few tenths of a second and re-extract.
 
-### Bake the poster as frame 0
+### Keep the poster separate
 
-A bare `.mp4` has no `poster` attribute — every player and platform picks its own idle thumbnail, and almost all of them grab **frame 0**. Slack, Twitter/X, and Discord regenerate thumbnails server-side and ignore embedded cover-art metadata, so the *only* reliable way to control the idle image everywhere is to make frame 0 *be* the poster.
+The poster is a separate JPEG for platforms or embeds that accept a thumbnail. Keep demoforge.jpg alongside the MP4 and reference it through the destination's poster/thumbnail setting. Do not replace frame zero, mux the poster into the MP4, or re-encode the final video solely to control thumbnails. This preserves the original render's frames, duration and audio.
 
-Replace **only** the first frame's pixels with `demoforge.jpg`, leaving every other frame and all timing untouched — same duration, same frame count, audio copied through. At 30fps the poster shows for 1/30s before the intro rolls, so it's imperceptible on playback but it's what every thumbnail grabber sees. From `<output-dir>`:
+## Write the delivery report
 
-```bash
-ffmpeg -y -i demoforge.mp4 -i demoforge.jpg \
-  -filter_complex "[0:v][1:v]overlay=0:0:enable='eq(n,0)'[v]" \
-  -map "[v]" -map 0:a? -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p \
-  -c:a copy -movflags +faststart demoforge.poster.mp4 \
-  && mv demoforge.poster.mp4 demoforge.mp4
-```
-
-The poster (`demoforge.jpg`) matches the video's dimensions because it was pulled from the same render, so the overlay lines up exactly. Keep `demoforge.jpg` alongside — it's the custom-thumbnail asset for platforms that accept an upload (Instagram, TikTok, YouTube, Facebook, and the LinkedIn post editor) and the `poster="demoforge.jpg"` image for any `<video>` that embeds the DemoForge (a gallery card, the user's site).
-
-## Write share copy
-
-Write `<output-dir>/share-copy.txt`.
-
-The share copy should be:
-- One to three sentences max
-- Postable as-is to Twitter/X, LinkedIn, or Discord
-- Specific to the project — no generic "excited to share" language
-- Tone-matched to the DemoForge video
-
-`share-copy.txt` is the canonical single caption. Do not put multi-platform variants, long launch notes, or Product Hunt copy in this file.
-
-If variants are useful, write them to a separate optional file:
-
-```text
-<output-dir>/share-copy-variants.md
-```
-
-### Share copy by tone
-
-**`default`:**
-```
-Made [App Name]. It's [what it does, in the project's own absurd terms].
-[The best line from the product.]
-```
-
-**`polished`:**
-```
-Introducing [App Name]: [clean one-liner from the site].
-Built with [stack if notable].
-```
-
-**`yc-parody`:**
-```
-We built [App Name] to solve [problem stated completely seriously].
-[Deadpan feature or stat.]
-```
-
-**`chaotic`:**
-```
-[ALL CAPS CLAIM].
-[App Name] is [wildly overstated description].
-Link below.
-```
-
-**`deadpan`:**
-```
-I made [App Name].
-It [what it does].
-```
-
-**`cinematic`:**
-```
-[App Name].
-[Tagline from the site, verbatim or lightly adapted.]
-```
-
-**`app-store`:**
-```
-[App Name] is now live.
-[Feature 1], [Feature 2], and [Feature 3] — all in one place.
-```
-
-### Example: Taxi for Taxis
-
-```
-Every day, taxis carry us. But who carries the taxis?
-Taxi for Taxis: the ride-hailing app for ride-hailing assets.
-Available in 12 metros.
-```
+Write delivery-report.md with factual production evidence: output codec/container, dimensions, frame rate and duration; source and prepared media; HyperFrames checks; inspected timestamps and transition boundaries; audio/listening status; defects fixed; used-asset licences/credits; and checks not performed. Never claim an unperformed check. Do not generate social captions unless separately requested.
 
 ## Final output structure
 
@@ -337,9 +243,9 @@ After this step, `<output-dir>/` should contain:
 <output-dir>/
   demoforge.mp4                — the rendered video
   demoforge.jpg                — the poster (best frame, for <video poster>)
-  demoforge-plan.md            — the plan and storyboard
+  production-brief.md         — factual input/output manifest
   composition-brief.md    — the Hyperframes handoff brief
-  share-copy.txt          — the share caption
+  delivery-report.md       — factual QA and delivery evidence
   composition/            — the Hyperframes project
     index.html
     ...
@@ -349,6 +255,11 @@ After this step, `<output-dir>/` should contain:
 
 After everything is done, tell the user:
 - Where the video is (`<output-dir>/demoforge.mp4`)
-- Where the share copy is
-- One sentence on what the video does creatively
+- Where the delivery report is
+- A concise summary of delivered formats and actual QA status
 - Optionally: offer to re-roll a scene, change tone, or try a different angle
+
+
+## Production quality standard
+
+Apply production-craft-standard.md. Final delivery requires technical metadata validation, exported-file visual inspection, transition-boundary checks, and audio review when audio is present. Use existing FFmpeg/Media-use references for independent media checks and HyperFrames/AnimForge references for robust motion and transitions.

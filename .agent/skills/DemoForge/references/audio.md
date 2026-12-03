@@ -367,3 +367,15 @@ Put the music bed on a low track and give each overlapping SFX its own ascending
 ```
 
 Wire each `<audio>` clip per the current hyperframes Data Attributes + Video/Audio contract (`data-track-index`, `data-volume`, `data-start`, `data-duration`). `/brag` owns only the volume policy above and the track-allocation convention; Hyperframes owns the clip schema.
+
+## Restoring the complete bundled SFX inventory
+
+The original source inventory contains 260 Kenney CC0 recordings. The DevForge snapshot currently contains only the files already present; use the pinned manifest and verified restoration utility when a required bundled file is missing:
+
+```bash
+python <skill-dir>/scripts/sync_sfx_assets.py --dry-run
+python <skill-dir>/scripts/sync_sfx_assets.py
+python <skill-dir>/scripts/sync_sfx_assets.py --verify-only
+```
+
+The utility verifies Git blob SHA-1 against the pinned source manifest, downloads only missing files, and refuses to overwrite mismatched existing files unless --overwrite is explicitly supplied. If offline, use available files and report the limitation; do not imply all 260 assets are locally present.
