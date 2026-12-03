@@ -65,7 +65,7 @@ jobs:
         run: python -m unittest discover -s . -p "test_validate_run.py" -v
       - name: Check validator syntax
         working-directory: .agent/skills/DemoForge/scripts
-        run: python -m py_compile validate_run.py test_validate_run.py
+        run: python -m py_compile validate_run.py test_validate_run.py run_hyperframes_render_tests.py
 
 
   ffmpeg-smoke:
