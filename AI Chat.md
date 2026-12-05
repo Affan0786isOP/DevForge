@@ -38,9 +38,16 @@
 - Separate GPT-6 Astra Hunter, Skeptic and Referee agents independently examined the code. Hunter reported one finding; Skeptic accepted it; Referee confirmed one actionable Medium defect, with frequency 4, impact 5 and risk score 20. No findings were dismissed and none required low-confidence manual review.
 - Root cause: asset traversal loses the distinction between an inlined HyperFrames sub-composition and standalone HTML. A valid `assets/logo.svg` inside `scenes/hero.html` is incorrectly checked only at `scenes/assets/logo.svg`.
 - The pinned HyperFrames 0.10.10 resolver supports existing sibling assets and otherwise retains plain project-root references. Verified against upstream commit `792b8494b922c6748f8617c8e858ef8d9f2aaa83`, including `packages/parsers/src/rewriteSubCompPaths.ts`, its regression tests and the compiler caller.
-- The reviewer independently passed all 52 local tests before reproducing this missing case. Repair must retain sub-composition context, ordinary external CSS/standalone HTML semantics, containment checks and missing/empty asset rejection; then rerun the full branch-versus-main audit.
+- The reviewer independently passed all 52 local tests before reproducing this missing case. The Referee required preserving sub-composition context, ordinary external CSS/standalone HTML semantics, containment checks and missing/empty asset rejection, followed by another full branch-versus-main audit.
 - Cycle 1 repair retains mounted-scene context on dependency edges, applies sibling-first/project-root fallback to mounted HTML, and discovers reachable contexts before traversing otherwise unreferenced declared HTML. Six focused regressions cover root assets, declared mounted scenes, existing/empty siblings, explicit parent paths, standalone/iframe/CSS semantics and fallback containment. Before the implementation, the added tests produced three failures; after the implementation, all 43 validator/SFX tests pass.
-- Combined repair verification: 43 validator/SFX tests, eight render-helper tests and seven real-media/FFmpeg integration tests pass (58 total). The two modified canonical/Claude pairs are byte-identical. A fresh full branch-versus-main Hunter pass follows this repair.
+- Combined repair verification: 43 validator/SFX tests, eight render-helper tests and seven real-media/FFmpeg integration tests pass (58 total). The two modified canonical/Claude pairs are byte-identical. Repair committed as `88b55d33aad869a8fa078f0319d4edb13bccd3c6` on the same feature branch.
+
+### Independent audit cycle 2 — clean
+
+- A fresh isolated GPT-6 Astra Hunter audited the full branch at `88b55d33aad869a8fa078f0319d4edb13bccd3c6` against `main` at `ba65c318c05cec10e8bf6099e54c984c95f0b28c` (19 commits ahead, zero behind).
+- Coverage: all 38 changed files, reading 22 unique complete contents after checking all 16 canonical/Claude pairs for byte equality. The reviewer independently passed all 58 local tests and verified relevant behavior against the pinned HyperFrames implementation.
+- Result: **0 errors found** under the repository's actionable-error rules; **TOTAL FINDINGS: 0; TOTAL SCORE: 0**. The frequency/impact threshold and non-speculative-use rule were unchanged.
+- Per QualityForge's zero-finding shortcut, this clean Hunter pass required no empty Skeptic or Referee stages. This entry records the reviewed code commit; the subsequent change is the audit record itself.
 
 ### Release boundary
 
