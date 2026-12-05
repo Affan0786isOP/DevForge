@@ -5,6 +5,8 @@ description: "Explore multiple genuinely different, functional UI directions in 
 
 ## Prototype Workflow
 
+For an explicit request to preview the **existing states** of one component, use the [component state workbench](references/state-workbench.md) instead of variant exploration. Keep fixtures and controls local and out of deployed builds. Requests to compare alternative designs still use the workflow below.
+
 ## Initial Response
 
 When this skill is first invoked without a specific question, respond only with:
