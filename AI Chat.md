@@ -1,4 +1,14 @@
-# AI Chat — DevForge
+# AI Chat
+
+## Targeted interface workflows
+
+- Added an explicitly requested UIForge state workbench for an existing component. It uses the actual data input boundary, synthetic fixtures, and a scratch surface excluded from deployment.
+- Added an explicitly requested, read-only QualityForge interface diff review. It distinguishes introduced defects, regressions and pre-existing findings and reports the limits of the evidence.
+- Added optional AnimForge frame-by-frame diagnosis for both motion directions, distinguishing browser-timed motion from JavaScript-driven values without changing shipping motion or reduced-motion policy.
+- Adapted only these workflows from `jakubkrehel/skills` at `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578`. License notices are included. No installation, new standalone skills, application changes, or deployments.
+- Verify with the AutoForge validation workflow and its focused mirror checks for UIForge, QualityForge, and AnimForge. These check skill docs and packaging, not rendered behavior in a downstream app. Existing mirror drift outside the checked composites is out of scope.
+- First packaging run passed ([CI #190](https://github.com/Affan0786isOP/DevForge/actions/runs/47534888499)). Review added explicit parent-composite routes and matching mirror checks so the two new UI workflows can be discovered without directly invoking a nested specialist. Recheck the workflow at the final branch head.
+- Merged `feat/targeted-interface-workflows` at `eeb79fc` into `main`; [branch CI #192](https://github.com/Affan0786isOP/DevForge/actions/runs/47534981076) passed routing, workflow smoke tests and targeted mirror verification. The merge itself changes only this log relative to the tested branch tree.
 
 ## 2026-12-05 — DemoForge consolidation repair and independent review
 
@@ -52,3 +62,7 @@
 ### Release boundary
 
 The synthetic HyperFrames fixture tests rendering and delivery mechanics. A representative real-source video still needs the visual/audio review described in PR #35 before release; an error-free code review does not replace that check.
+
+### Merge preparation
+
+- The user subsequently approved merging PR #35. Merged current `main` at `a656daf` into the PR branch, retaining the independent audit record, targeted interface workflow history, and both upstream notices. No DemoForge runtime behavior was edited while resolving the conflict. Recheck PR CI at the new head before merging.

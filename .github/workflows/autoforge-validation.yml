@@ -8,6 +8,7 @@ on:
       - "README.md"
       - ".github/workflows/autoforge-validation.yml"
       - "scripts/sync-claude-skills.py"
+      - "scripts/test-interface-workflows.py"
       - "claude/skills/**"
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - "README.md"
       - ".github/workflows/autoforge-validation.yml"
       - "scripts/sync-claude-skills.py"
+      - "scripts/test-interface-workflows.py"
       - "claude/skills/**"
 
 permissions:
@@ -31,7 +33,15 @@ jobs:
           python-version: "3.12"
       - name: Validate universal orchestration contract and complete skill coverage
         run: python -m unittest discover -s .agent/skills/AutoForge/tests -p "test_*.py" -v
-      - name: Regenerate and verify 3DForge Claude mirror
+      - name: Validate targeted interface workflow references
+        run: python scripts/test-interface-workflows.py
+      - name: Regenerate and verify the checked Claude mirrors
         run: |
           python scripts/sync-claude-skills.py
-          git diff --exit-code -- claude/skills/3dforge
+          checked=(claude/skills/3dforge claude/skills/uiforge/SKILL.md claude/skills/uiforge/prototype claude/skills/qualityforge/SKILL.md claude/skills/qualityforge/code-review-workflow claude/skills/animforge/review-animations)
+          git diff --exit-code -- "${checked[@]}"
+          untracked=$(git ls-files --others --exclude-standard -- "${checked[@]}")
+          if [[ -n "$untracked" ]]; then
+            printf 'Untracked generated skill files:\n%s\n' "$untracked"
+            exit 1
+          fi
