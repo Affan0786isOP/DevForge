@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from validate_run import parse_plan, validate_delivery
+from validate_run import _asset_errors, parse_plan, validate_delivery
 from sync_sfx_assets import SOURCE_COMMIT, SOURCE_PATH, SOURCE_REPO, git_blob_sha, restore_assets, validate_manifest
 
 BRIEF = """# Production brief
@@ -247,6 +247,132 @@ class DeliveryTests(unittest.TestCase):
             self.make_output(root)
             result = validate_delivery(root, self.parsed_brief(root), False)
         self.assertEqual(result["errors"], [])
+
+
+class AssetTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.composition = self.root / "composition"
+        self.write("composition/index.html", "<!doctype html><div>Local composition</div>")
+
+    def write(self, relative, text):
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def validate(self, required=()):
+        return _asset_errors(self.root, self.composition, list(required))
+
+    def test_inline_styles_check_missing_fonts_backgrounds_and_network_urls(self):
+        cases = [
+            '<style>@font-face {src: url("assets/missing.woff2")} '
+            '.hero {background: url(https://fonts.example.invalid/remote.png)}</style>',
+            '<div style="background: url(assets/missing.woff2); '
+            'mask: url(https://fonts.example.invalid/remote.png)"></div>',
+        ]
+        for markup in cases:
+            with self.subTest(markup=markup):
+                self.write("composition/index.html", markup)
+                result = self.validate()
+                self.assertIn("assets/missing.woff2", result["missing"])
+                self.assertIn("https://fonts.example.invalid/remote.png", result["external"])
+
+    def test_srcset_checks_candidates_without_splitting_data_urls(self):
+        for tag in ("img", "source"):
+            with self.subTest(tag=tag):
+                self.write("composition/index.html", (
+                    f'<{tag} srcset="data:image/png;base64,AAAA 1x, '
+                    'assets/missing.png 2x, //cdn.example.invalid/large.png 3x">'
+                ))
+                result = self.validate()
+                self.assertEqual(result["missing"], ["assets/missing.png"])
+                self.assertEqual(result["external"], ["//cdn.example.invalid/large.png"])
+
+    def test_subcomposition_sources_check_missing_empty_and_remote_files(self):
+        self.write("composition/scenes/empty.html", "")
+        self.write("composition/index.html", (
+            '<div data-composition-src="scenes/deleted.html"></div>'
+            '<div data-composition-src="scenes/empty.html"></div>'
+            '<div data-composition-src="https://example.invalid/scene.html"></div>'
+        ))
+        result = self.validate()
+        self.assertEqual(result["missing"], ["scenes/deleted.html", "scenes/empty.html"])
+        self.assertEqual(result["external"], ["https://example.invalid/scene.html"])
+
+    def test_modular_composition_follows_stylesheets_imports_and_nested_templates(self):
+        self.write("composition/index.html", '<div data-composition-src="scenes/hero.html"></div>')
+        self.write("composition/scenes/hero.html", (
+            '<template><link rel="stylesheet" href="../styles/hero.css">'
+            '<div data-composition-src="detail.htm"></div></template>'
+        ))
+        self.write("composition/scenes/detail.htm", (
+            '<template><style>@font-face {src: url("../fonts/brand.woff2")}</style>'
+            '<img src="../assets/product%20shot.png?v=1#crop"></template>'
+        ))
+        self.write("composition/styles/hero.css", '@import "base.css";')
+        self.write("composition/styles/base.css", '@import url("hero.css"); .hero {background: url(/assets/bg.png)}')
+        font = self.write("composition/fonts/brand.woff2", "fixture-local-font")
+        self.write("composition/assets/product shot.png", "fixture-local-image")
+        self.write("composition/assets/bg.png", "fixture-local-background")
+        result = self.validate()
+        self.assertEqual(result["errors"], [], result["errors"])
+        self.assertIn("fonts/brand.woff2", result["checked"])
+        self.assertIn("assets/product shot.png", result["checked"])
+        font.unlink()
+        self.assertIn("fonts/brand.woff2", self.validate()["missing"])
+
+    def test_unreferenced_drafts_and_dependency_examples_are_ignored(self):
+        self.write("composition/drafts/unused.html", '<img src="missing-draft.png">')
+        self.write("composition/node_modules/demo/examples/demo.css", 'body {background: url(https://example.invalid/example.png)}')
+        self.write("composition/styles/unused.css", '@import "deleted.css";')
+        result = self.validate()
+        self.assertEqual(result["errors"], [], result["errors"])
+        self.assertNotIn("drafts/missing-draft.png", result["checked"])
+
+    def test_declared_html_and_css_assets_are_additional_traversal_roots(self):
+        self.write("extras/required.html", '<img src="images/missing.png">')
+        self.write("extras/required.css", '@import "theme.css";')
+        self.write("extras/theme.css", '@font-face {src: url(fonts/missing.woff2)}')
+        result = self.validate(["extras/required.html", "extras/required.css"])
+        self.assertEqual(result["missing"], ["extras/fonts/missing.woff2", "extras/images/missing.png"])
+
+    def test_css_comments_content_strings_and_embedded_data_are_not_dependencies(self):
+        self.write("composition/index.html", '<link rel="stylesheet" href="styles/main.css">')
+        self.write("composition/styles/main.css", (
+            '/* @import "https://example.invalid/unused.css"; url(missing.png) */\n'
+            '.label::after {content: "url(https://example.invalid/text.png)";}\n'
+            '.icon {background: url("data:image/svg+xml,%3Csvg%3E(hi)%3C/svg%3E");}\n'
+        ))
+        self.assertEqual(self.validate()["errors"], [])
+
+    def test_new_reference_forms_preserve_path_containment_and_empty_checks(self):
+        self.write("composition/assets/empty.png", "")
+        self.write("outside.png", "outside composition")
+        self.write("composition/index.html", (
+            '<style>.hero {background: url(../outside.png)}</style>'
+            '<img srcset="%2e%2e/outside.png 1x, assets/empty.png 2x">'
+            '<div data-composition-src="../outside.html"></div>'
+        ))
+        result = self.validate()
+        self.assertEqual(result["missing"], ["assets/empty.png"])
+        self.assertEqual(sum("escapes its project directory" in error for error in result["errors"]), 3)
+
+    def test_symlinks_and_unsafe_required_paths_still_fail(self):
+        with tempfile.TemporaryDirectory() as outside:
+            external = Path(outside) / "outside.png"
+            external.write_bytes(b"outside")
+            (self.composition / "linked.png").symlink_to(external)
+            self.write("composition/index.html", '<img src="linked.png">')
+            result = self.validate(["../outside.png", str(external)])
+        self.assertEqual(sum("Unsafe Required asset path" in error for error in result["errors"]), 2)
+        self.assertTrue(any("escapes its project directory" in error for error in result["errors"]))
+
+    def test_network_hosts_without_path_are_rejected(self):
+        self.write("composition/index.html", '<script src="https://example.invalid"></script>')
+        self.assertEqual(self.validate()["external"], ["https://example.invalid"])
 
 
 class SfxRestoreTests(unittest.TestCase):

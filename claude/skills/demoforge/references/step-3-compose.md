@@ -145,7 +145,7 @@ Get a cue source first (see `audio.md` → "Beat and cue sources"): a bundled pr
 3. Use consecutive beats from that point for each subsequent item — snap each within ±0.10s of a beat timestamp.
 4. Mark it: `// beat-grid: stat 1 at 12.65s, stat 2 at 13.17s, stat 3 at 13.70s`
 
-**Readable text vs the beat grid:** if the sequential items are text the viewer reads (stat labels, list rows, callouts) and the beats are close (under ~0.6s apart at fast tempos), do not reveal a new line on every beat — it outruns reading (this rushed the bicycles spec rows). Snap to every other beat, or reveal them quickly and hold the full set on screen afterward. Non-text accents (glows, dots, ticks) may still hit every beat. See the reading-time floor in `step-2-plan.md`.
+**Readable text vs the beat grid:** if the sequential items are text the viewer reads (stat labels, list rows, callouts) and the beats are close (under ~0.6s apart at fast tempos), do not reveal a new line on every beat — it outruns reading (this rushed the bicycles spec rows). Snap to every other beat, or reveal them quickly and hold the full set on screen afterward. Non-text accents (glows, dots, ticks) may still hit every beat. Apply the typography and settled-reading requirements in `production-craft-standard.md`.
 
 This gives you two layers of musicality: the big moments land on the strongest hits, and the small events tick along with the pulse.
 
@@ -172,10 +172,10 @@ Visual QA supplement: after the normal HyperFrames check and snapshot review, us
 
 ## Call Hyperframes
 
-After the user-approved edit material, factual production brief, composition-brief.md, and selected audio assets exist:
+After inspecting the source material and preparing the creative treatment (when needed), factual production brief, composition-brief.md, and enabled audio assets:
 
 1. Load the Hyperframes domain skills (`hyperframes-core`, `hyperframes-animation`, `hyperframes-creative`, `hyperframes-keyframes`, `hyperframes-cli`) to create or update `<output-dir>/composition/`. /DemoForge is its own workflow — do not enter the `hyperframes` entry-point intent interview or route into its generic promo / launch-video workflow.
-2. Pass Hyperframes the composition brief, the DemoForge plan, and the source files it should reference.
+2. Pass Hyperframes `composition-brief.md`, `production-brief.md`, the creative treatment or supplied storyboard, and the source files it should reference. Honor any approval checkpoint the user requested; otherwise continue with DemoForge's authored direction.
 3. Let Hyperframes choose the implementation details.
 4. Run Hyperframes check (the single gate before render).
 5. Render to `<output-dir>/demoforge.mp4`.

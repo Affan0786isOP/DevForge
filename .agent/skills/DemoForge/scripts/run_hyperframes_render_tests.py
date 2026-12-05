@@ -13,8 +13,6 @@ import sys
 import wave
 from pathlib import Path
 
-from PIL import Image
-
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent
 FFMPEG = SKILL / "references" / "ffmpeg" / "upstream" / "scripts"
@@ -205,6 +203,8 @@ def write_brief(folder: Path, duration: float, frames: int, no_music: bool, no_s
 
 
 def find_snapshot(project: Path) -> Path:
+    from PIL import Image
+
     candidates = []
     for image_path in project.rglob("*.png"):
         if "node_modules" in image_path.parts or ".git" in image_path.parts:
@@ -239,6 +239,8 @@ def archive_snapshots(project: Path, qa: Path) -> int:
 
 
 def save_poster(source: Path, output: Path) -> None:
+    from PIL import Image
+
     with Image.open(source) as image:
         if image.size != (WIDTH, HEIGHT):
             raise RuntimeError(f"HyperFrames poster snapshot is {image.size}, expected {(WIDTH, HEIGHT)}.")
@@ -324,6 +326,28 @@ def make_report(folder: Path, variant: str, requested: float, duration: float,
     (folder / "delivery-report.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def validate_loudness_measurement(content: str) -> None:
+    """Require measured, non-silent audio for an enabled fixture audio layer."""
+    if not content.strip():
+        raise RuntimeError("Vendored loudness.py returned no measurement.")
+    try:
+        payload = json.loads(content)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"Vendored loudness.py returned invalid JSON: {exc}") from exc
+    measured = payload.get("measured") if isinstance(payload, dict) else None
+    if not isinstance(measured, dict):
+        raise RuntimeError("Vendored loudness.py returned no measured audio object.")
+    if measured.get("silent"):
+        raise RuntimeError("Enabled fixture audio is silent according to loudness.py.")
+    value = measured.get("input_i")
+    try:
+        finite = not isinstance(value, bool) and math.isfinite(float(value))
+    except (TypeError, ValueError, OverflowError):
+        finite = False
+    if not finite:
+        raise RuntimeError(f"Vendored loudness.py returned invalid or non-finite integrated loudness: measured.input_i={value!r}.")
+
+
 def render_variant(root: Path, name: str, duration: float, requested: float,
                    frames: int, no_music: bool, no_sfx: bool, gsap: Path,
                    shared: Path, env: dict[str, str]) -> None:
@@ -396,9 +420,12 @@ def render_variant(root: Path, name: str, duration: float, requested: float,
                         "--measure-only", "--json"],
                        folder, env, logs / "ffmpeg-loudness.log", timeout=300)
         content = measured.stdout or measured.stderr
-        if not content.strip():
-            raise RuntimeError("Vendored loudness.py returned no measurement.")
-        (qa / "loudness-measurement.txt").write_text(content, encoding="utf-8")
+        measurement_path = qa / "loudness-measurement.txt"
+        measurement_path.write_text(content, encoding="utf-8")
+        try:
+            validate_loudness_measurement(content)
+        except RuntimeError as exc:
+            raise RuntimeError(f"{exc}\nMeasurement: {measurement_path}\nLog: {logs / 'ffmpeg-loudness.log'}") from exc
         loudness_note = "measured; see qa/loudness-measurement.txt"
 
     # The validator requires the report to exist; validate once, then write the
@@ -485,12 +512,11 @@ def main() -> int:
             f"- Canvas: {WIDTH}x{HEIGHT} at {FPS} fps",
             "- Renderer: HyperFrames CLI; FFmpeg is read-only QA only", "",
             "| Variant | Music | SFX | Result |", "|---|---|---|---|",
-            f"| normal | on | on | {'PASS' if 'normal' in passed else 'FAILED'} |",
-            f"| no-music | off | on | {'PASS' if 'no-music' in passed else 'FAILED'} |",
-            f"| no-sfx | on | off | {'PASS' if 'no-sfx' in passed else 'FAILED'} |",
-            f"| both disabled | off | off | {'PASS' if 'no-music-no-sfx' in passed else 'FAILED'} |",
-            "", "Each variant directory contains demoforge.mp4, demoforge.jpg, delivery-report.md, the HyperFrames composition, snapshots, contact sheet and QA logs.", "",
         ]
+        for name, no_music, no_sfx in variants:
+            label = "both disabled" if no_music and no_sfx else name
+            rows.append(f"| {label} | {'off' if no_music else 'on'} | {'off' if no_sfx else 'on'} | {'PASS' if name in passed else 'FAILED'} |")
+        rows += ["", "Each successful variant directory contains demoforge.mp4, demoforge.jpg, delivery-report.md, the HyperFrames composition, snapshots, contact sheet and QA logs.", ""]
         if failed:
             rows += ["## Failures", ""] + [f"- {item}" for item in failed] + [""]
         (root / "README.md").write_text("\n".join(rows), encoding="utf-8")

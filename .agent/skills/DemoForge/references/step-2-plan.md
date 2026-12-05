@@ -35,7 +35,7 @@ A simple edit may use a compact treatment or go directly to composition. Do not 
 
 ## Factual production brief
 
-Always create `production-brief.md` as the factual input/output manifest—not as a substitute for the creative treatment. Include the approved brief and exact location; source media and prepared copies; required/locked text and assets; technical constraints, permissions/licensing and unresolved blockers; and machine-readable delivery fields.
+Always create `production-brief.md` as the factual input/output manifest—not as a substitute for the creative treatment. Include the user's goal or supplied brief and its location, plus the creative treatment when created; source media and prepared copies; required/locked text and assets; technical constraints, permissions/licensing and unresolved blockers; and machine-readable delivery fields.
 
 ```markdown
 ## Format: landscape — 1920x1080

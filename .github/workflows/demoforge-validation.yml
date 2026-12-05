@@ -66,10 +66,12 @@ jobs:
           python-version: "3.11"
       - name: Run standard-library tests
         working-directory: .agent/skills/DemoForge/scripts
-        run: python -m unittest discover -s . -p "test_validate_run.py" -v
+        run: |
+          python -m unittest discover -s . -p "test_validate_run.py" -v
+          python -m unittest discover -s . -p "test_render_helpers.py" -v
       - name: Check validator and integration-test syntax
         working-directory: .agent/skills/DemoForge/scripts
-        run: python -m py_compile validate_run.py test_validate_run.py run_hyperframes_render_tests.py sync_sfx_assets.py test_validator_integration.py
+        run: python -m py_compile validate_run.py test_validate_run.py run_hyperframes_render_tests.py test_render_helpers.py sync_sfx_assets.py test_validator_integration.py
       - name: Check canonical and Claude DemoForge mirror parity
         run: |
           set -euo pipefail
@@ -84,6 +86,7 @@ jobs:
           cmp .agent/skills/DemoForge/references/step-4-deliver.md claude/skills/demoforge/references/step-4-deliver.md
           cmp .agent/skills/DemoForge/references/visual-direction/story-and-visual-qa.md claude/skills/demoforge/references/visual-direction/story-and-visual-qa.md
           cmp .agent/skills/DemoForge/scripts/run_hyperframes_render_tests.py claude/skills/demoforge/scripts/run_hyperframes_render_tests.py
+          cmp .agent/skills/DemoForge/scripts/test_render_helpers.py claude/skills/demoforge/scripts/test_render_helpers.py
           cmp .agent/skills/DemoForge/scripts/sync_sfx_assets.py claude/skills/demoforge/scripts/sync_sfx_assets.py
           cmp .agent/skills/DemoForge/scripts/test_validate_run.py claude/skills/demoforge/scripts/test_validate_run.py
           cmp .agent/skills/DemoForge/scripts/test_validator_integration.py claude/skills/demoforge/scripts/test_validator_integration.py

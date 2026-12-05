@@ -165,10 +165,42 @@ def _within(path: Path, root: Path) -> bool:
         return False
 
 
+CSS_REFERENCE_RE = re.compile(
+    r"/\*.*?\*/|"
+    r'''\burl\(\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|([^)]*?))\s*\)|'''
+    r'''@import\s+(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')|'''
+    r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*' ''',
+    re.I | re.S | re.X,
+)
+
+
+def _css_references(text):
+    """Extract url()/quoted imports, skipping comments and ordinary strings."""
+    for match in CSS_REFERENCE_RE.finditer(text):
+        value = next((group for group in match.groups() if group is not None), None)
+        if value is not None:
+            yield value
+
+
+def _srcset_references(value):
+    """Read URL tokens before descriptors; commas inside data URLs stay intact."""
+    while value:
+        value = value.lstrip(" \t\n\r\f,")
+        match = re.match(r"\S+", value)
+        if not match:
+            break
+        url = match.group()
+        yield url.rstrip(",")
+        value = value[match.end():]
+        if not url.endswith(","):
+            value = value.partition(",")[2]
+
+
 class _ResourceParser(HTMLParser):
     def __init__(self, page):
         super().__init__(convert_charrefs=True)
         self.page, self.refs = page, []
+        self.style_parts = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -183,54 +215,85 @@ class _ResourceParser(HTMLParser):
                 values.append(attrs["href"])
         if tag in {"use", "image"}:
             values.extend(v for k, v in attrs.items() if k in {"href", "xlink:href"} and v)
+        if tag in {"img", "source"} and attrs.get("srcset"):
+            values.extend(_srcset_references(attrs["srcset"]))
+        if attrs.get("data-composition-src"):
+            values.append(attrs["data-composition-src"])
+        if attrs.get("style"):
+            values.extend(_css_references(attrs["style"]))
+        if tag == "style":
+            self.style_parts = []
         self.refs.extend((self.page, value) for value in values)
+
+    def handle_data(self, data):
+        if self.style_parts is not None:
+            self.style_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "style" and self.style_parts is not None:
+            self.refs.extend((self.page, value) for value in _css_references("".join(self.style_parts)))
+            self.style_parts = None
 
 
 def _asset_errors(output_dir: Path, composition_dir: Path, required_assets: list[str]) -> dict:
+    """Check the static dependency graph of the entry page and declared assets."""
+    output_dir, composition_dir = output_dir.resolve(), composition_dir.resolve()
     missing, external, checked, errors = [], [], [], []
+    pending, visited = [], set()
+
+    def check_local(candidate, root, label):
+        checked.append(label)
+        if not candidate.is_file() or candidate.stat().st_size <= 0:
+            missing.append(label)
+        elif candidate.suffix.lower() in {".html", ".htm", ".css"}:
+            pending.append((candidate, root))
 
     def inspect(reference, page, root):
-        parsed = urlsplit(reference.strip())
-        if not parsed.path or parsed.scheme in {"data", "blob", "javascript"} or reference.startswith("#"):
+        reference = reference.strip()
+        parsed = urlsplit(reference)
+        if parsed.scheme in {"data", "blob", "javascript"} or reference.startswith("#"):
             return
-        if parsed.scheme in {"http", "https"} or reference.startswith("//") or parsed.scheme:
+        if reference.startswith("//") or parsed.scheme:
             external.append(reference)
+            return
+        if not parsed.path:
             return
         raw = unquote(parsed.path)
         candidate = root / raw.lstrip("/") if raw.startswith("/") else page.parent / raw
         if not _within(candidate, root):
             errors.append(f"Asset reference escapes its project directory: {reference!r}.")
             return
-        checked.append(str(candidate.relative_to(root)))
-        if not candidate.is_file() or candidate.stat().st_size <= 0:
-            missing.append(str(candidate.relative_to(root)))
+        candidate = candidate.resolve()
+        check_local(candidate, root, str(candidate.relative_to(root)))
 
     if composition_dir.is_dir():
-        for page in composition_dir.rglob("*.html"):
-            try:
-                parser = _ResourceParser(page)
-                parser.feed(page.read_text(encoding="utf-8"))
-                for source_page, reference in parser.refs:
-                    inspect(reference, source_page, composition_dir)
-            except (OSError, UnicodeDecodeError) as exc:
-                errors.append(f"Could not inspect composition page {page}: {exc}")
-        css_pattern = re.compile(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)|@import\s+['\"]([^'\"]+)['\"]", re.I)
-        for stylesheet in composition_dir.rglob("*.css"):
-            try:
-                text = stylesheet.read_text(encoding="utf-8")
-                for match in css_pattern.finditer(text):
-                    inspect(match.group(1) or match.group(2), stylesheet, composition_dir)
-            except (OSError, UnicodeDecodeError) as exc:
-                errors.append(f"Could not inspect stylesheet {stylesheet}: {exc}")
+        check_local(composition_dir / "index.html", composition_dir, "index.html")
     for asset in required_assets:
         rel = Path(asset)
         candidate = (output_dir / rel).resolve()
         if rel.is_absolute() or ".." in rel.parts or not _within(candidate, output_dir):
             errors.append(f"Unsafe Required asset path in production brief: {asset!r}.")
             continue
-        checked.append(str(rel))
-        if not candidate.is_file() or candidate.stat().st_size <= 0:
-            missing.append(str(rel))
+        root = composition_dir if _within(candidate, composition_dir) else output_dir
+        check_local(candidate, root, str(rel))
+    while pending:
+        page, root = pending.pop()
+        if (page, root) in visited:
+            continue
+        visited.add((page, root))
+        try:
+            text = page.read_text(encoding="utf-8")
+            if page.suffix.lower() == ".css":
+                refs = ((page, value) for value in _css_references(text))
+            else:
+                parser = _ResourceParser(page)
+                parser.feed(text)
+                parser.close()
+                refs = parser.refs
+            for source_page, reference in refs:
+                inspect(reference, source_page, root)
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
+            errors.append(f"Could not inspect composition resource {page}: {exc}")
     if missing:
         errors.extend(f"Required/local composition asset missing or empty: {value}" for value in sorted(set(missing)))
     if external:

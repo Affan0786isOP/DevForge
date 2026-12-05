@@ -68,6 +68,7 @@ Fast deterministic checks:
 
 ```bash
 python -m unittest discover -s <skill-dir>/scripts -p 'test_validate_run.py' -v
+python -m unittest discover -s <skill-dir>/scripts -p 'test_render_helpers.py' -v
 ```
 
 Real encoded-media validator tests generate disposable H.264/AAC MP4 and JPEG files, then run the validator against actual FFprobe and FFmpeg binaries:
@@ -266,6 +267,7 @@ After this step, `<output-dir>/` should contain:
   demoforge.mp4                — the rendered video
   demoforge.jpg                — the poster (best frame, for <video poster>)
   production-brief.md         — factual input/output manifest
+  creative-treatment.md       — authored creative direction, when needed
   composition-brief.md    — the Hyperframes handoff brief
   delivery-report.md       — factual QA and delivery evidence
   composition/            — the Hyperframes project

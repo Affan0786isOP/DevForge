@@ -78,6 +78,38 @@ class RealMediaValidatorTests(unittest.TestCase):
         self.assertEqual(next(s for s in streams if s["codec_type"] == "audio")["codec_name"], "aac")
         self.assertEqual(result["poster_metadata"]["streams"][0]["codec_name"], "mjpeg")
 
+    def test_reachable_modular_assets_and_unused_dependency_examples(self):
+        composition = self.root / "composition"
+        (composition / "scenes").mkdir()
+        (composition / "styles").mkdir()
+        (composition / "node_modules/demo/examples").mkdir(parents=True)
+        (composition / "index.html").write_text(
+            '<div data-composition-src="scenes/hero.html"></div>', encoding="utf-8"
+        )
+        (composition / "scenes/hero.html").write_text(
+            '<template><link rel="stylesheet" href="../styles/main.css">'
+            '<style>.hero {background: url("../assets/product-evidence.png")}</style>'
+            '<img srcset="data:image/png;base64,AAAA 1x, ../assets/product-evidence.png 2x">'
+            '</template>', encoding="utf-8"
+        )
+        (composition / "styles/main.css").write_text('@import "base.css";', encoding="utf-8")
+        (composition / "styles/base.css").write_text(".hero {color: white}", encoding="utf-8")
+        (composition / "node_modules/demo/examples/unused.css").write_text(
+            'body {background: url(https://example.invalid/unused.png)}', encoding="utf-8"
+        )
+        _, result = self.validate()
+        self.assertEqual(result["errors"], [], result["errors"])
+        self.assertIn("styles/base.css", result["assets"]["checked"])
+        self.assertEqual(result["video_decode"], "success")
+        (composition / "scenes/hero.html").write_text(
+            '<template><style>@font-face {src: url("../assets/missing.woff2")}</style>'
+            '<div style="background: url(https://example.invalid/runtime.png)"></div></template>',
+            encoding="utf-8",
+        )
+        _, result = self.validate()
+        self.assertIn("assets/missing.woff2", result["assets"]["missing"])
+        self.assertIn("https://example.invalid/runtime.png", result["assets"]["external"])
+
     def test_audio_disabled_but_stream_present_fails(self):
         text = BRIEF.replace(
             "music=enabled; sfx=enabled; voiceover=disabled",

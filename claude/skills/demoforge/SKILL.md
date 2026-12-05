@@ -43,7 +43,7 @@ Use progressive disclosure; do not preload the skill tree.
 - Load only the selected tone, music cue JSON, frame preset, template or example. Never read whole asset directories.
 - Run scripts and CLI commands directly; inspect their source only when debugging, auditing or modifying them.
 - Read the narrowest relevant reference section. Do not recursively load a module's references or duplicate documentation into handoffs.
-- Keep the supplied editorial brief and factual production manifest as source of truth. For reproducible composition, use the same captured evidence, local media assets, and composition source; avoid runtime network fetches, wall-clock-dependent behavior and unseeded randomness. Seed any intentional randomness and record the seed in the brief. A consistent edit is expected from identical inputs; byte-identical MP4 output is not guaranteed across browser, OS or encoder versions. Pass forward concise product facts, user-supplied storyboard, design constraints, chosen assets and unresolved decisions; do not restate established context.
+- Keep the user's constraints, creative treatment and factual production manifest as source of truth. For reproducible composition, use the same captured evidence, local media assets, and composition source; avoid runtime network fetches, wall-clock-dependent behavior and unseeded randomness. Seed any intentional randomness and record the seed in the brief. A consistent edit is expected from identical inputs; byte-identical MP4 output is not guaranteed across browser, OS or encoder versions. Pass forward concise product facts, the authored treatment or supplied storyboard, design constraints, chosen assets and unresolved decisions; do not restate established context.
 - Preserve user approval, licensing, safety and QA gates. Token savings never justify skipping verification.
 - Keep the FFmpeg toolkit dormant by default. Load [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md) only for concrete preparation of supplied media or independent technical QA of the exported MP4; never preload its upstream scripts or references.
 
@@ -66,11 +66,11 @@ Choose the route from what the user actually supplied. Do not treat a URL as per
 
 This is a capture-and-inspection task, not a website modification task. Do not edit the supplied website or start a code/build feedback loop. For a repository app, run only the existing install/start commands needed to serve it locally; do not run production builds unless required by its documented local workflow. HyperFrames `capture` creates the editable video-project input; Playwright screenshots and browser video recordings provide independently inspectable evidence of the real running product. They serve related but different purposes. Store all evidence inside `<output-dir>/evidence/` and keep the evidence index with the final deliverables.
 
-Do not extract material for a creative plan. Gather only production facts, assets, technical constraints, and source evidence needed to execute the approved direction
+Gather verified product facts, usable source moments, creative opportunities, assets and technical constraints. Use that evidence to develop missing creative direction while preserving the user's locked copy, required shots and sequence constraints.
 
-## Step 2 — Prepare inputs
+## Step 2 — Develop the creative treatment and prepare inputs
 
-Read [references/step-2-plan.md](references/step-2-plan.md). This is production-input/preflight, not creative planning. Use the supplied script, storyboard, edit brief or reference as source of truth; do not author a new plan
+Read [references/step-2-plan.md](references/step-2-plan.md). When the user supplies a goal or incomplete direction, author the premise, scene progression and visual/sound approach in `creative-treatment.md`. When a complete storyboard or edit plan is supplied, preserve its locked sequence and develop the execution details. Always create `production-brief.md` for verified facts, source assets, constraints and machine-readable output specifications.
 
 When music is selected, include compact cue guidance. Read only the selected track's cue preset under `assets/music/cues/`; if absent, let composition-time detection handle it. Cue metadata is optional; story and readability take priority.
 
@@ -78,7 +78,7 @@ For `--real-sfx`, read `references/earshot/OPENVERSE.md` and `references/earshot
 
 When supplied source video/audio needs a specific preparation step before composition, load [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md) and keep its outputs under the run directory. Do not use it for scene composition, music/SFX mixing, or the final render.
 
-Gate: source intent, required assets, output specs and constraints are clear. Do not impose a 15–25 second default on supplied material. Validate the existing production brief or supplied timeline where possible
+Gate: the creative direction is coherent, required assets and constraints are understood, and `production-brief.md` exists. Do not impose a 15–25 second default on supplied material. Validate the factual production brief before composition:
 
 ```bash
 python <skill-dir>/scripts/validate_run.py --plan <output-dir>/production-brief.md
@@ -102,7 +102,7 @@ Read [references/step-3-compose.md](references/step-3-compose.md). Load HyperFra
 - **Reusable block/effect search:** `hyperframes-registry` before hand-building it.
 - Generic `hyperframes/SKILL.md` is capability lookup only; never invoke its intent interview or generic workflow.
 
-DemoForge implements the user's approved creative intent. It may choose technically necessary edit details—timing, trims, motion, transitions, compositing and sound placement—but must not invent the angle, script, storyboard, narrative order or claims. HyperFrames owns composition structure, exact animation timing, runtime, linting and render mechanics
+DemoForge owns the creative direction and edit: author missing narrative structure, scene order, visual language, transitions and sound placement from the verified material. Preserve the user's locked copy and sequence; never invent product facts, claims or evidence. Voiceover remains subject to the explicit narration approval rule above. HyperFrames owns composition structure, exact animation timing, runtime, linting and render mechanics.
 
 Write `<output-dir>/composition-brief.md`, then implement in `<output-dir>/composition/`.
 
