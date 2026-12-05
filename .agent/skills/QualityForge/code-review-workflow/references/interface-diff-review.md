@@ -1,6 +1,6 @@
 # Review the interface in a change
 
-Use this read-only mode when asked to review the user-facing impact of a PR, range, or working-tree change. It supplements engineering review, not replaces it. For unrestricted interface audits, use UIForge's UI Craft audit instead.
+Use this read-only mode when asked to review the user-facing impact of a PR, range, or working-tree change. It supplements engineering review rather than replacing it. For unrestricted interface audits, use UIForge's UI Craft audit instead.
 
 1. **Fix the comparison scope first.** Record the exact base and head commits for a PR/range (prefer the PR's actual base and merge base when comparing a branch). For working-tree reviews, name the current base commit and whether staged, unstaged, or relevant new files are included. Report gaps if either revision is inaccessible; do not invent a baseline or switch, stash, or mutate the user's checkout.
 2. **Trace affected states and callers.** Review changed UI and any directly affected consumer or state, including unchanged code whose behavior the diff changes. Cover applicable keyboard/focus, touch, responsive layout, accessible names/state announcements, error/loading/empty states, and motion. Apply the existing UIForge audit to these surfaces. Prefer evidence from existing local tests, safe previews or fixture-backed rendering; do not alter the implementation or query real user data.

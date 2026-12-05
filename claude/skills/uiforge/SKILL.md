@@ -17,7 +17,7 @@ Follow `.agent/rules/frontend-design-defaults.md` and existing project constrain
 | [`ui-ux-pro-max`](ui-ux-pro-max/SKILL.md) | Searching design-system intelligence, palettes, typography, charts, or stack-specific UX guidance | Searchable reference; does not override user brief |
 | [`landing-page-design`](landing-page-design/SKILL.md) | Creating or refining landing pages, hero sections, or marketing visual rhythm | Page-level structure & conversion |
 | [`visual-redesign`](visual-redesign/SKILL.md) | Redesigning an existing interface while preserving features, behavior, data, and brand | Behavior-preserving incremental redesign |
-| [`prototype`](prototype/SKILL.md) | Exploring multiple genuinely different, functional UI directions in an isolated picker | Explicit opt-in only |
+| [`prototype`](prototype/SKILL.md) | Comparing functional UI variants in a picker or inspecting reachable states of an existing component in a local workbench | Explicit opt-in only |
 | [`pixel-perfect`](pixel-perfect/SKILL.md) | Recreating a UI from supplied screenshots or visual references | Explicit opt-in only |
 | [`apple-design`](apple-design/SKILL.md) | Building or reviewing Apple-style direct manipulation, depth, typography, and restraint | Interaction & material principles |
 | [`break-ui`](break-ui/SKILL.md) | Stress-testing a component or screen with worst-case data and edge cases | Request-driven adversarial testing |

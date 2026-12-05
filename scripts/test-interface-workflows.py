@@ -17,6 +17,21 @@ WORKFLOWS = (
 
 
 class InterfaceWorkflowsTest(unittest.TestCase):
+    def test_composites_expose_the_new_specialist_modes(self):
+        routes = (
+            ("UIForge", "inspecting reachable states of an existing component",
+             "prototype/SKILL.md"),
+            ("QualityForge", "review interface changes introduced by a PR or diff",
+             "code-review-workflow"),
+        )
+        for composite, request, specialist in routes:
+            with self.subTest(composite=composite):
+                source = ROOT / ".agent" / "skills" / composite / "SKILL.md"
+                mirror = ROOT / "claude" / "skills" / composite.lower() / "SKILL.md"
+                rows = source.read_text(encoding="utf-8").splitlines()
+                self.assertTrue(any(request in row and specialist in row for row in rows))
+                self.assertEqual(source.read_bytes(), mirror.read_bytes())
+
     def test_packaged_workflow_references(self):
         for composite, specialist, filename, gate, invariants in WORKFLOWS:
             src = ROOT / ".agent" / "skills" / composite / specialist

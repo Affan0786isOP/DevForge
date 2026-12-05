@@ -12,7 +12,7 @@ Use this entrypoint to identify the smallest relevant quality workflow. This is 
 | User intent or observed problem | Specialist |
 |---|---|
 | Unexpected behavior, suspected defects, root-cause investigation, or explicit bug hunt | `bug-hunt` |
-| Prepare a change for review, request a review, or evaluate incoming review feedback | `code-review-workflow` |
+| Prepare or request a review, evaluate incoming feedback, or review interface changes introduced by a PR or diff | `code-review-workflow` |
 | Find unreachable code or unused files/exports | `prune-dead-code` |
 | Find unused packages or dependency entries | `prune-dependencies` |
 | Remove stale, redundant, or misleading docs/comments | `prune-docs-and-comments` |
