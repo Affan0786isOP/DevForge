@@ -20,6 +20,8 @@ Evaluate whether you are preparing code for review or responding to feedback on 
    - **Scope:** Received review comments from human reviewers, peers, or automated review bots; evaluating whether suggestions are sound, edge-case safe, and aligned with project constraints before applying edits.
    - **Reference File:** Read [receiving.md](references/receiving.md) for technical verification protocols, pushback guidelines, and anti-performative agreement rules.
 
+When asked for a **change-scoped interface review**, use the [interface diff review](references/interface-diff-review.md). The generic prepare/respond flows above stay unchanged; use this read-only route to attribute user-facing findings to the requested comparison.
+
 ## Core Universal Invariants
 1. **Never Performative Agreement:** Do not blindly say "You're completely right!" and paste unverified code. Inspect the codebase, verify claims against tests, and explain the technical rationale.
 2. **Fresh Verification Before Claiming Resolution:** Never mark a review comment resolved without executing the relevant tests or build commands to prove the fix works.

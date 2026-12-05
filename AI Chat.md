@@ -1,0 +1,9 @@
+# AI Chat
+
+## Targeted interface workflows
+
+- Added an explicitly requested UIForge state workbench for an existing component. It uses the actual data input boundary, synthetic fixtures, and a scratch surface excluded from deployment.
+- Added an explicitly requested, read-only QualityForge interface diff review. It distinguishes introduced defects, regressions and pre-existing findings and reports the limits of the evidence.
+- Added optional AnimForge frame-by-frame diagnosis for both motion directions, distinguishing browser-timed motion from JavaScript-driven values without changing shipping motion or reduced-motion policy.
+- Adapted only these workflows from `jakubkrehel/skills` at `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578`. License notices are included. No installation, new standalone skills, application changes, or deployments.
+- Verify with the AutoForge validation workflow and its focused mirror checks for UIForge, QualityForge, and AnimForge. These check skill docs and packaging, not rendered behavior in a downstream app. Existing mirror drift outside the checked composites is out of scope.
