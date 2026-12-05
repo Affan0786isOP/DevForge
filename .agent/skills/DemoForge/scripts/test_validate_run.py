@@ -332,6 +332,86 @@ class AssetTests(unittest.TestCase):
         self.assertEqual(result["errors"], [], result["errors"])
         self.assertNotIn("drafts/missing-draft.png", result["checked"])
 
+    def test_mounted_subcomposition_uses_project_assets_when_no_sibling_exists(self):
+        self.write("composition/index.html", '<div data-composition-src="scenes/hero.html"></div>')
+        self.write("composition/scenes/hero.html", (
+            '<template><link rel="stylesheet" href="styles/shared.css">'
+            '<style>@font-face {src: url("assets/brand.woff2")}</style>'
+            '<img src="assets/logo.svg" srcset="assets/logo.svg 1x, assets/logo.svg 2x">'
+            '<div style="background: url(assets/logo.svg)"></div></template>'
+        ))
+        self.write("composition/styles/shared.css", ".hero {color: white}")
+        self.write("composition/assets/brand.woff2", "fixture-local-font")
+        self.write("composition/assets/logo.svg", "<svg/>")
+        result = self.validate()
+        self.assertEqual(result["errors"], [], result["errors"])
+        self.assertIn("assets/logo.svg", result["checked"])
+        self.assertIn("assets/brand.woff2", result["checked"])
+        self.assertIn("styles/shared.css", result["checked"])
+        (self.composition / "assets/logo.svg").unlink()
+        self.write("composition/assets/brand.woff2", "")
+        self.assertEqual(self.validate()["missing"], ["assets/brand.woff2", "assets/logo.svg"])
+
+    def test_declared_mounted_html_is_not_rescanned_as_standalone(self):
+        self.write("composition/index.html", '<div data-composition-src="scenes/hero.html"></div>')
+        self.write("composition/scenes/hero.html", '<template><img src="assets/logo.svg"></template>')
+        self.write("composition/assets/logo.svg", "<svg/>")
+        result = self.validate(["composition/scenes/hero.html"])
+        self.assertEqual(result["errors"], [], result["errors"])
+        self.assertNotIn("scenes/assets/logo.svg", result["checked"])
+
+    def test_mounted_subcomposition_prefers_existing_sibling_even_when_empty(self):
+        self.write("composition/index.html", '<div data-composition-src="scenes/hero.html"></div>')
+        self.write("composition/scenes/hero.html", '<template><img src="assets/logo.svg"></template>')
+        self.write("composition/assets/logo.svg", "<svg/>")
+        self.write("composition/scenes/assets/logo.svg", "")
+        result = self.validate()
+        self.assertEqual(result["missing"], ["scenes/assets/logo.svg"])
+        self.assertNotIn("assets/logo.svg", result["checked"])
+        self.write("composition/scenes/assets/logo.svg", "<svg/>")
+        self.assertEqual(self.validate()["errors"], [])
+
+    def test_mounted_parent_paths_keep_source_relative_resolution(self):
+        self.write("composition/index.html", '<div data-composition-src="scenes/nested/hero.html"></div>')
+        self.write("composition/scenes/nested/hero.html", (
+            '<template><img src="../assets/logo.svg">'
+            '<img src="../../assets/logo.svg">'
+            '<img src="../../../outside.svg"></template>'
+        ))
+        self.write("composition/assets/logo.svg", "<svg/>")
+        self.write("outside.svg", "<svg/>")
+        result = self.validate()
+        self.assertEqual(result["missing"], ["scenes/assets/logo.svg"])
+        self.assertIn("assets/logo.svg", result["checked"])
+        self.assertEqual(sum("escapes its project directory" in error for error in result["errors"]), 1)
+
+    def test_iframe_standalone_html_and_external_css_keep_file_relative_paths(self):
+        self.write("composition/index.html", (
+            '<div data-composition-src="scenes/hero.html"></div>'
+            '<iframe src="scenes/hero.html"></iframe>'
+        ))
+        self.write("composition/scenes/hero.html", (
+            '<!doctype html><html><head><link rel="stylesheet" href="styles/shared.css"></head>'
+            '<body><img src="assets/logo.svg"></body></html>'
+        ))
+        self.write("composition/scenes/styles/shared.css", '.hero {background: url(assets/bg.svg)}')
+        self.write("composition/scenes/standalone.html", '<img src="assets/standalone.svg">')
+        for name in ("logo", "bg", "standalone"):
+            self.write(f"composition/assets/{name}.svg", "<svg/>")
+        result = self.validate(["composition/scenes/standalone.html"])
+        self.assertEqual(result["missing"], [
+            "scenes/assets/logo.svg", "scenes/assets/standalone.svg", "scenes/styles/assets/bg.svg",
+        ])
+
+    def test_mounted_project_fallback_cannot_follow_symlink_outside_project(self):
+        self.write("composition/index.html", '<div data-composition-src="scenes/hero.html"></div>')
+        self.write("composition/scenes/hero.html", '<template><img src="assets/logo.svg"></template>')
+        outside = self.write("outside.svg", "<svg/>")
+        (self.composition / "assets").mkdir()
+        (self.composition / "assets/logo.svg").symlink_to(outside)
+        result = self.validate()
+        self.assertTrue(any("escapes its project directory" in error for error in result["errors"]))
+
     def test_declared_html_and_css_assets_are_additional_traversal_roots(self):
         self.write("extras/required.html", '<img src="images/missing.png">')
         self.write("extras/required.css", '@import "theme.css";')

@@ -218,12 +218,12 @@ class _ResourceParser(HTMLParser):
         if tag in {"img", "source"} and attrs.get("srcset"):
             values.extend(_srcset_references(attrs["srcset"]))
         if attrs.get("data-composition-src"):
-            values.append(attrs["data-composition-src"])
+            self.refs.append((self.page, attrs["data-composition-src"], True))
         if attrs.get("style"):
             values.extend(_css_references(attrs["style"]))
         if tag == "style":
             self.style_parts = []
-        self.refs.extend((self.page, value) for value in values)
+        self.refs.extend((self.page, value, False) for value in values)
 
     def handle_data(self, data):
         if self.style_parts is not None:
@@ -231,7 +231,7 @@ class _ResourceParser(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "style" and self.style_parts is not None:
-            self.refs.extend((self.page, value) for value in _css_references("".join(self.style_parts)))
+            self.refs.extend((self.page, value, False) for value in _css_references("".join(self.style_parts)))
             self.style_parts = None
 
 
@@ -239,16 +239,17 @@ def _asset_errors(output_dir: Path, composition_dir: Path, required_assets: list
     """Check the static dependency graph of the entry page and declared assets."""
     output_dir, composition_dir = output_dir.resolve(), composition_dir.resolve()
     missing, external, checked, errors = [], [], [], []
-    pending, visited = [], set()
+    pending, declared, visited = [], [], set()
 
-    def check_local(candidate, root, label):
+    def check_local(candidate, root, label, mounted=False):
         checked.append(label)
         if not candidate.is_file() or candidate.stat().st_size <= 0:
             missing.append(label)
         elif candidate.suffix.lower() in {".html", ".htm", ".css"}:
-            pending.append((candidate, root))
+            queue = declared if mounted is None else pending
+            queue.append((candidate, root, mounted))
 
-    def inspect(reference, page, root):
+    def inspect(reference, page, root, mounted, subcomposition):
         reference = reference.strip()
         parsed = urlsplit(reference)
         if parsed.scheme in {"data", "blob", "javascript"} or reference.startswith("#"):
@@ -260,11 +261,16 @@ def _asset_errors(output_dir: Path, composition_dir: Path, required_assets: list
             return
         raw = unquote(parsed.path)
         candidate = root / raw.lstrip("/") if raw.startswith("/") else page.parent / raw
+        # HyperFrames rebases mounted HTML: existing siblings win, otherwise
+        # plain relative assets use the project root. Explicit ../ stays local.
+        if (mounted and not raw.startswith(("/", "../")) and raw != ".."
+                and _within(candidate, root) and not candidate.exists()):
+            candidate = root / raw
         if not _within(candidate, root):
             errors.append(f"Asset reference escapes its project directory: {reference!r}.")
             return
         candidate = candidate.resolve()
-        check_local(candidate, root, str(candidate.relative_to(root)))
+        check_local(candidate, root, str(candidate.relative_to(root)), subcomposition)
 
     if composition_dir.is_dir():
         check_local(composition_dir / "index.html", composition_dir, "index.html")
@@ -275,23 +281,30 @@ def _asset_errors(output_dir: Path, composition_dir: Path, required_assets: list
             errors.append(f"Unsafe Required asset path in production brief: {asset!r}.")
             continue
         root = composition_dir if _within(candidate, composition_dir) else output_dir
-        check_local(candidate, root, str(rel))
-    while pending:
-        page, root = pending.pop()
-        if (page, root) in visited:
+        check_local(candidate, root, str(rel), mounted=None)
+    while pending or declared:
+        # Discover actual mount contexts before treating declared HTML as an
+        # additional standalone root; a listed scene may already be mounted.
+        page, root, mounted = (pending or declared).pop()
+        if mounted is None:
+            if (page, root, True) in visited:
+                continue
+            mounted = False
+        if (page, root, mounted) in visited:
             continue
-        visited.add((page, root))
+        visited.add((page, root, mounted))
         try:
             text = page.read_text(encoding="utf-8")
             if page.suffix.lower() == ".css":
-                refs = ((page, value) for value in _css_references(text))
+                refs = ((page, value, False) for value in _css_references(text))
+                mounted = False
             else:
                 parser = _ResourceParser(page)
                 parser.feed(text)
                 parser.close()
                 refs = parser.refs
-            for source_page, reference in refs:
-                inspect(reference, source_page, root)
+            for source_page, reference, subcomposition in refs:
+                inspect(reference, source_page, root, mounted, subcomposition)
         except (OSError, UnicodeDecodeError, ValueError) as exc:
             errors.append(f"Could not inspect composition resource {page}: {exc}")
     if missing:

@@ -29,7 +29,18 @@
 - Starting head: 27 validator/SFX unit tests and four real-media validator integration tests passed locally. Targeted reproductions demonstrated the reported asset and render-test failures despite those passing suites.
 - Repair verification: 37 validator/SFX unit tests and eight render-helper tests pass with Python site packages disabled; all seven FFmpeg/real-media integration tests pass locally. Python compilation and DemoForge frontmatter validation pass.
 - New tests reproduced the failures before implementation. Coverage includes modular/inline/static assets, ignored unused drafts, silent/nonfinite/malformed loudness measurements, requested-only variant reporting and the disabled-audio path.
-- Independent review results will be appended after each branch-versus-main audit cycle. Full HyperFrames rendering and SFX restoration remain covered by the branch CI jobs.
+- Feature-notes-only application check: a separate GPT-6 Astra agent authored an 18-second silent fictional DeskTimer treatment and production brief without requiring a storyboard. It preserved the locked title, factual limits and disabled audio modes; preparation validation passed. This checked workflow behavior, not rendered creative quality.
+- Commit `366d000` passed the full DemoForge CI run `47534984918`: validator/mirror checks, real-media integration, restoration and verification of all 260 SFX assets, and all four HyperFrames audio variants at 24 seconds / 720 frames. The other four PR workflows also passed.
+
+### Independent audit cycle 1
+
+- Audited remote head `366d0003d7ee878b4145a3b8aabad04c37050213` against `main` at `ba65c318c05cec10e8bf6099e54c984c95f0b28c`: all 38 changed files, with 16 byte-identical canonical/Claude pairs checked and deduplicated for reading.
+- Separate GPT-6 Astra Hunter, Skeptic and Referee agents independently examined the code. Hunter reported one finding; Skeptic accepted it; Referee confirmed one actionable Medium defect, with frequency 4, impact 5 and risk score 20. No findings were dismissed and none required low-confidence manual review.
+- Root cause: asset traversal loses the distinction between an inlined HyperFrames sub-composition and standalone HTML. A valid `assets/logo.svg` inside `scenes/hero.html` is incorrectly checked only at `scenes/assets/logo.svg`.
+- The pinned HyperFrames 0.10.10 resolver supports existing sibling assets and otherwise retains plain project-root references. Verified against upstream commit `792b8494b922c6748f8617c8e858ef8d9f2aaa83`, including `packages/parsers/src/rewriteSubCompPaths.ts`, its regression tests and the compiler caller.
+- The reviewer independently passed all 52 local tests before reproducing this missing case. Repair must retain sub-composition context, ordinary external CSS/standalone HTML semantics, containment checks and missing/empty asset rejection; then rerun the full branch-versus-main audit.
+- Cycle 1 repair retains mounted-scene context on dependency edges, applies sibling-first/project-root fallback to mounted HTML, and discovers reachable contexts before traversing otherwise unreferenced declared HTML. Six focused regressions cover root assets, declared mounted scenes, existing/empty siblings, explicit parent paths, standalone/iframe/CSS semantics and fallback containment. Before the implementation, the added tests produced three failures; after the implementation, all 43 validator/SFX tests pass.
+- Combined repair verification: 43 validator/SFX tests, eight render-helper tests and seven real-media/FFmpeg integration tests pass (58 total). The two modified canonical/Claude pairs are byte-identical. A fresh full branch-versus-main Hunter pass follows this repair.
 
 ### Release boundary
 
