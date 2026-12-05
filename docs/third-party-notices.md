@@ -490,6 +490,13 @@ The modeling material from omer-metin/skills-for-antigravity is Apache-2.0 licen
 
 
 
+## DemoForge SFX — Kenney CC0
+
+DemoForge's SFX manifest inventories 260 recordings attributed to Kenney by the pinned upstream SFX analysis and Kenney asset catalogue. The snapshot is sourced from [latent-spaces/brag](https://github.com/latent-spaces/brag/tree/06379432a9243c951dfcc051153be18d2d261044/skills/brag/assets/sfx), pinned to commit `06379432a9243c951dfcc051153be18d2d261044`. The source records these Kenney asset packs as CC0/public domain; see [Casino Audio](https://kenney.nl/assets/casino-audio), [Impact Sounds](https://kenney.nl/assets/impact-sounds), [Interface Sounds](https://kenney.nl/assets/interface-sounds), [UI Audio](https://kenney.nl/assets/ui-audio), and Kenney's [licence FAQ](https://kenney.nl/support).
+
+The complete source/hash/size inventory is `.agent/skills/DemoForge/assets/sfx/source-manifest.json`. Nine casino recordings are included as repository assets. The other 251 are retrieved only when needed into an isolated workspace by `scripts/sync_sfx_assets.py`; the script verifies the Git blob SHA-1 and expected byte count before accepting each file and performs a final full-inventory verification. No claim is made that all 260 binary assets are stored in this repository.
+
+
 ## DemoForge — FFmpeg Skill — MIT
 
 DemoForge vendors the local media-tool runtime and reference documentation from [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), pinned to commit `e710a9a822c13cba25374fc2529f2322eeab501b` (2026-12-01). The upstream `SKILL.md`, `scripts/`, `references/`, and complete MIT license are retained under `.agent/skills/DemoForge/references/ffmpeg/upstream/`. The integration is an optional source-media preparation and read-only final-MP4 QA module; HyperFrames remains DemoForge's sole composition, audio-mix, and final-render system. Upstream source files are retained verbatim; DemoForge-specific routing and boundaries are documented in `.agent/skills/DemoForge/references/ffmpeg/SKILL.md`.

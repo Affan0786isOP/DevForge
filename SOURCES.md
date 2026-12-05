@@ -16,7 +16,7 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 | [blader/humanizer](https://github.com/blader/humanizer) | `VoiceForge/blader-rewrite` and legacy `.agent/skills/VoiceForge/legacy-humanizer` package snapshot | `VoiceForge/blader-rewrite` remains an exact byte-for-byte match by Git blob SHA. The legacy `.agent/skills/VoiceForge/legacy-humanizer` package explicitly records `blader` as author, links the canonical repository in its plugin manifest and retained upstream README, and contains a 4.1.0 package snapshot. The current public `main` entrypoint is 4.0.0, so do not call the retained 4.1.0 snapshot byte-identical to current upstream. |
 | [shir-danishyar/humanize](https://github.com/shir-danishyar/humanize) | `VoiceForge/shir-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
 | [seyedehsanhadi/sloptrim](https://github.com/seyedehsanhadi/sloptrim) | `VoiceForge/sloptrim-validation` | The retained upstream skill file is byte-for-byte identical by Git blob SHA. |
-| [latent-spaces/brag](https://github.com/latent-spaces/brag) | `brag` composite | Strong content match (approximately 88% normalized word overlap). DevForge's workflow should be treated as adapted, not byte-identical. The local composite routes to embedded HyperFrames implementation references and optional Earshot/Openverse audio modules. |
+| [latent-spaces/brag](https://github.com/latent-spaces/brag) | DemoForge composite adaptation and SFX source snapshot | The workflow is an adaptation (approximately 88% normalized word overlap), not byte-identical. The SFX inventory is pinned to commit `06379432a9243c951dfcc051153be18d2d261044` and records 260 Kenney CC0 clips with source Git blob SHA-1 and byte size; nine casino recordings are tracked here and 251 are restored into isolated workspaces when required. The local composite routes to embedded HyperFrames implementation references and optional Earshot/Openverse audio modules. |
 | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) | DemoForge's optional real-audio workflow | Vendored agent guidance, real-sound references, templates and scripts from pinned release `v0.4.1` (commit `4ac3d2ac2b151e1c23376f9ce7f3047a17050013`), under MIT; see `.agent/skills/DemoForge/references/earshot/LICENSE`. Runtime is installed separately and only for explicit real-audio requests. |
 | [udaysharmadev/Gravitas](https://github.com/udaysharmadev/Gravitas) | `gravitas` | Upstream skill identified at `skills/gravitas/SKILL.md`, compared at commit `e0d22cd4f7639b1af3899bc3e70d314b2ae6339a`. The DevForge file is an adapted version, not a byte-for-byte match. |
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | DemoForge's embedded HyperFrames references: animation, audio, CLI, core, creative, keyframes, registry, and root reference areas | Compared against upstream commit [`9d148d288aa1ea1ad4ea687fc21d92f8b5008286`](https://github.com/heygen-com/hyperframes/tree/9d148d288aa1ea1ad4ea687fc21d92f8b5008286): 121 of 270 files in the embedded reference tree are byte-for-byte identical. The `hyperframes-animation/SKILL.md` entrypoint is an exact match. |
@@ -87,6 +87,8 @@ The following skills were identified by the project owner as original work and a
 - `.agent/skills/doc-audit-sync/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 - `.agent/skills/3DForge/blender-python/SKILL.md` and `.agent/skills/3DForge/blender-python/references/procedural-patterns.md`
+- `.agent/skills/DemoForge/references/production-craft-standard.md` — locally authored editor-grade production and release standard; its Claude mirror is byte-identical.
+- DemoForge's `scripts/sync_sfx_assets.py`, `scripts/run_hyperframes_render_tests.py`, and `scripts/test_validator_integration.py` are locally authored. The existing `validate_run.py` and `test_validate_run.py` were extended. Their canonical/Claude counterparts are verified by blob SHA and CI byte comparisons.
 
 ## Skills with no confirmed upstream source yet
 
@@ -121,6 +123,13 @@ The two supporting references `AutoForge/brainstorming/references/process-flow.m
 ## Audit status
 
 The current repository tree contains 228 `SKILL.md` paths: 114 canonical `.agent/skills/` files and 114 generated `claude/skills/` mirror files. Each tree contains 113 DevForge skill entrypoints plus one retained FFmpeg upstream source snapshot; the upstream snapshot is not a DevForge entrypoint. These files represent 120 unique definitions by Git blob identity. Of the 113 canonical/mirror skill-entrypoint pairs, 107 are byte-identical and six retain distinct content. The canonical 113-entrypoint inventory is listed in `IMPORT_MANIFEST.md`. This inventory does not establish complete upstream provenance.
+
+### DemoForge support provenance counts
+
+- One locally authored `production-craft-standard.md` supporting reference is mirrored byte-for-byte; it does not change the 113-skill-entrypoint count.
+- The SFX manifest inventories 260 source assets: 9 audio files are version-controlled and 251 are restored on demand. Every manifest entry records its source path, Git blob SHA-1 and expected byte size.
+- Three new local scripts were added (`sync_sfx_assets.py`, `run_hyperframes_render_tests.py`, `test_validator_integration.py`); two existing validator files (`validate_run.py`, `test_validate_run.py`) were extended. All five have canonical/Claude mirror pairs and are covered by byte-comparison CI.
+- CI renders four actual HyperFrames audio modes and publishes output media/evidence as a temporary artifact rather than committing generated MP4/JPEG binaries.
 
 
 ## AgentForge provenance

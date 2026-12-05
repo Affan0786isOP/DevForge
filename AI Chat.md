@@ -9,3 +9,60 @@
 - Verify with the AutoForge validation workflow and its focused mirror checks for UIForge, QualityForge, and AnimForge. These check skill docs and packaging, not rendered behavior in a downstream app. Existing mirror drift outside the checked composites is out of scope.
 - First packaging run passed ([CI #190](https://github.com/Affan0786isOP/DevForge/actions/runs/47534888499)). Review added explicit parent-composite routes and matching mirror checks so the two new UI workflows can be discovered without directly invoking a nested specialist. Recheck the workflow at the final branch head.
 - Merged `feat/targeted-interface-workflows` at `eeb79fc` into `main`; [branch CI #192](https://github.com/Affan0786isOP/DevForge/actions/runs/47534981076) passed routing, workflow smoke tests and targeted mirror verification. The merge itself changes only this log relative to the tested branch tree.
+
+## 2026-12-05 — DemoForge consolidation repair and independent review
+
+### Request and scope
+
+- Continue on `feat/demoforge-editor-grade-consolidation` for PR #35; do not merge to `main`.
+- Fix the confirmed diff-review findings, then repeat independent branch-versus-main audits and repairs until a reviewer finds zero actionable errors.
+- Starting head: `04160e3496b4c049919c470ae782fb5a8ad7e9d6`; comparison base: `main` at `ba65c318c05cec10e8bf6099e54c984c95f0b28c`.
+- No `AI Chat.md` existed in the starting repository tree. This file records the work and continuing context.
+
+### Engineering and review policy
+
+- Read AutoForge, QualityForge, AgentForge, the native-capability-first skill guidelines, and the minimal/robust engineering invariants.
+- Use QualityForge's `bug-hunt` Hunter → Skeptic → Referee sequence with isolated reviewer contexts. A Hunter pass with zero findings skips the empty challenge stages.
+- Rate realistic frequency and impact from 1–10; retain actionable findings only when their product is at least 5. Exclude speculative future requirements and contrived cases.
+- Keep canonical DemoForge and changed Claude mirror files byte-identical. Preserve verified facts, locked user copy/sequence, opt-in narration, licensing gates and the separate real-source creative-quality release gate.
+
+### Repairs implemented
+
+- Align the entrypoint and composition handoff with autonomous creative treatment creation when no storyboard is supplied.
+- Validate reachable static assets, including inline CSS and HyperFrames sub-compositions, without scanning unused drafts or dependency examples.
+- Reject silent or invalid loudness measurements in enabled-audio render fixtures.
+- Report only the requested render-test variants in single-variant runs.
+- Add behavioral regressions and include them in CI before the independent review cycle.
+
+### Validation and review record
+
+- Starting head: 27 validator/SFX unit tests and four real-media validator integration tests passed locally. Targeted reproductions demonstrated the reported asset and render-test failures despite those passing suites.
+- Repair verification: 37 validator/SFX unit tests and eight render-helper tests pass with Python site packages disabled; all seven FFmpeg/real-media integration tests pass locally. Python compilation and DemoForge frontmatter validation pass.
+- New tests reproduced the failures before implementation. Coverage includes modular/inline/static assets, ignored unused drafts, silent/nonfinite/malformed loudness measurements, requested-only variant reporting and the disabled-audio path.
+- Feature-notes-only application check: a separate GPT-6 Astra agent authored an 18-second silent fictional DeskTimer treatment and production brief without requiring a storyboard. It preserved the locked title, factual limits and disabled audio modes; preparation validation passed. This checked workflow behavior, not rendered creative quality.
+- Commit `366d000` passed the full DemoForge CI run `47534984918`: validator/mirror checks, real-media integration, restoration and verification of all 260 SFX assets, and all four HyperFrames audio variants at 24 seconds / 720 frames. The other four PR workflows also passed.
+
+### Independent audit cycle 1
+
+- Audited remote head `366d0003d7ee878b4145a3b8aabad04c37050213` against `main` at `ba65c318c05cec10e8bf6099e54c984c95f0b28c`: all 38 changed files, with 16 byte-identical canonical/Claude pairs checked and deduplicated for reading.
+- Separate GPT-6 Astra Hunter, Skeptic and Referee agents independently examined the code. Hunter reported one finding; Skeptic accepted it; Referee confirmed one actionable Medium defect, with frequency 4, impact 5 and risk score 20. No findings were dismissed and none required low-confidence manual review.
+- Root cause: asset traversal loses the distinction between an inlined HyperFrames sub-composition and standalone HTML. A valid `assets/logo.svg` inside `scenes/hero.html` is incorrectly checked only at `scenes/assets/logo.svg`.
+- The pinned HyperFrames 0.10.10 resolver supports existing sibling assets and otherwise retains plain project-root references. Verified against upstream commit `792b8494b922c6748f8617c8e858ef8d9f2aaa83`, including `packages/parsers/src/rewriteSubCompPaths.ts`, its regression tests and the compiler caller.
+- The reviewer independently passed all 52 local tests before reproducing this missing case. The Referee required preserving sub-composition context, ordinary external CSS/standalone HTML semantics, containment checks and missing/empty asset rejection, followed by another full branch-versus-main audit.
+- Cycle 1 repair retains mounted-scene context on dependency edges, applies sibling-first/project-root fallback to mounted HTML, and discovers reachable contexts before traversing otherwise unreferenced declared HTML. Six focused regressions cover root assets, declared mounted scenes, existing/empty siblings, explicit parent paths, standalone/iframe/CSS semantics and fallback containment. Before the implementation, the added tests produced three failures; after the implementation, all 43 validator/SFX tests pass.
+- Combined repair verification: 43 validator/SFX tests, eight render-helper tests and seven real-media/FFmpeg integration tests pass (58 total). The two modified canonical/Claude pairs are byte-identical. Repair committed as `88b55d33aad869a8fa078f0319d4edb13bccd3c6` on the same feature branch.
+
+### Independent audit cycle 2 — clean
+
+- A fresh isolated GPT-6 Astra Hunter audited the full branch at `88b55d33aad869a8fa078f0319d4edb13bccd3c6` against `main` at `ba65c318c05cec10e8bf6099e54c984c95f0b28c` (19 commits ahead, zero behind).
+- Coverage: all 38 changed files, reading 22 unique complete contents after checking all 16 canonical/Claude pairs for byte equality. The reviewer independently passed all 58 local tests and verified relevant behavior against the pinned HyperFrames implementation.
+- Result: **0 errors found** under the repository's actionable-error rules; **TOTAL FINDINGS: 0; TOTAL SCORE: 0**. The frequency/impact threshold and non-speculative-use rule were unchanged.
+- Per QualityForge's zero-finding shortcut, this clean Hunter pass required no empty Skeptic or Referee stages. This entry records the reviewed code commit; the subsequent change is the audit record itself.
+
+### Release boundary
+
+The synthetic HyperFrames fixture tests rendering and delivery mechanics. A representative real-source video still needs the visual/audio review described in PR #35 before release; an error-free code review does not replace that check.
+
+### Merge preparation
+
+- The user subsequently approved merging PR #35. Merged current `main` at `a656daf` into the PR branch, retaining the independent audit record, targeted interface workflow history, and both upstream notices. No DemoForge runtime behavior was edited while resolving the conflict. Recheck PR CI at the new head before merging.
