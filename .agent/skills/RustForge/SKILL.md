@@ -1,6 +1,6 @@
 ---
 name: rustforge
-description: Use when working on Rust code, Rust-specific design or review, Rust tests or tooling, or porting software into Rust.
+description: Use when working on Rust code, Rust-specific design or review, Rust tests or tooling, or porting software into Rust, including profiling slow non-Rust applications and accelerating measured hot paths with Rust.
 ---
 
 # RustForge
@@ -35,7 +35,8 @@ RustForge adds Rust-specific decision guidance and routes to the smallest releva
 - Unsafe soundness → `unsafe-rust`
 - Test strategy or differential tests → `rust-testing`
 - Rust-specific review readiness → `rust-code-review`
-- Measured performance problem → `rust-performance`
+- Measured performance problem in existing Rust → `rust-performance`
+- Profiling or selective Rust acceleration of a non-Rust application → [fast-anything workflow](references/fast-anything/workflow.md), only when a representative workload and a supported runtime make this route suitable. For ordinary ports, use the existing porting specialists.
 - Production diagnostics → `rust-observability`
 - Documentation or crate publishing → `rust-docs`
 - Dependencies, advisories, licenses, supply chain → `rust-supply-chain`
@@ -54,6 +55,8 @@ Preserve observable behavior before improving it. Define a parity contract and s
 Select checks from the actual project and change: inspect its workspace/targets and existing CI first. Prefer supported native test and code-analysis capabilities; use project-supported Rust commands such as formatting, tests, build, or linting only when applicable and available. Run focused checks first, expand based on risk, and never claim an unrun check passed.
 
 ## Source and limitations
+
+Optional selective acceleration runtime: [fast-anything](references/fast-anything/runtime-and-installation.md). Load its workflow only for the targeted optimization route; it is not required for general Rust tasks. Keep native profiling/porting tools when they already satisfy the task and preserve the same verification gates.
 
 Source: [rewrite-rs/skills](https://github.com/rewrite-rs/skills), pinned in the map. The DevForge router and map are integration materials; the full upstream specialist files are linked, not vendored. Do not claim their complete instructions were loaded unless they were accessible. If source material is unavailable, proceed only with reliable knowledge and project evidence; ask for the source when exact upstream procedure is essential.
 

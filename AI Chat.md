@@ -1,5 +1,15 @@
 # AI Chat
 
+## 2026-12-07 — RustForge / fast-anything integration
+
+- User approved executing the integration on a separate branch in accordance with DevForge documentation and requested subagents. Base: `fa57952342b51d54275a0318f9fdce3382018440`; upstream source pin: `029942b822119bdbcb8a7762c59d257aec026a51` (Cargo version 1.6.0).
+- Read the existing RustForge router/map, AutoForge, writing-skills, native-capability-first guidelines, minimal engineering invariants, AgentForge capability/coordination rules, QualityForge/bug-hunt, source/import notices and this log. Keep this a skill-authoring task; runtime usage in downstream projects remains under AutoForge.
+- Add a progressive reference-only fast-anything route for measured non-Rust hotspots. Preserve existing specialists, approval boundaries, native-first fallback, and original behavior. Pin source, preserve MIT notice, retain existing BSD notice, and avoid automatic installation, autonomous upstream agent dispatch and forced enable.
+- Add CI coverage for the RustForge mirror and isolated upstream synthetic Python/TypeScript examples, including failed verification, stale source rejection, rollback and JSON check results. Runtime fixture tests use upstream reference ports, not generated-by-agent ports or a representative downstream performance claim.
+- Coordinator self-review found a potential false-positive runtime smoke test: matching application output could be a silent original-language fallback. Added native-binding probes before enable, during enable, with per-run fallback and after disable; clarified held-out feedback handling. AutoForge universal-routing validation passed on the initial implementation (run 47750770825); runtime and final-head validation remain pending.
+- Environment limitation: no native subagent runner or local Rust toolchain was available. Implementation uses GitHub's branch and Git object APIs instead of a local private-repository worktree; no paid external agent calls. Independent Hunter/Skeptic/Referee review and actual runtime CI results are required before declaring release-ready. Do not infer a clean audit from this change log.
+
+
 ## Targeted interface workflows
 
 - Added an explicitly requested UIForge state workbench for an existing component. It uses the actual data input boundary, synthetic fixtures, and a scratch surface excluded from deployment.
