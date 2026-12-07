@@ -47,10 +47,27 @@ def exercise(binary, source, command, original_file):
                 app_env["FAST_ANYTHING_DISABLE"] = "1"
             return run(command, project, env=app_env)
 
+        def native_binding(disabled=False):
+            probe_env = dict(env)
+            if disabled:
+                probe_env["FAST_ANYTHING_DISABLE"] = "1"
+            if original_file.endswith(".py"):
+                probe = ["python", "-c", "import inspect, fuzzy; print(int(inspect.isbuiltin(fuzzy.find_duplicates)))"]
+            else:
+                probe = ["node", "--input-type=module", "-e",
+                         "import { findDuplicates } from './fuzzy.ts'; "
+                         "console.log(Number(Function.prototype.toString.call(findDuplicates).includes('[native code]')))"]
+            return run(probe, project, env=probe_env).strip() == b"1"
+
         baseline = app()
+        assert not native_binding(), "Expected original function before enable"
         cli("scan", "--explain", "--", *command)
         scan = json.loads(cli("--json", "scan", "--", *command))
-        candidate = next(h for h in scan["hotspots"] if h["worth_porting"])
+        candidates = [h for h in scan["hotspots"] if h["worth_porting"]]
+        assert candidates, "No eligible hotspot in synthetic fixture"
+        candidate = candidates[0]
+        expected_function = "find_duplicates" if original_file.endswith(".py") else "findDuplicates"
+        assert candidate["id"].endswith("." + expected_function), candidate["id"]
         port_id = candidate["id"]
         port = json.loads(cli("--json", "port", port_id))
         editable = Path(port["lib_rs"])
@@ -97,6 +114,8 @@ def exercise(binary, source, command, original_file):
         assert json.loads(cli("--json", "verify", port_id))["ok"]
         cli("enable", port_id)
         try:
+            assert native_binding(), "Enabled function silently fell back to original"
+            assert not native_binding(disabled=True), "Per-run fallback did not restore original function"
             assert app() == baseline
             assert app(disabled=True) == baseline
             checked = json.loads(cli("--json", "check", "--runs", "3", "--max-slowdown", "3"))
@@ -109,6 +128,7 @@ def exercise(binary, source, command, original_file):
         finally:
             cli("disable", port_id)
         assert original.read_bytes() == before
+        assert not native_binding(), "Disable did not restore original function"
         assert app() == baseline
 
 
