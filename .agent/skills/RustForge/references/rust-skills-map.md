@@ -40,6 +40,10 @@ These links point to the exact upstream skill at the pinned revision. They are e
 - [setup-rust-ci](https://github.com/rewrite-rs/skills/blob/3401e9684565e101c8da6c196f66c01160f77c9a/skills/misc/setup-rust-ci/SKILL.md) — CI workflow.
 - [setup-rust-pre-commit](https://github.com/rewrite-rs/skills/blob/3401e9684565e101c8da6c196f66c01160f77c9a/skills/misc/setup-rust-pre-commit/SKILL.md) — local commit-time checks.
 
+## Selective acceleration (optional runtime)
+
+- [fast-anything workflow](fast-anything/workflow.md) — profile supported non-Rust applications, select portable CPU hotspots, record representative calls, implement a Rust port, replay, enable in isolation, benchmark and roll back when necessary. Load `port-to-rust` plus the applicable source-language specialist when available; add `rust-testing`, `rust-ffi`, `unsafe-rust`, or `rust-performance` only for a distinct decision. For already-Rust code, use `rust-performance`; for I/O-bound code or unsupported runtimes, use suitable native profiling and the ordinary porting route. Do not run both profiling pipelines merely to satisfy this map.
+
 ## Routing examples
 
 - **Positive:** "Make this Rust async operation cancellation-safe" → `async-rust`; add `rust-concurrency` only if a separate synchronization concern is present.

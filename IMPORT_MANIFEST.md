@@ -131,6 +131,7 @@
 
 - Imported the complete supporting reference trees for `QualityForge/prune-dependencies`, `QualityForge/prune-docs-and-comments`, and `QualityForge/prune-tests` from the pinned RusticStack source; see `SOURCES.md` and `docs/third-party-notices.md`.
 - RustForge includes a local routing entrypoint, specialist map, and BSD-3-Clause license. Its 28 upstream specialist files are pinned external links, not vendored files.
+- RustForge's optional fast-anything references (`.agent/skills/RustForge/references/fast-anything/`: `workflow.md`, `runtime-and-installation.md`, `verification-and-safety.md`, `PROVENANCE.md`, `LICENSE-MIT`) adapt the pinned upstream workflow at `029942b822119bdbcb8a7762c59d257aec026a51`; no standalone skill, plugin or runtime source is imported. Dedicated CI exercises the pinned runtime using synthetic examples and reference ports.
 - REAForge includes one local composite router and six adapted, independently invocable upstream entrypoints, plus 10 progressive references, a responsible-use reference, and the upstream MIT license. The imported material is pinned to `morluto/rea` commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9`; REA runtime code and providers are not vendored.
 
 ## UIForge composite
