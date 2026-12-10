@@ -61,6 +61,20 @@ updated 2026-09-02).
 
 > Field data is what Google uses for ranking. Lab data is useful for debugging.
 
+### Is the slow part the device or the connection?
+
+For a complaint about a slow phone or laptop, repeat the **same route and interaction** in four lab conditions. Keep the build, viewport, browser and fixture fixed.
+
+| Run | CPU slowdown | Network shaping |
+| --- | --- | --- |
+| A: baseline | Off | Off |
+| B: device only | On | Off |
+| C: network only | Off | On |
+| D: combined | On | On |
+
+Record the actual multiplier, latency, bandwidth and cache policy. Compare cold loads separately from warm navigations; alternate old/new builds, repeat each cell, and report the median plus spread. Compare B and C to A before interpreting D: if only B regresses, inspect main-thread tasks; if only C regresses, inspect the request waterfall. If D alone regresses, investigate their interaction rather than assigning a single cause. Emulation is a lab result, not proof of field impact; label missing real-user data unavailable.
+
+
 ## Common Bottlenecks
 
 ### LCP (Largest Contentful Paint)

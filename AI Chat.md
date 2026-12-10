@@ -81,3 +81,7 @@ The synthetic HyperFrames fixture tests rendering and delivery mechanics. A repr
 ## 2026-12-10 — QualityForge: report what a review candidate actually passed
 
 Added a short CI/deployment evidence table to Code Review Workflow’s existing pre-merge request checklist, in both canonical and Claude packages. It distinguishes code/test failure from an unexecuted gate, canceled preview from a successful status badge, and a READY build from a promoted public domain. Generated PR merge revisions and local-only tests retain their own evidence; the checklist never authorizes reruns, billing or hosting changes. Kept AutoForge’s current routing matrix and QualityForge ownership unchanged. This is a documentation-only review branch, not a plugin release.
+
+## 2026-12-10 — RankForge: isolate device and network regressions
+
+Added a four-cell diagnostic to the existing Core Web Vitals reference, mirrored in the Claude package. CPU-only and network-only runs isolate variables; the combined run checks interactions. Cold and warm results stay separate from each other and from field evidence. No runtime, install or routing changes.
