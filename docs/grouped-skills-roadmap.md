@@ -24,7 +24,7 @@ DevForge uses progressive loading. Broad lifecycle/domain areas may retain conci
 | QualityForge | Complete | Quality router with eight focused specialists for debugging, review, security, maintenance, and complexity work. Integrated by PR #15. |
 | RustForge | Complete | Rust-specific decision router and pinned specialist map; upstream specialist files remain linked references rather than vendored skills. Integrated by PR #30. |
 | REAForge | Complete | Authorized reverse-engineering router with six focused entrypoints and pinned source references. Integrated by PR #31. |
-| 3JSForge | Implementation / verification | Native Three.js-only router and 12 adapted specialists; supersedes 3DForge. |
+| 3JSForge | Implemented; CI blocked | Native Three.js-only router and 12 adapted specialists; supersedes 3DForge. |
 
 Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (former UIForge expansion, later disbanded), PR #13 (AutoForge), PR #14 (AgentForge), PR #15 (QualityForge), PR #30 (RustForge), PR #31 (REAForge), and PR #32 (3DForge).
 
@@ -128,4 +128,4 @@ Begin the repository-wide dependency completeness audit.
 
 ### 3JSForge migration
 
-See [migration plan](3jsforge-migration-plan.md). Native Three.js scope, pinned upstream source, canonical mirror and validation contract are implemented on feat/3jsforge. Release verification is recorded in the PR.
+See [migration plan](3jsforge-migration-plan.md). Native Three.js scope, pinned upstream source, canonical mirror and validation contract are implemented on feat/3jsforge. Static package and mirror validation succeeded; GitHub Actions did not start due to account billing/spending restrictions. Runtime verification and independent review remain outstanding. See PR #37 and AI Chat.md.
