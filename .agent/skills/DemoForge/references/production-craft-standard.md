@@ -109,6 +109,6 @@ A failed gate is not waived by a visually attractive preview. Fix the source com
 
 ## Existing skill routing (do not create new skills)
 
-Use existing repository/installed skills and references only when needed: AnimForge for animation engineering, motion vocabulary, performance and review; UIForge for visual craft, typography, layout and polish; 3DForge for purposeful 3D/spatial work; QualityForge for validator/runtime/test review; existing HyperFrames animation/keyframe/creative/registry/CLI references for composition; Media-use/FFmpeg for source-media preparation and independent technical QA; Earshot only for explicitly requested real-recording audio.
+Use existing repository/installed skills and references only when needed: AnimForge for animation engineering, motion vocabulary, performance and review; UIForge for visual craft, typography, layout and polish; 3JSForge for native Three.js scenes; QualityForge for validator/runtime/test review; existing HyperFrames animation/keyframe/creative/registry/CLI references for composition; Media-use/FFmpeg for source-media preparation and independent technical QA; Earshot only for explicitly requested real-recording audio.
 
 Search the existing skill catalog and relevant upstream skill libraries before proposing a missing capability. Do not create a new skill as part of DemoForge improvement. Load only the relevant specialist; do not preload every skill.

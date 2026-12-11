@@ -82,3 +82,8 @@ The synthetic HyperFrames fixture tests rendering and delivery mechanics. A repr
 - User requested a native Three.js-only successor to 3DForge named 3JSForge, on a new branch, plan only. Created `feat/3jsforge` from `c781c7b01b5d16ecba8f524c384b5377eb01be5f`.
 - Inspected CloudAI-X/threejs-skills at `0e181866f095b5f06d005133876e926515390d95`, its MIT license, README, 13-skill inventory and specialist topic headings. Proposed integrating 12 native Three.js specialists, excluding R3F/Drei/gltfjsx, preserving DevForge orchestration and useful validation rules.
 - Plan: `docs/3jsforge-migration-plan.md`. Covers canonical and Claude mirror rename, source mapping and attribution, AutoForge/DemoForge consumers, CI, browser runtime checks and independent review. No implementation, dependency installation, tests or merge authorized or performed. Native Astra subagents were not available in this planning session.
+
+### 3JSForge execution — 2026-12-11
+
+- User approved execution and merge. Rebuilt native-only router and 12 specialist entrypoints with 36 progressive topic references, four shared guides, pinned provenance and complete MIT license. Excluded R3F/Drei/gltfjsx and retired broad game-engine/DCC skills. Preserved native lifecycle, profiling and accessibility rules.
+- Migrated AutoForge, DemoForge, canonical and Claude mirror paths, tests, README, manifest, source and license records. Structural source-link checks performed during generation; independent Astra dispatch unavailable in this environment. CI and browser smoke evidence must be evaluated separately; no claim of real-device GPU benchmarks.

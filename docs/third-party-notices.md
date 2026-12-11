@@ -257,9 +257,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-## 3DForge — selected 3D and game-development guidance
+## Historical 3DForge — selected 3D and game-development guidance (superseded)
 
-This composite contains condensed, selectively adapted guidance attributed to the upstream sources below. No upstream runtime, binaries, or full compiled reference guides were vendored. Consult each pinned source for its complete provenance and original notice.
+The former composite contained condensed, selectively adapted guidance attributed to the upstream sources below. No upstream runtime, binaries, or full compiled reference guides were vendored. Consult each pinned source for its complete provenance and original notice.
 
 | Upstream | Adapted material | License stated in upstream review |
 |---|---|---|
@@ -574,3 +574,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## 3JSForge — CloudAI-X/threejs-skills
+
+The 12 native Three.js specialist references are adapted from [CloudAI-X/threejs-skills](https://github.com/cloudai-x/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95), commit `0e181866f095b5f06d005133876e926515390d95`, MIT, Copyright (c) 2026 CloudAI-X. The complete upstream copyright and permission notice is retained at [3JSForge/LICENSE](../.agent/skills/3JSForge/LICENSE). React Three Fiber and related tooling are excluded; no runtime binaries or packages are vendored. Historical notices above remain applicable to retained legacy guidance.

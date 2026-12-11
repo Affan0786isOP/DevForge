@@ -1,6 +1,6 @@
 # 3JSForge — Three.js-only migration and integration plan
 
-**Status:** proposed; planning only; implementation requires explicit approval.
+**Status:** approved for implementation and merge on 2026-12-11; see PR and validation evidence for results.
 **Branch:** `feat/3jsforge` from `main` at `c781c7b01b5d16ecba8f524c384b5377eb01be5f`.
 **Owner decision (2026-12-11):** rename 3DForge to 3JSForge and specialize it exclusively in native Three.js. Integrate [CloudAI-X/threejs-skills](https://github.com/cloudai-x/threejs-skills). Do not implement, merge or install dependencies during planning.
 
@@ -85,4 +85,4 @@ Implementation commits should isolate canonical migration, wiring/mirrors and va
 
 ## 6. Planning checkpoint
 
-Planning input is repository inspection, not a runtime test. No source import, rename, dependency installation, test execution or implementation is performed by this planning document. No native Astra subagent execution was available in this planning session; independent review remains outstanding. Await user approval before implementation.
+Planning input is repository inspection, not a runtime test. No source import, rename, dependency installation, test execution or implementation is performed by this planning document. No native Astra subagent execution was available in this planning session; independent review remains outstanding. User subsequently approved execution and merge. This section preserves the planning checkpoint.
