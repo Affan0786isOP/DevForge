@@ -76,3 +76,9 @@ The synthetic HyperFrames fixture tests rendering and delivery mechanics. A repr
 ### Merge preparation
 
 - The user subsequently approved merging PR #35. Merged current `main` at `a656daf` into the PR branch, retaining the independent audit record, targeted interface workflow history, and both upstream notices. No DemoForge runtime behavior was edited while resolving the conflict. Recheck PR CI at the new head before merging.
+
+## 2026-12-11 — 3JSForge migration planning
+
+- User requested a native Three.js-only successor to 3DForge named 3JSForge, on a new branch, plan only. Created `feat/3jsforge` from `c781c7b01b5d16ecba8f524c384b5377eb01be5f`.
+- Inspected CloudAI-X/threejs-skills at `0e181866f095b5f06d005133876e926515390d95`, its MIT license, README, 13-skill inventory and specialist topic headings. Proposed integrating 12 native Three.js specialists, excluding R3F/Drei/gltfjsx, preserving DevForge orchestration and useful validation rules.
+- Plan: `docs/3jsforge-migration-plan.md`. Covers canonical and Claude mirror rename, source mapping and attribution, AutoForge/DemoForge consumers, CI, browser runtime checks and independent review. No implementation, dependency installation, tests or merge authorized or performed. Native Astra subagents were not available in this planning session.
