@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Imported `113` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `113` unique skill definitions by Git blob identity.
+- Imported `114` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `114` unique skill definitions by Git blob identity.
 - No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
 
 - `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
@@ -108,18 +108,19 @@
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
 
-- `.agent/skills/3DForge/SKILL.md`
-- `.agent/skills/3DForge/game-development/SKILL.md`
-- `.agent/skills/3DForge/web-3d/SKILL.md`
-- `.agent/skills/3DForge/web-3d/three-best-practices/SKILL.md`
-- `.agent/skills/3DForge/web-3d/r3f-best-practices/SKILL.md`
-- `.agent/skills/3DForge/3d-modeling/SKILL.md`
-- `.agent/skills/3DForge/blender-python/SKILL.md`
-- `.agent/skills/3DForge/rigging/SKILL.md`
-- `.agent/skills/3DForge/3d-animation/SKILL.md`
-- `.agent/skills/3DForge/texturing/SKILL.md`
-- `.agent/skills/3DForge/asset-optimization/SKILL.md`
-- `.agent/skills/3DForge/shader-programming/SKILL.md`
+- `.agent/skills/3JSForge/SKILL.md`
+- `.agent/skills/3JSForge/fundamentals/SKILL.md`
+- `.agent/skills/3JSForge/geometry/SKILL.md`
+- `.agent/skills/3JSForge/materials/SKILL.md`
+- `.agent/skills/3JSForge/lighting/SKILL.md`
+- `.agent/skills/3JSForge/textures/SKILL.md`
+- `.agent/skills/3JSForge/animation/SKILL.md`
+- `.agent/skills/3JSForge/loaders/SKILL.md`
+- `.agent/skills/3JSForge/shaders/SKILL.md`
+- `.agent/skills/3JSForge/postprocessing/SKILL.md`
+- `.agent/skills/3JSForge/interaction/SKILL.md`
+- `.agent/skills/3JSForge/performance/SKILL.md`
+- `.agent/skills/3JSForge/asset-pipeline/SKILL.md`
 
 ## Repository-wide engineering guidelines
 
@@ -230,7 +231,7 @@
 - Upstream orchestration sources consulted (not vendored): `vmitsaras/Agent-Skills`, `SkillMedev/skills`, `aws-solutions/konductor`, `Chrike/coding-agent-skills`, `provencher/codex-skills`, and `Moeblack/subagent-orchestration-skill`. Runtime-specific registries and commands were intentionally excluded.
 - Domain-specific orchestration remains under existing owners. The old standalone paths were removed after the nested canonical paths were created.
 
-## 3DForge composite
+## Historical 3DForge composite (superseded)
 
 - Added `.agent/skills/3DForge/SKILL.md` as the 3D/game-development router with 11 independently invocable focused specialists: game development, web 3D, Three.js, React Three Fiber, 3D modeling, Blender Python, rigging, 3D animation, texturing, asset optimization, and shader programming.
 - Preserved progressive loading and target-specific engineering constraints. The router excludes CAD/3D printing and BlenderProc synthetic-data automation; these remain separate capabilities rather than implicit 3DForge routes.
@@ -245,13 +246,13 @@
 - Restored missing references, scripts, templates, and assets across 20 skills (`ask-sonner`, `brandkit-gen`, `imagegen-frontend`, `project-intelligence`, `write-swift`, `using-superpowers`, `diagnosing-superpowers`, `gravitas`, `writing-skills`, `media-use`, `AutoForge/visual-companion`, `AgentForge lifecycle review templates`, `AgentForge/subagent-driven-development`, `QualityForge/bug-hunt`, `QualityForge/security-audit`, `DemoForge/references/hyperframes/hyperframes`, `fleet-auditor`, `token-coach`, `resume-checkpoint`, and `token-optimizer`).
 - Repaired broken relative documentation links in `DemoForge/references/step-3-compose.md` (`story-and-visual-qa.md`) and `VoiceForge/legacy-humanizer/README.md` (`../SKILL.md`).
 - Repaired cross-module HyperFrames path references in `hyperframes-audio`, `hyperframes-cli`, and `hyperframes-keyframes` to target `../hyperframes-core/references/creator-editing-recipes.md`.
-- At the time of this recovery pass, 95 `SKILL.md` entrypoints were present; the recorded zero-broken-link result is a historical snapshot, not a current-tree count. The current canonical tree contains 112 entrypoints; use current CI/link validation for present-state verification.
+- At the time of this recovery pass, 95 `SKILL.md` entrypoints were present; the recorded zero-broken-link result is a historical snapshot, not a current-tree count. At that historical checkpoint the canonical tree contained 112 entrypoints; use current CI/link validation for present-state verification.
 
 
 ## Universal AutoForge orchestration
 
 - Every directly invoked DevForge skill hands off to AutoForge once for universal intake and routing. A skill invoked by an active AutoForge workflow continues without re-entry.
-- AutoForge routes work to the owning domain workflow (including 3DForge, UIForge, AnimForge, DemoForge, RankForge, VoiceForge, QualityForge, RustForge, REAForge, and focused standalone specialists) rather than replacing their technical procedures.
+- AutoForge routes work to the owning domain workflow (including 3JSForge, UIForge, AnimForge, DemoForge, RankForge, VoiceForge, QualityForge, RustForge, REAForge, and focused standalone specialists) rather than replacing their technical procedures.
 - The full project precontext and software-development lifecycle run only for software-project work. Skill authoring, past-session diagnosis, pure content/media/video tasks, and read-only domain audits use their dedicated workflows.
 - AgentForge is invoked only after AutoForge decides that one or more subagents will actually be dispatched. AutoForge retains the delegation decision; AgentForge owns coordination after dispatch is selected.
 - The four upstream/source snapshots under VoiceForge remain source material and are not modified with DevForge routing instructions.
@@ -260,6 +261,12 @@
 ## DemoForge FFmpeg media module
 
 - `.agent/skills/DemoForge/references/ffmpeg/SKILL.md` is the local DevForge wrapper and independently invocable optional specialist. It contains the mandatory AutoForge handoff contract.
-- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is intentionally excluded from the 113-entrypoint inventory and universal routing checks.
+- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is intentionally excluded from the current 114-entrypoint inventory and universal routing checks.
 - The upstream `scripts/`, `references/`, `SKILL.md`, and MIT `LICENSE` remain unchanged at the pinned source commit. The Claude-compatible mirror retains the same FFmpeg module files.
 - The CI smoke test exercises the vendored `probe.py`, `look.py`, and `loudness.py` tools against generated disposable media with FFmpeg/ffprobe installed.
+
+## 3JSForge migration
+
+- Replaces the former 3DForge router and 11 nested specialists with one native Three.js router and 12 specialists, for 114 canonical DevForge skill entrypoints in this migration tree (excluding the FFmpeg upstream snapshot).
+- Imported and adapted the 12 native Three.js skills from CloudAI-X/threejs-skills at `0e181866f095b5f06d005133876e926515390d95`; the R3F specialist and React-specific sections were excluded. See .agent/skills/3JSForge/PROVENANCE.md and LICENSE. Topic references are not additional skill entrypoints.
+- Updated AutoForge and DemoForge routing, canonical/Claude mirror mapping and CI; preserved historical 3DForge records only as history.

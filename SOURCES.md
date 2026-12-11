@@ -123,7 +123,7 @@ The two supporting references `AutoForge/brainstorming/references/process-flow.m
 
 ## Audit status
 
-The current repository tree contains 228 `SKILL.md` paths: 114 canonical `.agent/skills/` files and 114 generated `claude/skills/` mirror files. Each tree contains 113 DevForge skill entrypoints plus one retained FFmpeg upstream source snapshot; the upstream snapshot is not a DevForge entrypoint. These files represent 120 unique definitions by Git blob identity. Of the 113 canonical/mirror skill-entrypoint pairs, 107 are byte-identical and six retain distinct content. The canonical 113-entrypoint inventory is listed in `IMPORT_MANIFEST.md`. This inventory does not establish complete upstream provenance.
+At the 3JSForge migration, the canonical tree contains 114 DevForge entrypoints plus one retained FFmpeg source snapshot; the Claude mirror contains the corresponding entrypoints. See IMPORT_MANIFEST.md for the current inventory. Previously recorded byte-identity statistics are historical; CI verifies changed mirror packages.
 
 ### DemoForge support provenance counts
 
@@ -156,9 +156,9 @@ The current repository tree contains 228 `SKILL.md` paths: 114 canonical `.agent
 - The upstream MIT license and copyright notice are retained at `.agent/skills/REAForge/LICENSE`; complete license terms are also recorded in `docs/third-party-notices.md`.
 
 
-## 3DForge — selected game, web 3D, DCC, and shader guidance
+## Historical 3DForge — selected game, web 3D, DCC, and shader guidance (superseded)
 
-- DevForge's `.agent/skills/3DForge/SKILL.md` is a local composite router with 11 focused nested entrypoints. The content is selectively adapted and condensed for DevForge's native-capability-first design, progressive loading, runtime-neutral routing, and target-specific verification; it is not a byte-for-byte import of any upstream skill.
+- The former DevForge `.agent/skills/3DForge/SKILL.md` was a local composite router with 11 focused nested entrypoints. The content is selectively adapted and condensed for DevForge's native-capability-first design, progressive loading, runtime-neutral routing, and target-specific verification; it is not a byte-for-byte import of any upstream skill.
 - Game-development source: [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills/tree/111c923e6f2dd4ce293265af55662f1c36deb823), pinned to commit `111c923e6f2dd4ce293265af55662f1c36deb823`. Used as foundational game-engine coverage; absolute performance targets were converted to target-dependent guidance.
 - Web 3D source: [emalorenzo/three-agent-skills](https://github.com/emalorenzo/three-agent-skills/tree/f950f95ae3b13581546e6d6d8b2f88a08eb3e577). Three.js and R3F are separate entrypoints. This integration retains concise routing and lifecycle/performance rules rather than duplicating large compiled guides.
 - Modeling source: [omer-metin/skills-for-antigravity](https://github.com/omer-metin/skills-for-antigravity/tree/e8dcf4e8737921a10088bd5c9eb65e81f74c051f). Topology, UV, retopology, and export ideas were adapted; fixed topology rules were downgraded to review heuristics.
@@ -167,3 +167,8 @@ The current repository tree contains 228 `SKILL.md` paths: 114 canonical `.agent
 - Shader source: [TheMystic07/OpenWalc](https://github.com/TheMystic07/OpenWalc/tree/40398699ec16c1cd66c35bc1232fe8a0448472de). GLSL/HLSL/ShaderLab and optimization concepts were adapted; compiler/GPU-dependent rules are diagnostic prompts, not automatic defect tests.
 - Excluded from v1: [phuetz/code-buddy](https://github.com/phuetz/code-buddy) BlenderProc synthetic-data automation (specialized pipeline and BSL-1.1), and [clawd-maf/cad-agent](https://github.com/clawd-maf/cad-agent) / CAD-agent runtime (separate CAD service and restrictive Perimeter license). CAD/printing remains outside 3DForge scope.
 - The imported guidance is selectively adapted, not copied verbatim. The central third-party notice records identified licenses and attribution; no upstream runtime, executable, or proprietary service was vendored.
+
+## 3JSForge — native Three.js
+
+- [CloudAI-X/threejs-skills](https://github.com/cloudai-x/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95), MIT, pinned at `0e181866f095b5f06d005133876e926515390d95`. Twelve native specialists adapted into progressive reference files and DevForge wrappers. React Three Fiber and its related examples are excluded. Source blob hashes, specific exclusions and adaptation details appear in [.agent/skills/3JSForge/PROVENANCE.md](.agent/skills/3JSForge/PROVENANCE.md). Retain the [MIT license](.agent/skills/3JSForge/LICENSE). The upstream r186 baseline is version-specific; actual downstream installed versions govern. No runtime is vendored.
+- Preserve applicable Three.js lifecycle, rendering, asset and shader rules from the former 3DForge, with its historical attribution retained above.
