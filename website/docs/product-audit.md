@@ -1,10 +1,10 @@
-# Phase 1 — Product inventory and commercial-readiness audit
+# Phase 1 — Product inventory and distribution-readiness audit
 
 Internal planning record; not public website copy. Base: `28aad218c2654ce63573a2b68607405c6ce8a9a3` (main). Read-only inspection of the Git tree, top-level skill entrypoints, source register, notices, import manifest, product README, plugin manifest, relevant design/orchestration rules and selected UIForge references. No runtime or blanket per-file license certification.
 
 ## Inventory
 
-The canonical tree has 25 top-level skill folders: 11 named Forge families and 14 standalone folders. There are 115 SKILL.md files including one retained FFmpeg upstream snapshot. Using the repository inventory convention (exclude that snapshot), 114 canonical entrypoints remain. The Claude tree has 115 SKILL.md paths; do not add it to the canonical count. These are structural counts, not a claim that all entrypoints are independent paid products or runtime-tested.
+The canonical tree has 25 top-level skill folders: 11 named Forge families and 14 standalone folders. There are 115 SKILL.md files including one retained FFmpeg upstream snapshot. Using the repository inventory convention (exclude that snapshot), 114 canonical entrypoints remain. The Claude tree has 115 SKILL.md paths; do not add it to the canonical count. These are structural counts, not a claim that all entrypoints are independent products or runtime-tested.
 
 | Forge family | Nested SKILL.md files | Product interpretation |
 | --- | ---: | --- |
@@ -43,20 +43,22 @@ No skill contents, nested asset inventory or internal paths need to be publicly 
 
 ## Source and license review
 
+**2026-12-12 positioning update:** the owner changed the planned product to a free, non-commercial skillset. The source/rights findings below remain applicable to any distribution; this does not imply open-source licensing or authorize publishing the private skillset.
+
 The existing [source register](../../SOURCES.md) and [third-party notices](../../docs/third-party-notices.md) are the starting point, not an exhaustive legal determination. VoiceForge carries [component notices](../../.agent/skills/VoiceForge/THIRD_PARTY_NOTICES.md) and local MIT / Apache-2.0 license files. Recorded licenses include MIT (e.g. Superpowers adaptations, UI UX Pro Max, RustickStack pruning, REA, native Three.js), Apache-2.0 (Impeccable, Sloptrim), BSD-3-Clause (Rust reference integration), CC BY 4.0 (Unslop), and CC0 (documented Kenney SFX). Verify exact material and applicable rights rather than treating every family as uniformly licensed.
 
 Commercial sale is not inherently prohibited by the listed permissive licenses, but distributing the collection does not eliminate recipients' upstream rights. Preserve MIT/BSD notices, Apache license/required notices and modification markings, CC BY attribution/source/license/change information and its no-additional-restrictions requirements, as applicable. Do not imply upstream endorsement or proprietary ownership of third-party material. Use license-compliant packaging, and review external runtime/provider/media terms separately. This is a technical screening, not legal clearance.
 
 | Finding | Severity / next action |
 | --- | --- |
-| Source register explicitly lists scroll-animations and project-intelligence as unconfirmed origins | Paid-distribution blocker for affected material until authorship or permission is established, or material is excluded/replaced |
+| Source register explicitly lists scroll-animations and project-intelligence as unconfirmed origins | Distribution blocker for affected material until authorship or permission is established, or material is excluded/replaced |
 | Central Impeccable and Unslop notices point to former standalone paths; no license/notice-named files appeared under current UIForge/ui-craft tree | Restore/verify original texts and attribution against pinned upstream revisions and current canonical/mirror packages before distributing |
 | Source register and notices contain historical paths and counts; plugin manifest says eight composites despite current eleven | Reconcile in a separate core maintenance change, not as website scope creep |
 | No repository-root LICENSE file at audited tree | Owner must establish terms for local work and packaging, preserving upstream grants; no blanket all-rights-reserved assertion over imports |
 | Confirmed source relationships are not complete per-file rights clearance | Verify exact pinned license coverage for each distributed entrypoint, reference, script, asset and mirror; investigate unverified or unlisted components (including external runtime and media prerequisites) |
 | Historical runtime test statements are not fresh test evidence | Do not market benchmark, compatibility, security, or quality guarantees; run targeted tests before specific public claims |
 
-Public pre-launch website may proceed with original capability summaries and independently licensed assets, but paid distribution remains gated. Public build must not include skill source or internal planning notes. An allowlisted acknowledgement can identify sources accurately without exposing private repository data. Never publish a third-party source file merely because it was imported into the private repository.
+Public pre-launch website may proceed with original capability summaries and independently licensed assets, but all skillset distribution (including free releases) remains gated. Public build must not include skill source or internal planning notes. An allowlisted acknowledgement can identify sources accurately without exposing private repository data. Never publish a third-party source file merely because it was imported into the private repository.
 
 ## Website execution scope
 

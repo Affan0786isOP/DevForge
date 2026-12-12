@@ -2,7 +2,7 @@
 
 ## Direction
 
-Engineering Atlas, selected as the working direction from the previously presented recommended candidate and the owner's authorization to execute all phases. This is a documented implementation assumption, not a recorded Impeccable concept-seed result. The required 0.1.31 engine was unavailable in this environment. Use the owner review of the rendered website to confirm the identity before public release.
+Engineering Atlas, selected as the working direction from the previously presented recommended candidate and the owner's authorization to execute all phases. This is a documented implementation assumption, not a recorded Impeccable concept-seed result. The required 0.1.31 engine was unavailable in this environment. The owner authorized execution and deployment of the free Coming Soon site; retain the working direction without claiming formal seeded approval.
 
 ## Visual grammar
 
@@ -18,4 +18,4 @@ The website is an editorial technical atlas, not a dashboard or simulated IDE. T
 
 ## Content
 
-Use product truth from PRODUCT.md and the manually curated eleven-family descriptions. Headline: Expertise, connected. Paid skillset, Coming Soon; no price, release date, fabricated proof, implied universal host compatibility or purchase flow. The working design is the actual source and tested render, not an image comp. All private skill instructions and planning notes stay out of the build.
+Use product truth from PRODUCT.md and the manually curated eleven-family descriptions. Headline: Expertise, connected. Free, non-commercial skillset, Coming Soon; no price, release date, fabricated proof, implied universal host compatibility or purchase flow. The working design is the actual source and tested render, not an image comp. All private skill instructions and planning notes stay out of the build.

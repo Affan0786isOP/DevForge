@@ -14,7 +14,7 @@ Draft content:
 
 - Wordmark: DevForge.
 - H1: **Give your coding agent a specialist for the job.**
-- Supporting line: A premium skillset for AI-powered software development, from project planning and interface craft to code review, motion and launch.
+- Supporting line: A free skillset for AI-powered software development, from project planning and interface craft to code review, motion and launch.
 - Availability: Coming Soon.
 - Action: Explore the skillset (anchor to capabilities).
 
@@ -30,7 +30,7 @@ The availability label is not a disabled purchase button. Keep the product defin
 | Skillset | Stacked showcase with a compact, genuinely comparable family index | Three lead capabilities (AutoForge, UIForge, QualityForge) explain core lifecycle and craft. Then all eleven named families with short capability descriptions, including language and analysis specialties. Group headings may aid comprehension; do not imply different product tiers. |
 | Example | Single spotlight / worked example, optional actual screenshot or short video after verification | Illustrative scenario: build a landing page; AutoForge routes to UIForge, AnimForge only for actual motion work, and verification checks the result. Clearly mark the example as explanatory, not a recorded execution. Replace/add only approved real demonstrations. |
 | FAQ | Native disclosure/accordion | What is DevForge? Is it a standalone model? When can I get it? Which coding agents work with it? Does it include third-party material? |
-| Availability | Full-width simple typographic close | DevForge is coming soon. Paid release; pricing, date and distribution details are not announced. No fake subscription, checkout or email box. |
+| Availability | Full-width simple typographic close | DevForge is coming soon. Free, non-commercial skillset; release timing and distribution details are not announced. No fake subscription, checkout or email box. |
 | Footer | Minimal strip | DevForge wordmark, working anchors, approved acknowledgements where useful. No private GitHub link or fake legal/social destinations. |
 
 The approach-before-index order is intentional: establish why the families belong together. Omit testimonials, logos, pricing tables and arbitrary statistics. Optional demo section may be merged into the approach if no distinct evidence exists.
@@ -63,4 +63,4 @@ At 320–390 CSS px, stack hero and route, avoid overflow and clipping, keep sta
 - Keep first release to one public page unless approved content justifies another route. Public capability catalogue is a curated allowlist, not auto-imported repository source.
 - Use AutoForge for lifecycle; AnimForge for production motion; Screenshot Driven UI for build/capture/inspect iterations; VoiceForge for draft refinement when needed; QualityForge for change review and leakage checks; RankForge for narrow metadata/indexing checks before publishing.
 - Later test: clean production build, local navigation and interactive states, real browser captures at desktop/tablet/mobile, keyboard/focus, reduced-motion, contrast, no console errors, no private text/assets in HTML/JS/CSS/source maps/static output, correct title/meta/OG/robots policy for intended environment.
-- Protected preview first; production publish only with separate approval. No frontend or deployment work in this phase.
+- Use a protected preview where available; the owner subsequently authorized public deployment of the free Coming Soon page. Skillset distribution is still excluded.

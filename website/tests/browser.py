@@ -32,6 +32,11 @@ with sync_playwright() as p:
         load(page)
         assert page.locator('h1').is_visible()
         assert page.locator('dt').count() == 11
+        assert 'Free skillset' in page.locator('.release').inner_text()
+        free = page.get_by_text('Will DevForge be free?', exact=True)
+        free.click()
+        assert page.get_by_text('Yes. DevForge is planned as a free, non-commercial skillset.', exact=False).is_visible()
+        free.click()
         assert page.locator('.diagram-compact').is_visible() == (width <= 560)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Overflow at {width}'
         for route, family in [('motion', 'AnimForge'), ('quality', 'QualityForge'), ('ui', 'UIForge')]:

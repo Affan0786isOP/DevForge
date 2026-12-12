@@ -11,6 +11,10 @@
 ## Release gates
 
 1. Website CI must pass real HTTP browser checks; review changes and rendered preview before main integration.
-2. Available Vercel team was Hobby. Vercel's commercial-use restriction makes it unsuitable for marketing a planned paid product. No hosting project, deployment, account upgrade, paid plan purchase or DNS change was made. Select a permitted host/plan and deploy only the allowlisted output.
-3. Verify protected preview, production URL, response headers and artifact boundary. Configure canonical URL and intentional indexing for public launch. Obtain separate production launch approval per prior plan.
-4. Before distributing the paid skillset, resolve the upstream provenance/license blockers recorded in product-audit.md. No commercial product files are distributed by this site.
+2. The owner changed DevForge to a genuinely free, non-commercial skillset and authorized public deployment. Vercel Hobby is now the intended hosting plan; no account upgrade or DNS purchase is authorized. Deploy only the website allowlist.
+3. Verify protected preview, production URL, response headers and artifact boundary. Retain intentional noindex for Coming Soon; configure canonical URL/indexing only on a separate decision. Public Coming Soon deployment is explicitly authorized; distribution of the skillset is not.
+4. Before distributing the skillset, even for free, resolve the upstream provenance/license blockers recorded in product-audit.md. No skill files are distributed by this site.
+
+## Free positioning revalidation — 2026-12-12
+
+Updated hero, metadata, FAQ, availability and footer to free/non-commercial. Added regressions for the new wording and absence of paid positioning. Local Node tests 4/4 passed; real Chromium static-document smoke checks passed at all five original viewports, including the free FAQ and no-JavaScript fallback. Local HTTP navigation was again blocked by the browser environment (ERR_BLOCKED_BY_ADMINISTRATOR); no hosted HTTP verification or remote CI success is claimed here. Previous PR CI failed with inaccessible logs. Keep main integration gated on CI resolution.

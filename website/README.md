@@ -1,6 +1,6 @@
 # DevForge website
 
-Static, dependency-free pre-launch marketing site. Lives in the private product repository, but the public output is strictly limited to `dist/index.html` and `dist/robots.txt`. No skill tree, project documents, credentials, analytics, payments or external network dependencies enter the build.
+Static, dependency-free Coming Soon showcase for a free, non-commercial AI development skillset. Lives in the private product repository, but the public output is strictly limited to `dist/index.html` and `dist/robots.txt`. No skill tree, project documents, credentials, analytics, payments or external network dependencies enter the build.
 
 ## Local development
 
@@ -27,9 +27,9 @@ Use `SCREENSHOTS=/path/to/screens` to capture browser screenshots, or `CHROMIUM_
 
 ## Deployment
 
-Use a commercial-use-permitted hosting plan. For Vercel, configure the project root as `website`, with no source files outside that root, and use the checked-in `vercel.json`. Build command: `npm run build`; output directory: `dist`. Prefer a protected preview and verify the served routes, headers and artifact boundary before production. Do not publish the repository, docs, source skill files or repository secrets. Do not upgrade a paid account without approval.
+Vercel Hobby is the approved target for the genuinely non-commercial showcase. Reassess hosting terms before adding commercial use. For Vercel, configure the project root as `website`, with no source files outside that root, and use the checked-in `vercel.json`. Build command: `npm run build`; output directory: `dist`. Prefer a protected preview and verify the served routes, headers and artifact boundary before production. Do not publish the repository, docs, source skill files or repository secrets. Do not upgrade a paid account without approval.
 
-The build currently emits a `noindex, follow` meta tag for pre-release review. Before the intentional public launch, change this only after the production host and canonical URL are approved, add the final canonical/OG URL, then verify indexing and headers against the deployed site. The page does not collect personal data. Pricing, product licensing and distribution are separate release gates; the public website is not the skill distribution itself.
+The Coming Soon build intentionally retains `noindex, follow` until an explicit indexing decision and canonical URL are established. The page does not collect personal data. Product licensing and distribution are separate release gates even for free releases; the public website is not the skill distribution itself.
 
 ## Design and product context
 

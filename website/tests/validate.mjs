@@ -16,6 +16,9 @@ test('all eleven Forge families and prelaunch metadata', () => {
   for (const name of ['AutoForge','UIForge','AnimForge','AgentForge','QualityForge','DemoForge','RankForge','VoiceForge','3JSForge','RustForge','REAForge']) assert.ok(html.includes(`<dt>${name}</dt>`), name);
   assert.match(html, /name="robots" content="noindex, follow"/);
   assert.match(html, /Coming soon/i);
+  assert.match(html, /Free skillset/i);
+  assert.match(html, /free, non-commercial skillset/i);
+  assert.doesNotMatch(html, /premium skillset|paid skillset|pricing and distribution/i);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.ok(!/<form\b|<iframe\b|<input\b/i.test(html));
 });
