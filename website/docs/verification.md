@@ -1,0 +1,16 @@
+# Website verification and release gate
+
+## Completed locally
+
+- Node 22 dependency-free production build, strict output allowlist, and 4 automated tests: output disclosure checks, eleven Forge families and Coming Soon/noindex metadata, unique IDs/valid anchors, and exact CSP hashes.
+- Real Chromium rendering of the built HTML at 1440x900, 1024x768, 768x1024, 390x844 and 320x720. Each viewport passed overflow, three route selections and active state, FAQ keyboard activation, in-page anchor navigation, zero console/page errors and zero external HTTP requests. The no-JavaScript fallback passed. Inspected desktop hero, tablet/full-page and mobile screenshots; refined diagram layout and touch targets, then re-ran checks.
+- Browser environment blocked navigation to both local file and loopback URLs. Tests therefore used STATIC_RENDER=1 to render the exact built HTML; the same test script defaults to real HTTP navigation in CI. Local results are not evidence of successful hosted HTTP delivery or deployment headers.
+- No new dependencies or external assets. Build creates a fresh dist directory from three exact source files; no recursive repository import, network calls or customer data. Inline CSS/JS allowed only through generated CSP hashes. Vercel header config includes MIME, frame and permissions hardening; actual hosting behavior remains unverified.
+- UIForge landing and UI Craft guidance applied manually; Impeccable engine 0.1.31 unavailable and GitHub download DNS failed. No seeded visual round or automated Impeccable review claimed. Final visual brand and product positioning should be confirmed from rendered preview. No comprehensive accessibility certification, cross-browser or SEO ranking claim.
+
+## Release gates
+
+1. Website CI must pass real HTTP browser checks; review changes and rendered preview before main integration.
+2. Available Vercel team was Hobby. Vercel's commercial-use restriction makes it unsuitable for marketing a planned paid product. No hosting project, deployment, account upgrade, paid plan purchase or DNS change was made. Select a permitted host/plan and deploy only the allowlisted output.
+3. Verify protected preview, production URL, response headers and artifact boundary. Configure canonical URL and intentional indexing for public launch. Obtain separate production launch approval per prior plan.
+4. Before distributing the paid skillset, resolve the upstream provenance/license blockers recorded in product-audit.md. No commercial product files are distributed by this site.

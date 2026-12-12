@@ -1,0 +1,16 @@
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = path.join(root, 'dist');
+const [html, css, js] = await Promise.all(['index.html', 'styles.css', 'main.js'].map(name => readFile(path.join(root, 'src', name), 'utf8')));
+const hash = value => createHash('sha256').update(value).digest('base64');
+const csp = `default-src 'none'; script-src 'sha256-${hash(js)}'; style-src 'sha256-${hash(css)}'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'`;
+const output = html.replace('{{ROBOTS}}', 'noindex, follow').replace('{{CSP}}', csp).replace('{{CSS}}', () => css).replace('{{JS}}', () => js);
+if (/\{\{[A-Z]+\}\}/.test(output)) throw new Error('Unresolved template marker');
+await rm(dist, { recursive: true, force: true });
+await mkdir(dist, { recursive: true });
+await writeFile(path.join(dist, 'index.html'), output);
+await writeFile(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n');
+console.log(`Built only index.html and robots.txt (${Buffer.byteLength(output)} HTML bytes). Preview noindex enabled.`);

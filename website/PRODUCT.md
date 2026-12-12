@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Undecided. Astro + TypeScript and a dependency-light static implementation are candidates, not approved choices. Hosting and domain are not committed. The public site lives in `website/` within the existing private DevForge repository; its deployment must be independent of the skill distribution.
+Implemented as a dependency-free static HTML/CSS/JavaScript site with a Node.js 22 build and Chromium smoke tests. Selected as the simplest viable stack under the owner's authorization to execute all phases; hosting and domain are not committed. The public site lives in `website/` within the existing private DevForge repository; its deployment must be independent of the skill distribution.
 
 ## Users
 
@@ -57,7 +57,7 @@ Public content is a deliberately curated allowlist of capability summaries, appr
 
 ## Brand Commitments
 
-Name: DevForge. Forge family names as documented in the current repository. Premium product, Coming Soon. No binding logo, color palette, typeface, light/dark preference, or visual world has been approved. The public product voice should be precise and developer-readable; this is a proposed direction, not an established brand guideline.
+Name: DevForge. Forge family names as documented in the current repository. Premium product, Coming Soon. The working visual direction is Engineering Atlas (see DESIGN.md), selected from the recommended candidate under the owner's broad implementation authorization. The visual identity remains subject to rendered-preview confirmation before public launch. The public product voice should be precise and developer-readable; this is a proposed direction, not an established brand guideline.
 
 ## Evidence on Hand
 
