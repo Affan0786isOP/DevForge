@@ -46,3 +46,23 @@ test('supplied brand SVGs are embedded exactly and the header crop preserves art
   assert.ok(html.includes(`src="${data(logo)}"`));
   assert.equal((html.match(/aria-label="DevForge home"/g) || []).length, 2);
 });
+
+test('logo-derived palette uses accessible semantic color roles', () => {
+  const style = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  const tokens = Object.fromEntries([...style.matchAll(/--([a-z-]+):(#(?:[0-9a-f]{6}))(?=;)/gi)].map(([,name,value]) => [name,value]));
+  assert.equal(tokens.ink, '#041d3c');
+  assert.equal(tokens.navy, '#0a2b4c');
+  assert.equal(tokens.muted, '#425264');
+  assert.equal(tokens.accent, '#ff6b0b');
+  assert.equal(tokens['accent-hover'], '#ff8919');
+  assert.ok(html.includes('name="theme-color" content="' + tokens.paper + '"'));
+  assert.doesNotMatch(style, /#244fa3|#f5f3ed|--blue:/i);
+  const lum = hex => {
+    const rgb = hex.slice(1).match(/../g).map(part => parseInt(part,16)/255).map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
+    return rgb[0]*.2126 + rgb[1]*.7152 + rgb[2]*.0722;
+  };
+  const contrast = (a,b) => (Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+  for (const [fg,bg,min] of [['ink','paper',4.5],['muted','paper',4.5],['muted','white',4.5],['muted','diagram-bg',4.5],['ink','accent',4.5],['ink','accent-hover',4.5],['accent-ink','paper',4.5],['accent-ink','white',4.5],['accent-ink','accent-soft',4.5],['accent-ink','diagram-bg',4.5],['on-dark','navy',4.5],['muted-on-dark','navy',4.5],['muted-on-dark','ink',4.5],['accent','ink',4.5],['accent-hover','navy',4.5],['line-strong','white',3],['line-strong','paper',3]]) {
+    assert.ok(contrast(tokens[fg],tokens[bg]) >= min, fg + ' on ' + bg);
+  }
+});
