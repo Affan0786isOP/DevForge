@@ -31,6 +31,11 @@ with sync_playwright() as p:
         page.on('request', lambda req: requests.append(req.url) if req.url.startswith(('http:', 'https:')) and not req.url.startswith(URL) else None)
         load(page)
         assert page.locator('h1').is_visible()
+        for image in page.locator('.brand img').all():
+            assert image.evaluate('el => el.complete && el.naturalWidth > 0'), 'Brand image did not load'
+        for brand in page.locator('a.brand').all():
+            assert brand.bounding_box()['height'] >= 44, 'Brand hit target too small'
+        assert page.locator('link[rel=icon]').get_attribute('href').startswith('data:image/svg+xml;base64,')
         assert page.locator('dt').count() == 11
         assert 'Free skillset' in page.locator('.release').inner_text()
         free = page.get_by_text('Will DevForge be free?', exact=True)

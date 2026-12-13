@@ -1,6 +1,6 @@
 # DevForge website
 
-Static, dependency-free Coming Soon showcase for a free, non-commercial AI development skillset. Lives in the private product repository, but the public output is strictly limited to `dist/index.html` and `dist/robots.txt`. No skill tree, project documents, credentials, analytics, payments or external network dependencies enter the build.
+Static, dependency-free Coming Soon showcase for a free, non-commercial AI development skillset. Lives in the private product repository, but the public output is strictly limited to `dist/index.html` and `dist/robots.txt`. No skill tree, project documents, credentials, analytics, payments or external network dependencies enter the build. The owner-supplied logo and emblem SVGs in `src/assets/` are embedded as data URLs; the header wordmark is a viewBox-only crop of the original logo.
 
 ## Local development
 

@@ -6,7 +6,7 @@ Engineering Atlas, selected as the working direction from the previously present
 
 ## Visual grammar
 
-The website is an editorial technical atlas, not a dashboard or simulated IDE. The routing model is the signature visual and is explicitly illustrative. Use crisp rules, paper surfaces, generous margins, flat navigation, and no gratuitous shadows, glows or rounded card grids. A blue chevron mark is original SVG geometry for this site; retain as provisional until brand review. No external media or type assets are shipped.
+The website is an editorial technical atlas, not a dashboard or simulated IDE. The routing model is the signature visual and is explicitly illustrative. Use crisp rules, paper surfaces, generous margins, flat navigation, and no gratuitous shadows, glows or rounded card grids. The owner supplied the DevForge logo and square emblem on 2026-12-13. Preserve both original SVG files under src/assets/. Use the emblem and a viewBox-only crop of the original wordmark side by side in the header, the original stacked logo in the footer, and the square emblem as the favicon. Preserve the supplied navy, slate and orange artwork; the existing interface palette remains unchanged. No external media or type assets are shipped.
 
 ## Tokens
 

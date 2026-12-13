@@ -18,3 +18,7 @@
 ## Free positioning revalidation — 2026-12-12
 
 Updated hero, metadata, FAQ, availability and footer to free/non-commercial. Added regressions for the new wording and absence of paid positioning. Local Node tests 4/4 passed; real Chromium static-document smoke checks passed at all five original viewports, including the free FAQ and no-JavaScript fallback. Local HTTP navigation was again blocked by the browser environment (ERR_BLOCKED_BY_ADMINISTRATOR); no hosted HTTP verification or remote CI success is claimed here. Previous PR CI failed with inaccessible logs. Keep main integration gated on CI resolution.
+
+## Brand asset integration — 2026-12-13
+
+Replaced the provisional chevron/wordmark and favicon with the supplied SVG artwork. Header uses the emblem plus a crop of the original wordmark; footer uses the complete logo. Removed the old chevron from the routing diagram. Original SVGs are preserved; the build still emits only index.html and robots.txt. Five Node tests passed, and Chromium static-document checks passed at 1440, 1024, 768, 390 and 320 CSS px, including loaded brand images, 44px minimum logo-link height, route controls, FAQ keyboard interaction, and no-JavaScript fallback. Inspected desktop and mobile renders. This scoped update does not resolve the remaining UIForge audit or remote CI/live HTTP verification gaps.

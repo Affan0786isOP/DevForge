@@ -34,3 +34,15 @@ test('CSP hashes match exact inline script and style', () => {
   }
   assert.match(html, /connect-src 'none'/);
 });
+
+test('supplied brand SVGs are embedded exactly and the header crop preserves artwork', async () => {
+  const logo = await readFile(new URL('../src/assets/devforge-logo.svg', import.meta.url), 'utf8');
+  const icon = await readFile(new URL('../src/assets/devforge-icon.svg', import.meta.url), 'utf8');
+  const data = value => 'data:image/svg+xml;base64,' + Buffer.from(value).toString('base64');
+  const wordmark = logo.replace('viewBox="80 168 1100 922"', 'viewBox="110 838 1040 226"');
+  assert.ok(html.includes(`href="${data(icon)}"`));
+  assert.ok(html.includes(`class="brand-icon" src="${data(icon)}"`));
+  assert.ok(html.includes(`class="brand-wordmark" src="${data(wordmark)}"`));
+  assert.ok(html.includes(`src="${data(logo)}"`));
+  assert.equal((html.match(/aria-label="DevForge home"/g) || []).length, 2);
+});
