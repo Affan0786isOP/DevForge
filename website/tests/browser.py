@@ -30,7 +30,19 @@ with sync_playwright() as p:
         page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
         page.on('request', lambda req: requests.append(req.url) if req.url.startswith(('http:', 'https:')) and not req.url.startswith(URL) else None)
         load(page)
+        page.evaluate('document.fonts.ready')
         assert page.locator('h1').is_visible()
+        fonts = page.evaluate("""() => ({
+            loaded: Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')).sort(),
+            heading: getComputedStyle(document.querySelector('h1')).fontFamily,
+            body: getComputedStyle(document.body).fontFamily,
+            diagram: getComputedStyle(document.querySelector('.diagram svg text')).fontFamily,
+            accent: getComputedStyle(document.querySelector('h1 em')).fontFamily,
+            button: getComputedStyle(document.querySelector('.task-buttons button')).fontFamily
+        })""")
+        assert fonts['loaded'] == ['DM Sans', 'Space Grotesk'], fonts
+        assert all('Space Grotesk' in fonts[k] for k in ['heading', 'accent']), fonts
+        assert all('DM Sans' in fonts[k] for k in ['body', 'diagram', 'button']), fonts
         for image in page.locator('.brand img').all():
             assert image.evaluate('el => el.complete && el.naturalWidth > 0'), 'Brand image did not load'
         for brand in page.locator('a.brand').all():

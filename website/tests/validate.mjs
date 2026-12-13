@@ -8,8 +8,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: root });
 const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
 test('public output is exactly the allowlisted static files', async () => {
-  assert.deepEqual((await readdir(new URL('../dist/', import.meta.url))).sort(), ['index.html', 'robots.txt']);
-  assert.ok(!/\.agent\/|SKILL\.md|SOURCES\.md|PRODUCT\.md|DESIGN\.md|github\.com\/Affan0786isOP|PRIVATE KEY|sourceMappingURL|\{\{[A-Z]+\}\}/.test(html));
+  assert.deepEqual((await readdir(new URL('../dist/', import.meta.url))).sort(), ['font-licenses.txt', 'index.html', 'robots.txt']);
+  assert.ok(!/\.agent\/|SKILL\.md|SOURCES\.md|PRODUCT\.md|DESIGN\.md|github\.com\/Affan0786isOP|PRIVATE KEY|sourceMappingURL|\{\{[A-Z_]+\}\}/.test(html));
   assert.ok(!/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(html));
 });
 test('all eleven Forge families and prelaunch metadata', () => {
@@ -65,4 +65,34 @@ test('logo-derived palette uses accessible semantic color roles', () => {
   for (const [fg,bg,min] of [['ink','paper',4.5],['muted','paper',4.5],['muted','white',4.5],['muted','diagram-bg',4.5],['ink','accent',4.5],['ink','accent-hover',4.5],['accent-ink','paper',4.5],['accent-ink','white',4.5],['accent-ink','accent-soft',4.5],['accent-ink','diagram-bg',4.5],['on-dark','navy',4.5],['muted-on-dark','navy',4.5],['muted-on-dark','ink',4.5],['accent','ink',4.5],['accent-hover','navy',4.5],['line-strong','white',3],['line-strong','paper',3]]) {
     assert.ok(contrast(tokens[fg],tokens[bg]) >= min, fg + ' on ' + bg);
   }
+});
+
+test('exactly two licensed, pinned font families govern the site', async () => {
+  const style = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  const faces = [...style.matchAll(/@font-face\{([^}]+)\}/g)].map(m => m[1]);
+  assert.equal(faces.length, 2);
+  const expected = [
+    ['Space Grotesk', 'space-grotesk', '0f3474ee8af2f8253225f3b41bf79be986a1ae13', '300 700'],
+    ['DM Sans', 'dm-sans', '01383d7e5c4340847b8fe4570ad0458e6582989d', '100 1000'],
+  ];
+  const notices = await readFile(new URL('../dist/font-licenses.txt', import.meta.url), 'utf8');
+  for (const [family, slug, sha, weights] of expected) {
+    const face = faces.find(f => f.includes('font-family:"' + family + '"'));
+    assert.ok(face, family);
+    assert.ok(face.includes('font-display:swap') && face.includes('font-weight:' + weights));
+    const bytes = Buffer.from(face.match(/data:font\/woff2;base64,([A-Za-z0-9+/=]+)/)[1], 'base64');
+    assert.equal(bytes.subarray(0,4).toString(), 'wOF2');
+    assert.equal(createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex'), sha);
+    assert.deepEqual(bytes, await readFile(new URL('../src/assets/fonts/' + slug + '-latin.woff2', import.meta.url)));
+    const license = await readFile(new URL('../src/assets/fonts/' + slug + '-OFL.txt', import.meta.url), 'utf8');
+    assert.ok(license.includes('SIL OPEN FONT LICENSE Version 1.1'));
+    assert.ok(notices.includes(license));
+  }
+  assert.match(style, /--font-display:'Space Grotesk',sans-serif/);
+  assert.match(style, /--font-body:'DM Sans',sans-serif/);
+  const declarations = [...style.matchAll(/(?:^|[;{])font-family:([^;}]+)/g)].map(m => m[1]);
+  assert.ok(declarations.every(v => ['"Space Grotesk"', '"DM Sans"', 'var(--font-body)', 'var(--font-display)'].includes(v)), declarations.join(', '));
+  assert.doesNotMatch(style, /Arial|Helvetica|Georgia|Times New Roman|monospace|Consolas/);
+  assert.doesNotMatch(html, /font-family="/);
+  assert.match(html, /font-src data:/);
 });

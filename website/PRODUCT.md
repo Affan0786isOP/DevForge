@@ -57,7 +57,7 @@ Public content is a deliberately curated allowlist of capability summaries, appr
 
 ## Brand Commitments
 
-Name: DevForge. Forge family names as documented in the current repository. Free, non-commercial skillset, Coming Soon. The working visual direction is Engineering Atlas (see DESIGN.md), selected from the recommended candidate under the owner's broad implementation authorization. The owner authorized implementation and public deployment of the free Coming Soon site; the formal seeded design review remains unavailable. The owner supplied original SVG brand artwork and requested its navy, slate and ember-orange palette on 2026-12-13. Preserve those assets and use the contrast-safe semantic palette in DESIGN.md. The public product voice should be precise and developer-readable; this is a proposed direction, not an established brand guideline.
+Name: DevForge. Forge family names as documented in the current repository. Free, non-commercial skillset, Coming Soon. The working visual direction is Engineering Atlas (see DESIGN.md), selected from the recommended candidate under the owner's broad implementation authorization. The owner authorized implementation and public deployment of the free Coming Soon site; the formal seeded design review remains unavailable. The owner supplied original SVG brand artwork and requested its navy, slate and ember-orange palette on 2026-12-13. Preserve those assets and use the contrast-safe semantic palette in DESIGN.md. The site-wide typography is restricted to Space Grotesk and DM Sans, as documented in DESIGN.md. The public product voice should be precise and developer-readable; this is a proposed direction, not an established brand guideline.
 
 ## Evidence on Hand
 
