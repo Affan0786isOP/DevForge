@@ -11,3 +11,21 @@
 .action-icon{width:1em;height:1em;flex:none;vertical-align:-.12em}
 .footer>a:last-child{display:inline-flex;align-items:center;gap:.4em}
 @media(max-width:390px){.release,.atlas-footer{flex-wrap:wrap}.site-header .brand{max-width:100%}}
+
+/* Native scrollbars: brand palette, platform sizing and accessibility. */
+@media (pointer: fine) {
+  :root {
+    scrollbar-color: var(--accent-ink) var(--diagram-bg);
+    scrollbar-width: auto;
+  }
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar { width: 14px; height: 14px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--diagram-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-ink); border: 3px solid var(--diagram-bg); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--navy); }
+  }
+}
+@media (forced-colors: active) {
+  :root { scrollbar-color: auto; scrollbar-width: auto; }
+  ::-webkit-scrollbar, ::-webkit-scrollbar-track, ::-webkit-scrollbar-thumb, ::-webkit-scrollbar-corner { all: revert; }
+}

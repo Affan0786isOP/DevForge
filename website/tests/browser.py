@@ -31,6 +31,8 @@ with sync_playwright() as p:
         page.on('request', lambda req: requests.append(req.url) if req.url.startswith(('http:', 'https:')) and not req.url.startswith(URL) else None)
         load(page)
         page.evaluate('document.fonts.ready')
+        if page.evaluate("matchMedia('(pointer: fine)').matches && CSS.supports('scrollbar-color', 'auto')"):
+            assert page.evaluate('getComputedStyle(document.documentElement).scrollbarColor') == 'rgb(166, 59, 9) rgb(237, 242, 246)'
         assert page.locator('h1').is_visible()
         fonts = page.evaluate("""() => ({
             loaded: Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')).sort(),
@@ -90,5 +92,17 @@ with sync_playwright() as p:
     assert page.locator('.route-controls').is_hidden()
     page.locator('details summary').first.click()
     assert page.locator('details').first.get_attribute('open') is not None
-    browser.close()
+    page.close()
     print('PASS: no-JavaScript content and FAQ fallback')
+    for name, options in [
+        ('touch', {'viewport': {'width': 390, 'height': 844}, 'has_touch': True, 'is_mobile': True}),
+        ('forced colors', {'viewport': {'width': 1440, 'height': 900}, 'forced_colors': 'active'}),
+    ]:
+        page = browser.new_page(reduced_motion='reduce', **options)
+        load(page)
+        assert page.evaluate('getComputedStyle(document.documentElement).scrollbarColor') == 'auto', name
+        page.evaluate('window.scrollTo(0, 500)')
+        assert page.evaluate('window.scrollY') == 500, name
+        page.close()
+        print('PASS: native scrollbar and scrolling preserved for ' + name)
+    browser.close()

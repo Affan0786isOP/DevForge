@@ -96,3 +96,11 @@ test('exactly two licensed, pinned font families govern the site', async () => {
   assert.doesNotMatch(html, /font-family="/);
   assert.match(html, /font-src data:/);
 });
+
+test('native scrollbar uses the brand palette and preserves accessibility preferences', () => {
+  const style = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  assert.match(style, /@media \(pointer: fine\)\s*\{\s*:root\s*\{\s*scrollbar-color: var\(--accent-ink\) var\(--diagram-bg\);\s*scrollbar-width: auto;/);
+  assert.match(style, /@supports not \(scrollbar-color: auto\)\s*\{\s*::-webkit-scrollbar/);
+  assert.match(style, /@media \(forced-colors: active\)\s*\{\s*:root\s*\{\s*scrollbar-color: auto;\s*scrollbar-width: auto;/);
+  assert.doesNotMatch(style, /scrollbar-width:\s*none/);
+});
