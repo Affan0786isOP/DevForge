@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Imported `114` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `114` unique skill definitions by Git blob identity.
+- Lists `115` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `115` unique skill definitions by Git blob identity.
 - No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
 
 - `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
@@ -89,6 +89,7 @@
 - `.agent/skills/UIForge/apple-design/SKILL.md`
 - `.agent/skills/UIForge/break-ui/SKILL.md`
 - `.agent/skills/UIForge/dark-mode-engineering/SKILL.md`
+- `.agent/skills/UIForge/fibonacci-palette/SKILL.md`
 - `.agent/skills/UIForge/landing-page-design/SKILL.md`
 - `.agent/skills/UIForge/mobile-native/SKILL.md`
 - `.agent/skills/UIForge/pick-ui-library/SKILL.md`
@@ -137,7 +138,8 @@
 
 ## UIForge composite
 
-- Added `.agent/skills/UIForge/SKILL.md` as the composite entrypoint and nested 12 specialist directories beneath `.agent/skills/UIForge/`: `apple-design`, `break-ui`, `dark-mode-engineering`, `landing-page-design`, `mobile-native`, `pick-ui-library`, `pixel-perfect`, `prototype`, `ui-craft`, `ui-ux-pro-max`, `visual-redesign`, and `web-design-guidelines`.
+- Added `.agent/skills/UIForge/SKILL.md` as the composite entrypoint and nested 13 specialist directories beneath `.agent/skills/UIForge/`: `apple-design`, `break-ui`, `dark-mode-engineering`, `fibonacci-palette`, `landing-page-design`, `mobile-native`, `pick-ui-library`, `pixel-perfect`, `prototype`, `ui-craft`, `ui-ux-pro-max`, `visual-redesign`, and `web-design-guidelines`.
+- `fibonacci-palette` generates coordinated light/dark HSB palette candidates with a 144-degree accent offset and verifies actual contrast before use.
 - `ui-craft` merges `impeccable`, `unslop`, and `emil-design-eng` into five core modes (`critique`, `audit`, `polish`, `unslop`, `component-craft`), preserving `scripts/impeccable`, `scripts/snapshot.mjs`, and progressive `references/`.
 - `.agent/rules/frontend-design-defaults.md` remains the concise repository-wide default rule.
 
@@ -261,7 +263,7 @@
 ## DemoForge FFmpeg media module
 
 - `.agent/skills/DemoForge/references/ffmpeg/SKILL.md` is the local DevForge wrapper and independently invocable optional specialist. It contains the mandatory AutoForge handoff contract.
-- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is intentionally excluded from the current 114-entrypoint inventory and universal routing checks.
+- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is intentionally excluded from the current 115-entrypoint inventory and universal routing checks.
 - The upstream `scripts/`, `references/`, `SKILL.md`, and MIT `LICENSE` remain unchanged at the pinned source commit. The Claude-compatible mirror retains the same FFmpeg module files.
 - The CI smoke test exercises the vendored `probe.py`, `look.py`, and `loudness.py` tools against generated disposable media with FFmpeg/ffprobe installed.
 

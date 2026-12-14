@@ -1,11 +1,11 @@
 ---
 name: uiforge
-description: Route frontend design, UI craft, redesign, prototyping, stress testing, dark mode, mobile web, library selection, and interface audits to the smallest relevant nested specialist skill.
+description: Route frontend design, UI craft, redesign, Fibonacci palette generation, prototyping, stress testing, dark mode, mobile web, library selection, and interface audits to the smallest relevant nested specialist skill.
 ---
 
 # UIForge
 
-Lightweight composite entrypoint for DevForge's frontend design and engineering skills. Twelve specialist skills are nested beneath this directory; load only the selected nested `SKILL.md` and the references it explicitly requires.
+Lightweight composite entrypoint for DevForge's frontend design and engineering skills. Thirteen specialist skills are nested beneath this directory; load only the selected nested `SKILL.md` and the references it explicitly requires.
 
 Follow `.agent/rules/frontend-design-defaults.md` and existing project constraints across all UIForge specialists.
 
@@ -15,6 +15,7 @@ Follow `.agent/rules/frontend-design-defaults.md` and existing project constrain
 |---|---|---|
 | [`ui-craft`](ui-craft/SKILL.md) | Designing, critiquing, auditing, polishing, hardening, removing AI slop, or applying component-level micro-interaction craft | Unified skill (`critique`, `audit`, `polish`, `unslop`, `component-craft`) |
 | [`ui-ux-pro-max`](ui-ux-pro-max/SKILL.md) | Searching design-system intelligence, palettes, typography, charts, or stack-specific UX guidance | Searchable reference; does not override user brief |
+| [`fibonacci-palette`](fibonacci-palette/SKILL.md) | Generating a new colour palette from a base hue, including coordinated light and dark modes | Fibonacci HSB method; preserve approved brand colours and validate contrast |
 | [`landing-page-design`](landing-page-design/SKILL.md) | Creating or refining landing pages, hero sections, or marketing visual rhythm | Page-level structure & conversion |
 | [`visual-redesign`](visual-redesign/SKILL.md) | Redesigning an existing interface while preserving features, behavior, data, and brand | Behavior-preserving incremental redesign |
 | [`prototype`](prototype/SKILL.md) | Comparing functional UI variants in a picker or inspecting reachable states of an existing component in a local workbench | Explicit opt-in only |
@@ -25,6 +26,8 @@ Follow `.agent/rules/frontend-design-defaults.md` and existing project constrain
 | [`mobile-native`](mobile-native/SKILL.md) | Fixing phone-browser behavior, touch targets, safe areas, overscroll, or viewport units | Platform/hardware concerns only |
 | [`pick-ui-library`](pick-ui-library/SKILL.md) | Choosing a frontend library (charts, tables, DnD, command menus, etc.) | Only when user asks for or authorizes a library choice |
 | [`web-design-guidelines`](web-design-guidelines/SKILL.md) | Auditing frontend source files against Vercel Web Interface Guidelines | Read-only unless fixes are explicitly requested |
+
+For explicit Fibonacci palette requests, use `fibonacci-palette` as the colour-generation owner. When creating a new palette without prescribed colours, consider this method if it fits the brief. Other design-system specialists may supply contextual guidance but must not silently replace the selected palette. Route dark-mode implementation and auditing to `dark-mode-engineering`.
 
 ## Explicit Exclusions
 
