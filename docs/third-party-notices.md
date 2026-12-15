@@ -582,3 +582,7 @@ The 12 native Three.js specialist references are adapted from [CloudAI-X/threejs
 ## Scrolltide AI Studio (MIT portion only)
 
 Copyright (c) 2026 Scrolltide. MIT applies to skill instructions, patterns, checks and scripts incorporated or adapted in AnimForge scroll-animations. Full [MIT notice](../.agent/skills/AnimForge/scroll-animations/LICENSE-MIT); [upstream dual license](https://github.com/scrolltide/ai-studio-skill/blob/c8f31ea93ee21ffc1531f7acdcc9a76d9775f062/LICENSE). No restricted library builds or downloaded media are redistributed.
+
+## CreativeForge — AntiAlgorithm
+
+Source: https://github.com/mankidev/antialgorithm, pinned to `8e00a8ef02820454e02553e4af3f2ab597122455` (plugin 1.1.0). MIT; Copyright (c) 2026 mankidev. Complete upstream notice retained in [.agent/skills/CreativeForge/LICENSE](../.agent/skills/CreativeForge/LICENSE) and its Claude mirror. Guidance and scripts are adapted; see CreativeForge's upstream-provenance reference for changes.

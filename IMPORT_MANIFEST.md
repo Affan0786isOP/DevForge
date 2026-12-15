@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Lists `115` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `115` unique skill definitions by Git blob identity.
+- Lists `117` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `117` unique skill definitions by Git blob identity.
 - No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
 
 - `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
@@ -26,9 +26,11 @@
 - `.agent/skills/AutoForge/using-git-worktrees/SKILL.md`
 - `.agent/skills/AutoForge/visual-companion/SKILL.md`
 - `.agent/skills/brandkit-gen/SKILL.md`
+- `.agent/skills/CreativeForge/SKILL.md`
 - `.agent/skills/DemoForge/references/earshot/earshot/SKILL.md`
 - `.agent/skills/DemoForge/references/earshot/real-sound/SKILL.md`
 - `.agent/skills/DemoForge/references/ffmpeg/SKILL.md`
+- `.agent/skills/DemoForge/references/ffmpeg/upstream/SKILL.md`
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes-animation/SKILL.md`
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes-audio/SKILL.md`
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes-cli/SKILL.md`
@@ -278,3 +280,8 @@
 - Existing `.agent/skills/AnimForge/scroll-animations/SKILL.md` enhanced in place; no new entrypoint or specialist count change.
 - MIT-derived eight pattern references, optional visual direction, checkpoint workflow and adapted `scripts/scrollshot.mjs` under the specialist; original local fixtures and browser CI. Canonical files mirrored to `claude/skills/animforge/scroll-animations/`.
 - Pinned upstream `c8f31ea93ee21ffc1531f7acdcc9a76d9775f062`; restricted library builds/assets and full-source prompts excluded. See `PROVENANCE.md` and `LICENSE-MIT` in the specialist.
+
+## CreativeForge integration
+- Added one canonical entrypoint and its Claude mirror. AntiAlgorithm's methodology, seed vocabulary and SVG algorithms are adapted from `8e00a8ef02820454e02553e4af3f2ab597122455` (MIT).
+- Added selective AutoForge and domain handoffs, stateless defaults, opt-in project-local SQLite history, guarded trusted static SVG tooling and regression fixtures. No upstream plugin packaging, translations, showcase images or automatic runtime dependencies.
+- Runtime verification and comparative creative-output evaluation are distinct gates; report only checks actually performed.

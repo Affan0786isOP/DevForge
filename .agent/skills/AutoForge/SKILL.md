@@ -20,6 +20,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | Request / task | Owning route | AutoForge's role |
 |---|---|---|
 | General feature, bug fix, refactor, project configuration, or software architecture change | Software development lifecycle below | Own discovery, approvals, sequencing, engineering lifecycle, and integration gates |
+| Open-ended creative ideation, naming, visual concepts, storytelling, or originality requests without a more specific owner | `CreativeForge` | Creative direction only; enter software lifecycle only when project code will change |
 | Frontend design, UI implementation, redesign, UX, or interface audit | `UIForge` or the explicitly named UI specialist | Preserve the UI workflow; apply development gates when project code will change |
 | Motion systems, animation implementation, or motion review | `AnimForge` or the explicitly named motion specialist | Preserve motion-specific design and validation procedures |
 | Launch video, HyperFrames composition, video rendering, or video QA | `DemoForge` and its selected embedded modules | Keep DemoForge's intake, storyboard, production, audio, and delivery workflow authoritative |
@@ -43,6 +44,10 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | Subagent decomposition, dispatch, coordination, or independent subagent review | `AgentForge`, but only after real subagent use is selected | AutoForge decides whether delegation is warranted; AgentForge owns coordination only after one or more subagents will actually be dispatched |
 
 **Exact specialist invocation takes precedence over a broader composite** when the named specialist is valid for the request. Do not load every composite, run every specialist, or create parallel roadmaps. For other non-code requests with no matching DevForge owner, answer directly rather than forcing them into the software lifecycle.
+
+## Selective creative-direction companion
+
+Invoke `CreativeForge` only when the user leaves meaningful creative choices open or explicitly requests less generic work. For domain work, retain the existing owner (UIForge, VoiceForge, AnimForge, DemoForge, 3JSForge, RankForge, brandkit-gen or imagegen-frontend); use CreativeForge as a bounded supporting pass at the owner's creative exploration stage. For software work, orient to project context before project-dependent creative decisions. Do not add this pass to routine fixes, security/correctness work, fixed references, protected facts, user-approved designs or ordinary technical writing. Explicit user choices, safety, accessibility, specialist procedures and approval gates take precedence. The creative pass never re-enters AutoForge, never authorizes execution or adds a competing roadmap, and requires no extra runtime, persistence or tools by default.
 
 ## Software-development lifecycle
 

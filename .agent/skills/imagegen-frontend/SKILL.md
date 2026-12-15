@@ -29,6 +29,10 @@ Identify the art direction phase and load specialized references on demand:
 3. **Shared Palette Spine:** All section prompts in a project must reuse the exact same color hexes and atmosphere rules.
 
 
+## Optional creative direction
+
+CreativeForge may contribute art direction for open visual decisions; this specialist retains image-generation constraints, approved references, rights and verification. Do not use it to change an explicitly requested reference or design.
+
 ## DevForge Orchestration (Mandatory)
 - When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
 - If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.

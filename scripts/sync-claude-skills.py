@@ -21,6 +21,7 @@ RENAMES = {
     "AgentForge": "agentforge",
     "AnimForge": "animforge",
     "AutoForge": "autoforge",
+    "CreativeForge": "creativeforge",
     "DemoForge": "demoforge",
     "3JSForge": "3jsforge",
     "QualityForge": "qualityforge",

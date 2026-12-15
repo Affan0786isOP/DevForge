@@ -5,6 +5,10 @@ description: Use when designing, implementing, debugging or optimizing native Th
 
 # 3JSForge
 
+## Optional creative direction
+
+CreativeForge may inform open scene concepts, visual treatment or art direction. 3JSForge retains native Three.js, renderer, asset, interaction and measured performance ownership; do not activate it for engineering-only tasks.
+
 ## DevForge Orchestration (Mandatory)
 - When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
 - Within an active AutoForge workflow, do not re-enter AutoForge; continue with this specialist.

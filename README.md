@@ -22,6 +22,10 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 - [RankForge](.agent/skills/RankForge/SKILL.md) — the /rankforge master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
 - [DemoForge](.agent/skills/DemoForge/SKILL.md) — the launch-video production composite, governed by an [editor-grade craft and reliability standard](.agent/skills/DemoForge/references/production-craft-standard.md), with a hash-verified 260-clip CC0 SFX catalogue, real HyperFrames render tests across four audio modes, optional Earshot/Openverse modules, and FFmpeg/ffprobe read-only export QA. HyperFrames remains the sole composition, audio-mix, and final-render system.
 - [UIForge](.agent/skills/UIForge/SKILL.md) — routes frontend design, UI craft (`ui-craft`, combining Impeccable, Unslop, and Emil Design Engineering), landing pages, redesigns, prototyping, pixel-perfect recreation, dark mode, mobile web, stress testing, library selection, Fibonacci-derived light/dark colour palettes, and interface audits to 13 nested specialists.
+## Creative direction
+
+- [CreativeForge](.agent/skills/CreativeForge/SKILL.md) — selective, context-driven originality for open naming, ideas, visual direction, motion concepts and new creative copy; adapted from AntiAlgorithm. Existing domain skills retain production and verification ownership. Optional local seeds, project-isolated history and guarded SVG tools; stateless by default.
+
 ## Engineering and skill-authoring guidelines
 
 - [Native-Capability-First Skill Design](docs/skill-design-guidelines.md) — canonical policy for auditing, creating, and optimizing skills around verified native AI capabilities while preserving DevForge-specific standards and unique functionality.
