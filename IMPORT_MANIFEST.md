@@ -272,3 +272,9 @@
 - Replaces the former 3DForge router and 11 nested specialists with one native Three.js router and 12 specialists, for 114 canonical DevForge skill entrypoints in this migration tree (excluding the FFmpeg upstream snapshot).
 - Imported and adapted the 12 native Three.js skills from CloudAI-X/threejs-skills at `0e181866f095b5f06d005133876e926515390d95`; the R3F specialist and React-specific sections were excluded. See .agent/skills/3JSForge/PROVENANCE.md and LICENSE. Topic references are not additional skill entrypoints.
 - Updated AutoForge and DemoForge routing, canonical/Claude mirror mapping and CI; preserved historical 3DForge records only as history.
+
+## AnimForge cinematic scroll extension
+
+- Existing `.agent/skills/AnimForge/scroll-animations/SKILL.md` enhanced in place; no new entrypoint or specialist count change.
+- MIT-derived eight pattern references, optional visual direction, checkpoint workflow and adapted `scripts/scrollshot.mjs` under the specialist; original local fixtures and browser CI. Canonical files mirrored to `claude/skills/animforge/scroll-animations/`.
+- Pinned upstream `c8f31ea93ee21ffc1531f7acdcc9a76d9775f062`; restricted library builds/assets and full-source prompts excluded. See `PROVENANCE.md` and `LICENSE-MIT` in the specialist.

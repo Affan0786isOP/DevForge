@@ -578,3 +578,7 @@ SOFTWARE.
 ## 3JSForge — CloudAI-X/threejs-skills
 
 The 12 native Three.js specialist references are adapted from [CloudAI-X/threejs-skills](https://github.com/cloudai-x/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95), commit `0e181866f095b5f06d005133876e926515390d95`, MIT, Copyright (c) 2026 CloudAI-X. The complete upstream copyright and permission notice is retained at [3JSForge/LICENSE](../.agent/skills/3JSForge/LICENSE). React Three Fiber and related tooling are excluded; no runtime binaries or packages are vendored. Historical notices above remain applicable to retained legacy guidance.
+
+## Scrolltide AI Studio (MIT portion only)
+
+Copyright (c) 2026 Scrolltide. MIT applies to skill instructions, patterns, checks and scripts incorporated or adapted in AnimForge scroll-animations. Full [MIT notice](../.agent/skills/AnimForge/scroll-animations/LICENSE-MIT); [upstream dual license](https://github.com/scrolltide/ai-studio-skill/blob/c8f31ea93ee21ffc1531f7acdcc9a76d9775f062/LICENSE). No restricted library builds or downloaded media are redistributed.

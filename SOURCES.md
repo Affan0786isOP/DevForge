@@ -176,3 +176,7 @@ At the 3JSForge migration, the canonical tree contains 114 DevForge entrypoints 
 
 - [CloudAI-X/threejs-skills](https://github.com/cloudai-x/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95), MIT, pinned at `0e181866f095b5f06d005133876e926515390d95`. Twelve native specialists adapted into progressive reference files and DevForge wrappers. React Three Fiber and its related examples are excluded. Source blob hashes, specific exclusions and adaptation details appear in [.agent/skills/3JSForge/PROVENANCE.md](.agent/skills/3JSForge/PROVENANCE.md). Retain the [MIT license](.agent/skills/3JSForge/LICENSE). The upstream r186 baseline is version-specific; actual downstream installed versions govern. No runtime is vendored.
 - Preserve applicable Three.js lifecycle, rendering, asset and shader rules from the former 3DForge, with its historical attribution retained above.
+
+## Scrolltide AI Studio
+
+- [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill), pinned at [c8f31ea93ee21ffc1531f7acdcc9a76d9775f062](https://github.com/scrolltide/ai-studio-skill/commit/c8f31ea93ee21ffc1531f7acdcc9a76d9775f062): MIT-licensed pattern and QA adaptation in AnimForge's existing scroll-animations specialist; adapted scrollshot runner with original fixtures. Restricted template builds, media, full-source prompts and marketplace metadata excluded. See [.agent/skills/AnimForge/scroll-animations/PROVENANCE.md](.agent/skills/AnimForge/scroll-animations/PROVENANCE.md).
