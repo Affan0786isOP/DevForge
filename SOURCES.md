@@ -92,10 +92,6 @@ The following skills were identified by the project owner as original work and a
 - `.agent/skills/DemoForge/references/production-craft-standard.md` — locally authored editor-grade production and release standard; its Claude mirror is byte-identical.
 - DemoForge's `scripts/sync_sfx_assets.py`, `scripts/run_hyperframes_render_tests.py`, and `scripts/test_validator_integration.py` are locally authored. The existing `validate_run.py` and `test_validate_run.py` were extended. Their canonical/Claude counterparts are verified by blob SHA and CI byte comparisons.
 
-### Locally authored palette specialist
-
-- `.agent/skills/UIForge/fibonacci-palette/SKILL.md` — locally authored implementation of the user-supplied light-mode Fibonacci HSB method, extended with a locally derived dark-mode formula. No upstream code or text was imported for this specialist.
-
 ## Skills with no confirmed upstream source yet
 
 The following two current, non-router skill definitions still have no confirmed upstream source after this pass. **Not found does not mean original**; it means no reliable upstream match has been established yet.
