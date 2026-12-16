@@ -38,6 +38,10 @@ For new surfaces or replacement visual worlds, also load [references/new-work.md
 - **Sibling UIForge specialists:** Keep `break-ui` (worst-case data stress testing), `mobile-native` (phone-browser platform behavior), and `web-design-guidelines` (Vercel guideline audits) separate—do not duplicate their workflows here.
 
 
+## UIForge colour support
+
+Keep hierarchy, colour dosage and polish here. For new scales or measured pair checks use [color-expert](../color-expert/SKILL.md). Return the result to this workflow without restarting routing.
+
 ## DevForge Orchestration (Mandatory)
 - When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
 - If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
