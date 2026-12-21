@@ -55,6 +55,9 @@
     "path": "3JSForge/postprocessing/SKILL.md"
   },
   "3jsforge-shaders": {
+    "aliases": [
+      "shaders"
+    ],
     "mode": "specialist",
     "owner": "3jsforge",
     "path": "3JSForge/shaders/SKILL.md"
@@ -135,9 +138,15 @@
     "path": "QualityForge/code-review-workflow/SKILL.md"
   },
   "color-expert": {
+    "aliases": [
+      "colour-expert"
+    ],
     "mode": "specialist",
     "owner": "uiforge",
-    "path": "UIForge/color-expert/SKILL.md"
+    "path": "UIForge/color-expert/SKILL.md",
+    "sections": {
+      "contrast": "choose-a-path"
+    }
   },
   "creativeforge": {
     "mode": "owner",
@@ -240,6 +249,9 @@
     "path": "DemoForge/references/hyperframes/hyperframes-registry/SKILL.md"
   },
   "imagegen-frontend-web": {
+    "aliases": [
+      "imagegen-frontend"
+    ],
     "mode": "owner",
     "owner": "imagegen-frontend-web",
     "path": "imagegen-frontend/SKILL.md"
@@ -260,6 +272,9 @@
     "path": "media-use/SKILL.md"
   },
   "mobile-native": {
+    "aliases": [
+      "mobile-web"
+    ],
     "mode": "specialist",
     "owner": "uiforge",
     "path": "UIForge/mobile-native/SKILL.md"
@@ -495,6 +510,9 @@
     "path": "RankForge/seo-sxo/SKILL.md"
   },
   "seo-technical": {
+    "aliases": [
+      "technical-seo"
+    ],
     "mode": "specialist",
     "owner": "rankforge",
     "path": "RankForge/seo-technical/SKILL.md"

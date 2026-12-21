@@ -1,0 +1,133 @@
+"""Only this build step walks the canonical tree or imports YAML."""
+
+import hashlib, json, re, sys
+from check_inventory import check
+from skill_metadata import ROOT
+
+
+def digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def encode(value):
+    return (
+        json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        + "\n"
+    )
+
+
+def sections(text):
+    lines = text.splitlines(keepends=True)
+    starts = {"entry": 0}
+    fence = None
+    for n, line in enumerate(lines):
+        match = re.match(r"^ {0,3}(\x60{3,}|~{3,})(.*)", line)
+        if match:
+            tag = match[1]
+            if not fence:
+                fence = tag
+            elif tag.startswith(fence) and not match[2].strip():
+                fence = None
+            continue
+        if fence or not line.startswith("## "):
+            continue
+        key = re.sub("[^a-z0-9]+", "-", line[3:].lower()).strip("-")
+        if not key:
+            continue
+        base = key
+        i = 1
+        while key in starts:
+            i += 1
+            key = f"{base}-{i}"
+        starts[key] = n
+    ends = list(starts.values())[1:] + [len(lines)]
+    return {
+        k: [start, end, digest("".join(lines[start:end]))]
+        for (k, start), end in zip(starts.items(), ends)
+    }
+
+
+def build(write=False):
+    items, policy = check()
+    aliases = {}
+    families = {}
+    outputs = {}
+    rows = []
+    paths = []
+    for name, (file, data) in sorted(items.items()):
+        rule = policy[name]
+        owner = rule["owner"]
+        path = file.relative_to(ROOT).as_posix()
+        paths.append(path)
+        text = file.read_text(encoding="utf-8")
+        parts = sections(text)
+        for alias, key in rule.get("sections", {}).items():
+            if key not in parts:
+                raise ValueError(f"{name}: missing section {key}")
+            parts[alias] = parts[key]
+        for key in rule.get("required", []):
+            if key not in parts:
+                raise ValueError(f"{name}: missing mandatory {key}")
+        for alias in [name, path, rule["path"], *rule.get("aliases", [])]:
+            key = alias.casefold()
+            if key in aliases and aliases[key] != name:
+                raise ValueError("ambiguous alias " + key)
+            aliases[key] = name
+        families.setdefault(owner, {})[name] = {
+            "summary": " ".join(data["description"].split())[:190],
+            "mode": rule["mode"],
+        }
+        outputs["routing/index/sections/" + name + ".json"] = encode(
+            dict(path=path, sha=digest(text), sections=parts)
+        )
+        rows.append(f"| [{name}]({path}) | {owner} | {rule['mode']} |")
+    rules = json.loads((ROOT / "routing/rules.json").read_text())
+    for name, pattern in rules.items():
+        if name not in items or policy[name]["mode"] not in ("owner", "specialist"):
+            raise ValueError("invalid rule " + name)
+        re.compile(pattern)
+    for owner, family in families.items():
+        outputs[f"routing/index/families/{owner}.json"] = encode(family)
+    revision = digest(encode([outputs, policy, rules]))
+    outputs["routing/index/catalog.json"] = encode(
+        dict(
+            revision=revision,
+            aliases=aliases,
+            skills={
+                k: {a: b for a, b in v.items() if a != "path"}
+                for k, v in policy.items()
+            },
+            rules=rules,
+        )
+    )
+    outputs["routing/index/owners.json"] = encode(
+        {o: f[o]["summary"] for o, f in families.items()}
+    )
+    outputs["ROUTING.md"] = (
+        "# Native routing\n\nStart with [AutoForge](.agent/skills/AutoForge/SKILL.md). Follow the selected owner once. Explicit-only entries require a named request. References and embedded modules are for the parent workflow. Diagnosis of agent transcripts is unavailable. A route grants no permission.\n\n| Skill | Owner | Invocation |\n| --- | --- | --- |\n"
+        + "\n".join(rows)
+        + "\n"
+    )
+    old = (ROOT / "IMPORT_MANIFEST.md").read_text(encoding="utf-8")
+    outputs["IMPORT_MANIFEST.md"] = (
+        old.split("## Skill entrypoints")[0]
+        + f"## Skill entrypoints\n\n{len(items)} canonical skill files.\n\n"
+        + "".join("- \x60" + p + "\x60\n" for p in sorted(paths))
+        + "\n## Removal history"
+        + old.split("## Removal history", 1)[1]
+    )
+    for path, text in outputs.items():
+        file = ROOT / path
+        if write:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(text, encoding="utf-8", newline="\n")
+        elif not file.exists() or file.read_text(encoding="utf-8") != text:
+            raise ValueError("stale " + path)
+    for path in (ROOT / "routing/index").rglob("*.json"):
+        if path.relative_to(ROOT).as_posix() not in outputs:
+            raise ValueError("obsolete " + str(path))
+    return revision
+
+
+if __name__ == "__main__":
+    print(build("--write" in sys.argv))
