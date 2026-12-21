@@ -133,7 +133,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
     def test_specialist_and_non_development_routes_are_explicit(self):
         for route in (
             "UIForge", "AnimForge", "DemoForge", "RankForge", "VoiceForge",
-            "QualityForge", "writing-skills", "diagnosing-superpowers",
+            "QualityForge", "writing-skills",
             "project-intelligence", "doc-audit-sync",
             "write-swift", "imagegen-frontend", "brandkit-gen", "media-use",
             "screenshot-driven-ui", "ask-sonner", "3JSForge",
@@ -147,7 +147,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
             with self.subTest(skill=missing_skill):
                 self.assertNotIn(missing_skill, self.autoforge)
 
-        for removed_route in ("fleet-auditor", "resume-checkpoint"):
+        for removed_route in ("fleet-auditor", "resume-checkpoint", "diagnosing-superpowers", "using-superpowers"):
             with self.subTest(skill=removed_route):
                 self.assertNotIn(removed_route, self.autoforge)
 

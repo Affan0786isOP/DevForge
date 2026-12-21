@@ -219,6 +219,8 @@ Then synthesize the design system + detailed searches and implement.
 
 ## Output Formats
 
+For domain, stack and design-system queries, use `--compact` for single-line JSON. It implies `--json` and retains every field.
+
 `--design-system` supports `-f ascii` (default, terminal display), `-f markdown` (documentation), `--json` (machine-readable, includes the raw design system dict plus persistence status), and `--tokens dtcg|css` (W3C Design Tokens JSON or CSS variables; requires `--design-system`).
 
 ## Tips for Better Results

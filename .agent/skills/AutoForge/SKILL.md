@@ -15,6 +15,10 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 4. **Preserve ownership.** The selected domain skill owns its specialist procedure and deliverable. AutoForge does not rewrite that procedure or impose unrelated planning, TDD, or documentation steps.
 5. **Close the loop.** Check that the owner's required verification and delivery gates are satisfied. Report evidence, limitations, and any approval still needed.
 
+Before any handoff, including a nested one, verify that the target exists and check its metadata. Report missing targets as unavailable. For `disable-model-invocation: true`, suggest the command and wait for explicit user invocation before loading or running the workflow. A matching task or a parent invocation cannot authorize it.
+
+On hosts with section retrieval, load **Software-development lifecycle** only for software-project work, including spikes. Load it before project-dependent decisions if the scope changes. Keep all other sections active, including task size, delegation, interaction defaults, authority and verification. If section retrieval is unavailable, read the full file and apply the same scope rules.
+
 ## Universal routing matrix
 
 | Request / task | Owning route | AutoForge's role |
@@ -28,7 +32,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | New writing, rewrite, humanization, or writing validation | `VoiceForge` or the explicitly named writing specialist | Preserve voice and factual-integrity rules; do not force rewrite tools onto new drafts |
 | Bug hunt, code review, security audit, dead-code/dependency/test pruning, or complexity review | `QualityForge` or the explicitly named quality specialist | Preserve read-only and approval boundaries; an audit is not permission to modify |
 | Skill creation, editing, structural validation, or skill-discovery work | `writing-skills` | Use the skill-authoring workflow; do not run software precontext or the product-development lifecycle solely for skill files |
-| Diagnosis of a previous agent session or transcript | `diagnosing-superpowers` | Preserve its intake requirements and strict read-only boundary; do not run project precontext |
+| Diagnosis of a previous agent session or transcript | Unavailable | Preserve the strict read-only boundary for transcripts. Report that diagnosis is unavailable. Do not run project orientation or substitute another workflow. |
 | Codebase topology, symbol relationships, architecture reconnaissance, or project intelligence | `project-intelligence` | Keep investigation read-only unless a separate implementation request is authorized |
 | Documentation synchronization / bootstrapping | `doc-audit-sync` | Invoke only when explicitly requested or when required foundational documentation is genuinely missing or inaccessible |
 | Interaction and output defaults | AutoForge's inline ADHD-aware interaction protocol | Apply by default to every AutoForge interaction, across tasks and topics |
@@ -60,7 +64,7 @@ Use this lane for work that changes or builds a software project. Domain-owned s
 
 #### Execution contract
 
-Run this orientation pass once after AutoForge routes a request into the software-development lane, and before project-dependent task classification, design, planning, implementation, or source/configuration changes. It is mandatory for software-project work, including spikes and bounded changes; scale the depth to the task's risk and scope without skipping the orientation pass. A trivial mechanical change may use a brief, targeted pass. Do not run this procedure for pure writing, media, video, SEO, skill-authoring, or past-session diagnosis tasks that remain in their non-development owner workflows.
+Run this orientation pass once after AutoForge routes a request into the software-development lane, and before project-dependent task classification, design, planning, implementation, or source/configuration changes. It is mandatory for software-project work, including spikes and bounded changes; scale the depth to the task's risk and scope without skipping the orientation pass. A trivial mechanical change may use a brief, targeted pass. Do not run this procedure for pure writing, media, video, SEO, or skill-authoring tasks that remain in their non-development owner workflows.
 
 Discover, read, and internalize the project's foundational context before deciding how to change it. Prefer existing project documentation and context; do not create or synchronize documentation merely because this procedure ran. Use the codebase knowledge graph when available. If the graph tools are unavailable, the project is not indexed, or coverage is stale/incomplete, fall back to focused repository reads and state the limitation rather than pretending graph inspection occurred.
 

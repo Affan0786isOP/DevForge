@@ -46,9 +46,17 @@ navigation -d icons
 unknownzzzz -d web
 ```
 
+## Local verification and audit follow-up
+
+On Windows with Python 3.13.5, the linked search revision (`8e75e4b`) matched all 420 baseline cases. Median warm batch times fell from 72.66 to 30.05 ms for Style, 225.64 to 65.57 ms for Google Fonts and 44.84 to 15.35 ms for UX. All twelve CLI samples matched in default text and formatted JSON. Compact output parsed identically and reproduced the token counts above after normalizing line endings to LF.
+
+The current manifest contains 113 DevForge entrypoints and the upstream FFmpeg snapshot. Run `python scripts/test_skill_inventory.py` with PyYAML installed to check the manifest, parsed metadata and routing rules. The routing checks cover unavailable transcript diagnosis, user invocation of both restricted specialists, disclosure of single-agent review and separate authorization for publishing reports.
+
+With `o200k_base` and LF line endings the current AutoForge file costs 5,599 tokens. Omitting only the section from `## Software-development lifecycle` up to but excluding `## Task-size policy` leaves 2,957 tokens. This is a static estimate for hosts that support section retrieval. Software work still requires that section. The tests check written instructions and section boundaries. They cannot detect repeated dispatch on a live host.
+
 ## Skill audit at the baseline
 
-The import manifest lists 117 paths. Of these, 114 resolved. Removed paths are diagnosing-superpowers, fleet-auditor and using-superpowers. This audit concerns main at the pinned revision. Recheck the pending routing work before making inventory repairs.
+The import manifest lists 117 paths. Of these, 114 resolved. Removed paths are diagnosing-superpowers, fleet-auditor and using-superpowers. These findings describe the pinned baseline before the local fixes above.
 
 Static checks found the mandatory handoff heading in 112 files. Every one also contains a no-reentry instruction. This establishes textual coverage only. A runtime trace is required to detect repeated dispatch. The top-level AutoForge owner and vendored FFmpeg snapshot are the two exceptions.
 
