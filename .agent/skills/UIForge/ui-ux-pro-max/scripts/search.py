@@ -50,7 +50,6 @@ import io
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from core import CSV_CONFIG, AVAILABLE_STACKS, MAX_RESULTS, RTL_LEVEL_CHOICES, UNTRUNCATED_COLS, search, search_stack
-from design_system import generate_design_system
 
 # Force UTF-8 for stdout/stderr to handle emojis on Windows (cp1252 default)
 if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
@@ -125,6 +124,7 @@ if __name__ == "__main__":
     parser.add_argument("--max-results", "-n", type=int, choices=range(1, 21), default=MAX_RESULTS,
                         metavar="1-20", help="Max results (default: 3)")
     parser.add_argument("--json", action="store_true", help="Output as JSON")
+    parser.add_argument("--compact", action="store_true", help="Emit unindented JSON with all fields (implies --json)")
     parser.add_argument("--full", action="store_true", help="Do not truncate long field values in text output")
     # Design system generation
     parser.add_argument("--design-system", "-ds", action="store_true", help="Generate complete design system recommendation")
@@ -154,8 +154,17 @@ if __name__ == "__main__":
     if args.tokens and not args.design_system:
         parser.error("--tokens requires --design-system")
 
+    if args.compact:
+        args.json = True
+
+    def print_json(value):
+        options = {"separators": (",", ":")} if args.compact else {"indent": 2}
+        print(json_module.dumps(value, ensure_ascii=False, **options))
+
     # Design system takes priority
     if args.design_system:
+        from design_system import generate_design_system
+
         if args.rtl is not None:
             parser.error(
                 "--rtl is not supported with --design-system; "
@@ -193,7 +202,7 @@ if __name__ == "__main__":
                 payload["preview"] = result["preview"]
             if result.get("tokens") is not None:
                 payload["tokens"] = result["tokens"]
-            print(json_module.dumps(payload, indent=2, ensure_ascii=False))
+            print_json(payload)
         else:
             # Token export is meant to be redirected; keep a trailing newline
             # matching generate-tokens.cjs stdout without doubling print()'s.
@@ -242,7 +251,7 @@ if __name__ == "__main__":
             )
         result = search_stack(args.query, args.stack, args.max_results)
         if args.json:
-            print(json_module.dumps(result, indent=2, ensure_ascii=False))
+            print_json(result)
         else:
             print(format_output(result, full=args.full))
     # Domain search
@@ -252,6 +261,6 @@ if __name__ == "__main__":
         except ValueError as exc:
             parser.error(str(exc))
         if args.json:
-            print(json_module.dumps(result, indent=2, ensure_ascii=False))
+            print_json(result)
         else:
             print(format_output(result, full=args.full))
