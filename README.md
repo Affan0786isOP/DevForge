@@ -44,3 +44,7 @@ The import manifest records migrated skill entrypoints, composite skill structur
 ## Component reuse
 
 [ComponentForge](https://github.com/Affan0786isOP/ComponentForge) supplies copyable web components. AutoForge and UIForge share [one selective lookup](.agent/skills/UIForge/references/componentforge.md) for relevant frontend tasks.
+
+## Native routing preview
+
+Use the [offline commands and manual fallback](docs/native-routing.md) or [browse canonical routes](ROUTING.md). Routing is advisory. See the [independent AI evaluation and open human-validation gate](evaluation/README.md).

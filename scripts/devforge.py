@@ -4,6 +4,8 @@ import argparse, json, re, sys, hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if __name__ == "__main__" and sys.flags.isolated:
+    sys.path.insert(0, str(ROOT / "scripts"))
 INDEX = ROOT / "routing/index"
 
 
@@ -21,6 +23,18 @@ def clean(query):
         .strip()
         .casefold()
     )
+
+
+def related(q):
+    from collections import Counter
+    from vocabulary import words
+
+    if "terms" not in C:
+        C["terms"] = read(INDEX / "terms.json")
+    votes = Counter()
+    for word in sorted(set(words(q))):
+        votes.update(C["terms"].get(word, {}))
+    return votes.most_common(3)
 
 
 def matches(q):
@@ -71,12 +85,31 @@ def matches(q):
         scores["voiceforge"] += 4
     if "uiforge" in scores and re.search("animated.*chart", q):
         scores["uiforge"] += 5
+    if "creativeforge" in scores and re.search("concept|brainstorm|idea|creative", q):
+        scores["creativeforge"] += 6
+    if "voiceforge" in scores and re.search(
+        "essay|headline|speech|editorial|letter|caption|writing|draft|article|language|intro|email|copy",
+        q,
+    ):
+        scores["voiceforge"] += 4
     if "3jsforge" in scores:
         scores["3jsforge"] += 4
     if "3jsforge-shaders" in scores:
         scores["3jsforge-shaders"] += 4
     if "writing-skills" in scores:
         scores["writing-skills"] += 6
+    if scores and not q.startswith("$"):
+        for owner, evidence in related(q):
+            if owner in scores:
+                continue
+            elif any(C["skills"][n]["owner"] == owner for n in scores):
+                continue
+            elif scores:
+                scores[owner] = min(5, evidence / 2)
+    for n in list(scores):
+        owner = C["skills"][n]["owner"]
+        if n != owner and owner in scores:
+            scores[n] = max(scores[owner] + 0.1, scores[n])
     return sorted(scores, key=lambda n: (-scores[n], n))
 
 
@@ -89,13 +122,16 @@ def result(status, **kw):
     )
 
 
-def select(query):
+def select(query, state):
     q = clean(query)
     if re.search(
         r"\b(?:diagnos\w*|analy[sz]\w*|audit)\b.*(?:transcript|previous agent session|conversation log)",
         q,
     ):
         return result("unavailable", next="Keep the transcript read-only.")
+    requested = re.match(r"^(?:use|invoke|run|apply|follow)\s+([a-z0-9-]+)\b", q)
+    if requested and requested[1] in C["aliases"]:
+        q = "$" + q[requested.start(1) :]
     explicit = re.findall(r"(?<!\w)\$([a-z0-9-]+)", q)
     if len(set(explicit)) > 1:
         return result("ambiguous", choices=explicit)
@@ -158,7 +194,10 @@ def select(query):
             specialist=target,
             next="Follow explicit invocation policy",
         )
-    if owner == "agentforge":
+    if owner == "agentforge" and not (
+        state.get("dispatch_selected") is True
+        and state.get("dispatch_authorized") is True
+    ):
         return result(
             "blocked", owner=owner, next="Requires independently authorized dispatch"
         )
@@ -250,9 +289,11 @@ def requirements(owner, target, software):
 
 def route(query, state=None):
     state = {} if state is None else state
+    if state.get("seen") and not state.get("revision"):
+        raise ValueError("missing state revision")
     if state.get("revision", C["revision"]) != C["revision"]:
         raise ValueError("stale task")
-    r = select(query)
+    r = select(query, state)
     if r["status"] != "match":
         return r
     q = clean(query)
@@ -343,16 +384,20 @@ def retrieve(name, section, budget, state):
     if r["status"] != "match":
         return r
     if state.get("lane") == "software" and r["lane"] != "software":
+        r["lane"] = "software"
         r["required"] = requirements(r["owner"], target, True)
     index, _ = source(target)
     if section and section not in index["sections"]:
         return result("unavailable", available=list(index["sections"]))
+    cache = {}
     seen = set(state.get("seen", []))
     content = []
     cost = 0
     for request in r["required"] + ([target + ":" + section] if section else []):
         skill, key = request.split(":", 1)
-        meta, lines = source(skill)
+        if skill not in cache:
+            cache[skill] = source(skill)
+        meta, lines = cache[skill]
         keys = meta["sections"] if key == "required" else [key]
         for k in keys:
             if key == "required" and re.search(
