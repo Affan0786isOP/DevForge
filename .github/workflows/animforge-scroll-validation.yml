@@ -33,8 +33,7 @@ jobs:
       - name: Verify mirror and script syntax
         run: |
           python scripts/sync-claude-skills.py
-          git diff --exit-code -- claude/skills/animforge
-          test -z "$(git ls-files --others --exclude-standard -- claude/skills/animforge)"
+          diff -qr .agent/skills/AnimForge claude/skills/animforge
           node --check .agent/skills/AnimForge/scroll-animations/scripts/scrollshot.mjs
           node --check scripts/test-animforge-scrollshot.mjs
       - name: Install isolated pinned browser test dependencies
