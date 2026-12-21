@@ -556,7 +556,7 @@
     "path": "UIForge/ui-ux-pro-max/SKILL.md"
   },
   "uiforge": {
-    "handoff": ".agent/skills/UIForge/references/componentforge.md",
+    "handoff": ".agent/skills/AutoForge/references/componentforge.md",
     "mode": "owner",
     "owner": "uiforge",
     "path": "UIForge/SKILL.md"
