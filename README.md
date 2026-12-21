@@ -40,3 +40,7 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 ## Migration coverage
 
 The import manifest records migrated skill entrypoints, composite skill structures, supporting references, assets, and known migration limitations. See [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md) for exact paths and coverage details.
+
+## Component reuse
+
+[ComponentForge](https://github.com/Affan0786isOP/ComponentForge) supplies copyable web components. AutoForge and UIForge share [one selective lookup](.agent/skills/UIForge/references/componentforge.md) for relevant frontend tasks.
