@@ -45,7 +45,7 @@ The import manifest records migrated skill entrypoints, composite skill structur
 
 ## Component reuse
 
-[ComponentForge](https://github.com/Affan0786isOP/ComponentForge) supplies copyable web components. AutoForge and UIForge share [one selective lookup](.agent/skills/UIForge/references/componentforge.md) for relevant frontend tasks.
+[ComponentForge](https://github.com/Affan0786isOP/ComponentForge) supplies copyable web components. AutoForge and UIForge share [one selective lookup](.agent/skills/AutoForge/references/componentforge.md) for relevant frontend tasks.
 
 ## Native routing preview
 

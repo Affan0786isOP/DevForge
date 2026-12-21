@@ -2,6 +2,12 @@
 
 Apply [intake and safeguards](SKILL.md) once. Use the matrix there to choose an owner, then follow only the relevant link here. Explicit-only entries require a named request. References and embedded modules stay with their parent. Transcript diagnosis is unavailable. Routing grants no permission.
 
+## Reusable UI
+
+For frontend implementation or redesign, motion assets, dashboard components or accessible primitives, use the [ComponentForge handoff](references/componentforge.md) once when reuse is relevant. Share the selection across specialists. Skip backend work, SEO-only tasks, writing, humanization and non-UI debugging.
+
+## Skills
+
 | Skill | Owner | Invocation |
 | --- | --- | --- |
 | [3jsforge](../3JSForge/SKILL.md) | 3jsforge | owner |
