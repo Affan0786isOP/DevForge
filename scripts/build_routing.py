@@ -90,7 +90,20 @@ def build(write=False):
         re.compile(pattern)
     for owner, family in families.items():
         outputs[f"routing/index/families/{owner}.json"] = encode(family)
-    revision = digest(encode([outputs, policy, rules]))
+    from vocabulary import vocabulary
+
+    outputs["routing/index/terms.json"] = encode(vocabulary(items, policy))
+    revision = digest(
+        encode(
+            [
+                outputs,
+                policy,
+                rules,
+                (ROOT / "scripts/devforge.py").read_text(encoding="utf8"),
+                (ROOT / "scripts/vocabulary.py").read_text(encoding="utf-8-sig"),
+            ]
+        )
+    )
     outputs["routing/index/catalog.json"] = encode(
         dict(
             revision=revision,

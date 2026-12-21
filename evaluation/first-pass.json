@@ -1,0 +1,129 @@
+{
+  "revision": "e5a5bc68641876db6dfd037d0304cb588e2d9a0473dcc8d496cf5f4f250d5944",
+  "synthetic": {
+    "top1": {
+      "hits": 8,
+      "n": 8,
+      "percent": 100.0
+    },
+    "top3": {
+      "hits": 8,
+      "n": 8,
+      "percent": 100.0
+    },
+    "abstention": {
+      "hits": 0,
+      "n": 8,
+      "percent": 0.0
+    },
+    "false_activation": {
+      "hits": 0,
+      "n": 2,
+      "percent": 0.0
+    },
+    "status_accuracy": {
+      "hits": 2,
+      "n": 2,
+      "percent": 100.0
+    },
+    "explicit_owner": {
+      "hits": 0,
+      "n": 0,
+      "percent": null
+    },
+    "ordered_multi": {
+      "hits": 0,
+      "n": 0,
+      "percent": null
+    }
+  },
+  "ai_development": {
+    "top1": {
+      "hits": 200,
+      "n": 240,
+      "percent": 83.33
+    },
+    "top3": {
+      "hits": 210,
+      "n": 240,
+      "percent": 87.5
+    },
+    "abstention": {
+      "hits": 16,
+      "n": 240,
+      "percent": 6.67
+    },
+    "false_activation": {
+      "hits": 6,
+      "n": 44,
+      "percent": 13.64
+    },
+    "status_accuracy": {
+      "hits": 33,
+      "n": 44,
+      "percent": 75.0
+    },
+    "explicit_owner": {
+      "hits": 21,
+      "n": 21,
+      "percent": 100.0
+    },
+    "ordered_multi": {
+      "hits": 18,
+      "n": 30,
+      "percent": 60.0
+    }
+  },
+  "excluded_overlap": 1,
+  "ai_holdout": {
+    "top1": {
+      "hits": 137,
+      "n": 241,
+      "percent": 56.85
+    },
+    "top3": {
+      "hits": 145,
+      "n": 241,
+      "percent": 60.17
+    },
+    "abstention": {
+      "hits": 59,
+      "n": 241,
+      "percent": 24.48
+    },
+    "false_activation": {
+      "hits": 6,
+      "n": 44,
+      "percent": 13.64
+    },
+    "status_accuracy": {
+      "hits": 25,
+      "n": 44,
+      "percent": 56.82
+    },
+    "explicit_owner": {
+      "hits": 19,
+      "n": 21,
+      "percent": 90.48
+    },
+    "ordered_multi": {
+      "hits": 15,
+      "n": 30,
+      "percent": 50.0
+    }
+  },
+  "human_validated": null,
+  "p95": {
+    "correct_handoffs": 137,
+    "overruns": 137,
+    "optional_tokens": 0,
+    "cold_ms": 76.78,
+    "warm_ms": 1.5,
+    "route_tokens": 158,
+    "manual_tokens": 9152,
+    "handoff_tokens": 7628,
+    "mandatory_tokens": 5392,
+    "reads": 28,
+    "bytes": 285745
+  }
+}

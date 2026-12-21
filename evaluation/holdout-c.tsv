@@ -1,0 +1,105 @@
+migration-risk	qualityforge	Would merging this column rename break clients still running the previous release?
+exception-swallowing	qualityforge	Find places where the application silently discards exceptions.
+time-boundaries	qualityforge	Assess the subscription tests for gaps around end of month renewals.
+mock-abuse	qualityforge	Identify mocks that make the checkout tests pass even when the implementation breaks.
+duplicate-helpers	qualityforge	Consolidate redundant assertion helpers across the test suite.
+stale-docs	qualityforge	Remove obsolete installation notes from the contributor guide.
+bundle-audit	qualityforge	Which dependencies are we shipping solely for functions the runtime already provides?
+state-leaks	qualityforge	Investigate why running the entire suite changes the outcome of the permissions tests.
+precision-review	qualityforge	Check the new currency math for rounding errors before we ship.
+premature-generalization	qualityforge	Would a plain function serve us better than this hierarchy of factories?
+unused-flags	qualityforge	Remove abandoned feature switches whose rollout finished months ago.
+privacy-check	qualityforge	Inspect telemetry changes for accidental disclosure of private customer data.
+portability-review	qualityforge	Highlight assumptions in this build script that could break on Windows.
+orphan-assets	qualityforge	Find bundled resources that no reachable code references anymore.
+review-priority	qualityforge	Rank the issues in this pull request by impact on existing users.
+idempotency	autoforge	Prevent duplicate shipments when the warehouse resends a confirmation.
+batch-command	autoforge	Support reading a list of filenames from standard input in our converter.
+locale-fallback	autoforge	Fall back to the parent language when a regional translation is missing.
+archive-extraction	autoforge	Allow the import service to accept zipped spreadsheets.
+database-seeding	autoforge	Populate local development databases with a realistic sample storefront.
+background-cleanup	autoforge	Schedule nightly removal of expired invitation codes.
+tenant-isolation	autoforge	Scope report queries to the currently selected organization.
+build-output	autoforge	Include the current commit hash in the generated version file.
+dev-environment	autoforge	Set up a separate Git worktree so I can tackle the hotfix in isolation.
+stream-download	autoforge	Stream large downloads without loading the entire response into memory.
+typed-client	autoforge	Generate a typed TypeScript client from our OpenAPI schema.
+queue-priority	autoforge	Let urgent print jobs jump ahead of regular ones.
+notification-preference	autoforge	Honor each account's quiet hours when sending reminder emails.
+snapshot-update	autoforge	Adjust the snapshot fixtures to reflect the intentionally changed response format.
+feature-rollback	autoforge	Restore the previous matching behavior while keeping the newer data model.
+pinning	rustforge	Why does my custom Future need Pin when I poll it?
+rust-macros	rustforge	Replace this repetitive series of Rust enum declarations with a declarative macro.
+ffi-wrapper	rustforge	Wrap the C library handle in a Rust type that releases it on Drop.
+rust-collections	rustforge	Use the HashMap entry API to simplify this Rust frequency counter.
+cross-compilation	rustforge	Get our Cargo build working for embedded targets without the standard library.
+clippy	rustforge	Address the Clippy warnings without adding blanket allowances.
+async-trait	rustforge	Help me understand the Send bound on the future returned by this Rust method.
+rust-benchmark	rustforge	Benchmark both parser implementations with Criterion in the existing crate.
+rust-conversion	rustforge	Implement TryFrom for converting raw sensor readings into validated Rust values.
+rust-docs	rustforge	Add runnable rustdoc examples to the public coordinate types.
+swift-generics	write-swift	Replace these Swift overloads with a generic function constrained to Collection.
+swiftui-navigation	write-swift	Preserve the SwiftUI navigation path when the app relaunches.
+main-actor	write-swift	Resolve the MainActor isolation warning in my Swift view model.
+swift-enums	write-swift	Model the checkout states with associated values in a Swift enum.
+swift-keypath	write-swift	Use Swift key paths to sort records by a field chosen at runtime.
+swift-date	write-swift	Implement recurring weekday reminders with Foundation Calendar in Swift.
+swift-cancellation	write-swift	Cancel the previous Swift Task whenever the user changes the search query.
+swift-bridging	write-swift	Expose our Swift formatter to existing Objective-C callers.
+swift-result-builder	write-swift	Build a tiny Swift result builder for assembling form sections.
+swift-localization	write-swift	Adopt localized string resources throughout the Swift package.
+skill-context	writing-skills	Reduce how much context our troubleshooting skill consumes on activation.
+skill-structure	writing-skills	Split this sprawling agent skill into focused skills for publishing and rollback.
+skill-references	writing-skills	Repair broken relative links in the review skill's reference guide.
+skill-negative-cases	writing-skills	Add examples of requests that should leave the workspace initialization skill inactive.
+skill-metadata	writing-skills	Fix the invalid front matter in my custom Codex skill.
+skill-parameterization	writing-skills	Make our issue triage skill usable across repositories with different label conventions.
+skill-distribution	writing-skills	Prepare this internal agent skill for distribution without any machine-specific paths.
+skill-evaluation	writing-skills	How would you measure whether this skill helps agents follow the style guide?
+render-recovery	reaforge	Work backwards from these rendered charts to reconstruct the plotting tool's interpolation rules.
+checksum-format	reaforge	Map the fields of this obsolete printer spool format using the supplied hex dumps.
+plugin-contract	reaforge	Reconstruct the undocumented plugin interface from the way this legacy host loads extensions.
+firmware-menu	reaforge	Trace the menu navigation logic in this decompiled vintage synthesizer firmware.
+density-design	uiforge	Fit more appointments into the weekly calendar while keeping overlapping events legible.
+support-tone	voiceforge	Soften this support reply without making it sound apologetic.
+canonical-pages	rankforge	Which URLs should be canonical for products offered in multiple colors?
+explicit-pruning	qualityforge	Use $prune-tests to remove redundant assertions from our integration suite.
+explicit-dead-code	qualityforge	Please run $prune-dead-code against the retired experiment modules.
+explicit-branch	autoforge	Walk me through $finishing-a-development-branch now that the checks are green.
+explicit-worktree	autoforge	Apply $using-git-worktrees to isolate the next feature.
+explicit-skills	writing-skills	With $writing-skills, turn our accessibility review rubric into a portable skill.
+explicit-bug	explicit_only	Call $bug-hunt to investigate disappearing draft attachments.
+explicit-animation	explicit_only	I want $review-animations to critique the loading indicator.
+explicit-reverse	reaforge	Try $reaforge on these sample exports from an abandoned music sequencer.
+explicit-apple	write-swift	Use $write-swift for a minimal example of task groups.
+explicit-systems	rustforge	Have $rustforge explain this conflicting trait implementation error.
+unclear-target	ambiguous	What would you change about the current approach?
+unclear-scope	ambiguous	Can you handle the remaining items from yesterday?
+unclear-check	ambiguous	Is this ready to go live?
+unclear-structure	ambiguous	Help me organize these into something more useful.
+unclear-conversion	ambiguous	Could you convert this to the other format?
+unclear-quality	ambiguous	This feels a little off. Any ideas?
+unclear-integration	ambiguous	How should we hook these together?
+unclear-output	ambiguous	Why am I getting a different result this time?
+garden-care	direct_answer	How can I tell when my basil needs watering?
+grammar-choice	direct_answer	Should I use fewer or less when talking about chairs?
+paper-craft	direct_answer	Explain how to fold a paper boat.
+reading-group	direct_answer	Give me discussion questions for a book club reading a mystery.
+music-theory	direct_answer	What makes a minor chord sound different from a major chord?
+kitchen-substitution	direct_answer	Can I substitute plain yogurt for sour cream in muffins?
+family-game	direct_answer	Suggest a quiet party game that doesn't require any equipment.
+astronomy	direct_answer	Why do we always see the same side of the moon?
+missing-workshop	unavailable	Launch $ceramics-coach to plan a beginner pottery workshop.
+missing-integration	unavailable	Invoke $podcastforge to edit these interview recordings.
+agent-loop	unavailable	Use this agent run transcript to identify why it kept repeating the same command.
+assistant-trace	unavailable	Find the point in the assistant transcript where it lost track of my requirements.
+implement-audit	autoforge+qualityforge	Implement account deactivation in Go, then independently review the diff for data retention bugs.
+swift-copy	write-swift+voiceforge	Wire up the Swift permission prompt, then make its explanation sound friendlier.
+recovery-skill	reaforge+writing-skills	Reconstruct this file naming convention from examples, then create an agent skill for repeating the analysis.
+quality-rust	qualityforge+rustforge	Identify redundant crates first, then migrate the Rust code to the remaining libraries.
+design-implement	uiforge+autoforge	Sketch the admin approval flow, then add its backend endpoints in Ruby.
+skill-automation	writing-skills+autoforge	Author a changelog validation skill, then integrate its checks into our build pipeline.
+rust-swift	rustforge+write-swift	Implement the audio mixer in Rust, then expose it through a Swift wrapper.
+search-copy	rankforge+voiceforge	Determine search intent for these tutorials, then rewrite their introductions in a conversational tone.
+review-skill	qualityforge+writing-skills	Find recurring mistakes in this diff, then turn the lessons into a code review skill.
+reverse-swift	reaforge+write-swift	Determine how the old journal app stores entries, then build a Swift importer.
