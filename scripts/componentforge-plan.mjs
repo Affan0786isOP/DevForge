@@ -1,19 +1,64 @@
-﻿import {execFileSync} from 'node:child_process'
-import {resolve} from 'node:path'
-const [checkout,host,query,selection]=process.argv.slice(2)
-if(!checkout||!host||!query)throw Error('Expected reviewed checkout, host, query and optional selected ID')
-function cf(...args){
-return JSON.parse(execFileSync(process.execPath,[resolve(checkout,'tooling/cli.mjs'),...args,'--json'],{encoding:'utf8',maxBuffer:4*1024*1024}))
+// Read-only bridge to a trusted ComponentForge checkout.
+import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+export function handoff(checkout, host, query, selection) {
+  if (!checkout || !host || !query)
+    throw Error("Expected checkout, host, request and optional ID");
+  const cli = resolve(checkout, "tooling/cli.mjs");
+  const cf = (cmd, term, ...options) =>
+    JSON.parse(
+      execFileSync(
+        process.execPath,
+        [cli, cmd, "--json", ...options, "--", term],
+        { encoding: "utf8", maxBuffer: 1024 * 1024 },
+      ),
+    );
+  const target = ["--dir", resolve(host)];
+  if (selection === "--plan") return cf("plan", query, ...target);
+  const result = cf("route", query, "--compact", ...target);
+  if (!selection)
+    return {
+      ...result,
+      providers: [
+        ...new Set(
+          result.matches.map((m) =>
+            m.id.includes("/") ? m.id.split("/")[0] : "original",
+          ),
+        ),
+      ],
+      total: result.matches.length,
+    };
+  const selected = result.matches.find((m) => m.id === selection);
+  if (!selected) throw Error("Select an ID returned for this host and request");
+  const meta = cf("get", selection, "--metadata");
+  const plan = cf(
+    "add",
+    selection,
+    ...target,
+    "--framework",
+    selected.framework,
+    "--dry-run",
+  );
+  return {
+    id: selection,
+    version: meta.version,
+    revision: meta.revision,
+    docs: meta.docs ?? meta.guide,
+    dependencies: plan.required ?? plan.dependencies,
+    install: plan.install ?? [],
+    conflicts:
+      plan.conflicts ??
+      plan.changes.filter((c) => c.status === "modified").map((c) => c.file),
+    files: plan.changes.length,
+    setup: plan.setup,
+  };
 }
-const providers=cf('providers')
-const results=cf('search',query).filter(m=>!['reference','deprecated'].includes(m.status))
-if(!selection){
-console.log(JSON.stringify({providers:providers.map(p=>p.id),matches:results.slice(0,10),total:results.length}))
-}else{
-if(!results.some(m=>m.id===selection))throw Error('Select one of the matching entries')
-const options=['--dir',resolve(host)]
-const info=cf('info',selection,...options)
-if(!selection.includes('/')&&info.adapters?.react)options.push('--framework','react')
-const plan=cf('add',selection,...options,'--dry-run')
-console.log(JSON.stringify({id:selection,version:info.version,docs:info.docs,dependencies:plan.required??plan.dependencies,install:plan.install,conflicts:plan.conflicts,files:plan.changes.length}))
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    console.log(JSON.stringify(handoff(...process.argv.slice(2))));
+  } catch (e) {
+    console.error(JSON.stringify({ error: e.message }));
+    process.exitCode = 2;
+  }
 }
