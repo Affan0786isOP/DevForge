@@ -28,7 +28,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | New writing, rewrite, humanization, or writing validation | `VoiceForge` or the explicitly named writing specialist | Preserve voice and factual-integrity rules; do not force rewrite tools onto new drafts |
 | Bug hunt, code review, security audit, dead-code/dependency/test pruning, or complexity review | `QualityForge` or the explicitly named quality specialist | Preserve read-only and approval boundaries; an audit is not permission to modify |
 | Skill creation, editing, structural validation, or skill-discovery work | `writing-skills` | Use the skill-authoring workflow; do not run software precontext or the product-development lifecycle solely for skill files |
-| Diagnosis of a previous agent session or transcript | `diagnosing-superpowers` | Preserve its intake requirements and strict read-only boundary; do not run project precontext |
+| Diagnosis of a previous agent session or transcript | Unavailable | Keep the transcript read-only. No project orientation or substitute workflow. |
 | Codebase topology, symbol relationships, architecture reconnaissance, or project intelligence | `project-intelligence` | Keep investigation read-only unless a separate implementation request is authorized |
 | Documentation synchronization / bootstrapping | `doc-audit-sync` | Invoke only when explicitly requested or when required foundational documentation is genuinely missing or inaccessible |
 | Interaction and output defaults | AutoForge's inline ADHD-aware interaction protocol | Apply by default to every AutoForge interaction, across tasks and topics |

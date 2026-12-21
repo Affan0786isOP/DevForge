@@ -36,23 +36,10 @@ RENAMES = {
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
-def read_frontmatter(skill_file: Path) -> dict[str, str]:
-    content = skill_file.read_text(encoding="utf-8")
-    match = re.match(r"^---\r?\n(.*?)\r?\n---(?:\r?\n|$)", content, re.DOTALL)
-    if not match:
-        raise ValueError(f"{skill_file}: missing YAML frontmatter")
-    values: dict[str, str] = {}
-    for line in match.group(1).splitlines():
-        key, separator, value = line.partition(":")
-        if separator:
-            value = value.strip()
-            if len(value) > 1 and value[0] == value[-1] and value[0] in "\"'":
-                value = value[1:-1]
-            values[key.strip()] = value
-    return values
-
+from skill_metadata import inventory, read_frontmatter
 
 def main() -> None:
+    inventory()
     if not SOURCE.is_dir():
         raise SystemExit(f"Canonical skills directory not found: {SOURCE}")
 

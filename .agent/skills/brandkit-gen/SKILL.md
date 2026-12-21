@@ -1,6 +1,7 @@
 ---
 name: brandkit-gen
-description: Generate premium brand kits, logo concepts, visual identity systems, brand boards, and brand-guidelines presentations. Use when the user requests identity-studio-quality brand imagery or identity-system visuals. Follow the eight-phase workflow: acquire visual references; set brand strategy and identity architecture; compose panels; engineer prompts; review visual output; repair individual panels; and check logo originality. Extract broad texture, layout, and visual direction from references without cloning existing names, logos, symbols, or palettes. Choose from 14 visual modes and six board layouts, including large multi-panel systems. Enforce logo geometry, favicon legibility, mockup quality, and the 25-point pre-flight checklist. Image generation only; does not write code.
+description: >-
+  Generate premium brand kits, logo concepts, visual identity systems, brand boards, and brand-guidelines presentations. Use when the user requests identity-studio-quality brand imagery or identity-system visuals. Follow the eight-phase workflow: acquire visual references; set brand strategy and identity architecture; compose panels; engineer prompts; review visual output; repair individual panels; and check logo originality. Extract broad texture, layout, and visual direction from references without cloning existing names, logos, symbols, or palettes. Choose from 14 visual modes and six board layouts, including large multi-panel systems. Enforce logo geometry, favicon legibility, mockup quality, and the 25-point pre-flight checklist. Image generation only; does not write code.
 ---
 
 # Brand-Kit Image Generation
