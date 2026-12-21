@@ -105,7 +105,15 @@
   "autoforge": {
     "mode": "owner",
     "owner": "autoforge",
-    "path": "AutoForge/SKILL.md"
+    "path": "AutoForge/SKILL.md",
+    "required": [
+      "universal-entry-contract",
+      "adhd-aware-interaction-defaults-always-active",
+      "universal-authority-and-safety-boundaries",
+      "task-size-policy",
+      "delegation-boundary",
+      "software-development-lifecycle"
+    ]
   },
   "awwwards-motion": {
     "mode": "specialist",
@@ -548,6 +556,7 @@
     "path": "UIForge/ui-ux-pro-max/SKILL.md"
   },
   "uiforge": {
+    "handoff": ".agent/skills/UIForge/references/componentforge.md",
     "mode": "owner",
     "owner": "uiforge",
     "path": "UIForge/SKILL.md"

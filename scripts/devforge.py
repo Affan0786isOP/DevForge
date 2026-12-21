@@ -1,6 +1,6 @@
 """Offline, advisory DevForge lookup. No skill scripts are executed."""
 
-import argparse, json, re, sys
+import argparse, json, re, sys, hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +56,27 @@ def matches(q):
         scores.pop("code-review-workflow")
     if "creativeforge" in scores and len(scores) > 1:
         scores["creativeforge"] -= 3
+    for n, weight in (("media-use", 4), ("brandkit-gen", 3), ("demoforge", 1)):
+        if n in scores:
+            scores[n] += weight
+    if (
+        "qualityforge" in scores
+        and re.search(r"\b(?:fix|implement|build|add)\b", q)
+        and not re.search("review|audit|check", q)
+    ):
+        scores.pop("qualityforge")
+    if "voiceforge" in scores and re.search(
+        r"\b(?:copy|rewrite|prose|draft|email|writing)\b", q
+    ):
+        scores["voiceforge"] += 4
+    if "uiforge" in scores and re.search("animated.*chart", q):
+        scores["uiforge"] += 5
+    if "3jsforge" in scores:
+        scores["3jsforge"] += 4
+    if "3jsforge-shaders" in scores:
+        scores["3jsforge-shaders"] += 4
+    if "writing-skills" in scores:
+        scores["writing-skills"] += 6
     return sorted(scores, key=lambda n: (-scores[n], n))
 
 
@@ -68,8 +89,13 @@ def result(status, **kw):
     )
 
 
-def route(query):
+def select(query):
     q = clean(query)
+    if re.search(
+        r"\b(?:diagnos\w*|analy[sz]\w*|audit)\b.*(?:transcript|previous agent session|conversation log)",
+        q,
+    ):
+        return result("unavailable", next="Keep the transcript read-only.")
     explicit = re.findall(r"(?<!\w)\$([a-z0-9-]+)", q)
     if len(set(explicit)) > 1:
         return result("ambiguous", choices=explicit)
@@ -85,7 +111,17 @@ def route(query):
         return result(
             "unavailable", next="No reviewed workflow. Keep transcripts read-only."
         )
+    if not name and re.search(
+        r"\b(?:do not|don.t|never|without)\s+(?:invoke|use|run|call)\s+\$", q
+    ):
+        return result("ambiguous", next="Clarify exclusions")
     ranked = [name] if name else matches(q)
+    if (
+        not name
+        and re.search(r"\b(?:what is|how many|translate|calculate|what does)\b", q)
+        and not ranked
+    ):
+        return result("direct_answer", next="Answer directly")
     if not ranked:
         direct = bool(
             re.match(r"(what|why|how|when|where|translate|calculate|who)\b", q)
@@ -96,6 +132,20 @@ def route(query):
             next="Answer directly" if direct else "Clarify the desired deliverable",
         )
     target = ranked[0]
+    if not name and "review" in q and ("motion" in q or "animation" in q):
+        target = "animforge"
+    if (
+        not name
+        and re.search(
+            r"\b(?:design|create|make|build|add)\b.*\b(?:chart|component|button)s?\b", q
+        )
+        and "animated" in q
+    ):
+        target = "uiforge"
+    if name and re.search(
+        r"\b(?:do not|don.t|never|without)\s+(?:invoke|use|run|call)\s+\$", q
+    ):
+        return result("ambiguous", next="Clarify exclusions")
     row = C["skills"][target]
     owner = row["owner"]
     mode = row["mode"]
@@ -118,7 +168,9 @@ def route(query):
         owner=owner,
         specialist=target if target != owner else None,
         reason="exact" if name else "domain",
-        choices=alternatives[:3] if len(alternatives) > 1 else None,
+        choices=list(dict.fromkeys([owner] + alternatives))[:3]
+        if len(alternatives) > 1
+        else None,
         next="Read required sections",
     )
 
@@ -154,15 +206,200 @@ def search(query, limit):
     )
 
 
+def sha(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def source(name):
+    if name not in C["skills"]:
+        raise ValueError("unknown skill")
+    index = read(INDEX / "sections" / (name + ".json"))
+    if (
+        sha(
+            json.dumps(index, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            + "\n"
+        )
+        != C["maps"][name]
+    ):
+        raise ValueError("stale map " + name)
+    path = (ROOT / index["path"]).resolve()
+    if not path.is_relative_to((ROOT / ".agent/skills").resolve()):
+        raise ValueError("unsafe path")
+    text = path.read_text(encoding="utf-8")
+    if sha(text) != index["sha"]:
+        raise ValueError("stale source " + name)
+    return index, text.splitlines(keepends=True)
+
+
+def requirements(owner, target, software):
+    keys = [
+        "universal-entry-contract",
+        "adhd-aware-interaction-defaults-always-active",
+        "universal-authority-and-safety-boundaries",
+        "delegation-boundary",
+        "task-size-policy",
+    ]
+    if software:
+        keys += ["software-development-lifecycle"]
+    required = ["autoforge:" + key for key in keys]
+    for n in dict.fromkeys([owner, target]):
+        if n and n != "autoforge":
+            required.append(n + ":required")
+    return required
+
+
+def route(query, state=None):
+    state = {} if state is None else state
+    if state.get("revision", C["revision"]) != C["revision"]:
+        raise ValueError("stale task")
+    r = select(query)
+    if r["status"] != "match":
+        return r
+    q = clean(query)
+    owner = r["owner"]
+    target = r.get("specialist")
+    software = owner in ("autoforge", "rustforge", "write-swift", "3jsforge") or (
+        owner in ("uiforge", "qualityforge", "animforge", "reaforge", "rankforge")
+        and bool(
+            re.search(
+                r"\b(?:fix|add|implement|build|patch|project|repository|pull request|diff|refactor|codebase)\b",
+                q,
+            )
+        )
+    )
+    if (
+        state.get("owner")
+        and state["owner"] != owner
+        and target is None
+        and owner == "autoforge"
+        and not r["reason"] == "exact"
+    ):
+        owner = r["owner"] = state["owner"]
+        if (
+            owner not in C["skills"]
+            or C["skills"][owner]["mode"] != "owner"
+            or owner == "agentforge"
+        ):
+            raise ValueError("invalid active owner")
+    if state.get("intake"):
+        r["intake"] = "reuse"
+    if software:
+        r["orientation"] = "reuse" if state.get("oriented") else "required"
+    r["lane"] = "software" if software else "domain"
+    r["required"] = requirements(owner, target, software)
+    for name in dict.fromkeys(k.split(":")[0] for k in r["required"]):
+        source(name)
+    if owner == "uiforge" and re.search(
+        r"\b(?:components?|charts?|buttons?|navbar|dialog|carousel|icons?|toast|reusable)\b",
+        q,
+    ):
+        if state.get("component"):
+            r["component"] = "reuse"
+        else:
+            r["handoffs"] = [C["skills"]["uiforge"]["handoff"]]
+    if owner != "creativeforge" and re.search(
+        r"\b(?:brainstorm|creative freedom|open to ideas|explore directions)\b", q
+    ):
+        r["optional"] = ["creativeforge"]
+    if owner == "animforge" and "review" in q:
+        r["warnings"] = ["review-animations is explicit-only"]
+    if owner == "qualityforge" and re.search(r"bug|hunt", q):
+        r["warnings"] = ["bug-hunt is explicit-only"]
+    r["next"] = "Read required sections. Verify before delivery."
+    return r
+
+
+def plan(query, state=None):
+    shared = dict(state or {})
+    units = []
+    for unit in re.split(
+        r"\s*(?:[,;]\s*(?:and\s+)?then\s+|;|\band then\b|\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b))\s*",
+        clean(query),
+    ):
+        if not unit:
+            continue
+        selected = route(unit, shared)
+        if selected["status"] == "match":
+            shared["intake"] = True
+            if selected.get("orientation") == "required":
+                shared["oriented"] = True
+            if selected.get("handoffs"):
+                shared["component"] = True
+        units.append(selected)
+    return result(
+        "match"
+        if units and all(u["status"] == "match" for u in units)
+        else "ambiguous",
+        units=units,
+        next="Review prerequisites in order. No work started.",
+    )
+
+
+def retrieve(name, section, budget, state):
+    target = C["aliases"].get(name.casefold())
+    if not target:
+        return result("unavailable")
+    r = route("$" + target, state)
+    if r["status"] != "match":
+        return r
+    if state.get("lane") == "software" and r["lane"] != "software":
+        r["required"] = requirements(r["owner"], target, True)
+    index, _ = source(target)
+    if section and section not in index["sections"]:
+        return result("unavailable", available=list(index["sections"]))
+    seen = set(state.get("seen", []))
+    content = []
+    cost = 0
+    for request in r["required"] + ([target + ":" + section] if section else []):
+        skill, key = request.split(":", 1)
+        meta, lines = source(skill)
+        keys = meta["sections"] if key == "required" else [key]
+        for k in keys:
+            if key == "required" and re.search(
+                r"^(?:examples?|routing-smoke-tests|specialist-skill-index|optional-creative-direction|further-reading)(?:-|$)",
+                k,
+            ):
+                continue
+            lo, hi, checksum = meta["sections"][k]
+            text = "".join(lines[lo:hi])
+            if sha(text) != checksum:
+                raise ValueError("invalid section " + k)
+            identity = meta["sha"] + ":" + str(lo) + ":" + checksum
+            if identity in seen:
+                continue
+            seen.add(identity)
+            content.append({"key": skill + ":" + k, "text": text})
+            cost += len(text.encode())
+    r.update(
+        content=content,
+        bytes=cost,
+        overrun=max(0, cost - budget),
+        state={
+            "revision": C["revision"],
+            "seen": sorted(seen),
+            "owner": r["owner"],
+            "intake": True,
+            "lane": state.get("lane", r["lane"]),
+            **{k: v for k, v in state.items() if k in ("oriented", "component")},
+        },
+    )
+    return r
+
+
 def main():
     global C
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["route", "search", "verify"])
+    parser.add_argument("command", choices=["route", "search", "verify", "get", "plan"])
     parser.add_argument("query", nargs="?", default="")
     parser.add_argument("--limit", type=int, default=3)
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--catalog", action="store_true")
+    parser.add_argument("--section")
+    parser.add_argument("--state", type=json.loads, default={})
+    parser.add_argument("--budget", type=int, default=3200, help="UTF-8 byte budget")
     args = parser.parse_args()
+    if not isinstance(args.state, dict):
+        raise ValueError("expected object")
     C = read(INDEX / "catalog.json")
     if args.command == "verify":
         from build_routing import build
@@ -173,7 +410,11 @@ def main():
         raise ValueError("Provide a query and a limit between 1 and 25")
     if args.command == "search":
         return search(args.query, args.limit)
-    return route(args.query)
+    if args.command == "get":
+        return retrieve(args.query, args.section, args.budget, args.state)
+    if args.command == "plan":
+        return plan(args.query, args.state)
+    return route(args.query, args.state)
 
 
 if __name__ == "__main__":
