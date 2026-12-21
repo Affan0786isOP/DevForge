@@ -586,3 +586,7 @@ Copyright (c) 2026 Scrolltide. MIT applies to skill instructions, patterns, chec
 ## CreativeForge — AntiAlgorithm
 
 Source: https://github.com/mankidev/antialgorithm, pinned to `8e00a8ef02820454e02553e4af3f2ab597122455` (plugin 1.1.0). MIT; Copyright (c) 2026 mankidev. Complete upstream notice retained in [.agent/skills/CreativeForge/LICENSE](../.agent/skills/CreativeForge/LICENSE) and its Claude mirror. Guidance and scripts are adapted; see CreativeForge's upstream-provenance reference for changes.
+
+## UIForge color-expert — CC BY 4.0
+
+UI colour guidance is adapted from [Color Expert by @meodai](https://github.com/meodai/skill.color-expert/tree/5bf7c7704d56bccc6aeea38c36bcf449abe56a6c), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DevForge narrows routing to UI colour decisions, condenses guidance and adds local Python tools and tests. Third-party transcripts, scrapes, books and source-derived references are excluded; see the [adaptation source record](../.agent/skills/UIForge/color-expert/references/sources.md). No endorsement implied.

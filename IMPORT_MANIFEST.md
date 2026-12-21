@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Lists `116` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `116` unique skill definitions by Git blob identity.
+- Lists `117` `SKILL.md` entrypoint paths from the current repository tree.
+- These represent `117` unique skill definitions by Git blob identity.
 - No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
 
 - `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
@@ -90,6 +90,7 @@
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 - `.agent/skills/UIForge/apple-design/SKILL.md`
 - `.agent/skills/UIForge/break-ui/SKILL.md`
+- `.agent/skills/UIForge/color-expert/SKILL.md`
 - `.agent/skills/UIForge/dark-mode-engineering/SKILL.md`
 - `.agent/skills/UIForge/landing-page-design/SKILL.md`
 - `.agent/skills/UIForge/mobile-native/SKILL.md`
@@ -138,6 +139,8 @@
 - REAForge includes one local composite router and six adapted, independently invocable upstream entrypoints, plus 10 progressive references, a responsible-use reference, and the upstream MIT license. The imported material is pinned to `morluto/rea` commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9`; REA runtime code and providers are not vendored.
 
 ## UIForge composite
+
+- Added `color-expert` as the thirteenth specialist for palette decisions, contrast, semantic tokens and SVG comparisons, with local Python tools, tests, source attribution and an identical Claude mirror.
 
 - Added `.agent/skills/UIForge/SKILL.md` as the composite entrypoint and nested 12 specialist directories beneath `.agent/skills/UIForge/`: `apple-design`, `break-ui`, `dark-mode-engineering`, `landing-page-design`, `mobile-native`, `pick-ui-library`, `pixel-perfect`, `prototype`, `ui-craft`, `ui-ux-pro-max`, `visual-redesign`, and `web-design-guidelines`.
 - `ui-craft` merges `impeccable`, `unslop`, and `emil-design-eng` into five core modes (`critique`, `audit`, `polish`, `unslop`, `component-craft`), preserving `scripts/impeccable`, `scripts/snapshot.mjs`, and progressive `references/`.
