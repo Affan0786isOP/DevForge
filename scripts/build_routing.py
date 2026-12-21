@@ -61,6 +61,8 @@ def build(write=False):
         paths.append(path)
         text = file.read_text(encoding="utf-8")
         parts = sections(text)
+        if rule.get("handoff") and not (ROOT / rule["handoff"]).is_file():
+            raise ValueError("missing handoff " + name)
         for alias, key in rule.get("sections", {}).items():
             if key not in parts:
                 raise ValueError(f"{name}: missing section {key}")
@@ -93,6 +95,10 @@ def build(write=False):
         dict(
             revision=revision,
             aliases=aliases,
+            maps={
+                n: digest(outputs["routing/index/sections/" + n + ".json"])
+                for n in items
+            },
             skills={
                 k: {a: b for a, b in v.items() if a != "path"}
                 for k, v in policy.items()
