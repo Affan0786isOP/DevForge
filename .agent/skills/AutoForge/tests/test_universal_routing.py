@@ -136,7 +136,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
             "QualityForge", "writing-skills", "diagnosing-superpowers",
             "project-intelligence", "doc-audit-sync",
             "write-swift", "imagegen-frontend", "brandkit-gen", "media-use",
-            "screenshot-driven-ui", "ask-sonner", "3DForge",
+            "screenshot-driven-ui", "ask-sonner", "3JSForge",
             "AgentForge",
         ):
             with self.subTest(route=route):
@@ -151,82 +151,71 @@ class UniversalRoutingContractTests(unittest.TestCase):
             with self.subTest(skill=removed_route):
                 self.assertNotIn(removed_route, self.autoforge)
 
-    def test_3dforge_entrypoints_use_activation_descriptions(self):
-        entrypoints = (
-            "3DForge/SKILL.md",
-            "3DForge/game-development/SKILL.md",
-            "3DForge/web-3d/SKILL.md",
-            "3DForge/web-3d/three-best-practices/SKILL.md",
-            "3DForge/web-3d/r3f-best-practices/SKILL.md",
-            "3DForge/3d-modeling/SKILL.md",
-            "3DForge/blender-python/SKILL.md",
-            "3DForge/rigging/SKILL.md",
-            "3DForge/3d-animation/SKILL.md",
-            "3DForge/texturing/SKILL.md",
-            "3DForge/asset-optimization/SKILL.md",
-            "3DForge/shader-programming/SKILL.md",
-        )
-        for relative in entrypoints:
-            content = (SKILLS_ROOT / relative).read_text(encoding="utf-8")
-            description = next(line for line in content.splitlines() if line.startswith("description:"))
-            with self.subTest(skill=relative):
-                self.assertTrue(description.startswith("description: Use when "))
+    def test_3jsforge_native_only_package_and_mirrors(self):
+        import re
+        canonical = SKILLS_ROOT / "3JSForge"
+        claude = ROOT / "claude" / "skills" / "3jsforge"
+        topics = ["fundamentals","geometry","materials","lighting","textures","animation","loaders","shaders","postprocessing","interaction","performance","asset-pipeline"]
+        expected = {"SKILL.md"} | {f"{topic}/SKILL.md" for topic in topics}
+        actual = {p.relative_to(canonical).as_posix() for p in canonical.rglob("SKILL.md")}
+        self.assertEqual(actual, expected)
+        self.assertFalse((SKILLS_ROOT / "3DForge").exists())
+        self.assertFalse((ROOT / "claude" / "skills" / "3dforge").exists())
+        files = {p.relative_to(canonical).as_posix(): p for p in canonical.rglob("*") if p.is_file()}
+        mirrored = {p.relative_to(claude).as_posix(): p for p in claude.rglob("*") if p.is_file()}
+        self.assertEqual(set(files), set(mirrored))
+        names = set()
+        for relative in expected:
+            content = files[relative].read_text(encoding="utf-8")
+            name = re.search(r"^name: ([a-z0-9-]+)$", content, re.M)
+            self.assertIsNotNone(name)
+            self.assertEqual(name.group(1), "3jsforge" if relative == "SKILL.md" else "3jsforge-" + relative.split("/")[0])
+            self.assertNotIn(name.group(1), names)
+            names.add(name.group(1))
+            self.assertRegex(content, r"(?m)^description: Use when ")
+        for relative, path in files.items():
+            with self.subTest(path=relative):
+                self.assertEqual(path.read_bytes(), mirrored[relative].read_bytes())
+                if path.suffix != ".md":
+                    continue
+                content = path.read_text(encoding="utf-8")
+                for target in re.findall(r"\]\(([^)\s]+)\)", content):
+                    if target.startswith(("https:", "http:", "#", "mailto:")):
+                        continue
+                    self.assertTrue((path.parent / target.split("#", 1)[0]).is_file(), target)
+                if "/references/" in relative:
+                    self.assertNotRegex(content.lower(), r"react.three.fiber|@react-three/|gltfjsx|\bdrei\b")
+        self.assertIn("Copyright (c) 2026 CloudAI-X", files["LICENSE"].read_text(encoding="utf-8"))
+        provenance = files["PROVENANCE.md"].read_text(encoding="utf-8")
+        self.assertIn("0e181866f095b5f06d005133876e926515390d95", provenance)
+        for topic in topics:
+            self.assertIn(f"skills/threejs-{topic}/SKILL.md", provenance)
+            for reference in ("native-api.md", "webgpu-tsl.md", "common-mistakes.md"):
+                self.assertIn(f"{topic}/references/{reference}", files)
 
-    def test_3dforge_routing_and_domain_boundaries(self):
-        router = (SKILLS_ROOT / "3DForge" / "SKILL.md").read_text(encoding="utf-8")
-        auto_route = "| Real-time 3D, game-engine development, web 3D, asset pipelines, Blender, rigging, and shader engineering |"
-        self.assertIn(auto_route, self.autoforge)
-        for route in (
-            "game-development/SKILL.md",
-            "web-3d/SKILL.md",
-            "3d-modeling/SKILL.md",
-            "blender-python/SKILL.md",
-            "rigging/SKILL.md",
-            "3d-animation/SKILL.md",
-            "texturing/SKILL.md",
-            "asset-optimization/SKILL.md",
-            "shader-programming/SKILL.md",
-        ):
-            with self.subTest(route=route):
-                self.assertIn(route, router)
-                self.assertTrue((SKILLS_ROOT / "3DForge" / route).is_file())
-        self.assertIn("Three.js / WebGL / WebGPU", router)
-        self.assertIn("React Three Fiber", router)
-        self.assertIn("General UI/UX and game menus remain UIForge", router)
-        self.assertIn("General web/mobile product motion remains AnimForge", router)
-        self.assertIn("CAD, parametric manufacturing, 3D printing", router)
+    def test_3jsforge_routing_and_domain_boundaries(self):
+        router = (SKILLS_ROOT / "3JSForge" / "SKILL.md").read_text(encoding="utf-8")
+        route = next(line for line in self.autoforge.splitlines() if "| `3JSForge`" in line)
+        self.assertIn("Native Three.js", route)
+        self.assertIn("WebGL/WebGPU", route)
+        self.assertIn("exclude standalone game engines, DCC and React Three Fiber", route)
+        self.assertNotIn("`3DForge`", self.autoforge)
+        for term in ("UIForge owns general UI/UX", "AnimForge owns DOM/product motion", "Do not route standalone Blender, Unity, R3F", "without authorization"):
+            self.assertIn(term, router)
+        for skill in (SKILLS_ROOT / "3JSForge").glob("*/SKILL.md"):
+            self.assertIn(skill.parent.name + "/SKILL.md", router)
 
-    def test_3dforge_application_scenarios_retain_target_specific_checks(self):
-        game = (SKILLS_ROOT / "3DForge" / "game-development" / "SKILL.md").read_text(encoding="utf-8")
-        web = (SKILLS_ROOT / "3DForge" / "web-3d" / "SKILL.md").read_text(encoding="utf-8")
-        three = (SKILLS_ROOT / "3DForge" / "web-3d" / "three-best-practices" / "SKILL.md").read_text(encoding="utf-8")
-        r3f = (SKILLS_ROOT / "3DForge" / "web-3d" / "r3f-best-practices" / "SKILL.md").read_text(encoding="utf-8")
-        blender = (SKILLS_ROOT / "3DForge" / "blender-python" / "SKILL.md").read_text(encoding="utf-8")
-        modeling = (SKILLS_ROOT / "3DForge" / "3d-modeling" / "SKILL.md").read_text(encoding="utf-8")
-        optimizing = (SKILLS_ROOT / "3DForge" / "asset-optimization" / "SKILL.md").read_text(encoding="utf-8")
-        shader = (SKILLS_ROOT / "3DForge" / "shader-programming" / "SKILL.md").read_text(encoding="utf-8")
-
-        # Scenario: a Unity ECS or Unreal multiplayer task must discover the installed engine model.
-        self.assertIn("Entities version", game)
-        self.assertIn("replication", game)
-        self.assertIn("representative player/build", game)
-
-        # Scenario: choose imperative Three.js or R3F without introducing React or loading both stacks.
-        self.assertIn("Do not load both by default", web)
-        self.assertIn("high-frequency transforms", r3f)
-        self.assertIn("Resource lifecycle", three)
-
-        # Scenario: run a repeatable Blender script headlessly and export an OBJ safely.
-        self.assertIn("Blender 4.0+", blender)
-        self.assertIn("bpy.ops.wm.obj_import", blender)
-        self.assertIn("temporary destination", blender)
-        self.assertIn("background automation", blender.lower())
-
-        # Scenario: prepare an asset for a specific engine, then optimize only measured bottlenecks.
-        self.assertIn("destination export", modeling)
-        self.assertIn("Profile representative scene and target device first", optimizing)
-        self.assertIn("target backends", shader)
-        self.assertIn("not universal", optimizing)
+    def test_3jsforge_target_specific_verification(self):
+        root = SKILLS_ROOT / "3JSForge"
+        lifecycle = (root / "references" / "renderer-lifecycle.md").read_text(encoding="utf-8")
+        verification = (root / "references" / "verification.md").read_text(encoding="utf-8")
+        performance = (root / "performance" / "SKILL.md").read_text(encoding="utf-8")
+        for term in ("installed package", "last consumer", "context loss", "non-canvas fallback", "reduced-motion"):
+            self.assertIn(term, lifecycle)
+        for term in ("Static checks are not rendering validation", "missing GPU/hardware coverage", "target-specific"):
+            self.assertIn(term, verification)
+        self.assertIn("Profile representative target devices before optimizing", performance)
+        self.assertIn("no universal FPS or triangle threshold", performance)
 
     def test_skill_authoring_and_session_diagnosis_bypass_software_precontext(self):
         self.assertIn("do not run software precontext", self.autoforge)

@@ -20,7 +20,7 @@ A lightweight composite entrypoint for the DevForge motion skill family. The nin
 | [`improve-animations`](improve-animations/SKILL.md) | Auditing existing motion and producing a prioritized improvement plan | Audit/planning is read-only on application source; an explicit `execute <plan>` is a separate delegated implementation workflow |
 | [`remove-animations`](remove-animations/SKILL.md) | Reducing over-animation or deleting motion that has no user benefit | Subtractive implementation only; never adds or retunes motion |
 | [`review-animations`](review-animations/SKILL.md) | Reviewing a motion diff or implementation against explicit craft standards | Review only; does not implement fixes |
-| [`scroll-animations`](scroll-animations/SKILL.md) | Designing or implementing scroll-triggered or scroll-linked motion on the web | Scroll-specific implementation; use its platform and accessibility checks |
+| [`scroll-animations`](scroll-animations/SKILL.md) | Designing or implementing scroll-triggered or scroll-linked motion on the web, including cinematic films, layered stages, drawn paths and reels | Scroll-specific implementation; use its platform and accessibility checks |
 | [`awwwards-motion`](awwwards-motion/SKILL.md) | The user explicitly asks for an award-caliber, editorial, immersive, or highly choreographed motion direction | Optional creative extension; not a default engineering requirement |
 
 ## Routing procedure
@@ -81,6 +81,10 @@ Use these realistic requests to verify that routing selects the smallest correct
 
 The index should remain the first and usually only file read for routing. Do not load the entire motion family. In most tasks, one specialist skill is sufficient; two is the normal upper bound unless the user explicitly requests a multi-stage audit or production workflow.
 
+
+## Optional creative direction
+
+Use CreativeForge only when motion concepts are genuinely open, not for animation fixes or prescribed references. AnimForge owns motion policy, timing, implementation, performance and reduced-motion verification.
 
 ## DevForge Orchestration (Mandatory)
 - When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.

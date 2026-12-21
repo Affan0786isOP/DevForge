@@ -1,0 +1,41 @@
+name: 3JSForge browser smoke
+
+on:
+  push:
+    paths:
+      - ".agent/skills/3JSForge/**"
+      - "claude/skills/3jsforge/**"
+      - "scripts/test-3jsforge-browser.mjs"
+      - ".github/workflows/3jsforge-validation.yml"
+  pull_request:
+    paths:
+      - ".agent/skills/3JSForge/**"
+      - "claude/skills/3jsforge/**"
+      - "scripts/test-3jsforge-browser.mjs"
+      - ".github/workflows/3jsforge-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned smoke dependencies in an isolated workspace
+        run: |
+          mkdir -p "$RUNNER_TEMP/three-smoke"
+          cp scripts/test-3jsforge-browser.mjs "$RUNNER_TEMP/three-smoke/"
+          cd "$RUNNER_TEMP/three-smoke"
+          npm init -y
+          npm install --save-exact --ignore-scripts three@0.186.1 playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Run WebGL and conditional WebGPU smoke
+        run: |
+          cd "$RUNNER_TEMP/three-smoke"
+          node test-3jsforge-browser.mjs

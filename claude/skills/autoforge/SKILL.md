@@ -20,6 +20,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | Request / task | Owning route | AutoForge's role |
 |---|---|---|
 | General feature, bug fix, refactor, project configuration, or software architecture change | Software development lifecycle below | Own discovery, approvals, sequencing, engineering lifecycle, and integration gates |
+| Open-ended creative ideation, naming, visual concepts, storytelling, or originality requests without a more specific owner | `CreativeForge` | Creative direction only; enter software lifecycle only when project code will change |
 | Frontend design, UI implementation, redesign, UX, or interface audit | `UIForge` or the explicitly named UI specialist | Preserve the UI workflow; apply development gates when project code will change |
 | Motion systems, animation implementation, or motion review | `AnimForge` or the explicitly named motion specialist | Preserve motion-specific design and validation procedures |
 | Launch video, HyperFrames composition, video rendering, or video QA | `DemoForge` and its selected embedded modules | Keep DemoForge's intake, storyboard, production, audio, and delivery workflow authoritative |
@@ -33,7 +34,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | Interaction and output defaults | AutoForge's inline ADHD-aware interaction protocol | Apply by default to every AutoForge interaction, across tasks and topics |
 | Rust-specific implementation, Rust review/testing/design/porting, or measured selective acceleration into Rust of non-Rust hot paths | `RustForge` or the explicitly named Rust specialist | Route Rust-specific decisions; AutoForge retains software lifecycle, approvals, and integration gates |
 | Reverse engineering of shipped software with REA, or REA-specific tool/provider/Evidence/test/release work | `REAForge` or the explicitly named REA specialist | Preserve REA target authorization and evidence boundaries; ordinary source-repository analysis stays with Project Intelligence / source tools |
-| Real-time 3D, game-engine development, web 3D, asset pipelines, Blender, rigging, and shader engineering | `3DForge` or its focused specialist | Preserve engine/version, asset-pipeline, renderer, and target-platform constraints; general UI/UX and product motion remain with UIForge/AnimForge |
+| Native Three.js browser scenes, WebGL/WebGPU, Three.js shaders/TSL, animation, interaction and glTF assets intended for Three.js | `3JSForge` or its focused specialist | Preserve installed version, renderer, target-device and asset constraints; exclude standalone game engines, DCC and React Three Fiber; general UI/UX and product motion remain with UIForge/AnimForge |
 | Swift-specific implementation | `write-swift` | Preserve its language and platform-specific engineering rules |
 | Image direction / brand identity assets | `imagegen-frontend` or `brandkit-gen` | Route to the exact asset workflow; preserve user-supplied brand constraints |
 | Media sourcing, treatment, attribution, or licensing | `media-use` | Preserve source, rights, and attribution requirements |
@@ -43,6 +44,10 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 | Subagent decomposition, dispatch, coordination, or independent subagent review | `AgentForge`, but only after real subagent use is selected | AutoForge decides whether delegation is warranted; AgentForge owns coordination only after one or more subagents will actually be dispatched |
 
 **Exact specialist invocation takes precedence over a broader composite** when the named specialist is valid for the request. Do not load every composite, run every specialist, or create parallel roadmaps. For other non-code requests with no matching DevForge owner, answer directly rather than forcing them into the software lifecycle.
+
+## Selective creative-direction companion
+
+Invoke `CreativeForge` only when the user leaves meaningful creative choices open or explicitly requests less generic work. For domain work, retain the existing owner (UIForge, VoiceForge, AnimForge, DemoForge, 3JSForge, RankForge, brandkit-gen or imagegen-frontend); use CreativeForge as a bounded supporting pass at the owner's creative exploration stage. For software work, orient to project context before project-dependent creative decisions. Do not add this pass to routine fixes, security/correctness work, fixed references, protected facts, user-approved designs or ordinary technical writing. Explicit user choices, safety, accessibility, specialist procedures and approval gates take precedence. The creative pass never re-enters AutoForge, never authorizes execution or adds a competing roadmap, and requires no extra runtime, persistence or tools by default.
 
 ## Software-development lifecycle
 

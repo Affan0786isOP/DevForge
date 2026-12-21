@@ -3,7 +3,7 @@
 **Status:** Active roadmap — updated 2026-12-01  
 **Repository:** `Affan0786isOP/DevForge`  
 **Baseline:** `main` at `9a0a9df6e418c618321efb5ae5021140dc06877a`  
-**Branch state:** `main` is the delivery baseline. RustForge (PR #30), REAForge (PR #31), and 3DForge (PR #32) are merged; no composite integration is currently recorded as in progress.  
+**Branch state:** `main` is the delivery baseline. RustForge (PR #30), REAForge (PR #31), and the former 3DForge (PR #32) are merged historically. The approved 3JSForge migration replaces 3DForge on its feature branch pending merge.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -24,7 +24,7 @@ DevForge uses progressive loading. Broad lifecycle/domain areas may retain conci
 | QualityForge | Complete | Quality router with eight focused specialists for debugging, review, security, maintenance, and complexity work. Integrated by PR #15. |
 | RustForge | Complete | Rust-specific decision router and pinned specialist map; upstream specialist files remain linked references rather than vendored skills. Integrated by PR #30. |
 | REAForge | Complete | Authorized reverse-engineering router with six focused entrypoints and pinned source references. Integrated by PR #31. |
-| 3DForge | Complete | Game-engine, web 3D, modeling, Blender, rigging, animation, texturing, optimization, and shader router with 11 focused specialists. Integrated by PR #32. |
+| 3JSForge | Implemented; CI blocked | Native Three.js-only router and 12 adapted specialists; supersedes 3DForge. |
 
 Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (former UIForge expansion, later disbanded), PR #13 (AutoForge), PR #14 (AgentForge), PR #15 (QualityForge), PR #30 (RustForge), PR #31 (REAForge), and PR #32 (3DForge).
 
@@ -113,7 +113,7 @@ For each proposed composite, independently:
 - Pinned to `morluto/rea` commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9`; runtime code and analysis engines are not vendored.
 - Merged as PR #31 at `2b14b7647896426d368ab2e2ff3cd472d3e00c93`.
 
-### 3DForge composite — Complete
+### Historical 3DForge composite — superseded by 3JSForge
 
 - Added a focused router and 11 specialists for game development, web 3D, Three.js, React Three Fiber, modeling, Blender Python, rigging, 3D animation, texturing, asset optimization, and shader programming.
 - Applied DevForge's native-capability-first, progressive-loading, source-provenance, and target-specific verification guidelines. Blender Python references are locally authored against official Blender API documentation; no Blender runtime is bundled.
@@ -125,3 +125,7 @@ For each proposed composite, independently:
 ## Immediate next step
 
 Begin the repository-wide dependency completeness audit.
+
+### 3JSForge migration
+
+See [migration plan](3jsforge-migration-plan.md). Native Three.js scope, pinned upstream source, canonical mirror and validation contract are implemented on feat/3jsforge. Static package and mirror validation succeeded; GitHub Actions did not start due to account billing/spending restrictions. Runtime verification and independent review remain outstanding. See PR #37 and AI Chat.md.

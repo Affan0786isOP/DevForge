@@ -1,6 +1,6 @@
 ---
 name: scroll-animations
-description: Design and implement accessible, performant scroll-triggered and scroll-linked web animations. Use for reveal-on-entry, scroll progress, scrubbed sequences, sticky storytelling, parallax, and viewport-driven effects. Distinguishes one-time visibility triggers from continuously scroll-linked timelines.
+description: Design and implement accessible, performant scroll-triggered and scroll-linked web animations. Use for reveal-on-entry, scroll progress, scrubbed sequences, sticky storytelling, parallax, cinematic frame films, layered stages, drawn SVG paths, reels, and viewport-driven effects. Distinguishes one-time visibility triggers from continuously scroll-linked timelines.
 ---
 
 # Scroll Animations
@@ -49,6 +49,12 @@ Prefer the existing project stack. Do not introduce a second animation system wh
 7. Verify at slow and fast scroll speeds, in both directions, at narrow and short viewports, after resize, with keyboard navigation, and with reduced motion enabled.
 8. Check performance on a representative mobile device or throttled profile. Confirm there are no long main-thread tasks, layout shifts, or React render loops caused by scroll updates.
 9. Report the technique chosen, why it fits, fallbacks, accessibility behavior, and any browser/device limitations that remain unverified.
+
+## Cinematic scroll extension
+
+For a meaningful immersive/editorial scroll story, load [cinematic-scroll.md](references/cinematic-scroll.md), then only the selected pattern: [engine](references/patterns/engine.md), [film](references/patterns/film.md), [layers](references/patterns/layers.md), [drawn](references/patterns/drawn.md), [reel](references/patterns/reel.md), [type](references/patterns/type.md), [reveals](references/patterns/reveals.md), or [video hero](references/patterns/video-hero.md). Use [visual direction](references/visual-direction.md) only when it fits the approved brief. Keep native scroll and visible, reduced-motion-safe content; no mandatory Lenis, long pinning, proprietary assets, or templates.
+
+For all substantial scroll-linked changes, follow [verification](references/verification.md) with native browser tooling or the optional scrollshot runner, including explicit expected-motion windows where applicable. UIForge owns page design; route genuine Three.js scene engineering to 3JSForge and frame-budget diagnosis to animation-performance. See [provenance](PROVENANCE.md) and [MIT notice](LICENSE-MIT).
 
 ## When to hand off
 

@@ -77,7 +77,6 @@ The synthetic HyperFrames fixture tests rendering and delivery mechanics. A repr
 
 - The user subsequently approved merging PR #35. Merged current `main` at `a656daf` into the PR branch, retaining the independent audit record, targeted interface workflow history, and both upstream notices. No DemoForge runtime behavior was edited while resolving the conflict. Recheck PR CI at the new head before merging.
 
-
 ## 2026-12-10 — QualityForge: report what a review candidate actually passed
 
 Added a short CI/deployment evidence table to Code Review Workflow’s existing pre-merge request checklist, in both canonical and Claude packages. It distinguishes code/test failure from an unexecuted gate, canceled preview from a successful status badge, and a READY build from a promoted public domain. Generated PR merge revisions and local-only tests retain their own evidence; the checklist never authorizes reruns, billing or hosting changes. Kept AutoForge’s current routing matrix and QualityForge ownership unchanged. This is a documentation-only review branch, not a plugin release.
@@ -85,3 +84,26 @@ Added a short CI/deployment evidence table to Code Review Workflow’s existing 
 ## 2026-12-10 — RankForge: isolate device and network regressions
 
 Added a four-cell diagnostic to the existing Core Web Vitals reference, mirrored in the Claude package. CPU-only and network-only runs isolate variables; the combined run checks interactions. Cold and warm results stay separate from each other and from field evidence. No runtime, install or routing changes.
+
+## 2026-12-11 — 3JSForge migration planning
+
+- User requested a native Three.js-only successor to 3DForge named 3JSForge, on a new branch, plan only. Created `feat/3jsforge` from `c781c7b01b5d16ecba8f524c384b5377eb01be5f`.
+- Inspected CloudAI-X/threejs-skills at `0e181866f095b5f06d005133876e926515390d95`, its MIT license, README, 13-skill inventory and specialist topic headings. Proposed integrating 12 native Three.js specialists, excluding R3F/Drei/gltfjsx, preserving DevForge orchestration and useful validation rules.
+- Plan: `docs/3jsforge-migration-plan.md`. Covers canonical and Claude mirror rename, source mapping and attribution, AutoForge/DemoForge consumers, CI, browser runtime checks and independent review. No implementation, dependency installation, tests or merge authorized or performed. Native Astra subagents were not available in this planning session.
+
+### 3JSForge execution — 2026-12-11
+
+- User approved execution and merge. Rebuilt native-only router and 12 specialist entrypoints with 36 progressive topic references, four shared guides, pinned provenance and complete MIT license. Excluded R3F/Drei/gltfjsx and retired broad game-engine/DCC skills. Preserved native lifecycle, profiling and accessibility rules.
+- Migrated AutoForge, DemoForge, canonical and Claude mirror paths, tests, README, manifest, source and license records. Structural source-link checks performed during generation; independent Astra dispatch unavailable in this environment. CI and browser smoke evidence must be evaluated separately; no claim of real-device GPU benchmarks.
+
+### Verification and integration checkpoint
+
+- Verified the committed tree: 13 native 3JSForge entrypoints (one router and 12 specialists), 55 files in each canonical/mirror package with matching Git blob SHA for every path, both legacy trees absent, all generated local reference links resolved, and 114 live canonical entrypoints match the import manifest. Updated active AutoForge, DemoForge and mirror references contain no stale 3DForge identifiers.
+- GitHub Actions checks at implementation commit `c08accf1f61e47de591c037d9f8f058b78cf4bc2` were blocked before execution. [AutoForge](https://github.com/Affan0786isOP/DevForge/actions/runs/48791394459), [3JSForge browser smoke](https://github.com/Affan0786isOP/DevForge/actions/runs/48791394444) and [RankForge](https://github.com/Affan0786isOP/DevForge/actions/runs/48791394385) check annotations explicitly report failed account payments or an insufficient spending limit. The jobs recorded no steps; no test result or runtime pass is claimed. Local Git clone/package installation was unavailable due lack of network access. No independent Astra reviewer was available.
+- User explicitly requested execution and merge. Request normal GitHub merge of PR #37 without changing protection rules or disabling checks; runtime validation remains outstanding. Re-run the workflows when account billing permits execution and treat any actual test failure as a follow-up defect.
+
+## 2026-12-15 — CreativeForge / AntiAlgorithm
+
+- User approved execution directly on main. Based on `933cbad047f32e145ab2036086635668bc82e5f1` and upstream `8e00a8ef02820454e02553e4af3f2ab597122455` (plugin 1.1.0, MIT).
+- Added selective creative-direction companion, domain handoffs, stateless seeds, explicit opt-in isolated history and guarded optional SVG tools. Preserved approved choices, UI accessibility and VoiceForge rewrite exclusivity.
+- Included canonical/Claude mirror, source/license records, integration guide, automated fixtures and CI. Local network clone unavailable and no native independent subagents available in this session; check actual workflow runs before claiming tests passed. Comparative creative-output testing remains a separate manual gate.

@@ -8,6 +8,8 @@ For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT
 
 | Upstream repository | DevForge skills / components | Relationship and evidence |
 |---|---|---|
+| [meodai/skill.color-expert](https://github.com/meodai/skill.color-expert) | `UIForge/color-expert` | Adapted UI colour guidance from pinned commit `5bf7c7704d56bccc6aeea38c36bcf449abe56a6c` under CC BY 4.0; local Python tools and tests are added. See the [source record](.agent/skills/UIForge/color-expert/references/sources.md) for exclusions and references. |
+| [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | `CreativeForge` | Adapted creative-direction guidance, seed vocabulary and moves tooling; opt-in project-local SQLite history and guarded SVG workers. Pinned to commit `8e00a8ef02820454e02553e4af3f2ab597122455`, plugin 1.1.0; MIT notice retained. |
 | [obra/superpowers](https://github.com/obra/superpowers) | `dispatching-parallel-agents`, `finishing-a-development-branch`, `test-driven-development`, `using-git-worktrees`, `using-superpowers`, `brainstorming`, `diagnosing-superpowers`, `subagent-driven-development`, `verification-before-completion`, `writing-plans`, and `code-review-workflow` | Five files remain byte-for-byte identical by Git blob SHA. The additional listed skills are adaptations; `code-review-workflow` combines the requesting- and receiving-review workflows. Compared against upstream commit `22f0b463e7a5e579904dd6211a520321035526f7`. |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `ask-sonner`, `break-ui`, `animation-performance`, `animation-vocabulary`, `apple-design`, `emil-design-eng`, `write-swift`, `prototype`, `mobile-native`, `pick-ui-library`, `find-animation-opportunities`, `improve-animations`, `remove-animations`, and `review-animations`; `animation-engineering` combines `animate` and `animate-expo` | Corresponding source files are present at commit `a81dbca07f2217b7103e510c0f13f8d5b017afc9` (with standalone skills updated from `64eb3deb9a`). DevForge versions are adapted or combined, not byte-identical. |
 | [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb) | `brandkit-gen`, `imagegen-frontend`, `pixel-perfect`, `.agent/skills/visual-redesign`, `awwwards-motion`, and `.agent/skills/landing-page-design` | The landing-page skill combines the upstream `awwwards-hero` and `awwwards-sections` materials. DevForge's copies are edited/adapted, not byte-identical. Source commit: `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. |
@@ -123,7 +125,7 @@ The two supporting references `AutoForge/brainstorming/references/process-flow.m
 
 ## Audit status
 
-The current repository tree contains 228 `SKILL.md` paths: 114 canonical `.agent/skills/` files and 114 generated `claude/skills/` mirror files. Each tree contains 113 DevForge skill entrypoints plus one retained FFmpeg upstream source snapshot; the upstream snapshot is not a DevForge entrypoint. These files represent 120 unique definitions by Git blob identity. Of the 113 canonical/mirror skill-entrypoint pairs, 107 are byte-identical and six retain distinct content. The canonical 113-entrypoint inventory is listed in `IMPORT_MANIFEST.md`. This inventory does not establish complete upstream provenance.
+At the 3JSForge migration, the canonical tree contains 114 DevForge entrypoints plus one retained FFmpeg source snapshot; the Claude mirror contains the corresponding entrypoints. See IMPORT_MANIFEST.md for the current inventory. Previously recorded byte-identity statistics are historical; CI verifies changed mirror packages.
 
 ### DemoForge support provenance counts
 
@@ -156,9 +158,9 @@ The current repository tree contains 228 `SKILL.md` paths: 114 canonical `.agent
 - The upstream MIT license and copyright notice are retained at `.agent/skills/REAForge/LICENSE`; complete license terms are also recorded in `docs/third-party-notices.md`.
 
 
-## 3DForge — selected game, web 3D, DCC, and shader guidance
+## Historical 3DForge — selected game, web 3D, DCC, and shader guidance (superseded)
 
-- DevForge's `.agent/skills/3DForge/SKILL.md` is a local composite router with 11 focused nested entrypoints. The content is selectively adapted and condensed for DevForge's native-capability-first design, progressive loading, runtime-neutral routing, and target-specific verification; it is not a byte-for-byte import of any upstream skill.
+- The former DevForge `.agent/skills/3DForge/SKILL.md` was a local composite router with 11 focused nested entrypoints. The content is selectively adapted and condensed for DevForge's native-capability-first design, progressive loading, runtime-neutral routing, and target-specific verification; it is not a byte-for-byte import of any upstream skill.
 - Game-development source: [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills/tree/111c923e6f2dd4ce293265af55662f1c36deb823), pinned to commit `111c923e6f2dd4ce293265af55662f1c36deb823`. Used as foundational game-engine coverage; absolute performance targets were converted to target-dependent guidance.
 - Web 3D source: [emalorenzo/three-agent-skills](https://github.com/emalorenzo/three-agent-skills/tree/f950f95ae3b13581546e6d6d8b2f88a08eb3e577). Three.js and R3F are separate entrypoints. This integration retains concise routing and lifecycle/performance rules rather than duplicating large compiled guides.
 - Modeling source: [omer-metin/skills-for-antigravity](https://github.com/omer-metin/skills-for-antigravity/tree/e8dcf4e8737921a10088bd5c9eb65e81f74c051f). Topology, UV, retopology, and export ideas were adapted; fixed topology rules were downgraded to review heuristics.
@@ -167,3 +169,12 @@ The current repository tree contains 228 `SKILL.md` paths: 114 canonical `.agent
 - Shader source: [TheMystic07/OpenWalc](https://github.com/TheMystic07/OpenWalc/tree/40398699ec16c1cd66c35bc1232fe8a0448472de). GLSL/HLSL/ShaderLab and optimization concepts were adapted; compiler/GPU-dependent rules are diagnostic prompts, not automatic defect tests.
 - Excluded from v1: [phuetz/code-buddy](https://github.com/phuetz/code-buddy) BlenderProc synthetic-data automation (specialized pipeline and BSL-1.1), and [clawd-maf/cad-agent](https://github.com/clawd-maf/cad-agent) / CAD-agent runtime (separate CAD service and restrictive Perimeter license). CAD/printing remains outside 3DForge scope.
 - The imported guidance is selectively adapted, not copied verbatim. The central third-party notice records identified licenses and attribution; no upstream runtime, executable, or proprietary service was vendored.
+
+## 3JSForge — native Three.js
+
+- [CloudAI-X/threejs-skills](https://github.com/cloudai-x/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95), MIT, pinned at `0e181866f095b5f06d005133876e926515390d95`. Twelve native specialists adapted into progressive reference files and DevForge wrappers. React Three Fiber and its related examples are excluded. Source blob hashes, specific exclusions and adaptation details appear in [.agent/skills/3JSForge/PROVENANCE.md](.agent/skills/3JSForge/PROVENANCE.md). Retain the [MIT license](.agent/skills/3JSForge/LICENSE). The upstream r186 baseline is version-specific; actual downstream installed versions govern. No runtime is vendored.
+- Preserve applicable Three.js lifecycle, rendering, asset and shader rules from the former 3DForge, with its historical attribution retained above.
+
+## Scrolltide AI Studio
+
+- [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill), pinned at [c8f31ea93ee21ffc1531f7acdcc9a76d9775f062](https://github.com/scrolltide/ai-studio-skill/commit/c8f31ea93ee21ffc1531f7acdcc9a76d9775f062): MIT-licensed pattern and QA adaptation in AnimForge's existing scroll-animations specialist; adapted scrollshot runner with original fixtures. Restricted template builds, media, full-source prompts and marketplace metadata excluded. See [.agent/skills/AnimForge/scroll-animations/PROVENANCE.md](.agent/skills/AnimForge/scroll-animations/PROVENANCE.md).

@@ -40,6 +40,10 @@ For new writing, write to the brief and the user's voice; do not pretend that a 
 See [pattern overlap](references/pattern-overlap.md), [source audit](references/source-audit.md), and [evaluation cases](references/evaluation-cases.md) for the design rationale and test contract.
 
 
+## Optional creative direction
+
+For new creative copy, names, slogans and narrative angles with open choices, CreativeForge may contribute direction before drafting. It is not a rewrite engine or detector; Blader remains the sole rewrite engine and Shir/Sloptrim keep their roles. Do not activate it to alter protected facts or fixed-format text.
+
 ## DevForge Orchestration (Mandatory)
 - When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
 - If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.

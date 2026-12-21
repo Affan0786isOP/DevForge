@@ -257,9 +257,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-## 3DForge — selected 3D and game-development guidance
+## Historical 3DForge — selected 3D and game-development guidance (superseded)
 
-This composite contains condensed, selectively adapted guidance attributed to the upstream sources below. No upstream runtime, binaries, or full compiled reference guides were vendored. Consult each pinned source for its complete provenance and original notice.
+The former composite contained condensed, selectively adapted guidance attributed to the upstream sources below. No upstream runtime, binaries, or full compiled reference guides were vendored. Consult each pinned source for its complete provenance and original notice.
 
 | Upstream | Adapted material | License stated in upstream review |
 |---|---|---|
@@ -574,3 +574,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## 3JSForge — CloudAI-X/threejs-skills
+
+The 12 native Three.js specialist references are adapted from [CloudAI-X/threejs-skills](https://github.com/cloudai-x/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95), commit `0e181866f095b5f06d005133876e926515390d95`, MIT, Copyright (c) 2026 CloudAI-X. The complete upstream copyright and permission notice is retained at [3JSForge/LICENSE](../.agent/skills/3JSForge/LICENSE). React Three Fiber and related tooling are excluded; no runtime binaries or packages are vendored. Historical notices above remain applicable to retained legacy guidance.
+
+## Scrolltide AI Studio (MIT portion only)
+
+Copyright (c) 2026 Scrolltide. MIT applies to skill instructions, patterns, checks and scripts incorporated or adapted in AnimForge scroll-animations. Full [MIT notice](../.agent/skills/AnimForge/scroll-animations/LICENSE-MIT); [upstream dual license](https://github.com/scrolltide/ai-studio-skill/blob/c8f31ea93ee21ffc1531f7acdcc9a76d9775f062/LICENSE). No restricted library builds or downloaded media are redistributed.
+
+## CreativeForge — AntiAlgorithm
+
+Source: https://github.com/mankidev/antialgorithm, pinned to `8e00a8ef02820454e02553e4af3f2ab597122455` (plugin 1.1.0). MIT; Copyright (c) 2026 mankidev. Complete upstream notice retained in [.agent/skills/CreativeForge/LICENSE](../.agent/skills/CreativeForge/LICENSE) and its Claude mirror. Guidance and scripts are adapted; see CreativeForge's upstream-provenance reference for changes.
+
+## UIForge color-expert — CC BY 4.0
+
+UI colour guidance is adapted from [Color Expert by @meodai](https://github.com/meodai/skill.color-expert/tree/5bf7c7704d56bccc6aeea38c36bcf449abe56a6c), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DevForge narrows routing to UI colour decisions, condenses guidance and adds local Python tools and tests. Third-party transcripts, scrapes, books and source-derived references are excluded; see the [adaptation source record](../.agent/skills/UIForge/color-expert/references/sources.md). No endorsement implied.

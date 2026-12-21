@@ -38,7 +38,7 @@ jobs:
       - name: Regenerate and verify the checked Claude mirrors
         run: |
           python scripts/sync-claude-skills.py
-          checked=(claude/skills/rustforge claude/skills/3dforge claude/skills/uiforge/SKILL.md claude/skills/uiforge/prototype claude/skills/qualityforge/SKILL.md claude/skills/qualityforge/code-review-workflow claude/skills/animforge/review-animations)
+          checked=(claude/skills/creativeforge claude/skills/autoforge/SKILL.md claude/skills/voiceforge/SKILL.md claude/skills/demoforge/SKILL.md claude/skills/rankforge/SKILL.md claude/skills/animforge/SKILL.md claude/skills/brandkit-gen/SKILL.md claude/skills/imagegen-frontend-web/SKILL.md claude/skills/rustforge claude/skills/3jsforge claude/skills/uiforge/SKILL.md claude/skills/uiforge/prototype claude/skills/qualityforge/SKILL.md claude/skills/qualityforge/code-review-workflow claude/skills/animforge/review-animations)
           git diff --exit-code -- "${checked[@]}"
           untracked=$(git ls-files --others --exclude-standard -- "${checked[@]}")
           if [[ -n "$untracked" ]]; then

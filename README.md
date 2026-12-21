@@ -8,7 +8,7 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 
 ## Composite skills
 
-- [3DForge](.agent/skills/3DForge/SKILL.md) — routes game-engine development, web 3D, modeling, Blender, rigging, 3D asset animation, texturing, asset optimization, and shader work to focused specialists.
+- [3JSForge](.agent/skills/3JSForge/SKILL.md) — native Three.js-only router for WebGL/WebGPU, scene engineering, shaders/TSL, interaction, animation, asset loading and measured optimization; 12 pinned-source specialists with progressive references.
 - [QualityForge](.agent/skills/QualityForge/SKILL.md) — routes bug hunting, code review, dead-code analysis, over-engineering assessment, and security auditing to eight independently invocable specialists; security audit retains its dedicated safety workflow.
 - [REAForge](.agent/skills/REAForge/SKILL.md) — routes authorized reverse-engineering work through REA's shipped-artifact and runtime-evidence workflow, with focused specialists for REA tool design, defects, performance, CI/tests, and release notes. Includes pinned references and the MIT notice; it does not install REA or its analysis engines.
 - [RustForge](.agent/skills/RustForge/SKILL.md) — Rust-specific decision router for idioms, ownership, API/type/error design, async/concurrency, unsafe, testing/review, performance, docs, supply chain, and porting. Loads only the relevant pinned upstream reference; optional fast-anything tooling supports profiling, parity replay and reversible selective Rust acceleration of supported non-Rust workloads. AutoForge retains the software lifecycle; no runtime is installed automatically.
@@ -17,11 +17,15 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 - [AutoForge](.agent/skills/AutoForge/SKILL.md) — universal intake, dispatch, and software-development lifecycle. Prefers active-agent native capabilities for design, planning, testing, review, Git, and isolation while preserving DevForge-specific approvals, test-first expectations, verification evidence, and integration authorization. Contains mandatory project precontext for software work and always-active interaction defaults.
 - [Visual Companion](.agent/skills/AutoForge/visual-companion/SKILL.md) — optional browser-based interactive mockups and visual comparisons when native visual tooling is insufficient.
 
-- [AnimForge](.agent/skills/AnimForge/SKILL.md) — contains nine nested specialist skills, with Awwwards Motion retained as an optional creative extension.
+- [AnimForge](.agent/skills/AnimForge/SKILL.md) — contains nine nested specialist skills, including cinematic scroll patterns and optional desktop/mobile checkpoint verification adapted from Scrolltide AI Studio; Awwwards Motion remains an optional creative extension.
 - [VoiceForge](.agent/skills/VoiceForge/SKILL.md) — Blader rewrites, Shir independently validates, Sloptrim provides local diagnostics, and the legacy Humanizer package is retained as a nested compatibility reference.
 - [RankForge](.agent/skills/RankForge/SKILL.md) — the /rankforge master guides a website through discovery, baseline audit, strategy, phased implementation, and ongoing measurement.
 - [DemoForge](.agent/skills/DemoForge/SKILL.md) — the launch-video production composite, governed by an [editor-grade craft and reliability standard](.agent/skills/DemoForge/references/production-craft-standard.md), with a hash-verified 260-clip CC0 SFX catalogue, real HyperFrames render tests across four audio modes, optional Earshot/Openverse modules, and FFmpeg/ffprobe read-only export QA. HyperFrames remains the sole composition, audio-mix, and final-render system.
-- [UIForge](.agent/skills/UIForge/SKILL.md) — routes frontend design, UI craft (`ui-craft`, combining Impeccable, Unslop, and Emil Design Engineering), landing pages, redesigns, prototyping, pixel-perfect recreation, dark mode, mobile web, stress testing, library selection, and interface audits to 12 nested specialists.
+- [UIForge](.agent/skills/UIForge/SKILL.md) — routes frontend design, UI craft (`ui-craft`, combining Impeccable, Unslop, and Emil Design Engineering), landing pages, redesigns, prototyping, pixel-perfect recreation, dark mode, mobile web, stress testing, library selection, colour palettes and measured contrast (`color-expert`), and interface audits to 13 nested specialists.
+## Creative direction
+
+- [CreativeForge](.agent/skills/CreativeForge/SKILL.md) — selective, context-driven originality for open naming, ideas, visual direction, motion concepts and new creative copy; adapted from AntiAlgorithm. Existing domain skills retain production and verification ownership. Optional local seeds, project-isolated history and guarded SVG tools; stateless by default.
+
 ## Engineering and skill-authoring guidelines
 
 - [Native-Capability-First Skill Design](docs/skill-design-guidelines.md) — canonical policy for auditing, creating, and optimizing skills around verified native AI capabilities while preserving DevForge-specific standards and unique functionality.

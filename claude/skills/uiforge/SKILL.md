@@ -1,11 +1,11 @@
 ---
 name: uiforge
-description: Route frontend design, UI craft, redesign, prototyping, stress testing, dark mode, mobile web, library selection, and interface audits to the smallest relevant nested specialist skill.
+description: Route frontend design, UI craft, redesign, prototyping, stress testing, colour schemes, color palettes, dark mode, mobile web, library selection, and interface audits to the smallest relevant nested specialist skill.
 ---
 
 # UIForge
 
-Lightweight composite entrypoint for DevForge's frontend design and engineering skills. Twelve specialist skills are nested beneath this directory; load only the selected nested `SKILL.md` and the references it explicitly requires.
+Lightweight composite entrypoint for DevForge's frontend design and engineering skills. Thirteen specialist skills are nested beneath this directory; load only the selected nested `SKILL.md` and the references it explicitly requires.
 
 Follow `.agent/rules/frontend-design-defaults.md` and existing project constraints across all UIForge specialists.
 
@@ -14,7 +14,8 @@ Follow `.agent/rules/frontend-design-defaults.md` and existing project constrain
 | Specialist | Invoke when | Mode & boundary |
 |---|---|---|
 | [`ui-craft`](ui-craft/SKILL.md) | Designing, critiquing, auditing, polishing, hardening, removing AI slop, or applying component-level micro-interaction craft | Unified skill (`critique`, `audit`, `polish`, `unslop`, `component-craft`) |
-| [`ui-ux-pro-max`](ui-ux-pro-max/SKILL.md) | Searching design-system intelligence, palettes, typography, charts, or stack-specific UX guidance | Searchable reference; does not override user brief |
+| [`ui-ux-pro-max`](ui-ux-pro-max/SKILL.md) | Searching design-system intelligence, product palette examples, typography, charts, or stack-specific UX guidance | Searchable reference; does not override user brief |
+| [`color-expert`](color-expert/SKILL.md) | Choosing or comparing colour schemes, color palettes, gradients, OKLCH ramps, chart colours, token systems, image sampling or contrast calculations | UI colour decisions only. Skip for applying a known token, theme switching or unrelated layout edits. |
 | [`landing-page-design`](landing-page-design/SKILL.md) | Creating or refining landing pages, hero sections, or marketing visual rhythm | Page-level structure & conversion |
 | [`visual-redesign`](visual-redesign/SKILL.md) | Redesigning an existing interface while preserving features, behavior, data, and brand | Behavior-preserving incremental redesign |
 | [`prototype`](prototype/SKILL.md) | Comparing functional UI variants in a picker or inspecting reachable states of an existing component in a local workbench | Explicit opt-in only |
@@ -37,6 +38,10 @@ Follow `.agent/rules/frontend-design-defaults.md` and existing project constrain
 
 All nested specialist names and frontmatter are preserved so they remain independently invocable.
 
+
+## Optional creative direction
+
+For genuinely open visual choices, CreativeForge may contribute a project-grounded concept before UI craft. UIForge retains accessibility, responsive behavior, design tokens, approved palettes (including explicit Fibonacci requests), pixel-perfect recreation and implementation. Unslop remains the diagnostic/refinement workflow.
 
 ## DevForge Orchestration (Mandatory)
 - When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
