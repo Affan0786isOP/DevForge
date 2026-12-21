@@ -31,5 +31,6 @@ Before writing or modifying any code, silently reason through:
 ---
 
 ## 4. Requirement Ambiguity Protocol
+- Briefly state material assumptions and trade-offs that could affect the outcome before implementation; omit obvious details.
 - If requirements are ambiguous or incomplete, ask only the clarifying questions necessary before implementing.
 - Once clarified, proceed with the direct, minimal implementation.

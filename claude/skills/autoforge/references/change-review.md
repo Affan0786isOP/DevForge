@@ -16,6 +16,7 @@ Identify direct callers and downstream consumers; shared components, schemas, an
 ## 3. Inspect the diff
 
 - Read the complete diff, not only the summary.
+- Confirm every changed line serves the approved scope, including necessary supporting changes. Report unrelated pre-existing issues separately; do not edit them without authorization.
 - Check for accidental deletions, debug code, secrets, credentials, local paths, unrelated formatting, and generated noise.
 - Confirm tests exercise observable behavior rather than implementation details or mocks.
 - Confirm documentation, manifests, and migration notes match the actual change.
