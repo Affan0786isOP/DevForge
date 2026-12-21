@@ -1,10 +1,10 @@
 ﻿# Native routing v1
 
-**Advisory preview.** Keep automatic activation off. The independently generated test set missed the accuracy targets and human validation is outstanding. A route never authorizes execution, delegation, file access, or an external action.
+**Advisory preview.** Accuracy thresholds govern automatic classifier activation only. Keep it off. Markdown navigation depends on valid links and applicable policies. The independently generated test set missed the accuracy targets and human validation is outstanding. A route never authorizes execution, delegation, file access, or an external action.
 
 ## Read from GitHub
 
-Begin with [AutoForge](../.agent/skills/AutoForge/SKILL.md) and the [owner summaries](../routing/index/owners.json). Use [the routing table](../ROUTING.md) for exact names and restrictions. Open the one relevant family under routing/index/families, then its selected canonical file. Read all applicable instructions, including approval, interaction and verification gates. If the index is missing or stale, use the canonical AutoForge matrix and parent specialist tables. Report a missing mandatory source instead of guessing.
+Begin with [AutoForge](../.agent/skills/AutoForge/SKILL.md). Follow its [routing directory](../.agent/skills/AutoForge/ROUTING.md) to one relevant skill. The JSON indexes and local classifier are optional. Read all applicable instructions, including approval, interaction and verification gates. If the index is missing or stale, use the canonical AutoForge matrix and parent specialist tables. Report a missing mandatory source instead of guessing.
 
 ## Local lookup
 
@@ -28,4 +28,4 @@ The caller owns task state. Supply JSON via --state. Carry the route lane into g
 
 ## Release gates
 
-Run `python -m unittest discover -s scripts -p 'test_native*.py'` and read the [evaluation](../evaluation/README.md). Review both missed routes and unsafe activations before promotion. The schema is versioned for local callers. An MCP wrapper and automatic activation are outside this release.
+Run `python -m unittest discover -s scripts -p 'test_native*.py'` and read the [evaluation](../evaluation/README.md). The stored report describes the original classifier revision. Catalog hashes also cover skill prose. The regression test re-scores both frozen suites against the live classifier without attributing historical timing measurements to the new catalog. Review both missed routes and unsafe activations before promotion. The schema is versioned for local callers. An MCP wrapper and automatic activation are outside this release.

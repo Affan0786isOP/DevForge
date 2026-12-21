@@ -82,7 +82,7 @@ def build(write=False):
         outputs["routing/index/sections/" + name + ".json"] = encode(
             dict(path=path, sha=digest(text), sections=parts)
         )
-        rows.append(f"| [{name}]({path}) | {owner} | {rule['mode']} |")
+        rows.append(f"| [{name}](../{rule['path']}) | {owner} | {rule['mode']} |")
     rules = json.loads((ROOT / "routing/rules.json").read_text())
     for name, pattern in rules.items():
         if name not in items or policy[name]["mode"] not in ("owner", "specialist"):
@@ -122,8 +122,12 @@ def build(write=False):
     outputs["routing/index/owners.json"] = encode(
         {o: f[o]["summary"] for o, f in families.items()}
     )
-    outputs["ROUTING.md"] = (
-        "# Native routing\n\nStart with [AutoForge](.agent/skills/AutoForge/SKILL.md). Follow the selected owner once. Explicit-only entries require a named request. References and embedded modules are for the parent workflow. Diagnosis of agent transcripts is unavailable. A route grants no permission.\n\n| Skill | Owner | Invocation |\n| --- | --- | --- |\n"
+    outputs[".agent/skills/AutoForge/ROUTING.md"] = (
+        "# AutoForge routing\n\n"
+        "Apply [intake and safeguards](SKILL.md) once. Use the matrix there to choose an owner, then follow only the relevant link here. "
+        "Explicit-only entries require a named request. References and embedded modules stay with their parent. "
+        "Transcript diagnosis is unavailable. Routing grants no permission.\n\n"
+        "| Skill | Owner | Invocation |\n| --- | --- | --- |\n"
         + "\n".join(rows)
         + "\n"
     )

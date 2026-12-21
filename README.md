@@ -2,6 +2,8 @@
 
 A curated skill library for development and autonomous coding agents.
 
+**For AI agents** — Start with [AutoForge](.agent/skills/AutoForge/SKILL.md) once. Follow its routing directory to the relevant owner and read the applicable safeguards before acting. GitHub read access is sufficient.
+
 ## Skill loading model
 
 DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and its inline project-precontext procedure. Specialists retain their own procedures, safety limits, and verification standards.
@@ -47,4 +49,4 @@ The import manifest records migrated skill entrypoints, composite skill structur
 
 ## Native routing preview
 
-Use the [offline commands and manual fallback](docs/native-routing.md) or [browse canonical routes](ROUTING.md). Routing is advisory. See the [independent AI evaluation and open human-validation gate](evaluation/README.md).
+Use the [offline commands and manual fallback](docs/native-routing.md) to accelerate lookup. Automatic classification remains advisory. See the [independent AI evaluation and open human-validation gate](evaluation/README.md).
