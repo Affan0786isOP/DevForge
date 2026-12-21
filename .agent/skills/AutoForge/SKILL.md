@@ -51,6 +51,8 @@ Invoke `CreativeForge` only when the user leaves meaningful creative choices ope
 
 ## Software-development lifecycle
 
+For reusable frontend components, have the owning UI workflow check the host library and then [ComponentForge](../UIForge/references/componentforge.md) before building a duplicate. Pass along any existing lookup to avoid repeating it.
+
 Use this lane for work that changes or builds a software project. Domain-owned skills may contribute, but AutoForge retains lifecycle sequencing and approval boundaries.
 
 
