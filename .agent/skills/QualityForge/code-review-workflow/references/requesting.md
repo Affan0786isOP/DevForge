@@ -29,6 +29,17 @@ BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
+**Verify checks and deployments when they are part of the review.** Pin each required result to the reviewed SHA and its intended target (push, PR merge candidate, preview, or production). An older commit's green run is historical evidence, not a pass here. If the PR workflow tests a generated merge commit, record both SHAs and verify exactly which base/head pair it covers.
+
+| What the evidence shows | What to tell the reviewer |
+|---|---|
+| A named step ran and an assertion or build command failed | Report the failing step and its log. Attribute a code regression only with evidence; don't infer one from the run's red badge. |
+| No matching run, no started steps, a skipped job, or unavailable logs | Coverage is **not verified**. Record what actually ran, if known. Call it a quota, billing, runner or policy block only if the provider identifies that reason. |
+| A commit status is green but the deployment record is skipped or canceled | **No ready deployment from that attempt.** Link the deployment record and any reported reason. Check for a distinct READY deployment of the exact SHA before offering a preview. |
+| A build is READY but the intended production domain still points elsewhere | Report the build as ready and promotion as unverified or incomplete. A preview URL, alias or successful build alone doesn't prove the requested public domain serves it. |
+
+Report **passed / required** for this exact candidate (e.g. 4/6 passed, 1 failed, 1 not verified). Link the run, job or deployment behind each exception. Keep local test results and hosted checks distinct. A read-only review must not trigger a paid retry, change billing or ignore rules, redeploy, promote, or weaken a gate merely to turn the report green.
+
 **2. Dispatch code reviewer subagent:**
 
 Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
