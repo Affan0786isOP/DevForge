@@ -26,6 +26,6 @@ test('invalid source data fails', () => {
         x: { path: 'X/SKILL.md', owner: 'x', mode: 'owner' },
         y: { path: 'X/y/SKILL.md', owner: 'x', mode: 'specialist' },
       }),
-    /tab/,
+    /family label/,
   )
 })

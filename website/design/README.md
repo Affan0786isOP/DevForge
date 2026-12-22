@@ -1,6 +1,6 @@
 # Approved DevForge redesign
 
-Approved 22 December 2026. These are design references for the next revision. The static build excludes this folder.
+Approved 22 December 2026. These are design references for the catalogue on this branch. The static build excludes this folder.
 
 [Desktop mockup](desktop.png) · [Mobile mockup](mobile.png)
 

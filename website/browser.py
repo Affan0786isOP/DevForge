@@ -1,71 +1,103 @@
-"""Run after npm run build. Chromium is a QA tool only."""
+"""Build first, then run with Python Playwright and Chromium."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-url = Path('dist/index.html').resolve().as_uri()
+url = Path("dist/index.html").resolve().as_uri()
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
-    page = browser.new_page()
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+    p = browser.new_page(has_touch=True)
+    p.set_default_timeout(3000)
     errors = []
-    page.on('pageerror', lambda error: errors.append(str(error)))
-    page.set_default_timeout(3000)
-    page.goto(url)
-    page.evaluate('document.fonts.ready')
-    for width in [320, 360, 390, 768, 850, 851, 1024, 1140, 1141, 1259, 1260, 1280, 1440, 1512, 1920]:
-        page.set_viewport_size({'width': width, 'height': 720})
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
-        assert page.evaluate("document.querySelector('.cover').scrollWidth<=document.querySelector('.cover').clientWidth"), width
-
-    search = page.locator('input')
-    search.fill('xyz' * 300)
-    expect(page.locator('#empty')).to_be_visible()
-    page.locator('#empty button').click()
-    search.fill('QualityForge')
-    expect(page.locator('[role=status]')).to_have_text('9 matching skills')
-    search.fill('comprehensive security guidance')
-    expect(page.locator('[data-skill=security-audit]')).to_be_visible()
-    page.locator('#clear').click()
-    expect(page.locator('[data-skill]:visible')).to_have_count(101)
-    page.locator('[data-skill=security-audit]').press('Enter')
-    expect(page.locator('h1')).to_be_focused()
-    assert page.url.endswith('#security-audit')
-    page.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>window.copied=t}})")
-    page.locator('#copy').click()
-    assert page.evaluate('window.copied').endswith('use its security-audit skill.')
-    page.evaluate("Object.defineProperty(navigator,'clipboard',{value:null})")
-    page.locator('#copy').click()
-    assert page.evaluate('getSelection().toString()') == page.locator('#line').inner_text()
-    page.go_back()
-    expect(page.locator('#back')).to_be_hidden()
-    page.goto(url+'#unknown')
-    expect(page.locator('h1')).to_contain_text('101')
-    page.emulate_media(reduced_motion='reduce')
-    page.set_viewport_size({'width': 390, 'height': 844})
-    page.locator('[data-tab=QualityForge]').click()
-    expect(page.locator('[data-group]:visible')).to_have_count(1)
-    row = page.locator('[data-skill=security-audit]')
-    row.scroll_into_view_if_needed()
-    y = page.evaluate('scrollY')
-    row.click()
-    expect(page.locator('h1')).to_have_text('security-audit')
-    assert page.evaluate('document.getAnimations().length===0')
-    page.locator('#back').click()
+    p.on("pageerror", lambda error: errors.append(str(error)))
+    p.goto(url)
+    p.evaluate("document.fonts.ready")
+    find = p.locator
+    assert find("details.family:visible").count() == 3
+    for w in [320, 360, 390, 430, 600, 768, 800, 801, 900, 1024, 1280, 1440, 1920]:
+        p.set_viewport_size({"width": w, "height": 800})
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
+        assert find("h1").evaluate("el=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight))") == 2, w
+        for skill in ["mobile-native", "blader-rewrite", "animation-performance"]:
+            find("#next").click()
+            expect(find("[data-example]:visible")).to_have_attribute("data-example", skill)
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
+    find("#prev").click()
+    find("[data-example]:visible").click()
+    expect(find("dialog h2")).to_have_text("blader-rewrite")
+    p.keyboard.press("Escape")
+    expect(find("dialog")).not_to_be_visible()
+    find("#more").click()
+    expect(find(".family:visible")).to_have_count(10)
+    find("#UIForge summary").click()
+    find("#QualityForge summary").click()
+    assert not find("#UIForge").evaluate("e=>e.open")
+    row = find('[data-skill="security-audit"]')
+    row.press("Enter")
+    expect(find("dialog h2")).to_be_focused()
+    assert p.url.endswith("#security-audit")
+    p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>window.copied=t}})")
+    find("dialog button.copy").click()
+    assert p.evaluate("window.copied").endswith("use its security-audit skill.")
+    p.go_back()
+    expect(row).to_be_focused()
+    p.go_forward()
+    expect(find("dialog")).to_be_visible()
+    find("#close").click()
+    expect(find("dialog")).not_to_be_visible()
+    find("#start").click()
+    assert p.evaluate("window.copied").endswith("start with AutoForge.")
+    p.evaluate("Object.defineProperty(navigator,'clipboard',{value:null})")
+    find("#start").click()
+    assert p.evaluate("getSelection().toString()") == find("#line").inner_text()
+    search = find("input")
+    search.fill("xyz" * 300)
+    expect(find("#empty")).to_be_visible()
+    find("#empty button").click()
+    search.fill("QualityForge")
+    expect(find("[data-skill]:visible")).to_have_count(9)
+    search.fill("comprehensive security guidance")
     expect(row).to_be_visible()
-    page.wait_for_function('y=>Math.abs(scrollY-y)<2', arg=y)
-    for width in (320,1280):
-        page.set_viewport_size({'width':width,'height':720})
-        assert page.evaluate("""() => {
+    search.fill("animation performance")
+    find("form button[type=button] + button").click()
+    expect(find("[data-skill]:focus")).to_have_count(1)
+    find("#clear").click()
+    expect(find(".family[open]")).to_have_count(0)
+    p.set_viewport_size({"width": 390, "height": 844})
+    p.emulate_media(reduced_motion="reduce")
+    p.goto(url + "#unknown")
+    expect(find("dialog")).not_to_be_visible()
+    find("#menu").tap()
+    find("nav a").first.tap()
+    expect(find("#menu")).to_have_attribute("aria-expanded", "false")
+    find("#QualityForge summary").tap()
+    row.scroll_into_view_if_needed()
+    y = p.evaluate("scrollY")
+    row.tap()
+    expect(find("dialog")).to_be_visible()
+    assert p.evaluate("document.getAnimations().length===0")
+    find("#close").tap()
+    expect(row).to_be_focused()
+    p.wait_for_function("y=>Math.abs(scrollY-y)<2", arg=y)
+    for width in [320, 1280]:
+        p.set_viewport_size({"width": width, "height": 720})
+        assert p.evaluate("""() => {
           for (const a of document.querySelectorAll('[data-skill]')) {
             a.click()
-            const cover=document.querySelector('.cover')
-            if (cover.scrollWidth>cover.clientWidth || document.documentElement.scrollWidth>innerWidth ||
-                document.querySelector('h1').textContent!==a.textContent) return false
+            const d=document.querySelector('dialog')
+            if (!d.open || d.scrollWidth>d.clientWidth ||
+                d.querySelector('h2').textContent!==a.textContent) return false
           }
           return true
         }"""), width
+    direct = browser.new_page()
+    direct.goto(url + "#security-audit")
+    expect(direct.locator("dialog h2")).to_have_text("security-audit")
+    direct.locator("#close").click()
+    expect(direct.locator("dialog")).not_to_be_visible()
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(url)
+    plain.locator(".family").evaluate_all("els=>els.forEach(el=>el.open=true)")
     expect(plain.locator('a[data-skill][href^="https://github.com/"]:visible')).to_have_count(101)
     assert not errors, errors
-    print('Catalogue browser checks passed')
+    print("Catalogue browser checks passed")

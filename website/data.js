@@ -3,17 +3,17 @@ import { parse } from 'yaml'
 
 const read = (path) =>
   readFileSync(new URL('../' + path, import.meta.url), 'utf8')
-export const tabs = {
-  RankForge: 'SEO',
-  UIForge: 'Interface',
+export const families = {
+  RankForge: 'Search visibility',
+  UIForge: 'Interface design',
   '3JSForge': '3D',
   AnimForge: 'Motion',
-  QualityForge: 'Quality',
-  REAForge: 'Reverse',
+  QualityForge: 'Code review',
+  REAForge: 'Reverse engineering',
   AutoForge: 'Lifecycle',
   VoiceForge: 'Writing',
-  AgentForge: 'Agents',
-  Standalone: 'Standalone',
+  AgentForge: 'Agent coordination',
+  Standalone: 'Individual skills',
 }
 export function description(source) {
   const front = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
@@ -30,7 +30,8 @@ export function load(policy = JSON.parse(read('routing/policy.json'))) {
   const skills = entries.map(([id, { owner, path, mode }]) => {
     const family = path.split('/')[0]
     const group = owners[owner].length === 1 ? 'Standalone' : family
-    if (!Object.hasOwn(tabs, group)) throw Error('Missing tab for ' + group)
+    if (!Object.hasOwn(families, group))
+      throw Error('Missing family label for ' + group)
     const lead = group !== 'Standalone' && owner === id
     const name =
       (lead || group === 'Standalone') && family.toLowerCase() === id
