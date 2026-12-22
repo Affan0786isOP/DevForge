@@ -683,3 +683,102 @@ svg.external {
     min-width: 0;
   }
 }
+
+/* Compact desktop layout. Preserve the original phone and tablet scale. */
+@media (min-width: 801px) {
+  :root {
+    --pad: max(10%, (100% - 1280px) / 2);
+  }
+  body {
+    font-size: clamp(16px, 1.4vw, 20px);
+  }
+  header {
+    padding: min(1.5vw, 24px) var(--pad);
+    gap: min(2.7vw, 42px);
+  }
+  .brand {
+    font-size: clamp(30px, 3.5vw, 52px);
+  }
+  nav {
+    gap: min(2.7vw, 42px);
+  }
+  .hero {
+    grid-template-columns: auto 1fr 42.3%;
+    gap: 0 min(2vw, 32px);
+    padding: min(3.7vw, 60px) var(--pad) min(4.3vw, 68px);
+  }
+  h1 {
+    font-size: clamp(62px, 7.5vw, 120px);
+  }
+  .hero p:not(.instruction) {
+    font-size: clamp(18px, 2vw, 30px);
+    margin: min(2.3vw, 36px) 0;
+  }
+  .copy {
+    font-size: clamp(20px, 2vw, 30px);
+  }
+  .instruction {
+    font-size: clamp(14px, 1.2vw, 18px);
+    margin-top: min(1.45vw, 24px);
+  }
+  #how {
+    grid-template-columns: calc(50% - min(10vw, 160px)) 1fr;
+    --inset: max(10vw, (100vw - 1280px) / 2);
+  }
+  .intro {
+    padding: min(5.6vw, 90px) min(3vw, 48px) min(5.6vw, 90px) var(--inset);
+    gap: min(2vw, 32px);
+  }
+  h2,
+  blockquote {
+    font-size: clamp(44px, 5.5vw, 84px);
+  }
+  .intro p {
+    font-size: clamp(18px, 2vw, 28px);
+  }
+  .demo {
+    padding: min(4vw, 64px) var(--inset) min(4vw, 64px) min(3vw, 48px);
+  }
+  .controls {
+    padding-bottom: min(1.2vw, 20px);
+  }
+  blockquote {
+    margin: min(3.2vw, 52px) 0 min(1.6vw, 26px);
+  }
+  .route {
+    font-size: clamp(16px, 1.55vw, 22px);
+    margin-bottom: min(1.45vw, 24px);
+  }
+  #skills {
+    max-width: 1080px;
+    width: 72%;
+    padding: min(4vw, 64px) 0 min(3.2vw, 52px);
+  }
+  form {
+    margin: min(2.4vw, 38px) 0 min(3.2vw, 52px);
+  }
+  .family summary {
+    min-height: clamp(52px, 4.35vw, 68px);
+  }
+  footer {
+    gap: min(2.5vw, 40px) min(6vw, 96px);
+    padding: min(3.2vw, 52px) var(--pad) min(1.6vw, 26px);
+  }
+  footer h2 {
+    font-size: 2.1em;
+  }
+  .bottom {
+    gap: min(2.7vw, 42px);
+    padding-top: min(1.2vw, 20px);
+  }
+  dialog {
+    width: min(500px, 100%);
+    font-size: 18px;
+  }
+  dialog h2 {
+    font-size: clamp(42px, 5.5vw, 64px);
+  }
+  dialog .copy {
+    font-size: 22px;
+  }
+}
