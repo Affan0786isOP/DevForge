@@ -15,12 +15,12 @@ with sync_playwright() as pw:
     find = p.locator
     assert find("details.family:visible").count() == 3
     p.set_viewport_size({"width": 1280, "height": 720})
-    assert find("#how").evaluate("el=>el.offsetTop <= 620")
-    assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=100")
+    assert find("#how").evaluate("el=>el.offsetTop <= 460")
+    assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=56")
     p.set_viewport_size({"width": 390, "height": 844})
     expect(find("#menu")).to_be_visible()
-    assert find("#how").evaluate("el=>el.offsetTop <= 700")
-    assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=60")
+    assert find("#how").evaluate("el=>el.offsetTop <= 560")
+    assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=36")
     for w in [320, 360, 390, 430, 600, 768, 800, 801, 900, 1024, 1280, 1440, 1920, 3440]:
         p.set_viewport_size({"width": w, "height": 800})
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
