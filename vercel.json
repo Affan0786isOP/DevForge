@@ -1,4 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "ignoreCommand": "test ! -e package.json && test ! -e website"
+  "ignoreCommand": "test \"$VERCEL_GIT_COMMIT_REF\" = feat/devforge-catalogue",
+  "installCommand": "npm ci --prefix website --ignore-scripts",
+  "buildCommand": "npm run build --prefix website",
+  "outputDirectory": "website/dist"
 }
