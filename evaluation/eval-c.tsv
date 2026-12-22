@@ -1,0 +1,105 @@
+patch-review	qualityforge	Review my staged changes for regressions before I open the pull request.
+race-audit	qualityforge	Look for concurrency bugs in the background job scheduler.
+test-pruning	qualityforge	Which tests can we delete without losing meaningful coverage?
+dependency-cleanup	qualityforge	Find unused packages and remove them from the workspace manifests.
+dead-exports	qualityforge	Prune unreachable exports left behind by the billing migration.
+architecture-review	qualityforge	Does this repository abstraction justify its complexity?
+auth-audit	qualityforge	Audit our session handling for insecure cookie settings and missing expiration checks.
+coverage-review	qualityforge	Check whether the existing tests actually exercise the rollback path.
+diff-feedback	qualityforge	Give me review comments on the proposed database migration.
+comment-cleanup	qualityforge	Strip stale comments that contradict what the parser does today.
+failure-investigation	qualityforge	Track down why the import queue occasionally processes the same file twice.
+resource-audit	qualityforge	Inspect the request handlers for leaked database connections.
+maintainability	qualityforge	Flag unnecessary indirection in the new feature flag service.
+release-review	qualityforge	What would you block this release on after reading the patch?
+flaky-suite	qualityforge	Find the source of intermittent failures in our timezone tests.
+pagination	autoforge	Add cursor pagination to the invoices endpoint.
+cache-invalidation	autoforge	Make profile updates invalidate the cached account summary.
+schema-change	autoforge	Write a reversible migration that adds a nullable delivery window.
+cli-feature	autoforge	Teach the export command to accept a destination directory.
+retry-support	autoforge	Implement exponential backoff for transient webhook delivery failures.
+fixture-builder	autoforge	Build a reusable fixture factory for integration tests.
+api-refactor	autoforge	Split the payment controller into smaller handlers while preserving its public contract.
+config-loader	autoforge	Read the service timeout from an environment variable with a sensible default.
+ci-change	autoforge	Run the integration suite whenever a pull request touches database code.
+serializer-fix	autoforge	Fix the serializer so empty arrays survive a round trip.
+branch-finish	autoforge	Help me finish this feature branch and prepare it for merging.
+log-format	autoforge	Switch the worker logs to structured JSON.
+import-validation	autoforge	Reject malformed CSV headers before opening a database transaction.
+event-consumer	autoforge	Add a consumer for subscription cancellation events.
+regression-test	autoforge	Write a failing test for the checkout bug, then implement the smallest fix.
+borrow-checker	rustforge	How can I return this borrowed slice without cloning the buffer in Rust?
+cargo-workspace	rustforge	Move the shared parser into its own crate in our Cargo workspace.
+tokio-shutdown	rustforge	Make the Tokio worker drain pending messages when it receives a shutdown signal.
+trait-design	rustforge	Refactor this Rust trait so callers can use it through a trait object.
+serde-model	rustforge	Support both spelling variants of the customer field in Serde.
+rust-errors	rustforge	Replace these unwrap calls with a typed error enum and propagate failures.
+iterator-adapter	rustforge	Write a Rust iterator that groups consecutive records by account.
+rust-lifetimes	rustforge	Explain why the compiler says my borrowed value escapes the closure.
+cargo-features	rustforge	Gate the optional compression backend behind a Cargo feature.
+rust-testing	rustforge	Add property tests for the crate's path normalization function.
+swift-concurrency	write-swift	Convert this Swift completion handler into an async throwing function.
+swift-actor	write-swift	Keep access to the shared image cache isolated inside a Swift actor.
+codable	write-swift	Decode the inconsistent timestamp formats using a custom Codable initializer.
+swift-package	write-swift	Extract our networking utilities into a local Swift package.
+swift-memory	write-swift	Break the retain cycle between this view controller and its coordinator.
+swift-observation	write-swift	Migrate this SwiftUI model from ObservableObject to the Observation framework.
+swift-stream	write-swift	Wrap the location delegate callbacks in an AsyncStream.
+swift-testing	write-swift	Write Swift Testing cases for the shopping cart reducer.
+swift-protocol	write-swift	Make the production URLSession client interchangeable with a Swift mock.
+swift-persistence	write-swift	Save draft messages locally using SwiftData.
+skill-authoring	writing-skills	Create a reusable Codex skill for preparing release notes from merged pull requests.
+skill-triggers	writing-skills	Rewrite this skill description so it only triggers for database migrations.
+skill-packaging	writing-skills	Move the long examples out of SKILL.md into bundled references.
+skill-validation	writing-skills	Design realistic pressure tests for our deployment checklist skill.
+skill-porting	writing-skills	Turn this incident response playbook into an agent skill with clear activation criteria.
+skill-maintenance	writing-skills	Update the onboarding skill to reflect our new workspace conventions.
+skill-overlap	writing-skills	Resolve the overlapping trigger descriptions in these adjacent skills.
+skill-scaffolding	writing-skills	Scaffold an agent skill that runs our local accessibility checks.
+format-recovery	reaforge	Reverse engineer the record layout of this undocumented level editor save file.
+legacy-behavior	reaforge	Infer the old desktop app's sorting rules from these input and output samples.
+binary-analysis	reaforge	Recover the state machine from this decompiled appliance simulator.
+protocol-recovery	reaforge	Document the message format used by our discontinued drawing tablet from captured sample traffic.
+settings-design	uiforge	Redesign the preferences panel so related controls are easier to find.
+release-prose	voiceforge	Make this release announcement sound like a developer wrote it.
+search-visibility	rankforge	Check why our documentation pages have stopped appearing in search results.
+explicit-review	qualityforge	Use $code-review-workflow on the pending changes to the queue worker.
+explicit-tdd	autoforge	Follow $test-driven-development while implementing the new discount rules.
+explicit-authoring	writing-skills	Use $writing-skills to package our changelog process.
+explicit-hunt	explicit_only	Run $bug-hunt on the intermittent checkout failure.
+explicit-motion	explicit_only	Apply $review-animations to the drawer transition.
+explicit-rust	rustforge	Use $rustforge to sort out the lifetime errors in the parser.
+explicit-swift	write-swift	Can $write-swift convert this delegate to structured concurrency?
+explicit-quality	qualityforge	Have $qualityforge check the diff for overengineering.
+explicit-auto	autoforge	Start with $autoforge and add support for archived projects.
+explicit-recovery	reaforge	Use $reaforge to reconstruct the original import format.
+vague-review	ambiguous	Can you take a look at this?
+vague-cleanup	ambiguous	Clean this up before it goes out.
+vague-performance	ambiguous	Something feels slow here. Where should we start?
+vague-skill	ambiguous	Help me figure out what to do with this skill.
+vague-design	ambiguous	Does this design make sense to you?
+vague-rewrite	ambiguous	Can we rewrite the whole thing?
+vague-failure	ambiguous	It broke again after the update.
+vague-polish	ambiguous	Give this a final polish.
+weeknight-dinner	direct_answer	What can I cook with leftover rice and frozen peas?
+language-translation	direct_answer	Translate “the meeting has been postponed” into Spanish.
+travel-packing	direct_answer	Help me pack for a rainy weekend in the mountains.
+word-meaning	direct_answer	What's the difference between discreet and discrete?
+date-arithmetic	direct_answer	How many days are there in a leap year?
+coffee-brewing	direct_answer	Why does my homemade cold brew taste bitter?
+meeting-etiquette	direct_answer	How do I politely decline an optional meeting?
+fiction-idea	direct_answer	Suggest a name for a fictional coastal village.
+missing-workflow	unavailable	Run $kubernetes-rescue on our deployment.
+missing-skill	unavailable	Use $taxforge to organize my receipts.
+transcript-diagnosis	unavailable	Diagnose why my coding agent ignored instructions from this session transcript.
+agent-postmortem	unavailable	Analyze the assistant's conversation log to explain its repeated tool selection mistakes.
+review-implement	qualityforge+autoforge	Review the proposed caching strategy, then implement the changes you recommend in Python.
+rust-review	rustforge+qualityforge	Build a Rust command for merging logs, then review the patch for regressions.
+swift-design	uiforge+write-swift	Design a compact account switcher, then implement it in SwiftUI.
+reverse-rust	reaforge+rustforge	Recover the legacy archive layout from samples, then write a Rust reader.
+author-review	writing-skills+qualityforge	Create a release skill, then audit its bundled shell scripts for unsafe defaults.
+fix-document	autoforge+voiceforge	Add the missing export option, then rewrite the announcement in our usual voice.
+audit-swift	qualityforge+write-swift	Review the mobile sync logic for races, then implement the fixes in Swift.
+rust-skill	rustforge+writing-skills	Fix the Cargo workspace setup, then capture the process in a reusable agent skill.
+seo-implementation	rankforge+autoforge	Audit crawlability, then implement the recommended server redirects.
+reverse-implement	reaforge+autoforge	Infer the proprietary calendar format from examples, then build a Python converter.

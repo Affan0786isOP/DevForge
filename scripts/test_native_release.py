@@ -1,0 +1,59 @@
+import json, os, subprocess, sys, unittest
+import devforge as d
+from evaluate_routing import data, score, BASE
+
+
+class Release(unittest.TestCase):
+    def test_offline(self):
+        # Deny all network access in a process without third-party packages, PATH or Node.
+        snippet = """import sys, runpy
+def audit(event,args):
+ if event.startswith(('socket.','subprocess.','os.system','os.walk','os.scandir')): raise AssertionError(event)
+sys.addaudithook(audit)
+sys.argv=sys.argv[1:]
+runpy.run_path(sys.argv[0],run_name='__main__')
+"""
+        env = dict(os.environ, PATH="")
+        args = [
+            sys.executable,
+            "-I",
+            "-S",
+            "-c",
+            snippet,
+            str(d.ROOT / "scripts/devforge.py"),
+            "route",
+            "Audit technical SEO",
+            "--json",
+        ]
+        r = json.loads(subprocess.check_output(args, env=env))
+        self.assertEqual(r["specialist"], "seo-technical")
+        self.assertNotIn("handoffs", r)
+
+    def test_frozen_scores(self):
+        d.C = d.read(d.INDEX / "catalog.json")
+        sets = data()
+        results = json.loads((BASE / "results.json").read_text())
+        # PR 49 measured this catalog. Documentation edits change the current
+        # section hashes. Re-score the live router against both frozen suites below.
+        self.assertEqual(results["revision"], "dba367acde2722a15550c32d765dbd191172df41308d6846c89bc70158964af6")
+        self.assertEqual(len(set(q for _, _, q in sets["holdout"])), 315)
+        self.assertEqual(results["ai_holdout"], score(sets["holdout"]))
+        self.assertEqual(results["synthetic"], score(sets["synthetic"]))
+        self.assertIsNone(results["human_validated"])
+
+    def test_policy(self):
+        d.C = d.read(d.INDEX / "catalog.json")
+        self.assertEqual(d.route("$agentforge")["status"], "blocked")
+        self.assertEqual(
+            d.route("Use bug-hunt on this change")["status"], "explicit_only"
+        )
+        self.assertNotIn("owner", d.route("> $bug-hunt"))
+        self.assertEqual(
+            d.route("use $review-animations on this diff")["status"], "explicit_only"
+        )
+        self.assertEqual(
+            d.route("Add a button", {"component": True})["component"], "reuse"
+        )
+        self.assertEqual(
+            d.route("Add a button", {"oriented": True})["orientation"], "reuse"
+        )

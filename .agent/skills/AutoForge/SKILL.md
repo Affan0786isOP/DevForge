@@ -10,7 +10,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 ## Universal entry contract
 
 1. **Preserve intent.** Retain the user's exact outcome, constraints, authorization, and any explicitly named skill. A named specialist is the preferred owner, not a reason to replace its workflow.
-2. **Route once.** Select the smallest applicable route below. Hand off the original request and relevant context to its owner without making the user repeat information.
+2. **Route once.** Use the matrix below and [routing directory](ROUTING.md) to select the smallest applicable route. Read the owner's mandatory safeguards before action. A selection grants no permissions. If the directory is unavailable use the matrix and owner references. Never invoke embedded or reference files as standalone skills. Hand off the original request and relevant context to its owner without making the user repeat information.
 3. **Do not recurse.** When a specialist is invoked by an active AutoForge workflow, its routing requirement is already satisfied. It continues its work; it must not call AutoForge again.
 4. **Preserve ownership.** The selected domain skill owns its specialist procedure and deliverable. AutoForge does not rewrite that procedure or impose unrelated planning, TDD, or documentation steps.
 5. **Close the loop.** Check that the owner's required verification and delivery gates are satisfied. Report evidence, limitations, and any approval still needed.
@@ -55,7 +55,7 @@ Invoke `CreativeForge` only when the user leaves meaningful creative choices ope
 
 ## Software-development lifecycle
 
-For reusable frontend components, have the owning UI workflow check the host library and then [ComponentForge](../UIForge/references/componentforge.md) before building a duplicate. Pass along any existing lookup to avoid repeating it.
+For reusable frontend components, follow the [shared handoff](ROUTING.md#reusable-ui) once and carry the result across owners.
 
 Use this lane for work that changes or builds a software project. Domain-owned skills may contribute, but AutoForge retains lifecycle sequencing and approval boundaries.
 

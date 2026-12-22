@@ -18,7 +18,7 @@ class SkillInventoryTests(unittest.TestCase):
         section = manifest.split("## Skill entrypoints\n", 1)[1].split("\n## ", 1)[0]
         listed = re.findall(r"^- `(\.agent/skills/.+/SKILL\.md)`$", section, re.M)
         self.assertCountEqual(listed, [p.relative_to(ROOT).as_posix() for p, _ in self.items.values()])
-        self.assertIn(f"Lists `{len(listed)}` `SKILL.md` paths", section)
+        self.assertIn(f"{len(listed)} canonical skill files.", section)
 
     def test_explicit_only_specialists_are_gated_in_parent_routes(self):
         restricted = {name for name, (_, meta) in self.items.items()

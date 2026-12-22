@@ -2,13 +2,25 @@
 
 ## Skill entrypoints
 
-- Lists `114` `SKILL.md` paths from the current repository tree (`113` DevForge skill entrypoints plus the verbatim upstream FFmpeg snapshot at `.agent/skills/DemoForge/references/ffmpeg/upstream/SKILL.md`).
-- These represent `114` unique skill definitions by Git blob identity.
-- No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
+114 canonical skill files.
 
-- `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
+- `.agent/skills/3JSForge/SKILL.md`
+- `.agent/skills/3JSForge/animation/SKILL.md`
+- `.agent/skills/3JSForge/asset-pipeline/SKILL.md`
+- `.agent/skills/3JSForge/fundamentals/SKILL.md`
+- `.agent/skills/3JSForge/geometry/SKILL.md`
+- `.agent/skills/3JSForge/interaction/SKILL.md`
+- `.agent/skills/3JSForge/lighting/SKILL.md`
+- `.agent/skills/3JSForge/loaders/SKILL.md`
+- `.agent/skills/3JSForge/materials/SKILL.md`
+- `.agent/skills/3JSForge/performance/SKILL.md`
+- `.agent/skills/3JSForge/postprocessing/SKILL.md`
+- `.agent/skills/3JSForge/shaders/SKILL.md`
+- `.agent/skills/3JSForge/textures/SKILL.md`
 - `.agent/skills/AgentForge/SKILL.md`
+- `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
 - `.agent/skills/AgentForge/subagent-driven-development/SKILL.md`
+- `.agent/skills/AnimForge/SKILL.md`
 - `.agent/skills/AnimForge/animation-engineering/SKILL.md`
 - `.agent/skills/AnimForge/animation-performance/SKILL.md`
 - `.agent/skills/AnimForge/animation-vocabulary/SKILL.md`
@@ -18,15 +30,13 @@
 - `.agent/skills/AnimForge/remove-animations/SKILL.md`
 - `.agent/skills/AnimForge/review-animations/SKILL.md`
 - `.agent/skills/AnimForge/scroll-animations/SKILL.md`
-- `.agent/skills/AnimForge/SKILL.md`
-- `.agent/skills/ask-sonner/SKILL.md`
-- `.agent/skills/AutoForge/finishing-a-development-branch/SKILL.md`
 - `.agent/skills/AutoForge/SKILL.md`
+- `.agent/skills/AutoForge/finishing-a-development-branch/SKILL.md`
 - `.agent/skills/AutoForge/test-driven-development/SKILL.md`
 - `.agent/skills/AutoForge/using-git-worktrees/SKILL.md`
 - `.agent/skills/AutoForge/visual-companion/SKILL.md`
-- `.agent/skills/brandkit-gen/SKILL.md`
 - `.agent/skills/CreativeForge/SKILL.md`
+- `.agent/skills/DemoForge/SKILL.md`
 - `.agent/skills/DemoForge/references/earshot/earshot/SKILL.md`
 - `.agent/skills/DemoForge/references/earshot/real-sound/SKILL.md`
 - `.agent/skills/DemoForge/references/ffmpeg/SKILL.md`
@@ -39,12 +49,7 @@
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes-keyframes/SKILL.md`
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes-registry/SKILL.md`
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes/SKILL.md`
-- `.agent/skills/DemoForge/SKILL.md`
-- `.agent/skills/doc-audit-sync/SKILL.md`
-- `.agent/skills/gravitas/SKILL.md`
-- `.agent/skills/imagegen-frontend/SKILL.md`
-- `.agent/skills/media-use/SKILL.md`
-- `.agent/skills/project-intelligence/SKILL.md`
+- `.agent/skills/QualityForge/SKILL.md`
 - `.agent/skills/QualityForge/bug-hunt/SKILL.md`
 - `.agent/skills/QualityForge/code-review-workflow/SKILL.md`
 - `.agent/skills/QualityForge/over-engineering-review/SKILL.md`
@@ -53,7 +58,14 @@
 - `.agent/skills/QualityForge/prune-docs-and-comments/SKILL.md`
 - `.agent/skills/QualityForge/prune-tests/SKILL.md`
 - `.agent/skills/QualityForge/security-audit/SKILL.md`
-- `.agent/skills/QualityForge/SKILL.md`
+- `.agent/skills/REAForge/SKILL.md`
+- `.agent/skills/REAForge/rea-analysis-optimization/SKILL.md`
+- `.agent/skills/REAForge/rea-bug-fix/SKILL.md`
+- `.agent/skills/REAForge/rea-changelog-update/SKILL.md`
+- `.agent/skills/REAForge/rea-ci-tests-audit/SKILL.md`
+- `.agent/skills/REAForge/rea-tool-design/SKILL.md`
+- `.agent/skills/REAForge/reverse-engineer-anything/SKILL.md`
+- `.agent/skills/RankForge/SKILL.md`
 - `.agent/skills/RankForge/seo-agentic/SKILL.md`
 - `.agent/skills/RankForge/seo-audit/SKILL.md`
 - `.agent/skills/RankForge/seo-backlinks/SKILL.md`
@@ -75,17 +87,8 @@
 - `.agent/skills/RankForge/seo-sitemap/SKILL.md`
 - `.agent/skills/RankForge/seo-sxo/SKILL.md`
 - `.agent/skills/RankForge/seo-technical/SKILL.md`
-- `.agent/skills/RankForge/SKILL.md`
-- `.agent/skills/REAForge/rea-analysis-optimization/SKILL.md`
-- `.agent/skills/REAForge/rea-bug-fix/SKILL.md`
-- `.agent/skills/REAForge/rea-changelog-update/SKILL.md`
-- `.agent/skills/REAForge/rea-ci-tests-audit/SKILL.md`
-- `.agent/skills/REAForge/rea-tool-design/SKILL.md`
-- `.agent/skills/REAForge/reverse-engineer-anything/SKILL.md`
-- `.agent/skills/REAForge/SKILL.md`
-- `.agent/skills/resume-checkpoint/SKILL.md`
 - `.agent/skills/RustForge/SKILL.md`
-- `.agent/skills/screenshot-driven-ui/SKILL.md`
+- `.agent/skills/UIForge/SKILL.md`
 - `.agent/skills/UIForge/apple-design/SKILL.md`
 - `.agent/skills/UIForge/break-ui/SKILL.md`
 - `.agent/skills/UIForge/color-expert/SKILL.md`
@@ -95,32 +98,30 @@
 - `.agent/skills/UIForge/pick-ui-library/SKILL.md`
 - `.agent/skills/UIForge/pixel-perfect/SKILL.md`
 - `.agent/skills/UIForge/prototype/SKILL.md`
-- `.agent/skills/UIForge/SKILL.md`
 - `.agent/skills/UIForge/ui-craft/SKILL.md`
 - `.agent/skills/UIForge/ui-ux-pro-max/SKILL.md`
 - `.agent/skills/UIForge/visual-redesign/SKILL.md`
 - `.agent/skills/UIForge/web-design-guidelines/SKILL.md`
+- `.agent/skills/VoiceForge/SKILL.md`
 - `.agent/skills/VoiceForge/blader-rewrite/SKILL.md`
 - `.agent/skills/VoiceForge/legacy-humanizer/SKILL.md`
 - `.agent/skills/VoiceForge/shir-validation/SKILL.md`
-- `.agent/skills/VoiceForge/SKILL.md`
 - `.agent/skills/VoiceForge/sloptrim-validation/SKILL.md`
+- `.agent/skills/ask-sonner/SKILL.md`
+- `.agent/skills/brandkit-gen/SKILL.md`
+- `.agent/skills/doc-audit-sync/SKILL.md`
+- `.agent/skills/gravitas/SKILL.md`
+- `.agent/skills/imagegen-frontend/SKILL.md`
+- `.agent/skills/media-use/SKILL.md`
+- `.agent/skills/project-intelligence/SKILL.md`
+- `.agent/skills/resume-checkpoint/SKILL.md`
+- `.agent/skills/screenshot-driven-ui/SKILL.md`
 - `.agent/skills/write-swift/SKILL.md`
 - `.agent/skills/writing-skills/SKILL.md`
 
-- `.agent/skills/3JSForge/SKILL.md`
-- `.agent/skills/3JSForge/fundamentals/SKILL.md`
-- `.agent/skills/3JSForge/geometry/SKILL.md`
-- `.agent/skills/3JSForge/materials/SKILL.md`
-- `.agent/skills/3JSForge/lighting/SKILL.md`
-- `.agent/skills/3JSForge/textures/SKILL.md`
-- `.agent/skills/3JSForge/animation/SKILL.md`
-- `.agent/skills/3JSForge/loaders/SKILL.md`
-- `.agent/skills/3JSForge/shaders/SKILL.md`
-- `.agent/skills/3JSForge/postprocessing/SKILL.md`
-- `.agent/skills/3JSForge/interaction/SKILL.md`
-- `.agent/skills/3JSForge/performance/SKILL.md`
-- `.agent/skills/3JSForge/asset-pipeline/SKILL.md`
+## Removal history
+
+Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowers.
 
 ## Repository-wide engineering guidelines
 
@@ -219,7 +220,7 @@
 - Preserved the browser visual companion as the optional `.agent/skills/AutoForge/visual-companion/SKILL.md` package, including its scripts, HTML template, session handling, and cleanup procedure.
 - Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
 - Moved the DevForge-authored pre-merge change-review checklist to `.agent/skills/AutoForge/references/change-review.md` and moved the spec/plan reviewer prompt templates to AgentForge references. These local references are not attributed as upstream imports.
-- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `writing-skills` retains its own procedure without the software-development lifecycle. The other two former routes, `using-superpowers` and `diagnosing-superpowers`, have been removed.
+- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `writing-skills` retains its own procedure without the software-development lifecycle. The former routes `using-superpowers` and `diagnosing-superpowers` have been removed.
 - Updated canonical paths in this manifest, README, and source register.
 
 
@@ -263,7 +264,7 @@
 ## DemoForge FFmpeg media module
 
 - `.agent/skills/DemoForge/references/ffmpeg/SKILL.md` is the local DevForge wrapper and independently invocable optional specialist. It contains the mandatory AutoForge handoff contract.
-- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is included in the file inventory but excluded from the 113 DevForge entrypoints and universal routing checks.
+- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is included in the 114 canonical skill-file inventory but excluded from the 113 DevForge entrypoints and universal routing checks.
 - The upstream `scripts/`, `references/`, `SKILL.md`, and MIT `LICENSE` remain unchanged at the pinned source commit. The Claude-compatible mirror retains the same FFmpeg module files.
 - The CI smoke test exercises the vendored `probe.py`, `look.py`, and `loudness.py` tools against generated disposable media with FFmpeg/ffprobe installed.
 

@@ -1,0 +1,16 @@
+﻿name: Native routing
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.4
+      - run: python scripts/devforge.py verify --catalog
+      - run: python -m unittest discover -s scripts -p 'test_native*.py'
+      - run: python -I -S scripts/devforge.py route "Fix mobile overscroll" --json

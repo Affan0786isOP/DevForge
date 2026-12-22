@@ -92,4 +92,4 @@ Use CreativeForge only when motion concepts are genuinely open, not for animatio
 - If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
 - `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
 
-For reusable frontend animation runtimes and presets, reuse the owning workflow's [ComponentForge selection](../UIForge/references/componentforge.md#componentforge-v2). Skip unrelated lookups.
+For reusable frontend animation runtimes and presets, reuse the owning workflow's [ComponentForge selection](../AutoForge/references/componentforge.md). Skip unrelated lookups.
