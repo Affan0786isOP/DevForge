@@ -14,10 +14,15 @@ with sync_playwright() as pw:
     p.evaluate("document.fonts.ready")
     find = p.locator
     assert find("details.family:visible").count() == 3
-    for w in [320, 360, 390, 430, 600, 768, 800, 801, 900, 1024, 1280, 1440, 1920]:
+    p.set_viewport_size({"width": 1280, "height": 720})
+    assert find("#how").evaluate("el=>el.offsetTop <= 620")
+    assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=100")
+    for w in [320, 360, 390, 430, 600, 768, 800, 801, 900, 1024, 1280, 1440, 1920, 3440]:
         p.set_viewport_size({"width": w, "height": 800})
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
         assert find("h1").evaluate("el=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight))") == 2, w
+        assert find("#start").evaluate("el=>el.offsetHeight>=44")
+        assert find(".hero").evaluate("el=>el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft)<=1281")
         for skill in ["mobile-native", "blader-rewrite", "animation-performance"]:
             find("#next").click()
             expect(find("[data-example]:visible")).to_have_attribute("data-example", skill)
