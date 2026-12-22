@@ -147,7 +147,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
             with self.subTest(skill=missing_skill):
                 self.assertNotIn(missing_skill, self.autoforge)
 
-        for removed_route in ("fleet-auditor", "resume-checkpoint", "diagnosing-superpowers"):
+        for removed_route in ("fleet-auditor", "resume-checkpoint", "diagnosing-superpowers", "using-superpowers"):
             with self.subTest(skill=removed_route):
                 self.assertNotIn(removed_route, self.autoforge)
 

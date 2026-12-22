@@ -1,13 +1,19 @@
 ---
 name: bug-hunt
-description: Run adversarial bug hunting and systematic root-cause debugging on your codebase. Combines a 3-agent adversarial pipeline (Hunter, Skeptic, Referee) with the 4-phase root-cause debugging discipline. Rates bugs on frequency and impact (leaves bugs alone if frequency x impact < 5; skips unasked rare/future cases). Invoke with /bug-hunt, /bug-hunt [path], /bug-hunt -b <branch>, or when diagnosing unexpected failures.
+description: Explicitly invoke /bug-hunt to investigate defects and root causes. Uses isolated Hunter, Skeptic and Referee stages where supported and reports limitations when independent review is unavailable.
 argument-hint: "[path | -b <branch> [--base <base-branch>]]"
 disable-model-invocation: true
 ---
 
 # Bug Hunt - Adversarial Bug Finding
 
-Run a 3-agent adversarial bug hunt on your codebase. Each agent runs in isolation.
+Run only on explicit user invocation, including inside another workflow. Keep the investigation read-only unless the user separately authorizes writes.
+
+## Check capabilities before starting
+
+- Verify access to the target, the prompt files and, for branch comparisons, Git. Report missing access and the affected scope. Never widen a failed branch comparison to a full scan.
+- Check whether the host supports isolated subagents and AutoForge authorizes delegation. Only then use the three-agent procedure below, with a fresh context for each stage. Use the host's equivalent file and search tools.
+- If isolation or delegation is unavailable, disclose that independent review is unavailable. For a standard investigation, use the prompts as sequential checklists in one context, recheck claims against source and label the result a single-agent review. Never present it as independent verification. If the user requires independent review, report the blocker and stop. If isolation fails mid-run, identify the incomplete stages and apply the same rule.
 
 ## Usage
 
@@ -28,7 +34,7 @@ The raw arguments are: $ARGUMENTS
 1. If arguments contain `-b <branch>`: this is a **branch diff mode**.
    - Extract the branch name after `-b`.
    - If `--base <base-branch>` is also present, use that as the base branch. Otherwise default to `main`.
-   - Run `git diff --name-only <base>...<branch>` using the Bash tool to get the list of changed files.
+   - Run `git diff --name-only <base>...<branch>` with the available Git interface to get the list of changed files.
    - If the command fails (e.g. branch not found), report the error to the user and stop.
    - If no files changed, tell the user there are no changes to scan and stop.
    - The scan target is the list of changed files (scan their full contents, not just the diff).
@@ -45,27 +51,17 @@ To avoid noisy reports and unnecessary over-engineering:
 
 ## Execution Steps
 
-You MUST follow these steps in exact order. Each agent runs as a separate subagent via the Agent tool to ensure context isolation.
+### Step 1: Resolve the target and execution mode
 
-### Step 1: Parse arguments, resolve target, and confirm execution mode
+Resolve the target as above. Default to one pass. Enter continuous mode only on explicit request. When clarification is necessary, use an available question tool or ask in chat.
 
-1. **Resolve Scan Target:**
-   Follow the rules in the **Target** section above to determine the scan target. If in branch diff mode, run the git diff command now and collect the file list.
+For continuous mode, repeat until the user stops, the agreed limit is reached or the target is exhausted. Keep a ledger of audited files and give each Hunter the remaining scope. Finish each cycle before starting the next.
 
-2. **Execution Mode Selection (Interactive):**
-   Prompt the user with `ask_question`:
-   - `(Recommended) One-Time Pass`: Run a single 3-stage adversarial cycle (Hunter → Skeptic → Referee).
-   - `Continuous Repeated Loop`: Run continuous cycles until stopped or token limit is reached.
-     - Each cycle passes a ledger of previously audited files to the Hunter so it autonomously scopes unexplored areas.
-     - Maximize efficiency by launching the next agent first before committing reports.
-     - Save reports to `audit/bug-hunt/cycle-{N}/` and push to dedicated branch `audit/bug-hunt-reports`.
+Return reports in chat by default. With permission to write local reports, save each cycle under `audit/bug-hunt/cycle-{N}/`. Continuous mode and local report permission do not authorize branch creation, commits or publication. Require separate explicit authorization before committing or pushing, and confirm the intended remote and branch before any push.
 
 ### Step 2: Read the prompt files
 
-Read these files using the skill directory variable:
-- ${CLAUDE_SKILL_DIR}/prompts/hunter.md
-- ${CLAUDE_SKILL_DIR}/prompts/skeptic.md
-- ${CLAUDE_SKILL_DIR}/prompts/referee.md
+Resolve [Hunter](prompts/hunter.md), [Skeptic](prompts/skeptic.md) and [Referee](prompts/referee.md) relative to this skill. The launch and isolation instructions below apply only to the authorized three-agent mode.
 
 ### Step 3: Run the Hunter Agent
 
@@ -75,7 +71,7 @@ Wait for the Hunter to complete and capture its full output.
 
 ### Step 3b: Check for findings
 
-If the Hunter reported TOTAL FINDINGS: 0, skip Steps 4-5 and go directly to Step 6 with a clean report. No need to run Skeptic and Referee on zero findings.
+If the Hunter reported TOTAL FINDINGS: 0, skip Steps 4-5 and go to Step 6. Report the scope checked, any limitations and that no independent challenge ran.
 
 ### Step 4: Run the Skeptic Agent
 
@@ -97,7 +93,7 @@ Wait for the Referee to complete and capture its full output.
 
 ### Step 6: Present the Final Report
 
-Display the Referee's final verified bug report to the user. Include:
+State the review mode, stages completed and any gaps in coverage. Include the following when applicable.
 1. The summary stats (reported, dismissed false positives, dismissed below threshold `< 5`, confirmed actionable bugs).
 2. The confirmed actionable bugs table (sorted by Risk Score descending, then severity).
 3. Low-confidence items flagged for manual review.

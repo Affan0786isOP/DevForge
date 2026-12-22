@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Reviewing Animations
 
+Proceed only on explicit user invocation, including inside another workflow. Otherwise suggest `/review-animations` and stop before loading references.
+
 Use the shared [motion policy](../references/motion-policy.md) as the normative source for frequency, timing, easing, property tiers, accessibility, and their exceptions. This skill supplies review judgment and output format; it must not maintain competing copies of those values.
 
 ## Initial Response

@@ -215,12 +215,12 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 
 - Expanded `.agent/skills/AutoForge/SKILL.md` into DevForge's universal intake and routing layer. It routes domain-owned tasks to their existing owners and applies the full lifecycle only to software-development work.
 - Integrated the complete owner-authored project-precontext procedure directly into `.agent/skills/AutoForge/SKILL.md`; there is no separate Precontext entrypoint.
-- Adapted `ayghri/i-have-adhd` into inline, always-active ADHD-aware interaction and output defaults in AutoForge; there is no separate ADHD skill entrypoint or activation command. The defaults apply across software and non-software tasks, while preserving AutoForge's authority, safety, specialist-ownership, and harness constraints. The procedure runs only in the software-development lane, before project-dependent classification, design, planning, implementation, or source/configuration changes. Pure writing, media, video, SEO, skill-authoring, and past-session diagnosis retain their non-development routes. The independent `doc-audit-sync` skill remains conditional on genuinely missing or inaccessible foundational documentation.
+- Adapted `ayghri/i-have-adhd` into inline, always-active ADHD-aware interaction and output defaults in AutoForge; there is no separate ADHD skill entrypoint or activation command. The defaults apply across software and non-software tasks, while preserving AutoForge's authority, safety, specialist-ownership, and harness constraints. The procedure runs only in the software-development lane, before project-dependent classification, design, planning, implementation, or source/configuration changes. Pure writing, media, video, SEO and skill authoring retain their non-development routes. Past-session diagnosis is unavailable and transcripts remain read-only. The independent `doc-audit-sync` skill remains conditional on genuinely missing or inaccessible foundational documentation.
 - Retained three compact lifecycle policy skills beneath `.agent/skills/AutoForge/`: test-driven-development, using-git-worktrees, and finishing-a-development-branch. Generic design exploration, planning, and completion-verification procedures are consolidated into AutoForge's capability-aware lifecycle policy rather than duplicated as standalone skills.
 - Preserved the browser visual companion as the optional `.agent/skills/AutoForge/visual-companion/SKILL.md` package, including its scripts, HTML template, session handling, and cleanup procedure.
 - Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
 - Moved the DevForge-authored pre-merge change-review checklist to `.agent/skills/AutoForge/references/change-review.md` and moved the spec/plan reviewer prompt templates to AgentForge references. These local references are not attributed as upstream imports.
-- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `using-superpowers`, `diagnosing-superpowers`, and `writing-skills` retain their own procedures; AutoForge routes to them without forcing the software-development lifecycle.
+- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `writing-skills` retains its own procedure without the software-development lifecycle. The former routes `using-superpowers` and `diagnosing-superpowers` have been removed.
 - Updated canonical paths in this manifest, README, and source register.
 
 
@@ -256,7 +256,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 
 - Every directly invoked DevForge skill hands off to AutoForge once for universal intake and routing. A skill invoked by an active AutoForge workflow continues without re-entry.
 - AutoForge routes work to the owning domain workflow (including 3JSForge, UIForge, AnimForge, DemoForge, RankForge, VoiceForge, QualityForge, RustForge, REAForge, and focused standalone specialists) rather than replacing their technical procedures.
-- The full project precontext and software-development lifecycle run only for software-project work. Skill authoring, past-session diagnosis, pure content/media/video tasks, and read-only domain audits use their dedicated workflows.
+- The full project precontext and software-development lifecycle run only for software-project work. Skill authoring, pure content/media/video tasks, and read-only domain audits use their dedicated workflows.
 - AgentForge is invoked only after AutoForge decides that one or more subagents will actually be dispatched. AutoForge retains the delegation decision; AgentForge owns coordination after dispatch is selected.
 - The four upstream/source snapshots under VoiceForge remain source material and are not modified with DevForge routing instructions.
 
@@ -264,7 +264,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 ## DemoForge FFmpeg media module
 
 - `.agent/skills/DemoForge/references/ffmpeg/SKILL.md` is the local DevForge wrapper and independently invocable optional specialist. It contains the mandatory AutoForge handoff contract.
-- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is intentionally excluded from the current 116-entrypoint inventory and universal routing checks.
+- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is included in the 114 canonical skill-file inventory but excluded from the 113 DevForge entrypoints and universal routing checks.
 - The upstream `scripts/`, `references/`, `SKILL.md`, and MIT `LICENSE` remain unchanged at the pinned source commit. The Claude-compatible mirror retains the same FFmpeg module files.
 - The CI smoke test exercises the vendored `probe.py`, `look.py`, and `loudness.py` tools against generated disposable media with FFmpeg/ffprobe installed.
 

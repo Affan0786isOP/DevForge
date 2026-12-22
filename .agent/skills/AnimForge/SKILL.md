@@ -19,7 +19,7 @@ A lightweight composite entrypoint for the DevForge motion skill family. The nin
 | [`find-animation-opportunities`](find-animation-opportunities/SKILL.md) | Finding places in an existing interface where motion would genuinely help | Read-only discovery; proposes, does not implement |
 | [`improve-animations`](improve-animations/SKILL.md) | Auditing existing motion and producing a prioritized improvement plan | Audit/planning is read-only on application source; an explicit `execute <plan>` is a separate delegated implementation workflow |
 | [`remove-animations`](remove-animations/SKILL.md) | Reducing over-animation or deleting motion that has no user benefit | Subtractive implementation only; never adds or retunes motion |
-| [`review-animations`](review-animations/SKILL.md) | Reviewing a motion diff or implementation against explicit craft standards | Review only; does not implement fixes |
+| [`review-animations`](review-animations/SKILL.md) | Reviewing a motion diff or implementation against explicit craft standards | Suggest `/review-animations`. Require explicit user invocation before loading or running it, including nested calls. Review only. |
 | [`scroll-animations`](scroll-animations/SKILL.md) | Designing or implementing scroll-triggered or scroll-linked motion on the web, including cinematic films, layered stages, drawn paths and reels | Scroll-specific implementation; use its platform and accessibility checks |
 | [`awwwards-motion`](awwwards-motion/SKILL.md) | The user explicitly asks for an award-caliber, editorial, immersive, or highly choreographed motion direction | Optional creative extension; not a default engineering requirement |
 
@@ -39,7 +39,7 @@ A lightweight composite entrypoint for the DevForge motion skill family. The nin
 - **Audit/improve existing motion across a codebase:** `improve-animations` (read-only audit and plans). If the user wants a specific fix implemented now, route to `animation-engineering`; use `improve-animations execute <plan>` only when the user explicitly invokes an existing plan's execution workflow.
 - **Find missing motion opportunities:** `find-animation-opportunities` only when the task is to identify currently static moments that may benefit from motion. If the request is to improve existing motion, use `improve-animations` instead.
 - **Remove unnecessary motion:** `remove-animations` (edits only to delete/reduce and clean up).
-- **Review a change or diff:** `review-animations` (review only).
+- For a motion diff, offer `/review-animations` and wait for the user to invoke it.
 - **Diagnose web dropped frames/rendering cost:** `animation-performance`. For React Native/Expo frame drops, UI-thread/worklet issues, or device-specific jank, use `animation-engineering` and its React Native reference.
 - **Name an effect:** `animation-vocabulary`.
 - **High-concept marketing/editorial choreography:** optionally add `awwwards-motion`, but only when the user wants that aesthetic.
@@ -55,7 +55,8 @@ Use these realistic requests to verify that routing selects the smallest correct
 | "The animation drops frames in Chrome." | `animation-performance` | Browser pipeline reference; delegate implementation to `animation-engineering` only if a code fix is requested |
 | "The React Native gesture stutters on Android." | `animation-engineering` | React Native reference; never route to web-only `animation-performance` |
 | "Audit all motion and produce a prioritized fix plan." | `improve-animations` | `AUDIT.md`, `PLAN-TEMPLATE.md`, and shared motion policy |
-| "Review this animation PR." | `review-animations` | `STANDARDS.md` and shared motion policy; no edits |
+| "Review this animation PR." | Suggest `/review-animations` | Load no specialist on this request alone |
+| "/review-animations on this PR" | `review-animations` | Read `STANDARDS.md` and shared motion policy. Make no edits. |
 | "Remove the decorative reveal animations and clean up." | `remove-animations` | No design lens; subtractive edits only |
 | "Find any static moments that genuinely need motion." | `find-animation-opportunities` | Read-only discovery; do not implement |
 | "What is the stretchy snap-back effect called?" | `animation-vocabulary` | `glossary.md` only |
