@@ -126,15 +126,15 @@ SOFTWARE.
 
 ## UI UX Pro Max — MIT
 
-`.agent/skills/ui-ux-pro-max/` imports the Antigravity-compatible UI UX Pro Max skill and its local datasets, search/design-system scripts, references, fixtures and tests from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), pinned to `a0d04109f4193a04ec6959549cd735d95ecaa90a`. The upstream MIT license and copyright notice are retained at `.agent/skills/ui-ux-pro-max/LICENSE`.
+`.agent/skills/UIForge/ui-ux-pro-max/` imports the Antigravity-compatible UI UX Pro Max skill and its local datasets, search/design-system scripts, references, fixtures and tests from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), pinned to `a0d04109f4193a04ec6959549cd735d95ecaa90a`. The upstream MIT license and copyright notice are retained at `.agent/skills/UIForge/ui-ux-pro-max/LICENSE`.
 
 ## Impeccable — Apache 2.0
 
-`.agent/skills/impeccable/` imports the Antigravity skill, playbooks, detector launcher, scripts and supporting resources from [pbakaus/impeccable](https://github.com/pbakaus/impeccable), pinned to `2fc5e1459efbbf06d92c7306517c286bf12490cf`. The Apache License 2.0 and required copyright notices are retained at `.agent/skills/impeccable/LICENSE`. DevForge's adaptation delegates production motion implementation to AnimForge.
+`.agent/skills/UIForge/ui-craft/` (formerly Impeccable) incorporates the Antigravity skill, playbooks, detector launcher, scripts and supporting resources from [pbakaus/impeccable](https://github.com/pbakaus/impeccable), pinned to `2fc5e1459efbbf06d92c7306517c286bf12490cf`. The Apache License 2.0 and required copyright notices are retained at `.agent/skills/UIForge/ui-craft/LICENSE-IMPECCABLE-APACHE-2.0`. DevForge's adaptation delegates production motion implementation to AnimForge.
 
 ## Unslop — CC BY 4.0
 
-The Unslop adaptation is now independently invocable at `.agent/skills/unslop/`. It retains attribution to Damir Sokolovsky, links to the upstream repository, identifies the DevForge adaptation, and includes the upstream license at `.agent/skills/unslop/LICENSE`.
+The Unslop adaptation is now incorporated into `.agent/skills/UIForge/ui-craft/`. It retains attribution to Damir Sokolovsky, links to the upstream repository, identifies the DevForge adaptation, and includes the upstream license at `.agent/skills/UIForge/ui-craft/LICENSE-UNSLOP-CC-BY-4.0`.
 
 ## QualityForge — Prune Dead Code
 
@@ -594,3 +594,9 @@ UI colour guidance is adapted from [Color Expert by @meodai](https://github.com/
 ## Supplemental pinned-license evidence (2026-12-22)
 
 See [license evidence](license-evidence/README.md) for unmodified root texts retrieved from the recorded HyperFrames, Impeccable, brag, Gravitas and Never-Get-Hacked revisions. The [licensing audit](licensing-audit.md) identifies unresolved imports and stale notice paths; no blanket MIT grant or compliance assertion is made. Preserve all prior copyright and permission notices.
+
+## QualityForge — Tracecat security-audit (skill-specific MIT)
+
+Copyright (c) 2025-2026 Cloudflare, Inc. The pinned [skill-specific MIT license](https://github.com/TracecatHQ/tracecat/blob/d10d919d93c5ecb80929512e3181e02104bfae8c/tracecat/agent/skill/library/skills/security-audit/LICENSE) is preserved at [LICENSE-TRACEcat-MIT](../.agent/skills/QualityForge/security-audit/LICENSE-TRACEcat-MIT). Seventeen supporting files match the upstream blobs; the adapted entrypoint and other sources are distinguished in the [provenance inventory](../.agent/skills/QualityForge/security-audit/PROVENANCE-LICENSE.md).
+
+HyperFrames' pinned Apache-2.0 text is also retained in its [embedded reference directory](../.agent/skills/DemoForge/references/hyperframes/LICENSE-APACHE-2.0). See the [UI Craft notice record](../.agent/skills/UIForge/ui-craft/PROVENANCE-LICENSE.md) for Impeccable and Unslop source-specific license and modification status.

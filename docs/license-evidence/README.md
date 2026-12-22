@@ -8,4 +8,7 @@ These unmodified license texts were fetched at the pinned revisions recorded in 
 - Gravitas — udaysharmadev/Gravitas at `e0d22cd4f7639b1af3899bc3e70d314b2ae6339a`
 - Never Get Hacked — ItsRealAJ/Never-Get-Hacked-Skill at `1d933416ff5817b77f5bd8da82bfc568019b6762`
 
+- Tracecat security-audit — skill-specific MIT license at `d10d919d93c5ecb80929512e3181e02104bfae8c` (not the parent repository license)
+- Unslop — CC BY 4.0 license verified at `7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd`; original import pin remains unverified
+
 Before distribution, confirm file-specific rights, add required changed-file and NOTICE attribution, and propagate notices to selective or mirrored packages.
