@@ -590,3 +590,7 @@ Source: https://github.com/mankidev/antialgorithm, pinned to `8e00a8ef02820454e0
 ## UIForge color-expert — CC BY 4.0
 
 UI colour guidance is adapted from [Color Expert by @meodai](https://github.com/meodai/skill.color-expert/tree/5bf7c7704d56bccc6aeea38c36bcf449abe56a6c), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DevForge narrows routing to UI colour decisions, condenses guidance and adds local Python tools and tests. Third-party transcripts, scrapes, books and source-derived references are excluded; see the [adaptation source record](../.agent/skills/UIForge/color-expert/references/sources.md). No endorsement implied.
+
+## Supplemental pinned-license evidence (2026-12-22)
+
+See [license evidence](license-evidence/README.md) for unmodified root texts retrieved from the recorded HyperFrames, Impeccable, brag, Gravitas and Never-Get-Hacked revisions. The [licensing audit](licensing-audit.md) identifies unresolved imports and stale notice paths; no blanket MIT grant or compliance assertion is made. Preserve all prior copyright and permission notices.
