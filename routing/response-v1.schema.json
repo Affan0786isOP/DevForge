@@ -19,6 +19,8 @@
         "ambiguous",
         "unavailable",
         "blocked",
+        "candidates",
+        "constraint",
         "verified"
       ]
     },
@@ -63,6 +65,19 @@
     },
     "next": {
       "type": "string"
+    },
+    "constraint": {"type": "string"},
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "mode", "summary"],
+        "properties": {
+          "id": {"type": "string"},
+          "mode": {"type": "string"},
+          "summary": {"type": "string"}
+        }
+      }
     },
     "units": {
       "type": "array",

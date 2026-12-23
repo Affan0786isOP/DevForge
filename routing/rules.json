@@ -1,5 +1,6 @@
 {
   "writing-skills": "skills?|skill\\.md",
+  "3jsforge-postprocessing": "post[ -]?processing|effectcomposer|unrealbloompass|bloom pass|(?:bloom|ssao|fxaa|smaa|depth of field).*(?:webgpu\\w*|three\\.?js|tsl)|(?:webgpu\\w*|three\\.?js|tsl).*(?:bloom|ssao|fxaa|smaa|depth of field)",
   "3jsforge-shaders": "shaders?|glsl|tsl",
   "3jsforge": "three\\.?js|3d|webgl\\w*|webgpu|glb|gltf|mesh|raycasting|buffergeometry|orbitcontrols|geometry|raycaster|pbr|fbx|gltfloader|instancing|cubemap",
   "rustforge": "rust|cargo|crate|tokio|serde|borrow checker|borrowed|unwrap|lifetimes?|crates?|rustc|clippy|borrow\\w*|impl|rustup|rustfmt",

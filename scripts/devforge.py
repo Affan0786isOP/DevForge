@@ -43,6 +43,7 @@ def matches(q):
         if re.search(r"\b(?:" + pattern + r")\b", q):
             scores[name] = 10
     for names, boost in [
+        ("3jsforge-postprocessing", 12),
         ("mobile-native color-expert dark-mode-engineering", 3),
         ("3jsforge-shaders seo-technical seo-schema seo-sitemap", 7),
         (
@@ -232,6 +233,7 @@ def search(query, limit):
             score = (
                 (100 if n == exact else 0)
                 + (20 if n in names else 0)
+                + (5 if names and n == names[0] else 0)
                 + len(words & set(re.findall(r"\w+", n + " " + row["summary"].lower())))
             )
             if score:
@@ -354,6 +356,11 @@ def advisory(query, state=None, limit=3):
     """Only exact requests can select a workflow. Preserve exclusions for review."""
     state = state or {}
     q = clean(query)
+    leading = re.match(r"^(without\b[^,]+),\s*(.+)$", q)
+    if leading:
+        answer = advisory(leading[2], state, limit)
+        answer["constraint"] = " ".join(filter(None, [leading[1], answer.get("constraint")]))
+        return answer
     parts = re.split(r"\b(do not|don't|never|without|avoid|exclude|no)\b", q, maxsplit=1)
     positive = parts[0]
     constraint = "".join(parts[1:]).strip()
@@ -373,10 +380,18 @@ def advisory(query, state=None, limit=3):
 def plan(query, state=None, *, suggest=False):
     shared = dict(state or {})
     units = []
-    for unit in re.split(
-        r"\s*(?:[,;]\s*(?:and\s+)?then\s+|;|\band then\b|\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b))\s*",
-        clean(query),
-    ):
+    # A coordinated verb can still be governed by a preceding prohibition.
+    clauses = re.split(r"\s*(?:[,;]\s*(?:and\s+)?then\s+|;|\band then\b)\s*", clean(query))
+    work = []
+    for clause in clauses:
+        if suggest and re.search(r"\b(?:do not|don't|never|without|avoid|exclude|no)\b", clause):
+            work.append(clause)
+        else:
+            work.extend(re.split(
+                r"\s*\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b)",
+                clause,
+            ))
+    for unit in work:
         if not unit:
             continue
         selected = advisory(unit, shared) if suggest else route(unit, shared)
@@ -410,7 +425,10 @@ def retrieve(name, section, budget, state):
     if section and section not in index["sections"]:
         return result("unavailable", available=list(index["sections"]))
     cache = {}
-    seen = set(state.get("seen", []))
+    previous = state.get("seen", [])
+    if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):
+        raise ValueError("state.seen must be a list of strings")
+    seen = set(previous)
     content = []
     cost = 0
     for request in r["required"] + ([target + ":" + section] if section else []):
@@ -435,6 +453,14 @@ def retrieve(name, section, budget, state):
             seen.add(identity)
             content.append({"key": skill + ":" + k, "text": text})
             cost += len(text.encode())
+    if "autoforge:software-development-lifecycle" in r["required"]:
+        guide = ROOT / ".agent/skills/AutoForge/references/software-lifecycle.md"
+        text = guide.read_text(encoding="utf-8")
+        identity = "lifecycle:" + sha(text)
+        if identity not in seen:
+            content.append({"key": "autoforge:software-lifecycle-reference", "text": text})
+            cost += len(text.encode())
+            seen.add(identity)
     r.update(
         content=content,
         bytes=cost,
