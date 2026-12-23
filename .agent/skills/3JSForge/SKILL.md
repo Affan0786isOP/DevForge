@@ -1,6 +1,6 @@
 ---
 name: 3jsforge
-description: Use when designing, implementing, debugging or optimizing native Three.js browser scenes, WebGL/WebGPU rendering, shaders and TSL, procedural geometry, asset loading, 3D animation, interaction or glTF assets intended for Three.js.
+description: Use when designing, implementing, debugging or optimizing native Three.js browser scenes, WebGL/WebGPU rendering, shaders and TSL, procedural geometry, asset loading, 3D animation, interaction or prepare and export glTF assets. Includes WebXR, scene labels and spatial audio.
 ---
 
 # 3JSForge
@@ -33,7 +33,7 @@ Own native Three.js only: the installed `three` package and official addons, in 
 | Performance | [performance](performance/SKILL.md) |
 | glTF preparation and compression | [asset-pipeline](asset-pipeline/SKILL.md) |
 
-Load only the relevant specialist and selected references. Use [renderer and lifecycle](references/renderer-lifecycle.md) for shared version, ownership and fallback rules; [verification](references/verification.md) for target checks and evidence. For immersive websites use [cinematic interaction](references/cinematic-interaction.md) with animation/interaction, and [procedural VFX](references/procedural-vfx.md) with geometry/shaders when relevant.
+Load only the relevant specialist and selected references. Use [renderer and lifecycle](references/renderer-lifecycle.md) for shared version, ownership and fallback rules; [verification](references/verification.md) for target checks and evidence. See [version compatibility](references/version-compatibility.md) for r186 through r188. For immersive websites use [cinematic interaction](references/cinematic-interaction.md) with animation/interaction, and [procedural VFX](references/procedural-vfx.md) with geometry/shaders when relevant.
 
 ## Boundaries
 

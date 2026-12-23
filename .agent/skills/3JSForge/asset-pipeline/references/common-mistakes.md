@@ -1,6 +1,6 @@
 # Asset Pipeline: common mistakes and related skills
 
-Adapted from [upstream source](https://github.com/cloudai-x/threejs-skills/blob/0e181866f095b5f06d005133876e926515390d95/skills/threejs-asset-pipeline/SKILL.md); see [provenance](../../PROVENANCE.md) and [license](../../LICENSE). Target version in source: Three.js r186. Validate against the installed version. Examples may share setup with earlier sections.
+Adapted from [upstream source](https://github.com/cloudai-x/threejs-skills/blob/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-asset-pipeline/SKILL.md); see [provenance](../../PROVENANCE.md) and [license](../../LICENSE). Target version in source: Three.js r188. Validate against the installed version. Examples may share setup with earlier sections.
 
 ## Contents
 
@@ -24,4 +24,5 @@ Adapted from [upstream source](https://github.com/cloudai-x/threejs-skills/blob/
 ## See Also
 
 - [3jsforge-loaders](../../loaders/SKILL.md) - the runtime side: loading progress, caching, cloning skinned models and disposal of what the pipeline produces.
+- [Exporters](../../asset-pipeline/references/exporters.md) - producing the glTF from a three.js scene in the browser.
 - [3jsforge-performance](../../performance/SKILL.md) - measuring what the pipeline bought: draw calls, GPU memory and renderer.info.
