@@ -5,7 +5,7 @@ description: "Recreate a UI from supplied screenshots or visual references with 
 
 ## Pixel-perfect Replication
 
-> This skill fires only when the user explicitly asks for pixel-perfect replication, exact reference matching, or invokes Pixel Perfect by name. The reference image is the specification. Your role is translator, not designer. Every visual decision - font size, spacing, color, radius, shadow, layout proportion - comes from the image, not from your preferences. This skill is strictly opt-in: activate it only when the user explicitly requests pixel-perfect replication, exact reference matching, or invokes Pixel Perfect by name. Merely supplying a screenshot, mockup, Figma export, design image, or website URL is not sufficient. For general redesign, inspiration, critique, or improvement, use the ordinary Frontend Craft route.
+> This skill fires only when the user explicitly asks for pixel-perfect replication, exact reference matching, or invokes Pixel Perfect by name. The reference image is the specification. Your role is translator, not designer. Every visual decision - font size, spacing, color, radius, shadow, layout proportion - comes from the image, not from your preferences. This skill is strictly opt-in: activate it only when the user explicitly requests pixel-perfect replication, exact reference matching, or invokes Pixel Perfect by name. Merely supplying a screenshot, mockup, Figma export, design image, or website URL is not sufficient. For general redesign, inspiration, critique, or improvement, use the ordinary UIForge route.
 
 ---
 
