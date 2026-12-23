@@ -7,7 +7,7 @@ This composite contains upstream skill material and detector code. Preserve thes
 - Humanizer by Siqi Chen, copyright 2025. Source: https://github.com/blader/humanizer
 - Shir Humanize by Shirhussain Danishyar, copyright 2026. Source: https://github.com/shir-danishyar/humanize
 
-The original MIT license text is included beside each upstream source package.
+The original MIT license text is included beside each upstream source package. DevForge adapts Shir's `scripts/ai_pattern_lint.py` for UTF-8 stdin and `tests/test_lint.py` for the validator-only integration.
 
 ## Apache-2.0-licensed material
 

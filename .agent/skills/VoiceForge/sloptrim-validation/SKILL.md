@@ -7,13 +7,14 @@ description: Local supplementary pattern and character diagnostics. Never rewrit
 
 The original Sloptrim skill is preserved in [SOURCE-SKILL.md](SOURCE-SKILL.md) for audit and attribution. This specialist integrates only its local detector and selected offline tests.
 
-Run a diagnostic scan on the Blader candidate:
+Run these commands from this specialist's folder, using the actual file paths. For review of a single draft, run just the candidate scan.
 
 ```bash
-python .agent/skills/VoiceForge/sloptrim-validation/scripts/detect.py candidate.md
+python scripts/detect.py source.md
+python scripts/detect.py candidate.md
 ```
 
-The detector emits JSON with pattern counts, samples, text metrics, and an `ai_tell_score` band. Use the report to help Shir locate possible issues. It is a heuristic, not a calibrated classifier or evidence of authorship.
+The detector emits JSON with pattern counts, samples, text metrics, and an `ai_tell_score` band. When the result could affect an edit and a source exists, compare pattern counts and examples against the source scan. Consider only new or worsened hits outside protected spans. Unchanged scores and intentional wording need no correction. The report is a heuristic and cannot establish authorship.
 
 ## Boundaries
 

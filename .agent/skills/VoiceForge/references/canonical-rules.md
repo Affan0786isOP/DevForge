@@ -45,7 +45,7 @@ Do not create or persist a `voice-profile.md` unless the user explicitly asks fo
 
 ## Validation and detectors
 
-Shir is the independent semantic and pattern validator. Sloptrim is an additional local diagnostic scan. Run them on the candidate, not as rewrite engines.
+Shir checks semantic preservation and writing patterns. Record source claims and protected spans before inspecting a rewrite. Label same-agent validation as a self-check. Sloptrim provides supplementary diagnostics. When its results could affect an edit, scan the source and candidate and review only new or worsened hits outside protected spans.
 
 A detector hit is a prompt for human review. A score is a heuristic measure of catalogue-pattern density, never a calibrated authorship classifier. Clean scores do not prove human authorship; high scores do not prove model authorship. Never use scores to accuse, grade, discipline, screen, or make employment decisions.
 
