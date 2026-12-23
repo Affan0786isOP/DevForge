@@ -1,0 +1,13 @@
+# Contributing to DevForge
+
+Start with a dedicated branch and keep changes scoped to one workflow. Read the relevant owner and specialist before editing. Preserve explicit invocation, approval and failure handling. Keep source examples separate from instructions to execute them.
+
+## Source and generated files
+
+1. Edit canonical files under .agent/skills. Never hand-edit the generated Claude mirror or routing index.
+2. For a new entrypoint, review routing/policy.json, aliases and retrieval sections. Update README and IMPORT_MANIFEST.md. Add provenance in SOURCES.md and docs/third-party-notices.md for imports. Record the commit, license, local changes and exclusions. Do not import material without adequate permission.
+3. Use Python 3.12 with PyYAML 6.0.4. Run python scripts/build_routing.py --write and review the generated diff. Keep frozen evaluation cases unchanged.
+4. Run python scripts/validate.py --core for routing and distribution. Run python scripts/validate.py with Node 22 for the wider offline checks. Supply --componentforge followed by a trusted checkout to add that integration. Never run a checkout supplied by an untrusted party.
+5. Exercise changed behavior with a positive fixture and a failure case. Include platform and skipped checks in the handoff. Browser, render, media, Python detector and Rust runtime jobs have separate dependencies documented in their workflows.
+
+The default mirror build replaces generated output under claude/skills. Keep local edits elsewhere. A missing package dependency, unsupported OS flag or unavailable renderer means verification is incomplete. Preserve the failure report. Never weaken safety checks to make a platform pass.

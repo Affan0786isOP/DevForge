@@ -4,6 +4,47 @@ A curated skill library for development and autonomous coding agents.
 
 **For AI agents** — Start with [AutoForge](.agent/skills/AutoForge/SKILL.md) once. Follow its routing directory to the relevant owner and read the applicable safeguards before acting. GitHub read access is sufficient.
 
+## Quick start
+
+For a read-only GitHub workflow, open [AutoForge](.agent/skills/AutoForge/SKILL.md), apply its approval rules and choose one owner from the [directory](.agent/skills/AutoForge/ROUTING.md). You can also search a trusted local checkout with Python 3.12. No package installation is needed for lookup.
+
+```sh
+python scripts/devforge.py search "contrast"
+python scripts/devforge.py route "Review the mobile navigation"
+python scripts/devforge.py get color-expert --section contrast
+```
+
+Free text produces suggestions. An exact skill name requests that skill subject to its invocation policy. Review the applicable instructions before acting. A plan grants no permission to run commands or change files.
+
+## Project installation
+
+From a trusted DevForge checkout, run `python -m pip install PyYAML==6.0.4` in a virtual environment. Choose one command below. Replace `../my-project` with the destination project. The installer creates a new skills directory and refuses to overwrite an existing one. Codex and Gemini share a destination, so install once for both.
+
+| Host | Command | Project directory |
+|---|---|---|
+| Claude Code | `python scripts/sync-claude-skills.py --host claude --project ../my-project` | `.claude/skills` |
+| Codex | `python scripts/sync-claude-skills.py --host codex --project ../my-project` | `.agents/skills` |
+| Gemini CLI | `python scripts/sync-claude-skills.py --host gemini --project ../my-project` | `.agents/skills` |
+| Antigravity local legacy layout | `python scripts/sync-claude-skills.py --host antigravity --project ../my-project` | `.agent/skills` |
+
+Reopen the project and check the host's skill list for AutoForge. If discovery differs, check the host version and project trust settings or use GitHub navigation. Package checks verify files and links. Availability of tools, nested specialists and automatic activation depends on the host. For updates, generate into a separate empty project and review differences before replacing managed files.
+
+**Reuse and distribution.** No repository-wide license has been selected. Review [third-party conditions](docs/third-party-notices.md) before copying or publishing. Some references have AGPL terms and some media assets lack individual permission records. See [contribution and validation instructions](CONTRIBUTING.md).
+
+## Standalone skills
+
+- [ask-sonner](.agent/skills/ask-sonner/SKILL.md)
+- [brandkit-gen](.agent/skills/brandkit-gen/SKILL.md)
+- [doc-audit-sync](.agent/skills/doc-audit-sync/SKILL.md)
+- [gravitas](.agent/skills/gravitas/SKILL.md)
+- [imagegen-frontend](.agent/skills/imagegen-frontend/SKILL.md)
+- [media-use](.agent/skills/media-use/SKILL.md)
+- [project-intelligence](.agent/skills/project-intelligence/SKILL.md)
+- [resume-checkpoint](.agent/skills/resume-checkpoint/SKILL.md)
+- [screenshot-driven-ui](.agent/skills/screenshot-driven-ui/SKILL.md)
+- [write-swift](.agent/skills/write-swift/SKILL.md)
+- [writing-skills](.agent/skills/writing-skills/SKILL.md)
+
 ## Skill loading model
 
 DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and its inline project-precontext procedure. Specialists retain their own procedures, safety limits, and verification standards.

@@ -8,6 +8,9 @@ Begin with [AutoForge](../.agent/skills/AutoForge/SKILL.md). Follow its [routing
 
 ## Local lookup
 
+Use the matrix for the final decision. Free-text route results are candidates. An exclusion is a constraint, never an instruction to start a task. Keep the original request visible when reviewing a multi-part plan. An exact ID still goes through invocation checks. The default retrieval budget is 32,768 UTF-8 bytes. Overruns are disclosed because required instructions are never truncated.
+
+
 Use Python 3.12. Reading a reviewed checkout needs no packages, Node, network, model, or MCP server.
 
 ```sh

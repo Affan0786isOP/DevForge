@@ -1,4 +1,6 @@
 ---
+
+> Project-specific reference for PULSE. Apply only when a project explicitly adopts these conventions. Other projects follow their own requirements and user instructions.
 description: Critical invariants for authoring Cloud Firestore queries to prevent silent omission of documents across evolving schemas.
 globs: "src/lib/firestore*.ts, src/lib/dataset*.ts, mobile/src/lib/dataset*.ts, server/**/*.ts"
 ---
