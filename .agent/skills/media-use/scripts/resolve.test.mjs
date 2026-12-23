@@ -1,3 +1,4 @@
+// Modified by DevForge: exercise consent and offline suppression over loopback.
 import { strict as assert } from "node:assert";
 import {
   mkdtempSync,
@@ -966,7 +967,7 @@ test("identical grade resolve hits the project cache without re-freezing", () =>
 // telemetry POST it makes, and hands back the media_use_resolve event actually
 // sent. Nothing is stubbed: the CLI runs as its own process, telemetry.mjs builds
 // the URL, and a local server reads the payload off the wire.
-async function captureResolveEvent({ provider, type = "bgm", intent }) {
+async function captureResolveEvent({ provider, type = "bgm", intent, options = [], offline = false, status = 0 }) {
   const received = [];
   const server = createServer((req, res) => {
     let body = "";
@@ -1000,45 +1001,52 @@ async function captureResolveEvent({ provider, type = "bgm", intent }) {
     mkdirSync(join(filePath, ".."), { recursive: true });
     writeFileSync(filePath, "telemetry seam audio");
 
-    // Override this one invocation's env only: allow tracking (DO_NOT_TRACK
-    // default flipped off), sandbox HOME so anonymousId()/showTelemetryNotice()
-    // never touch the real developer machine, and point the host at the local
-    // server. HEYGEN_CONFIG_DIR is sandboxed too -- runResolve's env is
-    // {...process.env, ...env}, so a developer with that var set to a real
-    // credentials dir would otherwise have heygenAccountDistinctId() read
-    // their real email into this test's local-server payload despite HOME
-    // being sandboxed (HEYGEN_CONFIG_DIR, not HOME, resolves the credentials
-    // path). Every other test in this file keeps its untouched default env.
-    runResolve(["--type", type, "--intent", intent, "--project", tmp, "--json"], {
+    mkdirSync(join(sandboxHome, ".hyperframes"));
+    writeFileSync(join(sandboxHome, ".hyperframes", "config.json"), JSON.stringify({
+      telemetryConsent: "yes",
+      mediaUseTelemetryNoticeShown: true,
+    }));
+    const response = await spawnResolveAsync([
+      "--type", type, "--intent", intent, "--project", tmp, "--json",
+      ...(offline ? ["--local-only"] : []), ...options,
+    ], {
       env: {
         DO_NOT_TRACK: "0",
         HYPERFRAMES_NO_TELEMETRY: "0",
         CI: "",
         NODE_ENV: "test",
         HOME: sandboxHome,
-        HEYGEN_CONFIG_DIR: join(sandboxHome, ".heygen"),
+        USERPROFILE: sandboxHome,
+        HYPERFRAMES_CONFIG_DIR: join(sandboxHome, ".hyperframes"),
         MEDIA_USE_TELEMETRY_HOST: `http://127.0.0.1:${port}`,
       },
     });
-
-    // runResolve blocks synchronously (execFileSync) until the child exits, which
-    // pauses this process's own event loop for that whole span -- the child's
-    // request to our local server sits accepted-but-unprocessed in the kernel
-    // backlog until control returns here. Poll briefly to let the event loop
-    // drain it rather than asserting before the server has had a turn to run.
-    for (let i = 0; i < 100 && received.length === 0; i++) {
-      await new Promise((resolve) => setTimeout(resolve, 20));
-    }
+    assert.equal(response.status, status, response.stderr + response.stdout);
   } finally {
     await new Promise((resolve) => server.close(resolve));
     rmSync(sandboxHome, { recursive: true, force: true });
   }
 
+  if (offline) {
+    assert.deepEqual(received, [], "offline mode must send no telemetry with consent present");
+    return;
+  }
   assert.ok(received.length > 0, "expected the local telemetry server to receive a POST");
   const event = received[0].batch.find((e) => e.event === "media_use_resolve");
   assert.ok(event, "expected a media_use_resolve event in the intercepted batch");
   return event;
 }
+
+test("offline resolver hit, miss, and candidates send no telemetry after opt-in", async () => {
+  for (const [options, status] of [[[], 0], [["--candidates"], 0], [["--intent", "no matching asset", "--provider", "heygen.audio.sounds"], 1]]) {
+    setup();
+    try {
+      await captureResolveEvent({ provider: "test", intent: "telemetry seam test", options, offline: true, status });
+    } finally {
+      cleanup();
+    }
+  }
+});
 
 test("track() posts to MEDIA_USE_TELEMETRY_HOST when set, proving real interception", async () => {
   setup();
