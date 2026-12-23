@@ -62,8 +62,8 @@ Static checks found the mandatory handoff heading in 112 files. Every one also c
 
 | Finding | Proposed response |
 |---|---|
-| [AutoForge](../.agent/skills/AutoForge/SKILL.md#L31) routes transcript diagnosis to a removed skill. | Verify target existence and report unavailable until a replacement is reviewed. |
-| [Bug hunt](../.agent/skills/QualityForge/bug-hunt/SKILL.md#L48) assumes an agent tool and ask_question. Its continuous mode instructs a push, while [AutoForge](../.agent/skills/AutoForge/SKILL.md#L190) requires authorization. | Check capabilities before starting. If independent review is unavailable, disclose it. Separate writing local reports from an explicitly authorized push. |
+| [AutoForge](../.agent/skills/AutoForge/SKILL.md) routes transcript diagnosis to a removed skill. | Verify target existence and report unavailable until a replacement is reviewed. |
+| [Bug hunt](../.agent/skills/QualityForge/bug-hunt/SKILL.md) assumes an agent tool and ask_question. Its continuous mode instructs a push, while [AutoForge](../.agent/skills/AutoForge/SKILL.md#L190) requires authorization. | Check capabilities before starting. If independent review is unavailable, disclose it. Separate writing local reports from an explicitly authorized push. |
 | QualityForge and AnimForge recommend bug-hunt and review-animations despite disable-model-invocation metadata. | Distinguish suggesting a user command from automatically running it. Gate a nested activation too. |
 | PyYAML safe_load rejects the brandkit-gen description. | Use a YAML block scalar and validate parsed metadata in the inventory workflow. |
 

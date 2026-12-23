@@ -47,7 +47,7 @@ Reopen the project and check the host's skill list for AutoForge. If discovery d
 
 ## Skill loading model
 
-DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and its inline project-precontext procedure. Specialists retain their own procedures, safety limits, and verification standards.
+DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and its required software lifecycle reference. Specialists retain their own procedures, safety limits, and verification standards.
 
 ## Composite skills
 

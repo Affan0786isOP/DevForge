@@ -8,7 +8,7 @@ Begin with [AutoForge](../.agent/skills/AutoForge/SKILL.md). Follow its [routing
 
 ## Local lookup
 
-Use the matrix for the final decision. Free-text route results are candidates. An exclusion is a constraint, never an instruction to start a task. Keep the original request visible when reviewing a multi-part plan. An exact ID still goes through invocation checks. The default retrieval budget is 32,768 UTF-8 bytes. Overruns are disclosed because required instructions are never truncated.
+Use the matrix for the final decision. Free-text route results are candidates. Standalone exclusions appear in the plan's `constraints` array, outside `units`. An inline exclusion is a constraint, never an instruction to start a task. Keep the original request visible when reviewing a multi-part plan. An exact ID still goes through invocation checks. The default retrieval budget is 32,768 UTF-8 bytes. Overruns are disclosed because required instructions are never truncated.
 
 
 Use Python 3.12. Reading a reviewed checkout needs no packages, Node, network, model, or MCP server.
@@ -32,3 +32,5 @@ The caller owns task state. Supply JSON via --state. Carry the route lane into g
 ## Release gates
 
 Run `python -m unittest discover -s scripts -p 'test_native*.py'` and read the [evaluation](../evaluation/README.md). The stored report describes the original classifier revision. Catalog hashes also cover skill prose. The regression test re-scores both frozen suites against the live classifier without attributing historical timing measurements to the new catalog. Review both missed routes and unsafe activations before promotion. The schema is versioned for local callers. An MCP wrapper and automatic activation are outside this release.
+
+Focused REA specialist reads include the requested section, entry, authorization, connection rules and shared owner safeguards. Other specialists retain their required context on section requests.

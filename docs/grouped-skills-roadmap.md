@@ -1,3 +1,5 @@
+> Archived planning record. Status statements below apply to the original review. See [current integrations](integration-record.md) and [contribution guidance](../CONTRIBUTING.md).
+
 # DevForge Roadmap
 
 **Status:** Active roadmap — updated 2026-12-01  
@@ -128,4 +130,4 @@ Begin the repository-wide dependency completeness audit.
 
 ### 3JSForge migration
 
-See [migration plan](3jsforge-migration-plan.md). Native Three.js scope, pinned upstream source, canonical mirror and validation contract are implemented on feat/3jsforge. Static package and mirror validation succeeded; GitHub Actions did not start due to account billing/spending restrictions. Runtime verification and independent review remain outstanding. See PR #37 and AI Chat.md.
+See [migration plan](3jsforge-migration-plan.md). Native Three.js scope, pinned upstream source, canonical mirror and validation contract are implemented on feat/3jsforge. Static package and mirror validation succeeded; GitHub Actions did not start due to account billing/spending restrictions. Runtime verification and independent review remain outstanding. See PR #37 and [the archived journal](history/AI%20Chat.md).

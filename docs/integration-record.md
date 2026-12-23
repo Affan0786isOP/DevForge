@@ -24,3 +24,9 @@ The project has no blanket redistribution license. Keep upstream notices with th
 - [Original synthesized cues](../.agent/skills/media-use/audio/assets/sfx/CREDITS.md) have no separate license grant.
 - [Brag](../.agent/skills/DemoForge/BRAG-LICENSE), [music attribution](../.agent/skills/DemoForge/assets/music/README.md#license) and [HyperFrames](../.agent/skills/DemoForge/references/hyperframes/LICENSE) have distinct notices. Retain the OFL files alongside the fonts.
 - [VibeCurb](../.agent/skills/brandkit-gen/LICENSE-upstream.txt) and [Emil Kowalski](../.agent/skills/ask-sonner/LICENSE-upstream.txt) MIT notices also accompany their other standalone adaptations.
+
+## Upstream documentation boundaries
+
+- FFmpeg is pinned in DemoForge/references/ffmpeg/UPSTREAM.md. The upstream references to `../docs/contract.md` refer to [the upstream contract](https://github.com/kajisho5/ffmpeg-skill/blob/6e452fe4f3f1d15787a02c061e4a7736bf1fa2b6/docs/contract.md), outside this package.
+- The two images and `tests/edits.md` linked from the historical Blader upstream documents are not packaged. Use VoiceForge/blader-rewrite's local guide and provenance record instead.
+- The migration plans, grouped roadmap and baseline search audit are historical. Use the [contributor guide](../CONTRIBUTING.md) for present-day maintenance.
