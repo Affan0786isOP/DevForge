@@ -9,10 +9,7 @@ description: Use when designing, implementing, debugging or optimizing native Th
 
 CreativeForge may inform open scene concepts, visual treatment or art direction. 3JSForge retains native Three.js, renderer, asset, interaction and measured performance ownership; do not activate it for engineering-only tasks.
 
-## DevForge Orchestration (Mandatory)
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge; continue with this specialist.
-- Use `AgentForge` only when AutoForge has selected actual subagent dispatch and the host supports it.
+**Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.
 
 Own native Three.js only: the installed `three` package and official addons, in JS/TS. WebGL and WebGPU/TSL are renderer paths, not separate engines. Do not add React Three Fiber, Drei, gltfjsx, Unity, Unreal, Blender, Godot, Spline, CAD or standalone DCC/game-engine workflows. An existing React or other UI host may mount native Three.js without adopting a scene abstraction. Optional glTF preparation tools require authorization.
 

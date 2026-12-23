@@ -36,7 +36,8 @@ class UniversalRoutingContractTests(unittest.TestCase):
                 continue
             with self.subTest(skill=path.relative_to(SKILLS_ROOT)):
                 content = path.read_text(encoding="utf-8")
-                self.assertIn("## DevForge Orchestration (Mandatory)", content)
+                self.assertNotIn("## DevForge Orchestration (Mandatory)", content)
+                self.assertEqual(content.count("route through `AutoForge` once"), 1)
                 self.assertTrue(
                     "invoke the `AutoForge` skill first" in content
                     or "route through `AutoForge` once" in content,
@@ -47,7 +48,15 @@ class UniversalRoutingContractTests(unittest.TestCase):
                     or "continue without re-entering AutoForge" in content,
                     "An active AutoForge workflow must not recurse.",
                 )
-                self.assertIn("AgentForge", content)
+                owner = SKILLS_ROOT / path.relative_to(SKILLS_ROOT).parts[0] / "SKILL.md"
+                # Direct specialists inherit approval and delegation rules via AutoForge.
+                self.assertIn("AgentForge", owner.read_text(encoding="utf-8"))
+                self.assertIn("AgentForge", self.autoforge)
+                if path == owner:
+                    self.assertIn("only for authorized, supported delegation", content)
+                    self.assertIn("approval and verification", content)
+                else:
+                    self.assertIn("If called directly, route through `AutoForge` once.", content)
 
     def test_autoforge_is_the_non_recursive_universal_entrypoint(self):
         self.assertIn("## Universal entry contract", self.autoforge)

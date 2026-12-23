@@ -69,17 +69,8 @@ Read `../references/eeat-framework.md` for full criteria and `../references/eeat
 
 ## Content Metrics
 
-### Word Count Analysis
-Compare against page type minimums:
-| Page Type | Minimum |
-|-----------|---------|
-| Homepage | 500 |
-| Service page | 800 |
-| Blog post | 1,500 |
-| Product page | 300+ (400+ for complex products) |
-| Location page | 500-600 |
-
-> **Important:** These are **topical coverage floors**, not targets. Google has confirmed word count is NOT a direct ranking factor. The goal is comprehensive topical coverage; a 500-word page that thoroughly answers the query will outrank a 2,000-word page that doesn't. Use these as guidelines for adequate coverage depth, not rigid requirements.
+### Coverage and depth
+Judge whether the page meets the reader's intent and covers the facts, tasks, and decisions they need. Use word count only to describe the retrieved content.
 
 ### Readability
 - Flesch Reading Ease: target 60-70 for general audience
@@ -251,7 +242,4 @@ conversion goals. The content review above supplies the actionable process.
   content asks for it.
 
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

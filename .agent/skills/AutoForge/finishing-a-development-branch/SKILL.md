@@ -78,8 +78,4 @@ Before removing the worktree, inspect tracked, untracked and ignored files there
 
 Remove only the specific owned worktree and branch that the user authorized for cleanup. Preserve host-managed, detached-HEAD, externally managed, and user-created workspaces. If removal is refused because files remain, report those files and ask what to do. Never use `--force` automatically.
 
-## DevForge Orchestration (Mandatory)
-
-- When invoked directly, route through `AutoForge` once for shared lifecycle and authorization policy.
-- When invoked inside an active AutoForge workflow, continue without re-entering AutoForge.
-- Use `AgentForge` only after actual subagent dispatch has been selected.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

@@ -43,7 +43,7 @@ def matches(q):
         if re.search(r"\b(?:" + pattern + r")\b", q):
             scores[name] = 10
     for names, boost in [
-        ("3jsforge-postprocessing", 12),
+        ("3jsforge-postprocessing shir-validation", 12),
         ("mobile-native color-expert dark-mode-engineering", 3),
         ("3jsforge-shaders seo-technical seo-schema seo-sitemap", 7),
         (
@@ -352,15 +352,37 @@ def route(query, state=None):
     return r
 
 
+def exclude_workflows(response, constraint):
+    """Preserve explicit exclusions, including those in a separate plan clause."""
+    denied = {C["aliases"][name] for name in re.findall(r"[\w-]+", constraint)
+              if name in C["aliases"]}
+    if not denied:
+        return response
+    if response["status"] in ("match", "explicit_only"):
+        required = {item.split(":")[0] for item in response.get("required", [])}
+        if denied & (required | {response.get("owner"), response.get("specialist")}):
+            return result("blocked", reason="Requested workflow conflicts with an exclusion.",
+                          constraint=constraint, next="Clarify the conflicting instructions.")
+    if response["status"] == "candidates":
+        allowed = [hit for hit in response.get("candidates", [])
+                   if hit["id"] not in denied and C["skills"][hit["id"]]["owner"] not in denied]
+        if not allowed:
+            return result("ambiguous", constraint=constraint)
+        response["candidates"] = allowed
+    return response
+
+
 def advisory(query, state=None, limit=3):
     """Only exact requests can select a workflow. Preserve exclusions for review."""
     state = state or {}
     q = clean(query)
-    leading = re.match(r"^(without\b[^,]+),\s*(.+)$", q)
+    leading = re.match(
+        r"^((?:without|do not|don't|never|avoid|exclude|no)\b[^,]+),\s*(?:but\s+)?"
+        r"((?:use|run|fix|design|audit|review|build|implement|write|create|test|check|draft|explain|summarize)\b.+)$", q)
     if leading:
         answer = advisory(leading[2], state, limit)
         answer["constraint"] = " ".join(filter(None, [leading[1], answer.get("constraint")]))
-        return answer
+        return exclude_workflows(answer, answer["constraint"])
     parts = re.split(r"\b(do not|don't|never|without|avoid|exclude|no)\b", q, maxsplit=1)
     positive = parts[0]
     constraint = "".join(parts[1:]).strip()
@@ -374,27 +396,42 @@ def advisory(query, state=None, limit=3):
                    next="Check the AutoForge matrix and exclusions before selecting a workflow.")
     if constraint:
         r["constraint"] = constraint
+        return exclude_workflows(r, constraint)
     return r
 
 
 def plan(query, state=None, *, suggest=False):
     shared = dict(state or {})
     units = []
+    constraints = []
     # A coordinated verb can still be governed by a preceding prohibition.
     clauses = re.split(r"\s*(?:[,;]\s*(?:and\s+)?then\s+|;|\band then\b)\s*", clean(query))
     work = []
     for clause in clauses:
         if suggest and re.search(r"\b(?:do not|don't|never|without|avoid|exclude|no)\b", clause):
-            work.append(clause)
+            if re.match(r"^no\s+", clause):
+                work.extend(re.split(r"\band\s+(?=(?:review|fix|build|create|write|audit)\b)", clause))
+            else:
+                work.append(clause)
         else:
             work.extend(re.split(
                 r"\s*\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b)",
                 clause,
             ))
+    requests = []
     for unit in work:
         if not unit:
             continue
+        if suggest and re.match(r"^(?:do not|don't|never|without|avoid|exclude|no)\b", unit):
+            clause = advisory(unit, shared)
+            if clause["status"] == "constraint":
+                constraints.append(clause["constraint"])
+                continue
+        requests.append(unit)
+    for unit in requests:
         selected = advisory(unit, shared) if suggest else route(unit, shared)
+        if constraints:
+            selected = exclude_workflows(selected, " ".join(constraints))
         if selected["status"] == "match":
             shared["intake"] = True
             if selected.get("orientation") == "required":
@@ -404,9 +441,10 @@ def plan(query, state=None, *, suggest=False):
         units.append(selected)
     return result(
         "match"
-        if units and all(u["status"] == "match" for u in units)
-        else "ambiguous",
+        if units and not constraints and all(u["status"] == "match" for u in units)
+        else "constraint" if constraints and not units else "ambiguous",
         units=units,
+        constraints=constraints,
         next="Review prerequisites in order. No work started.",
     )
 
@@ -424,6 +462,11 @@ def retrieve(name, section, budget, state):
     index, _ = source(target)
     if section and section not in index["sections"]:
         return result("unavailable", available=list(index["sections"]))
+    if target == "reverse-engineer-anything" and section:
+        # Retain the parent gate and specialist safety context for focused reads.
+        required = [key for key in r["required"] if key != target + ":required"]
+        r["required"] = required + [target + ":" + name for name in
+                                     ("entry", "authorized-defensive-use", "connect-only-when-needed")]
     cache = {}
     previous = state.get("seen", [])
     if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):

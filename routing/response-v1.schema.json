@@ -67,6 +67,7 @@
       "type": "string"
     },
     "constraint": {"type": "string"},
+    "constraints": {"type": "array", "items": {"type": "string"}},
     "candidates": {
       "type": "array",
       "items": {

@@ -17,4 +17,4 @@ Run the DemoForge tests when updating this integration. The Python suite include
 python -m unittest discover -s <skill-dir>/scripts -p 'test_*.py' -v
 ```
 
-Run `run_hyperframes_render_tests.py --suite --output-dir <isolated-run-dir>` for the rendered fixture. These maintainer checks cover implementation behavior. For a user deliverable, run the production checks in [Step 4](../step-4-deliver.md).
+Run `run_hyperframes_render_tests.py --suite --duration 24 --output-dir <isolated-run-dir>` for the rendered fixture. These maintainer checks cover implementation behavior. For a user deliverable, run the production checks in [Step 4](../step-4-deliver.md).

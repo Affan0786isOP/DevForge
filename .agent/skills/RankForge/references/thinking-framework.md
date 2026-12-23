@@ -162,4 +162,4 @@ for the user when:
 
 ---
 
-Phases 3 and 4 (VALIDATE and ACT): `thinking-framework-validate-act.md`.
+Continue with [phases 3 and 4, VALIDATE and ACT](thinking-framework-validate-act.md).

@@ -1,6 +1,6 @@
 ---
 name: screenshot-driven-ui
-description: Use when modifying, redesigning, or polishing UI components, heroes, carousels, modals, responsive layouts, or theme surfaces — requires an iterative code-build-screenshot-inspect loop with real browser rendering before claiming completion
+description: Verify a UI change in a real browser with a screenshot and inspection loop. Use for viewport checks, visual regressions, and feedback on rendered states. UIForge owns design and implementation.
 ---
 
 # Screenshot-Driven UI (Visual Feedback Loop)
@@ -9,14 +9,14 @@ description: Use when modifying, redesigning, or polishing UI components, heroes
 
 **Core principle:** Visual reality over code assumptions.
 
-CSS classes and JSX structure do not prove how pixels actually render. When modifying interfaces, you must establish an autonomous feedback loop: write code, build, capture real browser screenshots across target viewports, inspect the rendered images directly with the available image viewer, critique the visual result, and iterate until the task is completely accomplished.
+CSS classes and JSX structure do not prove how pixels actually render. When modifying interfaces, you must establish an autonomous feedback loop: edit, refresh the preview, capture real browser screenshots across target viewports, inspect the rendered images directly with the available image viewer, critique the visual result, and iterate until the task is completely accomplished.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │                   SCREENSHOT-DRIVEN VISUAL FEEDBACK LOOP                │
 │                                                                        │
-│   1. CODE    ──→  2. BUILD   ──→  3. CAPTURE   ──→  4. INSPECT         │
-│   (Surgical       (npm run        (Playwright       (view PNGs         │
+│   1. CODE    ──→  2. PREVIEW ──→  3. CAPTURE   ──→  4. INSPECT         │
+│   (Surgical       (refresh or     (Playwright       (view PNGs         │
 │    JSX/CSS)        build)          multi-device)     PNG in context)   │
 │                                                            │           │
 │   5. CRITIQUE                                              ▼           │
@@ -51,8 +51,8 @@ CSS classes and JSX structure do not prove how pixels actually render. When modi
 ### 1. Code
 Apply surgical changes to the component JSX, CSS, or Tailwind tokens. Keep modifications focused strictly on the user's brief.
 
-### 2. Build & Serve
-Compile the real production or dev artifacts:
+### 2. Refresh the preview
+Use the existing local development server and hot reload when available. Run the project's documented build for production checks or when the preview cannot reflect the change. For example, in an npm project with a build script, run
 ```bash
 npm run build
 ```
@@ -102,7 +102,7 @@ Never claim a UI change is done without having inspected the rendered image.
 Audit the image against the visual checklist below. If any defect or contrast issue is observed:
 1. Identify the root cause in code (e.g., washed-out cyan mark on white card &rarr; add dark backdrop aperture).
 2. Adjust the code.
-3. Re-run `npm run build`.
+3. Refresh the preview. Rebuild only if required by Step 2.
 4. Re-run capture script.
 5. Re-inspect new screenshot.
 6. **Repeat until all criteria are satisfied.**
@@ -153,7 +153,4 @@ When inspecting screenshots, check the following details.
 | Server unreachable in Windows sandbox | Cross-process local network isolation | Probe in same command or run verify script with bypass sandbox |
 
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+**Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.

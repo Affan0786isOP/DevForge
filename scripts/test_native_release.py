@@ -37,12 +37,13 @@ runpy.run_path(sys.argv[0],run_name='__main__')
     def test_advisory_contract(self):
         schema = d.read(d.ROOT / "routing/response-v1.schema.json")
         d.C = d.read(d.INDEX / "catalog.json")
-        units = d.plan("Design a dashboard; do not redesign and implement $rustforge", suggest=True)["units"]
-        self.assertEqual([u["status"] for u in units], ["candidates", "constraint"])
+        plan = d.plan("Design a dashboard; do not redesign and implement $rustforge", suggest=True)
+        units = plan["units"]
+        self.assertEqual([u["status"] for u in units], ["candidates"])
         for unit in units:
             self.assertIn(unit["status"], schema["properties"]["status"]["enum"])
             self.assertNotIn("owner", unit)
-        self.assertIn("implement", units[1]["constraint"])
+        self.assertIn("implement", plan["constraints"][0])
         post = d.advisory("Set up Three.js post-processing with TSL and EffectComposer")
         self.assertEqual(post["candidates"][0]["id"], "3jsforge-postprocessing")
         positive = d.advisory("Without changing the schema, use $rustforge")

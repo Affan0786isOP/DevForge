@@ -5,10 +5,7 @@ description: Use when validating, preparing or compressing glTF assets specifica
 
 # 3JSForge Asset Pipeline
 
-## DevForge Orchestration (Mandatory)
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge; continue with this specialist.
-- Use `AgentForge` only when AutoForge has selected actual subagent dispatch and the host supports it.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.
 
 Inspect representative glTF input, record size/quality/loader compatibility, choose reversible optimization settings, and validate resulting assets in the actual Three.js scene. Preserve required animation, materials, UVs, names and geometry. Obtain approval before installing optional gltf-transform tooling.
 

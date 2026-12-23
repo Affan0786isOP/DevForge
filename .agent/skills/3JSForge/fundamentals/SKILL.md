@@ -5,10 +5,7 @@ description: Use when creating, configuring or debugging native Three.js scenes,
 
 # 3JSForge Fundamentals
 
-## DevForge Orchestration (Mandatory)
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge; continue with this specialist.
-- Use `AgentForge` only when AutoForge has selected actual subagent dispatch and the host supports it.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.
 
 Identify the installed Three.js version, renderer, target browsers, canvas owner and required fallback before selecting APIs. Keep renderer creation, sizing, timing and disposal explicit. Validate a minimal scene, repeated mounting, resizing and failure recovery.
 

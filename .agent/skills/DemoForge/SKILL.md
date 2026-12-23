@@ -144,9 +144,6 @@ Full tone definitions: [references/tones.md](references/tones.md). Read only whe
 
 CreativeForge may supply an original narrative or visual concept during open creative exploration. DemoForge owns intake, storyboarding, audio, HyperFrames production and delivery gates; no competing renderer or automatic creative approval.
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+**Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.
 
 For reusable frontend presentation and animation assets, reuse the owning workflow's [ComponentForge selection](../AutoForge/references/componentforge.md). Skip unrelated lookups.

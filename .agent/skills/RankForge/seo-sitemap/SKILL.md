@@ -84,9 +84,7 @@ Google documents three subtypes with their own rules, validate per-subtype:
 1. Ask for business type (or auto-detect from existing site)
 2. Load industry template from `../seo-plan/assets/` directory
 3. Interactive structure planning with user
-4. Apply quality gates:
-   - ⚠️ WARNING at 30+ location pages (require 60%+ unique content)
-   - 🛑 HARD STOP at 50+ location pages (require justification)
+4. Review whether pages offer distinct, useful content at their intended scale. Use the [quality gates](../references/quality-gates.md).
 5. Generate valid XML output
 6. Split at whichever comes first: 50,000 URLs or 50MB uncompressed, with sitemap index
 7. Generate STRUCTURE.md documentation
@@ -94,7 +92,7 @@ Google documents three subtypes with their own rules, validate per-subtype:
 ### Safe Programmatic Pages (OK at scale)
 ✅ Integration pages (with real setup docs)
 ✅ Template/tool pages (with downloadable content)
-✅ Glossary pages (200+ word definitions)
+✅ Glossary pages (clear, useful definitions)
 ✅ Product pages (unique specs, reviews)
 ✅ User profile pages (user-generated content)
 
@@ -161,7 +159,4 @@ Google documents three subtypes with their own rules, validate per-subtype:
   content asks for it.
 
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

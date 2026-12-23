@@ -20,7 +20,7 @@ Read the composite's [canonical rules](../references/canonical-rules.md) and sta
    python scripts/ai_pattern_lint.py --json candidate.md
    ```
 
-4. Open [patterns.md](references/patterns.md) at the flagged pattern ID if a linter hit needs interpretation. Open [vocabulary.md](references/vocabulary.md) or [voice.md](references/voice.md) only for a specific question. Treat protected or intentional spans and weak signals in context.
+4. Open [patterns.md](references/patterns.md) at the flagged pattern ID if a linter hit needs interpretation. Open [vocabulary.md](references/vocabulary.md) or [voice.md](references/voice.md) only for a specific question. When a source exists, compare its linter results with the candidate. Flag only new or worsened hits that matter in context. Preserve protected and intentional wording.
 5. If Sloptrim diagnostics could affect an edit, follow the [Sloptrim specialist](../sloptrim-validation/SKILL.md) and compare both scans when a source is available.
 6. Return **PASS**, **TARGETED_REVISION**, or **UNRESOLVED**. For a review-only request, return the findings to the user. If a rewrite is in progress, relay a targeted brief to Blader once.
 
@@ -35,7 +35,4 @@ For each material finding, record: severity, exact span, source pattern ID/name,
 Only one correction-and-revalidation loop is permitted. Report raw scores only when requested. A score never establishes authorship.
 
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

@@ -319,9 +319,6 @@ If the session used `--project-dir`, mockup files persist in `.superpowers/brain
 - Frame template (CSS reference): `scripts/frame-template.html`
 - Helper script (client-side): `scripts/helper.js`
 
-## DevForge Orchestration (Mandatory)
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.
 
-- When invoked directly, route through `AutoForge` once for shared lifecycle, capability selection, and authorization.
-- When invoked inside an active AutoForge workflow, continue without re-entering AutoForge.
 - Use this companion only when the visual question is clearer to inspect than describe. Prefer an equivalent native interactive visual capability when available.
-- Use `AgentForge` only after actual subagent dispatch has been selected.

@@ -5,10 +5,7 @@ description: Use when profiling or optimizing native Three.js frame time, GPU re
 
 # 3JSForge Performance
 
-## DevForge Orchestration (Mandatory)
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge; continue with this specialist.
-- Use `AgentForge` only when AutoForge has selected actual subagent dispatch and the host supports it.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.
 
 Profile representative target devices before optimizing. Separate CPU/GPU cost, frame-time variance, draw calls, fill rate, memory, shader compilation and loading. Use adaptive DPR, demand rendering, culling or instancing only when measured and appropriate. Compare before/after quality and resource plateau; no universal FPS or triangle threshold.
 

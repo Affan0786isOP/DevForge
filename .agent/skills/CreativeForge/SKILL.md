@@ -30,9 +30,6 @@ A selective creative-direction companion adapted from AntiAlgorithm, not a secon
 - AnimForge, DemoForge, 3JSForge, RankForge and image/brand specialists retain their own production and verification standards.
 - Core operation is dependency-free and stateless. No automatic installs, network access, history access or SVG execution. Optional scripts require appropriate authorization and availability; otherwise continue without them and disclose missing verification.
 
-## DevForge Orchestration (Mandatory)
-- When invoked directly, route through `AutoForge` once for intake and authorization.
-- If invoked inside an active AutoForge workflow, continue without re-entering AutoForge.
-- Use `AgentForge` only after actual subagent dispatch has been selected.
+**Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.
 
 For reusable frontend creative effects and layouts, reuse the owning workflow's [ComponentForge selection](../AutoForge/references/componentforge.md). Skip unrelated lookups.

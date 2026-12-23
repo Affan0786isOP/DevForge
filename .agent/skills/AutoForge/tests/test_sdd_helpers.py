@@ -10,6 +10,7 @@ import unittest
 SCRIPTS = (
     Path(__file__).resolve().parents[2] / "AgentForge/subagent-driven-development/scripts"
 )
+GRAVITAS_SCRIPTS = SCRIPTS.parents[2] / "gravitas/scripts"
 GIT = shutil.which("git")
 GIT_BASH = Path(GIT).parent.parent / "bin/bash.exe" if GIT else None
 BASH = shutil.which("bash") if os.name != "nt" else None
@@ -45,6 +46,42 @@ class SddHelperTests(unittest.TestCase):
             [BASH, str(SCRIPTS / name), "-C", self.repo.as_posix(), *args],
             capture_output=True, text=True, encoding="utf-8", timeout=12,
         )
+
+    def gravitas(self, name, *args):
+        return subprocess.run(
+            [BASH, str(GRAVITAS_SCRIPTS / name), *args], cwd=self.repo,
+            capture_output=True, text=True, encoding="utf-8", timeout=60,
+        )
+
+    def test_gravitas_records_only_passing_tasks_in_the_shared_sdd_workspace(self):
+        start = self.gravitas("task-start", self.plan.name, "1")
+        self.assertEqual(start.returncode, 0, start.stderr)
+        base = self.git("rev-parse", "HEAD")
+        self.assertIn(f"base: {base}", start.stdout)
+        workspace = self.helper("sdd-workspace", self.plan.name)
+        self.assertEqual(workspace.returncode, 0, workspace.stderr)
+        workspace_path = self.repo / ".superpowers" / "sdd" / workspace.stdout.strip().split("/")[-1]
+        self.assertTrue(any(workspace_path.glob("task-1-brief.md")), start.stdout)
+
+        self.git("commit", "--allow-empty", "-m", "task 1")
+        head = self.git("rev-parse", "HEAD")
+        ledger = workspace_path / "progress.md"
+        args = (self.plan.name, "1", base, "--", "bash", "-c")
+        fail = self.gravitas("task-done", *args, "exit 7")
+        self.assertEqual(fail.returncode, 7, fail.stderr)
+        self.assertFalse(ledger.exists())
+
+        done = self.gravitas("task-done", *args, "echo verified")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(
+            ledger.read_text(encoding="utf-8").splitlines(),
+            [
+                f"# SDD ledger — plan: {self.plan.name}",
+                f"Task 1: complete (commits {base[:7]}..{head[:7]}, tests: "
+                "bash -c 'echo verified' → exit 0 — verified (log: task-1-tests.log))",
+            ],
+        )
+        self.assertEqual((workspace_path / "task-1-tests.log").read_text().strip(), "verified")
 
     def test_missing_task_preserves_preexisting_brief(self):
         brief = self.repo / "brief.md"

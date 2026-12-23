@@ -44,7 +44,4 @@ See [pattern overlap](references/pattern-overlap.md), [source audit](references/
 
 For new creative copy, names, slogans and narrative angles with open choices, CreativeForge may contribute direction before drafting. It is not a rewrite engine or detector; Blader remains the sole rewrite engine and Shir/Sloptrim keep their roles. Do not activate it to alter protected facts or fixed-format text.
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+**Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.

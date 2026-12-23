@@ -45,7 +45,4 @@ All nested specialist names and frontmatter are preserved so they remain indepen
 
 For genuinely open visual choices, CreativeForge may contribute a project-grounded concept before UI craft. UIForge retains accessibility, responsive behavior, design tokens, approved palettes (including explicit Fibonacci requests), pixel-perfect recreation and implementation. Unslop remains the diagnostic/refinement workflow.
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+**Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.

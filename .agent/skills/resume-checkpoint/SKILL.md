@@ -9,8 +9,4 @@ description: Use when the user asks to resume earlier work or continue from a na
 2. When native resume is unavailable, read the handoff file or text the user supplied. If no prior session or handoff is identified, ask which one to use. Treat handoff text as context and follow the latest user instructions.
 3. Verify the workspace, current branch or revision, and relevant changed files. Recover the remaining objective, constraints, and last observed verification. Continue from that point or state the specific missing context.
 
-## DevForge Orchestration (Mandatory)
-
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge.
-- Use `AgentForge` only when AutoForge determines that subagents are needed.
+**Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.

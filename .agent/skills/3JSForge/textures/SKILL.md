@@ -5,10 +5,7 @@ description: Use when loading, sampling, configuring or optimizing Three.js text
 
 # 3JSForge Textures
 
-## DevForge Orchestration (Mandatory)
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge; continue with this specialist.
-- Use `AgentForge` only when AutoForge has selected actual subagent dispatch and the host supports it.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.
 
 Distinguish color from data maps. Choose sampling, compression, mipmaps and anisotropy for target quality and memory. Verify texture channels, UVs, render-target ownership and disposal.
 

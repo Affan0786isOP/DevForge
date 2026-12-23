@@ -22,7 +22,7 @@ Find vulnerabilities that violate a real trust boundary, audit architecture and 
 
 ## Operating Modes
 
-- **Guidance & Web App Posture Mode (default).** Inspect the minimum relevant source and load references by question. For architecture or stack choices, use [stage detection](references/stage-detection.md) or [stack and lanes](references/stack-and-lanes.md). For release readiness, use [stage gates](references/gates.md). For hardening and triage, use the question index in [web defense and hardening](references/web-defense-and-hardening.md). Consult [false positives](references/false-positives.md) for the specific signal under review. Give the owner source-backed findings and an ordered remediation plan.
+- **Guidance & Web App Posture Mode (default).** Inspect the minimum relevant source and load references by question. For architecture or stack choices, use [stage detection](references/stage-detection.md) or [stack and lanes](references/stack-and-lanes.md). For release readiness, use [stage gates](references/gates.md). For hardening and triage, start at [Handling the common asks](references/web-defense-and-hardening.md#handling-the-common-asks). Open only the section that answers the question in each reference, including the applicable stage gate or [false-positive check](references/false-positives.md#the-governing-rule). Expand to related sections when the source shows they affect the finding. Give the owner source-backed findings and an ordered remediation plan.
 - **Full Audit Mode.** Use [the six-phase workflow](FULL-AUDIT.md) for an explicitly requested comprehensive defensive source audit or formal report. Confirm the scope and execution limits in its setup before any audit work. If the requested mode is unclear, ask whether the user wants focused guidance or a full audit.
 
 ## Platform terminology
@@ -66,7 +66,4 @@ Use dummy principals, fixtures, and secrets. Do not run live probes, contact ext
 
 ---
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

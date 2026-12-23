@@ -17,8 +17,4 @@ Prioritize by the work a simplification saves and the behavior it could disturb.
 
 Start with the overall assessment. List specific findings by importance, with a source location, maintenance consequence, proposed simplification, and the behavior or checks that must survive it. If the reviewed complexity has a demonstrated purpose, explain that purpose. Report the comparison scope and remaining uncertainties. Apply changes only when the user authorizes implementation.
 
-## DevForge Orchestration (Mandatory)
-
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge.
-- Use `AgentForge` only when AutoForge determines that subagents are needed.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

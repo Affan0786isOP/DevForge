@@ -55,7 +55,7 @@ Read these in priority order:
 
 5. **Relevant routes/components** — open only files needed to understand the chosen user flow and 2–3 strongest product moments. Search filenames/symbols first; do not recursively read every route.
 
-6. **The user flow / happy path** — scan beyond marketing pages. The brag's strongest material is usually the product *in use*, not the product's marketing of itself. Look at:
+6. **The user flow / happy path** — scan beyond marketing pages. The strongest footage usually shows the product *in use*. Look at:
    - **Routes** (`app/`, `pages/`, route files) — the screens beyond the landing page.
    - **Key feature components** — the upload form, the editor, the result view, the dashboard.
    - **State machines, stores, or step components** — how a session progresses.

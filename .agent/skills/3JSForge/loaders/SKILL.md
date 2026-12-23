@@ -5,10 +5,7 @@ description: Use when loading or managing Three.js assets, glTF/GLB, textures, c
 
 # 3JSForge Loaders
 
-## DevForge Orchestration (Mandatory)
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge; continue with this specialist.
-- Use `AgentForge` only when AutoForge has selected actual subagent dispatch and the host supports it.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.
 
 Check asset format and version-compatible loaders. Configure only required decoders and paths, handle progress/errors and stale async loads, and explicitly track ownership of cloned/shared assets. Test with representative compressed and uncompressed inputs.
 

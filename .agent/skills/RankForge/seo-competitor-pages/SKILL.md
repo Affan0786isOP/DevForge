@@ -199,7 +199,7 @@ competitive intent keywords with accurate, structured content.
 ### Comparison Page Template
 - `COMPARISON-PAGE.md`: Ready-to-implement page structure with sections
 - Feature matrix table
-- Content outline with word count targets (minimum 1,500 words)
+- Content outline covering the comparison criteria and evidence readers need to make a decision
 
 ### Schema Markup
 - `comparison-schema.json`: Product/SoftwareApplication/ItemList JSON-LD
@@ -232,7 +232,4 @@ competitive intent keywords with accurate, structured content.
   content asks for it.
 
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

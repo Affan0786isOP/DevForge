@@ -104,7 +104,7 @@ Allow: /
   duplicate cluster for **up to two weeks** while re-evaluating them. Do not
   interpret an unchanged canonical immediately after a fix as proof that the
   fix failed.
-- Thin content: pages below minimum word counts per type
+- Thin content: pages that fail to answer their intended query or provide distinct value for their page type
 - Pagination: crawlable `<a href>` links to each page (Google no longer uses rel=next/prev; it announced this in 2019); give each page a self-referencing canonical; load-more and infinite scroll need paginated URLs behind them
 - Hreflang: correct for multi-language/multi-region sites
 - Index bloat: unnecessary pages consuming crawl budget
@@ -283,7 +283,4 @@ such as 403 or 503 as access evidence, and leave underlying content checks unmea
   content asks for it.
 
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

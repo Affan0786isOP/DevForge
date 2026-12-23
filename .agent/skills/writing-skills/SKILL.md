@@ -34,8 +34,4 @@ For Anthropic-specific guidance, see [Skill authoring best practices](https://pl
 5. **Preservation:** Do not remove unique behavior, safety boundaries, user authorization, provenance, or dependencies without tracing and migrating them.
 6. **Verification:** Every new or edited skill must pass relevant structural, dependency, routing, and behavioral checks before completion is claimed.
 
-## DevForge Orchestration (Mandatory)
-
-- When invoked directly, route through `AutoForge` once for shared lifecycle and authorization policy.
-- When invoked inside an active AutoForge workflow, continue without re-entering AutoForge.
-- Use `AgentForge` only after actual subagent dispatch has been selected.
+**Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.

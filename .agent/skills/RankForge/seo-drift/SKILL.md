@@ -74,7 +74,4 @@ Without permission to write files, keep both observations in the conversation an
 - Optional `cwv` uses p75 `lcp` and `inp` in milliseconds and unitless `cls`. Only compare the same measurement origin, device, aggregation scope and provider. Optional `lighthouse_score` runs from 0 to 100. Keep Lighthouse settings consistent and record them in the scope.
 - Report critical and warning findings with their evidence and an appropriate installed specialist, such as `seo-technical` for an unexpected HTTP error or canonical change. The severity describes the rule's triage order. Measured search effects require separate evidence.
 
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

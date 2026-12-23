@@ -58,8 +58,4 @@ Record which mechanism created the workspace and which branch/path it owns. A di
 - Preserve any workspace containing uncommitted or untracked work until the user decides how to handle it.
 - Keep branch integration and cleanup decisions under `finishing-a-development-branch`.
 
-## DevForge Orchestration (Mandatory)
-
-- When invoked directly, route through `AutoForge` once for shared lifecycle and authorization policy.
-- When invoked inside an active AutoForge workflow, continue without re-entering AutoForge.
-- Use `AgentForge` only after actual subagent dispatch has been selected.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

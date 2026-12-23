@@ -170,6 +170,17 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         self.assertNotIn("MUST appear in all of these", keyword)
         self.assertIn("No universal percentage", programmatic)
 
+        former_gates = {
+            "seo-content": r"Compare against page type minimums",
+            "seo-competitor-pages": r"minimum [0-9,]+ words",
+            "seo-sitemap": r"HARD STOP at [0-9]+\+ location pages",
+            "seo-technical": r"below minimum word counts",
+        }
+        for specialist, gate in former_gates.items():
+            with self.subTest(specialist=specialist):
+                instructions = (SEO / specialist / "SKILL.md").read_text(encoding="utf-8")
+                self.assertNotRegex(instructions, gate)
+
     def test_google_ai_guidance_is_not_mixed_with_optional_geo_experiments(self):
         standards = (SEO / "references" / "core-standards.md").read_text(encoding="utf-8")
         geo = (SEO / "seo-geo" / "SKILL.md").read_text(encoding="utf-8")

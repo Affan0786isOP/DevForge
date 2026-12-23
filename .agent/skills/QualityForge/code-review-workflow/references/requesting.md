@@ -5,7 +5,7 @@ description: Use when completing tasks, implementing major features, or before m
 
 # Requesting Code Review
 
-Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.
+Prepare the change for review. Share a bounded review brief with an independent reviewer when that review is authorized and available.
 
 **Core principle:** Review early, review often.
 
@@ -42,9 +42,9 @@ git diff --stat "$BASE_SHA" "$HEAD_SHA"
 
 Report **passed / required** for this exact candidate (e.g. 4/6 passed, 1 failed, 1 not verified). Link the run, job or deployment behind each exception. Keep local test results and hosted checks distinct. A read-only review must not trigger a paid retry, change billing or ignore rules, redeploy, promote, or weaken a gate merely to turn the report green.
 
-**2. Dispatch code reviewer subagent:**
+**2. Review the change.** Apply [the review checklist](code-reviewer.md) directly.
 
-If independent review is authorized, dispatch a reviewer, filling the template at [code-reviewer.md](code-reviewer.md)
+When independent review is authorized and available, dispatch a reviewer using the same brief and checklist.
 
 **Placeholders:**
 - `[DESCRIPTION]` - Brief summary of what you built
@@ -62,7 +62,6 @@ If independent review is authorized, dispatch a reviewer, filling the template a
 
 | Excuse | Reality |
 |--------|---------|
-| "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
 | "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
 
 ## Red Flags
