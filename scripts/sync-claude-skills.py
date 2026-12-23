@@ -51,6 +51,7 @@ def package(source, dest, rename=True):
             after = LINK.sub(remap, before)
             if before != after:
                 page.write_bytes(after)
+    shutil.copyfile(ROOT / "docs/third-party-notices.md", dest / "THIRD-PARTY-NOTICES.txt")
     verify(dest)
     return len(packages)
 

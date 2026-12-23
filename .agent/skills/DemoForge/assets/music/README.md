@@ -26,7 +26,7 @@ The bundled tracks are "Happy Beats / Business Moves" (Vol. 1, 9, 10, 11,
 and 12) by Sascha Ende ([ende.app](https://ende.app/en)), licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the artist's
 [standard license page](https://ende.app/en/standard-license) for the source
-terms. These tracks are not covered by the repository's MIT license.
+terms. These tracks retain their own CC BY 4.0 terms.
 
 Credit the exact selected volume in the delivered video's credits, for example:
 

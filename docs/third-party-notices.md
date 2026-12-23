@@ -70,7 +70,7 @@ SOFTWARE.
 
 ## Pixel Perfect — MIT
 
-The `.agent/skills/pixel-perfect` specialist is adapted from [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb), pinned to commit `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. The upstream skill pipeline is retained in its entrypoint and made strictly opt-in. The pinned `skills/pixel-perfect/` source tree contains only `SKILL.md`; the separately linked extraction/build/visual-diff files in the local stub were not present upstream and have been replaced by the corresponding inline upstream workflow.
+The `.agent/skills/UIForge/pixel-perfect` specialist is adapted from [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb), pinned to commit `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. The upstream skill pipeline is retained in its entrypoint and made strictly opt-in. The pinned `skills/pixel-perfect/` source tree contains only `SKILL.md`; the separately linked extraction/build/visual-diff files in the local stub were not present upstream and have been replaced by the corresponding inline upstream workflow.
 
 MIT License
 
@@ -123,20 +123,20 @@ SOFTWARE.
 
 ## Web Design Guidelines reviewer — independently authored
 
-`.agent/skills/web-design-guidelines/SKILL.md` is an independently authored reviewer informed by the workflow of [Vercel's web-design-guidelines skill](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines). No upstream skill text or code is vendored. The upstream repository README states MIT, but no root LICENSE file or copyright notice was present when checked; this notice therefore does not assert a license or copyright grant for upstream material. The live [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) are fetched at audit time and are not copied into this repository.
+`.agent/skills/UIForge/web-design-guidelines/SKILL.md` is an independently authored reviewer informed by the workflow of [Vercel's web-design-guidelines skill](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines). No upstream skill text or code is vendored. The upstream repository README states MIT, but no root LICENSE file or copyright notice was present when checked; this notice therefore does not assert a license or copyright grant for upstream material. The live [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) are fetched at audit time and are not copied into this repository.
 
 
 ## UI UX Pro Max — MIT
 
-`.agent/skills/ui-ux-pro-max/` imports the Antigravity-compatible UI UX Pro Max skill and its local datasets, search/design-system scripts, references, fixtures and tests from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), pinned to `a0d04109f4193a04ec6959549cd735d95ecaa90a`. The upstream MIT license and copyright notice are retained at `.agent/skills/ui-ux-pro-max/LICENSE`.
+`.agent/skills/UIForge/ui-ux-pro-max/` imports the Antigravity-compatible UI UX Pro Max skill and its local datasets, search/design-system scripts, references, fixtures and tests from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), pinned to `d18aea91eae076fc7259ac546a4774b6c2f25752`. The upstream MIT license and copyright notice are retained at `.agent/skills/UIForge/ui-ux-pro-max/LICENSE`.
 
 ## Impeccable — Apache 2.0
 
-`.agent/skills/impeccable/` imports the Antigravity skill, playbooks, detector launcher, scripts and supporting resources from [pbakaus/impeccable](https://github.com/pbakaus/impeccable), pinned to `2fc5e1459efbbf06d92c7306517c286bf12490cf`. The Apache License 2.0 and required copyright notices are retained at `.agent/skills/impeccable/LICENSE`. DevForge's adaptation delegates production motion implementation to AnimForge.
+`.agent/skills/UIForge/ui-craft/` imports the Antigravity skill, playbooks, detector launcher, scripts and supporting resources from [pbakaus/impeccable](https://github.com/pbakaus/impeccable), pinned to `d2467a4db581015a38ace64c73ed188ce4e1fd00`. The Apache License 2.0 and required copyright notices are retained at `.agent/skills/UIForge/ui-craft/LICENSE-impeccable.txt`. DevForge's adaptation delegates production motion implementation to AnimForge.
 
 ## Unslop — CC BY 4.0
 
-The Unslop adaptation is now independently invocable at `.agent/skills/unslop/`. It retains attribution to Damir Sokolovsky, links to the upstream repository, identifies the DevForge adaptation, and includes the upstream license at `.agent/skills/unslop/LICENSE`.
+The Unslop adaptation is part of UIForge/ui-craft. Its CC BY 4.0 attribution to Damir Sokolovsky, source, license link and adaptation notes are in `.agent/skills/UIForge/ui-craft/NOTICE.txt`.
 
 ## QualityForge — Prune Dead Code
 
@@ -592,3 +592,64 @@ Source: https://github.com/mankidev/antialgorithm, pinned to `8e00a8ef02820454e0
 ## UIForge color-expert — CC BY 4.0
 
 UI colour guidance is adapted from [Color Expert by @meodai](https://github.com/meodai/skill.color-expert/tree/5bf7c7704d56bccc6aeea38c36bcf449abe56a6c), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DevForge narrows routing to UI colour decisions, condenses guidance and adds local Python tools and tests. Third-party transcripts, scrapes, books and source-derived references are excluded; see the [adaptation source record](../.agent/skills/UIForge/color-expert/references/sources.md). No endorsement implied.
+
+## Additional local package notices
+
+### DemoForge music and Brag
+
+Happy Beats / Business Moves volumes 1, 9, 10, 11 and 12 by Sascha Ende (https://ende.app/en) are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit the exact volume, artist and license, and disclose edits on delivery.
+
+The DemoForge adaptation of https://github.com/latent-spaces/brag retains this notice.
+
+MIT License
+
+Copyright (c) 2026 Shunit Haviv Hakimi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### UIForge
+
+The typography guide adapts WondelAI web-typography 1.5.0. Reference revision 0dea03f507c913801c94516e352e6859116a02d5.
+The modern-screenshot 4.7.0 bundle is MIT licensed, Copyright (c) 2021-present wxm. The complete notice is in UIForge/ui-craft/NOTICE.txt.
+
+MIT License
+
+Copyright (c) 2025 Wondel.ai sp. z o.o.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+### QualityForge
+
+b-open-io/prompts declares MIT in metadata. A complete upstream license file and copyright line were not identified.

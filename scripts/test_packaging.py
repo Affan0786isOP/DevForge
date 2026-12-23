@@ -1,4 +1,6 @@
 import importlib.util
+import os
+import check_package
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,6 +27,8 @@ class Packaging(unittest.TestCase):
 
     def test_case_and_aliases(self):
         pkg.package(self.src, self.dest)
+        self.assertEqual((self.dest / "THIRD-PARTY-NOTICES.txt").read_bytes(),
+                         (pkg.ROOT / "docs/third-party-notices.md").read_bytes())
         self.assertIn("](../different-name/SKILL.md#part)", (self.dest / "one/SKILL.md").read_text())
 
     def test_miss_never_replaces_previous_output(self):
@@ -38,3 +42,15 @@ class Packaging(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 pkg.publish(self.dest, False, True)
         self.assertTrue(marker.exists())
+
+    @unittest.skipUnless(os.name == "posix", "requires POSIX execute bits")
+    def test_stripped_execute_bits_are_detected(self):
+        script = self.src / "One/helper.sh"
+        script.write_text("#!/bin/sh\\nexit 0\\n")
+        script.chmod(0o755)
+        pkg.package(self.src, self.dest)
+        copy = self.dest / "one/helper.sh"
+        check_package.verify_mode(script, copy)
+        copy.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, "Executable permissions"):
+            check_package.verify_mode(script, copy)
