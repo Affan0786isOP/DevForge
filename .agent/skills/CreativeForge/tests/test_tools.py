@@ -1,4 +1,5 @@
 import concurrent.futures
+from contextlib import closing
 import os
 from pathlib import Path
 import sqlite3
@@ -32,7 +33,7 @@ class Tools(unittest.TestCase):
         a,b = self.folder/"a.sqlite3",self.folder/"b.sqlite3"
         result = run("seed.py","idea","--keep","verb=private-project-value","--history",a)
         self.assertEqual(result.returncode,0,result.stderr)
-        with sqlite3.connect(a) as db:
+        with closing(sqlite3.connect(a)) as db:
             self.assertNotIn("private-project-value",db.execute("SELECT payload FROM history").fetchone()[0])
         self.assertEqual(run("moves.py","--history",a,"add","offset type").returncode,0)
         self.assertIn("offset type",run("moves.py","--history",a,"show").stdout)
@@ -45,8 +46,24 @@ class Tools(unittest.TestCase):
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
             results = list(pool.map(lambda n: run("moves.py","--history",db,"add",f"move {n}"),range(20)))
         self.assertTrue(all(r.returncode==0 for r in results),[r.stderr for r in results])
-        with sqlite3.connect(db) as c:
+        with closing(sqlite3.connect(db)) as c:
             self.assertEqual(c.execute("SELECT COUNT(*) FROM history").fetchone()[0],20)
+
+    def test_history_rejects_checkout(self):
+        project = self.folder/"checkout"
+        project.mkdir()
+        # A linked worktree uses a Git pointer file rather than a directory.
+        (project/".git").write_text("gitdir: git-worktree", encoding="utf-8")
+        data = project/"private"
+        data.mkdir()
+        db = data/"history.sqlite3"
+        for script, args in (("seed.py", ("idea",)), ("moves.py", ("show",))):
+            with self.subTest(script=script):
+                result = run(script, "--history", db, *args)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn("outside the checkout", result.stderr)
+        self.assertFalse(db.exists())
+        self.assertEqual(run("seed.py", "idea", "--no-log", "--history", db).returncode, 0)
 
     def svg(self,body,name="source.svg",box="0 0 400 200"):
         p = self.folder/name
@@ -63,6 +80,21 @@ class Tools(unittest.TestCase):
         self.assertEqual(a.read_bytes(),b.read_bytes())
         self.assertEqual(src.read_bytes(),original)
         self.assertNotEqual(run("rough.py",src,a).returncode,0)
+
+    def test_rough_accepts_export_metadata(self):
+        src = self.svg(
+            '<metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/></metadata>'
+            '<style>/* editor note */ .shape { fill: #eee; }</style>'
+            '<rect xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" inkscape:version="1.2" '
+            'class="shape" x="20" y="20" width="100" height="100" aria-label="Contact @ studio"/>'
+        )
+        dest = self.folder/"export.svg"
+        result = run("rough.py", src, dest)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        output = dest.read_text(encoding="utf-8")
+        self.assertNotIn("rdf-syntax", output)
+        self.assertNotIn("inkscape", output)
+        self.assertNotIn("editor note", output)
 
     def test_unsafe_svg(self):
         for body in ('<image href="file:///tmp/private"/>','<script/>','<style>@import "https://example.com/a";</style>','<rect style="fill:url(https://example.com/a.svg)"/>'):
