@@ -1,6 +1,6 @@
 ---
 name: bug-hunt
-description: Explicitly invoke /bug-hunt to investigate defects and root causes. Uses isolated Hunter, Skeptic and Referee stages where supported and reports limitations when independent review is unavailable.
+description: Explicitly invoke bug-hunt to investigate defects and root causes. Uses isolated Hunter, Skeptic and Referee stages where supported and reports limitations when independent review is unavailable.
 argument-hint: "[path | -b <branch> [--base <base-branch>]]"
 disable-model-invocation: true
 ---
@@ -18,11 +18,11 @@ Run only on explicit user invocation, including inside another workflow. Keep th
 ## Usage
 
 ```
-/bug-hunt              # Scan entire project
-/bug-hunt src/         # Scan specific directory
-/bug-hunt lib/auth.ts  # Scan specific file
-/bug-hunt -b feature-xyz              # Scan files changed in feature-xyz vs main
-/bug-hunt -b feature-xyz --base dev   # Scan files changed in feature-xyz vs dev
+$bug-hunt              # Scan entire project
+$bug-hunt src/         # Scan specific directory
+$bug-hunt lib/auth.ts  # Scan specific file
+$bug-hunt -b feature-xyz              # Scan files changed in feature-xyz vs main
+$bug-hunt -b feature-xyz --base dev   # Scan files changed in feature-xyz vs dev
 ```
 
 ## Target
@@ -57,7 +57,7 @@ Resolve the target as above. Default to one pass. Enter continuous mode only on 
 
 For continuous mode, repeat until the user stops, the agreed limit is reached or the target is exhausted. Keep a ledger of audited files and give each Hunter the remaining scope. Finish each cycle before starting the next.
 
-Return reports in chat by default. With permission to write local reports, save each cycle under `audit/bug-hunt/cycle-{N}/`. Continuous mode and local report permission do not authorize branch creation, commits or publication. Require separate explicit authorization before committing or pushing, and confirm the intended remote and branch before any push.
+Return reports in chat by default. With permission to write local reports, save each cycle under `audit$bug-hunt/cycle-{N}/`. Continuous mode and local report permission do not authorize branch creation, commits or publication. Require separate explicit authorization before committing or pushing, and confirm the intended remote and branch before any push.
 
 ### Step 2: Read the prompt files
 

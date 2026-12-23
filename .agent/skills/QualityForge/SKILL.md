@@ -11,8 +11,8 @@ Use this entrypoint to identify the smallest relevant quality workflow. This is 
 
 | User intent or observed problem | Specialist |
 |---|---|
-| Unexpected behavior, suspected defects or root-cause investigation | Suggest `/bug-hunt`. Require explicit user invocation before loading or running it, including nested calls. |
-| Prepare or request a review, evaluate incoming feedback, or review interface changes introduced by a PR or diff | `code-review-workflow` |
+| Unexpected behavior, suspected defects or root-cause investigation | [Systematic debugging](bug-hunt/references/systematic-debugging.md) for routine diagnosis. Offer `$bug-hunt` for the three-stage investigation, which requires explicit user invocation. |
+| Prepare or request a review, evaluate incoming feedback, or review a PR, branch, patch or interface change | `code-review-workflow` |
 | Find unreachable code or unused files/exports | `prune-dead-code` |
 | Find unused packages or dependency entries | `prune-dependencies` |
 | Remove stale, redundant, or misleading docs/comments | `prune-docs-and-comments` |
@@ -27,7 +27,7 @@ Load only the selected specialist and the supporting files it explicitly require
 For a broad engineering-quality review, first establish the change scope and the user's acceptance criteria, then select only the workflows that answer the actual question:
 
 - Review readiness: Code Review; add Over-Engineering Review when complexity is a stated concern or the change is unusually broad.
-- For defect investigations, offer `/bug-hunt` and continue any independently requested review within its own scope.
+- For defect investigations, open the systematic debugging guide directly. Offer `$bug-hunt` when the user wants deeper, staged investigation.
 - Security-sensitive change: Security Audit; add Code Review only for a separate review-readiness assessment.
 - Maintenance assessment: route each requested cleanup to its matching prune specialist; use Over-Engineering Review for unnecessary complexity.
 - Broad cleanup: select only explicitly requested prune domains; do not run all pruning skills by default.
