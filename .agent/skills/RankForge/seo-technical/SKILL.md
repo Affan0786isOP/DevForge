@@ -16,7 +16,9 @@ metadata:
 
 ## DevForge Runtime & Dependency Gate
 
-Before using any command or external prerequisite below, read `.agent/skills/RankForge/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+Check the [dependency catalog](../references/dependency-catalog.md) before using integrations, scripts, external evidence, or output paths. Verify prerequisites, use only authorized capabilities, and report unavailable evidence. Apply the [URL evidence policy](../references/operating-rules.md#url-evidence) whenever collecting remote data.
+
+**Upstream reconciliation:** Partial adaptation of the v3.0.0 source. The upstream served-versus-rendered and security-header checks await final reconciliation. Use supplied staging evidence.
 
 # Technical SEO Audit
 
@@ -24,7 +26,7 @@ Before using any command or external prerequisite below, read `.agent/skills/Ran
 
 ### 1. Crawlability
 - robots.txt: exists, valid, not blocking important resources
-- XML sitemap: inspect the sitemap using available browser/fetch tools; automated discovery is unavailable unless the upstream script is installed; require a
+- XML sitemap: inspect the sitemap using available browser/fetch tools; follow the local `seo-sitemap` discovery procedure; require a
   valid entry in `found`, and report stale or unsafe robots.txt declarations
   separately from working fallback locations
 - Noindex tags: intentional vs accidental
@@ -165,7 +167,7 @@ Allow: /
 - See seo-schema skill for full analysis
 
 ### 8. JavaScript Rendering
-- Method: `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run agentic_check.py <url> --json` reports visible words in the raw HTML (`server-rendered`); compare with `render_page.py <url> --mode always --json` when Chromium is available. Without Chromium, report the raw-HTML result and say rendered content was not compared.
+- Compare saved raw HTML with a supplied or authorized browser-rendered snapshot from the same URL. If one is unavailable, mark the comparison unmeasured.
 - Check if content visible in initial HTML vs requires JS
 - Identify client-side rendered (CSR) vs server-side rendered (SSR)
 - Flag SPA frameworks (React, Vue, Angular) that may cause indexing issues
@@ -202,7 +204,7 @@ Google updated its JavaScript SEO documentation in December 2025 with critical c
 
 ## Agent-Friendly Pages & Agentic Browsing
 
-Agent readiness has its own sub-skill: `/seo agentic <url>` (`seo-agentic`).
+Agent readiness has its own sub-skill: `/rankforge agentic <url>` (`seo-agentic`).
 It owns the Lighthouse **Agentic Browsing** category (a fraction, X of N, not
 a 0-100 score), the accessibility tree for agents, AI agent access policy,
 llms.txt, Markdown delivery, ai-catalog.json, `/.well-known` discovery files,
@@ -213,9 +215,7 @@ to `seo-agentic` for the rest:
   agents that do not run JavaScript.
 - A 5xx robots.txt, which compliant crawlers read as "disallow everything".
 
-```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run agent_ux_check.py https://example.com --json
-```
+Inspect the accessibility tree when available and label the checks manually observed.
 
 The Agent-UX 0-100 score above is a local heuristic. Keep it distinct from the
 Lighthouse fraction, and surface its findings as opportunities, not failures.
@@ -255,31 +255,15 @@ If DataForSEO MCP tools are available, use `on_page_instant_pages` for real page
 
 ## Google API Integration (Optional)
 
-If Google API credentials are configured, use `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run pagespeed_check.py <url> --json` for real PSI + CrUX field data (replaces lab-only CWV estimates), `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run crux_history.py <url> --form-factor PHONE --json` for 25-week CWV trends (use PHONE: the all-devices view can hide a mobile failure), and `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run gsc_inspect.py <url> --json` for real indexation status per URL.
+Use authorized PSI, CrUX History and Search Console evidence through `seo-google`. Separate lab, field, mobile and desktop evidence.
 
 ## Auditing a Local or Private Host
 
-`url_safety` refuses loopback and private addresses by default, so `http://localhost:3000` and a staging host on Tailscale fail with "Blocked hostname" or "Blocked IP literal". That default is deliberate: these scripts follow URLs found on the pages they crawl.
-
-To audit a pre-deployment host, the operator names it in `CLAUDE_SEO_LOCAL_TARGETS`, a comma-separated list of `host` or `host:port` entries:
-
-```bash
-CLAUDE_SEO_LOCAL_TARGETS="localhost:3000,127.0.0.1:8080,100.101.102.103" \
-  "${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run fetch_page.py http://localhost:3000/
-```
-
-What it does and does not cover:
-
-| Behaviour | Allowlisted host |
-|-----------|------------------|
-| First, top-level URL over raw HTTP | Allowed |
-| Redirect target reached from that URL | Refused |
-| Subresource fetched by a rendered page | Refused |
-| Playwright renders (`--render`, screenshots) | Refused; use the raw-HTTP path |
-| A host not named in the variable | Refused |
-| Cloud metadata endpoints, even when listed | Refused |
-
-`host:port` matches that port only; a bare `host` matches any port. With the variable unset the policy is unchanged. Never suggest setting it for a host the user does not control. See SECURITY.md.
+Use supplied raw HTML, rendered snapshots, and headers for staging or local
+sites. If an authorized host tool supports the specific private target, scope
+the review to it and avoid crossing into unrelated targets. Preserve credentials
+and note the capture limitations. Treat challenge responses and server blocks
+such as 403 or 503 as access evidence, and leave underlying content checks unmeasured.
 
 ## Error Handling
 

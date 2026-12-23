@@ -14,13 +14,15 @@ metadata:
 
 ## DevForge Runtime & Dependency Gate
 
-Before using any command or external prerequisite below, read `.agent/skills/RankForge/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+Check the [dependency catalog](../references/dependency-catalog.md) before using integrations, scripts, external evidence, or output paths. Verify prerequisites, use only authorized capabilities, and report unavailable evidence. Apply the [URL evidence policy](../references/operating-rules.md#url-evidence) whenever collecting remote data.
+
+**Upstream reconciliation:** Partial adaptation of the v3.0.0 source. The upstream crawler-gating, deprecation reference, regulated-sector and verified-facts additions await final reconciliation.
 
 # Schema Markup Analysis & Generation
 
 ## Detection
 
-1. Extract JSON-LD with `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run parse_html.py --url <url> --json`
+1. Extract JSON-LD from observed `<script type="application/ld+json">` blocks and parse each as JSON. Record raw and rendered observations separately.
    (or scan `<script type="application/ld+json">` in the page source). Flag any
    block without `@context` or `@type`: Google cannot attach it to an entity (a
    rating in such a block does not reach the Product).
@@ -29,6 +31,12 @@ Before using any command or external prerequisite below, read `.agent/skills/Ran
 4. Always recommend JSON-LD as primary format (Google's stated preference)
 
 ## Validation
+
+A `@graph` container inherits its document-level `@context` and does not
+require an entity `@type`. Validate entity types on the individual graph
+nodes. Check factual reviews and ratings against on-page evidence and
+applicable eligibility rules. Self-serving LocalBusiness and Organization
+ratings are ineligible for Google's review snippets. Never fabricate ratings.
 
 - Check required properties per schema type
 - Validate against Google's supported rich result types
@@ -43,7 +51,7 @@ Before using any command or external prerequisite below, read `.agent/skills/Ran
 
 ## Schema Type Status (checked October 2026)
 
-Read `../seo/references/schema-types.md` for the full list. Key rules:
+Read `../references/schema-types.md` for the full list. Key rules:
 
 ### ACTIVE (recommend freely):
 Organization, LocalBusiness, SoftwareApplication, WebApplication, Product (with Certification markup as of April 2025), ProductGroup, Offer, Service, Article, BlogPosting, NewsArticle, Review, AggregateRating, BreadcrumbList, WebSite, WebPage, Person, ProfilePage, ContactPage, VideoObject, ImageObject, Event, JobPosting, Course, DiscussionForumPosting

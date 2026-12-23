@@ -14,22 +14,20 @@ metadata:
 
 ## DevForge Runtime & Dependency Gate
 
-Before using any command or external prerequisite below, read `.agent/skills/RankForge/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+Check the [dependency catalog](../references/dependency-catalog.md) before using integrations, scripts, external evidence, or output paths. Verify prerequisites, use only authorized capabilities, and report unavailable evidence. Apply the [URL evidence policy](../references/operating-rules.md#url-evidence) whenever collecting remote data.
+
+**Upstream reconciliation:** Partial adaptation of the v3.0.0 source. The upstream deterministic checklist, staging access-header workflow, and dedicated hidden-directive report remain deferred.
 
 # Single Page Analysis
 
 ## What to Analyze
 
 ### On-Page SEO
-- Title tag: 50-60 characters, includes primary keyword, unique
-- Meta description: 150-160 characters, compelling, includes keyword
-- Meta description is not a restatement of the title: run
-  `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run metadata_template.py --title "<title>" --description "<desc>" --json`
-  (heuristic, deterministic string comparison). A description that opens by
-  repeating its own title and closes on a stock CTA ("Try it free now.",
-  "Start free!") is templated metadata, the shape bulk generation jobs produce
-  site-wide, and duplicated or templated metadata is a documented
-  content-quality problem regardless of how original the body copy is
+- Title tag: roughly 30 to 60 characters as an editorial display guideline. Use a distinct title and natural topic language.
+- Meta description: roughly 70 to 160 characters as an editorial display guideline. Accurately describe the specific page.
+- Compare the title and description after trimming and normalizing whitespace.
+  Flag descriptions that repeat the title and append only generic calls to
+  action. Draft page-specific metadata from verified facts.
 - H1: exactly one, matches page intent, includes keyword
 - H2-H6: logical hierarchy (no skipped levels), descriptive
 - URL: short, descriptive, hyphenated, no parameters
@@ -59,7 +57,7 @@ Before using any command or external prerequisite below, read `.agent/skills/Ran
 ### Images
 - Alt text: present and descriptive, naming the image's subject; the topic appears only where it naturally fits
 - File size: flag >200KB (warning), >500KB (critical)
-- Format: recommend WebP/AVIF over JPEG/PNG
+- Format: inspect the served bytes and response type. Recommend conversion only when the current format and size indicate a benefit. See [image checks](../seo-images/SKILL.md).
 - Dimensions: width/height set for CLS prevention
 - Lazy loading: report `lazy_method` per image (native | perfmatters | ewww | js-generic | none). Do not flag "not lazy-loaded" when JS lazy-loaders (Perfmatters, EWWW, lazysizes) are detected, they intentionally strip the native `loading="lazy"` attribute and use `data-src` placeholders
 

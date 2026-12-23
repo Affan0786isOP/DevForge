@@ -11,13 +11,13 @@ argument-hint: "[url or generate] [competitor]"
 license: MIT
 metadata:
   author: AgriciDaniel
-  version: "2.5.0"
+  version: "3.0.0"
   category: seo
 ---
 
 ## DevForge Runtime & Dependency Gate
 
-Before using any command or external prerequisite below, read `.agent/skills/RankForge/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+Check the [dependency catalog](../references/dependency-catalog.md) before using integrations, scripts, external evidence, or output paths. Verify prerequisites, use only authorized capabilities, and report unavailable evidence. Apply the [URL evidence policy](../references/operating-rules.md#url-evidence) whenever collecting remote data.
 
 # Competitor Comparison & Alternatives Pages
 

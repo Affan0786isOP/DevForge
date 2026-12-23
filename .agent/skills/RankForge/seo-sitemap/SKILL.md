@@ -9,29 +9,23 @@ argument-hint: "[url or generate]"
 license: MIT
 metadata:
   author: AgriciDaniel
-  version: "2.5.0"
+  version: "3.0.0"
   category: seo
 ---
 
 ## DevForge Runtime & Dependency Gate
 
-Before using any command or external prerequisite below, read `.agent/skills/RankForge/references/dependency-catalog.md`. That catalog is authoritative for what DevForge ships and overrides Claude-plugin runtime assumptions. Verify that each referenced file, script, agent, integration, tool, and credential is actually available. Never assume `CLAUDE_PLUGIN_ROOT` or the upstream launcher exists. Use an available native alternative or state the limitation; do not invent results.
+Check the [dependency catalog](../references/dependency-catalog.md) before using integrations, scripts, external evidence, or output paths. Verify prerequisites, use only authorized capabilities, and report unavailable evidence. Apply the [URL evidence policy](../references/operating-rules.md#url-evidence) whenever collecting remote data.
 
 # Sitemap Analysis & Generation
 
 ## Mode 1: Analyze Existing Sitemap
 
-Discover candidates before reporting a sitemap missing:
-
-```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run sitemap_discovery.py <url> --json
-```
-
-The helper reads every bounded `Sitemap:` declaration in robots.txt, validates
-cross-host targets through the shared SSRF-safe fetch layer, and still probes
-common paths when a declared sitemap is stale or invalid. Use only entries in
-`found`; preserve declared failures as findings instead of treating a robots.txt
-line alone as proof that a sitemap works.
+Discover candidates using supplied robots.txt and XML, or an authorized fetch
+tool. Inspect each `Sitemap:` declaration and try conventional paths if needed.
+Record failed declarations separately from validated results. Traverse child
+sitemaps and bounded gzip files within the agreed scope, applying the URL evidence
+policy to redirects and cross-host targets. Record any omitted or unreadable child.
 
 ### Validation Checks
 - Valid XML format
@@ -141,7 +135,7 @@ Google documents three subtypes with their own rules, validate per-subtype:
 ## Error Handling
 
 - **URL unreachable**: Report the HTTP status code and suggest checking if the site is live
-- **No sitemap found**: Run `sitemap_discovery.py` and report "not found" only
+- **No sitemap found**: Complete the declared and conventional sitemap checks and report "not found" only
   when its `found` list is empty after declared and common candidates are checked
 - **Invalid XML format**: Report specific parsing errors with line numbers
 - **Rate limiting detected**: Back off and report partial results with a note about retry timing

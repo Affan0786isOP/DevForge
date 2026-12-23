@@ -1,5 +1,9 @@
 from pathlib import Path
+import json
 import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -176,6 +180,91 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         flow = (SEO / "seo-flow" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("not bundled in DevForge", flow)
         self.assertIn("no source prompt text is bundled here", flow)
+
+
+    def test_runtime_references_resolve(self):
+        for path in SEO.rglob("*.md"):
+            if path.name == "dependency-catalog.md":
+                continue
+            with self.subTest(path=path.relative_to(SEO)):
+                contents = path.read_text(encoding="utf-8")
+                self.assertNotRegex(contents, r"scripts/claude-seo|extensions/[^\s\x60]+/install\.sh")
+                self.assertNotRegex(contents, r"(?<![\w/.-])/seo(?=[\s\x60,;.)]|$)")
+                self.assertNotRegex(contents, r"/rankforge\s+(?:local|ecommerce|setup)\b")
+                for script in re.findall(r"(?m)^python\s+(\S+\.py)(?:\s|$)", contents):
+                    self.assertTrue((ROOT / script).is_file(), script)
+                for target in re.findall(r"\]\(([^()\s]+\.(?:md|html|py))(?:#[^)\s]+)?\)", contents):
+                    if not target.startswith(("http://", "https://")):
+                        self.assertTrue((path.parent / target).is_file(), target)
+
+    def test_drift_round_trip_uses_documented_commands(self):
+        docs = (SEO / "seo-drift" / "SKILL.md").read_text(encoding="utf-8")
+        script_refs = re.findall(r"(?m)^python\s+(\S+\.py)\s+(baseline|compare|history)\b", docs)
+        self.assertEqual(["baseline", "compare", "history"], [command for _, command in script_refs])
+        self.assertEqual(1, len({script for script, _ in script_refs}))
+        script = ROOT / script_refs[0][0]
+
+        with TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            before = {
+                "url": "https://example.com/",
+                "scope": "served mobile",
+                "observed_at": "2026-12-22T10:00:00Z",
+                "source": "saved capture",
+                "fields": {
+                    "status_code": 200,
+                    "title": "Example Store",
+                    "canonical": "https://example.com/",
+                    "schema": [{"name": "Example Store", "@type": "Organization"}],
+                    "cwv": {"lcp": 1500, "cls": 0},
+                },
+            }
+            after = {
+                **before,
+                "observed_at": "2026-12-23T10:00:00Z",
+                "fields": {
+                    "status_code": 200,
+                    "title": "Example Shop",
+                    "schema": [{"@type": "Organization", "name": "Example Store"}],
+                    "cwv": {"lcp": 2000, "cls": 0.1},
+                },
+            }
+            for name, record in (("before.json", before), ("after.json", after)):
+                (workspace / name).write_text(json.dumps(record), encoding="utf-8")
+
+            def run_command(*args):
+                return subprocess.run(
+                    [sys.executable, str(script), *args, "--archive", "records"],
+                    cwd=workspace,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+
+            baseline = run_command("baseline", "before.json")
+            self.assertEqual(0, baseline.returncode, baseline.stderr)
+            snapshot = json.loads(baseline.stdout)["path"]
+            duplicate = run_command("baseline", "after.json")
+            self.assertEqual(0, duplicate.returncode, duplicate.stderr)
+            self.assertNotEqual(0, run_command("baseline", "before.json").returncode)
+
+            result = run_command("compare", "after.json", "--baseline", snapshot)
+            self.assertEqual(0, result.returncode, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual({(9, "title"), (11, "cwv.lcp")}, {
+                (item["rule"], item["field"]) for item in report["findings"]
+            })
+            self.assertIn({"rule": 3, "field": "canonical"}, report["skipped"])
+            self.assertIn({"rule": 11, "field": "cwv.cls"}, report["skipped"])
+            self.assertEqual([{"field": "cwv.cls", "absolute_change": 0.1}], report["observations"])
+
+            listed = run_command("history", before["url"], "--scope", before["scope"])
+            self.assertEqual(0, listed.returncode, listed.stderr)
+            self.assertCountEqual(["comparison", "snapshot", "snapshot"], [
+                item["type"] for item in json.loads(listed.stdout)
+            ])
+            empty_scope = run_command("history", before["url"], "--scope", "rendered desktop")
+            self.assertEqual([], json.loads(empty_scope.stdout))
 
 
 if __name__ == "__main__":

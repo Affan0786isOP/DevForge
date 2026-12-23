@@ -10,7 +10,7 @@ argument-hint: "[url]"
 license: MIT
 metadata:
   author: AgriciDaniel
-  version: "2.5.0"
+  version: "3.0.0"
   category: seo
 ---
 ## DevForge Runtime & Dependency Gate
@@ -40,7 +40,7 @@ merged into core during the March 2024 update).
 
 ## E-E-A-T Framework (updated Sept 2025 QRG)
 
-Read `../seo/references/eeat-framework.md` for full criteria and `../seo/references/eeat-scoring-guide.md` for score bands.
+Read `../references/eeat-framework.md` for full criteria and `../references/eeat-scoring-guide.md` for score bands.
 
 ### Experience (first-hand signals)
 - Original research, case studies, before/after results
@@ -141,31 +141,20 @@ Google's raters assess low-quality, scaled, copied, or AI-generated main content
 
 > **Honest scoping (Google docs, 2026-06-05):** per "Using third-party SEO tools, services, and advice," no tool guarantees rankings and third-party tools have no access to Google's internal ranking data. claude-seo's scores are **heuristics**, not Google-internal signals, so say so in reports, and validate GEO/AEO findings against Google's official guidance (Search Console is the first-party source).
 
-## Draft Cleanup: AI Phrasing & Invisible Watermarks
+## Draft Cleanup
 
-For "humanize this", "remove watermarks", or "clean up this draft", run the
-bundled cleanup script on the user's own content:
+For requests to rewrite or humanize a draft, route the editing task to
+`VoiceForge`. RankForge owns SEO intent, coverage, evidence, factual claims
+and verification of the revised content.
 
-```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run content_humanize.py draft.md -o cleaned.md
-cat draft.md | "${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run content_humanize.py --json
-```
+## Hidden Text
 
-Two deterministic passes, both logged in the JSON output:
-
-1. **Invisible characters** (`invisible_removed`): strips zero-width
-   codepoints, directional marks/overrides, Unicode tag characters (hidden
-   text smuggling), and normalizes exotic spaces. Emoji sequences (ZWJ,
-   variation selectors next to emoji) are preserved.
-2. **AI-typical phrasing** (`changes`): conservative 1:1 swaps from the
-   replacement table ("delve into" → "explore", etc.). Nothing is
-   paraphrased or added.
-
-Scope honesty: statistical watermarks (SynthID-style token-probability
-schemes) live in word choice, not codepoints. No tool reliably detects or
-removes them; do not claim otherwise in reports. This cleanup is for
-editing the user's own drafts, not for laundering third-party content;
-decline requests to strip provenance from content the user doesn't own.
+Review the supplied source and rendered view for hidden copy, hidden
+AI-directed instructions, and discrepancies with the visible page. Distinguish
+legitimate collapsed controls, assistive labels and responsive states from
+concealment. Record the selector, source, observed state and limitation.
+Source alone can reveal inline or attribute-based concealment but cannot confirm
+all CSS and rendering behavior.
 
 ## AI Citation Readiness (GEO signals)
 
@@ -204,10 +193,10 @@ Per Google's AI optimization guide, "optimizing for generative AI search is opti
 Before attributing a traffic or ranking change to anything, list the confirmed
 Google updates in that window from the primary-source ledger:
 
-```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run seo_updates.py --since <yyyy-mm> --json
-```
+Consult the [Google Search Status Dashboard](https://status.search.google.com/) and official Search Central announcements for dates.
 
+`--limit 0` lists every match; without it only the 10 newest are returned and
+`truncated` is true, so an older core update in the window can go unseen.
 Every entry cites a Google-owned URL. If `freshness.stale` is true, say the
 ledger may miss recent updates and check status.search.google.com before
 drawing conclusions. A date overlap is a hypothesis, never proof of cause.
@@ -250,7 +239,8 @@ If DataForSEO MCP tools are available, use `kw_data_google_ads_search_volume` fo
 
 ## FLOW Framework Integration
 
-For prompt-guided content optimization, use `/seo flow optimize <url>` and `/seo flow win <url>`: FLOW's optimize and win prompts provide structured E-E-A-T improvement and BOFU conversion workflows.
+Use the [bundled FLOW summary](../seo-flow/SKILL.md) to frame improvement or
+conversion goals. The content review above supplies the actionable process.
 
 ## Security
 
