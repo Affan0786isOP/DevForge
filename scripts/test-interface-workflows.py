@@ -30,7 +30,8 @@ class InterfaceWorkflowsTest(unittest.TestCase):
                 mirror = ROOT / "claude" / "skills" / composite.lower() / "SKILL.md"
                 rows = source.read_text(encoding="utf-8").splitlines()
                 self.assertTrue(any(request in row and specialist in row for row in rows))
-                self.assertEqual(source.read_bytes(), mirror.read_bytes())
+                expected = source.read_bytes().replace(b"](../AutoForge/", b"](../autoforge/")
+                self.assertEqual(expected, mirror.read_bytes())
 
     def test_packaged_workflow_references(self):
         for composite, specialist, filename, gate, invariants in WORKFLOWS:

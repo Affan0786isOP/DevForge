@@ -1,81 +1,103 @@
-#!/usr/bin/env python3
-"""Generate DevForge's Claude Code skill mirror from canonical .agent/skills.
-
-Run from any working directory:
-    python scripts/sync-claude-skills.py
-
-The source skills remain in .agent/skills. This script preserves every nested
-specialist, reference, asset, and script while adapting skill directory names.
-"""
-from __future__ import annotations
-
+"""Build a host-specific copy without changing the Markdown source tree."""
+import argparse
+import posixpath
 import re
 import shutil
+import tempfile
 from pathlib import Path
+from urllib.parse import unquote
 
-ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / ".agent" / "skills"
-DESTINATION = ROOT / "claude" / "skills"
+from skill_metadata import SKILLS, inventory, read_frontmatter
 
-RENAMES = {
-    "AgentForge": "agentforge",
-    "AnimForge": "animforge",
-    "AutoForge": "autoforge",
-    "CreativeForge": "creativeforge",
-    "DemoForge": "demoforge",
-    "3JSForge": "3jsforge",
-    "QualityForge": "qualityforge",
-    "REAForge": "reaforge",
-    "RustForge": "rustforge",
-    "RankForge": "rankforge",
-    "UIForge": "uiforge",
-    "VoiceForge": "voiceforge",
-    "imagegen-frontend": "imagegen-frontend-web",
-}
-
-NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+ROOT = SKILLS.parents[1]
+HOSTS = {"claude": ".claude", "codex": ".agents", "gemini": ".agents",
+         "antigravity": ".agent"}
+LINK = re.compile(rb"(\]\()((?:\.\./)+)([^/#?)\s]+)(?=[/#?)])")
 
 
-from skill_metadata import inventory, read_frontmatter
+def package(source, dest, rename=True):
+    packages = {}
+    for entry in sorted(source.glob("*/SKILL.md")):
+        meta = read_frontmatter(entry)
+        name = meta["name"] if rename else entry.parent.name
+        if name.casefold() in {n.casefold() for n in packages.values()}:
+            raise ValueError(f"Duplicate destination {name}")
+        if len(meta["description"]) > 1024:
+            raise ValueError(f"Description too long in {entry}")
+        packages[entry.parent.name] = name
+    if not packages:
+        raise ValueError("No skill packages")
+    for old, new in packages.items():
+        target = dest / new
+        shutil.copytree(source / old, target, ignore=shutil.ignore_patterns(
+            "__pycache__", "*.pyc", ".pytest_cache", "node_modules"))
+        for page in target.rglob("*.md"):
+            depth = len(page.relative_to(dest).parts) - 1
 
-def main() -> None:
+            def remap(match):
+                key = match[3].decode()
+                levels = match[2].count(b"/")
+                if levels > depth:
+                    prefix = {1: ".agent/", 2: ""}.get(levels - depth)
+                    if prefix is None:
+                        raise ValueError(f"Link outside repository in {page}")
+                    return match[1] + b"https://github.com/Affan0786isOP/DevForge/blob/main/" + prefix.encode() + match[3]
+                if levels == depth and key in packages:
+                    return match[1] + match[2] + packages[key].encode()
+                return match[0]
+
+            before = page.read_bytes()
+            after = LINK.sub(remap, before)
+            if before != after:
+                page.write_bytes(after)
+    verify(dest)
+    return len(packages)
+
+
+def verify(dest):
+    paths = {p.relative_to(dest).as_posix() for p in dest.rglob("*")}
+    for page in dest.rglob("*.md"):
+        rel = page.relative_to(dest).as_posix()
+        for url in re.findall(r"\]\(((?:\.\./)+[^\s)]+)", page.read_text(encoding="utf-8")):
+            path = unquote(re.split("[?#]", url)[0])
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), path))
+            if resolved not in paths:
+                raise ValueError(f"Missing relative target in {rel}: {url}")
+
+
+def publish(dest, rename, install):
+    if dest.is_symlink() or dest.resolve() != dest.absolute():
+        raise ValueError(f"Refusing redirected destination {dest}")
+    if install and dest.exists():
+        raise FileExistsError(f"Keep existing skills intact. Choose a fresh project: {dest}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        stage = Path(tmp) / "skills"
+        count = package(SKILLS, stage, rename)
+        backup = Path(tmp) / "previous"
+        if not install and dest.exists():
+            dest.rename(backup)
+        try:
+            stage.rename(dest)
+        except OSError:
+            if backup.exists():
+                backup.rename(dest)
+            raise
+    print(f"Verified {count} packages in {dest}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--host", choices=HOSTS)
+    parser.add_argument("--project", type=Path)
+    args = parser.parse_args()
+    if bool(args.host) != bool(args.project):
+        parser.error("Specify --host and --project together")
     inventory()
-    if not SOURCE.is_dir():
-        raise SystemExit(f"Canonical skills directory not found: {SOURCE}")
-
-    if DESTINATION.exists():
-        shutil.rmtree(DESTINATION)
-    DESTINATION.mkdir(parents=True)
-
-    copied = 0
-    for source_dir in sorted(SOURCE.iterdir()):
-        if not source_dir.is_dir() or not (source_dir / "SKILL.md").is_file():
-            continue
-
-        destination_name = RENAMES.get(source_dir.name, source_dir.name)
-        target_dir = DESTINATION / destination_name
-        shutil.copytree(source_dir, target_dir, symlinks=True)
-
-        metadata = read_frontmatter(target_dir / "SKILL.md")
-        name = metadata.get("name", "")
-        description = metadata.get("description", "")
-        if not NAME_PATTERN.fullmatch(name):
-            raise SystemExit(f"{target_dir}: invalid skill name {name!r}")
-        if name != destination_name:
-            raise SystemExit(
-                f"{target_dir}: frontmatter name {name!r} must match "
-                f"directory {destination_name!r}"
-            )
-        if not description or len(description) > 1024:
-            raise SystemExit(
-                f"{target_dir}: description must be 1-1024 characters "
-                f"(found {len(description)})"
-            )
-        copied += 1
-
-    if copied == 0:
-        raise SystemExit("No canonical skill packages were found")
-    print(f"Synced {copied} Claude-compatible skill packages to {DESTINATION}")
+    if args.host:
+        publish(args.project.resolve() / HOSTS[args.host] / "skills", args.host == "claude", True)
+    else:
+        publish(ROOT / "claude/skills", True, False)
 
 
 if __name__ == "__main__":
