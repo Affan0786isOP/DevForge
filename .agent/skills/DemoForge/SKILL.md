@@ -7,6 +7,8 @@ description: Produce polished, editor-grade videos from project material using a
 
 A small-project autonomous creative editor and post-production engine. Users should not need to learn editing software—or arrive with an editor's vocabulary—to get a distinctive, finished video.
 
+The workflow adapts [latent-spaces/brag](https://github.com/latent-spaces/brag) under its [MIT licence](BRAG-LICENSE).
+
 ## Dispatch and creative ownership
 
 DemoForge owns the creative edit, not just its technical execution. The user may provide a complete storyboard, a rough brief, a project/repository, raw footage, a URL, a folder of assets, or only the goal. Match the amount of invention to the material and the user's constraints.

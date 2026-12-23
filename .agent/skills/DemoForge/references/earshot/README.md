@@ -17,6 +17,7 @@ without registering additional top-level skills.
 
 - `earshot/SKILL.md`: agent guidance for sound descriptions, matching,
   ranking, trim discovery, realness checks, mix timelines and critique.
+- `earshot/synthesis.md`: optional generation recipes for explicitly requested synthesized effects.
 - `real-sound/SKILL.md`: the complete licensed-recording soundtrack workflow.
 - `real-sound/references/`, `templates/`, and `scripts/`: the upstream
   process, policy, manifest formats, deterministic mixer, QA, mastering,
@@ -63,8 +64,7 @@ Use the same interpreter for every bundled Python script and every
 `python -m earshot` command. Keep the checkout and venv outside DevForge so
 large model/dependency files are not committed. Run `earshot doctor` before a
 real-audio session. Model-backed checks may have a substantial first-run
-download and warm-up; group checks in one process or use the optional MCP
-server when it materially improves repeated analysis.
+download and warm-up; group checks in one process. Use the optional MCP server only after explicit authorization for that setup.
 
 The upstream `mcp` extra is needed only when configuring Earshot as an MCP
 server. The `llm` extra is deliberately excluded: its optional critique sends
@@ -74,9 +74,7 @@ The vendored `earshot/SKILL.md` setup instructions are locally adapted to
 match this rule: they use the pinned `uv sync` runtime setup and mention
 `[mcp]` only for an explicit MCP configuration. The vendored
 `real-sound/scripts/audit.py` and `credits.py` are also locally adapted:
-the audit requires complete CC BY credit fields, and the generator appends
-missing title, creator, original item-page URL, licence name and licence URL
-independently. All other vendored real-sound scripts were checked against the
+the audit requires complete CC BY credit fields, and the generator completes each missing attribution field independently and supports HyperFrames mix credits. The other vendored real-sound scripts were checked against the
 pinned upstream release and match their upstream Git blob SHAs.
 
 ## Updating the integration
