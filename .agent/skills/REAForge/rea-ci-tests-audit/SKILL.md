@@ -22,7 +22,7 @@ and pinned toolchain, rather than commands remembered from an earlier audit.
 Preserve the requested scope: investigation alone does not authorize edits;
 this skill does not grant permission to publish issues, push, or merge. Existing
 user authorization still applies. Keep audit notes and raw results outside the
-tracked tree, normally in a task-specific `/tmp` directory.
+tracked tree, normally in a task-specific directory under the host system temporary directory.
 
 ## Establish the executed baseline
 
