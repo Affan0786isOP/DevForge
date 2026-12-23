@@ -1,3 +1,4 @@
+import { normalize } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { resolveNpxInvocation } from "./npx-sync.mjs";
@@ -11,7 +12,7 @@ const envWithNpxCli = {
   npm_execpath: "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
   npm_node_execpath: "C:/Program Files/nodejs/node.exe",
 };
-const npxCliPath = "C:/Program Files/nodejs/node_modules/npm/bin/npx-cli.js";
+const npxCliPath = normalize("C:/Program Files/nodejs/node_modules/npm/bin/npx-cli.js");
 const pathExists = (path) => path === npxCliPath;
 
 const WHISPER_ARGV = ["hyperframes", "transcribe", "C:\\media\\input.wav", "--dir", "C:\\work"];

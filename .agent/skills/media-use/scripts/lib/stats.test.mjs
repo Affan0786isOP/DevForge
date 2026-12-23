@@ -12,6 +12,7 @@ function sandbox() {
   mkdirSync(home, { recursive: true });
   mkdirSync(projectDir, { recursive: true });
   process.env.HOME = home;
+  if (process.platform === "win32") process.env.USERPROFILE = home;
   return { root, home, projectDir };
 }
 

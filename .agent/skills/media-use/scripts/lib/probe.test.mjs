@@ -15,7 +15,9 @@ test("probe does not execute shell metacharacters in a filename", () => {
   const marker = join(dir, "INJECTED");
   // Slash-free basename (a real on-disk filename) that breaks out of the old
   // double-quoted interpolation and would `touch INJECTED` in the cwd.
-  const evil = join(dir, `clip"; touch INJECTED; echo ".mp4`);
+  const evil = join(dir, process.platform === "win32"
+    ? "clip & mkdir INJECTED & echo .mp4"
+    : `clip"; touch INJECTED; echo ".mp4`);
   const prevCwd = process.cwd();
   try {
     writeFileSync(evil, "not real media");

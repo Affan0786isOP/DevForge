@@ -10,6 +10,7 @@ function sandbox() {
   const home = join(root, "home");
   mkdirSync(home, { recursive: true });
   process.env.HOME = home;
+  if (process.platform === "win32") process.env.USERPROFILE = home;
   return { root, home };
 }
 

@@ -1,3 +1,4 @@
+import { shellFixture } from "../../../scripts/lib/test-shell-fixture.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, chmodSync, rmSync, existsSync } from "node:fs";
@@ -49,11 +50,13 @@ test("ffprobeDuration falls back to ffmpeg when the ffprobe binary itself is mis
     "#!/bin/sh\necho 'Duration: 00:00:02.50, start: 0.000000, bitrate: 128 kb/s' 1>&2\nexit 1\n",
   );
   chmodSync(fakeFfmpeg, 0o755);
+  const restoreFixture = shellFixture("ffmpeg", fakeFfmpeg, "spawnSync");
   const originalPath = process.env.PATH;
   try {
     process.env.PATH = dir; // only the fake ffmpeg resolves; no real ffprobe on this PATH
     assert.equal(ffprobeDuration("/does/not/matter.wav"), 2.5);
   } finally {
+    restoreFixture();
     process.env.PATH = originalPath;
     rmSync(dir, { recursive: true, force: true });
   }

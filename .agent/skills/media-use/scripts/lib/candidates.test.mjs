@@ -13,6 +13,7 @@ function sandbox() {
   const project = join(root, "proj");
   const home = join(root, "home");
   process.env.HOME = home;
+  if (process.platform === "win32") process.env.USERPROFILE = home;
   return { root, project, home };
 }
 function seedManifest(dir, records) {
