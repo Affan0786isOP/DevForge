@@ -350,7 +350,27 @@ def route(query, state=None):
     return r
 
 
-def plan(query, state=None):
+def advisory(query, state=None, limit=3):
+    """Only exact requests can select a workflow. Preserve exclusions for review."""
+    state = state or {}
+    q = clean(query)
+    parts = re.split(r"\b(do not|don't|never|without|avoid|exclude|no)\b", q, maxsplit=1)
+    positive = parts[0]
+    constraint = "".join(parts[1:]).strip()
+    positive = positive.strip(" ,.;")
+    if not positive:
+        return result("constraint" if constraint else "ambiguous", constraint=constraint)
+    r = route(positive, state)
+    if r["status"] == "match" and r.get("reason") != "exact":
+        hits = search(positive, limit).get("results", [])
+        r = result("candidates", candidates=hits,
+                   next="Check the AutoForge matrix and exclusions before selecting a workflow.")
+    if constraint:
+        r["constraint"] = constraint
+    return r
+
+
+def plan(query, state=None, *, suggest=False):
     shared = dict(state or {})
     units = []
     for unit in re.split(
@@ -359,7 +379,7 @@ def plan(query, state=None):
     ):
         if not unit:
             continue
-        selected = route(unit, shared)
+        selected = advisory(unit, shared) if suggest else route(unit, shared)
         if selected["status"] == "match":
             shared["intake"] = True
             if selected.get("orientation") == "required":
@@ -441,7 +461,7 @@ def main():
     parser.add_argument("--catalog", action="store_true")
     parser.add_argument("--section")
     parser.add_argument("--state", type=json.loads, default={})
-    parser.add_argument("--budget", type=int, default=3200, help="UTF-8 byte budget")
+    parser.add_argument("--budget", type=int, default=32768, help="Advisory UTF-8 byte budget, never truncates safeguards")
     args = parser.parse_args()
     if not isinstance(args.state, dict):
         raise ValueError("expected object")
@@ -458,8 +478,8 @@ def main():
     if args.command == "get":
         return retrieve(args.query, args.section, args.budget, args.state)
     if args.command == "plan":
-        return plan(args.query, args.state)
-    return route(args.query, args.state)
+        return plan(args.query, args.state, suggest=True)
+    return advisory(args.query, args.state, args.limit)
 
 
 if __name__ == "__main__":

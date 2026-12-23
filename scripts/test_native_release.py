@@ -26,7 +26,12 @@ runpy.run_path(sys.argv[0],run_name='__main__')
             "--json",
         ]
         r = json.loads(subprocess.check_output(args, env=env))
-        self.assertEqual(r["specialist"], "seo-technical")
+        self.assertEqual(r["status"], "candidates")
+        self.assertNotIn("owner", r)
+        self.assertIn("seo-technical", [item["id"] for item in r["candidates"]])
+        args[-2] = "$seo-technical"
+        exact = json.loads(subprocess.check_output(args, env=env))
+        self.assertEqual(exact["specialist"], "seo-technical")
         self.assertNotIn("handoffs", r)
 
     def test_frozen_scores(self):
