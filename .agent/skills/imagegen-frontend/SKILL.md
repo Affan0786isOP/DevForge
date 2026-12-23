@@ -9,6 +9,8 @@ Directs section-by-section frontend image prompts for web references.
 
 ## When to Use & Phase Routing
 
+For a new brief, read [Brief and doctrine](references/brief-and-doctrine.md) before choosing a visual direction. Preserve consent and privacy limits throughout.
+
 Identify the art direction phase and load specialized references on demand:
 
 1. **Combinatorial Art Direction Engine (Phase 2)**

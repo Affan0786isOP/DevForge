@@ -10,6 +10,8 @@ Studio-grade identity system and visual brand board generation pipeline.
 
 ## When to Use & Phase Routing
 
+For a new brief, read [Foundations and strategy](references/foundations-and-strategy.md) before choosing a visual direction. Preserve consent and privacy limits throughout.
+
 Identify the current design phase and load specialized references on demand:
 
 1. **Visual Modes & Identity Architecture (Phase 2)**
