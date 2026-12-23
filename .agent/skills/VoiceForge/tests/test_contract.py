@@ -29,6 +29,16 @@ class HumanizationContractTests(unittest.TestCase):
         self.assertIn("one focused correction brief", router.lower())
         self.assertIn("revalidate once", router.lower())
 
+    def test_blader_wrapper_preserves_pinned_prompt_overrides(self):
+        upstream = (ROOT / "blader-rewrite/UPSTREAM-SKILL.md").read_text(encoding="utf-8")
+        wrapper = (ROOT / "blader-rewrite/SKILL.md").read_text(encoding="utf-8")
+        audit = (ROOT / "references/source-audit.md").read_text(encoding="utf-8")
+        self.assertIn('version: "5.0.2"', upstream)
+        self.assertIn("772ddef05eaca885ea74a24eb3ff56c96a200a3b", audit)
+        for override in ("Add no facts", "inferred deadlines", "non-English", "review-only"):
+            with self.subTest(override=override):
+                self.assertIn(override, wrapper)
+
     def test_all_four_catalogue_counts_are_pinned(self):
         legacy = (ROOT / "legacy-humanizer/references/patterns.md").read_text(encoding="utf-8")
         blader = (ROOT / "blader-rewrite/UPSTREAM-SKILL.md").read_text(encoding="utf-8")
