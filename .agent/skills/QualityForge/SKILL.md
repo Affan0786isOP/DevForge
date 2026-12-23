@@ -11,8 +11,8 @@ Use this entrypoint to identify the smallest relevant quality workflow. This is 
 
 | User intent or observed problem | Specialist |
 |---|---|
-| Unexpected behavior, suspected defects or root-cause investigation | [Systematic debugging](bug-hunt/references/systematic-debugging.md) for routine diagnosis. Offer `$bug-hunt` for the three-stage investigation, which requires explicit user invocation. |
-| Prepare or request a review, evaluate incoming feedback, or review a PR, branch, patch or interface change | `code-review-workflow` |
+| Unexpected behavior, suspected defects or root-cause investigation | [Systematic debugging](bug-hunt/references/systematic-debugging.md) for routine diagnosis. Offer the nested `$bug-hunt` or `/bug-hunt` for the three-stage investigation, which requires explicit user invocation. |
+| Prepare or request a review, evaluate incoming feedback, review a branch or patch, or review interface changes introduced by a PR or diff | `code-review-workflow` |
 | Find unreachable code or unused files/exports | `prune-dead-code` |
 | Find unused packages or dependency entries | `prune-dependencies` |
 | Remove stale, redundant, or misleading docs/comments | `prune-docs-and-comments` |

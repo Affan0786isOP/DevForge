@@ -20,5 +20,5 @@ Start with the overall assessment. List specific findings by importance, with a 
 ## DevForge Orchestration (Mandatory)
 
 - When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, continue within that workflow.
+- If invoked within an already active AutoForge workflow, do not re-enter AutoForge.
 - Use `AgentForge` only when AutoForge determines that subagents are needed.

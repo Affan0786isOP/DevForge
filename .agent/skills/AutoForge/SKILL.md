@@ -57,9 +57,9 @@ Invoke `CreativeForge` only when the user leaves meaningful creative choices ope
 
 For software-project work, including spikes and bounded changes, read and apply
 the [software lifecycle reference](references/software-lifecycle.md) before
-project-dependent decisions. It contains mandatory precontext, native workflow
+project-dependent decisions. It covers mandatory orientation before development, mandatory precontext, native workflow
 selection, test-first, verification and integration procedures. Revisit this
-gate if the scope changes. Non-software routes skip the reference.
+gate if the scope changes. Verify with evidence before claiming completion. Non-software routes skip the reference.
 
 For reusable frontend components, follow the [shared UI handoff](references/componentforge.md)
 once when reuse is relevant and carry the result across owners. Use it for

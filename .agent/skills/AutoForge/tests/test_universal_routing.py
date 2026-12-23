@@ -254,7 +254,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
         git_blob = hashlib.sha1(
             f"blob {len(content)}\0".encode("ascii") + content
         ).hexdigest()
-        self.assertEqual(git_blob, "f95299b2a786d5c220866e187cefabf1bd101dee")
+        self.assertEqual(git_blob, "9e54aecb5a68a18a8a8cc2a86b50bdd987f35392")
 
     def test_mixed_line_endings_are_removed_from_affected_skills(self):
         for relative in MIXED_ENDING_REPAIRS:

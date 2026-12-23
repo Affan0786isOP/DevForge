@@ -4,6 +4,7 @@ import posixpath
 import re
 import shutil
 import tempfile
+import time
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -65,6 +66,18 @@ def verify(dest):
                 raise ValueError(f"Missing relative target in {rel}: {url}")
 
 
+def move_directory(src, dest):
+    # An antivirus scan can briefly deny a directory rename on Windows.
+    for attempt in range(8):
+        try:
+            src.rename(dest)
+            return
+        except PermissionError:
+            if attempt == 7:
+                raise
+            time.sleep(0.05 * 2**attempt)
+
+
 def publish(dest, rename, install):
     if dest.is_symlink() or dest.resolve() != dest.absolute():
         raise ValueError(f"Refusing redirected destination {dest}")
@@ -74,15 +87,19 @@ def publish(dest, rename, install):
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         stage = Path(tmp) / "skills"
         count = package(SKILLS, stage, rename)
-        backup = Path(tmp) / "previous"
+        backup = Path(tmp).with_name(Path(tmp).name + ".previous")
+        if backup.exists() or backup.is_symlink():
+            raise FileExistsError(backup)
         if not install and dest.exists():
-            dest.rename(backup)
+            move_directory(dest, backup)
         try:
-            stage.rename(dest)
+            move_directory(stage, dest)
         except OSError:
             if backup.exists():
-                backup.rename(dest)
+                move_directory(backup, dest)
             raise
+        if backup.exists():
+            shutil.rmtree(backup)
     print(f"Verified {count} packages in {dest}")
 
 
