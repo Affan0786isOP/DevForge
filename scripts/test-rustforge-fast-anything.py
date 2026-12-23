@@ -5,12 +5,12 @@ This checks tool integration, not agent behavior or a release speedup. The
 argument is a checkout of the pinned upstream revision, already built with
 `npm run build`. The reference ports below are DevForge-written fixtures.
 """
+import argparse
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 
 PYTHON_PORT = {
@@ -327,10 +327,13 @@ def exercise(cli_js, source, *, workload, focus, app, probe, port, wrong, build,
 
 
 def main():
-    upstream = Path(sys.argv[1]).resolve()
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
+    parser.add_argument("upstream", type=Path, help="path to the built, pinned upstream checkout")
+    upstream = parser.parse_args().upstream.resolve()
     cli_js = upstream / "dist" / "cli.js"
     worker = upstream / "bin" / ("fa-worker.exe" if os.name == "nt" else "fa-worker")
-    assert cli_js.is_file() and worker.is_file(), "Build the pinned checkout with `npm run build` first"
+    if not cli_js.is_file() or not worker.is_file():
+        parser.error(f"Build the pinned checkout at {upstream} with `npm run build` first")
     library = "native/squares.dll" if os.name == "nt" else "native/squares.so"
     exercise(
         cli_js,
