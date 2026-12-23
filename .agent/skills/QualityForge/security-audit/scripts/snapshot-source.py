@@ -47,15 +47,40 @@ def regular_source(metadata, root_device):
     )
 
 
+def windows_handle_matches(fd, path):
+    """Check the opened file, without resolving the expected path through a junction."""
+    import ctypes
+    from ctypes import wintypes
+    import msvcrt
+
+    final_path = ctypes.WinDLL("kernel32", use_last_error=True).GetFinalPathNameByHandleW
+    final_path.argtypes = (wintypes.HANDLE, wintypes.LPWSTR, wintypes.DWORD, wintypes.DWORD)
+    final_path.restype = wintypes.DWORD
+    buf = ctypes.create_unicode_buffer(32768)
+    size = final_path(msvcrt.get_osfhandle(fd), buf, len(buf), 0)
+    if not 0 < size < len(buf):
+        return False
+    expected = os.path.abspath(path)
+    if expected.startswith("\\\\"):
+        expected = "\\\\?\\UNC\\" + expected[2:]
+    else:
+        expected = "\\\\?\\" + expected
+    return buf.value == expected
+
+
 def copy_source(path, parent_fd, destination, expected, root_device):
     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0)
     flags |= getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     fd = os.open(path, flags, dir_fd=parent_fd)
     with os.fdopen(fd, "rb") as source:
+        if os.name == "nt" and not windows_handle_matches(fd, path):
+            return False
         current = os.fstat(source.fileno())
         if not regular_source(current, root_device) or file_stamp(current) != file_stamp(expected):
             return False
         data = source.read(expected.st_size + 1)
+        if os.name == "nt" and not windows_handle_matches(fd, path):
+            return False
         current = os.fstat(source.fileno())
         if (
             len(data) != expected.st_size
