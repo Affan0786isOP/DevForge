@@ -93,10 +93,12 @@ def build(write=False):
     from vocabulary import vocabulary
 
     outputs["routing/index/terms.json"] = encode(vocabulary(items, policy))
+    lifecycle = digest((ROOT / ".agent/skills/AutoForge/references/software-lifecycle.md").read_text(encoding="utf8"))
     revision = digest(
         encode(
             [
                 outputs,
+                lifecycle,
                 policy,
                 rules,
                 (ROOT / "scripts/devforge.py").read_text(encoding="utf8"),
@@ -107,6 +109,7 @@ def build(write=False):
     outputs["routing/index/catalog.json"] = encode(
         dict(
             revision=revision,
+            lifecycle=lifecycle,
             aliases=aliases,
             maps={
                 n: digest(outputs["routing/index/sections/" + n + ".json"])

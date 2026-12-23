@@ -125,7 +125,7 @@ Always capture across these distinct form factors to guarantee responsive resili
 
 ## Visual Critique Checklist
 
-When inspecting screenshots via `view PNGs`, check:
+When inspecting screenshots, check the following details.
 
 1. **Luminance Contrast & Clarity:**
    - Are thin lines, neon glows, or cyan marks clearly visible against their background?
@@ -147,7 +147,7 @@ When inspecting screenshots via `view PNGs`, check:
 
 | Pitfall | Root Cause | Fix |
 |---|---|---|
-| Claiming "looks great" without viewing image | Relying on code syntax alone | Call `view PNGs` on the screenshot before writing your response |
+| Claiming "looks great" without viewing image | Relying on code syntax alone | Inspect the screenshot in the available image viewer before reporting results |
 | Testing only 1920×1080 | Missing laptop and mobile constraints | Run Playwright across the 5 viewports in the matrix |
 | First-visit modals blocking hero | Fresh local storage in browser context | Use `addInitScript` to pre-seed dismissed flags in test script |
 | Server unreachable in Windows sandbox | Cross-process local network isolation | Probe in same command or run verify script with bypass sandbox |

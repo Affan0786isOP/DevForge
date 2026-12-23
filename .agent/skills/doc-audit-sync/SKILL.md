@@ -73,6 +73,8 @@ Run an in-session scan to search for stale keywords across all doc files:
     - Create `CHANGELOG.md` seeded with initial version history or recent git commits.
 
 ### Step 6: Update Release Notes & AI Context
+Only edit existing, in-scope files with authorization. Apply the Step 5 creation gate to any missing file. For a read-only audit, report proposed changes instead.
+
 - Add entries to `CHANGELOG.md` under the current version reflecting all changes identified in the commit-level diff.
 - Update repository AI context files (`.ai/CONTEXT.md`, `.ai/DECISIONS.md`, `.ai/RULES.md`, `.cursorrules`, or `CLAUDE.md`) so future agent sessions operate on current context.
 

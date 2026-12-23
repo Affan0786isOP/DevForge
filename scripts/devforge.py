@@ -456,7 +456,9 @@ def retrieve(name, section, budget, state):
     if "autoforge:software-development-lifecycle" in r["required"]:
         guide = ROOT / ".agent/skills/AutoForge/references/software-lifecycle.md"
         text = guide.read_text(encoding="utf-8")
-        identity = "lifecycle:" + sha(text)
+        if sha(text) != C["lifecycle"]:
+            raise ValueError("stale software lifecycle reference")
+        identity = "lifecycle:" + C["lifecycle"]
         if identity not in seen:
             content.append({"key": "autoforge:software-lifecycle-reference", "text": text})
             cost += len(text.encode())
