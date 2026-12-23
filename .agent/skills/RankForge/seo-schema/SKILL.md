@@ -23,9 +23,7 @@ Check the [dependency catalog](../references/dependency-catalog.md) before using
 ## Detection
 
 1. Extract JSON-LD from observed `<script type="application/ld+json">` blocks and parse each as JSON. Record raw and rendered observations separately.
-   (or scan `<script type="application/ld+json">` in the page source). Flag any
-   block without `@context` or `@type`: Google cannot attach it to an entity (a
-   rating in such a block does not reach the Product).
+   Check for a document context and validate entity types on nodes. A graph container can omit `@type`.
 2. Check for Microdata (`itemscope`, `itemprop`)
 3. Check for RDFa (`typeof`, `property`)
 4. Always recommend JSON-LD as primary format (Google's stated preference)

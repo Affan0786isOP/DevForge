@@ -197,6 +197,27 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
                     if not target.startswith(("http://", "https://")):
                         self.assertTrue((path.parent / target).is_file(), target)
 
+    def test_drift_schema_order_and_legacy_hash(self):
+        import runpy
+        drift = runpy.run_path(str(SEO / "seo-drift/scripts/drift.py"))
+        a, b = {"name": "A", "items": [1, 2]}, {"name": "B"}
+
+        def compare(fields, blocks):
+            old = dict(url="example", scope="page", observed_at="1", fields=fields)
+            new = dict(old, observed_at="2", fields={"schema": blocks})
+            return drift["compare"](old, new)["findings"]
+
+        original = {"schema": [a, b], "schema_hash": "stale"}
+        self.assertEqual(compare(original, [b, a]), [])
+        change, = compare(original, [b, dict(a, items=[2, 1])])
+        self.assertEqual(change["rule"], 14)
+        self.assertRegex(change["before"], "^[a-f0-9]{64}$")
+        self.assertNotEqual(change["before"], change["after"])
+        legacy = {"schema_hash": change["before"]}
+        self.assertEqual(compare(legacy, [a, b]), [])
+        self.assertEqual(compare(legacy, [a])[0]["rule"], 14)
+        self.assertEqual([x["rule"] for x in compare(original, [])], [1])
+
     def test_drift_round_trip_uses_documented_commands(self):
         docs = (SEO / "seo-drift" / "SKILL.md").read_text(encoding="utf-8")
         script_refs = re.findall(r"(?m)^python\s+(\S+\.py)\s+(baseline|compare|history)\b", docs)

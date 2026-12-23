@@ -1,6 +1,7 @@
 """Compare dated SEO observations without fetching pages or executing their contents."""
 
 import argparse
+import hashlib
 from datetime import datetime, timedelta
 from difflib import SequenceMatcher
 import json
@@ -24,7 +25,7 @@ def load_snapshot(path):
     fields = snapshot.get("fields")
     if not isinstance(fields, dict):
         raise ValueError(f"{path} needs a fields object")
-    for key in ("canonical", "title", "meta_description", "html_hash"):
+    for key in ("canonical", "title", "meta_description", "html_hash", "schema_hash"):
         if key in fields and fields[key] is not None and not isinstance(fields[key], str):
             raise ValueError(f"{key} must be a string or null")
     for key in ("h1", "h2", "meta_robots"):
@@ -48,6 +49,15 @@ def number(value):
     return type(value) in (int, float) and math.isfinite(value) and value >= 0
 
 
+def schema_digest(blocks):
+    if not blocks:
+        return None
+    # Sort separate scripts only. Preserve arrays inside each block.
+    items = sorted(json.dumps(block, sort_keys=True, separators=(",", ":"), allow_nan=False)
+                   for block in blocks)
+    return hashlib.sha256(("[" + ",".join(items) + "]").encode()).hexdigest()
+
+
 def compare(baseline, current):
     for key in ("url", "scope"):
         if baseline[key] != current[key]:
@@ -63,6 +73,11 @@ def compare(baseline, current):
         after = new.get(field)
         label = field if metric is None else f"{field}.{metric}"
         observed = field in old and field in new
+        if rule == 14:
+            observed = ("schema" in old or bool(old.get("schema_hash"))) and "schema" in new
+            if observed:
+                before = schema_digest(before) if "schema" in old else old["schema_hash"]
+                after = schema_digest(after)
         if metric is not None and observed:
             observed = metric in before and metric in after
             if observed:
