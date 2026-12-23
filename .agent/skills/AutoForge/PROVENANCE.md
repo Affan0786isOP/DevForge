@@ -10,7 +10,10 @@ The companion guide and shell, JavaScript, and HTML files under
 v7.1.0, commit `522986dabe61efd8bee711a6ffe30df679cf6195`. The MIT notice is in
 [LICENSE-superpowers](LICENSE-superpowers).
 
-The companion scripts come from `skills/brainstorming/scripts/`.
+The companion scripts come from `skills/brainstorming/scripts/`. DevForge
+restricts `stop-server.sh` to the launcher's transient directory pattern
+so project sessions under `/tmp` are retained. The other four scripts match
+the upstream blobs.
 `test-driven-development/writing-good-tests.md` is a verbatim upstream copy.
 The companion guide retains DevForge metadata and authority rules. The three
 development policies preserve the DevForge lifecycle handoff and native-first

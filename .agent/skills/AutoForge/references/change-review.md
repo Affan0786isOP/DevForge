@@ -1,6 +1,6 @@
 # Pre-Merge Change Review
 
-Use this checklist before creating a pull request or merging. It supplements, and does not replace, the verification-before-completion specialist.
+Use this checklist before creating a pull request or merging. Apply [step 6, Verify with evidence, in the software lifecycle](software-lifecycle.md#operating-contract) as well.
 
 ## 1. Establish the change boundary
 

@@ -10,20 +10,20 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 ## Universal entry contract
 
 1. **Preserve intent.** Retain the user's exact outcome, constraints, authorization, and any explicitly named skill. A named specialist is the preferred owner, not a reason to replace its workflow.
-2. **Route once.** Use the matrix below and [routing directory](ROUTING.md) to select the smallest applicable route. Read the owner's mandatory safeguards before action. A selection grants no permissions. If the directory is unavailable use the matrix and owner references. Never invoke embedded or reference files as standalone skills. Hand off the original request and relevant context to its owner without making the user repeat information.
-3. **Do not recurse.** When a specialist is invoked by an active AutoForge workflow, its routing requirement is already satisfied. It continues its work; it must not call AutoForge again.
+2. **Route once.** Use the matrix below to select the smallest applicable route. Consult the [routing directory](ROUTING.md) only if the selected link or invocation mode is unknown. Read the owner's mandatory safeguards before action. A selection grants no permissions. If the directory is unavailable use the matrix and owner references. Never invoke embedded or reference files as standalone skills. Hand off the original request and relevant context to its owner without making the user repeat information.
+3. **Do not recurse.** When an active AutoForge workflow invokes a specialist, routing is complete. Continue within that workflow. Workers receiving a brief marked `DevForge routing complete; owner: [OWNER]` carry its owner and constraints into the assigned work without invoking AutoForge or AgentForge.
 4. **Preserve ownership.** The selected domain skill owns its specialist procedure and deliverable. AutoForge does not rewrite that procedure or impose unrelated planning, TDD, or documentation steps.
 5. **Close the loop.** Check that the owner's required verification and delivery gates are satisfied. Report evidence, limitations, and any approval still needed.
 
 Before any handoff, including a nested one, verify that the target exists and check its metadata. Report missing targets as unavailable. For `disable-model-invocation: true`, suggest the command and wait for explicit user invocation before loading or running the workflow. A matching task or a parent invocation cannot authorize it.
 
-On hosts with section retrieval, load **Software-development lifecycle** only for software-project work, including spikes. Load it before project-dependent decisions if the scope changes. Keep all other sections active, including task size, delegation, interaction defaults, authority and verification. If section retrieval is unavailable, read the full file and apply the same scope rules.
+Apply the intake, task-size, delegation, interaction and authority safeguards on every route. Use the applicable section or read this entrypoint on hosts without section retrieval. Follow the software lifecycle gate only for software-project work.
 
 ## Universal routing matrix
 
 | Request / task | Owning route | AutoForge's role |
 |---|---|---|
-| General feature, bug fix, refactor, project configuration, or software architecture change | Software development lifecycle below | Own discovery, approvals, sequencing, engineering lifecycle, and integration gates |
+| General feature, bug fix, refactor, project configuration, or software architecture change | [Software-development lifecycle](#software-development-lifecycle) | Own discovery, approvals, sequencing, engineering lifecycle, and integration gates |
 | Open-ended creative ideation, naming, visual concepts, storytelling, or originality requests without a more specific owner | `CreativeForge` | Creative direction only; enter software lifecycle only when project code will change |
 | Frontend design, UI implementation, redesign, UX, or interface audit | `UIForge` or the explicitly named UI specialist | Preserve the UI workflow; apply development gates when project code will change |
 | Motion systems, animation implementation, or motion review | `AnimForge` or the explicitly named motion specialist | Preserve motion-specific design and validation procedures |
@@ -44,7 +44,7 @@ On hosts with section retrieval, load **Software-development lifecycle** only fo
 | Media sourcing, treatment, attribution, or licensing | `media-use` | Preserve source, rights, and attribution requirements |
 | Browser screenshot-driven UI investigation | `screenshot-driven-ui` | Use its evidence-based browser workflow |
 | Sonner toast setup or troubleshooting | `ask-sonner` | Use the focused library-specific workflow |
-| Token/context optimization or token tooling | Use only token tools verified to exist in the repository or active environment; do not route to absent skills |
+| Token/context optimization or token tooling | Answer directly | Use only token tools verified to exist in the repository or active environment |
 | Subagent decomposition, dispatch, coordination, or independent subagent review | `AgentForge`, but only after real subagent use is selected | AutoForge decides whether delegation is warranted; AgentForge owns coordination only after one or more subagents will actually be dispatched |
 
 **Exact specialist invocation takes precedence over a broader composite** when the named specialist is valid for the request. Do not load every composite, run every specialist, or create parallel roadmaps. For other non-code requests with no matching DevForge owner, answer directly rather than forcing them into the software lifecycle.
@@ -55,149 +55,23 @@ Invoke `CreativeForge` only when the user leaves meaningful creative choices ope
 
 ## Software-development lifecycle
 
-For reusable frontend components, follow the [shared handoff](ROUTING.md#reusable-ui) once and carry the result across owners.
+For software-project work, including spikes and bounded changes, read and apply
+the [software lifecycle reference](references/software-lifecycle.md) before
+project-dependent decisions. It contains mandatory precontext, native workflow
+selection, test-first, verification and integration procedures. Revisit this
+gate if the scope changes. Non-software routes skip the reference.
 
-Use this lane for work that changes or builds a software project. Domain-owned skills may contribute, but AutoForge retains lifecycle sequencing and approval boundaries.
-
-
-### Project precontext: mandatory orientation before development
-
-#### Execution contract
-
-Run this orientation pass once after AutoForge routes a request into the software-development lane, and before project-dependent task classification, design, planning, implementation, or source/configuration changes. It is mandatory for software-project work, including spikes and bounded changes; scale the depth to the task's risk and scope without skipping the orientation pass. A trivial mechanical change may use a brief, targeted pass. Do not run this procedure for pure writing, media, video, SEO, or skill-authoring tasks that remain in their non-development owner workflows.
-
-Discover, read, and internalize the project's foundational context before deciding how to change it. Prefer existing project documentation and context; do not create or synchronize documentation merely because this procedure ran. Use the codebase knowledge graph when available. If the graph tools are unavailable, the project is not indexed, or coverage is stale/incomplete, fall back to focused repository reads and state the limitation rather than pretending graph inspection occurred.
-
-Invoke the separately maintained `doc-audit-sync` skill only when required foundational project documentation is genuinely missing or inaccessible and must be bootstrapped before work can proceed. If relevant documentation exists, read it and continue. Do not use `doc-audit-sync` as a substitute for reading existing documentation or as a routine post-change sweep.
----
-
-#### 1. Codebase Knowledge Graph Orientation (codebase-memory-mcp)
-
-Before broad manual searching, first check whether `codebase-memory-mcp` tools are available in the active environment and whether this project has a current index. If both are available, prefer them for project topology, symbol discovery, and call-path tracing. If the tools are absent or the index is missing, stale, or incomplete, use focused repository reads and search instead; do not block the task or claim graph coverage you did not obtain:
-
-1. **High-Level Topology:**
-   - Call `get_architecture` or `index_status` / `list_projects` to review the architectural layers, module breakdown, and indexing generation.
-2. **Symbol & Dependency Tracing:**
-   - Use `search_graph` to locate handlers, classes, routes, models, or core services by pattern.
-   - Use `trace_path` (`direction="inbound"` or `"outbound"`) to map callers and dependencies before proposing any structural changes.
-   - Use `get_code_snippet` to retrieve targeted implementation snippets without dumping whole files.
-3. **Coverage Verification:**
-   - Run `check_index_coverage` on candidate paths. If a section is unindexed, stale, or excluded, fall back to targeted reads or grep.
-4. **Cypher Querying:**
-   - Use `query_graph` for multi-hop relationship queries (e.g. endpoints to database models).
-
----
-
-#### 2. Primary Required Reading (Discover & Read First)
-
-Every agent must inspect core guidance files in the repository root, `docs/`, or `.ai/`/`.github/` directories prior to authoring non-trivial changes:
-
-1. **AI Development Rules & Invariants:**
-   - Look for: `RULES.md`, `.ai/RULES.md`, `.cursorrules`, `CLAUDE.md`, or `.agent/rules/`.
-   - *Key topics to extract:* Architecture boundaries, data mutation rules, security invariants, design token constraints, and verification requirements.
-
-2. **System Context & Technology Stack:**
-   - Look for: `CONTEXT.md`, `.ai/CONTEXT.md`, `README.md`, or `docs/ARCHITECTURE.md`.
-   - *Key topics to extract:* Platform architecture, authentication models, directory structure, dependency baselines, and deployment targets.
-
-3. **Architectural Decisions Ledger:**
-   - Look for: `DECISIONS.md`, `.ai/DECISIONS.md`, or `docs/decisions/` (ADRs).
-   - *Key topics to extract:* Past architectural compromises, decommissioned endpoints, data flow designs, and why specific patterns were chosen.
-
----
-
-#### 3. Domain-Specific Reading (Read Based on Task Scope)
-
-Depending on the specific area of development, discover and inspect the relevant repository specifications:
-
-##### A. Core Architecture & Environment
-- **Architecture Overview:** `docs/ARCHITECTURE.md` or system diagrams in `docs/`.
-- **Development Setup & Commands:** `docs/DEVELOPMENT.md`, `CONTRIBUTING.md`, or `README.md`.
-- **Package & Dependency Manifests:** `package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, or equivalent.
-
-##### B. Data Models, Schemas & Security
-- **Data Model & Database Schemas:** `docs/DATA_MODEL.md`, Prisma/Drizzle/SQL schemas, or ORM model directories.
-- **Security Boundaries & Retention:** `docs/SECURITY.md`, `security_spec.md`, or API auth middleware.
-- **Access Rules & Permissions:** `firestore.rules`, PostgreSQL RLS policies, IAM policies, or RBAC definitions.
-- **Data Provenance & Ingestion Specs:** Specifications governing data ingestion, provenance signing, and audit trails.
-
-##### C. Domain Logic & Business Rules
-- **Core Domain Specifications:** Functional specifications in `docs/specs/` or equivalent domain folders.
-- **Validation Rules & Contracts:** Input validators, schema validations (Zod, Joi, Pydantic), and shared interfaces.
-- **Server Engines & Core Processing:** Backend calculation engines, worker queues, and orchestration layers.
-
-##### D. UI, Styling & Design System
-- **Design System & Theme Tokens:** `docs/DESIGN_SYSTEM.md`, Tailwind config, CSS custom properties, or component library tokens.
-- **Brand Guidelines:** `docs/BRAND_GUIDELINES.md` or visual specifications.
-- **Canonical Navigation & Layouts:** Primary navigation shells and shared layouts.
-- **Multi-Surface Structure:** Separate surface directories (e.g. `src/` for web, `mobile/src/` for mobile, `admin/` for internal tooling).
-
----
-
-#### 4. Universal Pre-Modification Checklist
-
-Before proposing or executing code changes:
-
-- [ ] If `codebase-memory-mcp` is available and the project index is current, have you used it for relevant topology, symbol, and caller discovery? Otherwise, have you used focused repository reads/search instead and avoided claiming graph coverage?
-- [ ] Have you checked for active vs deprecated routes, functions, or parameters to avoid re-introducing dead patterns?
-- [ ] Are data mutations routed through authoritative backend/API handlers rather than untrusted client-side direct calls?
-- [ ] Are project-specific precision, performance, or timing constraints preserved?
-- [ ] If modifying shared components or layouts, did you check responsive viewports, multi-surface parity, and theme compatibility?
-- [ ] Are all dependency versions and package manager commands aligned with repository requirements?
-- [ ] Are your context notes, prompts, and tool calls compliant with the token optimization and context efficiency invariants?
-
----
-
-#### 5. Token Optimization & Context Efficiency Protocol
-
-All context gathering, prompt authoring, tool invocations, and response generation must obey strict token efficiency invariants:
-
-##### A. Strict Optimization Rule
-- **Core Invariant:** Optimise for the fewest tokens that preserve the full meaning, correctness, and usefulness of the task. Shorter is not automatically better if it causes ambiguity, missing requirements, or implementation errors.
-- **Adaptive Application:** Simple tasks should receive minimal context and instructions; complex engineering tasks should retain sufficient detail for reliable execution.
-- **Prevent Over-Compression:** Do not omit necessary implementation details, safety checks, test requirements, user constraints, or evidence. Never replace concrete instructions with vague phrases such as "fix everything" or "make it better."
-
-##### B. Context & Information Prioritization
-- **Context Efficiency:** Include only information relevant to the current task. Exclude unrelated history, repetition, redundant explanations, and unnecessary background.
-- **Context Prioritization:** Prioritise the current request, explicit constraints, recent decisions, relevant project state, and essential historical context.
-- **Preserve Critical Details:** Never remove requirements, filenames, paths, API contracts, error messages, edge cases, acceptance criteria, security constraints, or other information needed for correctness.
-
-##### C. Agent, Prompt & Tool Execution Efficiency
-- **Prompt Compression:** Use direct instructions, concise wording, compact bullet points, and clear labels. Prefer simple English over unnecessarily complex language.
-- **Output Efficiency:** Avoid repeating the user's prompt, excessive introductions, unnecessary summaries, and verbose explanations. Deliver the requested result directly.
-- **Agent and Tool Efficiency:** Avoid unnecessary tool calls, repeated searches, redundant file reads, duplicate investigations, and repeated work. Reuse verified findings and existing context whenever possible.
-- **Coding-Task Efficiency:** Keep implementation instructions precise. Specify scope, required changes, constraints, validation commands, and completion criteria without unnecessary prose.
-- **Planning and Auditing:** Consolidate overlapping findings, distinguish blockers from minor improvements, and provide actionable recommendations instead of repeating observations.
-- **Long-Context Management:** Maintain compact, structured working notes containing decisions, current state, unresolved issues, and next steps. Retain critical facts when summarising.
-- **Budget Awareness:** When a model or tool has a known token limit or cost constraint, adjust response length and investigation depth accordingly without sacrificing essential verification.
-
-### Capability-aware workflow selection
-
-Use the active agent environment's native capabilities for general-purpose work whenever they provide the required functionality. This includes design exploration, planning, test creation/execution, code review, browser validation, Git operations, and workspace isolation.
-
-1. **Discover, do not assume.** Check the active harness's available tools, commands, skills, and documented workflows. Do not assume a product-specific slash command or feature exists merely because another agent provides it.
-2. **Prefer native capability.** Use the native workflow when it is available, suitable, and safe. Do not invoke a DevForge skill merely to repeat generic instructions already supplied by the harness.
-3. **Retain DevForge policy.** Native capabilities do not replace DevForge's scope classification, user approvals, test-quality expectations, workspace safety, verification evidence, or integration authorization.
-4. **Use fallbacks selectively.** Apply the relevant compact DevForge policy when native functionality is absent, insufficient, or conflicts with DevForge's requirements.
-5. **Avoid duplicate execution.** Do not create a second plan, run a second review, or establish another worktree when the active environment already provides an adequate equivalent.
-
-The visual companion remains available for genuinely visual design decisions when the environment does not provide an equivalent interactive visual comparison. Offer it just in time and obtain approval before starting its local server or opening a browser session.
-
-### Operating contract
-
-1. **Understand and classify.** After project precontext, identify the requested outcome, constraints, success criteria, and task size. Use the agent's native reasoning and discovery capabilities; do not invoke a separate generic brainstorming workflow.
-2. **Respect approval boundaries.** Trivial work needs no design ceremony. A spike, bounded change, or architectural change follows the relevant approval requirements described below. An approval applies only to the stage actually presented.
-3. **Plan proportionately.** Prefer the environment's native planning capability. Architectural and genuinely multi-step work requires an actionable plan after approval of its written specification. Keep plans in the repository when they are durable project artifacts or are needed for execution/review. Do not create plan documents for trivial work or a bounded change that can be safely executed without one.
-4. **Isolate when useful.** Use a native worktree/workspace feature when isolation is warranted and available. Otherwise use the compact `using-git-worktrees` policy. Never create isolation by default for every task. Do not commit on the default branch without the user's consent. Branch first.
-5. **Implement with appropriate tests.** Production behavior changes and bug fixes follow the DevForge test-first policy. Use native test runners and tooling. Load `test-driven-development` for the detailed policy when needed; don't duplicate generic testing tutorials in AutoForge.
-6. **Verify with evidence.** Run fresh, relevant checks after the final material change. Scale checks to risk and impact. Inspect the diff and acceptance criteria; read `references/change-review.md` for substantial, security-sensitive, cross-cutting, or pre-merge changes.
-7. **Finish safely.** Use `finishing-a-development-branch` when branch integration is actually in scope. Confirm the target and authorization before merging, pushing, deleting, or cleaning up.
+For reusable frontend components, follow the [shared UI handoff](references/componentforge.md)
+once when reuse is relevant and carry the result across owners. Use it for
+frontend implementation and redesign, motion assets, dashboard components, or
+accessible primitives. Skip backend work, SEO-only tasks, writing, humanization,
+and non-UI debugging.
 
 ## Task-size policy
 
 - **Trivial:** Make the smallest clear change. Skip design documents, durable plans, and worktree creation unless a concrete safety need exists. Verify proportionately.
 - **Spike:** Answer the feasibility question with the smallest safe probe. Keep experimental code disposable unless a separate implementation is approved.
-- **Bounded:** Work within an understood existing flow. Clarify material uncertainty and obtain the approval required for a consequential behavior or scope decision; do not manufacture a design ceremony for an obvious low-risk edit.
+- **Bounded:** Work within an understood existing flow. Use the native tracker for multi-step work when available. Clarify material uncertainty and obtain the approval required for consequential behavior or scope decisions.
 - **Architectural:** Obtain design approval, produce and review a written specification, then create and approve an actionable implementation plan. Use native planning when available.
 - **Verification / integration:** Treat technical correctness, readiness for review, integration, and cleanup as distinct decisions.
 
@@ -220,13 +94,7 @@ This protocol is adapted from [`ayghri/i-have-adhd`](https://github.com/ayghri/i
 - Do not disable the defaults merely because the task or topic changes. Honor a user-requested format or tone for its stated scope, then resume these defaults on the next response unless the user gives a different persistent preference.
 - These rules shape presentation only; they do not change task ownership, permissions, quality standards, or safety boundaries.
 
-### Design assumptions
-
-- Working memory is limited: keep the current state, constraints, and next action visible rather than asking the user to remember them.
-- Understanding an answer does not automatically make it easy to act on; reduce the gap with concrete, executable steps.
-- Starting is often the highest-friction point: make the first action small, obvious, and immediately doable.
-- Vague duration estimates are not useful. Use concrete units only when a grounded estimate is relevant, and state assumptions.
-- Make progress observable so completed work is easy to recognize.
+See [interaction design assumptions](references/interaction-rationale.md) for the rationale.
 
 ### Output rules (always active)
 
@@ -251,10 +119,6 @@ Break or adapt these defaults when:
 - A material ambiguity would change the result; ask one focused clarification rather than guessing.
 - A rule would remove necessary substance; preserve the complete answer and keep its presentation structured.
 - A higher-priority instruction, safety policy, user-specified format, specialist workflow, or agent/tool harness requirement conflicts; follow that requirement and use the clearest compatible presentation.
-
-### Pre-send check
-
-Before every AutoForge response, remove any unnecessary opening announcement, closing recap or generic question, unrelated sidebar, unsupported hedge, or figurative phrase. Keep genuine uncertainty explicit. Confirm that the opening makes the answer or next action clear and that the ending makes the current status or next action clear.
 
 ## Universal authority and safety boundaries
 

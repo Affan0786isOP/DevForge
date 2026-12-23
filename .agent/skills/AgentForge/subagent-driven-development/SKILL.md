@@ -18,21 +18,21 @@ Use when a plan contains multiple independently verifiable implementation tasks 
 - If these conditions are not met, clarify or repair the plan before dispatch.
 
 ## Task loop
-1. **Prepare a brief.** Include the plan goal and global constraints, the exact task, context, acceptance criteria, owned paths, dependencies, and evidence.
+1. **Recover state and prepare a brief.** Before the first dispatch and on restart, check the [progress ledger and resume procedure](references/task-loop-and-review.md#progress-and-resume). Use the [shared handoff contract](../references/handoff-contracts.md), including the plan goal and constraints.
 2. **Dispatch a fresh implementer.** Supply only context required for the task. The implementer must not delegate further or approve its own work.
 3. **Handle the report.** Require status and a durable report containing changes, files, tests, outputs, and concerns. Treat claims as unverified.
 4. **Review independently.** Dispatch a fresh, read-only reviewer with the brief, diff, constraints, and implementer report.
-5. **Fix loop.** Return actionable findings to the implementer. Re-review only findings and the fix diff; repeat until accepted or blocked.
+5. **Fix loop.** Return actionable findings to the implementer. Re-review only findings and the fix diff; use up to three fix/re-review rounds by default, then adjudicate or escalate. Never accept unresolved blocking findings.
 6. **Accept the task.** Record change reference, evidence, review verdict, and unresolved concerns before proceeding.
 
 ## Coordinator rules
 - Keep one authoritative coordinator responsible for sequencing, integration, and acceptance.
 - Do not dispatch dependent tasks until prerequisites are accepted.
-- Do not let workers write overlapping files concurrently. Serialize shared ownership or assign one owner.
+- Assign one committing implementer per worktree and Git ref. Parallel writers must have separate worktrees and branches with non-overlapping task ownership. The coordinator integrates accepted ranges serially. If safe isolation is unavailable, run writers sequentially.
 - Do not accept implementer self-review as the independent review gate.
 - Give reviewers the actual diff; do not ask them to trust summaries.
 - Reviewers should not rerun broad suites by default; use focused checks to resolve concrete doubts.
-- Escalate architectural ambiguity, missing context, unexpected scope, or repeated failure.
+- For stalled or lost workers and cases where the host cannot resume a worker, follow the [failure recovery procedure](../references/coordination-and-verification.md#failure-recovery). Escalate architectural ambiguity, missing context, unexpected scope, or repeated failure.
 - If separate reviewer contexts are unavailable, disclose the limitation and use an explicitly weaker process; do not claim independent review.
 
 ## Completion
@@ -40,6 +40,8 @@ After all tasks are accepted, run the plan closing checks, then independently re
 
 ## Prompt templates and references
 Use [implementer-prompt.md](prompts/implementer-prompt.md), [task-reviewer-prompt.md](prompts/task-reviewer-prompt.md), and [re-review-prompt.md](prompts/re-review-prompt.md) as starting templates. Read [task-loop-and-review.md](references/task-loop-and-review.md) for the acceptance gate and [rationalizations-and-examples.md](references/rationalizations-and-examples.md) for failure patterns.
+
+Use [host-neutral effort guidance](../references/orchestration-patterns.md#model-and-effort-selection) if the host supports selecting a model or effort level.
 
 ## Provenance
 Adapted for DevForge from the Subagent-Driven Development workflow in [obra/superpowers](https://github.com/obra/superpowers), synchronized to v7.1.0 at commit `522986dabe61efd8bee711a6ffe30df679cf6195`. Routing, runtime-neutral constraints, and DevForge boundaries are local adaptations.

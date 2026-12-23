@@ -1,11 +1,14 @@
 from pathlib import Path
 import hashlib
+import re
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[4]
 SKILLS_ROOT = ROOT / ".agent" / "skills"
 AUTOFORGE_PATH = SKILLS_ROOT / "AutoForge" / "SKILL.md"
+LIFECYCLE_PATH = AUTOFORGE_PATH.parent / "references/software-lifecycle.md"
+INTERACTION_RATIONALE = AUTOFORGE_PATH.parent / "references/interaction-rationale.md"
 FFMPEG_UPSTREAM_SKILL_PATH = SKILLS_ROOT / "DemoForge" / "references" / "ffmpeg" / "upstream" / "SKILL.md"
 
 MIXED_ENDING_REPAIRS = (
@@ -22,6 +25,7 @@ MIXED_ENDING_REPAIRS = (
 class UniversalRoutingContractTests(unittest.TestCase):
     def setUp(self):
         self.autoforge = AUTOFORGE_PATH.read_text(encoding="utf-8")
+        self.lifecycle = LIFECYCLE_PATH.read_text(encoding="utf-8")
 
     def test_all_skill_entrypoints_handoff_to_autoforge(self):
         entrypoints = sorted(SKILLS_ROOT.rglob("SKILL.md"))
@@ -52,45 +56,44 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertIn("Every directly invoked DevForge skill", self.autoforge)
         self.assertNotIn("autonomous-development/precontext/SKILL.md", self.autoforge)
 
-    def test_project_precontext_is_integrated_inline(self):
-        required_sections = (
-            "### Project precontext: mandatory orientation before development",
-            "#### 1. Codebase Knowledge Graph Orientation",
-            "#### 2. Primary Required Reading",
-            "#### 3. Domain-Specific Reading",
-            "#### 4. Universal Pre-Modification Checklist",
-            "#### 5. Token Optimization & Context Efficiency Protocol",
-        )
-        for section in required_sections:
-            with self.subTest(section=section):
-                self.assertIn(section, self.autoforge)
+    def test_project_precontext_is_required_only_for_the_software_lane(self):
+        _, lifecycle_section = self.autoforge.split("## Software-development lifecycle\n", 1)
+        gate = lifecycle_section.split("\n## ", 1)[0]
+        self.assertIn("(references/software-lifecycle.md)", gate)
+        self.assertIn("before\nproject-dependent decisions", gate)
+        self.assertIn("Non-software routes skip the reference.", gate)
+        self.assertNotIn("## Project precontext", self.autoforge)
+        self.assertIn("including spikes and bounded", self.lifecycle)
 
         for invariant in (
+            "## Project precontext", "## Pre-modification checklist",
             "codebase-memory-mcp", "get_architecture", "search_graph",
             "trace_path", "get_code_snippet", "check_index_coverage",
-            "query_graph", "RULES.md", "DECISIONS.md", "DATA_MODEL.md",
-            "firestore.rules", "fewest tokens",
+            "query_graph", "RULES.md", "DECISIONS.md", "schemas",
+            "authoritative backend/API handlers", "precision, performance and timing",
+            "responsive views, surface parity and themes", "dependency versions",
+            "without omitting safeguards or evidence",
+            "use focused\n   repository reads and search instead and disclose the limitation",
         ):
             with self.subTest(invariant=invariant):
-                self.assertIn(invariant, self.autoforge)
+                self.assertIn(invariant, self.lifecycle)
 
-        for invariant in (
-            "check whether",
-            "If both are available",
-            "use focused repository reads and search instead",
-            "If `codebase-memory-mcp` is available and the project index is current",
-        ):
-            with self.subTest(invariant=invariant):
-                self.assertIn(invariant, self.autoforge)
+        self.assertFalse((AUTOFORGE_PATH.parent / "precontext/SKILL.md").exists())
+        mirror = ROOT / "claude/skills/autoforge"
+        self.assertFalse((mirror / "precontext/SKILL.md").exists())
+        self.assertEqual(
+            (mirror / "references/software-lifecycle.md").read_text(encoding="utf-8"),
+            self.lifecycle,
+        )
 
-        separate_entrypoint = SKILLS_ROOT / "AutoForge" / "precontext" / "SKILL.md"
-        self.assertFalse(separate_entrypoint.exists())
-        self.assertNotIn(".agent/skills/AutoForge/precontext/SKILL.md", self.autoforge)
-
-        claude_autoforge = ROOT / "claude" / "skills" / "autoforge" / "SKILL.md"
-        claude_precontext = ROOT / "claude" / "skills" / "autoforge" / "precontext" / "SKILL.md"
-        self.assertFalse(claude_precontext.exists())
-        self.assertIn(required_sections[0], claude_autoforge.read_text(encoding="utf-8"))
+    def test_routing_matrix_rows_and_directory_fallback(self):
+        matrix = self.autoforge.split("## Universal routing matrix", 1)[1].split("\n## ", 1)[0]
+        rows = [line.strip("|") for line in matrix.splitlines() if line.startswith("|")]
+        self.assertGreater(len(rows), 2)
+        for row in rows:
+            self.assertEqual(len(row.split("|")), 3, row)
+        self.assertIn("only if the selected link or invocation mode is unknown", self.autoforge)
+        self.assertIn("wait for explicit user invocation", self.autoforge)
 
     def test_adhd_interaction_defaults_are_always_active_and_integrated_inline(self):
         required_contract = (
@@ -99,8 +102,6 @@ class UniversalRoutingContractTests(unittest.TestCase):
             "No slash command, opt-in, or activation step is required",
             "keep them active across turns and topic changes",
             "resume these defaults on the next response",
-            "Design assumptions",
-            "Working memory is limited",
             "Lead with the next action",
             "Number multi-step work",
             "Restate current state",
@@ -108,12 +109,24 @@ class UniversalRoutingContractTests(unittest.TestCase):
             "Use grounded time estimates",
             "Cap displayed lists at five items per group",
             "higher-priority instruction",
-            "Pre-send check",
             "ayghri/i-have-adhd",
+            "bc3cc3caab7f4c296ac1fc8ad6b36797bee03825",
+            "(references/interaction-rationale.md)",
         )
         for invariant in required_contract:
             with self.subTest(invariant=invariant):
                 self.assertIn(invariant, self.autoforge)
+
+        self.assertIn("Working memory is limited", INTERACTION_RATIONALE.read_text(encoding="utf-8"))
+        rules = self.autoforge.split("### Output rules (always active)", 1)[1]
+        rules = rules.split("### Exceptions and precedence", 1)[0]
+        self.assertEqual(re.findall(r"(?m)^(\d+)\. ", rules), [str(i) for i in range(1, 11)])
+        for exception in (
+            "explanation or walkthrough", "destructive or irreversible",
+            "debugging loop", "material ambiguity", "necessary substance",
+            "higher-priority instruction",
+        ):
+            self.assertIn(exception, self.autoforge)
 
         standalone_entrypoints = (
             SKILLS_ROOT / "i-have-adhd" / "SKILL.md",
@@ -152,7 +165,6 @@ class UniversalRoutingContractTests(unittest.TestCase):
                 self.assertNotIn(removed_route, self.autoforge)
 
     def test_3jsforge_native_only_package_and_mirrors(self):
-        import re
         canonical = SKILLS_ROOT / "3JSForge"
         claude = ROOT / "claude" / "skills" / "3jsforge"
         topics = ["fundamentals","geometry","materials","lighting","textures","animation","loaders","shaders","postprocessing","interaction","performance","asset-pipeline"]
@@ -220,7 +232,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
     def test_skill_authoring_and_session_diagnosis_bypass_software_precontext(self):
         self.assertIn("do not run software precontext", self.autoforge)
         self.assertIn("strict read-only boundary", self.autoforge)
-        self.assertIn("Do not run this procedure for pure writing", self.autoforge)
+        self.assertIn("Do not run this procedure for pure writing", self.lifecycle)
 
     def test_agentforge_is_conditional_on_actual_subagent_dispatch(self):
         self.assertIn("only after deciding that one or more subagents will actually be dispatched", self.autoforge)
@@ -259,7 +271,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
 
     def test_lifecycle_uses_native_capabilities_with_devforge_policy_fallbacks(self):
         for invariant in (
-            "### Capability-aware workflow selection",
+            "## Capability-aware workflow selection",
             "Discover, do not assume",
             "Prefer native capability",
             "Retain DevForge policy",
@@ -267,11 +279,11 @@ class UniversalRoutingContractTests(unittest.TestCase):
             "Avoid duplicate execution",
             "native planning capability",
             "test-first policy",
-            "references/change-review.md",
+            "(change-review.md)",
             "finishing-a-development-branch",
         ):
             with self.subTest(invariant=invariant):
-                self.assertIn(invariant, self.autoforge)
+                self.assertIn(invariant, self.lifecycle)
 
     def test_redundant_generic_workflow_entrypoints_are_removed(self):
         removed = (
@@ -322,7 +334,8 @@ class UniversalRoutingContractTests(unittest.TestCase):
         change_review = SKILLS_ROOT / "AutoForge" / "references" / "change-review.md"
         self.assertTrue(change_review.is_file())
         self.assertFalse((SKILLS_ROOT / "AutoForge" / "verification-before-completion").exists())
-        self.assertIn("references/change-review.md", self.autoforge)
+        self.assertIn("(change-review.md)", self.lifecycle)
+        self.assertIn("(software-lifecycle.md#operating-contract)", change_review.read_text(encoding="utf-8"))
 
     def test_retained_lifecycle_policy_mirrors_match(self):
         pairs = (
@@ -380,6 +393,36 @@ class AgentForgeContractTests(unittest.TestCase):
         self.assertIn("Essential fields", self.handoffs)
         self.assertIn("Include when relevant", self.handoffs)
         self.assertIn("Omit irrelevant optional fields", self.handoffs)
+
+    def test_worker_routing_state_and_git_ownership_are_explicit(self):
+        sdd = self.AGENTFORGE / "subagent-driven-development"
+        marker = "DevForge routing complete; owner: [OWNER]"
+        self.assertIn(marker, self.handoffs)
+        self.assertIn(marker, AUTOFORGE_PATH.read_text(encoding="utf-8"))
+        for path in (sdd / "prompts").glob("*-prompt.md"):
+            with self.subTest(prompt=path.name):
+                prompt = path.read_text(encoding="utf-8")
+                self.assertIn(marker, prompt)
+                self.assertIn("Do not invoke AutoForge or AgentForge", prompt)
+        implementer = (sdd / "prompts/implementer-prompt.md").read_text(encoding="utf-8")
+        for field in ("Worktree:", "Branch:", "Commit policy:", "Report file:"):
+            self.assertIn(field, implementer)
+        for guide in ((sdd / "SKILL.md").read_text(encoding="utf-8"), self.parallel):
+            self.assertRegex(guide, r"separate worktrees? and branch(?:es)?")
+            self.assertIn("serial", guide)
+
+    def test_resume_and_fix_rounds_have_concrete_limits(self):
+        sdd = self.AGENTFORGE / "subagent-driven-development"
+        guide = (sdd / "SKILL.md").read_text(encoding="utf-8")
+        ledger = (sdd / "references/task-loop-and-review.md").read_text(encoding="utf-8")
+        self.assertIn("three fix/re-review rounds", guide)
+        self.assertIn("Unresolved blocking findings prevent acceptance.", ledger)
+        self.assertIn("Before Task 1 and whenever an executor changes", ledger)
+        self.assertIn("Task <N>: complete (commits <BASE>..<HEAD>, tests: <command> → <result>)", ledger)
+        for helper in ("sdd-workspace", "task-brief", "review-package", "sdd-repo"):
+            with self.subTest(helper=helper):
+                self.assertIn(helper, ledger)
+                self.assertTrue((sdd / "scripts" / helper).is_file())
 
     def test_reviewer_templates_use_actual_artifacts_not_fixed_directories(self):
         self.assertIn("[ACTUAL SPEC ARTIFACT OR PROVIDED CONTENT]", self.spec_prompt)

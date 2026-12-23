@@ -6,10 +6,11 @@ The Subagent-Driven Development specialist is based on
 [obra/superpowers](https://github.com/obra/superpowers) v7.1.0
 (`522986dabe61efd8bee711a6ffe30df679cf6195`). The MIT notice is in
 [subagent-driven-development/LICENSE](subagent-driven-development/LICENSE).
-The four Bash helpers in `subagent-driven-development/scripts/` and the three
-long prompt templates at the specialist root are verbatim copies. The
-specialist workflow, references and concise default prompts are DevForge
+The four Bash helpers in `subagent-driven-development/scripts/` are verbatim
+copies. The specialist workflow, references and concise prompts are DevForge
 adaptations that preserve runtime-neutral capability and approval checks.
+The historical long upstream templates were consolidated into the concise
+prompts to keep one maintained set.
 
 The previous recorded pin was v7.0.2 (`22f0b463e7a5e579904dd6211a520321035526f7`).
 The baseline long prompts and three older helpers matched upstream v6.4.x
