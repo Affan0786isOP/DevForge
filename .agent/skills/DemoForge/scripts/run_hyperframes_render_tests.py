@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent
 FFMPEG = SKILL / "references" / "ffmpeg" / "upstream" / "scripts"
-HF_VERSION = "0.10.10"
+HF_VERSION = "0.10.63"
 GSAP_VERSION = "3.14.2"
 WIDTH, HEIGHT, FPS, RATE = 1280, 720, 30, 48000
 MIN_DURATION, MAX_DURATION = 12.0, 180.0
@@ -355,7 +355,7 @@ def render_variant(root: Path, name: str, duration: float, requested: float,
     qa, logs = folder / "qa", folder / "qa" / "commands"
     qa.mkdir(parents=True, exist_ok=True)
     flags = (["--no-music"] if no_music else []) + (["--no-sfx"] if no_sfx else [])
-    run(["npx", "--yes", f"hyperframes@{HF_VERSION}", "init", str(project), "--non-interactive"],
+    run(["npx", "--yes", f"hyperframes@{HF_VERSION}", "init", str(project), "--non-interactive", "--skip-skills"],
         root, env, logs / "hyperframes-init.log", timeout=900)
     index = project / "index.html"
     if not index.is_file():
@@ -469,6 +469,7 @@ def main() -> int:
         if not FFMPEG.is_dir():
             raise RuntimeError(f"Vendored FFmpeg scripts are missing: {FFMPEG}")
         env = os.environ.copy()
+        env["DO_NOT_TRACK"] = "1"
         env["HYPERFRAMES_SKIP_SKILLS"] = "1"
         env["CI"] = "true"
         run(["npx", "--yes", f"hyperframes@{HF_VERSION}", "browser", "ensure"],

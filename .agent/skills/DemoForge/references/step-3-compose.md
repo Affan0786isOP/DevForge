@@ -49,7 +49,7 @@ Apply [production-craft-standard.md](production-craft-standard.md) during implem
 - **Audio:** treat opt-outs as hard boundaries. Balance enabled music/effects/voice, sync effects to visual events and review the final mix.
 - **Reliability:** preserve originals, use verified local assets and avoid runtime network dependencies. HyperFrames remains the sole composition and final renderer.
 
-Gate: `npx hyperframes check --snapshots` passes with zero errors. Inspect overview PNGs and relevant finding crops; command success alone is not visual approval. Fix findings and rerun.
+Gate: `npx hyperframes@0.10.63 check --snapshots` passes with zero errors. Inspect overview PNGs and relevant finding crops; command success alone is not visual approval. Fix findings and rerun.
 
 ## Audio asset preparation
 
@@ -95,12 +95,12 @@ video. The normal video export must remain entirely voice-agnostic.
 When voice is enabled, use only user-supplied narration or a supplied voiceover file. Do not write narration. Generate audio from the exact approved text through Kokoro:
 
 ```bash
-npx hyperframes tts "<narration text or path to script>" \
+npx hyperframes@0.10.63 tts "<narration text or path to script>" \
   --voice af_heart \
   --output <output-dir>/composition/assets/voiceover.wav
 ```
 
-If the user wants a different Kokoro voice, run `npx hyperframes tts --list`
+If the user wants a different Kokoro voice, run `npx hyperframes@0.10.63 tts --list`
 to see the available options. The command above is the voice implementation
 for this PR and should be used directly.
 
@@ -126,7 +126,7 @@ If extraction is unavailable (no helper, or ffmpeg missing), note it in the brie
 
 ## Beat sync (when a cue source is available)
 
-Get a cue source first (see `audio.md` → "Beat and cue sources"): a bundled preset, `analyze_music_cues.py` on any track (needs Python; run via `uv`), or `npx hyperframes beats` (no Python; needs Hyperframes ≥ 0.6.99). The rich sources (preset / `analyze_music_cues.py`) give two arrays; `hyperframes beats` gives one.
+Get a cue source first (see `audio.md` → "Beat and cue sources"): a bundled preset, `analyze_music_cues.py` on any track (needs Python; run via `uv`), or `npx hyperframes@0.10.63 beats` (no Python; needs Hyperframes ≥ 0.6.99). The rich sources (preset / `analyze_music_cues.py`) give two arrays; `hyperframes beats` gives one.
 
 - **`strongCues`** — high-intensity beats (drops, swells, accents). Use for **major moments**: scene transitions, hero reveals, match payoff, logo landing. Lock 1–3 per video. With `hyperframes beats` (no `strongCues`), take the highest-`strength` beats instead.
 - **`beats`** — the full beat grid. Use to **snap small sequential events** into the music's pulse: cards arriving one by one, stats popping in, sequenced SFX hits.
@@ -168,7 +168,7 @@ Translate the plan into HyperFrames-native composition:
 - Keep all motion deterministic and arbitrary-frame seekable under the `hyperframes-core` contract. No wall-clock animation, timers, unseeded randomness, or render-time network dependencies.
 - Prefer existing HyperFrames primitives and runtimes. Do not import BangMotion's standalone player, preview/export scripts, custom render loop, or a second rendering engine.
 
-Visual QA supplement: after the normal HyperFrames check and snapshot review, use [story-and-visual-qa.md](visual-direction/story-and-visual-qa.md) to assess composition, motion purpose, rhythm, continuity, and anti-slideshow quality. This supplements—not replaces—`npx hyperframes check --snapshots` and exported-MP4 review.
+Visual QA supplement: after the normal HyperFrames check and snapshot review, use [story-and-visual-qa.md](visual-direction/story-and-visual-qa.md) to assess composition, motion purpose, rhythm, continuity, and anti-slideshow quality. This supplements—not replaces—`npx hyperframes@0.10.63 check --snapshots` and exported-MP4 review.
 
 ## Call Hyperframes
 

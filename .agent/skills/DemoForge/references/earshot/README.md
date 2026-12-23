@@ -1,14 +1,14 @@
-# Earshot reference modules for /brag
+# Earshot reference modules for DemoForge
 
 This folder vendors the agent-facing Earshot skills and the supporting
-real-sound scripts/templates so `/brag` can use them as reference modules
+real-sound scripts/templates so `DemoForge` can use them as reference modules
 without registering additional top-level skills.
 
 ## Upstream provenance
 
 - Repository: https://github.com/Leonxlnx/earshot
-- Pinned release: `v0.4.1`
-- Release commit: `4ac3d2ac2b151e1c23376f9ce7f3047a17050013`
+- Pinned release: `v1.0.0`
+- Release commit: `7a7f7c5c70d4a763a1eca4b3666af7c77e313f97`
 - Upstream licence: MIT; see [LICENSE](LICENSE).
 - The vendored skills, references, templates and scripts are from that pinned
   release. The runtime package is installed separately, outside DevForge.
@@ -22,15 +22,15 @@ without registering additional top-level skills.
   process, policy, manifest formats, deterministic mixer, QA, mastering,
   credits and mux tooling.
 - `docs/launch-video-sound.md`: the upstream seven-film launch-sound profile.
-- [OPENVERSE.md](OPENVERSE.md): Brag's Openverse discovery and verification
+- [OPENVERSE.md](OPENVERSE.md): DemoForge's Openverse discovery and verification
   adapter.
 
-These are reference modules owned by `/brag`; do not expose either imported
+These are reference modules owned by `DemoForge`; do not expose either imported
 `SKILL.md` as an additional top-level skill.
 
 ## Optional runtime setup
 
-The default `/brag` workflow does not need Earshot. Only install this runtime
+The default `DemoForge` workflow does not need Earshot. Only install this runtime
 when the user requests `--real-sfx` or `--real-soundtrack`.
 
 Prerequisites: Git, [uv](https://docs.astral.sh/uv/), Python 3.12, FFmpeg
@@ -40,17 +40,16 @@ also expose the `rubberband` audio filter (FFmpeg must be built with
 `--enable-librubberband`). Check with `ffmpeg -hide_banner -filters` and look
 for `rubberband`; when it is unavailable, do not attempt tempo stretching—set
 the design's music `stretch` to `none` or select a compatible FFmpeg build.
-Earshot declares Python >=3.10 and core dependencies including NumPy,
-SciPy, soundfile, soxr, librosa, pyloudnorm, scikit-learn, Pillow, Matplotlib,
-CPU PyTorch and Transformers. This is a substantial optional install, not a
+Earshot declares Python >=3.10 and core dependencies including scientific audio packages. The `listen` extra adds CPU PyTorch and Transformers, and `images` adds the image-report tooling. The vendored real-sound scripts also require pyloudnorm. This is a substantial optional install, not a
 dependency of DevForge itself.
 
 Clone the exact release outside the project repository and create its venv:
 
 ```bash
 mkdir -p "$HOME/.cache/devforge"
-git clone --depth 1 --branch v0.4.1 https://github.com/Leonxlnx/earshot.git "$HOME/.cache/devforge/earshot"
-uv sync --project "$HOME/.cache/devforge/earshot" --python 3.12
+git clone --depth 1 --branch v1.0.0 https://github.com/Leonxlnx/earshot.git "$HOME/.cache/devforge/earshot"
+uv sync --project "$HOME/.cache/devforge/earshot" --python 3.12 --extra listen --extra images
+uv pip install --python "$HOME/.cache/devforge/earshot/.venv/bin/python" pyloudnorm
 "$HOME/.cache/devforge/earshot/.venv/bin/python" -m earshot doctor
 ```
 
@@ -69,8 +68,7 @@ server when it materially improves repeated analysis.
 
 The upstream `mcp` extra is needed only when configuring Earshot as an MCP
 server. The `llm` extra is deliberately excluded: its optional critique sends
-audio to Google Gemini. Never enable it or upload project audio unless the
-user has explicitly consented to that specific upload.
+audio to Google Gemini. Keep the LLM extra disabled and project audio local.
 
 The vendored `earshot/SKILL.md` setup instructions are locally adapted to
 match this rule: they use the pinned `uv sync` runtime setup and mention

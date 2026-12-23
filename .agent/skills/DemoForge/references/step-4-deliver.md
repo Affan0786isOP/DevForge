@@ -4,7 +4,7 @@
 
 ```bash
 cd <output-dir>/composition
-npx hyperframes check   # DemoForge's single pre-render gate — fix every error it reports
+npx hyperframes@0.10.63 check   # DemoForge's single pre-render gate — fix every error it reports
 ```
 
 Fix all errors. `check` is DemoForge's single pre-render gate — run it and fix everything it reports, including WCAG contrast failures (they gate as errors, not warnings). Each contrast finding carries a suggested compliant color, so apply it or adjust within the palette family and re-run `check` — most fixes need no screenshot. There is no per-element contrast escape hatch for real text; the only bypass is `check --no-contrast`, which skips the entire WCAG pass (all-or-nothing), not a way to accept one borderline element. For exact contrast thresholds, layout escape hatches, and reporting details, follow the current hyperframes-cli `check` guidance. `check`'s layout pass backstops the "keep all text readable" creative law — fix any reported overflow.
@@ -12,17 +12,17 @@ Fix all errors. `check` is DemoForge's single pre-render gate — run it and fix
 Capture and inspect visual evidence before rendering:
 
 ```bash
-npx hyperframes check --snapshots
+npx hyperframes@0.10.63 check --snapshots
 ```
 
-Inspect the generated overview PNGs and the crops for relevant findings. The automated gate and human visual inspection are separate requirements: a passing report does not prove the composition looks right. Fix defects and rerun the check. Use `npx hyperframes snapshot` only when you need additional or targeted key frames.
+Inspect the generated overview PNGs and the crops for relevant findings. The automated gate and human visual inspection are separate requirements: a passing report does not prove the composition looks right. Fix defects and rerun the check. Use `npx hyperframes@0.10.63 snapshot` only when you need additional or targeted key frames.
 
 Inspect the contrast coverage in the JSON report as well as the pass/fail status. If visible DOM text is present but the report shows `0/0 text checks` or zero audited elements, contrast is unverified. Inspect sampled frames and skipped elements; if unsupported `oklch()` colors prevent analysis, convert only the affected colors to equivalent sRGB `hex` or `rgb()` values, verify the palette visually, and rerun. Do not use `--no-contrast` to bypass this requirement.
 
 ## Preview
 
 ```bash
-npx hyperframes preview
+npx hyperframes@0.10.63 preview
 ```
 
 Tell the user the preview is running and give them the localhost URL. Invite them to check it before rendering.
@@ -32,19 +32,19 @@ When the production gates pass, render the final output; do not make the user ma
 ## Render
 
 ```bash
-npx hyperframes render --output ../demoforge.mp4
+npx hyperframes@0.10.63 render --output ../demoforge.mp4
 ```
 
 This outputs to `<output-dir>/demoforge.mp4` (one level up from the composition directory).
 
 For a faster iteration render:
 ```bash
-npx hyperframes render --quality draft --output ../demoforge.mp4
+npx hyperframes@0.10.63 render --quality draft --output ../demoforge.mp4
 ```
 
 For final delivery:
 ```bash
-npx hyperframes render --quality high --output ../demoforge.mp4
+npx hyperframes@0.10.63 render --quality high --output ../demoforge.mp4
 ```
 
 ## Optional FFmpeg technical QA
