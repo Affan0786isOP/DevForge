@@ -5,7 +5,7 @@ description: DemoForge composition contract and HyperFrames v0.10.63 reference l
 
 # HyperFrames
 
-Read this contract when composing with DemoForge. Follow [DemoForge Step 4](../../step-4-deliver.md) for preview review and render authorization.
+Use `npx hyperframes@0.10.63 <command>` in a shell with `DO_NOT_TRACK=1`. Pass `--skip-skills` when scaffolding. Load the [composition format](references/format.md) with this contract. Follow [DemoForge Step 4](../../step-4-deliver.md) for preview review and render authorization.
 
 ## Contract
 
@@ -19,10 +19,10 @@ Read this contract when composing with DemoForge. Follow [DemoForge Step 4](../.
 6. No CSS `transform` on an element GSAP transforms; animate transforms, not `left`/`top`/`width`/`height`.
 7. Never `play()`, `pause()` or seek media. A `<video>` keeps its sound with `data-has-audio="true"`, else it is `muted`; music, voice, replacement sound and J/L cuts are a separate `<audio>`.
 8. Every `<audio>` has an `id` or it is left out of the mix. No `crossorigin` on media. Time the `<video>`, never its wrapper.
-9. Only the bundled fonts (`references/format.md`) resolve by name; any other family needs `@font-face` to a file in `assets/fonts/`.
+9. Package the local font files for the families, scripts and weights used in the edit, with matching `@font-face` rules. Bundled fonts and compiler fallback availability are documented in the format.
 10. Asset paths: `assets/...` (no leading `/`), in sub-compositions too.
-11. Grades, grain, blur and vignettes on footage go through `npx hyperframes@0.10.63 media-treatment` (`/media-use`), never CSS filters.
-12. A scene file puts its styles, markup and scripts inside `<template>` and styles its root as `#root`. Intended overflow or overlap: `data-layout-allow-overflow`, `data-layout-allow-overlap`.
+11. Prepare grades, grain, blur and vignettes on supplied footage as local source assets using DemoForge’s authorized media-preparation routes.
+12. A scene file puts its styles, markup and scripts inside `<template>` and styles its root as `#root`. Match each mounted host ID, scene root ID and timeline registration key. Intended overflow or overlap: `data-layout-allow-overflow`, `data-layout-allow-overlap`.
 
 ## References
 

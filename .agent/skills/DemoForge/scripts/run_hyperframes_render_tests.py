@@ -90,6 +90,17 @@ window.__timelines["demoforge-fixture"]=timeline;
 def run(argv: list[str], cwd: Path, env: dict[str, str], log: Path,
         timeout: int = 600, check: bool = True) -> subprocess.CompletedProcess[str]:
     log.parent.mkdir(parents=True, exist_ok=True)
+    if os.name == "nt" and argv[0] in {"npm", "npx"}:
+        command = argv[0]
+        launcher = shutil.which(command)
+        if launcher is None:
+            raise RuntimeError(f"Could not locate {command}.")
+        # Execute npm's JS entry point with Node. A .cmd wrapper invokes
+        # cmd.exe, which can reinterpret project paths containing metacharacters.
+        entrypoint = Path(launcher).parent / "node_modules" / "npm" / "bin" / f"{command}-cli.js"
+        if not entrypoint.is_file():
+            raise RuntimeError(f"Could not locate npm's {entrypoint.name} next to {launcher}.")
+        argv = [shutil.which("node") or "node", str(entrypoint), *argv[1:]]
     try:
         proc = subprocess.run(argv, cwd=cwd, env=env, text=True,
                               capture_output=True, timeout=timeout, check=False)

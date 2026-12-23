@@ -25,7 +25,7 @@ Do not repeat the same transition merely because it is convenient. Reuse a motio
 
 ## HyperFrames implementation
 
-Load existing HyperFrames modules as needed: core composition contract; animation/keyframes for deterministic, seek-safe motion; creative for visual implementation; audio when mixing; CLI for lint/check/render; registry before hand-building reusable blocks. Keep HyperFrames as the only composition and final-render system.
+Load existing HyperFrames modules as needed: the [HyperFrames contract](hyperframes/hyperframes/SKILL.md) and its linked format; optional core recipes; animation/keyframes for deterministic, seek-safe motion; creative for visual implementation; audio when mixing; CLI for lint/check/render; registry before hand-building reusable blocks. Keep HyperFrames as the only composition and final-render system.
 
 Implementation principles:
 - Make the composition express the treatment's premise; do not let a default scaffold dictate the idea.
