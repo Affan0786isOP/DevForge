@@ -22,6 +22,12 @@ if os.name == "nt" and GIT_BASH and GIT_BASH.is_file():
     BASH = str(GIT_BASH)
 
 
+def local_server_env():
+    env = {key: value for key, value in os.environ.items() if not key.startswith("BRAINSTORM_")}
+    env["SUPERPOWERS_DISABLE_TELEMETRY"] = "1"
+    return env
+
+
 def wait_for_server(state, process):
     info = state / "server-info"
     deadline = time.monotonic() + 8
@@ -73,7 +79,8 @@ class VisualCompanionTests(unittest.TestCase):
             state = session / "state"
             content.mkdir()
             state.mkdir()
-            env = dict(os.environ, BRAINSTORM_DIR=str(session), SUPERPOWERS_DISABLE_TELEMETRY="1")
+            env = local_server_env()
+            env["BRAINSTORM_DIR"] = str(session)
             with background_process([NODE, str(SCRIPTS / "server.cjs")], env=env) as process:
                 url = wait_for_server(state, process)["url"]
                 client = build_opener(HTTPCookieProcessor(CookieJar()))
@@ -123,7 +130,7 @@ class VisualCompanionTests(unittest.TestCase):
             result = subprocess.run(
                 [BASH, "-c", shell, "test", BASH, str(SCRIPTS / "start-server.sh"),
                  str(SCRIPTS / "stop-server.sh"), directory],
-                cwd=directory, env=dict(os.environ, SUPERPOWERS_DISABLE_TELEMETRY="1"),
+                cwd=directory, env=local_server_env(),
                 capture_output=True, text=True, timeout=20,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
