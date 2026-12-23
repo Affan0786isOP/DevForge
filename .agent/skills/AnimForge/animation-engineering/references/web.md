@@ -52,13 +52,13 @@ Walk down; stop at the first that fits.
 | --- | --- |
 | Hover, press, color, a state toggle you control with a class or attribute | **CSS transition** |
 | Entry animation on mount, no JS state | **CSS `@starting-style`** |
-| Predetermined motion that must stay smooth while the page is busy loading | **CSS animation** (runs off the main thread) |
+| Predetermined motion that must stay smooth while the page is busy loading | **CSS animation** (eligible `transform` and `opacity` animations can run on the compositor) |
 | Programmatic control with CSS performance, no library | **WAAPI** (`element.animate()`) |
 | Springs, layout animations, exit animations, gesture-driven values | **Motion** (`motion.dev`) |
 
 CSS animations and WAAPI can be compositor-driven when the animated properties and browser support it; neither API guarantees off-main-thread execution for every property. Use CSS for predetermined motion, and a library or JS only when dynamic control, layout, exit, or gesture capabilities justify it.
 
-If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — stop and invoke `pick-ui-library`. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
+If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — consult `pick-ui-library` for a suitable accessible component. Follow its authorization gate before adding a dependency. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
 
 ### 4. Pick the properties
 
@@ -66,7 +66,7 @@ If the task needs a *component* rather than an animation — a toast, a drawer, 
 - **Never `scale(0)`.** Start from `scale(0.9–0.97)` + `opacity: 0`. Nothing in the real world appears from nothing.
 - **`transform-origin` at the trigger** for popovers, dropdowns, menus, tooltips — `var(--transform-origin)` in Base UI. **Modals are exempt**; they're not anchored to a trigger, so they stay centered.
 - **Percentages in `translate()`** are relative to the element's own size — `translateY(100%)` moves by its own height whatever the content. Prefer over hardcoded pixels.
-- **Motion transform shorthands are version-dependent.** Check the installed package's documentation and profile the actual implementation; never assume a shorthand or a full `transform` string is accelerated in every version.
+- **Motion 14.2+ can accelerate eligible independent transforms** such as `x`, `y`, `scale` and `rotate`. For older versions, try a full `transform` string if profiling points to a main-thread shorthand. Confirm the actual path in the installed version and target browser.
 
 - **Never drive a child's transform from a CSS variable on the parent** — it recalculates styles for every child. Set `transform` on the element directly.
 
@@ -97,8 +97,10 @@ Keep bounce at 0.1–0.3, and avoid bounce in most UI — reserve it for drag-to
 Ships with the animation, every time.
 
 ```css
+@keyframes fade { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .element { animation: fade 0.2s ease; } /* keep opacity/color, drop transform-based motion */
+  .element { animation-name: fade; } /* keep the timing, drop movement */
 }
 
 @media (hover: hover) and (pointer: fine) {

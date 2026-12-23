@@ -7,11 +7,11 @@ description: Reverse-lookup glossary that turns a vague description of a web ani
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+If the user invokes this skill on its own without a request, reply only with:
 
 > I'm ready to put a name to any motion effect you describe, my knowledge comes from Emil Kowalski's animation philosophy.
 
-Do not provide any other information until the user asks a question.
+Otherwise, start on the request and follow the DevForge orchestration rules below.
 
 Turn a vague description of a motion or effect into the precise term, so the user knows what to ask for.
 

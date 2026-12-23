@@ -48,9 +48,9 @@ class Tools(unittest.TestCase):
         with sqlite3.connect(db) as c:
             self.assertEqual(c.execute("SELECT COUNT(*) FROM history").fetchone()[0],20)
 
-    def svg(self,body,name="source.svg"):
+    def svg(self,body,name="source.svg",box="0 0 400 200"):
         p = self.folder/name
-        p.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">'+body+'</svg>',encoding="utf-8")
+        p.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="{box}">{body}</svg>',encoding="utf-8")
         return p
 
     def test_rough(self):
@@ -84,6 +84,26 @@ class Tools(unittest.TestCase):
         r = run("check.py",bad,"--out",self.folder/"bad")
         self.assertNotEqual(r.returncode,0,r.stdout)
         self.assertIn("low contrast",r.stdout)
+
+    @unittest.skipUnless(os.environ.get("CREATIVEFORGE_RENDER_TESTS")=="1","optional renderer")
+    def test_contrast_ring(self):
+        edge = self.svg(
+            '<rect width="400" height="200" fill="black"/>'
+            '<rect x="396" width="4" height="200" fill="white"/>'
+            '<text x="-1" y="95" font-family="sans-serif" font-size="20" fill="#777777">I</text>',
+            "edge.svg",
+        )
+        small_units = self.svg(
+            '<rect width="0.05" height="0.025" fill="white"/>'
+            '<text x="0.01" y="0.015" font-family="sans-serif" font-size="0.006" fill="#eeeeee">Low contrast</text>',
+            "small.svg",
+            box="0 0 0.05 0.025",
+        )
+        result = run("check.py", edge, "--out", self.folder/"edge")
+        self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+        result = run("check.py", small_units, "--out", self.folder/"small")
+        self.assertEqual(result.returncode, 1, result.stdout+result.stderr)
+        self.assertIn("low contrast", result.stdout)
 
 if __name__ == "__main__":
     unittest.main()

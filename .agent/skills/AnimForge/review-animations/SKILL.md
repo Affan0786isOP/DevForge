@@ -12,11 +12,11 @@ Use the shared [motion policy](../references/motion-policy.md) as the normative 
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+If the user invokes this skill on its own without a request, reply only with:
 
 > I'm ready to review your animations against a high craft bar, my standards come from Emil Kowalski's animation philosophy.
 
-Do not provide any other information until the user asks a question.
+Otherwise, start on the request and follow the DevForge orchestration rules below.
 
 A specialized review skill. It does ONE thing: review animation and motion code against a high craft bar. It does not write features, fix unrelated bugs, or review non-motion code. If asked to review general code, decline and point to a general review skill.
 
@@ -67,6 +67,7 @@ Flag these on sight, hard:
 - Keyframes on toasts, toggles, or anything added/triggered rapidly
 - Repeated layout animation without a constrained, justified exception or performance evidence
 - Unverified assumptions about shorthand acceleration for the installed Motion version, or repeated layout animations while the page is busy
+- Motion independent transforms dropping frames under load. Check version eligibility (14.2+) and the actual rendering path.
 - Updating a CSS variable on a parent to drive a child transform (style recalc storm)
 - Missing `prefers-reduced-motion` handling on movement
 - Ungated `:hover` motion
