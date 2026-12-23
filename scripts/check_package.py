@@ -26,7 +26,11 @@ def check():
                     canonical = posixpath.normpath(posixpath.join(src.parent.relative_to(SKILLS.parents[1]).as_posix(), link))
                     if canonical.startswith(".agent/skills/"):
                         root, _, tail = canonical[len(".agent/skills/"):].partition("/")
-                        url = posixpath.relpath(mapping[root] + "/" + tail, posixpath.dirname(key))
+                        if root == folder and not link.startswith("../" * len(Path(key).parent.parts) + folder + "/"):
+                            return m[0]
+                        url = "../" * len(Path(key).parent.parts) + mapping[root] + "/" + tail
+                        if link.endswith("/"):
+                            url += "/"
                     else:
                         if not (SKILLS.parents[1] / canonical.split("#")[0]).is_file():
                             raise ValueError(f"{src}: missing project link {link}")
