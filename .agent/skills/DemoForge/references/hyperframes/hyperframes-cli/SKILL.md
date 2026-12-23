@@ -50,7 +50,7 @@ These are the edits Studio itself makes, so the result stays in Studio's shape.
 
 ## Project history
 
-Every write is kept and can be undone. At the start of a turn, `npx hyperframes@0.10.63 history begin --who <you> --label "<plan>"`, then `history --since mine --who <you>` to see what the person changed; build on their edits. A check failed or they say it got worse: `history undo --who <you>`, never hand-edit back. End the turn with `history end`.
+For authorized composition edits, the CLI supports project history and undo receipts. Keep read-only runs free of history writes. Review the scope of a receipt before undoing changes and preserve any other edits.
 
 <!-- /history (trial) -->
 

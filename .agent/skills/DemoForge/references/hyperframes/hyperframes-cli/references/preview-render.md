@@ -163,6 +163,8 @@ Use the local renderer for routine delivery. Hosted, Lambda and Cloud Run render
 
 ## Share a video for review
 
+Sharing transfers project material to an external service. Get explicit approval for the service, intended audience, and uploaded material first.
+
 Use `hyperframes share --public` only when the user explicitly wants anyone with
 the link to access the review. First sign in with `hyperframes auth login`.
 Other first-share choices are `--team`, `--invite-only` and `--private`, subject
