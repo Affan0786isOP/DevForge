@@ -29,6 +29,28 @@ class Tools(unittest.TestCase):
         self.assertEqual(run("seed.py","idea").returncode,0)
         self.assertNotEqual(run("seed.py","text","--only","bogus").returncode,0)
 
+    def test_only_rolls_the_requested_axis(self):
+        result = run("seed.py", "idea", "--only", "verb", "--keep", "verb=replace-me")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertRegex(result.stdout.strip(), r"^verb: (?!replace-me$).+$")
+
+    def test_kept_method_and_color_must_be_compatible(self):
+        result = run("seed.py", "visual", "--keep", "method=x-ray image",
+                     "--keep", "color=one ink only")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("kept axes clash", result.stderr)
+        result = run("seed.py", "visual", "--keep", "method=x-ray image")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("color: the method's own colors", result.stdout)
+
+    def test_history_avoids_a_recent_roll(self):
+        db = self.folder / "history.sqlite3"
+        first = run("seed.py", "idea", "--only", "verb", "--history", db)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        second = run("seed.py", "idea", "--only", "verb", "--history", db)
+        self.assertEqual(second.returncode, 0, second.stderr)
+        self.assertNotEqual(first.stdout, second.stdout)
+
     def test_history_isolation(self):
         a,b = self.folder/"a.sqlite3",self.folder/"b.sqlite3"
         result = run("seed.py","idea","--keep","verb=private-project-value","--history",a)

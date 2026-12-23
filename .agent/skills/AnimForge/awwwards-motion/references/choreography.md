@@ -67,7 +67,7 @@ CSS `linear()` can approximate a sampled spring response with overshoot and sett
 
   /* 4. MATERIAL 3 EMPHASIZED - Google's expressive motion standard
      Source: Material Design 3 motion spec (legacy cubic-bezier fallback)
-     Character: Very slow start, dramatic acceleration, gentle decelerate.
+     Character: Fast start followed by a long, gentle deceleration.
      This is the M3 "emphasized" transition for container transforms,
      shared element transitions, and FAB expansions.
      Use on: container morphs, expand/collapse, shared transitions. */
