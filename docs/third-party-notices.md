@@ -1,5 +1,7 @@
 # Third-Party Notices
 
+See the [current integration record](../docs/integration-record.md) for revised pins, retained adaptations and exclusions. Earlier migration entries describe their original revisions.
+
 Selected SEO support documents and templates in DevForge were restored from AgriciDaniel/claude-seo at commit 468ed5b0d9e3249394783710e54abb02837e326b.
 
 Source: https://github.com/AgriciDaniel/claude-seo  
@@ -551,7 +553,7 @@ SOFTWARE.
 
 ## RustForge — fast-anything (MIT option)
 
-Adapted workflow and documentation from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) at commit `029942b822119bdbcb8a7762c59d257aec026a51`. Upstream is dual-licensed MIT OR Apache-2.0; DevForge elects MIT for this adaptation. Runtime binaries and sources are not vendored. The complete notice is also retained at `.agent/skills/RustForge/references/fast-anything/LICENSE-MIT`.
+Adapted workflow and documentation from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) at release v3.2.0, commit `632f1fbcca5edff8f648c0db286e7555765ccf95`. Upstream is dual-licensed MIT OR Apache-2.0; DevForge elects MIT for this adaptation. Runtime binaries and sources are not vendored. The complete notice is also retained at `.agent/skills/RustForge/references/fast-anything/LICENSE-MIT`.
 
 MIT License
 

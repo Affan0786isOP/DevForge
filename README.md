@@ -29,7 +29,7 @@ From a trusted DevForge checkout, run `python -m pip install PyYAML==6.0.4` in a
 
 Reopen the project and check the host's skill list for AutoForge. If discovery differs, check the host version and project trust settings or use GitHub navigation. Package checks verify files and links. Availability of tools, nested specialists and automatic activation depends on the host. For updates, generate into a separate empty project and review differences before replacing managed files.
 
-**Reuse and distribution.** No repository-wide license has been selected. Review [third-party conditions](docs/third-party-notices.md) before copying or publishing. Some references have AGPL terms and some media assets lack individual permission records. See [contribution and validation instructions](CONTRIBUTING.md).
+**Reuse and distribution.** No repository-wide license has been selected. Review [third-party conditions](docs/third-party-notices.md) before copying or publishing. Some references have AGPL terms and media assets have separate terms. See [contribution and validation instructions](CONTRIBUTING.md).
 
 ## Standalone skills
 
