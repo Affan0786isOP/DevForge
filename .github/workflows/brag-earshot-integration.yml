@@ -49,6 +49,7 @@ jobs:
       - name: Install pinned Earshot in an isolated environment
         run: |
           git clone --depth 1 --branch v0.4.1 https://github.com/Leonxlnx/earshot.git "$RUNNER_TEMP/earshot"
+          test "$(git -C "$RUNNER_TEMP/earshot" rev-parse HEAD)" = 4ac3d2ac2b151e1c23376f9ce7f3047a17050013
           uv sync --project "$RUNNER_TEMP/earshot" --python 3.12
           PY="$RUNNER_TEMP/earshot/.venv/bin/python"
           test -x "$PY"

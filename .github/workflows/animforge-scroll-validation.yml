@@ -52,3 +52,8 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/scroll-smoke"
           node "$GITHUB_WORKSPACE/scripts/test-animforge-scrollshot.mjs" "$GITHUB_WORKSPACE" "${{ matrix.browser }}"
+      - name: Check smooth scrolling, video handling and reduced motion
+        if: matrix.browser == 'chromium'
+        run: |
+          cd "$RUNNER_TEMP/scroll-smoke"
+          node --test "$GITHUB_WORKSPACE/.agent/skills/AnimForge/scroll-animations/tests/scrollshot.test.mjs"

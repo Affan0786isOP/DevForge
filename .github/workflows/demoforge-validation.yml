@@ -137,7 +137,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
-          python -m pip install --disable-pip-version-check Pillow
+          python -m pip install --disable-pip-version-check Pillow==13.0.0
       - name: Render all audio modes through HyperFrames
         env:
           REQUESTED_DURATION: ${{ github.event.inputs.duration_seconds || vars.DEMOFORGE_RENDER_TEST_DURATION_SECONDS || '24' }}

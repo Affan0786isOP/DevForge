@@ -35,19 +35,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Verify default DemoForge remains independent of Earshot
-        run: |
-          python -I - <<'PY'
-          import importlib.util
-          from pathlib import Path
-
-          assert importlib.util.find_spec("earshot") is None
-          skill = Path(".agent/skills/DemoForge/SKILL.md").read_text()
-          assert "--real-sfx" in skill and "--real-soundtrack" in skill
-          assert "These heavier modules are optional" in skill
-          assert "must not be" in skill
-          print("PASS: normal DemoForge does not require Earshot")
-          PY
+      - name: Run default validators without optional Python packages
+        working-directory: .agent/skills/DemoForge/scripts
+        run: python -S -m unittest test_validate_run test_render_helpers
 
       - name: Check vendored Python syntax
         run: |

@@ -19,5 +19,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install PyYAML==6.0.4
-      - run: python scripts/validate.py --core
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.18.0'
+      - name: Install FFmpeg for media fixtures
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Exercise local validators, packages and vendored suites
+        run: python scripts/validate.py
+      - name: Verify audit and polluter shell behavior
+        if: runner.os == 'Linux'
+        run: |
+          bash .agent/skills/QualityForge/security-audit/scripts/audit-repo.test.sh
+          bash "$(find .agent/skills/QualityForge -name find-polluter.test.sh -print -quit)"
       - run: python -I -S scripts/devforge.py route "Fix mobile overscroll" --json
