@@ -148,7 +148,7 @@ Use skill name only, with explicit requirement markers:
 - ❌ Bad: `See skills/testing/test-driven-development` (unclear if required)
 - ❌ Bad: `@skills/testing/test-driven-development/SKILL.md` (force-loads, burns context)
 
-**Why no @ links:** `@` syntax force-loads files immediately, consuming 200k+ context before you need them.
+Use ordinary relative Markdown links for progressive disclosure. In Claude Code, `@path` references in applicable instruction files load the referenced content. Loaded descriptions, instructions, and tool output contribute to context use. Measure the files and output your workflow actually loads. [Claude Code skills reference](https://code.claude.com/docs/en/skills)
 
 ## Flowchart Usage
 

@@ -9,7 +9,7 @@ description: Agent Media OS, the single skill for every media need in a HyperFra
 
 The media OS for HyperFrames: resolve · generate · operate · remember — every media type, one skill, zero context noise.
 
-First run: install and sign in to the `heygen` CLI (the free-usage path), then verify with `node <SKILL_DIR>/scripts/resolve.mjs --doctor`. Setup and providers: `references/setup-providers.md`.
+For the HeyGen catalog or generation, follow [provider setup](references/setup-providers.md) and run `node <SKILL_DIR>/scripts/resolve.mjs --doctor`. Bundled cues and cached assets are available with `--local-only`. Use `--doctor --local-only` to check local dependencies.
 
 Usage telemetry is off by default and always suppressed by `resolve --local-only`. See [telemetry settings](references/meta.md#telemetry).
 

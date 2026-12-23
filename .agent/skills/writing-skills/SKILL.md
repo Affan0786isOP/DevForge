@@ -23,6 +23,8 @@ Load specialized guidance based on the work being performed:
    - Testing discipline-enforcing vs technique skills, closing rationalization loopholes, micro-testing, and common anti-patterns.
    - **Reference File:** Read [testing-and-anti-patterns.md](references/testing-and-anti-patterns.md).
 
+For Anthropic-specific guidance, see [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) and the [Claude Code skills reference](https://code.claude.com/docs/en/skills).
+
 ## Core Universal Invariants
 
 1. **Trigger clarity:** The `description` field states exact activation conditions and does not summarize the workflow.
