@@ -48,7 +48,7 @@ if (typeof SunLight.registerNode === "function") {
 } else {
   renderer.library.addLight(SunLightNode, SunLight); // r186
 }
-// Many point and spot lights: clustered Forward+ shading (DynamicLighting instead avoids recompiles when unshadowed lights come and go)
+// Clustered Forward+ supports many point lights, plus spot lights on r187+.
 renderer.lighting = new ClusteredLighting();
 ```
 

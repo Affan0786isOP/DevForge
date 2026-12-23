@@ -42,8 +42,6 @@ scene.add(mesh);
 function animate() {
   mesh.rotation.y += 0.01;
   renderer.render(scene, camera);
-  // the counters reset at the start of every render() call, so these cover the frame just drawn
-  console.log(`${renderer.info.render.calls} calls, ${renderer.info.render.triangles} triangles, ${renderer.info.memory.textures} textures`);
 }
 
 renderer.setAnimationLoop(animate);
@@ -54,20 +52,16 @@ renderer.setAnimationLoop(animate);
 Optimize what the numbers name, not what a hunch suspects. WebGLRenderer's `renderer.info` object is read after `render()`:
 
 ```javascript
-function animate() {
-  renderer.render(scene, camera);
-  console.table({
-    calls: renderer.info.render.calls, // draw calls submitted by this render
-    triangles: renderer.info.render.triangles,
-    lines: renderer.info.render.lines,
-    points: renderer.info.render.points,
-    geometries: renderer.info.memory.geometries, // geometry buffers live on the GPU
-    textures: renderer.info.memory.textures,
-    programs: renderer.info.programs.length, // compiled shader programs in the cache
-  });
-}
-
-renderer.setAnimationLoop(animate);
+renderer.render(scene, camera);
+console.table({
+  calls: renderer.info.render.calls,
+  triangles: renderer.info.render.triangles,
+  lines: renderer.info.render.lines,
+  points: renderer.info.render.points,
+  geometries: renderer.info.memory.geometries,
+  textures: renderer.info.memory.textures,
+  programs: renderer.info.programs.length,
+});
 ```
 
 Details worth knowing when reading these:
@@ -79,43 +73,48 @@ Details worth knowing when reading these:
 When a frame really has several `render()` calls, accumulate over the whole frame yourself:
 
 ```javascript
-renderer.info.autoReset = false; // render() stops clearing the counters
-
-function animate() {
-  renderer.render(scene, camera);
-  console.log(renderer.info.render.calls); // every render of this frame, summed
-  renderer.info.reset(); // once per frame, after the last render
-}
-
-renderer.setAnimationLoop(animate);
+renderer.info.autoReset = false;
+renderer.info.reset();
+renderer.render(scene, camera);
+// Draw other views or passes here before reading the total.
+console.log(renderer.info.render.calls);
+renderer.info.reset();
+renderer.info.autoReset = true;
 ```
 
-`Timer` gives the frame interval; average it over a second of frames, single frames jitter too much to compare. The interval never drops below one display refresh (16.7 ms at 60 Hz), so it shows dropped frames but not headroom; time the CPU side of the frame with `performance.now()` around the work:
+Record a frame-time distribution over a representative window. Frame interval includes the display refresh cadence and shows dropped frames. Measure CPU submission separately with `performance.now()` around the work. Profile GPU execution with the renderer and hardware's supported timing tools.
 
 ```javascript
 const timer = new THREE.Timer();
-timer.connect(document); // pauses while the tab is hidden
+timer.connect(document);
+const intervals = [];
+const cpuTimes = [];
+const samplesPerWindow = 120;
 
-let interval = 0;
-let cpu = 0;
-let frames = 0;
+function summarize(samples) {
+  const sorted = samples.slice().sort((a, b) => a - b);
+  const percentile = (p) => sorted[Math.ceil(p * sorted.length) - 1];
+  return { p50: percentile(0.5), p95: percentile(0.95), max: sorted.at(-1) };
+}
 
 function animate() {
   timer.update();
-  interval += timer.getDelta(); // seconds since the previous frame, never less than one display refresh
+  const intervalMs = timer.getDelta() * 1000;
   const start = performance.now();
   renderer.render(scene, camera);
-  cpu += performance.now() - start; // CPU time spent in render(); the GPU executes the commands later
-  frames++;
-  if (frames === 60) {
-    console.log(`${((interval / frames) * 1000).toFixed(2)} ms per frame, ${(cpu / frames).toFixed(2)} ms CPU in render()`);
-    interval = 0;
-    cpu = 0;
-    frames = 0;
+  if (intervalMs <= 0) return; // skip visibility resets
+
+  intervals.push(intervalMs);
+  cpuTimes.push(performance.now() - start);
+  if (intervals.length === samplesPerWindow) {
+    console.table({ frameMs: summarize(intervals), renderCpuMs: summarize(cpuTimes) });
+    intervals.length = 0;
+    cpuTimes.length = 0;
   }
 }
 
 renderer.setAnimationLoop(animate);
+// Stop the animation loop and call timer.dispose() when leaving the scene.
 ```
 
 For anything deeper than frame time, use the browser profiler — the Chrome DevTools Performance panel shows long main-thread tasks, scripting versus rendering time, and GPU work on its GPU track. Under WebGPURenderer, `GPUTimer` times the GPU from code (see WebGPU and TSL). The `stats-gl` package shows a live per-frame statistics overlay when you want the numbers always visible.
@@ -209,23 +208,9 @@ mesh.material.needsUpdate = true; // the material rendered without a map before
 ```
 
 - **Size.** A 1024 texture is a quarter of a 2048 one. Author color maps at the size they appear on screen, and let mipmapping handle distance.
-- **Disposal.** `geometry.dispose()` frees its GPU buffers at once; `texture.dispose()` frees the GPU texture once no other undisposed texture shares it (a `texture.clone()` shares the image, and its GPU copy while wrap, filter, format and color space stay the same). Nothing counts meshes, so dispose only what nothing still renders — a mesh that still uses a disposed geometry or texture uploads it again on its next render:
+- **Disposal.** Use the [ownership-aware subtree cleanup](../../loaders/references/native-api.md#dispose-a-subtree) for material arrays, uniform textures, skeletons and image sources. Disposed resources still referenced by a rendered object may be uploaded again.
 
-```javascript
-scene.remove(mesh);
-mesh.geometry.dispose(); // frees the GPU buffers now, even if another mesh still uses this geometry
-
-// material.dispose() releases its shader programs (deleted once no material uses them), never its textures
-for (const value of Object.values(mesh.material)) {
-  if (value?.isTexture) value.dispose();
-}
-mesh.material.dispose();
-mesh.dispose(); // renderer-side state kept for this one object
-
-console.log(renderer.info.memory.textures); // the count drops as each texture frees
-```
-
-To free a whole subtree, traverse it — `object.dispose()` does not visit children. Under WebGPURenderer `memory.geometries` and `memory.textures` stay counts, and the `*Size` fields and `memory.total` add byte estimates; see the WebGPU section.
+Warm up a representative scene and record its baseline `renderer.info.memory`. Repeatedly mount, render, and dispose the test asset, rendering between repeats. Compare the geometry and texture counts with the warmed baseline. Report retained shared resources and renderer-owned allocations separately. Under WebGPURenderer, the `*Size` fields and `memory.total` add byte estimates.
 
 ## Fill Rate
 

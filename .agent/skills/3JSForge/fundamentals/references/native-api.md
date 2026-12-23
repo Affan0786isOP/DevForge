@@ -388,25 +388,16 @@ const loader = new THREE.TextureLoader(manager); // any loader takes a manager
 
 ## Cleanup
 
-```javascript
-scene.remove(mesh);
-// dispose geometry, materials and textures only when nothing else still uses them
-mesh.geometry.dispose();
-const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-for (const material of materials) {
-  for (const value of Object.values(material)) {
-    if (value?.isTexture) value.dispose(); // material.dispose() leaves its textures alone
-  }
-  material.dispose();
-}
-mesh.dispose(); // frees renderer state kept for this object only
+Stop the render loop before releasing a scene. Use the [subtree cleanup recipe](../../loaders/references/native-api.md#dispose-a-subtree) for meshes, material arrays, skeletons, textures and image ownership. Stop controls and timers, unsubscribe listeners, and dispose render targets separately.
 
-renderer.setAnimationLoop(null); // stop the loop
-renderer.dispose(); // frees the renderer's GPU resources; the WebGL context stays alive
-renderer.forceContextLoss(); // also release the context when the canvas is discarded
+```javascript
+renderer.setAnimationLoop(null);
+disposeSubtree(mesh, canDispose); // use the linked helper and your asset ownership check
+renderer.dispose();
+renderer.forceContextLoss(); // optional on WebGL when discarding the whole canvas
 ```
 
-`Object3D.dispose()` releases per-object renderer state (WebGPURenderer bindings, WebGLRenderer instanced-mesh buffers); it does not visit children or free geometry, material or textures. To tear down a subtree, `traverse` it and dispose each mesh as above. A custom Object3D subclass that overrides `dispose()` calls `super.dispose()`. `timer.dispose()` disconnects a connected timer.
+Keep shared renderers alive when only one scene or route unmounts. `timer.dispose()` disconnects a connected timer.
 
 ## Performance
 

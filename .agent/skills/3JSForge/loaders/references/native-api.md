@@ -386,9 +386,11 @@ Blob URLs and data URLs work as loader URLs:
 ```javascript
 async function loadTextureFromBlob(blob) {
   const url = URL.createObjectURL(blob);
-  const texture = await new THREE.TextureLoader().loadAsync(url);
-  URL.revokeObjectURL(url);
-  return texture;
+  try {
+    return await new THREE.TextureLoader().loadAsync(url);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 ```
 
@@ -431,29 +433,71 @@ const copy = SkeletonUtils.clone(gltf.scene);
 scene.add(copy);
 ```
 
-`object.dispose()` frees renderer-side state for that object only (WebGPU bindings, InstancedMesh buffers) and does not visit children or dispose geometry, materials or textures — traverse the subtree:
+### Dispose a subtree
+
+Stop callbacks that update the model, stop its animation actions and release mixer references. Abort outstanding work or ignore stale results before tearing it down. `SkeletonUtils.clone()` creates independent bones and skeletons, while geometry and materials can still be shared with the original.
+
+Use your asset owner's reference counts to determine whether the resources in this subtree have any remaining consumers. In the helper below, `canDispose(resource)` must return true only when the caller owns the resource and all of its consumers are retiring. Include other roots, cached models, texture clones, and CPU-side bitmap users in that decision. A render target owns its attachments, and a skeleton owns its bone texture. Dispose those through their owner. Handle environment resources, render targets, loaders and the renderer in their own teardown.
 
 ```javascript
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+function disposeSubtree(root, canDispose) {
+  const objects = [];
+  const geometries = new Set();
+  const materials = new Set();
+  const skeletons = new Set();
+  const textures = new Set();
+  const bitmaps = new Set();
+  const visitedUniforms = new Set();
 
-const gltf = await new GLTFLoader().loadAsync("model.glb");
-const model = gltf.scene;
-scene.add(model);
+  function collectUniformTextures(value) {
+    if (!value || typeof value !== "object") return;
+    if (value.isTexture) {
+      textures.add(value);
+      return;
+    }
+    const prototype = Object.getPrototypeOf(value);
+    if (!Array.isArray(value) && prototype !== Object.prototype && prototype !== null) return;
+    if (visitedUniforms.has(value)) return;
+    visitedUniforms.add(value);
+    for (const entry of Object.values(value)) collectUniformTextures(entry);
+  }
 
-// ... later
-scene.remove(model);
-model.traverse((child) => {
-  child.dispose(); // per-object renderer state: InstancedMesh buffers, WebGPU bindings
-  if (child.geometry) { // meshes, lines and points
-    child.geometry.dispose();
-    const materials = Array.isArray(child.material) ? child.material : [child.material];
-    for (const material of materials) {
-      for (const value of Object.values(material)) {
-        if (value?.isTexture) value.dispose();
+  root.traverse((object) => {
+    objects.push(object);
+    if (object.geometry) geometries.add(object.geometry);
+    if (object.isSkinnedMesh && object.skeleton) skeletons.add(object.skeleton);
+    const list = Array.isArray(object.material) ? object.material : [object.material];
+    for (const material of list) {
+      if (material) materials.add(material);
+    }
+  });
+  root.removeFromParent();
+
+  const ownedMaterials = [...materials].filter(canDispose);
+  for (const material of ownedMaterials) {
+    for (const value of Object.values(material)) {
+      if (value?.isTexture) textures.add(value);
+    }
+    collectUniformTextures(material.uniforms);
+  }
+
+  const ownedTextures = [...textures].filter(canDispose);
+  if (typeof ImageBitmap !== "undefined") {
+    for (const texture of ownedTextures) {
+      const sources = texture.source?.data;
+      for (const image of Array.isArray(sources) ? sources : [sources]) {
+        if (image instanceof ImageBitmap && canDispose(image)) bitmaps.add(image);
       }
-      material.dispose();
     }
   }
-});
+
+  for (const object of objects.filter(canDispose).reverse()) object.dispose?.();
+  for (const skeleton of [...skeletons].filter(canDispose)) skeleton.dispose();
+  for (const geometry of [...geometries].filter(canDispose)) geometry.dispose();
+  for (const material of ownedMaterials) material.dispose();
+  for (const texture of ownedTextures) texture.dispose();
+  for (const bitmap of bitmaps) bitmap.close();
+}
 ```
 
+The ownership predicate reads the already calculated last-consumer state. Update reference counts for the departing subtree before calling it and keep those results stable during disposal. For a model loaded and used exclusively by one owner, with no shared or cached resources, `disposeSubtree(model, () => true)` retires the whole model. Call the helper once per retiring root. `Texture.dispose()` releases renderer state. The final owner of an `ImageBitmap` closes it separately, after disposing the textures that use it.

@@ -28,7 +28,7 @@ Own native Three.js only: the installed `three` package and official addons, in 
 | Animation | [animation](animation/SKILL.md) |
 | Loaders | [loaders](loaders/SKILL.md) |
 | Shaders | [shaders](shaders/SKILL.md) |
-| Postprocessing | [postprocessing](postprocessing/SKILL.md) |
+| Postprocessing, including TSL bloom, outlines and ambient occlusion | [postprocessing](postprocessing/SKILL.md) |
 | Interaction | [interaction](interaction/SKILL.md) |
 | Performance | [performance](performance/SKILL.md) |
 | glTF preparation and compression | [asset-pipeline](asset-pipeline/SKILL.md) |

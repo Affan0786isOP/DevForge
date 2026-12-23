@@ -366,6 +366,7 @@ welded.computeTangents();
 
 // MikkTSpace tangents follow the glTF convention. Await MikkTSpace.ready before using the WASM addon.
 // This converts merged to non-indexed geometry in place.
+await MikkTSpace.ready;
 BufferGeometryUtils.computeMikkTSpaceTangents(merged, MikkTSpace);
 ```
 
@@ -423,5 +424,5 @@ mesh.geometry.dispose(); // frees the GPU buffers at once, even while another me
 mesh.material.dispose(); // its textures need their own texture.dispose()
 ```
 
-To free a whole subtree, traverse it as in Common Mistakes. InstancedMesh.dispose() additionally frees its instance buffers and morph texture.
+To free a whole subtree, use the [ownership-aware cleanup recipe](../../loaders/references/native-api.md#dispose-a-subtree). InstancedMesh.dispose() additionally frees its instance buffers and morph texture.
 
