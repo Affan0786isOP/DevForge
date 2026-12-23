@@ -353,7 +353,7 @@ Configure the native stack. Never rebuild a screen transition in JS: the native 
 ```jsx
 // Module scope — layout-animation builders live outside the component.
 const TOAST_ENTER = FadeInDown.duration(240).easing(EASE_OUT);
-const TOAST_EXIT = FadeOutDown.duration(250).easing(EASE_OUT);
+const TOAST_EXIT = FadeOutDown.duration(190).easing(EASE_OUT);
 
 <Animated.View
   entering={TOAST_ENTER}
@@ -381,8 +381,9 @@ const armed = useSharedValue(false);
 useAnimatedReaction(
   () => pullDistance.get() > REFRESH_THRESHOLD,
   (isArmed, wasArmed) => {
-    if (isArmed !== wasArmed) {
-      armed.set(isArmed);
+    if (isArmed === wasArmed) return;
+    armed.set(isArmed);
+    if (wasArmed !== null) {
       scheduleOnRN(Haptics.impactAsync, Haptics.ImpactFeedbackStyle.Light);
     }
   }

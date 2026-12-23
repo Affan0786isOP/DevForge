@@ -94,7 +94,7 @@ Keep bounce at 0.1–0.3, and avoid bounce in most UI — reserve it for drag-to
 
 ### 7. Reduced motion and pointer gating
 
-Ships with the animation, every time.
+Keep the resting state visible. For a decorative entrance with visible base styles, this override keeps the original duration and switches the movement to a fade. Give essential content an immediate static state.
 
 ```css
 @keyframes fade { from { opacity: 0; } }
@@ -116,6 +116,8 @@ const closedX = reduce ? 0 : '-100%';
 Reduced motion means **fewer and gentler** animations, not zero — keep transitions that aid comprehension, remove movement and position changes.
 
 ## Recipes
+
+For progressive browser-native scroll and same-document transitions, see [platform motion](platform-motion.md).
 
 For ready-to-build web implementations of common cases — button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, scroll reveal, and drag-to-dismiss — see [recipes-web.md](recipes-web.md). Load it whenever the request matches one of those components; start from the recipe rather than from a blank file.
 
