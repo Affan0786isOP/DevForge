@@ -1,19 +1,195 @@
 #!/usr/bin/env python3
 """Exercise the pinned runtime on isolated, synthetic upstream fixtures.
 
-This checks tool integration, not agent behavior or a release speedup.
+This checks tool integration, not agent behavior or a release speedup. The
+argument is a checkout of the pinned upstream revision, already built with
+`npm run build`. The reference ports below are DevForge-written fixtures.
 """
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
 
+PYTHON_PORT = {
+    "native/squares.rs": """\
+#[no_mangle]
+pub extern "C" fn squares(n: i64) -> i64 {
+    (0..n).map(|i| i * i).sum()
+}
+""",
+    "native/build.py": '''\
+"""Build the Rust library from the project root."""
+import subprocess
+import sys
 
-def run(command, cwd, *, success=True, env=None):
+library = "native/squares" + (".dll" if sys.platform == "win32" else ".so")
+subprocess.run(["rustc", "-O", "--crate-type=cdylib", "native/squares.rs", "-o", library], check=True)
+''',
+    "kernel.py": """\
+import ctypes
+import os
+import sys
+from pathlib import Path
+
+_library = None
+if os.environ.get("FAST_ANYTHING_DISABLE") != "1":
+    try:
+        _name = "squares.dll" if sys.platform == "win32" else "squares.so"
+        _library = ctypes.CDLL(str(Path(__file__).parent / "native" / _name))
+        _library.squares.argtypes = [ctypes.c_int64]
+        _library.squares.restype = ctypes.c_int64
+    except (OSError, AttributeError):
+        _library = None
+
+
+def sum_squares(n):
+    # i64 holds the sum up to this bound; everything else keeps the Python path.
+    if _library is not None and type(n) is int and 0 <= n <= 3_000_000:
+        return _library.squares(n)
+    total = 0
+    for i in range(n):
+        total += i * i
+    return total
+""",
+}
+# Passes the fixture's own small assertions; only the replayed calls expose it.
+PYTHON_WRONG = {
+    "native/squares.rs": """\
+#[no_mangle]
+pub extern "C" fn squares(n: i64) -> i64 {
+    (0..n).map(|i| i * i).sum::<i64>() + i64::from(n > 100)
+}
+""",
+}
+PYTHON_PROBE = [
+    "python",
+    "-c",
+    "import ctypes; real = ctypes.CDLL; hits = []; "
+    "ctypes.CDLL = lambda *a, **k: (real(*a, **k), hits.append(1))[0]; "
+    "import kernel; assert kernel.sum_squares(20) == 2470; print(int(bool(hits)))",
+]
+
+TYPESCRIPT_RUST = """\
+use std::collections::HashSet;
+
+#[no_mangle]
+pub extern "C" fn alloc(len: usize) -> *mut f64 {
+    let mut buffer = Vec::<f64>::with_capacity(len);
+    let pointer = buffer.as_mut_ptr();
+    std::mem::forget(buffer);
+    pointer
+}
+
+/// The pointer must come from `alloc(len)`.
+#[no_mangle]
+pub unsafe extern "C" fn release(pointer: *mut f64, len: usize) {
+    drop(Vec::from_raw_parts(pointer, 0, len));
+}
+
+/// Keeps first occurrences in place (the SameValueZero equality of `includes`).
+/// The pointer must come from `alloc(len)` and hold `len` values.
+#[no_mangle]
+pub unsafe extern "C" fn unique(pointer: *mut f64, len: usize) -> usize {
+    let values = std::slice::from_raw_parts_mut(pointer, len);
+    let mut seen = HashSet::with_capacity(len);
+    let mut kept = 0;
+    for index in 0..len {
+        let value = values[index];
+        let key = if value.is_nan() {
+            f64::NAN.to_bits()
+        } else if value == 0.0 {
+            0
+        } else {
+            value.to_bits()
+        };
+        if seen.insert(key) {
+            values[kept] = value;
+            kept += 1;
+        }
+    }
+    kept
+}
+"""
+TYPESCRIPT_PORT = {
+    "native/unique.rs": TYPESCRIPT_RUST,
+    "native/build.mjs": """\
+// Build the Rust module from the project root.
+import { execFileSync } from "node:child_process";
+
+execFileSync(
+  "rustc",
+  ["--target", "wasm32-unknown-unknown", "--crate-type=cdylib", "-O", "native/unique.rs", "-o", "native/unique.wasm"],
+  { stdio: "inherit" },
+);
+""",
+    "unique.ts": """\
+import { readFileSync } from "node:fs";
+
+type Port = {
+  memory: WebAssembly.Memory;
+  alloc(len: number): number;
+  release(pointer: number, len: number): void;
+  unique(pointer: number, len: number): number;
+};
+
+let port: Port | undefined;
+if (process.env.FAST_ANYTHING_DISABLE !== "1") {
+  try {
+    const bytes = readFileSync(new URL("./native/unique.wasm", import.meta.url));
+    port = new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports as unknown as Port;
+  } catch {
+    port = undefined;
+  }
+}
+
+export function unique(values: number[]): number[] {
+  if (port !== undefined && Array.isArray(values)) {
+    let plain = true;
+    for (let i = 0; plain && i < values.length; i++) plain = typeof values[i] === "number";
+    if (plain) {
+      const length = values.length;
+      const pointer = port.alloc(length);
+      try {
+        new Float64Array(port.memory.buffer, pointer, length).set(values);
+        const kept = port.unique(pointer, length);
+        return Array.from(new Float64Array(port.memory.buffer, pointer, kept));
+      } finally {
+        port.release(pointer, length);
+      }
+    }
+  }
+  const keys: number[] = [];
+  const output: number[] = [];
+  for (const value of values) {
+    if (keys.includes(value)) continue;
+    keys.push(value);
+    output.push(value);
+  }
+  return output;
+}
+""",
+}
+TYPESCRIPT_WRONG = {
+    "native/unique.rs": TYPESCRIPT_RUST.replace(
+        "\n    kept\n}\n", "\n    if len > 1000 { kept - 1 } else { kept }\n}\n"
+    ),
+}
+TYPESCRIPT_PROBE = [
+    "node",
+    "--input-type=module",
+    "-e",
+    "let bound = 0; const Real = WebAssembly.Instance; "
+    "WebAssembly.Instance = class extends Real { constructor(...a) { super(...a); "
+    "if (typeof this.exports.unique === 'function') bound = 1; } }; "
+    "const { unique } = await import('./unique.ts'); "
+    "if (JSON.stringify(unique([3, 2, 3])) !== '[3,2]') process.exit(2); console.log(bound)",
+]
+
+
+def run(command, cwd, *, code=0, env=None):
     result = subprocess.run(
         [str(part) for part in command],
         cwd=cwd,
@@ -21,123 +197,165 @@ def run(command, cwd, *, success=True, env=None):
         capture_output=True,
         timeout=600,
     )
-    if (result.returncode == 0) != success:
+    if result.returncode != code:
         raise AssertionError(
-            f"Unexpected exit {result.returncode}: {command!r}\n"
-            + result.stderr.decode("utf-8", errors="replace")
+            f"Unexpected exit {result.returncode} (expected {code}): {command!r}\n"
+            + result.stdout.decode("utf-8", errors="replace")[-4000:]
+            + result.stderr.decode("utf-8", errors="replace")[-4000:]
         )
     return result.stdout
 
 
-def exercise(binary, source, command, original_file):
+def files(folder):
+    return {
+        path.relative_to(folder).as_posix(): path.read_bytes()
+        for path in sorted(folder.rglob("*"))
+        if path.is_file() and "__pycache__" not in path.parts
+    }
+
+
+def write(folder, sources):
+    for name, text in sources.items():
+        path = folder / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def exercise(cli_js, source, *, workload, focus, app, probe, port, wrong, build, output):
     with tempfile.TemporaryDirectory(prefix="rustforge-fast-") as folder:
         project = Path(folder) / "fixture"
-        shutil.copytree(source, project, ignore=shutil.ignore_patterns(".fast", "__pycache__"))
-        original = project / original_file
-        before = original.read_bytes()
-        env = dict(os.environ, PYTHONUTF8="1")
+        shutil.copytree(source, project, ignore=shutil.ignore_patterns("__pycache__"))
+        sessions = Path(folder) / "sessions"
+        env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", FAST_ANYTHING_HOME=str(sessions))
         env.pop("FAST_ANYTHING_DISABLE", None)
+        file, function = focus.split("::")
+        original = project / file
+        comment = b"\n# changed\n" if file.endswith(".py") else b"\n// changed\n"
 
-        def cli(*args, success=True):
-            return run([binary, *args], project, success=success, env=env)
+        def cli(*args, code=0):
+            return json.loads(run(["node", cli_js, *args, "--json", "--compact"], project, code=code, env=env))
 
-        def app(disabled=False):
-            app_env = dict(env)
+        def switched(command, disabled=False):
+            call_env = dict(env)
             if disabled:
-                app_env["FAST_ANYTHING_DISABLE"] = "1"
-            return run(command, project, env=app_env)
+                call_env["FAST_ANYTHING_DISABLE"] = "1"
+            return run(command, project, env=call_env).strip()
 
-        def native_binding(disabled=False):
-            probe_env = dict(env)
-            if disabled:
-                probe_env["FAST_ANYTHING_DISABLE"] = "1"
-            if original_file.endswith(".py"):
-                probe = ["python", "-c", "import inspect, fuzzy; print(int(inspect.isbuiltin(fuzzy.find_duplicates)))"]
-            else:
-                probe = ["node", "--input-type=module", "-e",
-                         "import { findDuplicates } from './fuzzy.ts'; "
-                         "console.log(Number(Function.prototype.toString.call(findDuplicates).includes('[native code]')))"]
-            return run(probe, project, env=probe_env).strip() == b"1"
+        def bound(disabled=False):
+            return switched(probe, disabled) == b"1"
 
-        baseline = app()
-        assert not native_binding(), "Expected original function before enable"
-        cli("scan", "--explain", "--", *command)
-        scan = json.loads(cli("--json", "scan", "--", *command))
-        candidates = [h for h in scan["hotspots"] if h["worth_porting"]]
-        assert candidates, "No eligible hotspot in synthetic fixture"
-        candidate = candidates[0]
-        expected_function = "find_duplicates" if original_file.endswith(".py") else "findDuplicates"
-        assert candidate["id"].endswith("." + expected_function), candidate["id"]
-        port_id = candidate["id"]
-        port = json.loads(cli("--json", "port", port_id))
-        editable = Path(port["lib_rs"])
-        if not editable.is_absolute():
-            editable = project / editable
-        assert editable.resolve().is_relative_to(project.resolve())
-        assert editable.is_file()
-        cli("enable", port_id, success=False)
-        assert original.read_bytes() == before
+        before = files(project)
+        baseline = switched(app)
+        assert not bound(), "Expected the original function before apply"
 
-        reference = (project / "reference" / "lib.rs").read_text(encoding="utf-8")
-        # Make a compiling but incorrect port from the pinned reference.
-        wrong, replacements = re.subn(
-            r"(?m)^    Ok\(found\.into_iter\(\).*\)$",
-            "    Ok(Vec::new())",
-            reference,
-        )
-        assert replacements == 1, "Reference port changed; re-audit the fixture"
-        editable.write_text(wrong, encoding="utf-8")
-        failed = json.loads(cli("--json", "verify", port_id, success=False))
-        assert failed["built"] and not failed["ok"], "Expected a replay mismatch, not a build failure"
-        cli("enable", port_id, success=False)
-        assert original.read_bytes() == before
+        assert cli("inspect")["project"]["workloads"] == [workload]
+        assert not sessions.exists(), "inspect must not start a session"
+        scan = cli("scan")
+        session = scan["session"]
+        assert scan["scan"]["level"] == "replay"
+        assert all(scan["scan"]["stdoutChecks"].values()), scan["scan"]["stdoutChecks"]
+        plan = cli("plan", "--session", session, "--port", "--target", "rust")["plan"]
+        assert (plan["focus"]["file"], plan["focus"]["name"]) == (file, function), plan["focus"]
+        assert any(c["strategy"] == "port-rust" and c["available"] for c in plan["choices"]), plan["choices"]
+        prepared = cli("prepare", "--session", session, "--port", "--target", "rust", "--focus", focus)
+        attempt = prepared["attempt"]["id"]
+        trial = Path(prepared["workspace"]).resolve()
+        assert trial.is_dir() and trial.is_relative_to(sessions.resolve())
+        verify = ("verify", "--session", session, "--attempt", attempt)
 
-        editable.write_text(reference, encoding="utf-8")
-        verified = json.loads(cli("--json", "verify", port_id))
-        assert verified["ok"] and verified["total"] > 0
+        refused = cli("apply", "--session", session, code=1)
+        assert "winning attempt" in refused["error"]["message"], refused
 
-        # An original-source change must invalidate enable.
-        # Change a recorded function body without changing its actual behavior.
-        # A marker appended outside the function might not invalidate its source hash.
-        if original_file.endswith(".py"):
-            stale = before.replace(b"max_distance", b"max_distance_stale")
-        else:
-            stale = before.replace(b"maxDistance", b"maxDistanceStale")
-        assert stale != before, "Fixture's function parameters changed; re-audit"
-        original.write_bytes(stale)
+        # A compiling but incorrect port: the fixture's own tests pass, replay does not.
+        write(trial, {**port, **wrong})
+        failed = cli(*verify, code=3)["attempt"]["result"]
+        assert failed["status"] == "rejected", failed
+        assert failed["reason"].startswith(f"replay mismatch on {focus}"), failed
+        cli("apply", "--session", session, code=1)
+        assert files(project) == before
+
+        write(trial, port)
+        result = cli(*verify)["attempt"]["result"]
+        assert result["status"] == "keep" and result["level"] == "replay", result
+        replay = result["replay"]
+        assert replay["recorded"] > 0 and replay["heldOut"] > 0 and replay["caught"] > 0, replay
+        assert result["timing"]["speedup"] > 1 and result["timing"]["runs"] >= 3, result["timing"]
+        assert files(project) == before, "Verification changed the project"
+
+        # A project change after the scan must block apply.
+        original.write_bytes(before[file] + comment)
         try:
-            cli("enable", port_id, success=False)
+            refused = cli("apply", "--session", session, code=1)
+            assert "changed since scan" in refused["error"]["message"], refused
+            assert original.read_bytes() == before[file] + comment
         finally:
-            original.write_bytes(before)
+            original.write_bytes(before[file])
 
-        # Explicitly refresh verification after restoring the original.
-        assert json.loads(cli("--json", "verify", port_id))["ok"]
-        cli("enable", port_id)
+        assert "native/" in cli("diff", "--session", session)["diff"]
+        cli("apply", "--session", session)
         try:
-            assert native_binding(), "Enabled function silently fell back to original"
-            assert not native_binding(disabled=True), "Per-run fallback did not restore original function"
-            assert app() == baseline
-            assert app(disabled=True) == baseline
-            checked = json.loads(cli("--json", "check", "--runs", "3", "--max-slowdown", "3"))
-            assert checked["ok"] and checked["verdict"] in {"pass", "inconclusive"}
-            assert len(checked["bench"]["wall_samples"]) == 3
-            assert not checked["bench"].get("output_diff"), "Deterministic fixture output changed"
-            cli("report")
-            assert (project / ".fast" / "report.md").is_file()
-            print(f"{source.name}: replay and rollback fixture, check={checked['verdict']}")
+            # Build outputs of a hand-written port are not installed: the fallback serves first.
+            assert not bound()
+            assert switched(app) == baseline
+            run(build, project, env=env)
+            assert bound(), "Applied port silently fell back to the original"
+            assert not bound(disabled=True), "Per-run switch did not restore the original"
+            assert switched(app) == baseline
+            assert switched(app, disabled=True) == baseline
+            report = Path(cli("report", "--session", session)["report"])
+            assert report.is_file() and (report.parent / "PROOF.md").is_file()
+
+            # A later edit must block undo.
+            applied = original.read_bytes()
+            original.write_bytes(applied + comment)
+            try:
+                refused = cli("undo", "--session", session, code=1)
+                assert "Refusing to overwrite" in refused["error"]["message"], refused
+            finally:
+                original.write_bytes(applied)
         finally:
-            cli("disable", port_id)
-        assert original.read_bytes() == before
-        assert not native_binding(), "Disable did not restore original function"
-        assert app() == baseline
+            cli("undo", "--session", session)
+
+        # Undo restores applied sources; build outputs are left for the caller to remove.
+        leftover = set(files(project)) - set(before)
+        assert output in leftover and all(name.startswith("native/") for name in leftover), leftover
+        shutil.rmtree(project / "native")
+        assert files(project) == before
+        assert not bound(), "Undo did not restore the original function"
+        assert switched(app) == baseline
+        print(f"{source.name}: replay, apply and rollback fixture, speedup={result['timing']['speedup']:.1f}x")
 
 
 def main():
     upstream = Path(sys.argv[1]).resolve()
-    binary = upstream / "target" / "release" / ("fast-anything.exe" if os.name == "nt" else "fast-anything")
-    assert binary.is_file()
-    exercise(binary, upstream / "examples" / "fuzzy-dedupe", ["python", "app.py"], "fuzzy.py")
-    exercise(binary, upstream / "examples" / "fuzzy-dedupe-ts", ["node", "app.ts"], "fuzzy.ts")
+    cli_js = upstream / "dist" / "cli.js"
+    worker = upstream / "bin" / ("fa-worker.exe" if os.name == "nt" else "fa-worker")
+    assert cli_js.is_file() and worker.is_file(), "Build the pinned checkout with `npm run build` first"
+    library = "native/squares.dll" if os.name == "nt" else "native/squares.so"
+    exercise(
+        cli_js,
+        upstream / "examples" / "kernel",
+        workload="squares",
+        focus="kernel.py::sum_squares",
+        app=["python", "main.py"],
+        probe=PYTHON_PROBE,
+        port=PYTHON_PORT,
+        wrong=PYTHON_WRONG,
+        build=["python", "native/build.py"],
+        output=library,
+    )
+    exercise(
+        cli_js,
+        upstream / "examples" / "typescript",
+        workload="catalog",
+        focus="unique.ts::unique",
+        app=["node", "main.ts"],
+        probe=TYPESCRIPT_PROBE,
+        port=TYPESCRIPT_PORT,
+        wrong=TYPESCRIPT_WRONG,
+        build=["node", "native/build.mjs"],
+        output="native/unique.wasm",
+    )
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ Source repository: https://github.com/rewrite-rs/skills
 Pinned source commit: `3401e9684565e101c8da6c196f66c01160f77c9a`  
 License: BSD-3-Clause; full notice is in [LICENSE](../LICENSE).
 
-These links point to the exact upstream skill at the pinned revision. They are external source references, not local DevForge skill entrypoints. Consult the map to select a route; load only the specialist material needed for the current task.
+These links point to the exact upstream skill at the pinned revision. They are external source references, not local DevForge skill entrypoints. Consult the map to select a route and load only the material needed. Resolve requested companion files such as `MAPPING.md` relative to the upstream skill at the same pinned revision.
 
 ## Rust craft
 
@@ -42,7 +42,7 @@ These links point to the exact upstream skill at the pinned revision. They are e
 
 ## Selective acceleration (optional runtime)
 
-- [fast-anything workflow](fast-anything/workflow.md) — profile supported non-Rust applications, select portable CPU hotspots, record representative calls, implement a Rust port, replay, enable in isolation, benchmark and roll back when necessary. Load `port-to-rust` plus the applicable source-language specialist when available; add `rust-testing`, `rust-ffi`, `unsafe-rust`, or `rust-performance` only for a distinct decision. For already-Rust code, use `rust-performance`; for I/O-bound code or unsupported runtimes, use suitable native profiling and the ordinary porting route. Do not run both profiling pipelines merely to satisfy this map.
+- [fast-anything workflow](fast-anything/workflow.md) — measure a representative supported non-Rust workload, prepare a private Rust trial, verify correctness and performance, review the diff, and exercise apply and undo with authorization. Load `port-to-rust` plus the applicable source-language specialist when available. Add `rust-testing`, `rust-ffi`, `unsafe-rust`, or `rust-performance` only for a distinct decision. For existing Rust, use `rust-performance`. For I/O-bound workloads or unsupported runtimes, use suitable native profiling and choose the ordinary porting route if a port is in scope.
 
 ## Routing examples
 

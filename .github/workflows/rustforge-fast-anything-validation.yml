@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: EL4CTEO/fast-anything
-          ref: 029942b822119bdbcb8a7762c59d257aec026a51
+          ref: 632f1fbcca5edff8f648c0db286e7555765ccf95
           path: fast-anything-upstream
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -43,8 +43,13 @@ jobs:
         with:
           node-version: "26"
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install pinned build dependencies without lifecycle scripts
+        working-directory: fast-anything-upstream
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Build pinned runtime in isolated CI checkout
         working-directory: fast-anything-upstream
-        run: cargo build --locked --release
+        run: npm run build
       - name: Exercise synthetic Python and TypeScript ports
         run: python scripts/test-rustforge-fast-anything.py fast-anything-upstream
