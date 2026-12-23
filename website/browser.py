@@ -99,6 +99,41 @@ with sync_playwright() as pw:
           }
           return true
         }"""), width
+    for width, height in [(1280, 720), (390, 844), (320, 640)]:
+        page = browser.new_page(viewport={"width": width, "height": height})
+        page.goto(url + "#mobile-native")
+        page.evaluate("document.fonts.ready")
+        assert "`" not in page.locator("#description").inner_text()
+        assert ".agent/skills/AnimForge/SKILL.md" in page.locator("#description").inner_text()
+        box = page.locator("dialog .copy").bounding_box()
+        assert box["y"] >= 0 and box["y"] + box["height"] <= height, (width, box)
+        page.locator("#file").focus()
+        file = page.locator("#file").bounding_box()
+        assert file["height"] >= 44, file
+        assert file["y"] + file["height"] <= page.locator(".action").bounding_box()["y"], width
+        # Text tops, not boxes: the link has extra tap padding.
+        assert page.evaluate("""() => {
+          const top = (el) => {
+            const r = document.createRange()
+            r.selectNodeContents(el)
+            return r.getClientRects()[0].top
+          }
+          const link = document.querySelector('#file')
+          return Math.abs(top(link) - top(link.closest('dd').previousElementSibling)) < 2
+        }"""), width
+        page.close()
+    for width in [320, 390, 1280]:
+        p.set_viewport_size({"width": width, "height": 800})
+        assert p.evaluate("""() => {
+          const el = document.querySelector('footer p')
+          const r = document.createRange()
+          r.selectNodeContents(el)
+          const tops = [...new Set([...r.getClientRects()].map((x) => Math.round(x.top)))]
+            .sort((a, b) => a - b)
+          const height = parseFloat(getComputedStyle(el).lineHeight)
+          return tops.length > 1 &&
+            tops.slice(1).every((top, i) => Math.abs(top - tops[i] - height) < 2)
+        }"""), width
     direct = browser.new_page()
     direct.goto(url + "#security-audit")
     expect(direct.locator("dialog h2")).to_have_text("security-audit")

@@ -114,8 +114,8 @@ ${order.map(section).join('\n')}
 <h2 id="name" translate="no" tabindex="-1"></h2>
 <p id="description"></p>
 <dl><dt>Family</dt><dd id="family"></dd><dt>Called</dt><dd id="call"></dd><dt>File</dt><dd><a id="file"></a></dd></dl>
-<p id="prompt" class="instruction" translate="no" tabindex="0"></p>
-<button class="copy" aria-controls="prompt">${copyIcon} Copy line for this skill</button></dialog>
+<div class="action"><p id="prompt" class="instruction" translate="no" tabindex="0"></p>
+<button class="copy" aria-controls="prompt">${copyIcon} Copy line for this skill</button></div></dialog>
 </body></html>`
 rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist')
