@@ -60,12 +60,29 @@ function makeRecord(overrides = {}) {
 // Run resolve.mjs with argv passed as a literal array (no shell). Each token is
 // a separate argv entry, so a value with spaces or shell metacharacters can't
 // break out — never build a command string and hand it to a shell.
+function resolverEnv(env) {
+  const result = { ...process.env, DO_NOT_TRACK: "1", ...env };
+  // os.homedir() reads USERPROFILE on Windows. Keep each case's cache private.
+  if (process.platform === "win32" && env?.HOME) {
+    result.USERPROFILE = env.HOME;
+    if (env.PATH) {
+      delete result.Path;
+      const stub = join(env.PATH, "fake-heygen.cjs");
+      if (env.PATH === join(tmp, "bin") && existsSync(stub)) {
+        const preload = stub.replaceAll("\\", "/");
+        result.NODE_OPTIONS = ((result.NODE_OPTIONS || "") + ` --require="${preload}"`).trim();
+      }
+    }
+  }
+  return result;
+}
+
 function runResolve(args, opts = {}) {
   const { env, ...rest } = opts;
   return execFileSync(process.execPath, [RESOLVE_CLI, ...args], {
     cwd: REPO_ROOT,
     encoding: "utf8",
-    env: { ...process.env, DO_NOT_TRACK: "1", ...env },
+    env: resolverEnv(env),
     ...rest,
   });
 }
@@ -75,7 +92,7 @@ function spawnResolve(args, opts = {}) {
   return spawnSync(process.execPath, [RESOLVE_CLI, ...args], {
     cwd: REPO_ROOT,
     encoding: "utf8",
-    env: { ...process.env, DO_NOT_TRACK: "1", ...env },
+    env: resolverEnv(env),
     ...rest,
   });
 }
@@ -85,7 +102,7 @@ function spawnResolveAsync(args, opts = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [RESOLVE_CLI, ...args], {
       cwd: REPO_ROOT,
-      env: { ...process.env, DO_NOT_TRACK: "1", ...env },
+      env: resolverEnv(env),
       stdio: ["ignore", "pipe", "pipe"],
       ...rest,
     });
@@ -191,18 +208,32 @@ test("missing bundled SFX install returns a typed recovery command", () => {
   cleanup();
 });
 
-function writeFakeHeygen(body, exitCode = 0) {
+function writeFakeHeygen(message, exitCode = 0) {
   const binDir = join(tmp, "bin");
   mkdirSync(binDir, { recursive: true });
-  const command = join(binDir, "heygen");
-  writeFileSync(command, `#!/bin/sh\n${body}\nexit ${exitCode}\n`);
-  chmodSync(command, 0o755);
+  if (process.platform === "win32") {
+    // Windows cannot exec a shebang. Redirect only the fixture CLI to Node.
+    writeFileSync(join(binDir, "fake-heygen.cjs"), `
+      const cp = require("node:child_process");
+      const exec = cp.execFileSync;
+      cp.execFileSync = (bin, args, opts) => bin === "heygen"
+        ? exec(process.execPath, ["-e", ${JSON.stringify(
+          `console.${exitCode ? "error" : "log"}(${JSON.stringify(message)}); process.exitCode = ${exitCode};`
+        )}, "--", ...args], opts)
+        : exec(bin, args, opts);
+      require("node:module").syncBuiltinESMExports();
+    `);
+  } else {
+    const command = join(binDir, "heygen");
+    writeFileSync(command, `#!/bin/sh\nprintf '%s\\n' '${message.replaceAll("'", "'\\''")}' ${exitCode ? ">&2" : ""}\nexit ${exitCode}\n`);
+    chmodSync(command, 0o755);
+  }
   return binDir;
 }
 
 test("bundled SFX advises update when the HeyGen CLI is outdated", () => {
   setup();
-  const binDir = writeFakeHeygen('echo "heygen v0.1.5 does not support --headers" >&2', 1);
+  const binDir = writeFakeHeygen('heygen v0.1.5 does not support --headers', 1);
   const result = spawnResolve(["--type", "sfx", "--intent", "whoosh", "--project", tmp, "--json"], {
     env: { HOME: tmp, PATH: binDir },
   });
@@ -215,7 +246,7 @@ test("bundled SFX advises update when the HeyGen CLI is outdated", () => {
 
 test("bundled SFX does not advise installation after a healthy catalog miss", () => {
   setup();
-  const binDir = writeFakeHeygen(`echo '{"data":[]}'`);
+  const binDir = writeFakeHeygen(`{"data":[]}`);
   const result = spawnResolve(["--type", "sfx", "--intent", "whoosh", "--project", tmp, "--json"], {
     env: { HOME: tmp, PATH: binDir },
   });
@@ -444,7 +475,7 @@ test("failed remote freeze removes its reserved placeholder", async () => {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const port = server.address().port;
   const binDir = writeFakeHeygen(
-    `printf '%s\\n' '{"data":[{"id":"asset.jpg","url":"http://127.0.0.1:${port}/asset.jpg"}]}'`,
+    `{"data":[{"id":"asset.jpg","url":"http://127.0.0.1:${port}/asset.jpg"}]}`,
   );
 
   try {
