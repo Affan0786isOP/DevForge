@@ -1,4 +1,4 @@
-# Openverse audio sourcing for /brag
+# Openverse audio sourcing for DemoForge
 
 Openverse is a free, openly licensed media search API. Use it as a discovery
 index, not as the authority for a recording's licence. Anonymous access is

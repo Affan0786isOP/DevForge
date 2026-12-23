@@ -117,7 +117,7 @@ Read [references/step-4-deliver.md](references/step-4-deliver.md).
 For optional independent media measurements and frame sampling, follow [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md). The final MP4 is read-only to FFmpeg; HyperFrames remains the sole renderer.
 
 1. Complete the pre-render check and use [Step 4](references/step-4-deliver.md#preview-and-render-authorization) for preview inspection and the render decision.
-2. Once authorized, render `<output-dir>/demoforge.mp4`. DemoForge's supported delivery container is MP4 (H.264-compatible); `--format` selects aspect ratio, not a container. Do not promise or produce alternate container formats as part of this workflow.
+2. Once authorized, render `<output-dir>/demoforge.mp4`. DemoForge's supported delivery container is MP4 (H.264-compatible); `--format mp4` selects the output container. Set aspect ratio through the composition dimensions. Do not promise or produce alternate container formats as part of this workflow.
 3. Inspect representative frames from the **exported MP4**, not only the source composition: hook, key product moments, transitions and ending. Check for clipping, overlap, illegible type, missing/black media, flicker and timing defects.
 4. Listen to the final audio mix when audio is present. Check intelligibility, balance, clipping, unwanted silence and sync. Do not claim listening if playback was unavailable; report that limitation.
 5. Pick a settled poster frame and save `demoforge.jpg` as a separate image; never bake it into frame zero.

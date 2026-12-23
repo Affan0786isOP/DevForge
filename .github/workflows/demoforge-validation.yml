@@ -85,7 +85,7 @@ jobs:
       - name: Check canonical and Claude DemoForge mirror parity
         run: |
           set -euo pipefail
-          cmp .agent/skills/DemoForge/SKILL.md claude/skills/demoforge/SKILL.md
+          python scripts/check_package.py
           cmp .agent/skills/DemoForge/assets/sfx/README.md claude/skills/demoforge/assets/sfx/README.md
           cmp .agent/skills/DemoForge/assets/sfx/source-manifest.json claude/skills/demoforge/assets/sfx/source-manifest.json
           cmp .agent/skills/DemoForge/references/audio.md claude/skills/demoforge/references/audio.md

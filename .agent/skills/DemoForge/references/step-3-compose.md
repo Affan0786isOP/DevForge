@@ -60,7 +60,7 @@ mkdir -p <output-dir>/composition/assets/music
 cp <skill-dir>/assets/music/<track>.mp3 <output-dir>/composition/assets/music/
 ```
 
-`<skill-dir>` is this skill's own directory (see "Skill directory" in `SKILL.md`).
+`<skill-dir>` is this skill's own directory (the directory containing DemoForge's top-level `SKILL.md`).
 
 Hyperframes copies any SFX it selects into the same `assets/` tree after choosing exact files.
 

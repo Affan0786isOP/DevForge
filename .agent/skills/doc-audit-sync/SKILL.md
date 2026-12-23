@@ -67,7 +67,7 @@ Run an in-session scan to search for stale keywords across all doc files:
   - Use surgical edits (`replace_file_content` / targeted line replacements).
   - Never overwrite entire existing files unless authoring a completely new document.
 - **For Missing Documents (Create New):**
-  - If baseline documents identified in Step 1 do not exist, bootstrap them using authoritative facts extracted in Steps 2 and 3:
+  - List missing documents and explain their value. Only create files the user requested or approved, using verified facts from Steps 2 and 3. Possible examples include
     - Create `.ai/` context files (`CONTEXT.md`, `RULES.md`, `DECISIONS.md`) to guide future agent workflows.
     - Create `docs/ARCHITECTURE.md` or `README.md` if the repository lacks orientation documents.
     - Create `CHANGELOG.md` seeded with initial version history or recent git commits.

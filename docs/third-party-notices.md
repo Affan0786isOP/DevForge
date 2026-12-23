@@ -501,7 +501,7 @@ The complete source/hash/size inventory is `.agent/skills/DemoForge/assets/sfx/s
 
 ## DemoForge — FFmpeg Skill — MIT
 
-DemoForge vendors the local media-tool runtime and reference documentation from [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), pinned to commit `e710a9a822c13cba25374fc2529f2322eeab501b` (2026-12-01). The upstream `SKILL.md`, `scripts/`, `references/`, and complete MIT license are retained under `.agent/skills/DemoForge/references/ffmpeg/upstream/`. The integration is an optional source-media preparation and read-only final-MP4 QA module; HyperFrames remains DemoForge's sole composition, audio-mix, and final-render system. Upstream source files are retained verbatim; DemoForge-specific routing and boundaries are documented in `.agent/skills/DemoForge/references/ffmpeg/SKILL.md`.
+DemoForge vendors the local media-tool runtime and reference documentation from [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), pinned to commit `6e452fe4f3f1d15787a02c061e4a7736bf1fa2b6` (v4.40.44). The upstream `SKILL.md`, `scripts/`, `references/`, and complete MIT license are retained under `.agent/skills/DemoForge/references/ffmpeg/upstream/`. The integration is an optional source-media preparation and read-only final-MP4 QA module; HyperFrames remains DemoForge's sole composition, audio-mix, and final-render system. Upstream source files are retained verbatim; DemoForge-specific routing and boundaries are documented in `.agent/skills/DemoForge/references/ffmpeg/SKILL.md`.
 
 MIT License
 

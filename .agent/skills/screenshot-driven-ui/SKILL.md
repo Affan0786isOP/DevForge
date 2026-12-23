@@ -9,14 +9,14 @@ description: Use when modifying, redesigning, or polishing UI components, heroes
 
 **Core principle:** Visual reality over code assumptions.
 
-CSS classes and JSX structure do not prove how pixels actually render. When modifying interfaces, you must establish an autonomous feedback loop: write code, build, capture real browser screenshots across target viewports, inspect the rendered images directly with `view_file`, critique the visual result, and iterate until the task is completely accomplished.
+CSS classes and JSX structure do not prove how pixels actually render. When modifying interfaces, you must establish an autonomous feedback loop: write code, build, capture real browser screenshots across target viewports, inspect the rendered images directly with the available image viewer, critique the visual result, and iterate until the task is completely accomplished.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │                   SCREENSHOT-DRIVEN VISUAL FEEDBACK LOOP                │
 │                                                                        │
 │   1. CODE    ──→  2. BUILD   ──→  3. CAPTURE   ──→  4. INSPECT         │
-│   (Surgical       (npm run        (Playwright       (view_file         │
+│   (Surgical       (npm run        (Playwright       (view PNGs         │
 │    JSX/CSS)        build)          multi-device)     PNG in context)   │
 │                                                            │           │
 │   5. CRITIQUE                                              ▼           │
@@ -64,43 +64,38 @@ Run a lightweight headless browser runner (Playwright) that navigates to the tar
 ```javascript
 // scratch/verify-ui.mjs
 import { chromium } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
 
-async function capture() {
-  const browser = await chromium.launch();
-  const context = await browser.newContext({
-    viewport: { width: 1440, height: 900 }
-  });
-  const page = await context.newPage();
-
-  // Suppress first-visit modal interruptions if needed (e.g. welcome modals or onboarding tours)
-  await page.addInitScript(() => {
-    localStorage.setItem('app_welcome_seen', 'true');
-    localStorage.setItem('app_welcome_dismissed', 'true');
-  });
-
-  await page.goto('http://127.0.0.1:5173/');
-  await page.waitForTimeout(600); // Allow fonts, transitions, and 3D scenes to settle
-
-  await page.screenshot({ path: `${ARTIFACT_DIR}/desktop-view.png` });
-
-  // Test dynamic interaction states
-  const nextBtn = page.getByRole('button', { name: /next/i });
-  if (await nextBtn.isVisible()) {
-    await nextBtn.click();
-    await page.waitForTimeout(500);
-    await page.screenshot({ path: `${ARTIFACT_DIR}/desktop-view-next.png` });
+const dir = resolve(process.env.ARTIFACT_DIR || 'scratch/ui-captures');
+await mkdir(dir, { recursive: true });
+const browser = await chromium.launch();
+try {
+  for (const [width, height] of [[1440,900],[1366,768],[1280,720],[390,844],[375,667]]) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.goto(process.env.UI_URL || 'http://127.0.0.1:5173/');
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const capture = state => page.screenshot({
+      path: resolve(dir, [width, height, state].join('-') + '.png')
+    });
+    await capture('initial');
+    // For a carousel fixture, scope this selector to its next-slide control.
+    const next = page.getByRole('button', { name: /^next slide$/i });
+    if (await next.isVisible()) {
+      await next.click();
+      await page.waitForTimeout(500);
+      await capture('next');
+    }
+    await page.close();
   }
-
+} finally {
   await browser.close();
 }
-capture().catch(console.error);
 ```
 
 ### 4. Inspect
-Open and view the captured PNG files directly using `view_file`:
-```
-view_file(AbsolutePath="<artifact-dir>/desktop-view.png")
-```
+Open each PNG in the available image viewer. If visual inspection is unavailable, report which checks remain unverified.
+
 Never claim a UI change is done without having inspected the rendered image.
 
 ### 5. Critique & Iterate
@@ -130,7 +125,7 @@ Always capture across these distinct form factors to guarantee responsive resili
 
 ## Visual Critique Checklist
 
-When inspecting screenshots via `view_file`, check:
+When inspecting screenshots via `view PNGs`, check:
 
 1. **Luminance Contrast & Clarity:**
    - Are thin lines, neon glows, or cyan marks clearly visible against their background?
@@ -152,7 +147,7 @@ When inspecting screenshots via `view_file`, check:
 
 | Pitfall | Root Cause | Fix |
 |---|---|---|
-| Claiming "looks great" without viewing image | Relying on code syntax alone | Call `view_file` on the screenshot before writing your response |
+| Claiming "looks great" without viewing image | Relying on code syntax alone | Call `view PNGs` on the screenshot before writing your response |
 | Testing only 1920×1080 | Missing laptop and mobile constraints | Run Playwright across the 5 viewports in the matrix |
 | First-visit modals blocking hero | Fresh local storage in browser context | Use `addInitScript` to pre-seed dismissed flags in test script |
 | Server unreachable in Windows sandbox | Cross-process local network isolation | Probe in same command or run verify script with bypass sandbox |
