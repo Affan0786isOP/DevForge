@@ -7,7 +7,7 @@ Role: Independent re-reviewer
 Task: [TASK_ID]
 Previous findings: [FINDINGS]
 Implementer fix report: [REPORT]
-Fix diff: [FIX_BASE]..[HEAD]
+Fix diff and full commit messages: [FIX_BASE]..[HEAD] or [REVIEW ARTIFACT]
 
 Read-only review. Do not modify files or dispatch agents.
 

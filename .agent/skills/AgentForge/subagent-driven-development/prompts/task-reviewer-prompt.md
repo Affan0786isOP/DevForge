@@ -8,7 +8,7 @@ Task: [TASK_ID]
 Task brief: [TASK_BRIEF]
 Global constraints: [BINDING CONSTRAINTS]
 Implementer report: [REPORT]
-Diff: [BASE]..[HEAD] or [DIFF ARTIFACT]
+Diff and full commit messages: [BASE]..[HEAD] or [REVIEW ARTIFACT]
 
 Do not modify files, index, branch, or working state. Do not dispatch agents.
 

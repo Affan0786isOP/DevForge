@@ -6,6 +6,7 @@ Replace every bracketed field and remove irrelevant instructions.
 Role: Implementer
 Task: [TASK_ID — objective]
 Read first: [TASK_BRIEF]
+Plan goal and constraints: [BINDING PLAN HEADER]
 Context: [MINIMUM ARCHITECTURAL CONTEXT]
 Inputs: [FILES / ARTIFACTS / ACCEPTED DEPENDENCIES]
 Owned paths/resources: [EXACT SCOPE]

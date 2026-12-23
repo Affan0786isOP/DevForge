@@ -14,11 +14,11 @@ Use when a plan contains multiple independently verifiable implementation tasks 
 - The plan is approved and decomposed into tasks with acceptance criteria.
 - Dependencies and shared-file ownership are explicit.
 - The host's dispatch mechanism and available capabilities are known.
-- The coordinator has established the base revision and working-tree/branch strategy.
+- The coordinator has established the base revision and working-tree/branch strategy. Establish a feature branch before the first edit on a default-branch checkout, unless the user explicitly authorizes working there.
 - If these conditions are not met, clarify or repair the plan before dispatch.
 
 ## Task loop
-1. **Prepare a brief.** Include the exact task, context, constraints, acceptance criteria, owned paths, dependencies, and evidence.
+1. **Prepare a brief.** Include the plan goal and global constraints, the exact task, context, acceptance criteria, owned paths, dependencies, and evidence.
 2. **Dispatch a fresh implementer.** Supply only context required for the task. The implementer must not delegate further or approve its own work.
 3. **Handle the report.** Require status and a durable report containing changes, files, tests, outputs, and concerns. Treat claims as unverified.
 4. **Review independently.** Dispatch a fresh, read-only reviewer with the brief, diff, constraints, and implementer report.
@@ -36,13 +36,13 @@ Use when a plan contains multiple independently verifiable implementation tasks 
 - If separate reviewer contexts are unavailable, disclose the limitation and use an explicitly weaker process; do not claim independent review.
 
 ## Completion
-After all tasks are accepted, review the aggregate change, run integration/regression checks, confirm acceptance criteria have evidence, and report tasks, commits, verification, reviews, and risks. Branch completion/merge decisions remain with the owning lifecycle workflow and user authorization.
+After all tasks are accepted, run the plan closing checks, then independently review the aggregate change and confirm the acceptance evidence. Report tasks, commits, verification, reviews, rulings, deferred minor findings, and risks. Carry deferred findings into the PR description if one is authorized. Branch completion/merge decisions remain with the owning lifecycle workflow and user authorization.
 
 ## Prompt templates and references
 Use [implementer-prompt.md](prompts/implementer-prompt.md), [task-reviewer-prompt.md](prompts/task-reviewer-prompt.md), and [re-review-prompt.md](prompts/re-review-prompt.md) as starting templates. Read [task-loop-and-review.md](references/task-loop-and-review.md) for the acceptance gate and [rationalizations-and-examples.md](references/rationalizations-and-examples.md) for failure patterns.
 
 ## Provenance
-Adapted for DevForge from the Subagent-Driven Development workflow in [obra/superpowers](https://github.com/obra/superpowers), pinned at commit `22f0b463e7a5e579904dd6211a520321035526f7`. Routing, runtime-neutral constraints, and DevForge boundaries are local adaptations.
+Adapted for DevForge from the Subagent-Driven Development workflow in [obra/superpowers](https://github.com/obra/superpowers), synchronized to v7.1.0 at commit `522986dabe61efd8bee711a6ffe30df679cf6195`. Routing, runtime-neutral constraints, and DevForge boundaries are local adaptations.
 
 
 ## DevForge Orchestration (Mandatory)

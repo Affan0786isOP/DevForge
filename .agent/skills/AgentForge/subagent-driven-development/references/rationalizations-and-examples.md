@@ -1,6 +1,7 @@
 # Rationalizations and Workflow Examples
 
 ## Common rationalizations
+- "I can start editing on the default branch and branch later." Establish the feature branch before the first edit unless the user explicitly authorizes working on the default branch.
 - "The implementer already reviewed it." Self-review is not an independent review gate.
 - "The diff is small, so review is unnecessary." Keep review proportional, but retain the selected workflow's acceptance gate.
 - "Tests passed, so the task is correct." Tests cover behavior; they do not prove full spec compliance.
