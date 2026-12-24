@@ -107,8 +107,17 @@ for this PR and should be used directly.
 Wire it into the composition on its own track. Music ducks to 0.12–0.15 for the duration of the voiceover, then returns to its normal level:
 
 ```html
-<audio id="vo" data-start="0" data-track-index="3" data-volume="1" src="assets/voiceover.wav"></audio>
+<audio id="vo" data-start="2" data-track-index="3" data-volume="1" src="assets/voiceover.wav"></audio>
 ```
+
+Duck the music with a volume lane. The lane multiplies `data-volume`, so set the music element to `data-volume="1"` and put the actual levels in the lane. Keeping `0.35` there makes the music far too quiet, and no check reports it. For a voice from 2 s to 8 s:
+
+```html
+<audio id="bg-music" data-start="0" data-duration="12" data-track-index="10" data-volume="1" src="assets/music/<track>.mp3"
+  data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.35},{"t":1.8,"v":0.35},{"t":2,"v":0.13},{"t":8,"v":0.13},{"t":8.3,"v":0.35}]}]}'></audio>
+```
+
+`t` counts from the start of the music clip.
 
 Scene durations must flex to match the generated audio — check the WAV duration after generation and adjust `data-duration` values accordingly. Do not hardcode scene lengths when voiceover is present; let the voice set the pace.
 
