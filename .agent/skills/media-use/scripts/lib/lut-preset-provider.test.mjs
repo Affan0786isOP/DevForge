@@ -22,6 +22,10 @@ import {
 } from "./lut-preset-provider.mjs";
 import { buildCube } from "./cube-build.mjs";
 import { validateCube, validateCubeFile } from "./cube-validate.mjs";
+import { mediaTransport } from "./media-fetch.mjs";
+
+// Downloads bypass globalThis.fetch by default; route them to this file's stubs.
+mediaTransport.fetch = (url, init) => globalThis.fetch(url, init);
 
 // DevForge snapshot of HfColorGradingPresetId from packages/core/src/colorGrading.ts
 // https://github.com/heygen-com/hyperframes/blob/3704863d966aa2bbee305e69b4f8dbfa0b93090b/packages/core/src/colorGrading.ts

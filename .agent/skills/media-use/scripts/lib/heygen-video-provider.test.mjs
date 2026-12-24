@@ -17,6 +17,10 @@ import { basename, dirname, join } from "node:path";
 import { test } from "node:test";
 import { HEYGEN_NOT_AUTHENTICATED_MESSAGE } from "./heygen-cli.mjs";
 import { AVATAR_VIDEO_SIGNIN_MESSAGE } from "./heygen-video-provider.mjs";
+import { mediaTransport } from "./media-fetch.mjs";
+
+// Downloads bypass globalThis.fetch by default; route them to this file's stubs.
+mediaTransport.fetch = (url, init) => globalThis.fetch(url, init);
 
 function cleanupDownload(localPath) {
   if (

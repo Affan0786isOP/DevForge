@@ -1,3 +1,4 @@
+import dns from "node:dns";
 import { shellFixture } from "../../../scripts/lib/test-shell-fixture.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -157,4 +158,24 @@ test("synthResult names a non-zero subprocess exit", () => {
   const res = synthResult({ status: 2 }, "/tmp/none.wav", "kokoro (npx hyperframes tts)");
   assert.equal(res.ok, false);
   assert.match(res.error, /kokoro .* exited with status 2/);
+});
+
+test("synthesizeHeygen downloads audio through the checked transport by default", async (t) => {
+  const realLookup = dns.lookup;
+  t.mock.method(dns, "lookup", (host, options, callback) =>
+    host === "media.example"
+      ? callback(null, [{ address: "127.0.0.1", family: 4 }])
+      : realLookup(host, options, callback),
+  );
+  const globalFetch = t.mock.method(globalThis, "fetch", async () => new Response("unchecked"));
+  const res = await synthesizeHeygen(
+    { text: "hi", voiceId: "v1", lang: "en", speed: 1, wavAbs: "unused.mp3" },
+    {
+      heygenAuthHeaders: () => ({}),
+      heygenJSON: async () => ({ data: { audio_url: "http://media.example/a.mp3" } }),
+    },
+  );
+  assert.equal(res.ok, false);
+  assert.match(res.error, /non-public address/);
+  assert.equal(globalFetch.mock.callCount(), 0);
 });

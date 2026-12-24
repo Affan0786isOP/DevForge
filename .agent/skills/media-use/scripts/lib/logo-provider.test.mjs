@@ -14,6 +14,10 @@ import {
   faviconSearch,
 } from "./logo-provider.mjs";
 import { getProviders, runProviders } from "./registry.mjs";
+import { mediaTransport } from "./media-fetch.mjs";
+
+// Downloads bypass globalThis.fetch by default; route them to this file's stubs.
+mediaTransport.fetch = (url, init) => globalThis.fetch(url, init);
 
 test("entityFrom strips filler words from the intent; --entity wins", () => {
   assert.equal(entityFrom("LinkedIn logo"), "linkedin");
