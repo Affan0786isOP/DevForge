@@ -50,6 +50,7 @@ git -C "$repo" rev-parse --verify --quiet --end-of-options "${base}^{commit}" >/
 dir=$("${BASH:-bash}" "$sdd/sdd-workspace" "$plan")
 log="$dir/task-${n}-tests.log"
 ledger="$dir/progress.md"
+[ -f "$dir/task-${n}-brief.md" ] || { echo "task-done: no brief for Task $n; run task-start first" >&2; exit 2; }
 
 # Render the command the way a person would type it, for the ledger line.
 cmd=""

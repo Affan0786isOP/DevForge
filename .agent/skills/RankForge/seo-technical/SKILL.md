@@ -18,7 +18,7 @@ metadata:
 
 Check the [dependency catalog](../references/dependency-catalog.md) before using integrations, scripts, external evidence, or output paths. Verify prerequisites, use only authorized capabilities, and report unavailable evidence. Apply the [URL evidence policy](../references/operating-rules.md#url-evidence) whenever collecting remote data.
 
-**Upstream reconciliation:** Partial adaptation of the v3.0.0 source. The upstream served-versus-rendered and security-header checks await final reconciliation. Use supplied staging evidence.
+**Upstream reconciliation:** Compared with claude-seo (MIT) recorded import `468ed5b`, base `3013278` (v2.5.0) and `f599db7` (2026-12-16, 3.0.0). The version stays 2.5.0 because this is an adaptation, not the 3.0.0 text. Served-versus-rendered, transport/security-header and anti-bot guidance is manual here; `transport_check.py`, `render_page.py` and the proxy/`--header` options are not bundled. Use supplied staging evidence.
 
 # Technical SEO Audit
 
@@ -117,6 +117,9 @@ Allow: /
   - X-Frame-Options
   - X-Content-Type-Options
   - Referrer-Policy
+  - Permissions-Policy, plus `Secure` / `HttpOnly` / `SameSite` cookie flags
+- Transport, when observable: certificate expiry, host and `www` coverage and trust; http-to-https and www redirects. Report anything not observed as not measured. Preload header rules being met is not the same as being on the preload list.
+- Security headers are a security and trust matter, not a confirmed ranking signal.
 - HSTS preload: check preload list inclusion for high-security sites
 - **Back-button hijacking** (spam-policy violation, malicious practices): flag pages that defeat the Back button via `history.pushState`/`replaceState` (including scripts injected by third-party ad/library platforms). Added to Google's spam policies 2026-04-13; **enforcement live since 2026-06-15** (manual actions + automated demotions): treat as Critical.
 - **Server stack CVE exposure** (read-only): detect when the site runs a
@@ -170,6 +173,7 @@ Allow: /
 - Compare saved raw HTML with a supplied or authorized browser-rendered snapshot from the same URL. If one is unavailable, mark the comparison unmeasured.
 - Check if content visible in initial HTML vs requires JS
 - Identify client-side rendered (CSR) vs server-side rendered (SSR)
+- When both captures exist, treat a changed title, canonical or meta robots between served and rendered HTML as a conflict, and report text or links that appear only after rendering
 - Flag SPA frameworks (React, Vue, Angular) that may cause indexing issues
 - If dynamic rendering is detected, flag it as technical debt rather than a valid setup.
   Google documents it as "a workaround and not a recommended solution" because of the added
@@ -270,6 +274,7 @@ such as 403 or 503 as access evidence, and leave underlying content checks unmea
 | Scenario | Action |
 |----------|--------|
 | URL unreachable | Report connection error with status code. Suggest verifying URL, checking DNS resolution, and confirming the site is publicly accessible. |
+| Sudden 403/503 or challenge redirect after earlier 200s | Stop parallel requests to the host and make one slow re-request after a few minutes. Never bypass the block (no user-agent changes, proxies or cookie replay). If the block or challenge repeats, record it as a persistent audit access limit and leave underlying content checks unmeasured; require separate evidence of impact on the intended user or crawler before reporting a site defect. Otherwise report partial results, and discard metrics taken from non-200 or challenge responses. |
 | robots.txt not found | Note that no robots.txt was detected at the root domain. Recommend creating one with appropriate directives. Continue audit on remaining categories. |
 | HTTPS not configured | Flag as a critical issue. Report whether HTTP is served without redirect, mixed content exists, or SSL certificate is missing/expired. |
 | Core Web Vitals data unavailable | Note that CrUX data is not available (common for low-traffic sites). Suggest using Lighthouse lab data as a proxy and recommend increasing traffic before re-testing. |

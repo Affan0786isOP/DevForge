@@ -34,7 +34,7 @@ When exploring symbol relationships, dependencies, call hierarchies, and archite
    - **System Architecture & Setup:** `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT.md`
    - **Data & Security Specs:** `docs/DATA_MODEL.md` (or schema specs), `docs/SECURITY.md`
    - **AI Context & Orientation Suite:** `.ai/CONTEXT.md`, `.ai/DECISIONS.md`, `.ai/RULES.md` (or equivalent `.agent/rules/`, `.cursorrules`, `CLAUDE.md`)
-3. Flag any missing foundational files to be created in Step 5.
+3. List missing foundational files. Creating them is gated by Step 5.
 
 ### Step 2: Commit-Level Git Audit (Check Last Updated Commits & Diff)
 For every target documentation file, inspect the exact commit history to determine when it was last updated and what has changed since:

@@ -12,9 +12,11 @@ SCRIPTS = (
 )
 GRAVITAS_SCRIPTS = SCRIPTS.parents[2] / "gravitas/scripts"
 GIT = shutil.which("git")
-GIT_BASH = Path(GIT).parent.parent / "bin/bash.exe" if GIT else None
+# git.exe sits in <Git>/cmd (PowerShell) or <Git>/mingw64/bin (Git Bash).
+GIT_BASH = next((root / "bin/bash.exe" for root in Path(GIT).parents[1:3]
+                 if (root / "bin/bash.exe").is_file()), None) if GIT else None
 BASH = shutil.which("bash") if os.name != "nt" else None
-if os.name == "nt" and GIT_BASH and GIT_BASH.is_file():
+if os.name == "nt" and GIT_BASH:
     BASH = str(GIT_BASH)
 
 
@@ -69,6 +71,10 @@ class SddHelperTests(unittest.TestCase):
         args = (self.plan.name, "1", base, "--", "bash", "-c")
         fail = self.gravitas("task-done", *args, "exit 7")
         self.assertEqual(fail.returncode, 7, fail.stderr)
+        self.assertFalse(ledger.exists())
+
+        unstarted = self.gravitas("task-done", self.plan.name, "7", base, "--", "bash", "-c", "true")
+        self.assertEqual(unstarted.returncode, 2, unstarted.stderr)
         self.assertFalse(ledger.exists())
 
         done = self.gravitas("task-done", *args, "echo verified")

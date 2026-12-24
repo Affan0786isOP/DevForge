@@ -86,8 +86,8 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         self.assertIn("Do not conflate the two", self.matrix)
 
     def test_first_party_and_third_party_data_are_distinct(self):
-        self.assertIn("Google-owned first-party data and APIs", self.matrix)
-        self.assertIn("third-party keyword, SERP", self.matrix)
+        self.assertIn("**seo-google:** Google-owned first-party data and APIs.", self.matrix)
+        self.assertIn("**seo-dataforseo:** third-party keyword, SERP", self.matrix)
         self.assertIn("Never present the latter as Google first-party data", self.matrix)
 
     def test_restored_support_files_exist(self):
@@ -161,7 +161,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         keyword = (SEO / "seo-content-brief" / "references" / "keyword-density.md").read_text(encoding="utf-8")
         programmatic = (SEO / "seo-programmatic" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("not Google policy", quality)
-        self.assertIn("optional editorial heuristics", brief.lower())
+        self.assertIn("**Optional editorial heuristics:**", brief)
         self.assertNotIn("5-8 closely related", brief)
         self.assertNotIn("10-15 broader semantic", brief)
         self.assertNotIn("60 chars max", brief)
@@ -183,8 +183,8 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
 
     def test_google_ai_guidance_is_not_mixed_with_optional_geo_experiments(self):
         standards = (SEO / "references" / "core-standards.md").read_text(encoding="utf-8")
-        geo = (SEO / "seo-geo" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("Google does not use llms.txt", standards)
+        geo = (SEO / "seo-geo" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("third-party, sample-specific observations", geo)
 
     def test_optional_flow_does_not_claim_missing_prompt_pack(self):

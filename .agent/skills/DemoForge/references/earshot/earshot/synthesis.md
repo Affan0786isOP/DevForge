@@ -7,7 +7,7 @@ Use these recipes only for an explicit generated-audio request. Use the [parent 
 earshot turns a request in words into a sound file: it picks a design from its catalogue and renders a new take. No
 model is loaded and nothing is downloaded; a one-shot takes a few seconds. When the catalogue lacks the thing, the
 answer says so, and you build it from recorded parts with `earshot build` (below). If the `earshot` command is
-missing, see Setup at the end.
+missing, see [runtime setup](../README.md#optional-runtime-setup).
 
 The shortest path: `earshot make "WORDS" -o FILE`; read the first line (`clean` or not) and any `earshot makes no X`
 line; if it says that, `earshot build "WORDS" -o FILE --part "..." --part "..."`, read `fit:` and `still off:`, and

@@ -39,6 +39,8 @@ class Advisory(unittest.TestCase):
         self.assertIn("autoforge:universal-authority-and-safety-boundaries", keys)
         self.assertEqual({key.split(":")[1] for key in keys if key.startswith(target + ":")},
                          {"entry", "authorized-defensive-use", "connect-only-when-needed", "finish-the-task"})
+        self.assertEqual({key.split(":")[1] for key in keys if key.startswith("reaforge:")},
+                         {"entry", "scope", "native-capability-and-installation-boundary"})
         self.assertLess(answer["bytes"], d.retrieve(target, None, 32768, {})["bytes"])
 
     def test_exclusions_filter_exact_and_planned_work(self):

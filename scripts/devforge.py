@@ -14,14 +14,15 @@ def read(path):
 
 
 def clean(query):
-    return (
+    # Whitespace is collapsed so no later pattern rescans long runs of it.
+    return " ".join(
         re.sub(
             r'(?ms)^\s*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|(?<!\w)\x27[^\x27]*\x27',
             " ",
             query,
         )
-        .strip()
         .casefold()
+        .split()
     )
 
 
@@ -352,10 +353,46 @@ def route(query, state=None):
     return r
 
 
-def exclude_workflows(response, constraint):
+POLITE = r"^please\s+(?=(?:do not|don't|never|without|avoid|exclude|no)\b)"
+NEGATOR = r"(?:do not|don't|never|without|avoid|exclude|no)\b"
+VERB = r"(?:use|using|invoke|invoking|run|running|call|calling|apply|applying|follow|following)"
+ADVERBS = {"ever", "again", "just", "also", "please"}
+JOINERS = {",", "or", "and", "nor"}
+RESOURCES = {"test", "tests", "validation", "suite", "script", "scripts", "docs", "file", "files", "check", "checks"}
+
+
+def excluded(text, invoked_only=False):
+    """Skill ids ruled out for the whole request, whatever target a prohibition names; linear word scan."""
+    denied = set()
+    for segment in re.split(rf"\b{NEGATOR}", text)[1:]:
+        sentence = re.split(r"[.;!?](?:\s|$)", segment)[0]
+        words = [w for w in re.findall(r"\$?[\w-]+|,", sentence) if w not in ADVERBS]
+        i = 0
+        while i < len(words) and (re.fullmatch(VERB, words[i]) or i and words[i] in JOINERS):
+            i += 1
+        invoked = i or "".join(words[:1]).startswith("$")
+        names, expect = [], True
+        for i in range(i, len(words)):
+            word = words[i]
+            if expect:
+                if word not in JOINERS | {"the", "a", "an", "any", "either"}:
+                    names.append(word)
+                    expect = False
+            elif word in JOINERS:
+                expect = True
+            elif word in RESOURCES:
+                if not names[-1].startswith("$"):
+                    names[-1] = ""  # "the X tests" describes files, not an invocation
+            elif word not in {"workflow", "skill"}:
+                break
+        if invoked_only and not invoked:
+            continue
+        denied.update(C["aliases"][n] for n in (n.lstrip("$") for n in names) if n in C["aliases"])
+    return denied
+
+
+def exclude_workflows(response, denied, constraint):
     """Preserve explicit exclusions, including those in a separate plan clause."""
-    denied = {C["aliases"][name] for name in re.findall(r"[\w-]+", constraint)
-              if name in C["aliases"]}
     if not denied:
         return response
     if response["status"] in ("match", "explicit_only"):
@@ -375,14 +412,14 @@ def exclude_workflows(response, constraint):
 def advisory(query, state=None, limit=3):
     """Only exact requests can select a workflow. Preserve exclusions for review."""
     state = state or {}
-    q = clean(query)
+    q = re.sub(POLITE, "", clean(query))
     leading = re.match(
         r"^((?:without|do not|don't|never|avoid|exclude|no)\b[^,]+),\s*(?:but\s+)?"
         r"((?:use|run|fix|design|audit|review|build|implement|write|create|test|check|draft|explain|summarize)\b.+)$", q)
     if leading:
         answer = advisory(leading[2], state, limit)
         answer["constraint"] = " ".join(filter(None, [leading[1], answer.get("constraint")]))
-        return exclude_workflows(answer, answer["constraint"])
+        return exclude_workflows(answer, excluded(leading[1]), answer["constraint"])
     parts = re.split(r"\b(do not|don't|never|without|avoid|exclude|no)\b", q, maxsplit=1)
     positive = parts[0]
     constraint = "".join(parts[1:]).strip()
@@ -396,7 +433,7 @@ def advisory(query, state=None, limit=3):
                    next="Check the AutoForge matrix and exclusions before selecting a workflow.")
     if constraint:
         r["constraint"] = constraint
-        return exclude_workflows(r, constraint)
+        return exclude_workflows(r, excluded(constraint), constraint)
     return r
 
 
@@ -414,12 +451,17 @@ def plan(query, state=None, *, suggest=False):
             else:
                 work.append(clause)
         else:
+            # "a tool to inspect clips and find where motion would help" describes the tool.
+            motion = ("" if re.search(r"\b(?:to|that|which)\b|:", clause.split("find where motion")[0])
+                      else r"|find\s+where\s+motion\s+(?:would|could|should|can|might)\b")
             work.extend(re.split(
-                r"\s*\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b)",
+                r"\s*\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b"
+                + motion + r"|remove\s+its\s+(?:\w+\s+)?animations?\b)",
                 clause,
             ))
     requests = []
     for unit in work:
+        unit = re.sub(POLITE, "", unit)
         if not unit:
             continue
         if suggest and re.match(r"^(?:do not|don't|never|without|avoid|exclude|no)\b", unit):
@@ -428,10 +470,13 @@ def plan(query, state=None, *, suggest=False):
                 constraints.append(clause["constraint"])
                 continue
         requests.append(unit)
+    # Collected up front: a later unit's exclusion also governs the earlier ones.
+    denied = set().union(*(excluded(c) for c in constraints), *(excluded(u, True) for u in requests))
     for unit in requests:
         selected = advisory(unit, shared) if suggest else route(unit, shared)
-        if constraints:
-            selected = exclude_workflows(selected, " ".join(constraints))
+        if denied:
+            selected = exclude_workflows(selected, denied, "; ".join(
+                constraints + ["excluded: " + ", ".join(sorted(denied))]))
         if selected["status"] == "match":
             shared["intake"] = True
             if selected.get("orientation") == "required":
@@ -463,10 +508,12 @@ def retrieve(name, section, budget, state):
     if section and section not in index["sections"]:
         return result("unavailable", available=list(index["sections"]))
     if target == "reverse-engineer-anything" and section:
-        # Retain the parent gate and specialist safety context for focused reads.
-        required = [key for key in r["required"] if key != target + ":required"]
-        r["required"] = required + [target + ":" + name for name in
-                                     ("entry", "authorized-defensive-use", "connect-only-when-needed")]
+        # Keep only parent safety sections and the specialist's safety context for focused reads.
+        required = [key for key in r["required"] if key not in (target + ":required", "reaforge:required")]
+        r["required"] = required + ["reaforge:" + name for name in
+                                     ("entry", "scope", "native-capability-and-installation-boundary")] \
+            + [target + ":" + name for name in
+               ("entry", "authorized-defensive-use", "connect-only-when-needed")]
     cache = {}
     previous = state.get("seen", [])
     if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):

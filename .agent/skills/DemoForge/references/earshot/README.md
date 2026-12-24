@@ -70,7 +70,7 @@ The upstream `mcp` extra is needed only when configuring Earshot as an MCP
 server. The `llm` extra is deliberately excluded: its optional critique sends
 audio to Google Gemini. Keep the LLM extra disabled and project audio local.
 
-The vendored `earshot/SKILL.md` setup instructions are locally adapted to
+The setup instructions above and the on-demand link in `earshot/SKILL.md` are locally adapted to
 match this rule: they use the pinned `uv sync` runtime setup and mention
 `[mcp]` only for an explicit MCP configuration. The vendored
 `real-sound/scripts/audit.py` and `credits.py` are also locally adapted:

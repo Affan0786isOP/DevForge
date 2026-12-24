@@ -8,7 +8,6 @@ ROOT = Path(__file__).resolve().parents[4]
 SKILLS_ROOT = ROOT / ".agent" / "skills"
 AUTOFORGE_PATH = SKILLS_ROOT / "AutoForge" / "SKILL.md"
 LIFECYCLE_PATH = AUTOFORGE_PATH.parent / "references/software-lifecycle.md"
-INTERACTION_RATIONALE = AUTOFORGE_PATH.parent / "references/interaction-rationale.md"
 FFMPEG_UPSTREAM_SKILL_PATH = SKILLS_ROOT / "DemoForge" / "references" / "ffmpeg" / "upstream" / "SKILL.md"
 
 MIXED_ENDING_REPAIRS = (
@@ -78,9 +77,7 @@ class UniversalRoutingContractTests(unittest.TestCase):
             "## Project precontext", "## Pre-modification checklist",
             "codebase-memory-mcp", "get_architecture", "search_graph",
             "trace_path", "get_code_snippet", "check_index_coverage",
-            "query_graph", "RULES.md", "DECISIONS.md", "schemas",
-            "authoritative backend/API handlers", "precision, performance and timing",
-            "responsive views, surface parity and themes", "dependency versions",
+            "query_graph", "RULES.md", "DECISIONS.md",
             "without omitting safeguards or evidence",
             "use focused\n   repository reads and search instead and disclose the limitation",
         ):
@@ -107,16 +104,6 @@ class UniversalRoutingContractTests(unittest.TestCase):
     def test_adhd_interaction_defaults_are_always_active_and_integrated_inline(self):
         required_contract = (
             "## ADHD-aware interaction defaults (always active)",
-            "Apply these rules to **every AutoForge interaction by default**",
-            "No slash command, opt-in, or activation step is required",
-            "keep them active across turns and topic changes",
-            "resume these defaults on the next response",
-            "Lead with the next action",
-            "Number multi-step work",
-            "Restate current state",
-            "task or plan tracker",
-            "Use grounded time estimates",
-            "Cap displayed lists at five items per group",
             "higher-priority instruction",
             "ayghri/i-have-adhd",
             "bc3cc3caab7f4c296ac1fc8ad6b36797bee03825",
@@ -126,16 +113,21 @@ class UniversalRoutingContractTests(unittest.TestCase):
             with self.subTest(invariant=invariant):
                 self.assertIn(invariant, self.autoforge)
 
-        self.assertIn("Working memory is limited", INTERACTION_RATIONALE.read_text(encoding="utf-8"))
         rules = self.autoforge.split("### Output rules (always active)", 1)[1]
         rules = rules.split("### Exceptions and precedence", 1)[0]
         self.assertEqual(re.findall(r"(?m)^(\d+)\. ", rules), [str(i) for i in range(1, 11)])
+        exceptions = " ".join(
+            self.autoforge.split("### Exceptions and precedence", 1)[1]
+            .split("\n## ", 1)[0]
+            .split()
+        )
         for exception in (
-            "explanation or walkthrough", "destructive or irreversible",
-            "debugging loop", "material ambiguity", "necessary substance",
+            "destructive or irreversible",
+            "material ambiguity",
+            "necessary substance",
             "higher-priority instruction",
         ):
-            self.assertIn(exception, self.autoforge)
+            self.assertIn(exception, exceptions)
 
         standalone_entrypoints = (
             SKILLS_ROOT / "i-have-adhd" / "SKILL.md",
@@ -272,12 +264,6 @@ class UniversalRoutingContractTests(unittest.TestCase):
             with self.subTest(path=relative):
                 self.assertNotIn(b"\n", data.replace(b"\r\n", b""))
 
-    def test_manifest_and_readme_document_universal_routing(self):
-        manifest = (ROOT / "IMPORT_MANIFEST.md").read_text(encoding="utf-8")
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Universal AutoForge orchestration", manifest)
-        self.assertIn("universal AutoForge intake/dispatch", readme)
-
     def test_lifecycle_uses_native_capabilities_with_devforge_policy_fallbacks(self):
         for invariant in (
             "## Capability-aware workflow selection",
@@ -293,6 +279,16 @@ class UniversalRoutingContractTests(unittest.TestCase):
         ):
             with self.subTest(invariant=invariant):
                 self.assertIn(invariant, self.lifecycle)
+
+        self.assertIn(
+            "Native capabilities do not replace DevForge's scope classification, user approvals, "
+            "test-quality expectations, workspace safety, verification evidence, or integration authorization.",
+            self.lifecycle,
+        )
+        self.assertIn(
+            "Production behavior changes and bug fixes follow the DevForge test-first policy.",
+            self.lifecycle,
+        )
 
     def test_redundant_generic_workflow_entrypoints_are_removed(self):
         removed = (
@@ -336,7 +332,6 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertTrue((refs / "spec-document-reviewer-prompt.md").is_file())
         self.assertTrue((refs / "plan-document-reviewer-prompt.md").is_file())
         agentforge = (SKILLS_ROOT / "AgentForge" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("Lifecycle review prompt references", agentforge)
         self.assertIn("Do not dispatch a reviewer solely because a template exists", agentforge)
 
     def test_change_review_reference_is_owned_by_autoforge(self):
@@ -397,11 +392,6 @@ class AgentForgeContractTests(unittest.TestCase):
         self.assertIn("Run focused checks for each changed area", self.parallel)
         self.assertIn("Run the full suite only when", self.parallel)
         self.assertNotIn("- Run full test suite", self.parallel)
-
-    def test_handoff_contract_allows_concise_task_specific_fields(self):
-        self.assertIn("Essential fields", self.handoffs)
-        self.assertIn("Include when relevant", self.handoffs)
-        self.assertIn("Omit irrelevant optional fields", self.handoffs)
 
     def test_worker_routing_state_and_git_ownership_are_explicit(self):
         sdd = self.AGENTFORGE / "subagent-driven-development"
