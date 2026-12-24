@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by DevForge from heygen-com/hyperframes.
 // contrast-report.mjs — HyperFrames contrast audit
 //
 // Reads a composition, seeks to N sample timestamps, walks the DOM for text

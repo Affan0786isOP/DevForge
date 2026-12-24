@@ -3,6 +3,8 @@ name: hyperframes-cli
 description: HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # HyperFrames CLI
 
 Use `npx hyperframes@0.10.63 <command>` for the examples in these references. Keep telemetry disabled with `DO_NOT_TRACK=1`. It needs Node.js 22.19+ and FFmpeg. Check the exit code, JSON status, and requested output.

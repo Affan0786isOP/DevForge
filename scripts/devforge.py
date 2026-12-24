@@ -17,7 +17,7 @@ def clean(query):
     # Whitespace is collapsed so no later pattern rescans long runs of it.
     return " ".join(
         re.sub(
-            r'(?ms)^\s*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|(?<!\w)\x27[^\x27]*\x27',
+            r'(?ms)^\s*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|‘(?:[^’]|’(?=\w))*’|(?<!\w)\x27[^\x27]*\x27',
             " ",
             query,
         )
@@ -354,8 +354,9 @@ def route(query, state=None):
     return r
 
 
-POLITE = r"^please\s+(?=(?:do not|don't|never|without|avoid|exclude|no)\b)"
-NEGATOR = r"(?:do not|don't|never|without|avoid|exclude|no)\b"
+NEGATION = r"(?:do not|don't|never|without|avoid|exclude|no|not(?=\s+\$\d*[a-z]{2}))"  # bare "not" only before an explicit $name, never a price
+POLITE = rf"^please\s+(?={NEGATION}\b)"
+NEGATOR = NEGATION + r"\b"
 VERB = r"(?:use|using|invoke|invoking|run|running|call|calling|apply|applying|follow|following)"
 ADVERBS = {"ever", "again", "just", "also", "please"}
 JOINERS = {",", "or", "and", "nor"}
@@ -415,13 +416,13 @@ def advisory(query, state=None, limit=3):
     state = state or {}
     q = re.sub(POLITE, "", clean(query))
     leading = re.match(
-        r"^((?:without|do not|don't|never|avoid|exclude|no)\b[^,]+),\s*(?:but\s+)?"
+        rf"^({NEGATION}\b[^,]+),\s*(?:but\s+)?"
         r"((?:use|run|fix|design|audit|review|build|implement|write|create|test|check|draft|explain|summarize)\b.+)$", q)
     if leading:
         answer = advisory(leading[2], state, limit)
         answer["constraint"] = " ".join(filter(None, [leading[1], answer.get("constraint")]))
         return exclude_workflows(answer, excluded(leading[1]), answer["constraint"])
-    parts = re.split(r"\b(do not|don't|never|without|avoid|exclude|no)\b", q, maxsplit=1)
+    parts = re.split(rf"\b({NEGATION})\b", q, maxsplit=1)
     positive = parts[0]
     constraint = "".join(parts[1:]).strip()
     positive = positive.strip(" ,.;")
@@ -446,7 +447,7 @@ def plan(query, state=None, *, suggest=False):
     clauses = re.split(r"\s*(?:[,;]\s*(?:and\s+)?then\s+|;|\band then\b)\s*", clean(query))
     work = []
     for clause in clauses:
-        if suggest and re.search(r"\b(?:do not|don't|never|without|avoid|exclude|no)\b", clause):
+        if suggest and re.search(rf"\b{NEGATION}\b", clause):
             if re.match(r"^no\s+", clause):
                 work.extend(re.split(r"\band\s+(?=(?:review|fix|build|create|write|audit)\b)", clause))
             else:
@@ -465,7 +466,7 @@ def plan(query, state=None, *, suggest=False):
         unit = re.sub(POLITE, "", unit)
         if not unit:
             continue
-        if suggest and re.match(r"^(?:do not|don't|never|without|avoid|exclude|no)\b", unit):
+        if suggest and re.match(rf"^{NEGATION}\b", unit):
             clause = advisory(unit, shared)
             if clause["status"] == "constraint":
                 constraints.append(clause["constraint"])

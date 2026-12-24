@@ -52,6 +52,7 @@ def package(source, dest, rename=True):
             if before != after:
                 page.write_bytes(after)
     shutil.copyfile(ROOT / "docs/third-party-notices.md", dest / "THIRD-PARTY-NOTICES.txt")
+    shutil.copyfile(ROOT / "LICENSE", dest / "LICENSE")
     verify(dest)
     return len(packages)
 

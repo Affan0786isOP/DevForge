@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Contributing a Block or Component to the Registry
 
 <!-- skill-scripts: relative-ok, runs inside a HyperFrames checkout -->

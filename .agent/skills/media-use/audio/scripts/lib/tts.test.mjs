@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import dns from "node:dns";
 import { shellFixture } from "../../../scripts/lib/test-shell-fixture.mjs";
 import { test } from "node:test";

@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Media operations: agent guidance
 
 media-use resolves and remembers assets. For **operating** on them: cutting,

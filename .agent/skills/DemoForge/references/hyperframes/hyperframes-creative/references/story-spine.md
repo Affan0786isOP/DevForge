@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Story spine — value-first narrative doctrine
 
 Use these editorial principles when a DemoForge edit tells a story. The production treatment owns the archetype, beat sequence and frame vocabulary.

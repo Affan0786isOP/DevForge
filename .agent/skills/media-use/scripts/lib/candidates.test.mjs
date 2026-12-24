@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from "node:fs";

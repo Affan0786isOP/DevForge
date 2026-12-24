@@ -18,10 +18,10 @@ This branch reconstructs selected changes from upstream pins and the pre-sync ba
 
 ## Notices and source access
 
-The project has no blanket redistribution license. Keep upstream notices with their files. Consult [third-party notices](third-party-notices.md) and the following package records.
+The root [MIT License](../LICENSE) covers DevForge's own material only. Third-party material keeps its own terms, so keep upstream notices with their files. Consult [third-party notices](third-party-notices.md) and the following package records.
 
 - [Repowise references and corresponding sources](../.agent/skills/project-intelligence/PROVENANCE.md) carry AGPL-3.0-only terms.
-- [Original synthesized cues](../.agent/skills/media-use/audio/assets/sfx/CREDITS.md) have no separate license grant.
+- [Original synthesized cues](../.agent/skills/media-use/audio/assets/sfx/CREDITS.md) are DevForge's own work under the root MIT License.
 - [Brag](../.agent/skills/DemoForge/BRAG-LICENSE), [music attribution](../.agent/skills/DemoForge/assets/music/README.md#license) and [HyperFrames](../.agent/skills/DemoForge/references/hyperframes/LICENSE) have distinct notices. Retain the OFL files alongside the fonts.
 - [VibeCurb](../.agent/skills/brandkit-gen/LICENSE-upstream.txt) and [Emil Kowalski](../.agent/skills/ask-sonner/LICENSE-upstream.txt) MIT notices also accompany their other standalone adaptations.
 

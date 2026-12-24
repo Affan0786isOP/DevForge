@@ -4,6 +4,8 @@ description: "Design, critique, audit, polish, and harden frontend interfaces, r
 license: Apache-2.0 AND CC-BY-4.0 AND MIT
 ---
 
+<!-- Modified by DevForge: combines and adapts Impeccable (Apache-2.0), Unslop and Emil Design Engineering. See LICENSE-impeccable.txt and NOTICE.txt. -->
+
 # UI Craft
 
 Unified frontend design-direction, anti-slop cleanup, and component-craft skill. Combines:

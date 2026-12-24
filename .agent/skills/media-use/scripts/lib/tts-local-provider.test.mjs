@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { normalize } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -29,7 +29,7 @@ From a trusted DevForge checkout, run `python -m pip install PyYAML==6.0.4` in a
 
 Reopen the project and check the host's skill list for AutoForge. If discovery differs, check the host version and project trust settings or use GitHub navigation. Package checks verify files and links. Availability of tools, nested specialists and automatic activation depends on the host. For updates, generate into a separate empty project and review differences before replacing managed files.
 
-**Reuse and distribution.** No repository-wide license has been selected. Review [third-party conditions](docs/third-party-notices.md) before copying or publishing. Some references have AGPL terms and media assets have separate terms. See [contribution and validation instructions](CONTRIBUTING.md).
+**Reuse and distribution.** DevForge's own material is under the [MIT License](LICENSE). Third-party material, including media assets, keeps its own terms, including Apache-2.0, BSD-3-Clause, CC BY 4.0, CC0 and AGPL-3.0-only, and MIT does not replace them. Review [third-party conditions](docs/third-party-notices.md) before copying or publishing. See [contribution and validation instructions](CONTRIBUTING.md).
 
 ## Standalone skills
 
@@ -76,6 +76,7 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 
 ## Sources, imports, and licenses
 
+- [License](LICENSE) — MIT terms for DevForge-authored material only.
 - [Sources and upstream acknowledgements](SOURCES.md) — central register of upstream Git repositories, external skills, references, and how DevForge uses them.
 - [Import manifest](IMPORT_MANIFEST.md) — exact imported skill entrypoint paths and documented migration coverage.
 - [Third-party notices](docs/third-party-notices.md) — license and copyright notices for identified third-party materials.

@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { shellFixture } from "./test-shell-fixture.mjs";
 import { strict as assert } from "node:assert";
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";

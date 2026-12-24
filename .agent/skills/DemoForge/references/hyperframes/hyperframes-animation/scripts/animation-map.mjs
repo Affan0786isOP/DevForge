@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by DevForge from heygen-com/hyperframes.
 // animation-map.mjs — HyperFrames animation map for agents
 //
 // Reads every GSAP timeline registered in window.__timelines, enumerates

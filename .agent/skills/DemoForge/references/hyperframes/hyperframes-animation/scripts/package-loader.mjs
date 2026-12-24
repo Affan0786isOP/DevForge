@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 // package-loader — bootstrap optional helper packages only when missing, with
 // defense-in-depth so a malicious or typo'd dependency can't run on install:
 //   • specs are version-pinned (assertPinnedPackageSpecs) — no floating "latest"

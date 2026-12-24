@@ -29,6 +29,7 @@ class Packaging(unittest.TestCase):
         pkg.package(self.src, self.dest)
         self.assertEqual((self.dest / "THIRD-PARTY-NOTICES.txt").read_bytes(),
                          (pkg.ROOT / "docs/third-party-notices.md").read_bytes())
+        self.assertEqual((self.dest / "LICENSE").read_bytes(), (pkg.ROOT / "LICENSE").read_bytes())
         self.assertIn("](../different-name/SKILL.md#part)", (self.dest / "one/SKILL.md").read_text())
 
     def test_miss_never_replaces_previous_output(self):

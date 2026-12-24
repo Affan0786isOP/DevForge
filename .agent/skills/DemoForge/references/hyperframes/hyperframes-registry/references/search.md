@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Searching the catalog
 
 How `hyperframes catalog` ranks, what its `--json` envelope means, offline behaviour, and reporting a miss.

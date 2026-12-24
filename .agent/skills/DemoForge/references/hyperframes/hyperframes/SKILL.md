@@ -3,6 +3,8 @@ name: hyperframes
 description: DemoForge composition contract and HyperFrames v0.10.63 reference lookup for authoring editable HTML video.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # HyperFrames
 
 Use `npx hyperframes@0.10.63 <command>` in a shell with `DO_NOT_TRACK=1`. Pass `--skip-skills` when scaffolding. Load the [composition format](references/format.md) with this contract. Follow [DemoForge Step 4](../../step-4-deliver.md) for preview review and render authorization.

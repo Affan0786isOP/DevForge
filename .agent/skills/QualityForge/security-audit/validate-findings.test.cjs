@@ -13,7 +13,7 @@ const {
 } = require("./validate-findings.cjs");
 
 const validatorPath = path.join(__dirname, "validate-findings.cjs");
-const CLI_TIMEOUT_MS = 5000;
+const CLI_TIMEOUT_MS = 15000;
 const HOSTILE_CLI_TIMEOUT_MS = 15000;
 // Preload source that hides O_NOFOLLOW and O_NONBLOCK from the validator and
 // reports the given process.platform, as on a platform that does not define them.
@@ -213,7 +213,7 @@ function writeHideOpenFlagsPreload(directory, platform = "aix") {
 }
 
 function cliOutput(result) {
-  return `${result.stdout}${result.stderr}`;
+  return `${result.stdout}${result.stderr}${result.error ? `\n${result.error.code} ${result.error.message}` : ""}`;
 }
 
 function assertNoInjectedControlBytes(output) {

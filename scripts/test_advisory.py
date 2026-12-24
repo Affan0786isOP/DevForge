@@ -53,6 +53,50 @@ class Advisory(unittest.TestCase):
         self.assertEqual(len(d.plan("Fix the login bug; no changes to tests and review the design",
                                     suggest=True)["units"]), 2)
 
+    def test_bare_not_before_a_named_skill_is_an_exclusion(self):
+        banned = d.advisory("Use $rustforge, not $rustforge")
+        self.assertEqual(banned["status"], "blocked")
+        self.assertNotEqual(banned.get("owner"), "rustforge")
+        self.assertEqual(banned["constraint"], "not $rustforge")
+        other = d.advisory("Use $rustforge, not $uiforge")
+        self.assertEqual((other["status"], other["owner"]), ("match", "rustforge"))
+        self.assertEqual(other["constraint"], "not $uiforge")
+        self.assertEqual(d.advisory("Use $rustforge, whether or not $rustforge applies")["status"], "blocked")
+
+    def test_bare_not_accepts_names_starting_with_a_digit(self):
+        self.assertEqual(d.advisory("Use $3jsforge, not $3jsforge")["status"], "blocked")
+        other = d.advisory("Use $rustforge, not $3jsforge")
+        self.assertEqual((other["status"], other["owner"]), ("match", "rustforge"))
+        self.assertEqual(other["constraint"], "not $3jsforge")
+        self.assertEqual(d.plan("Use $rustforge; not $3jsforge", suggest=True)["constraints"], ["not $3jsforge"])
+        for price in ("$50", "$50k"):
+            self.assertNotIn("constraint", d.advisory(f"Set the budget to $75, not {price}, and use $rustforge"))
+
+    def test_ordinary_not_is_not_an_exclusion(self):
+        working = d.advisory("why is it not working, use $rustforge")
+        self.assertEqual((working["status"], working["owner"]), ("match", "rustforge"))
+        self.assertNotIn("constraint", working)
+        only = d.advisory("not only $rustforge but also $uiforge")
+        self.assertNotIn("constraint", only)
+        self.assertNotEqual(only["status"], "blocked")
+
+    def test_bare_not_edge_cases(self):
+        quoted = d.advisory("Use $rustforge. In the docs, quote \u2018not $rustforge\u2019.")
+        self.assertEqual((quoted["status"], quoted["owner"]), ("match", "rustforge"))
+        self.assertNotIn("constraint", quoted)
+        apostrophe = d.advisory("Use $rustforge. Quote \u2018don\u2019t use $rustforge\u2019.")
+        self.assertEqual(apostrophe["status"], "match")
+        self.assertEqual(d.advisory("Use $rustforge, don\u2019t use $rustforge")["status"], "blocked")
+        for text in ("not $rustforge", "Use $rustforge; not $uiforge"):
+            planned = d.plan(text, suggest=True)
+            self.assertEqual(planned["constraints"], [text.split("; ")[-1].lower()])
+            self.assertTrue(all("constraint" not in u for u in planned.get("units", [])))
+        lead = d.advisory("Not $uiforge, use $rustforge")
+        self.assertEqual((lead["status"], lead["owner"], lead["constraint"]), ("match", "rustforge", "not $uiforge"))
+        price = d.advisory("Set the budget to $75, not $50, and use $rustforge")
+        self.assertNotIn("constraint", price)
+        self.assertNotEqual(price["status"], "blocked")
+
     def test_blocked_units_cannot_satisfy_later_prerequisites(self):
         units = d.plan("Use rustforge; do not use rustforge; use 3jsforge", suggest=True)["units"]
         self.assertEqual([u["status"] for u in units], ["blocked", "match"])

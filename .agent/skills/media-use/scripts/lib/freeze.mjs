@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { fetchMedia, isPublicMediaUrl } from "./media-fetch.mjs";
 import { writeFileSync, copyFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";

@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-See the [current integration record](../docs/integration-record.md) for revised pins, retained adaptations and exclusions. Earlier migration entries describe their original revisions.
+See the [current integration record](../docs/integration-record.md) for revised pins, retained adaptations and exclusions. Earlier migration entries describe their original revisions. The root MIT License covers only DevForge's own material; the material listed here keeps its own terms.
 
 Selected SEO support documents and templates in DevForge were historically restored from AgriciDaniel/claude-seo at commit 468ed5b0d9e3249394783710e54abb02837e326b. Current integration incorporates selected `f599db7b` changes; see [docs/integration-record.md](integration-record.md).
 
@@ -652,6 +652,25 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-### QualityForge
+### Project Intelligence: Repowise (AGPL-3.0-only)
 
-b-open-io/prompts declares MIT in metadata. A complete upstream license file and copyright line were not identified.
+Four unmodified guides from [repowise-dev/repowise](https://github.com/repowise-dev/repowise) are in `.agent/skills/project-intelligence/references/`: `exploration.md`, `architecture.md`, `code-health.md` and `modification-risk.md`. They stay under AGPL-3.0-only and are not covered by DevForge's MIT license. The full license text is in `.agent/skills/project-intelligence/references/LICENSE`. Exact source revisions are in `.agent/skills/project-intelligence/PROVENANCE.md`.
+
+### Notices kept beside their files
+
+| Source | License | Copyright | Local notice |
+|---|---|---|---|
+| [blader/humanizer](https://github.com/blader/humanizer) | MIT | Copyright (c) 2025 Siqi Chen | [VoiceForge/blader-rewrite/LICENSE](../.agent/skills/VoiceForge/blader-rewrite/LICENSE), [VoiceForge/legacy-humanizer/LICENSE](../.agent/skills/VoiceForge/legacy-humanizer/LICENSE) |
+| [shir-danishyar/humanize](https://github.com/shir-danishyar/humanize) | MIT | Copyright (c) 2026 Shirhussain Danishyar | [VoiceForge/shir-validation/LICENSE](../.agent/skills/VoiceForge/shir-validation/LICENSE) |
+| [seyedehsanhadi/sloptrim](https://github.com/seyedehsanhadi/sloptrim) | Apache-2.0 | Copyright 2026 Seyed Ehsan Hadi | [VoiceForge/sloptrim-validation/LICENSE.txt](../.agent/skills/VoiceForge/sloptrim-validation/LICENSE.txt), [VoiceForge/sloptrim-validation/NOTICE](../.agent/skills/VoiceForge/sloptrim-validation/NOTICE) |
+| [udaysharmadev/Gravitas](https://github.com/udaysharmadev/Gravitas) | MIT | Copyright (c) 2026 GRAVITAS Contributors | [gravitas/LICENSE](../.agent/skills/gravitas/LICENSE) |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 | Copyright 2026 HeyGen, Inc. | [DemoForge/references/hyperframes/LICENSE](../.agent/skills/DemoForge/references/hyperframes/LICENSE), [media-use/LICENSE](../.agent/skills/media-use/LICENSE) |
+| [ehmo/platform-design-skills](https://github.com/ehmo/platform-design-skills) | MIT | Copyright (c) 2026 | [UIForge/ui-craft/NOTICE.txt](../.agent/skills/UIForge/ui-craft/NOTICE.txt) |
+| [curiositech/some_claude_skills](https://github.com/curiositech/some_claude_skills) | MIT | Copyright (c) 2025 Erich Owens | [UIForge/dark-mode-engineering/references/curiositech-MIT.txt](../.agent/skills/UIForge/dark-mode-engineering/references/curiositech-MIT.txt) |
+| [ItsRealAJ/Never-Get-Hacked-Skill](https://github.com/ItsRealAJ/Never-Get-Hacked-Skill) | MIT | Copyright (c) 2026 ItsRealAJ | [QualityForge/security-audit/references/never-get-hacked-MIT.txt](../.agent/skills/QualityForge/security-audit/references/never-get-hacked-MIT.txt) |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | Copyright (c) 2025-2026 Cloudflare, Inc. | [QualityForge/security-audit/LICENSE-cloudflare-security-audit.txt](../.agent/skills/QualityForge/security-audit/LICENSE-cloudflare-security-audit.txt) |
+| [derHaken/SuperAntigravity](https://github.com/derHaken/SuperAntigravity) | MIT | Copyright (c) 2026 SuperAntigravity Contributors | [writing-skills/LICENSE](../.agent/skills/writing-skills/LICENSE) |
+
+The FLOW SEO method summary by Daniel Agrici is adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [seo-flow](../.agent/skills/RankForge/seo-flow/SKILL.md).
+
+Bundled EB Garamond, Inter and JetBrains Mono fonts use the SIL Open Font License 1.1. Their notices sit beside the fonts: [DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt), [DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-inter.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-inter.txt), [DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt), [DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt), [DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-inter.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-inter.txt), [DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt).

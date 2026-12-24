@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {

@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Registry discovery
 
 <!-- registry-items: allow=data-composition-id,data-start,data-track-index -->

@@ -201,9 +201,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 - Restored supporting files that were referenced by the DevForge entrypoints but absent from its current tree, using the matching files in `Affan0786isOP/PULSE-2.1` as a recovery mirror. This is a recovery source, not a claim of original authorship; original upstream provenance remains recorded in `SOURCES.md`.
 - Restored Bug Hunt support:
   - `.agent/skills/QualityForge/bug-hunt/references/systematic-debugging.md`
-  - `.agent/skills/QualityForge/bug-hunt/prompts/hunter.md`
-  - `.agent/skills/QualityForge/bug-hunt/prompts/skeptic.md`
-  - `.agent/skills/QualityForge/bug-hunt/prompts/referee.md`
+  - The three restored stage prompts were later removed with the `b-open-io/prompts` material. See `SOURCES.md`.
 - Restored Code Review Workflow support:
   - `.agent/skills/QualityForge/code-review-workflow/references/requesting.md`
   - `.agent/skills/QualityForge/code-review-workflow/references/code-reviewer.md`

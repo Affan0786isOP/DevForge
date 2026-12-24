@@ -38,7 +38,7 @@ Do not conflate a diagnostic finding with permission to modify code. Present fin
 
 Use the **AgentForge** composite for task decomposition, delegation contracts, coordination, and independent verification when a specialist workflow needs delegated work. Do not copy its generic orchestration rules into this composite.
 
-Bug Hunt retains its Hunter → Skeptic → Referee sequence and its own triage threshold. Preserve the separation and independence of those stages; use shared orchestration capabilities to execute the delegation where supported.
+Bug Hunt retains its discovery → challenge → decision sequence and its own triage threshold. Preserve the separation and independence of those stages; use shared orchestration capabilities to execute the delegation where supported.
 
 AutoForge owns the overall development lifecycle. QualityForge supplies focused review and audit capabilities; it does not replace lifecycle planning, implementation, or branch completion.
 

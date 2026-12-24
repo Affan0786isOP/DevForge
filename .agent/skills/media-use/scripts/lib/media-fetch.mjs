@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 // Media downloads use public HTTP(S) URLs. Validate every redirect target;
 // a provider result must meet the same host policy as a direct ingest URL.
 // Public HTTPS-to-HTTP redirects are allowed, matching direct HTTP support.

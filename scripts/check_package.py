@@ -17,9 +17,11 @@ def verify_mode(source, installed):
 def check():
     mapping = {f.parent.name: read_frontmatter(f)["name"] for f in SKILLS.glob("*/SKILL.md")}
     targets = {p.relative_to(DEST).as_posix() for p in DEST.rglob("*")}
-    expected = {"THIRD-PARTY-NOTICES.txt"}
+    expected = {"THIRD-PARTY-NOTICES.txt", "LICENSE"}
     if (DEST / "THIRD-PARTY-NOTICES.txt").read_bytes() != (SKILLS.parents[1] / "docs/third-party-notices.md").read_bytes():
         raise ValueError("Package notices differ from canonical notices")
+    if (DEST / "LICENSE").read_bytes() != (SKILLS.parents[1] / "LICENSE").read_bytes():
+        raise ValueError("Package licence differs from canonical licence")
     for folder, name in mapping.items():
         for src in (SKILLS / folder).rglob("*"):
             if not src.is_file() or set(src.parts) & {"__pycache__", ".pytest_cache", "node_modules"} or src.suffix == ".pyc":

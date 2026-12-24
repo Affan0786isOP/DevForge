@@ -21,7 +21,7 @@ Read `.agent/skills/RankForge/references/dependency-catalog.md` before using any
 
 FLOW is an optional evidence-led working loop. The overall /rankforge lifecycle remains authoritative for discovery, audit, strategy, approvals, phase status, and measurement.
 
-**Attribution:** FLOW SEO by Daniel Agrici, source repository https://github.com/AgriciDaniel/flow. The source repository licenses its Markdown framework and prompts under CC BY 4.0. This DevForge summary is an adaptation; no source prompt text is bundled here.
+**Attribution:** FLOW SEO by Daniel Agrici, source repository https://github.com/AgriciDaniel/flow. The source repository licenses its Markdown framework and prompts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This DevForge summary is an adaptation; no source prompt text is bundled here.
 
 ## Stages
 

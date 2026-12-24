@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { fetchMedia } from "../../../scripts/lib/media-fetch.mjs";
 // tts.mjs — multi-provider TTS for the media audio engine. The provider chain,
 // auto-detected from env, is the one documented in ../SKILL.md:

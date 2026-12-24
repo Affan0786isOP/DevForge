@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # info, compositions, timeline, docs, benchmark, asset preprocessing
 
 Catch-all reference for commands that don't fit the main dev loop.

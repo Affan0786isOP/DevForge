@@ -40,7 +40,7 @@ Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token
 - Added `.agent/skills/QualityForge/SKILL.md` as the concise quality router.
 - Nested Bug Hunt, Code Review Workflow, Dead Code Cleanup, Over-Engineering Review, and Security Audit beneath the composite while preserving specialist names and frontmatter.
 - Restored 29 missing support files from matching paths in `Affan0786isOP/PULSE-2.1` as a recovery mirror; original upstream attribution remains unchanged.
-- Preserved Bug Hunt's explicit invocation and Hunter → Skeptic → Referee workflow.
+- Preserved Bug Hunt's explicit invocation and Hunter → Skeptic → Referee workflow. (Later replaced with an original discovery, challenge and decision workflow.)
 - Preserved read-only review boundaries, Repowise deletion confirmation gates, and Security Audit's independent six-phase defensive workflow and sandboxing rules.
 - Repaired Security Audit's malformed relative reference paths.
 - Updated README, import manifest, source register, and this roadmap.

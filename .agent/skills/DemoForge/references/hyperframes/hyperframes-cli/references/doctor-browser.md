@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # doctor, browser
 
 Environment diagnosis and bundled-Chrome management. Run these first when a render or preview fails.

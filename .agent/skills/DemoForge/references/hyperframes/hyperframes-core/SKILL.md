@@ -3,6 +3,8 @@ name: hyperframes-core
 description: Optional HyperFrames composition and editing recipes for DemoForge, including scene patterns, cuts, retiming and media.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # HyperFrames Core
 
 Use the [HyperFrames composition contract](../hyperframes/SKILL.md) and [format reference](../hyperframes/references/format.md) for v0.10.63. These optional recipes cover specific implementation work. [DemoForge Step 4](../../step-4-deliver.md) governs preview and render.
