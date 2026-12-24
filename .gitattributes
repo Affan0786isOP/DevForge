@@ -9,3 +9,5 @@
 .agent/skills/writing-skills/SKILL.md -text whitespace=cr-at-eol
 *.sh text eol=lf
 .agent/skills/AgentForge/subagent-driven-development/scripts/* text eol=lf
+.agent/skills/gravitas/scripts/* text eol=lf
+.agent/skills/UIForge/ui-craft/scripts/impeccable text eol=lf

@@ -1,5 +1,6 @@
 """Exit codes of the security shell scripts, and execute bits recorded in Git."""
 
+import re
 import shutil
 import subprocess
 import tempfile
@@ -43,6 +44,17 @@ class GitModeTest(unittest.TestCase):
                                  check=True, capture_output=True, text=True).stdout.splitlines()
         modes = {line.split("\t", 1)[1]: line.split()[0] for line in listing}
         self.assertEqual(modes, {path: "100755" for path in EXECUTABLE})
+
+    @unittest.skipUnless((ROOT / ".git").exists(), "not a Git checkout")
+    def test_shell_scripts_check_out_with_lf(self):
+        def git(*args):
+            return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, encoding="utf-8").stdout
+        shebang = re.compile(rb"#!.*\b(ba|z)?sh\b")
+        scripts = [path for path in git("ls-files", "-z").split("\0")
+                   if path and (ROOT / path).is_file() and shebang.match((ROOT / path).read_bytes()[:80])]
+        self.assertIn(".agent/skills/gravitas/scripts/task-done", scripts)
+        attributes = git("check-attr", "eol", "--", *scripts).splitlines()
+        self.assertEqual([line for line in attributes if not line.endswith("eol: lf")], [])
 
 
 @unittest.skipUnless(bash_works(), "bash unavailable")
