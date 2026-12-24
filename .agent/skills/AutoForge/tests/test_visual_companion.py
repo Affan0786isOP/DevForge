@@ -96,6 +96,32 @@ class VisualCompanionTests(unittest.TestCase):
                 with client.open(home_url, timeout=4) as response:
                     self.assertIn(fragment, response.read().decode())
 
+    @unittest.skipUnless(NODE and os.name == "nt", "requires Node.js on Windows")
+    def test_short_path_session_folder_survives_new_screen(self):
+        import ctypes
+
+        with tempfile.TemporaryDirectory() as directory:
+            session = Path(directory) / "long session folder name"
+            state = session / "state"
+            (session / "content").mkdir(parents=True)
+            state.mkdir()
+            buffer = ctypes.create_unicode_buffer(32768)
+            if not ctypes.windll.kernel32.GetShortPathNameW(str(session), buffer, len(buffer)) or "~" not in Path(buffer.value).name:
+                self.skipTest("volume gives no 8.3 short name for the session folder")
+            env = local_server_env()
+            env["BRAINSTORM_DIR"] = buffer.value
+            with background_process([NODE, str(SCRIPTS / "server.cjs")], env=env) as process:
+                wait_for_server(state, process)
+                events = state / "events"
+                events.write_text("stale", encoding="utf-8")
+                (session / "content" / "mockup.html").write_text("<p>Screen</p>", encoding="utf-8")
+                # The watcher clears events when it reports a new screen.
+                deadline = time.monotonic() + 8
+                while events.exists() and time.monotonic() < deadline and process.poll() is None:
+                    time.sleep(0.05)
+                self.assertIsNone(process.poll(), "Companion exited after a screen was written")
+                self.assertFalse(events.exists(), "Companion did not report the new screen")
+
     @unittest.skipUnless(NODE and BASH and os.name == "posix", "requires Node.js and POSIX Bash")
     def test_relative_project_under_tmp_retains_mockups_after_stop(self):
         with tempfile.TemporaryDirectory(dir="/tmp") as directory:

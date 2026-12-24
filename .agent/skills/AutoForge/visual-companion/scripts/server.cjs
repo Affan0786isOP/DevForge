@@ -587,7 +587,8 @@ function startServer() {
   const server = http.createServer(handleRequest);
   server.on('upgrade', handleUpgrade);
 
-  const watcher = fs.watch(CONTENT_DIR, (eventType, filename) => {
+  // Watch the long path: libuv aborts on Windows when given an 8.3 short path.
+  const watcher = fs.watch(fs.realpathSync.native(CONTENT_DIR), (eventType, filename) => {
     if (!filename || filename.startsWith('.') || !filename.endsWith('.html')) return;
 
     if (debounceTimers.has(filename)) clearTimeout(debounceTimers.get(filename));

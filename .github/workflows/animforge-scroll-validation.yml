@@ -36,7 +36,7 @@ jobs:
         run: |
           python -m pip install PyYAML==6.0.4
           python scripts/sync-claude-skills.py
-          diff -qr .agent/skills/AnimForge claude/skills/animforge
+          python scripts/check_package.py
           node --check .agent/skills/AnimForge/scroll-animations/scripts/scrollshot.mjs
           node --check scripts/test-animforge-scrollshot.mjs
       - name: Install isolated pinned browser test dependencies

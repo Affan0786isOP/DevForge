@@ -195,6 +195,7 @@ try {
   await turn.press("Enter");
   assert.notDeepEqual(await canvas.screenshot(), still, "Keyboard should turn the cube");
   await preview.emulateMedia({ reducedMotion: "no-preference" });
+  await pause.and(preview.locator(":enabled")).waitFor();
   await pause.press("Space");
   assert.equal(await pause.getAttribute("aria-pressed"), "true");
   await canvas.evaluate((element) => {
