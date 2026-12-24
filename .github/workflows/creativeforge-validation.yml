@@ -5,14 +5,12 @@ on:
     paths:
       - ".agent/skills/CreativeForge/**"
       - ".agent/skills/**/SKILL.md"
-      - "claude/skills/creativeforge/**"
       - "scripts/sync-claude-skills.py"
       - ".github/workflows/creativeforge-validation.yml"
   pull_request:
     paths:
       - ".agent/skills/CreativeForge/**"
       - ".agent/skills/**/SKILL.md"
-      - "claude/skills/creativeforge/**"
       - "scripts/sync-claude-skills.py"
       - ".github/workflows/creativeforge-validation.yml"
 

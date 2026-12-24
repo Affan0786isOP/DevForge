@@ -4,13 +4,11 @@ on:
   push:
     paths:
       - ".agent/skills/3JSForge/**"
-      - "claude/skills/3jsforge/**"
       - "scripts/test-3jsforge-browser.mjs"
       - ".github/workflows/3jsforge-validation.yml"
   pull_request:
     paths:
       - ".agent/skills/3JSForge/**"
-      - "claude/skills/3jsforge/**"
       - "scripts/test-3jsforge-browser.mjs"
       - ".github/workflows/3jsforge-validation.yml"
   workflow_dispatch:

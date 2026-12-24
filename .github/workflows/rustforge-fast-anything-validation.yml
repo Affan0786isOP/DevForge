@@ -4,18 +4,20 @@ on:
   push:
     paths:
       - ".agent/skills/RustForge/**"
-      - "claude/skills/rustforge/**"
       - "scripts/test-rustforge-fast-anything.py"
       - "scripts/test_specialist_maps.py"
       - ".github/workflows/rustforge-fast-anything-validation.yml"
   pull_request:
     paths:
       - ".agent/skills/RustForge/**"
-      - "claude/skills/rustforge/**"
       - "scripts/test-rustforge-fast-anything.py"
       - "scripts/test_specialist_maps.py"
       - ".github/workflows/rustforge-fast-anything-validation.yml"
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

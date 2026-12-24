@@ -1,0 +1,30 @@
+"""Removing a safety or approval section from an entrypoint must fail a test."""
+import pathlib
+import re
+import unittest
+
+SKILLS = pathlib.Path(__file__).resolve().parents[1] / ".agent" / "skills"
+SECTIONS = {
+    "AgentForge/SKILL.md": "Capability and safety rules",
+    "AutoForge/SKILL.md": "Universal authority and safety boundaries",
+    "AutoForge/finishing-a-development-branch/SKILL.md": "4. Execute only the authorized action",
+    "AnimForge/remove-animations/SKILL.md": "The Gate",
+    "QualityForge/SKILL.md": "Authority and safety boundaries",
+    "QualityForge/security-audit/SKILL.md": "Universal execution safety",
+    "REAForge/reverse-engineer-anything/SKILL.md": "Authorized defensive use",
+    "UIForge/visual-redesign/SKILL.md": "Authority",
+}
+
+
+class SafetySectionTest(unittest.TestCase):
+    def test_safety_sections_are_present_and_not_empty(self):
+        for path, heading in SECTIONS.items():
+            with self.subTest(path=path):
+                text = (SKILLS / path).read_text(encoding="utf-8")
+                found = re.search(rf"(?ms)^## {re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", text)
+                self.assertIsNotNone(found, heading)
+                self.assertTrue(found[1].strip(), heading)
+
+
+if __name__ == "__main__":
+    unittest.main()
