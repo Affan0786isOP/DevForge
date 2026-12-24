@@ -21,6 +21,7 @@ def clean(query):
             " ",
             query,
         )
+        .replace("\u2019", "'")  # after quote stripping, so no new quoted spans appear
         .casefold()
         .split()
     )
@@ -362,7 +363,7 @@ RESOURCES = {"test", "tests", "validation", "suite", "script", "scripts", "docs"
 
 
 def excluded(text, invoked_only=False):
-    """Skill ids ruled out for the whole request, whatever target a prohibition names; linear word scan."""
+    """Skill ids ruled out for the whole request, whatever target a prohibition names (blocks when in doubt); linear word scan."""
     denied = set()
     for segment in re.split(rf"\b{NEGATOR}", text)[1:]:
         sentence = re.split(r"[.;!?](?:\s|$)", segment)[0]
@@ -375,7 +376,7 @@ def excluded(text, invoked_only=False):
         for i in range(i, len(words)):
             word = words[i]
             if expect:
-                if word not in JOINERS | {"the", "a", "an", "any", "either"}:
+                if word not in JOINERS | {"the", "a", "an", "any", "either"} and not (words[i - 1] != "," and re.fullmatch(VERB, word)):
                     names.append(word)
                     expect = False
             elif word in JOINERS:

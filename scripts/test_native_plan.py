@@ -161,6 +161,14 @@ class Plan(unittest.TestCase):
             self.assertEqual(d.plan(query, suggest=True)["units"][0]["status"], "blocked", query)
         self.assertEqual(d.advisory("Use $rustforge, never again use RustForge")["status"], "blocked")
 
+    def test_joined_verbs_and_typographic_apostrophes_still_ban(self):
+        for query in ("Use UIForge; don't run RustForge or invoke UIForge",
+                      "Use RustForge; don\u2019t use RustForge"):
+            self.assertEqual(d.plan(query, suggest=True)["units"][0]["status"], "blocked", query)
+        for query in ("Use UIForge, don't run RustForge or invoke UIForge",
+                      "Use RustForge, don\u2019t use RustForge"):
+            self.assertEqual(d.advisory(query)["status"], "blocked", query)
+
     def test_exclusion_stops_at_a_new_positive_clause(self):
         for text in ("do not use rustforge, use 3jsforge", "do not use rustforge but use 3jsforge"):
             self.assertEqual(d.excluded(text), {"rustforge"}, text)
