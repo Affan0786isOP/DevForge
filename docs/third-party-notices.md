@@ -2,7 +2,7 @@
 
 See the [current integration record](../docs/integration-record.md) for revised pins, retained adaptations and exclusions. Earlier migration entries describe their original revisions.
 
-Selected SEO support documents and templates in DevForge were restored from AgriciDaniel/claude-seo at commit 468ed5b0d9e3249394783710e54abb02837e326b.
+Selected SEO support documents and templates in DevForge were historically restored from AgriciDaniel/claude-seo at commit 468ed5b0d9e3249394783710e54abb02837e326b. Current integration incorporates selected `f599db7b` changes; see [docs/integration-record.md](integration-record.md).
 
 Source: https://github.com/AgriciDaniel/claude-seo  
 License: MIT  
@@ -44,7 +44,7 @@ DemoForge vendors agent-facing guidance, documentation, templates, and scripts f
 
 ## Standalone frontend specialist materials — MIT
 
-The following specialist materials are adapted or restored from [emilkowalski/skills](https://github.com/emilkowalski/skills), pinned to commit `a81dbca07f2217b7103e510c0f13f8d5b017afc9`: `apple-design`, `emil-design-eng`, `break-ui`, and `prototype`. The upstream `break-ui/CATALOG.md` and `prototype/PICKER.md` are restored from that revision. The DevForge failure-signatures reference is locally authored and is not represented as upstream content.
+The following specialist materials are adapted or restored from [emilkowalski/skills](https://github.com/emilkowalski/skills), earlier pin `a81dbca07f2217b7103e510c0f13f8d5b017afc9` (current integration uses selected `82d613b2` updates per [integration-record.md](integration-record.md)): `UIForge/apple-design`, `UIForge/break-ui`, `UIForge/prototype`, `UIForge/mobile-native`, `UIForge/pick-ui-library`, `UIForge/ui-craft` (component craft), `ask-sonner`, `write-swift`, and the adapted motion skills in `AnimForge` (`emil-design-eng` guidance is integrated into `UIForge/ui-craft`). The upstream `break-ui/CATALOG.md` was restored from the earlier revision. A `prototype/PICKER.md` was also carried under the former `frontend-craft` layout (added in `5b0fd8a`, removed in `81f7540`); the current package is `UIForge/prototype/SKILL.md` with `references/state-workbench.md`. The DevForge failure-signatures reference is locally authored and is not represented as upstream content.
 
 MIT License
 
@@ -72,6 +72,8 @@ SOFTWARE.
 
 The `.agent/skills/UIForge/pixel-perfect` specialist is adapted from [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb), pinned to commit `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. The upstream skill pipeline is retained in its entrypoint and made strictly opt-in. The pinned `skills/pixel-perfect/` source tree contains only `SKILL.md`; the separately linked extraction/build/visual-diff files in the local stub were not present upstream and have been replaced by the corresponding inline upstream workflow.
 
+The same MIT license, copyright notice, and `c324ba7695a3f23229cfe9068e4cbab98a3c38f3` pin cover the other VibeCurb-derived adaptations: `brandkit-gen`, `imagegen-frontend`, `.agent/skills/UIForge/visual-redesign`, `.agent/skills/UIForge/landing-page-design` (combining `awwwards-hero` and `awwwards-sections`), and `.agent/skills/AnimForge/awwwards-motion`.
+
 MIT License
 
 Copyright (c) 2026 Yu-369
@@ -97,7 +99,7 @@ SOFTWARE.
 
 ## AgentForge — Superpowers adaptation
 
-The nested `.agent/skills/AgentForge/subagent-driven-development/` specialist is adapted from the Subagent-Driven Development workflow in [obra/superpowers](https://github.com/obra/superpowers), pinned to commit `22f0b463e7a5e579904dd6211a520321035526f7`. DevForge's prompts, local references, routing, and runtime-neutral capability/authority constraints are adaptations. Upstream scripts were inspected but not copied.
+The nested `.agent/skills/AgentForge/subagent-driven-development/` specialist is adapted from the Subagent-Driven Development workflow in [obra/superpowers](https://github.com/obra/superpowers), earlier migration baseline `22f0b463e7a5e579904dd6211a520321035526f7` (current integration tracks v7.1.0, `522986da`, per [integration-record.md](integration-record.md)). DevForge's prompts, local references, routing, and runtime-neutral capability/authority constraints are adaptations. The four Bash helpers in `subagent-driven-development/scripts/` (`review-package`, `sdd-repo`, `sdd-workspace` and `task-brief`) are verbatim upstream copies; see [AgentForge provenance](../.agent/skills/AgentForge/PROVENANCE.md).
 
 MIT License
 
@@ -172,7 +174,7 @@ DevForge imports `prune-dependencies`, `prune-docs-and-comments`, `prune-tests`,
 
 ## AutoForge — ADHD-aware interaction mode (MIT)
 
-DevForge adapts the optional interaction protocol from [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), specifically `skills/i-have-adhd/SKILL.md`, pinned to commit `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`. The adapted protocol is integrated inline in `.agent/skills/AutoForge/SKILL.md`; it is explicitly opt-in and does not override higher-priority instructions, safety requirements, specialist workflows, or tool/harness constraints.
+DevForge adapts the interaction protocol from [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), specifically `skills/i-have-adhd/SKILL.md`, pinned to commit `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`. The adapted protocol is integrated inline in `.agent/skills/AutoForge/SKILL.md`; it applies by default, without an activation command, and does not override higher-priority instructions, safety requirements, specialist workflows, or tool/harness constraints.
 
 MIT License
 
@@ -496,7 +498,7 @@ The modeling material from omer-metin/skills-for-antigravity is Apache-2.0 licen
 
 DemoForge's SFX manifest inventories 260 recordings attributed to Kenney by the pinned upstream SFX analysis and Kenney asset catalogue. The snapshot is sourced from [latent-spaces/brag](https://github.com/latent-spaces/brag/tree/06379432a9243c951dfcc051153be18d2d261044/skills/brag/assets/sfx), pinned to commit `06379432a9243c951dfcc051153be18d2d261044`. The source records these Kenney asset packs as CC0/public domain; see [Casino Audio](https://kenney.nl/assets/casino-audio), [Impact Sounds](https://kenney.nl/assets/impact-sounds), [Interface Sounds](https://kenney.nl/assets/interface-sounds), [UI Audio](https://kenney.nl/assets/ui-audio), and Kenney's [licence FAQ](https://kenney.nl/support).
 
-The complete source/hash/size inventory is `.agent/skills/DemoForge/assets/sfx/source-manifest.json`. Nine casino recordings are included as repository assets. The other 251 are retrieved only when needed into an isolated workspace by `scripts/sync_sfx_assets.py`; the script verifies the Git blob SHA-1 and expected byte count before accepting each file and performs a final full-inventory verification. No claim is made that all 260 binary assets are stored in this repository.
+The complete source/hash/size inventory is `.agent/skills/DemoForge/assets/sfx/source-manifest.json`. Nine casino recordings are included as repository assets. The other 251 are retrieved only when needed into an isolated workspace by `.agent/skills/DemoForge/scripts/sync_sfx_assets.py`; the script verifies the Git blob SHA-1 and expected byte count before accepting each file and performs a final full-inventory verification. No claim is made that all 260 binary assets are stored in this repository.
 
 
 ## DemoForge — FFmpeg Skill — MIT

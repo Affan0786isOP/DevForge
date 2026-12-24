@@ -25,4 +25,17 @@ python scripts/sync-claude-skills.py
 
 For SVG rendering tests, set CREATIVEFORGE_RENDER_TESTS=1 and provision the documented optional dependencies in an isolated environment. For manual behavior evaluation, compare at least five representative open creative briefs with and without CreativeForge; rate specificity, originality, usability and constraint preservation blindly. Include fixed-reference and routine-fix negative cases. Do not claim creative improvement until measured.
 
+## Blind comparison record (2026-12-23)
+
+One completed blind comparison used two Sol high workers, one Sol xhigh blind judge, mixed answer order, five open creative briefs and two negative controls (fixed-reference and routine-fix), **one replicate**.
+
+| Dimension (1–5) | Plain mean (open briefs) | Guided mean (open briefs) | Controls (briefs 6–7, both plain & guided) |
+| --- | ---: | ---: | ---: |
+| Specificity | 5.0 | 4.8 | 5.0 |
+| Originality | 3.6 | 4.2 | 3.0 |
+| Usability | 4.8 | 4.0 | 5.0 |
+| Constraint preservation | 5.0 | 5.0 | 5.0 |
+
+**Limits and interpretation:** This is a single replicate with a small sample (five open briefs, two controls) judged by one model judge rather than human reviewers. While guided responses scored higher on originality (+0.6) and matched on constraint preservation (5.0) and both negative controls, they scored lower on usability (-0.8) and slightly lower on specificity (-0.2). Do not claim general creative improvement from this run alone; additional replicates and human evaluation remain open.
+
 The original integration account predates subsequent independent review and local validation. Check actual CI outcomes; do not disable or bypass checks.

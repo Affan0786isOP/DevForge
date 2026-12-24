@@ -27,6 +27,6 @@ The project has no blanket redistribution license. Keep upstream notices with th
 
 ## Upstream documentation boundaries
 
-- FFmpeg is pinned in DemoForge/references/ffmpeg/UPSTREAM.md. The upstream references to `../docs/contract.md` refer to [the upstream contract](https://github.com/kajisho5/ffmpeg-skill/blob/6e452fe4f3f1d15787a02c061e4a7736bf1fa2b6/docs/contract.md), outside this package.
+- FFmpeg is pinned in DemoForge/references/ffmpeg/UPSTREAM.md. The upstream references to `../docs/contract.md` resolve locally at `.agent/skills/DemoForge/references/ffmpeg/upstream/docs/contract.md` (matching [the upstream contract](https://github.com/kajisho5/ffmpeg-skill/blob/6e452fe4f3f1d15787a02c061e4a7736bf1fa2b6/docs/contract.md)).
 - The two images and `tests/edits.md` linked from the historical Blader upstream documents are not packaged. Use VoiceForge/blader-rewrite's local guide and provenance record instead.
 - The migration plans, grouped roadmap and baseline search audit are historical. Use the [contributor guide](../CONTRIBUTING.md) for present-day maintenance.
