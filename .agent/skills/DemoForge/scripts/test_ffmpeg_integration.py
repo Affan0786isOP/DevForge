@@ -85,9 +85,31 @@ class FFmpegIntegrationSmokeTests(unittest.TestCase):
                 "look.py output is not a PNG",
             )
 
+            poster = root / "qa" / "selected-frame.jpg"
+            self.run_tool("look.py", source, "--at", "1", "--width", "320", "--no-timecode", "-o", poster)
+            still = json.loads(self.run_tool("probe.py", poster, "--json").stdout)
+            self.assertIn("mjpeg", json.dumps(still).lower())
+            self.assertTrue(poster.read_bytes().startswith(b"\xff\xd8"))
+
             measured = self.run_tool("loudness.py", source, "--measure-only", "--json")
             self.assertTrue(measured.stdout.strip() or measured.stderr.strip(),
                             "loudness.py returned no measurement output")
+
+    @unittest.skipUnless((ROOT / "claude/skills/demoforge").is_dir(), "Claude mirror has not been generated")
+    def test_local_wrapper_and_smoke_test_match_claude_mirror(self):
+        pairs = (
+            (
+                DEMOFORGE / "references" / "ffmpeg" / "SKILL.md",
+                ROOT / "claude" / "skills" / "demoforge" / "references" / "ffmpeg" / "SKILL.md",
+            ),
+            (
+                Path(__file__),
+                ROOT / "claude" / "skills" / "demoforge" / "scripts" / "test_ffmpeg_integration.py",
+            ),
+        )
+        for canonical, mirror in pairs:
+            with self.subTest(path=str(canonical.relative_to(ROOT))):
+                self.assertEqual(canonical.read_bytes(), mirror.read_bytes())
 
 
 if __name__ == "__main__":

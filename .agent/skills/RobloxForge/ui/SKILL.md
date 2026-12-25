@@ -5,11 +5,7 @@ description: Use when designing or critiquing Roblox HUDs, mobile controls, menu
 
 # Roblox ui
 
-## DevForge Orchestration (Mandatory)
-
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge.
-- Use `AgentForge` only for authorized delegation selected by AutoForge.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.
 
 ## Make the screen belong to this game
 

@@ -1,1 +1,1 @@
-{"resume-checkpoint":{"mode":"helper","summary":"Pull a prior session's checkpoint on demand when the user is continuing prior work. Returns fenced, source-labeled, scrubbed recovery context. Do NOT call on a fresh, unrelated task."}}
+{"resume-checkpoint":{"mode":"helper","summary":"Use when the user asks to resume earlier work or continue from a named session or handoff."}}

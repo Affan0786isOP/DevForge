@@ -13,20 +13,30 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   scroll:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       matrix:
         browser: [chromium, webkit]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
-      - name: Verify script syntax
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Verify mirror and script syntax
         run: |
+          python -m pip install PyYAML==6.0.4
+          python scripts/sync-claude-skills.py
+          python scripts/check_package.py
           node --check .agent/skills/AnimForge/scroll-animations/scripts/scrollshot.mjs
           node --check scripts/test-animforge-scrollshot.mjs
       - name: Install isolated pinned browser test dependencies
@@ -40,3 +50,8 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/scroll-smoke"
           node "$GITHUB_WORKSPACE/scripts/test-animforge-scrollshot.mjs" "$GITHUB_WORKSPACE" "${{ matrix.browser }}"
+      - name: Check smooth scrolling, video handling and reduced motion
+        if: matrix.browser == 'chromium'
+        run: |
+          cd "$RUNNER_TEMP/scroll-smoke"
+          node --test "$GITHUB_WORKSPACE/.agent/skills/AnimForge/scroll-animations/tests/scrollshot.test.mjs"

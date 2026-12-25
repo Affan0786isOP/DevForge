@@ -1,3 +1,5 @@
+> Archived planning record. Status statements below apply to the original review. See [current integrations](integration-record.md) and [contribution guidance](../CONTRIBUTING.md).
+
 # UIForge Contradiction Audit Plan
 
 **Repository:** `Affan0786isOP/DevForge`  

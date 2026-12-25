@@ -1,3 +1,5 @@
+> Archived planning record. Status statements below apply to the original review. See [current integrations](integration-record.md) and [contribution guidance](../CONTRIBUTING.md).
+
 # Search Visibility Skills — Baseline Audit
 
 **Audit date:** 2026-11-17  

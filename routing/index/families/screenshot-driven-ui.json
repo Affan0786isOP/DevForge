@@ -1,1 +1,1 @@
-{"screenshot-driven-ui":{"mode":"owner","summary":"Use when modifying, redesigning, or polishing UI components, heroes, carousels, modals, responsive layouts, or theme surfaces — requires an iterative code-build-screenshot-inspect loop with "}}
+{"screenshot-driven-ui":{"mode":"owner","summary":"Verify a UI change in a real browser with a screenshot and inspection loop. Use for viewport checks, visual regressions, and feedback on rendered states. UIForge owns design and implementati"}}

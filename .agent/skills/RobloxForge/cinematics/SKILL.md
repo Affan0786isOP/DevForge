@@ -5,11 +5,7 @@ description: Use when directing Roblox in-game cameras, cutscenes, impact effect
 
 # Roblox cinematics
 
-## DevForge Orchestration (Mandatory)
-
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge.
-- Use `AgentForge` only for authorized delegation selected by AutoForge.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.
 
 ## Stage a readable moment
 

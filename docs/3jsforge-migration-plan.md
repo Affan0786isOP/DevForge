@@ -1,3 +1,5 @@
+> Archived planning record. Status statements below apply to the original review. See [current integrations](integration-record.md) and [contribution guidance](../CONTRIBUTING.md).
+
 # 3JSForge — Three.js-only migration and integration plan
 
 **Status:** approved for implementation and merge on 2026-12-11; see PR and validation evidence for results.

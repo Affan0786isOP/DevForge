@@ -22,7 +22,9 @@ def vocabulary(items, policy):
     for n, (p, metadata) in items.items():
         if (
             policy[n]["mode"] not in ("owner", "specialist")
-            or policy[n]["owner"] == "agentforge"
+            # Delegation and Roblox platform selection need explicit signals.
+            # Generic terms like "revenue" or "inventory" are insufficient.
+            or policy[n]["owner"] in ("agentforge", "robloxforge")
         ):
             continue
         text = p.read_text(encoding="utf8")

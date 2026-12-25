@@ -1,6 +1,8 @@
 # Third-Party Notices
 
-Selected SEO support documents and templates in DevForge were restored from AgriciDaniel/claude-seo at commit 468ed5b0d9e3249394783710e54abb02837e326b.
+See the [current integration record](../docs/integration-record.md) for revised pins, retained adaptations and exclusions. Earlier migration entries describe their original revisions. The root MIT License covers only DevForge's own material; the material listed here keeps its own terms.
+
+Selected SEO support documents and templates in DevForge were historically restored from AgriciDaniel/claude-seo at commit 468ed5b0d9e3249394783710e54abb02837e326b. Current integration incorporates selected `f599db7b` changes; see [docs/integration-record.md](integration-record.md).
 
 Source: https://github.com/AgriciDaniel/claude-seo  
 License: MIT  
@@ -42,7 +44,7 @@ DemoForge vendors agent-facing guidance, documentation, templates, and scripts f
 
 ## Standalone frontend specialist materials — MIT
 
-The following specialist materials are adapted or restored from [emilkowalski/skills](https://github.com/emilkowalski/skills), pinned to commit `a81dbca07f2217b7103e510c0f13f8d5b017afc9`: `apple-design`, `emil-design-eng`, `break-ui`, and `prototype`. The upstream `break-ui/CATALOG.md` and `prototype/PICKER.md` are restored from that revision. The DevForge failure-signatures reference is locally authored and is not represented as upstream content.
+The following specialist materials are adapted or restored from [emilkowalski/skills](https://github.com/emilkowalski/skills), earlier pin `a81dbca07f2217b7103e510c0f13f8d5b017afc9` (current integration uses selected `82d613b2` updates per [integration-record.md](integration-record.md)): `UIForge/apple-design`, `UIForge/break-ui`, `UIForge/prototype`, `UIForge/mobile-native`, `UIForge/pick-ui-library`, `UIForge/ui-craft` (component craft), `ask-sonner`, `write-swift`, and the adapted motion skills in `AnimForge` (`emil-design-eng` guidance is integrated into `UIForge/ui-craft`). The upstream `break-ui/CATALOG.md` was restored from the earlier revision. A `prototype/PICKER.md` was also carried under the former `frontend-craft` layout (added in `5b0fd8a`, removed in `81f7540`); the current package is `UIForge/prototype/SKILL.md` with `references/state-workbench.md`. The DevForge failure-signatures reference is locally authored and is not represented as upstream content.
 
 MIT License
 
@@ -68,7 +70,9 @@ SOFTWARE.
 
 ## Pixel Perfect — MIT
 
-The `.agent/skills/pixel-perfect` specialist is adapted from [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb), pinned to commit `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. The upstream skill pipeline is retained in its entrypoint and made strictly opt-in. The pinned `skills/pixel-perfect/` source tree contains only `SKILL.md`; the separately linked extraction/build/visual-diff files in the local stub were not present upstream and have been replaced by the corresponding inline upstream workflow.
+The `.agent/skills/UIForge/pixel-perfect` specialist is adapted from [Yu-369/VibeCurb](https://github.com/Yu-369/VibeCurb), pinned to commit `c324ba7695a3f23229cfe9068e4cbab98a3c38f3`. The upstream skill pipeline is retained in its entrypoint and made strictly opt-in. The pinned `skills/pixel-perfect/` source tree contains only `SKILL.md`; the separately linked extraction/build/visual-diff files in the local stub were not present upstream and have been replaced by the corresponding inline upstream workflow.
+
+The same MIT license, copyright notice, and `c324ba7695a3f23229cfe9068e4cbab98a3c38f3` pin cover the other VibeCurb-derived adaptations: `brandkit-gen`, `imagegen-frontend`, `.agent/skills/UIForge/visual-redesign`, `.agent/skills/UIForge/landing-page-design` (combining `awwwards-hero` and `awwwards-sections`), and `.agent/skills/AnimForge/awwwards-motion`.
 
 MIT License
 
@@ -95,7 +99,7 @@ SOFTWARE.
 
 ## AgentForge — Superpowers adaptation
 
-The nested `.agent/skills/AgentForge/subagent-driven-development/` specialist is adapted from the Subagent-Driven Development workflow in [obra/superpowers](https://github.com/obra/superpowers), pinned to commit `22f0b463e7a5e579904dd6211a520321035526f7`. DevForge's prompts, local references, routing, and runtime-neutral capability/authority constraints are adaptations. Upstream scripts were inspected but not copied.
+The nested `.agent/skills/AgentForge/subagent-driven-development/` specialist is adapted from the Subagent-Driven Development workflow in [obra/superpowers](https://github.com/obra/superpowers), earlier migration baseline `22f0b463e7a5e579904dd6211a520321035526f7` (current integration tracks v7.1.0, `522986da`, per [integration-record.md](integration-record.md)). DevForge's prompts, local references, routing, and runtime-neutral capability/authority constraints are adaptations. The four Bash helpers in `subagent-driven-development/scripts/` (`review-package`, `sdd-repo`, `sdd-workspace` and `task-brief`) are verbatim upstream copies; see [AgentForge provenance](../.agent/skills/AgentForge/PROVENANCE.md).
 
 MIT License
 
@@ -121,20 +125,20 @@ SOFTWARE.
 
 ## Web Design Guidelines reviewer — independently authored
 
-`.agent/skills/web-design-guidelines/SKILL.md` is an independently authored reviewer informed by the workflow of [Vercel's web-design-guidelines skill](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines). No upstream skill text or code is vendored. The upstream repository README states MIT, but no root LICENSE file or copyright notice was present when checked; this notice therefore does not assert a license or copyright grant for upstream material. The live [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) are fetched at audit time and are not copied into this repository.
+`.agent/skills/UIForge/web-design-guidelines/SKILL.md` is an independently authored reviewer informed by the workflow of [Vercel's web-design-guidelines skill](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines). No upstream skill text or code is vendored. The upstream repository README states MIT, but no root LICENSE file or copyright notice was present when checked; this notice therefore does not assert a license or copyright grant for upstream material. The live [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) are fetched at audit time and are not copied into this repository.
 
 
 ## UI UX Pro Max — MIT
 
-`.agent/skills/ui-ux-pro-max/` imports the Antigravity-compatible UI UX Pro Max skill and its local datasets, search/design-system scripts, references, fixtures and tests from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), pinned to `a0d04109f4193a04ec6959549cd735d95ecaa90a`. The upstream MIT license and copyright notice are retained at `.agent/skills/ui-ux-pro-max/LICENSE`.
+`.agent/skills/UIForge/ui-ux-pro-max/` imports the Antigravity-compatible UI UX Pro Max skill and its local datasets, search/design-system scripts, references, fixtures and tests from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), pinned to `d18aea91eae076fc7259ac546a4774b6c2f25752`. The upstream MIT license and copyright notice are retained at `.agent/skills/UIForge/ui-ux-pro-max/LICENSE`.
 
 ## Impeccable — Apache 2.0
 
-`.agent/skills/impeccable/` imports the Antigravity skill, playbooks, detector launcher, scripts and supporting resources from [pbakaus/impeccable](https://github.com/pbakaus/impeccable), pinned to `2fc5e1459efbbf06d92c7306517c286bf12490cf`. The Apache License 2.0 and required copyright notices are retained at `.agent/skills/impeccable/LICENSE`. DevForge's adaptation delegates production motion implementation to AnimForge.
+`.agent/skills/UIForge/ui-craft/` imports the Antigravity skill, playbooks, detector launcher, scripts and supporting resources from [pbakaus/impeccable](https://github.com/pbakaus/impeccable), pinned to `d2467a4db581015a38ace64c73ed188ce4e1fd00`. The Apache License 2.0 and required copyright notices are retained at `.agent/skills/UIForge/ui-craft/LICENSE-impeccable.txt`. DevForge's adaptation delegates production motion implementation to AnimForge.
 
 ## Unslop — CC BY 4.0
 
-The Unslop adaptation is now independently invocable at `.agent/skills/unslop/`. It retains attribution to Damir Sokolovsky, links to the upstream repository, identifies the DevForge adaptation, and includes the upstream license at `.agent/skills/unslop/LICENSE`.
+The Unslop adaptation is part of UIForge/ui-craft. Its CC BY 4.0 attribution to Damir Sokolovsky, source, license link and adaptation notes are in `.agent/skills/UIForge/ui-craft/NOTICE.txt`.
 
 ## QualityForge — Prune Dead Code
 
@@ -170,7 +174,7 @@ DevForge imports `prune-dependencies`, `prune-docs-and-comments`, `prune-tests`,
 
 ## AutoForge — ADHD-aware interaction mode (MIT)
 
-DevForge adapts the optional interaction protocol from [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), specifically `skills/i-have-adhd/SKILL.md`, pinned to commit `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`. The adapted protocol is integrated inline in `.agent/skills/AutoForge/SKILL.md`; it is explicitly opt-in and does not override higher-priority instructions, safety requirements, specialist workflows, or tool/harness constraints.
+DevForge adapts the interaction protocol from [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), specifically `skills/i-have-adhd/SKILL.md`, pinned to commit `bc3cc3caab7f4c296ac1fc8ad6b36797bee03825`. The adapted protocol is integrated inline in `.agent/skills/AutoForge/SKILL.md`; it applies by default, without an activation command, and does not override higher-priority instructions, safety requirements, specialist workflows, or tool/harness constraints.
 
 MIT License
 
@@ -494,12 +498,12 @@ The modeling material from omer-metin/skills-for-antigravity is Apache-2.0 licen
 
 DemoForge's SFX manifest inventories 260 recordings attributed to Kenney by the pinned upstream SFX analysis and Kenney asset catalogue. The snapshot is sourced from [latent-spaces/brag](https://github.com/latent-spaces/brag/tree/06379432a9243c951dfcc051153be18d2d261044/skills/brag/assets/sfx), pinned to commit `06379432a9243c951dfcc051153be18d2d261044`. The source records these Kenney asset packs as CC0/public domain; see [Casino Audio](https://kenney.nl/assets/casino-audio), [Impact Sounds](https://kenney.nl/assets/impact-sounds), [Interface Sounds](https://kenney.nl/assets/interface-sounds), [UI Audio](https://kenney.nl/assets/ui-audio), and Kenney's [licence FAQ](https://kenney.nl/support).
 
-The complete source/hash/size inventory is `.agent/skills/DemoForge/assets/sfx/source-manifest.json`. Nine casino recordings are included as repository assets. The other 251 are retrieved only when needed into an isolated workspace by `scripts/sync_sfx_assets.py`; the script verifies the Git blob SHA-1 and expected byte count before accepting each file and performs a final full-inventory verification. No claim is made that all 260 binary assets are stored in this repository.
+The complete source/hash/size inventory is `.agent/skills/DemoForge/assets/sfx/source-manifest.json`. Nine casino recordings are included as repository assets. The other 251 are retrieved only when needed into an isolated workspace by `.agent/skills/DemoForge/scripts/sync_sfx_assets.py`; the script verifies the Git blob SHA-1 and expected byte count before accepting each file and performs a final full-inventory verification. No claim is made that all 260 binary assets are stored in this repository.
 
 
 ## DemoForge — FFmpeg Skill — MIT
 
-DemoForge vendors the local media-tool runtime and reference documentation from [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), pinned to commit `e710a9a822c13cba25374fc2529f2322eeab501b` (2026-12-01). The upstream `SKILL.md`, `scripts/`, `references/`, and complete MIT license are retained under `.agent/skills/DemoForge/references/ffmpeg/upstream/`. The integration is an optional source-media preparation and read-only final-MP4 QA module; HyperFrames remains DemoForge's sole composition, audio-mix, and final-render system. Upstream source files are retained verbatim; DemoForge-specific routing and boundaries are documented in `.agent/skills/DemoForge/references/ffmpeg/SKILL.md`.
+DemoForge vendors the local media-tool runtime and reference documentation from [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), pinned to commit `6e452fe4f3f1d15787a02c061e4a7736bf1fa2b6` (v4.40.44). The upstream `SKILL.md`, `scripts/`, `references/`, and complete MIT license are retained under `.agent/skills/DemoForge/references/ffmpeg/upstream/`. The integration is an optional source-media preparation and read-only final-MP4 QA module; HyperFrames remains DemoForge's sole composition, audio-mix, and final-render system. Upstream source files are retained verbatim; DemoForge-specific routing and boundaries are documented in `.agent/skills/DemoForge/references/ffmpeg/SKILL.md`.
 
 MIT License
 
@@ -551,7 +555,7 @@ SOFTWARE.
 
 ## RustForge — fast-anything (MIT option)
 
-Adapted workflow and documentation from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) at commit `029942b822119bdbcb8a7762c59d257aec026a51`. Upstream is dual-licensed MIT OR Apache-2.0; DevForge elects MIT for this adaptation. Runtime binaries and sources are not vendored. The complete notice is also retained at `.agent/skills/RustForge/references/fast-anything/LICENSE-MIT`.
+Adapted workflow and documentation from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) at release v3.2.0, commit `632f1fbcca5edff8f648c0db286e7555765ccf95`. Upstream is dual-licensed MIT OR Apache-2.0; DevForge elects MIT for this adaptation. Runtime binaries and sources are not vendored. The complete notice is also retained at `.agent/skills/RustForge/references/fast-anything/LICENSE-MIT`.
 
 MIT License
 
@@ -585,11 +589,101 @@ Copyright (c) 2026 Scrolltide. MIT applies to skill instructions, patterns, chec
 
 ## CreativeForge — AntiAlgorithm
 
-Source: https://github.com/mankidev/antialgorithm, pinned to `8e00a8ef02820454e02553e4af3f2ab597122455` (plugin 1.1.0). MIT; Copyright (c) 2026 mankidev. Complete upstream notice retained in [.agent/skills/CreativeForge/LICENSE](../.agent/skills/CreativeForge/LICENSE). Guidance and scripts are adapted; see CreativeForge's upstream-provenance reference for changes.
+Source: https://github.com/mankidev/antialgorithm, pinned to `8e00a8ef02820454e02553e4af3f2ab597122455` (plugin 1.1.0). MIT; Copyright (c) 2026 mankidev. Complete upstream notice retained in [.agent/skills/CreativeForge/LICENSE](../.agent/skills/CreativeForge/LICENSE) and its Claude mirror. Guidance and scripts are adapted; see CreativeForge's upstream-provenance reference for changes.
 
 ## UIForge color-expert — CC BY 4.0
 
 UI colour guidance is adapted from [Color Expert by @meodai](https://github.com/meodai/skill.color-expert/tree/5bf7c7704d56bccc6aeea38c36bcf449abe56a6c), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DevForge narrows routing to UI colour decisions, condenses guidance and adds local Python tools and tests. Third-party transcripts, scrapes, books and source-derived references are excluded; see the [adaptation source record](../.agent/skills/UIForge/color-expert/references/sources.md). No endorsement implied.
+
+## Additional local package notices
+
+### DemoForge music and Brag
+
+Happy Beats / Business Moves volumes 1, 9, 10, 11 and 12 by Sascha Ende (https://ende.app/en) are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit the exact volume, artist and license, and disclose edits on delivery.
+
+The DemoForge adaptation of https://github.com/latent-spaces/brag retains this notice.
+
+MIT License
+
+Copyright (c) 2026 Shunit Haviv Hakimi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### UIForge
+
+The typography guide adapts WondelAI web-typography 1.5.0. Reference revision 0dea03f507c913801c94516e352e6859116a02d5.
+The modern-screenshot 4.7.0 bundle is MIT licensed, Copyright (c) 2021-present wxm. The complete notice is in UIForge/ui-craft/NOTICE.txt.
+
+MIT License
+
+Copyright (c) 2025 Wondel.ai sp. z o.o.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+### Project Intelligence: Repowise (AGPL-3.0-only)
+
+Four unmodified guides from [repowise-dev/repowise](https://github.com/repowise-dev/repowise) are in `.agent/skills/project-intelligence/references/`: `exploration.md`, `architecture.md`, `code-health.md` and `modification-risk.md`. They stay under AGPL-3.0-only and are not covered by DevForge's MIT license. The full license text is in `.agent/skills/project-intelligence/references/LICENSE`. Exact source revisions are in `.agent/skills/project-intelligence/PROVENANCE.md`.
+
+### Notices kept beside their files
+
+| Source | License | Copyright | Local notice |
+|---|---|---|---|
+| [blader/humanizer](https://github.com/blader/humanizer) | MIT | Copyright (c) 2025 Siqi Chen | [VoiceForge/blader-rewrite/LICENSE](../.agent/skills/VoiceForge/blader-rewrite/LICENSE), [VoiceForge/legacy-humanizer/LICENSE](../.agent/skills/VoiceForge/legacy-humanizer/LICENSE) |
+| [shir-danishyar/humanize](https://github.com/shir-danishyar/humanize) | MIT | Copyright (c) 2026 Shirhussain Danishyar | [VoiceForge/shir-validation/LICENSE](../.agent/skills/VoiceForge/shir-validation/LICENSE) |
+| [seyedehsanhadi/sloptrim](https://github.com/seyedehsanhadi/sloptrim) | Apache-2.0 | Copyright 2026 Seyed Ehsan Hadi | [VoiceForge/sloptrim-validation/LICENSE.txt](../.agent/skills/VoiceForge/sloptrim-validation/LICENSE.txt), [VoiceForge/sloptrim-validation/NOTICE](../.agent/skills/VoiceForge/sloptrim-validation/NOTICE) |
+| [udaysharmadev/Gravitas](https://github.com/udaysharmadev/Gravitas) | MIT | Copyright (c) 2026 GRAVITAS Contributors | [gravitas/LICENSE](../.agent/skills/gravitas/LICENSE) |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 | Copyright 2026 HeyGen, Inc. | [DemoForge/references/hyperframes/LICENSE](../.agent/skills/DemoForge/references/hyperframes/LICENSE), [media-use/LICENSE](../.agent/skills/media-use/LICENSE) |
+| [ehmo/platform-design-skills](https://github.com/ehmo/platform-design-skills) | MIT | Copyright (c) 2026 | [UIForge/ui-craft/NOTICE.txt](../.agent/skills/UIForge/ui-craft/NOTICE.txt) |
+| [curiositech/some_claude_skills](https://github.com/curiositech/some_claude_skills) | MIT | Copyright (c) 2025 Erich Owens | [UIForge/dark-mode-engineering/references/curiositech-MIT.txt](../.agent/skills/UIForge/dark-mode-engineering/references/curiositech-MIT.txt) |
+| [ItsRealAJ/Never-Get-Hacked-Skill](https://github.com/ItsRealAJ/Never-Get-Hacked-Skill) | MIT | Copyright (c) 2026 ItsRealAJ | [QualityForge/security-audit/references/never-get-hacked-MIT.txt](../.agent/skills/QualityForge/security-audit/references/never-get-hacked-MIT.txt) |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | Copyright (c) 2025-2026 Cloudflare, Inc. | [QualityForge/security-audit/LICENSE-cloudflare-security-audit.txt](../.agent/skills/QualityForge/security-audit/LICENSE-cloudflare-security-audit.txt) |
+| [derHaken/SuperAntigravity](https://github.com/derHaken/SuperAntigravity) | MIT | Copyright (c) 2026 SuperAntigravity Contributors | [writing-skills/LICENSE](../.agent/skills/writing-skills/LICENSE) |
+
+The FLOW SEO method summary by Daniel Agrici is adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [seo-flow](../.agent/skills/RankForge/seo-flow/SKILL.md).
+
+Bundled EB Garamond, Inter and JetBrains Mono fonts use the SIL Open Font License 1.1. Their notices sit beside the fonts: [DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt), [DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-inter.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-inter.txt), [DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes-creative/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt), [DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt), [DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-inter.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-inter.txt), [DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt](../.agent/skills/DemoForge/references/hyperframes/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt).
+
+## Supplemental pinned-license evidence (2026-12-22)
+
+See [license evidence](license-evidence/README.md) for unmodified root texts retrieved from the recorded HyperFrames, Impeccable, brag, Gravitas and Never-Get-Hacked revisions. The [licensing audit](licensing-audit.md) identified unresolved imports and stale notice paths; no blanket MIT grant or compliance assertion is made. Preserve all prior copyright and permission notices.
+
+## QualityForge — Tracecat security-audit (skill-specific MIT)
+
+Copyright (c) 2025-2026 Cloudflare, Inc. The pinned [skill-specific MIT license](https://github.com/TracecatHQ/tracecat/blob/d10d919d93c5ecb80929512e3181e02104bfae8c/tracecat/agent/skill/library/skills/security-audit/LICENSE) is preserved at [LICENSE-TRACEcat-MIT](../.agent/skills/QualityForge/security-audit/LICENSE-TRACEcat-MIT). On the audit baseline, seventeen supporting files matched the upstream blobs; the adapted entrypoint and other sources are distinguished in the [provenance inventory](../.agent/skills/QualityForge/security-audit/PROVENANCE-LICENSE.md).
+
+HyperFrames' pinned Apache-2.0 text is also retained in its [embedded reference directory](../.agent/skills/DemoForge/references/hyperframes/LICENSE-APACHE-2.0). See the [UI Craft notice record](../.agent/skills/UIForge/ui-craft/PROVENANCE-LICENSE.md) for Impeccable and Unslop source-specific license and modification status.
 
 ## RobloxForge
 

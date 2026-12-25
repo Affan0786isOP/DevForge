@@ -26,8 +26,33 @@ runpy.run_path(sys.argv[0],run_name='__main__')
             "--json",
         ]
         r = json.loads(subprocess.check_output(args, env=env))
-        self.assertEqual(r["specialist"], "seo-technical")
+        self.assertEqual(r["status"], "candidates")
+        self.assertNotIn("owner", r)
+        self.assertIn("seo-technical", [item["id"] for item in r["candidates"]])
+        args[-2] = "$seo-technical"
+        exact = json.loads(subprocess.check_output(args, env=env))
+        self.assertEqual(exact["specialist"], "seo-technical")
         self.assertNotIn("handoffs", r)
+
+    def test_advisory_contract(self):
+        schema = d.read(d.ROOT / "routing/response-v1.schema.json")
+        d.C = d.read(d.INDEX / "catalog.json")
+        plan = d.plan("Design a dashboard; do not redesign and implement $rustforge", suggest=True)
+        units = plan["units"]
+        self.assertEqual([u["status"] for u in units], ["candidates"])
+        for unit in units:
+            self.assertIn(unit["status"], schema["properties"]["status"]["enum"])
+            self.assertNotIn("owner", unit)
+        self.assertIn("implement", plan["constraints"][0])
+        post = d.advisory("Set up Three.js post-processing with TSL and EffectComposer")
+        self.assertEqual(post["candidates"][0]["id"], "3jsforge-postprocessing")
+        positive = d.advisory("Without changing the schema, use $rustforge")
+        self.assertEqual(positive["owner"], "rustforge")
+        self.assertIn("schema", positive["constraint"])
+        retrieved = d.retrieve("uiforge", None, 32768, {"lane": "software"})
+        self.assertIn("autoforge:software-lifecycle-reference", [x["key"] for x in retrieved["content"]])
+        with self.assertRaises(ValueError):
+            d.retrieve("uiforge", None, 32768, dict(retrieved["state"], seen=5))
 
     def test_frozen_scores(self):
         d.C = d.read(d.INDEX / "catalog.json")
@@ -37,7 +62,12 @@ runpy.run_path(sys.argv[0],run_name='__main__')
         # section hashes. Re-score the live router against both frozen suites below.
         self.assertEqual(results["revision"], "dba367acde2722a15550c32d765dbd191172df41308d6846c89bc70158964af6")
         self.assertEqual(len(set(q for _, _, q in sets["holdout"])), 315)
-        self.assertEqual(results["ai_holdout"], score(sets["holdout"]))
+        # The reconstructed catalog changes one aggregate. Keep the archived
+        # measurement immutable and pin every current metric independently.
+        historical = results["ai_holdout"]
+        self.assertEqual(historical["top3"], {"hits": 151, "n": 241, "percent": 62.66})
+        expected = dict(historical, top3={"hits": 152, "n": 241, "percent": 63.07})
+        self.assertEqual(expected, score(sets["holdout"]))
         self.assertEqual(results["synthetic"], score(sets["synthetic"]))
         self.assertIsNone(results["human_validated"])
 

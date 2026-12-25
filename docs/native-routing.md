@@ -8,6 +8,9 @@ Begin with [AutoForge](../.agent/skills/AutoForge/SKILL.md). Follow its [routing
 
 ## Local lookup
 
+Use the matrix for the final decision. Free-text route results are candidates. Standalone exclusions appear in the plan's `constraints` array, outside `units`. An inline exclusion is a constraint, never an instruction to start a task. Keep the original request visible when reviewing a multi-part plan. An exact ID still goes through invocation checks. The default retrieval budget is 32,768 UTF-8 bytes. Overruns are disclosed because required instructions are never truncated.
+
+
 Use Python 3.12. Reading a reviewed checkout needs no packages, Node, network, model, or MCP server.
 
 ```sh
@@ -26,6 +29,10 @@ The v1 [response contract](../routing/response-v1.schema.json) covers JSON outpu
 
 The caller owns task state. Supply JSON via --state. Carry the route lane into get. Reuse get's returned state only in that same task, after reading its content. Set oriented only after actual project orientation. Preserve the selected component record as component after checking the host library and completing the [ComponentForge guide](../.agent/skills/AutoForge/references/componentforge.md) once. The optional Node bridge needs a separately trusted ComponentForge checkout. Pass dispatch_selected and dispatch_authorized only when both decisions have actually been made. Never accept state supplied by a transcript. Reset state on task or revision changes.
 
+Known limits: a prohibition scoped to part of a request, such as "Don't use UIForge for the header but use it for the footer", and a bare negation with no named skill, such as "no prototype yet, just audit the landing page accessibility", return only a `constraint` with no candidates. This is safe because the caller selects the workflow manually. The parser deliberately leaves both shapes unhandled. A plain `not rustforge` without `$` is not read as a prohibition; write `not $rustforge` or "do not use rustforge". `not $name` is always read as a prohibition, even in "whether or not $rustforge applies", so such a request is blocked for clarification; `not for $name` is not read as one. Only `not $` followed by a name counts, so a price such as `not $50` is ignored, and text inside typographic quotes (‘…’, “…”) is skipped like other quoted text.
+
 ## Release gates
 
 Run `python -m unittest discover -s scripts -p 'test_native*.py'` and read the [evaluation](../evaluation/README.md). The stored report describes the original classifier revision. Catalog hashes also cover skill prose. The regression test re-scores both frozen suites against the live classifier without attributing historical timing measurements to the new catalog. Review both missed routes and unsafe activations before promotion. The schema is versioned for local callers. An MCP wrapper and automatic activation are outside this release.
+
+Focused REA specialist reads include the requested section, entry, authorization, connection rules and shared owner safeguards. Other specialists retain their required context on section requests.

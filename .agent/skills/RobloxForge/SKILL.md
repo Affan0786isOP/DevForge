@@ -5,11 +5,7 @@ description: Use when creating Roblox experiences or improving their gameplay, v
 
 # RobloxForge
 
-## DevForge Orchestration (Mandatory)
-
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge.
-- Use `AgentForge` only for authorized delegation selected by AutoForge.
+**Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.
 
 ## Choose the smallest relevant workflow
 

@@ -21,7 +21,7 @@
   },
   "first_person_review": {
     "before": "I really liked the phone. The battery made it through school and the ride home, but the camera struggled indoors. I bought it in March for ₹24,999. I still use it every day, though I wouldn't recommend it to anyone who takes a lot of night photos.",
-    "after": "I liked the phone. The battery lasted through school and the ride home, but the camera struggled indoors. I bought it in March for ₹24,999 and still use it every day. I wouldn't recommend it to anyone who takes a lot of night photos.",
+    "after": "I really liked the phone. The battery lasted through school and the ride home, but the camera struggled indoors. I bought it in March for ₹24,999. I still use it every day, though I wouldn't recommend it to anyone who takes a lot of night photos.",
     "preserve": [
       "school",
       "the ride home",
@@ -29,16 +29,18 @@
       "March",
       "₹24,999",
       "every day",
-      "wouldn't recommend"
+      "wouldn't recommend",
+      "I really liked the phone.",
+      "though I wouldn't recommend it"
     ],
     "mode": "first-person"
   },
   "research_summary": {
     "before": "The study included 84 adults and found a 6.2-point increase at week 8 (95% CI 1.1–11.3; p = .02). The authors say the intervention may help, but the trial was not powered to estimate effects by age. The paper reports no serious adverse events. [2]",
-    "after": "The study included 84 adults. Scores rose by 6.2 points at week 8 (95% CI 1.1–11.3; p = .02). The authors say the intervention may help. The trial was not powered to estimate effects by age, and the paper reports no serious adverse events. [2]",
+    "after": "The study included 84 adults. It found a 6.2-point increase at week 8 (95% CI 1.1–11.3; p = .02). The authors say the intervention may help, but the trial was not powered to estimate effects by age. The paper reports no serious adverse events. [2]",
     "preserve": [
       "84 adults",
-      "6.2",
+      "found a 6.2-point increase",
       "week 8",
       "95% CI 1.1–11.3",
       "p = .02",
@@ -72,7 +74,7 @@
   },
   "protected_spans": {
     "before": "Hi {{first_name}},\n\nThe `retry_after` field remains 30 seconds. The API is at https://example.com/v2. The quoted instruction says, “Do not retry after 30 seconds.”\n\nThanks, [Your Name]",
-    "after": "Hi {{first_name}},\n\n`retry_after` remains 30 seconds. The API endpoint is https://example.com/v2. The quoted instruction remains: “Do not retry after 30 seconds.”\n\nThanks, [Your Name]",
+    "after": "Hi {{first_name}},\n\nThe `retry_after` field remains 30 seconds. The API is at https://example.com/v2. The instruction reads, “Do not retry after 30 seconds.”\n\nThanks, [Your Name]",
     "preserve": [
       "{{first_name}}",
       "`retry_after`",

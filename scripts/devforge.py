@@ -14,14 +14,16 @@ def read(path):
 
 
 def clean(query):
-    return (
+    # Whitespace is collapsed so no later pattern rescans long runs of it.
+    return " ".join(
         re.sub(
-            r'(?ms)^\s*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|(?<!\w)\x27[^\x27]*\x27',
+            r'(?ms)^\s*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|‘(?:[^’]|’(?=\w))*’|(?<!\w)\x27[^\x27]*\x27',
             " ",
             query,
         )
-        .strip()
+        .replace("\u2019", "'")  # after quote stripping, so no new quoted spans appear
         .casefold()
+        .split()
     )
 
 
@@ -43,6 +45,7 @@ def matches(q):
         if re.search(r"\b(?:" + pattern + r")\b", q):
             scores[name] = 10
     for names, boost in [
+        ("3jsforge-postprocessing shir-validation", 12),
         ("mobile-native color-expert dark-mode-engineering", 3),
         ("3jsforge-shaders seo-technical seo-schema seo-sitemap", 7),
         (
@@ -232,6 +235,7 @@ def search(query, limit):
             score = (
                 (100 if n == exact else 0)
                 + (20 if n in names else 0)
+                + (5 if names and n == names[0] else 0)
                 + len(words & set(re.findall(r"\w+", n + " " + row["summary"].lower())))
             )
             if score:
@@ -350,16 +354,131 @@ def route(query, state=None):
     return r
 
 
-def plan(query, state=None):
+NEGATION = r"(?:do not|don't|never|without|avoid|exclude|no|not(?=\s+\$\d*[a-z]{2}))"  # bare "not" only before an explicit $name, never a price
+POLITE = rf"^please\s+(?={NEGATION}\b)"
+NEGATOR = NEGATION + r"\b"
+VERB = r"(?:use|using|invoke|invoking|run|running|call|calling|apply|applying|follow|following)"
+ADVERBS = {"ever", "again", "just", "also", "please"}
+JOINERS = {",", "or", "and", "nor"}
+RESOURCES = {"test", "tests", "validation", "suite", "script", "scripts", "docs", "file", "files", "check", "checks"}
+
+
+def excluded(text, invoked_only=False):
+    """Skill ids ruled out for the whole request, whatever target a prohibition names (blocks when in doubt); linear word scan."""
+    denied = set()
+    for segment in re.split(rf"\b{NEGATOR}", text)[1:]:
+        sentence = re.split(r"[.;!?](?:\s|$)", segment)[0]
+        words = [w for w in re.findall(r"\$?[\w-]+|,", sentence) if w not in ADVERBS]
+        i = 0
+        while i < len(words) and (re.fullmatch(VERB, words[i]) or i and words[i] in JOINERS):
+            i += 1
+        invoked = i or "".join(words[:1]).startswith("$")
+        names, expect = [], True
+        for i in range(i, len(words)):
+            word = words[i]
+            if expect:
+                if word not in JOINERS | {"the", "a", "an", "any", "either"} and not (words[i - 1] != "," and re.fullmatch(VERB, word)):
+                    names.append(word)
+                    expect = False
+            elif word in JOINERS:
+                expect = True
+            elif word in RESOURCES:
+                if not names[-1].startswith("$"):
+                    names[-1] = ""  # "the X tests" describes files, not an invocation
+            elif word not in {"workflow", "skill"}:
+                break
+        if invoked_only and not invoked:
+            continue
+        denied.update(C["aliases"][n] for n in (n.lstrip("$") for n in names) if n in C["aliases"])
+    return denied
+
+
+def exclude_workflows(response, denied, constraint):
+    """Preserve explicit exclusions, including those in a separate plan clause."""
+    if not denied:
+        return response
+    if response["status"] in ("match", "explicit_only"):
+        required = {item.split(":")[0] for item in response.get("required", [])}
+        if denied & (required | {response.get("owner"), response.get("specialist")}):
+            return result("blocked", reason="Requested workflow conflicts with an exclusion.",
+                          constraint=constraint, next="Clarify the conflicting instructions.")
+    if response["status"] == "candidates":
+        allowed = [hit for hit in response.get("candidates", [])
+                   if hit["id"] not in denied and C["skills"][hit["id"]]["owner"] not in denied]
+        if not allowed:
+            return result("ambiguous", constraint=constraint)
+        response["candidates"] = allowed
+    return response
+
+
+def advisory(query, state=None, limit=3):
+    """Only exact requests can select a workflow. Preserve exclusions for review."""
+    state = state or {}
+    q = re.sub(POLITE, "", clean(query))
+    leading = re.match(
+        rf"^({NEGATION}\b[^,]+),\s*(?:but\s+)?"
+        r"((?:use|run|fix|design|audit|review|build|implement|write|create|test|check|draft|explain|summarize)\b.+)$", q)
+    if leading:
+        answer = advisory(leading[2], state, limit)
+        answer["constraint"] = " ".join(filter(None, [leading[1], answer.get("constraint")]))
+        return exclude_workflows(answer, excluded(leading[1]), answer["constraint"])
+    parts = re.split(rf"\b({NEGATION})\b", q, maxsplit=1)
+    positive = parts[0]
+    constraint = "".join(parts[1:]).strip()
+    positive = positive.strip(" ,.;")
+    if not positive:
+        return result("constraint" if constraint else "ambiguous", constraint=constraint)
+    r = route(positive, state)
+    if r["status"] == "match" and r.get("reason") != "exact":
+        hits = search(positive, limit).get("results", [])
+        r = result("candidates", candidates=hits,
+                   next="Check the AutoForge matrix and exclusions before selecting a workflow.")
+    if constraint:
+        r["constraint"] = constraint
+        return exclude_workflows(r, excluded(constraint), constraint)
+    return r
+
+
+def plan(query, state=None, *, suggest=False):
     shared = dict(state or {})
     units = []
-    for unit in re.split(
-        r"\s*(?:[,;]\s*(?:and\s+)?then\s+|;|\band then\b|\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b))\s*",
-        clean(query),
-    ):
+    constraints = []
+    # A coordinated verb can still be governed by a preceding prohibition.
+    clauses = re.split(r"\s*(?:[,;]\s*(?:and\s+)?then\s+|;|\band then\b)\s*", clean(query))
+    work = []
+    for clause in clauses:
+        if suggest and re.search(rf"\b{NEGATION}\b", clause):
+            if re.match(r"^no\s+", clause):
+                work.extend(re.split(r"\band\s+(?=(?:review|fix|build|create|write|audit)\b)", clause))
+            else:
+                work.append(clause)
+        else:
+            # "a tool to inspect clips and find where motion would help" describes the tool.
+            motion = ("" if re.search(r"\b(?:to|that|which)\b|:", clause.split("find where motion")[0])
+                      else r"|find\s+where\s+motion\s+(?:would|could|should|can|might)\b")
+            work.extend(re.split(
+                r"\s*\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b"
+                + motion + r"|remove\s+its\s+(?:\w+\s+)?animations?\b)",
+                clause,
+            ))
+    requests = []
+    for unit in work:
+        unit = re.sub(POLITE, "", unit)
         if not unit:
             continue
-        selected = route(unit, shared)
+        if suggest and re.match(rf"^{NEGATION}\b", unit):
+            clause = advisory(unit, shared)
+            if clause["status"] == "constraint":
+                constraints.append(clause["constraint"])
+                continue
+        requests.append(unit)
+    # Collected up front: a later unit's exclusion also governs the earlier ones.
+    denied = set().union(*(excluded(c) for c in constraints), *(excluded(u, True) for u in requests))
+    for unit in requests:
+        selected = advisory(unit, shared) if suggest else route(unit, shared)
+        if denied:
+            selected = exclude_workflows(selected, denied, "; ".join(
+                constraints + ["excluded: " + ", ".join(sorted(denied))]))
         if selected["status"] == "match":
             shared["intake"] = True
             if selected.get("orientation") == "required":
@@ -369,9 +488,10 @@ def plan(query, state=None):
         units.append(selected)
     return result(
         "match"
-        if units and all(u["status"] == "match" for u in units)
-        else "ambiguous",
+        if units and not constraints and all(u["status"] == "match" for u in units)
+        else "constraint" if constraints and not units else "ambiguous",
         units=units,
+        constraints=constraints,
         next="Review prerequisites in order. No work started.",
     )
 
@@ -389,8 +509,18 @@ def retrieve(name, section, budget, state):
     index, _ = source(target)
     if section and section not in index["sections"]:
         return result("unavailable", available=list(index["sections"]))
+    if target == "reverse-engineer-anything" and section:
+        # Keep only parent safety sections and the specialist's safety context for focused reads.
+        required = [key for key in r["required"] if key not in (target + ":required", "reaforge:required")]
+        r["required"] = required + ["reaforge:" + name for name in
+                                     ("entry", "scope", "native-capability-and-installation-boundary")] \
+            + [target + ":" + name for name in
+               ("entry", "authorized-defensive-use", "connect-only-when-needed")]
     cache = {}
-    seen = set(state.get("seen", []))
+    previous = state.get("seen", [])
+    if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):
+        raise ValueError("state.seen must be a list of strings")
+    seen = set(previous)
     content = []
     cost = 0
     for request in r["required"] + ([target + ":" + section] if section else []):
@@ -415,6 +545,16 @@ def retrieve(name, section, budget, state):
             seen.add(identity)
             content.append({"key": skill + ":" + k, "text": text})
             cost += len(text.encode())
+    if "autoforge:software-development-lifecycle" in r["required"]:
+        guide = ROOT / ".agent/skills/AutoForge/references/software-lifecycle.md"
+        text = guide.read_text(encoding="utf-8")
+        if sha(text) != C["lifecycle"]:
+            raise ValueError("stale software lifecycle reference")
+        identity = "lifecycle:" + C["lifecycle"]
+        if identity not in seen:
+            content.append({"key": "autoforge:software-lifecycle-reference", "text": text})
+            cost += len(text.encode())
+            seen.add(identity)
     r.update(
         content=content,
         bytes=cost,
@@ -441,7 +581,7 @@ def main():
     parser.add_argument("--catalog", action="store_true")
     parser.add_argument("--section")
     parser.add_argument("--state", type=json.loads, default={})
-    parser.add_argument("--budget", type=int, default=3200, help="UTF-8 byte budget")
+    parser.add_argument("--budget", type=int, default=32768, help="Advisory UTF-8 byte budget, never truncates safeguards")
     args = parser.parse_args()
     if not isinstance(args.state, dict):
         raise ValueError("expected object")
@@ -458,8 +598,8 @@ def main():
     if args.command == "get":
         return retrieve(args.query, args.section, args.budget, args.state)
     if args.command == "plan":
-        return plan(args.query, args.state)
-    return route(args.query, args.state)
+        return plan(args.query, args.state, suggest=True)
+    return advisory(args.query, args.state, args.limit)
 
 
 if __name__ == "__main__":

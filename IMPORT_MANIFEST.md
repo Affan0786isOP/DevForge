@@ -1,5 +1,8 @@
 # Import manifest
 
+See the [current integration record](docs/integration-record.md) for revised pins, retained adaptations and exclusions. Earlier migration entries describe their original revisions.
+
+
 ## Skill entrypoints
 
 123 canonical skill files.
@@ -142,20 +145,20 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 
 - Imported the complete supporting reference trees for `QualityForge/prune-dependencies`, `QualityForge/prune-docs-and-comments`, and `QualityForge/prune-tests` from the pinned RusticStack source; see `SOURCES.md` and `docs/third-party-notices.md`.
 - RustForge includes a local routing entrypoint, specialist map, and BSD-3-Clause license. Its 28 upstream specialist files are pinned external links, not vendored files.
-- RustForge's optional fast-anything references (`.agent/skills/RustForge/references/fast-anything/`: `workflow.md`, `runtime-and-installation.md`, `verification-and-safety.md`, `PROVENANCE.md`, `LICENSE-MIT`) adapt the pinned upstream workflow at `029942b822119bdbcb8a7762c59d257aec026a51`; no standalone skill, plugin or runtime source is imported. Dedicated CI exercises the pinned runtime using synthetic examples and reference ports.
+- RustForge's optional fast-anything references (`.agent/skills/RustForge/references/fast-anything/`: `workflow.md`, `runtime-and-installation.md`, `verification-and-safety.md`, `PROVENANCE.md`, `LICENSE-MIT`) adapt the pinned upstream V3 workflow at `632f1fbcca5edff8f648c0db286e7555765ccf95` (release v3.2.0); no standalone skill, plugin or runtime source is imported. Dedicated CI builds the pinned runtime and exercises it with upstream's synthetic examples and DevForge-written reference ports.
 - REAForge includes one local composite router and six adapted, independently invocable upstream entrypoints, plus 10 progressive references, a responsible-use reference, and the upstream MIT license. The imported material is pinned to `morluto/rea` commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9`; REA runtime code and providers are not vendored.
 
 ## UIForge composite
 
-- Added `color-expert` as the thirteenth specialist for palette decisions, contrast, semantic tokens and SVG comparisons, with local Python tools, tests, and source attribution.
+- Added `color-expert` as the thirteenth specialist for palette decisions, contrast, semantic tokens and SVG comparisons, with local Python tools, tests, source attribution and an identical Claude mirror.
 
 - Added `.agent/skills/UIForge/SKILL.md` as the composite entrypoint and nested 12 specialist directories beneath `.agent/skills/UIForge/`: `apple-design`, `break-ui`, `dark-mode-engineering`, `landing-page-design`, `mobile-native`, `pick-ui-library`, `pixel-perfect`, `prototype`, `ui-craft`, `ui-ux-pro-max`, `visual-redesign`, and `web-design-guidelines`.
-- `ui-craft` merges `impeccable`, `unslop`, and `emil-design-eng` into five core modes (`critique`, `audit`, `polish`, `unslop`, `component-craft`), preserving `scripts/impeccable`, `scripts/snapshot.mjs`, and progressive `references/`.
+- `ui-craft` merges `impeccable`, `unslop`, and `emil-design-eng` into five core modes (`critique`, `audit`, `polish`, `unslop`, `component-craft`), preserving `.agent/skills/UIForge/ui-craft/scripts/impeccable`, `.agent/skills/UIForge/ui-craft/scripts/snapshot.mjs`, and progressive `references/`.
 - `.agent/rules/frontend-design-defaults.md` remains the concise repository-wide default rule.
 
 ## AnimForge composite
 
-- Added `.agent/skills/AnimForge/SKILL.md` as the composite entrypoint and nested all nine specialist skill directories beneath `.agent/skills/AnimForge/`: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. `apple-design` and `emil-design-eng` are canonical UIForge specialists under `.agent/skills/UIForge/`; AnimForge links to those design lenses without adding them to its production-motion specialist roster.
+- Added `.agent/skills/AnimForge/SKILL.md` as the composite entrypoint and nested all nine specialist skill directories beneath `.agent/skills/AnimForge/`: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. `apple-design` and `emil-design-eng` are canonical UIForge specialists under `.agent/skills/UIForge/`; AnimForge links to those design lenses without adding them to its production-motion specialist roster. `emil-design-eng` has since been merged into `UIForge/ui-craft` (component-craft mode); it is no longer a separate specialist, and the current AnimForge entrypoint does not link it.
 - Supporting reference/configuration files remain preserved in their respective skill directories.
 - Replaced the placeholder `.agent/skills/AnimForge/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The original upstream copy remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
@@ -185,7 +188,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 - `references/earshot/earshot/SKILL.md` and `references/earshot/real-sound/SKILL.md` are optional nested audio modules. They are loaded only for `--real-sfx` / `--real-soundtrack`; Openverse discovery and licence checks are routed through DemoForge's adapter.
 - Earshot runtime is installed separately at pinned release `v0.4.1`; it is not a DevForge or default DemoForge dependency. Vendored code and its MIT licence remain under `references/earshot/`.
 - Default DemoForge remains usable without Earshot. The CI workflows validate both this independence and the opt-in Earshot path on the integration branch and main.
-- Added the locally authored `references/production-craft-standard.md` as the shared production/reliability contract. This is one supporting reference, not a new skill entrypoint.
+- Added the locally authored `references/production-craft-standard.md` as the shared production/reliability contract; its Claude mirror is byte-identical. This is one supporting reference, not a new skill entrypoint, so the 113-entrypoint manifest count is unchanged.
 
 
 ## DemoForge and HyperFrames supporting-file migration
@@ -194,8 +197,8 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 - Migrated DemoForge's workflow references, music tracks, cue metadata, analysis metadata, and scripts from `.claude/skills/brag/` into `.agent/skills/DemoForge/`.
 - Restored every Markdown/reference, script, example, palette, frame preset, font, and music/cue file found in the source HyperFrames trees.
 - The pinned SFX source manifest inventories 260 Kenney CC0 recordings from `latent-spaces/brag` commit `06379432a9243c951dfcc051153be18d2d261044`; nine casino clips are tracked in the repository and the remaining 251 are restored into isolated run/CI workspaces on demand.
-- Added `scripts/sync_sfx_assets.py`, which restores missing source files and verifies every asset against its pinned Git blob SHA-1 and byte count; the CI restore job independently re-hashes all 260 files.
-- Added locally authored `scripts/run_hyperframes_render_tests.py` and `scripts/test_validator_integration.py`; strengthened the existing `scripts/validate_run.py` and `scripts/test_validate_run.py`.
+- Added `.agent/skills/DemoForge/scripts/sync_sfx_assets.py`, which restores missing source files and verifies every asset against its pinned Git blob SHA-1 and byte count; the CI restore job independently re-hashes all 260 files.
+- Added locally authored `.agent/skills/DemoForge/scripts/run_hyperframes_render_tests.py` and `.agent/skills/DemoForge/scripts/test_validator_integration.py`; strengthened the existing `.agent/skills/DemoForge/scripts/validate_run.py` and `.agent/skills/DemoForge/scripts/test_validate_run.py`. These five scripts have byte-identical Claude mirrors.
 - The HyperFrames integration fixture renders four modes (normal, no-music, no-SFX, and both disabled) at a user-selected frame-aligned duration. CI publishes the MP4, separate JPEG poster, editable fixture project, snapshots, contact sheets, and factual QA reports as an expiring artifact; generated media binaries are not committed.
 - The HyperFrames skill documents are references owned by DemoForge, not standalone skill entrypoints. DemoForge's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
 
@@ -207,9 +210,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 - Restored supporting files that were referenced by the DevForge entrypoints but absent from its current tree, using the matching files in `Affan0786isOP/PULSE-2.1` as a recovery mirror. This is a recovery source, not a claim of original authorship; original upstream provenance remains recorded in `SOURCES.md`.
 - Restored Bug Hunt support:
   - `.agent/skills/QualityForge/bug-hunt/references/systematic-debugging.md`
-  - `.agent/skills/QualityForge/bug-hunt/prompts/hunter.md`
-  - `.agent/skills/QualityForge/bug-hunt/prompts/skeptic.md`
-  - `.agent/skills/QualityForge/bug-hunt/prompts/referee.md`
+  - The three restored stage prompts were later removed with the `b-open-io/prompts` material. See `SOURCES.md`.
 - Restored Code Review Workflow support:
   - `.agent/skills/QualityForge/code-review-workflow/references/requesting.md`
   - `.agent/skills/QualityForge/code-review-workflow/references/code-reviewer.md`
@@ -224,12 +225,12 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 
 - Expanded `.agent/skills/AutoForge/SKILL.md` into DevForge's universal intake and routing layer. It routes domain-owned tasks to their existing owners and applies the full lifecycle only to software-development work.
 - Integrated the complete owner-authored project-precontext procedure directly into `.agent/skills/AutoForge/SKILL.md`; there is no separate Precontext entrypoint.
-- Adapted `ayghri/i-have-adhd` into inline, always-active ADHD-aware interaction and output defaults in AutoForge; there is no separate ADHD skill entrypoint or activation command. The defaults apply across software and non-software tasks, while preserving AutoForge's authority, safety, specialist-ownership, and harness constraints. The procedure runs only in the software-development lane, before project-dependent classification, design, planning, implementation, or source/configuration changes. Pure writing, media, video, SEO, skill-authoring, and past-session diagnosis retain their non-development routes. The independent `doc-audit-sync` skill remains conditional on genuinely missing or inaccessible foundational documentation.
+- Adapted `ayghri/i-have-adhd` into inline, always-active ADHD-aware interaction and output defaults in AutoForge; there is no separate ADHD skill entrypoint or activation command. The defaults apply across software and non-software tasks, while preserving AutoForge's authority, safety, specialist-ownership, and harness constraints. The procedure runs only in the software-development lane, before project-dependent classification, design, planning, implementation, or source/configuration changes. Pure writing, media, video, SEO and skill authoring retain their non-development routes. Past-session diagnosis is unavailable and transcripts remain read-only. The independent `doc-audit-sync` skill remains conditional on genuinely missing or inaccessible foundational documentation.
 - Retained three compact lifecycle policy skills beneath `.agent/skills/AutoForge/`: test-driven-development, using-git-worktrees, and finishing-a-development-branch. Generic design exploration, planning, and completion-verification procedures are consolidated into AutoForge's capability-aware lifecycle policy rather than duplicated as standalone skills.
 - Preserved the browser visual companion as the optional `.agent/skills/AutoForge/visual-companion/SKILL.md` package, including its scripts, HTML template, session handling, and cleanup procedure.
 - Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
 - Moved the DevForge-authored pre-merge change-review checklist to `.agent/skills/AutoForge/references/change-review.md` and moved the spec/plan reviewer prompt templates to AgentForge references. These local references are not attributed as upstream imports.
-- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `writing-skills` retains its own procedure without forcing the software-development lifecycle (`using-superpowers` and `diagnosing-superpowers` were later removed).
+- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `writing-skills` retains its own procedure without the software-development lifecycle. The former routes `using-superpowers` and `diagnosing-superpowers` have been removed.
 - Updated canonical paths in this manifest, README, and source register.
 
 
@@ -239,7 +240,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 - Moved `subagent-driven-development` and `dispatching-parallel-agents` beneath the composite while preserving their skill names and frontmatter. Adapted Parallel Dispatch for host-verified concurrent dispatch, sequential fallback when needed, and verification scaled to scope and risk.
 - Repaired Subagent-Driven Development's two previously missing reference targets and added three adaptable prompt templates. The task loop and reviewer separation are documented locally.
 - Added four shared references for delegation/decomposition, orchestration patterns, handoff contracts, and coordination/verification. Handoff contracts distinguish essential from conditional fields so prompts remain concise without omitting material constraints. Spec/plan reviewer templates accept actual artifacts and do not assume a fixed directory or mandatory formal spec.
-- The SDD adaptation draws on `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7`. Prompts and references are adapted for DevForge's runtime-neutral capability checks and authority boundaries; no upstream scripts were copied.
+- The SDD adaptation draws on `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7`. Prompts and references are adapted for DevForge's runtime-neutral capability checks and authority boundaries. Correction: upstream scripts were copied; three older helpers in that baseline matched upstream v6.4.x blobs. The package now tracks v7.1.0 (`522986dabe61efd8bee711a6ffe30df679cf6195`) with four verbatim Bash helpers in `subagent-driven-development/scripts/` (`review-package`, `sdd-repo`, `sdd-workspace` and `task-brief`); see [AgentForge provenance](.agent/skills/AgentForge/PROVENANCE.md).
 - Upstream orchestration sources consulted (not vendored): `vmitsaras/Agent-Skills`, `SkillMedev/skills`, `aws-solutions/konductor`, `Chrike/coding-agent-skills`, `provencher/codex-skills`, and `Moeblack/subagent-orchestration-skill`. Runtime-specific registries and commands were intentionally excluded.
 - Domain-specific orchestration remains under existing owners. The old standalone paths were removed after the nested canonical paths were created.
 
@@ -249,7 +250,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 - Preserved progressive loading and target-specific engineering constraints. The router excludes CAD/3D printing and BlenderProc synthetic-data automation; these remain separate capabilities rather than implicit 3DForge routes.
 - Blender Python guidance and its procedural-pattern reference are locally authored and use official Blender API documentation as technical references. No Blender runtime or third-party Blender skill was imported.
 - Updated AutoForge routing and universal-routing regression scenarios for Unity/Unreal, Three.js/R3F, Blender background OBJ workflows, modeling, asset optimization, shaders, and the CAD exclusion.
-- Canonical and Claude-compatible trees contain the same 12 3DForge `SKILL.md` entrypoints. All 22 Markdown files in the 3DForge subtree were verified byte-identical between `.agent/skills/3DForge/` and `claude/skills/3dforge/`.
+- Historically, canonical and Claude-compatible trees contained the same 12 3DForge `SKILL.md` entrypoints. All 22 Markdown files in the former `.agent/skills/3DForge/` and `claude/skills/3dforge/` subtrees were verified byte-identical before the 3JSForge migration.
 - CI for the final 3DForge head passed AutoForge universal-routing validation, skill-graph validation, RankForge and VoiceForge validation, and GitGuardian. Engine/browser runtime execution and a live subagent pressure test were not performed; automated scenarios are structural routing checks, not substitutes for runtime QA.
 - Provenance is recorded in `SOURCES.md`; identified upstream licenses and copyright notices are recorded in `docs/third-party-notices.md`.
 
@@ -273,31 +274,26 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 ## DemoForge FFmpeg media module
 
 - `.agent/skills/DemoForge/references/ffmpeg/SKILL.md` is the local DevForge wrapper and independently invocable optional specialist. It contains the mandatory AutoForge handoff contract.
-- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is intentionally excluded from DevForge entrypoint counts and universal routing checks.
-- The upstream `scripts/`, `references/`, `SKILL.md`, and MIT `LICENSE` remain unchanged at the pinned source commit.
+- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is included in the 114 canonical skill-file inventory but excluded from the 113 DevForge entrypoints and universal routing checks.
+- The upstream `scripts/`, `references/`, `SKILL.md`, and MIT `LICENSE` remain unchanged at the pinned source commit. The Claude-compatible mirror retains the same FFmpeg module files.
 - The CI smoke test exercises the vendored `probe.py`, `look.py`, and `loudness.py` tools against generated disposable media with FFmpeg/ffprobe installed.
 
 ## 3JSForge migration
 
-- Replaces the former 3DForge router and 11 nested specialists with one native Three.js router and 12 specialists, for 114 canonical DevForge skill entrypoints in this migration tree (excluding the FFmpeg upstream snapshot).
+- Replaces the former 3DForge router and 11 nested specialists with one native Three.js router and 12 specialists, for 114 canonical DevForge skill entrypoints in the tree at that time (excluding the FFmpeg upstream snapshot; a historical count, see the audit status in SOURCES.md for the current one).
 - Imported and adapted the 12 native Three.js skills from CloudAI-X/threejs-skills at `0e181866f095b5f06d005133876e926515390d95`; the R3F specialist and React-specific sections were excluded. See .agent/skills/3JSForge/PROVENANCE.md and LICENSE. Topic references are not additional skill entrypoints.
-- Updated AutoForge and DemoForge routing, canonical mapping and CI; preserved historical 3DForge records only as history.
+- Updated AutoForge and DemoForge routing, canonical/Claude mirror mapping and CI; preserved historical 3DForge records only as history.
 
 ## AnimForge cinematic scroll extension
 
 - Existing `.agent/skills/AnimForge/scroll-animations/SKILL.md` enhanced in place; no new entrypoint or specialist count change.
-- MIT-derived eight pattern references, optional visual direction, checkpoint workflow and adapted `scripts/scrollshot.mjs` under the specialist; original local fixtures and browser CI.
+- MIT-derived eight pattern references, optional visual direction, checkpoint workflow and adapted `.agent/skills/AnimForge/scroll-animations/scripts/scrollshot.mjs` under the specialist; original local fixtures and browser CI. Canonical files mirrored to `claude/skills/animforge/scroll-animations/`.
 - Pinned upstream `c8f31ea93ee21ffc1531f7acdcc9a76d9775f062`; restricted library builds/assets and full-source prompts excluded. See `PROVENANCE.md` and `LICENSE-MIT` in the specialist.
 
 ## CreativeForge integration
-- Added one canonical entrypoint. AntiAlgorithm's methodology, seed vocabulary and SVG algorithms are adapted from `8e00a8ef02820454e02553e4af3f2ab597122455` (MIT).
+- Added one canonical entrypoint and its Claude mirror. AntiAlgorithm's methodology, seed vocabulary and SVG algorithms are adapted from `8e00a8ef02820454e02553e4af3f2ab597122455` (MIT).
 - Added selective AutoForge and domain handoffs, stateless defaults, opt-in project-local SQLite history, guarded trusted static SVG tooling and regression fixtures. No upstream plugin packaging, translations, showcase images or automatic runtime dependencies.
 - Runtime verification and comparative creative-output evaluation are distinct gates; report only checks actually performed.
-
-## Skill pruning and Claude mirror removal
-
-- Removed `.agent/skills/diagnosing-superpowers`, `.agent/skills/fleet-auditor`, and `.agent/skills/using-superpowers`, along with their routing and host-adapter references.
-- Removed `.claude-plugin/`, `claude/`, and `scripts/sync-claude-skills.py`; `.agent/skills/` is now the sole canonical skill tree, and CI/test suites validate `.agent/skills/` directly without mirror parity checks.
 
 ## RobloxForge
 

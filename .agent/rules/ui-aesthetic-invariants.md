@@ -1,5 +1,7 @@
 # UI/UX Aesthetic & Design Invariants
 
+> Project-specific reference for PULSE. Apply only when a project explicitly adopts these conventions. Other projects follow their own requirements and user instructions.
+
 ## 1. Minimalist Information Hierarchy (Anti-Pill / Anti-Clutter)
 - **Eliminate Pill & Badge Overuse:** Avoid enclosing small metadata, categories, or evidence markers in rounded chip/pill containers with solid or pastel backgrounds. Use clean typography, muted monospace labels, or compact inline text.
 - **Indicators over Bulky Tags:** When status or sentiment must be indicated, prefer subtle color dots or border accents over full pill tags.

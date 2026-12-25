@@ -5,11 +5,7 @@ description: Use when designing an original Roblox game, prototyping its core lo
 
 # Roblox game design
 
-## DevForge Orchestration (Mandatory)
-
-- When invoked directly, invoke the `AutoForge` skill first for routing, authorization and verification.
-- Within an active AutoForge workflow, do not re-enter AutoForge.
-- Use `AgentForge` only for authorized delegation selected by AutoForge.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.
 
 ## Find the playable difference
 
