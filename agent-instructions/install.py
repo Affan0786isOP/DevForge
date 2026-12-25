@@ -240,6 +240,8 @@ def rollback(folder, rows):
             if not path.resolve().is_relative_to(HOME.resolve()):
                 raise ValueError("Out of scope")
             now = digest(read(path))
+            # A pending replace may have finished. Only the hashes establish which
+            # side of the replace survived, including for legacy manifest entries.
             if now == row["before"]:
                 continue
             if now != row["after"]:
@@ -292,21 +294,32 @@ def apply_locked(paths):
                 )
             write(folder / str(i), old)
         rows.append(row)
-    applied = []
+    journal = []
     manifest = folder / "manifest.json"
-    write(manifest, b"[]")
+
+    def save_manifest(entries):
+        write(manifest, json.dumps(entries, indent=2).encode())
+
+    save_manifest(journal)
     print("Backup", folder)
     try:
         for row, (path, (before, after)) in zip(rows, paths.items(), strict=True):
             if read(path) != before:
                 raise ValueError("Changed since preview: " + str(path))
+            row["status"] = "pending"
+            save_manifest([*journal, row])
+            # A concurrent writer may have edited the target while we journaled it.
+            if read(path) != before:
+                save_manifest(journal)
+                raise ValueError("Changed since preview: " + str(path))
+            journal.append(row)
             write(path, after)
-            applied.append(row)
-            write(manifest, json.dumps(applied, indent=2).encode())
             if read(path) != after:
                 raise OSError("Write verification failed")
+            row["status"] = "applied"
+            save_manifest(journal)
     except BaseException:
-        rollback(folder, applied)
+        rollback(folder, journal)
         raise
     return folder
 

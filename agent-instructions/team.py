@@ -8,7 +8,7 @@ import sqlite3
 import sys
 import time
 
-from limits import FRESH, IDS, ROOT, bound_claude, claude_status, read_all, summarize
+from limits import FRESH, IDS, ROOT, EnrollmentError, bound_claude, claude_status, read_all, summarize
 
 LEASE = 900
 
@@ -20,15 +20,13 @@ def connect(root=ROOT):
     db.executescript("""
         CREATE TABLE IF NOT EXISTS jobs(
             task TEXT PRIMARY KEY, owner TEXT, provider TEXT, pool TEXT, until REAL,
-            status TEXT, checkpoint TEXT);
+            status TEXT, checkpoint TEXT, checkpointable INTEGER NOT NULL DEFAULT 0);
         CREATE UNIQUE INDEX IF NOT EXISTS one_account ON jobs(provider) WHERE status='active';
         CREATE UNIQUE INDEX IF NOT EXISTS one_pool ON jobs(pool) WHERE status='active';
         CREATE TABLE IF NOT EXISTS tickets(task TEXT PRIMARY KEY, provider TEXT, owner TEXT,
             valid_until REAL, consumed INTEGER);
         CREATE TABLE IF NOT EXISTS eligibility(provider TEXT PRIMARY KEY, state TEXT,
             observed REAL, valid_until REAL);
-        CREATE TABLE IF NOT EXISTS pool_holds(pool TEXT, window TEXT, source TEXT,
-            observed REAL, reset REAL, PRIMARY KEY(pool, window));
         CREATE TABLE IF NOT EXISTS launches(task TEXT PRIMARY KEY, nonce TEXT);
         CREATE TABLE IF NOT EXISTS last_reading(provider TEXT PRIMARY KEY, short_end REAL, weekly_end REAL);
         CREATE TABLE IF NOT EXISTS holds(provider TEXT PRIMARY KEY, window TEXT, reset REAL);
@@ -36,6 +34,19 @@ def connect(root=ROOT):
     """)
 
     def migrate():
+        if not any(c["name"] == "checkpointable" for c in db.execute("PRAGMA table_info(jobs)")):
+            db.execute("ALTER TABLE jobs ADD COLUMN checkpointable INTEGER NOT NULL DEFAULT 0")
+        old_holds = any(c["name"] == "source" and not c["pk"]
+                        for c in db.execute("PRAGMA table_info(pool_holds)"))
+        if old_holds:
+            db.execute("ALTER TABLE pool_holds RENAME TO old_pool_holds")
+        db.execute("""CREATE TABLE IF NOT EXISTS pool_holds(pool TEXT, window TEXT, source TEXT,
+            observed REAL, reset REAL, PRIMARY KEY(pool, window, source))""")
+        if old_holds:
+            db.execute("""INSERT INTO pool_holds
+                SELECT pool,window,source,observed,reset FROM old_pool_holds""")
+            db.execute("DROP TABLE old_pool_holds")
+
         columns = db.execute("PRAGMA table_info(admissions)").fetchall()
         legacy = any(c["name"] == "task" and c["pk"] for c in columns)
         if legacy:
@@ -81,7 +92,7 @@ def members(pools, provider):
 def hold_pool(db, pools, provider, window, observed, reset):
     pool = pools.get(provider, provider)
     db.execute("""INSERT INTO pool_holds VALUES (?,?,?,?,?)
-        ON CONFLICT(pool,window) DO UPDATE SET source=excluded.source,
+        ON CONFLICT(pool,window,source) DO UPDATE SET
         observed=excluded.observed, reset=excluded.reset
         WHERE excluded.observed >= pool_holds.observed""",
         (pool, window, provider, observed, reset))
@@ -112,6 +123,11 @@ def record_eligibility(db, rows, info, pools, current):
         valid = current
         if state == "ready":
             valid = min(observed + FRESH, r["short"][1], r["weekly"][1])
+            if min(r["short"][0], r["weekly"][0]) <= 1 and db.execute(
+                "SELECT 1 FROM jobs WHERE provider=? AND status='active' AND checkpointable=0",
+                (k,),
+            ).fetchone():
+                revoke(db, k)
         else:
             revoke(db, k)
         db.execute("INSERT OR REPLACE INTO eligibility VALUES (?,?,?,?)",
@@ -121,7 +137,7 @@ def record_eligibility(db, rows, info, pools, current):
                        (k, r["short"][1], r["weekly"][1]))
             for window in ("short", "weekly"):
                 pct, reset = r[window]
-                if pct == 0 and reset > current and len(members(pools, k)) > 1:
+                if pct == 0 and reset > observed and len(members(pools, k)) > 1:
                     hold_pool(db, pools, k, window, observed, reset)
 
     for hold in db.execute("SELECT * FROM pool_holds").fetchall():
@@ -129,8 +145,8 @@ def record_eligibility(db, rows, info, pools, current):
         if (reset and current >= reset > hold["observed"] and k in info
                 and pools.get(k, k) == hold["pool"] and info[k]["state"] == "ready"
                 and rows[k]["at"] >= reset and rows[k][window][1] > reset):
-            db.execute("DELETE FROM pool_holds WHERE pool=? AND window=?",
-                       (hold["pool"], window))
+            db.execute("DELETE FROM pool_holds WHERE pool=? AND window=? AND source=?",
+                       (hold["pool"], window, k))
 
     blocked = {row[0] for row in db.execute("SELECT provider FROM blocked")}
     held = {row[0] for row in db.execute("SELECT pool FROM pool_holds")}
@@ -153,7 +169,9 @@ def check(db, rows, now=None, task=None, candidates=(), pools=None, checkpointab
         # Occupancy is a scheduling constraint, never a quota observation.
         for row in db.execute("SELECT * FROM jobs WHERE status='active'"):
             for k in info:
-                if k == row["provider"] or pools.get(k, k) == row["pool"]:
+                if info[k]["state"] == "ready" and (
+                    k == row["provider"] or pools.get(k, k) == row["pool"]
+                ):
                     info[k].update(
                         state="busy" if row["until"] > current else "expired - reconcile"
                     )
@@ -176,7 +194,7 @@ def check(db, rows, now=None, task=None, candidates=(), pools=None, checkpointab
         k = max(ready, key=lambda a: info[a]["priority"])
         owner = secrets.token_hex(12)
         db.execute(
-            "INSERT OR REPLACE INTO jobs VALUES (?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO jobs VALUES (?,?,?,?,?,?,?,?)",
             (
                 task,
                 owner,
@@ -185,6 +203,7 @@ def check(db, rows, now=None, task=None, candidates=(), pools=None, checkpointab
                 current + LEASE,
                 "active",
                 job["checkpoint"] if job else "",
+                checkpointable,
             ),
         )
         limit = min(
@@ -363,7 +382,11 @@ def main():
         end = time.monotonic() + min(3600, int(a.args[0])) if op == "watch" else 0
         previous = None
         while True:
-            rows = read_all(enroll=op == "enroll")
+            try:
+                rows = read_all(enroll=op == "enroll")
+            except EnrollmentError as error:
+                check(db, error.rows, pools=pools)
+                raise
             result = check(
                 db,
                 rows,

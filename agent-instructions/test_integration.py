@@ -224,6 +224,49 @@ class InstallerTests(unittest.TestCase):
         install.restore(manifest.parent)
         self.assertTrue(last.exists())
 
+    def test_concurrent_edit_during_pending_manifest_write_is_not_replaced(self):
+        target = self.home / "managed"
+        target.write_bytes(b"before")
+        write = install.write
+
+        def edit_during_journal(path, data):
+            write(path, data)
+            if path.name == "manifest.json" and b'"pending"' in data:
+                target.write_bytes(b"concurrent")
+
+        with (patch.object(install, "write", side_effect=edit_during_journal),
+              self.assertRaisesRegex(ValueError, "Changed since preview")):
+            install.apply({target: (b"before", b"after")})
+        manifest = next(self.backups.glob("*/manifest.json"))
+        self.assertEqual(json.loads(manifest.read_text()), [])
+        self.assertEqual(target.read_bytes(), b"concurrent")
+
+    def test_restore_recovers_interrupted_replace_and_preserves_later_edits(self):
+        target = self.home / "managed"
+        target.write_bytes(b"before")
+        replace = os.replace
+
+        def interrupt_after_replace(src, dst):
+            replace(src, dst)
+            if dst == target:
+                raise InterruptedError("interrupted after replace")
+
+        # Simulate process loss before in-process rollback can run.
+        with (patch.object(install.os, "replace", side_effect=interrupt_after_replace),
+              patch.object(install, "rollback"),
+              self.assertRaises(InterruptedError)):
+            install.apply({target: (b"before", b"after")})
+        manifest = next(self.backups.glob("*/manifest.json"))
+        self.assertEqual(json.loads(manifest.read_text())[0]["status"], "pending")
+        self.assertEqual(target.read_bytes(), b"after")
+        install.restore(manifest.parent)
+        self.assertEqual(target.read_bytes(), b"before")
+        install.restore(manifest.parent)
+        target.write_bytes(b"concurrent")
+        with self.assertRaisesRegex(ValueError, "Concurrent edit preserved"):
+            install.restore(manifest.parent)
+        self.assertEqual(target.read_bytes(), b"concurrent")
+
     def test_automatic_rollback_preserves_concurrent_edit(self):
         target = self.home / "first"
         write = install.write

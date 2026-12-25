@@ -106,7 +106,14 @@ def agy_seat(binary, profile, env):
     return hashlib.sha256(match[1].casefold().encode()).hexdigest()
 
 
-def read_agy(enroll=False):
+def create_pins(pending):
+    ROOT.mkdir(parents=True, exist_ok=True)
+    for path, value in pending.items():
+        with path.open("x") as f:
+            f.write(value)
+
+
+def read_agy(enroll=False, *, pending=None):
     # Use T3's own isolated quota profile, never the unrelated default CLI login.
     profile = (
         T3
@@ -151,9 +158,10 @@ def read_agy(enroll=False):
     if agy_seat(binary, profile, env) != seat:
         raise ValueError("unverified Antigravity account")
     if enrolling:
-        ROOT.mkdir(parents=True, exist_ok=True)
-        with pin.open("x") as f:
-            f.write(seat)
+        if pending is None:
+            create_pins({pin: seat})
+        else:
+            pending[pin] = seat
     return result
 
 
@@ -225,12 +233,30 @@ def priority(row, now):
     )
 
 
+class EnrollmentError(ValueError):
+    """Carry failed observations to the ledger before reporting the error."""
+
+    def __init__(self, message, rows):
+        super().__init__(message)
+        self.rows = rows
+
+
 def read_all(enroll=False):
     providers = json.loads((T3 / "settings.json").read_text(encoding="utf-8-sig"))[
         "providerInstances"
     ]
     pins = ROOT / "seats.json"
-    saved = json.loads(pins.read_text()) if pins.exists() else {}
+    pinned = pins.exists()
+    try:
+        saved = json.loads(pins.read_text()) if pinned else {}
+        if not isinstance(saved, dict):
+            raise ValueError("Invalid Codex pins")
+    except (OSError, ValueError) as error:
+        if not enroll:
+            raise
+        failed = {k: {"reason": "unverified Codex seats"} for k in IDS[:3]}
+        raise EnrollmentError("unverified Codex seats", failed) from error
+    pending = {}
 
     def read(i):
         k = IDS[i]
@@ -256,7 +282,7 @@ def read_all(enroll=False):
                 from claude_usage import probe
                 return probe()
             else:
-                result = read_agy(enroll=enroll)
+                result = read_agy(enroll=enroll, pending=pending)
             return dict(result, at=time.time())
         except (
             OSError,
@@ -273,18 +299,36 @@ def read_all(enroll=False):
     with futures.ThreadPoolExecutor(max_workers=5) as ex:
         rows = dict(zip(IDS, ex.map(read, range(5))))
     if enroll:
-        keys = {k: rows[k]["seat"] for k in IDS[:3]}
-        if len(set(keys.values())) != 3:
-            raise ValueError("duplicate Codex seats")
-        ROOT.mkdir(parents=True, exist_ok=True)
-        if pins.exists():
-            if saved != keys:
-                raise ValueError("Codex seats changed")
-        else:
-            with pins.open("x") as f:
-                json.dump(keys, f)
-        if "reason" in rows[IDS[4]]:
-            raise ValueError("unverified Antigravity account")
+        keys = {k: rows[k].get("seat") for k in IDS[:3]}
+        seats = list(keys.values())
+        duplicates = {seat for seat in seats if seat and seats.count(seat) > 1}
+        error = None
+        if not all(seats):
+            error = "unverified Codex seats"
+        elif duplicates:
+            error = "duplicate Codex seats"
+        elif pinned and saved != keys:
+            error = "Codex seats changed"
+        elif "reason" in rows[IDS[4]]:
+            error = "unverified Antigravity account"
+        if error:
+            for k, seat in keys.items():
+                if not seat or seat in duplicates or saved.get(k) != seat:
+                    rows[k] = {"reason": rows[k].get("reason", "seat changed or unverified")}
+            if pending:
+                rows[IDS[4]] = {"reason": "unverified Antigravity account"}
+            raise EnrollmentError(error, rows)
+        if not pinned:
+            pending[pins] = json.dumps(keys)
+        try:
+            create_pins(pending)
+        except OSError as error:
+            if pins in pending:
+                for k in keys:
+                    rows[k] = {"reason": "unverified Codex seats"}
+            if ROOT / "agy-seat" in pending:
+                rows[IDS[4]] = {"reason": "unverified Antigravity account"}
+            raise EnrollmentError("Could not save enrollment pins", rows) from error
     return rows
 
 

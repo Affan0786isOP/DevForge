@@ -246,6 +246,56 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(team.check(self.db, rows, NOW + 61, "worker", [SECOND], pools)
                          ["selected"], SECOND)
 
+    def test_shared_pool_requires_each_reporter_to_confirm_its_own_reset(self):
+        pools = {FIRST: "shared", SECOND: "shared"}
+        team.check(self.db, {FIRST: quota(short=0, short_reset=80)}, NOW, pools=pools)
+        team.check(self.db, {SECOND: quota(NOW + 1, short=0, short_reset=10)},
+                   NOW + 1, pools=pools)
+        for elapsed in (12, 81):
+            rows = {FIRST: {}, SECOND: quota(NOW + elapsed)}
+            result = team.check(self.db, rows, NOW + elapsed, "worker", [SECOND], pools)
+            self.assertEqual(result["accounts"][SECOND]["state"], "blocked")
+            self.assertNotIn("selected", result)
+        rows[FIRST] = quota(NOW + 82)
+        self.assertEqual(team.check(self.db, rows, NOW + 82, "worker", [SECOND], pools)
+                         ["selected"], SECOND)
+
+    def test_reset_during_probe_still_revokes_shared_permit(self):
+        pools = {FIRST: "shared", SECOND: "shared"}
+        job = self.reserve(SECOND, pools)
+        team.dispatch(self.db, job, NOW)
+        rows = {FIRST: quota(NOW + 1, short=0, short_reset=2), SECOND: quota(NOW + 5)}
+        result = team.check(self.db, rows, NOW + 5, pools=pools)
+        self.assertEqual(result["accounts"][FIRST]["state"], "reset pending confirmation")
+        self.assertEqual(result["accounts"][SECOND]["state"], "blocked")
+        self.assertFalse(guard.accept(self.db, self.request(job), NOW + 5))
+        team.update(self.db, "pause", "worker", job["lease"], NOW + 5)
+        self.assertNotIn("selected", team.check(
+            self.db, {SECOND: quota(NOW + 6)}, NOW + 6, "worker", [SECOND], pools))
+        rows = {FIRST: quota(NOW + 7), SECOND: quota(NOW + 7)}
+        self.assertEqual(team.check(self.db, rows, NOW + 7, "worker", [SECOND], pools)
+                         ["selected"], SECOND)
+
+    def test_one_percent_rechecks_reserved_work_before_and_after_dispatch(self):
+        for provider, issued, checkpointable in (
+            (FIRST, False, False), (SECOND, False, True),
+            (limits.IDS[2], True, False), (limits.IDS[3], True, True),
+        ):
+            with self.subTest(issued=issued, checkpointable=checkpointable):
+                job = team.check(self.db, {provider: quota()}, NOW, provider, [provider],
+                                 checkpointable=checkpointable)
+                if issued:
+                    team.dispatch(self.db, job, NOW)
+                drop = quota(NOW + 1, weekly=1) if issued else quota(NOW + 1, short=1)
+                team.check(self.db, {provider: drop}, NOW + 1)
+                self.assertEqual(guard.accept(self.db, self.request(job), NOW + 1,
+                                              issue=not issued), checkpointable)
+                if not checkpointable:
+                    self.assertIsNone(self.db.execute(
+                        "SELECT * FROM tickets WHERE provider=?", (provider,)).fetchone())
+                    if issued:
+                        self.assertEqual(team.recover(self.db, provider, None)["revoked"], 1)
+
     def test_manual_pool_and_independent_blocks_clear_separately(self):
         pools = {FIRST: "shared", SECOND: "shared"}
         job = self.reserve(SECOND, pools)
@@ -314,6 +364,27 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(second["title"], f"[worker:{latest['nonce']}]")
         self.assertEqual([r[0] for r in self.db.execute(
             "SELECT receipt FROM admissions ORDER BY receipt")], ["host-1", "host-2"])
+
+    def test_legacy_jobs_and_both_hold_formats_survive_upgrade(self):
+        self.db.executescript("""
+            DROP TABLE jobs;
+            CREATE TABLE jobs(task TEXT PRIMARY KEY, owner TEXT, provider TEXT, pool TEXT,
+                until REAL, status TEXT, checkpoint TEXT);
+            INSERT INTO jobs VALUES ('worker','owner','codex','shared',0,'paused','note');
+            DROP TABLE pool_holds;
+            CREATE TABLE pool_holds(pool TEXT, window TEXT, source TEXT,
+                observed REAL, reset REAL, PRIMARY KEY(pool, window));
+            INSERT INTO pool_holds VALUES ('shared','short','codex',1,100);
+            INSERT INTO blocked VALUES ('codex_codex_2',2);
+            INSERT INTO holds VALUES ('codex_codex_2','short',50);
+        """)
+        with closing(team.connect(self.root)) as migrated:
+            team.check(migrated, {}, 3, pools={FIRST: "shared", SECOND: "shared"})
+        with closing(team.connect(self.root)) as reopened:
+            job = team.recover(reopened, "worker", None)
+            self.assertEqual((job["checkpointable"], job["checkpoint"]), (0, "note"))
+            self.assertEqual(dict(reopened.execute("SELECT source,reset FROM pool_holds")),
+                             {FIRST: 100, SECOND: 50})
 
     def test_legacy_admissions_migration_preserves_unique_receipts(self):
         self.db.executescript("""

@@ -4,14 +4,18 @@ import hashlib
 import json
 import os
 import subprocess
+import time
 import unittest
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, call, patch
 
 import claude_usage as claude
+import guard
 import limits
 import provider
+import team
 
 
 class ClaudeTests(unittest.TestCase):
@@ -130,6 +134,61 @@ class ProviderTests(unittest.TestCase):
         self.report = Mock(stdout=json.dumps(dict(status="SUCCESS", response=(
             "Gemini Models\tFive Hour Limit Remaining\t10%\t2027-01-01T00:00:00Z\n"
             "Gemini Models\tWeekly Limit Remaining\t80%\t2027-01-04T00:00:00Z"))))
+
+    def enrollment_settings(self):
+        providers = {
+            k: dict(driver="codex", usageAccess="allowed",
+                    config=dict(homePath=str(self.root / limits.HOMES[i])))
+            for i, k in enumerate(limits.IDS[:3])
+        }
+        providers[limits.IDS[4]] = dict(driver=limits.IDS[4], usageAccess="allowed")
+        (self.root / "settings.json").write_text(json.dumps(dict(providerInstances=providers)))
+        self.enterContext(patch.object(limits, "HOME", self.root))
+
+    def test_failed_enrollment_revokes_permit_before_raising_and_defers_pins(self):
+        self.enrollment_settings()
+        first = limits.IDS[0]
+        pins = self.root / "seats.json"
+        saved = dict(zip(limits.IDS[:3], ("a", "b", "c")))
+        pins.write_text(json.dumps(saved))
+        with (closing(team.connect(self.root)) as db,
+              patch.multiple(team, ROOT=self.root, connect=Mock(return_value=db)),
+              patch("sys.argv", ["team.py", "enroll"]),
+              patch.object(limits.subprocess, "run") as run,
+              patch.object(limits, "read_codex") as codex):
+            for seats, error in ((("changed", "b", "c"), "seats changed"),
+                                 (("a", "a", "c"), "duplicate")):
+                with self.subTest(error=error):
+                    now = time.time()
+                    row = dict(short=[50, now + 600], weekly=[70, now + 3600],
+                               allowed=True, at=now)
+                    job = team.check(db, {first: row}, now, "worker", [first])
+                    team.dispatch(db, job, now)
+                    codex.side_effect = lambda i: dict(row, seat=seats[i])
+                    run.side_effect = [self.login, self.report, self.login]
+                    with self.assertRaisesRegex(ValueError, error):
+                        team.main()
+                    request = dict(title=job["title"], target={"providerInstanceId": first})
+                    self.assertFalse(guard.accept(db, request))
+                    self.assertEqual(team.recover(db, "worker", None)["revoked"], 1)
+                    self.assertEqual(db.execute("SELECT state FROM eligibility WHERE provider=?",
+                                                (first,)).fetchone()[0], "seat changed or unverified")
+                    self.assertEqual(json.loads(pins.read_text()), saved)
+                    self.assertFalse((self.root / "agy-seat").exists())
+                    team.update(db, "pause", "worker", job["lease"])
+
+    def test_codex_pins_wait_for_verified_antigravity(self):
+        self.enrollment_settings()
+        with (patch.object(limits, "read_codex", side_effect=lambda i: dict(seat=str(i))),
+              patch.object(limits.subprocess, "run") as run):
+            run.side_effect = [self.login, self.report, self.other]
+            with self.assertRaisesRegex(ValueError, "unverified Antigravity"):
+                limits.read_all(enroll=True)
+            self.assertFalse((self.root / "seats.json").exists())
+            run.side_effect = [self.login, self.report, self.login]
+            limits.read_all(enroll=True)
+            self.assertTrue((self.root / "seats.json").exists())
+            self.assertTrue((self.root / "agy-seat").exists())
 
     def test_agy_enrollment_and_account_switch(self):
         pin = self.root / "agy-seat"
