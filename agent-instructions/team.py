@@ -116,7 +116,17 @@ def record_eligibility(db, rows, info, pools, current):
     for k, r in rows.items():
         state = info[k]["state"]
         observed = r.get("at", current) if state not in ("stale", "unknown") else current
-        previous = db.execute("SELECT observed FROM eligibility WHERE provider=?", (k,)).fetchone()
+        previous = db.execute("SELECT * FROM eligibility WHERE provider=?", (k,)).fetchone()
+        reading = "short" in r and "weekly" in r and state not in ("stale", "unknown")
+        # A newer failed probe supersedes eligibility, but cannot prove replenishment.
+        if reading and len(members(pools, k)) > 1:
+            for window in ("short", "weekly"):
+                pct, reset = r[window]
+                if pct == 0 and reset > observed:
+                    if (previous and previous["state"] == "ready"
+                            and reset <= previous["observed"] <= current < previous["valid_until"]):
+                        continue
+                    hold_pool(db, pools, k, window, observed, reset)
         if previous and observed < previous["observed"]:
             info[k]["state"] = "stale"
             continue
@@ -132,13 +142,9 @@ def record_eligibility(db, rows, info, pools, current):
             revoke(db, k)
         db.execute("INSERT OR REPLACE INTO eligibility VALUES (?,?,?,?)",
                    (k, state, observed, valid))
-        if "short" in r and "weekly" in r and state not in ("stale", "unknown"):
+        if reading:
             db.execute("INSERT OR REPLACE INTO last_reading VALUES (?,?,?)",
                        (k, r["short"][1], r["weekly"][1]))
-            for window in ("short", "weekly"):
-                pct, reset = r[window]
-                if pct == 0 and reset > observed and len(members(pools, k)) > 1:
-                    hold_pool(db, pools, k, window, observed, reset)
 
     for hold in db.execute("SELECT * FROM pool_holds").fetchall():
         k, reset, window = hold["source"], hold["reset"], hold["window"]

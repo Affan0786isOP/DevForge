@@ -151,10 +151,12 @@ def read_agy(enroll=False, *, pending=None):
         env=env,
         cwd=profile,
     )
+    observed = time.time()
     d = json.loads(out.stdout)
     if d["status"] != "SUCCESS":
         raise ValueError("no Gemini usage")
     result = parse_agy(d["response"])
+    result["at"] = observed
     if agy_seat(binary, profile, env) != seat:
         raise ValueError("unverified Antigravity account")
     if enrolling:
@@ -242,9 +244,16 @@ class EnrollmentError(ValueError):
 
 
 def read_all(enroll=False):
-    providers = json.loads((T3 / "settings.json").read_text(encoding="utf-8-sig"))[
-        "providerInstances"
-    ]
+    try:
+        settings = json.loads((T3 / "settings.json").read_text(encoding="utf-8-sig"))
+        providers = settings["providerInstances"]
+        if not isinstance(providers, dict):
+            raise ValueError("Invalid provider instances")
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        if not enroll:
+            raise
+        failed = {k: {"reason": "unverified provider settings"} for k in IDS}
+        raise EnrollmentError("unverified provider settings", failed) from error
     pins = ROOT / "seats.json"
     pinned = pins.exists()
     try:
@@ -283,7 +292,9 @@ def read_all(enroll=False):
                 return probe()
             else:
                 result = read_agy(enroll=enroll, pending=pending)
-            return dict(result, at=time.time())
+            if "at" not in result:
+                result["at"] = time.time()
+            return result
         except (
             OSError,
             subprocess.SubprocessError,

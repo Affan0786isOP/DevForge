@@ -20,6 +20,7 @@ DEST = HOME / ".forge/team"
 BACKUPS = HOME / ".forge/team-backups"
 START = "<!-- DevForge team begin -->"
 END = "<!-- DevForge team end -->"
+UNCHECKED = object()  # None means the target must still be absent.
 
 
 def digest(data):
@@ -30,11 +31,26 @@ def read(path):
     return path.read_bytes() if path.exists() else None
 
 
-def write(path, data):
+class ConcurrentEdit(ValueError):
+    pass
+
+
+def replace(staged, path, expected):
+    if expected is not UNCHECKED and digest(read(path)) != expected:
+        raise ConcurrentEdit("Concurrent edit preserved: " + str(path))
+    os.replace(staged, path)
+
+
+def write(path, data, *, expected=UNCHECKED):
     path.parent.mkdir(exist_ok=True, parents=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
-        temp.write(data)
-    os.replace(temp.name, path)
+    temp = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+    try:
+        with temp:
+            temp.write(data)
+        replace(temp.name, path, expected)
+    except BaseException:
+        Path(temp.name).unlink(missing_ok=True)
+        raise
 
 
 def managed(source, content):
@@ -254,12 +270,16 @@ def rollback(folder, rows):
                     raise ValueError("Original linked file changed")
                 tmp = path.with_suffix(".restore-link")
                 os.link(link, tmp)
-                os.replace(tmp, path)
+                try:
+                    replace(tmp, path, row["after"])
+                except BaseException:
+                    tmp.unlink(missing_ok=True)
+                    raise
             else:
                 content = (folder / row["copy"]).read_bytes()
                 if digest(content) != row["before"]:
                     raise ValueError("Damaged backup")
-                write(path, content)
+                write(path, content, expected=row["after"])
         except (ValueError, OSError) as error:
             conflicts.append(str(error))
     if conflicts:
@@ -308,12 +328,14 @@ def apply_locked(paths):
                 raise ValueError("Changed since preview: " + str(path))
             row["status"] = "pending"
             save_manifest([*journal, row])
-            # A concurrent writer may have edited the target while we journaled it.
-            if read(path) != before:
-                save_manifest(journal)
-                raise ValueError("Changed since preview: " + str(path))
             journal.append(row)
-            write(path, after)
+            try:
+                write(path, after, expected=row["before"])
+            except ConcurrentEdit as error:
+                # The pending replace never ran. Exclude it from rollback and recovery.
+                journal.pop()
+                save_manifest(journal)
+                raise ValueError("Changed since preview: " + str(path)) from error
             if read(path) != after:
                 raise OSError("Write verification failed")
             row["status"] = "applied"

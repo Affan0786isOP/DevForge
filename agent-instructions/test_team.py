@@ -246,6 +246,26 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(team.check(self.db, rows, NOW + 61, "worker", [SECOND], pools)
                          ["selected"], SECOND)
 
+    def test_delayed_exhaustion_after_unknown_still_blocks_sibling(self):
+        pools = {FIRST: "shared", SECOND: "shared"}
+        job = self.reserve(SECOND, pools)
+        team.dispatch(self.db, job, NOW)
+        exhausted = {FIRST: quota(NOW + 1, short=0, short_reset=5)}
+        team.check(self.db, {FIRST: {"reason": "unknown"}}, NOW + 2, pools=pools)
+        team.check(self.db, exhausted, NOW + 3, pools=pools)
+        self.assertEqual(self.db.execute("SELECT state FROM eligibility WHERE provider=?",
+                                         (FIRST,)).fetchone()[0], "unknown")
+        self.assertEqual(self.db.execute("SELECT reset FROM pool_holds").fetchone()[0], NOW + 6)
+        self.assertFalse(guard.accept(self.db, self.request(job), NOW + 3))
+        team.update(self.db, "pause", "worker", job["lease"], NOW + 3)
+        self.assertNotIn("selected", team.check(
+            self.db, {SECOND: quota(NOW + 7)}, NOW + 7, "worker", [SECOND], pools))
+        team.check(self.db, {FIRST: quota(NOW + 8)}, NOW + 8, pools=pools)
+        # A duplicate delayed result cannot undo confirmed replenishment.
+        team.check(self.db, exhausted, NOW + 9, pools=pools)
+        self.assertEqual(team.check(self.db, {SECOND: quota(NOW + 9)}, NOW + 9,
+                                    "worker", [SECOND], pools)["selected"], SECOND)
+
     def test_shared_pool_requires_each_reporter_to_confirm_its_own_reset(self):
         pools = {FIRST: "shared", SECOND: "shared"}
         team.check(self.db, {FIRST: quota(short=0, short_reset=80)}, NOW, pools=pools)

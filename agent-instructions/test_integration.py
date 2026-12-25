@@ -229,8 +229,8 @@ class InstallerTests(unittest.TestCase):
         target.write_bytes(b"before")
         write = install.write
 
-        def edit_during_journal(path, data):
-            write(path, data)
+        def edit_during_journal(path, data, **kwargs):
+            write(path, data, **kwargs)
             if path.name == "manifest.json" and b'"pending"' in data:
                 target.write_bytes(b"concurrent")
 
@@ -240,6 +240,31 @@ class InstallerTests(unittest.TestCase):
         manifest = next(self.backups.glob("*/manifest.json"))
         self.assertEqual(json.loads(manifest.read_text()), [])
         self.assertEqual(target.read_bytes(), b"concurrent")
+
+    def test_concurrent_edit_during_temp_staging_is_preserved_and_cleaned_up(self):
+        target = self.home / "managed"
+        temp_file = tempfile.NamedTemporaryFile
+
+        def racing_temp(**kwargs):
+            temp = temp_file(**kwargs)
+            if kwargs["dir"] == target.parent:
+                target.write_bytes(b"concurrent")
+            return temp
+
+        for action in ("apply", "restore"):
+            with self.subTest(action=action):
+                target.write_bytes(b"before")
+                plan = {target: (b"before", b"after")}
+                if action == "restore":
+                    folder = install.apply(plan)
+                with (patch.object(tempfile, "NamedTemporaryFile", side_effect=racing_temp),
+                      self.assertRaises(ValueError)):
+                    if action == "apply":
+                        install.apply(plan)
+                    else:
+                        install.restore(folder)
+                self.assertEqual(target.read_bytes(), b"concurrent")
+                self.assertEqual(set(self.home.iterdir()), {target, self.backups})
 
     def test_restore_recovers_interrupted_replace_and_preserves_later_edits(self):
         target = self.home / "managed"
@@ -271,8 +296,8 @@ class InstallerTests(unittest.TestCase):
         target = self.home / "first"
         write = install.write
 
-        def racing_write(path, data):
-            write(path, data)
+        def racing_write(path, data, **kwargs):
+            write(path, data, **kwargs)
             if path == target:
                 path.write_bytes(b"edited")
 

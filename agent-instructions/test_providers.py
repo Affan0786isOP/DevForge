@@ -177,6 +177,23 @@ class ProviderTests(unittest.TestCase):
                     self.assertFalse((self.root / "agy-seat").exists())
                     team.update(db, "pause", "worker", job["lease"])
 
+    def test_missing_provider_instances_revokes_permits_without_pinning(self):
+        (self.root / "settings.json").write_text("{}")
+        with (closing(team.connect(self.root)) as db,
+              patch.multiple(team, ROOT=self.root, connect=Mock(return_value=db)),
+              patch("sys.argv", ["team.py", "enroll"])):
+            now = time.time()
+            row = dict(short=[50, now + 600], weekly=[70, now + 3600], allowed=True, at=now)
+            for k in limits.IDS:
+                job = team.check(db, {k: row}, now, k, [k])
+                team.dispatch(db, job, now)
+            with self.assertRaises(limits.EnrollmentError):
+                team.main()
+            for k in limits.IDS:
+                self.assertEqual(team.recover(db, k, None)["revoked"], 1)
+            self.assertFalse((self.root / "seats.json").exists())
+            self.assertFalse((self.root / "agy-seat").exists())
+
     def test_codex_pins_wait_for_verified_antigravity(self):
         self.enrollment_settings()
         with (patch.object(limits, "read_codex", side_effect=lambda i: dict(seat=str(i))),
@@ -206,6 +223,38 @@ class ProviderTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "unverified Antigravity"):
                     limits.read_agy(enroll=enroll)
                 self.assertEqual(pin.read_text(), expected)
+
+    def test_agy_zero_before_reset_survives_late_identity_check(self):
+        self.enrollment_settings()
+        agy, sibling = limits.IDS[4], limits.IDS[0]
+        pools = {agy: "shared", sibling: "shared"}
+        (self.root / "agy-seat").write_text(hashlib.sha256(b"worker@test.invalid").hexdigest())
+        self.report.stdout = self.report.stdout.replace("10%", "0%")
+        reset = limits.parse_agy(json.loads(self.report.stdout)["response"])["short"][1]
+        now = reset - 1
+
+        replies = iter([(reset - 1, self.login), (reset - 1, self.report), (reset + 1, self.login)])
+
+        def run(*args, **kwargs):
+            nonlocal now
+            now, reply = next(replies)
+            return reply
+
+        with (closing(team.connect(self.root)) as db,
+              patch.object(limits, "read_codex", return_value={}),
+              patch.object(limits.subprocess, "run", side_effect=run),
+              patch.object(limits, "time") as clock):
+            clock.time.side_effect = lambda: now
+            row = dict(short=[50, now + 600], weekly=[70, now + 3600], allowed=True, at=now)
+            job = team.check(db, {sibling: row}, now, "worker", [sibling], pools)
+            team.dispatch(db, job, now)
+            reading = limits.read_all()[agy]
+            self.assertEqual(reading["at"], reset - 1)
+            self.assertGreater(now, reset)
+            team.check(db, {agy: reading}, now, pools=pools)
+            self.assertEqual(db.execute("SELECT reset FROM pool_holds").fetchone()[0], reset)
+            request = dict(title=job["title"], target={"providerInstanceId": sibling})
+            self.assertFalse(guard.accept(db, request, now))
 
     def test_agy_missing_identity_pin_or_unstable_enrollment(self):
         with patch.object(limits.subprocess, "run") as run:
