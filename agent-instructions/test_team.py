@@ -528,6 +528,47 @@ class ParserTests(unittest.TestCase):
                 finally:
                     db.close()
 
+    def test_malformed_pools_json_preserves_legacy_holds_for_later_migration(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            db = team.connect(root)
+            try:
+                now = int(team.time.time())
+                job = team.check(db, {FIRST: quota(now)}, now=now, task="permit", candidates=[FIRST])
+                req = {"title": job["title"], "target": {"providerInstanceId": FIRST}}
+                db.execute("INSERT OR REPLACE INTO blocked VALUES (?,?)", (FIRST, now))
+                db.execute("INSERT OR REPLACE INTO holds VALUES (?,?,?)", (FIRST, "short", now + 3600))
+                (root / "pools.json").write_text("{broken")
+                with (
+                    patch.object(team, "ROOT", root),
+                    patch.object(team, "connect", return_value=db),
+                    patch.object(team, "read_all") as read_all,
+                    patch.object(sys, "argv", ["team.py", "enroll"]),
+                ):
+                    with self.assertRaises(ValueError):
+                        team.main()
+                read_all.assert_not_called()
+                self.assertFalse(guard.accept(db, req, now=now + 1, issue=True))
+                # Legacy hold must remain unmigrated until pools.json is valid again.
+                self.assertEqual(
+                    db.execute("SELECT COUNT(*) FROM blocked WHERE provider=?", (FIRST,)).fetchone()[0],
+                    1,
+                )
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM pool_holds").fetchone()[0], 0)
+                # Once valid pools.json is restored, sibling is properly blocked.
+                result = team.check(
+                    db,
+                    {SECOND: quota(now + 2)},
+                    now=now + 2,
+                    task="sibling",
+                    candidates=[SECOND],
+                    pools={FIRST: "shared", SECOND: "shared"},
+                )
+                self.assertNotIn("selected", result)
+                self.assertEqual(result["accounts"][SECOND]["state"], "blocked")
+            finally:
+                db.close()
+
 
 if __name__ == "__main__":
     unittest.main()

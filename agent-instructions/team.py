@@ -362,6 +362,19 @@ def statusline():
         print(f"5h {row['short'][0]:g}% | 7d {row['weekly'][0]:g}% remaining")
 
 
+def revoke_all(db, clock=time.time):
+    """Revoke permits and mark eligibility unknown without migrating legacy holds."""
+    def run():
+        current = clock()
+        for k in IDS:
+            revoke(db, k)
+            db.execute(
+                "INSERT OR REPLACE INTO eligibility VALUES (?,?,?,?)",
+                (k, "unknown", current, current),
+            )
+    atomic(db, run)
+
+
 def load_pools(path=None):
     pools_file = path or (ROOT / "pools.json")
     if not pools_file.exists():
@@ -401,7 +414,7 @@ def main():
             pools = load_pools()
         except (OSError, ValueError, TypeError):
             if op in ("check", "reserve", "watch", "enroll"):
-                check(db, {k: {"reason": "unknown"} for k in IDS}, pools={})
+                revoke_all(db)
             raise
     if op in ("check", "reserve", "watch", "enroll"):
         if op == "reserve" and (len(a.args) < 2 or not set(a.args[1:]).issubset(IDS)):
