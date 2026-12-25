@@ -80,6 +80,8 @@ If hidden complexity appears, stop and upgrade the classification. Never silentl
 
 ## Delegation boundary
 
+In T3, first confirm parent status and real dispatch capability. User scope and host rules govern delegation. For the installed five-account profile, AgentForge must check all accounts before selecting any worker. If the check fails, work locally within scope.
+
 AutoForge makes the delegation decision from actual task shape, dependencies, independent workstreams, and available agent capabilities. Invoke `AgentForge` **only after deciding that one or more subagents will actually be dispatched** for decomposition, implementation, coordination, or independent review. Do not invoke it to assess delegation hypothetically, for conceptual discussion, or for single-agent work. Subagents are not mandatory merely because a task is complex.
 
 AutoForge owns lifecycle sequencing and approval gates. AgentForge owns the subagent topology, handoffs, coordination, failure recovery, and acceptance of delegated work. Domain specialists retain their own technical procedures.

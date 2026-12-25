@@ -1,0 +1,272 @@
+"""Quota readers. The provider CLIs manage their own logins. Never log their raw replies."""
+
+import concurrent.futures as futures
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+import re
+import sqlite3
+import subprocess
+import time
+from contextlib import closing
+from pathlib import Path
+
+from provider import codex
+
+HOME = Path.home()
+ROOT = HOME / ".forge/team-state"
+T3 = HOME / ".t3/userdata"
+IDS = ("codex", "codex_codex_2", "codex_codex_3", "claudeAgent", "antigravity")
+HOMES = (".codex", ".codex_second", ".codex_third")
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+FRESH = 120
+
+
+def stamp(value):
+    return dt.datetime.fromtimestamp(value, IST).strftime("%d %b %H:%M:%S IST")
+
+
+def percent(value):
+    if type(value) not in (float, int) or not 0 <= value <= 100:
+        raise ValueError("invalid percent")
+    return float(value)
+
+
+def window(remaining, reset):
+    if isinstance(remaining, bool) or isinstance(reset, bool):
+        raise ValueError("invalid window")
+    pct = float(remaining)
+    if not 0 <= pct <= 100 or not 0 < int(reset) < 32503680000:
+        raise ValueError("invalid window")
+    return [pct, int(reset)]
+
+
+def read_codex(i):
+    result = codex(HOME / HOMES[i])
+    limits = result[2]
+    account = result[3]["account"]
+    if not account.get("email") or not limits.get("accountId"):
+        raise ValueError("no seat")
+    # Neither the login nor the workspace alone uniquely identifies a seat.
+    key = hashlib.sha256(
+        (account["email"].casefold() + "\0" + limits["accountId"]).encode()
+    ).hexdigest()
+    data = limits["rateLimits"]
+    if data["limitId"] != "codex":
+        raise ValueError("unrecognized pool")
+
+    def parse(w):
+        return window(100 - percent(w["usedPercent"]), w["resetsAt"])
+
+    windows = {
+        w["windowDurationMins"]: parse(w) for w in (data["primary"], data["secondary"])
+    }
+    return dict(
+        short=windows[300],
+        weekly=windows[10080],
+        seat=key,
+        allowed=limits.get("ordinaryUsageAllowed") is True,
+        separate=sorted(set((limits.get("rateLimitsByLimitId") or {})) - {"codex"}),
+    )
+
+
+def parse_agy(response):
+    rows = {}
+    for line in response.splitlines():
+        parts = line.strip().split("\t")
+        if len(parts) != 4 or parts[0] != "Gemini Models":
+            continue
+        _, label, percent, iso = parts
+        if not re.fullmatch(r"\d+(\.\d+)?%", percent):
+            raise ValueError("percentage")
+        date = dt.datetime.fromisoformat(iso)
+        if not date.tzinfo or label in rows:
+            raise ValueError("ambiguous reading")
+        rows[label] = window(percent[:-1], date.timestamp())
+    return dict(
+        short=rows["Five Hour Limit Remaining"],
+        weekly=rows["Weekly Limit Remaining"],
+        allowed=True,
+    )
+
+
+def read_agy():
+    # Use T3's own isolated quota profile, never the unrelated default CLI login.
+    profile = (
+        T3
+        / "providers/antigravity"
+        / hashlib.sha256(IDS[4].encode()).hexdigest()
+        / "usage-home"
+    )
+    if (
+        not (profile / ".gemini/antigravity-cli").is_dir()
+        or profile.resolve() != profile
+    ):
+        raise ValueError("Missing T3 usage profile")
+    env = dict(os.environ, HOME=str(profile), USERPROFILE=str(profile))
+    for key in (
+        "GEMINI_CLI_HOME",
+        "GEMINI_HOME",
+        "ANTIGRAVITY_HOME",
+        "AGY_HOME",
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+    ):
+        env.pop(key, None)
+    binary = HOME / "AppData/Local/agy/bin/agy.exe"
+    out = subprocess.run(
+        [binary, "usage", "--json"],
+        capture_output=True,
+        timeout=40,
+        check=True,
+        env=env,
+        cwd=profile,
+    )
+    d = json.loads(out.stdout)
+    if d["status"] != "SUCCESS":
+        raise ValueError("no Gemini usage")
+    return parse_agy(d["response"])
+
+
+def bound_claude(thread):
+    if not thread:
+        return False
+    uri = (T3 / "statev2.sqlite").as_uri() + "?mode=ro"
+    try:
+        with closing(sqlite3.connect(uri, uri=True, timeout=1)) as db:
+            bindings = db.execute(
+                "SELECT DISTINCT provider_instance_id FROM orchestration_v2_projection_provider_threads WHERE thread_id=?",
+                (thread,),
+            ).fetchall()
+            return bindings == [(IDS[3],)]
+    except sqlite3.Error:
+        return False
+
+
+def claude_status(payload):
+    limits = payload.get("rate_limits") or {}
+
+    def parse(name):
+        r = limits[name]
+        return window(100 - percent(r["used_percentage"]), r["resets_at"])
+
+    return dict(
+        short=parse("five_hour"),
+        weekly=parse("seven_day"),
+        at=time.time(),
+        allowed=percent(limits.get("spend_limit", {}).get("used_percentage", 0)) < 100,
+    )
+
+
+def eligible(row, now):
+    try:
+        if not 0 <= now - row["at"] <= FRESH:
+            return "stale"
+        for key in ("short", "weekly"):
+            pct, reset = window(*row[key])
+            if reset <= now:
+                return "reset pending confirmation"
+            if pct <= 0:
+                return key + " exhausted"
+        if row["allowed"] is not True:
+            return "provider restriction"
+        if row.get("separate"):
+            return "verify model-specific limits"
+        return "ready"
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return "unknown"
+
+
+def priority(row, now):
+    # Only compare already-qualified, equally suitable routes.
+    short, s = row["short"]
+    week, w = row["weekly"]
+    pace = min(week / max(1, 100 * (w - now) / 604800), 2)
+    near = (
+        120
+        if s - now <= 300
+        else 65
+        if s - now <= 900
+        else 30
+        if s - now <= 1800
+        else 0
+    )
+    return round(
+        (short + near) * min(1, pace) + 15 * pace + (50 if w - now <= 900 else 0), 2
+    )
+
+
+def read_all(enroll=False):
+    providers = json.loads((T3 / "settings.json").read_text(encoding="utf-8-sig"))[
+        "providerInstances"
+    ]
+    pins = ROOT / "seats.json"
+    saved = json.loads(pins.read_text()) if pins.exists() else {}
+
+    def read(i):
+        k = IDS[i]
+        try:
+            p = providers[k]
+            if p.get("driver") != ("codex" if i < 3 else k):
+                return {"reason": "unverified driver"}
+            if p.get("enabled") is False or p.get("usageAccess") != "allowed":
+                return {"reason": "disabled"}
+            cfg = p.get("config", {})
+            if i < 3:
+                path = (
+                    cfg.get("shadowHomePath") or cfg.get("homePath") or HOME / ".codex"
+                )
+                if Path(path).resolve() != (HOME / HOMES[i]).resolve():
+                    return {"reason": "home changed"}
+                result = read_codex(i)
+                if not enroll and saved.get(k) != result["seat"]:
+                    return {"reason": "seat changed or unverified"}
+            elif cfg:
+                return {"reason": "custom profile requires verification"}
+            elif i == 3:
+                from claude_usage import probe
+                return probe()
+            else:
+                result = read_agy()
+            return dict(result, at=time.time())
+        except (
+            OSError,
+            subprocess.SubprocessError,
+            KeyError,
+            ValueError,
+            TypeError,
+            StopIteration,
+            AttributeError,
+            OverflowError,
+        ):
+            return {"reason": "unknown"}
+
+    with futures.ThreadPoolExecutor(max_workers=5) as ex:
+        rows = dict(zip(IDS, ex.map(read, range(5))))
+    if enroll:
+        keys = {k: rows[k]["seat"] for k in IDS[:3]}
+        if len(set(keys.values())) != 3:
+            raise ValueError("duplicate Codex seats")
+        ROOT.mkdir(parents=True, exist_ok=True)
+        with pins.open("x") as f:
+            json.dump(keys, f)
+    return rows
+
+
+def summarize(rows, now):
+    output = {}
+    for k, r in rows.items():
+        state = r.get("reason") or eligible(r, now)
+        info = {"state": state}
+        if state not in ("unknown", "stale") and "short" in r and "weekly" in r:
+            for name in ("short", "weekly"):
+                pct, ts = r[name]
+                info[name] = (
+                    f"{pct:g}% remaining, {stamp(ts)}, {max(0, math.ceil(ts - now))}s"
+                )
+        if state == "ready":
+            info["priority"] = priority(r, now)
+        output[k] = info
+    return output

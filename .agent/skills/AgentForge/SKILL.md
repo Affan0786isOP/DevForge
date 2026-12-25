@@ -18,6 +18,8 @@ Coordinate selected subagent work without taking ownership of the development li
 Activate only after AutoForge has selected real subagent dispatch for independent work, delegation, coordination, or a subagent review loop. Do not activate to decide hypothetically whether to delegate, for conceptual discussion, merely because a task is complex or mentions agents, or for single-agent work.
 
 ## Routing
+
+For T3 with an installed team profile, follow [account checks and recovery](references/t3-team.md) before selecting any worker, including a reviewer or retry. Other hosts retain their native workflow.
 | Need | Load |
 |---|---|
 | Validate the selected delegation and map dependencies/ownership | This router + `references/delegation-and-task-decomposition.md` |
