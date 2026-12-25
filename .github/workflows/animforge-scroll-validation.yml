@@ -3,13 +3,11 @@ on:
   push:
     paths:
       - ".agent/skills/AnimForge/**"
-      - "claude/skills/animforge/**"
       - "scripts/test-animforge-scrollshot.mjs"
       - ".github/workflows/animforge-scroll-validation.yml"
   pull_request:
     paths:
       - ".agent/skills/AnimForge/**"
-      - "claude/skills/animforge/**"
       - "scripts/test-animforge-scrollshot.mjs"
       - ".github/workflows/animforge-scroll-validation.yml"
   workflow_dispatch:
@@ -27,14 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Verify mirror and script syntax
+      - name: Verify script syntax
         run: |
-          python scripts/sync-claude-skills.py
-          git diff --exit-code -- claude/skills/animforge
-          test -z "$(git ls-files --others --exclude-standard -- claude/skills/animforge)"
           node --check .agent/skills/AnimForge/scroll-animations/scripts/scrollshot.mjs
           node --check scripts/test-animforge-scrollshot.mjs
       - name: Install isolated pinned browser test dependencies

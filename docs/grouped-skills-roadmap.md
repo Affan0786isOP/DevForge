@@ -1,9 +1,8 @@
 # DevForge Roadmap
 
-**Status:** Active roadmap — updated 2026-12-01  
+**Status:** Active roadmap — updated 2026-12-21  
 **Repository:** `Affan0786isOP/DevForge`  
-**Baseline:** `main` at `9a0a9df6e418c618321efb5ae5021140dc06877a`  
-**Branch state:** `main` is the delivery baseline. RustForge (PR #30), REAForge (PR #31), and the former 3DForge (PR #32) are merged historically. The approved 3JSForge migration replaces 3DForge on its feature branch pending merge.  
+**Branch state:** `main` is the delivery baseline. RustForge (PR #30), REAForge (PR #31), 3JSForge (superseding historical 3DForge), CreativeForge, and `UIForge/color-expert` (PR #40) are merged on `main`. `.claude-plugin/`, `claude/`, `scripts/sync-claude-skills.py`, `diagnosing-superpowers`, `fleet-auditor`, and `using-superpowers` were removed.  
 **Planning rule:** Completed work is recorded as complete only when it is present on `main`. Closed, unmerged work is not treated as delivered.
 
 ## Current architecture
@@ -14,7 +13,7 @@ DevForge uses progressive loading. Broad lifecycle/domain areas may retain conci
 
 | Composite | Current state | Notes |
 |---|---|---|
-| UIForge | Complete | Nested composite router at `.agent/skills/UIForge/SKILL.md` with 12 nested specialists, including `ui-craft` (merging Impeccable, Unslop, and Emil Design Engineering). |
+| UIForge | Complete | Nested composite router at `.agent/skills/UIForge/SKILL.md` with 13 nested specialists, including `ui-craft` (merging Impeccable, Unslop, and Emil Design Engineering) and `color-expert`. |
 | AnimForge | Complete | Specialist skills and their supporting material are nested in the composite. Includes the scroll-animations integration and canonical-path corrections. |
 | VoiceForge | Complete | Blader is the rewrite engine; Shir independently validates; Sloptrim provides diagnostics; the full legacy Humanizer package is nested as a compatibility reference. Integrated by PR #11. |
 | DemoForge | Complete | Single video-workflow entrypoint; HyperFrames specialists are embedded as progressive reference modules. Earshot remains optional. Capture routing, token optimization, and final video QA are incorporated. |
@@ -24,7 +23,8 @@ DevForge uses progressive loading. Broad lifecycle/domain areas may retain conci
 | QualityForge | Complete | Quality router with eight focused specialists for debugging, review, security, maintenance, and complexity work. Integrated by PR #15. |
 | RustForge | Complete | Rust-specific decision router and pinned specialist map; upstream specialist files remain linked references rather than vendored skills. Integrated by PR #30. |
 | REAForge | Complete | Authorized reverse-engineering router with six focused entrypoints and pinned source references. Integrated by PR #31. |
-| 3JSForge | Implemented; CI blocked | Native Three.js-only router and 12 adapted specialists; supersedes 3DForge. |
+| 3JSForge | Complete | Native Three.js-only router and 12 adapted specialists; supersedes 3DForge. |
+| CreativeForge | Complete | Selective creative-direction companion adapted from AntiAlgorithm. |
 
 Recent merged milestones: PR #8 (DemoForge composite/CI), PR #9 (DemoForge token optimization and QA), PR #10 (self-contained live-URL capture routing), PR #11 (Humanizer nesting), PR #12 (former UIForge expansion, later disbanded), PR #13 (AutoForge), PR #14 (AgentForge), PR #15 (QualityForge), PR #30 (RustForge), PR #31 (REAForge), and PR #32 (3DForge).
 
@@ -118,14 +118,15 @@ For each proposed composite, independently:
 - Added a focused router and 11 specialists for game development, web 3D, Three.js, React Three Fiber, modeling, Blender Python, rigging, 3D animation, texturing, asset optimization, and shader programming.
 - Applied DevForge's native-capability-first, progressive-loading, source-provenance, and target-specific verification guidelines. Blender Python references are locally authored against official Blender API documentation; no Blender runtime is bundled.
 - Kept CAD/3D printing and BlenderProc synthetic-data automation outside the composite.
-- Updated AutoForge routing, tests, README, source register, import manifest, and third-party notices. Canonical/Claude mirror parity was verified for all 22 Markdown files in the 3DForge tree.
+- Updated AutoForge routing, tests, README, source register, import manifest, and third-party notices (historical Claude mirror parity was verified before the `claude/` mirror directory was later removed).
 - CI passed on the final PR head, including AutoForge universal-routing, skill-graph, RankForge, VoiceForge, and GitGuardian checks. Live engine/browser execution and an AgentForge subagent pressure test were not performed.
 - Merged as PR #32 at `9a0a9df6e418c618321efb5ae5021140dc06877a`; `feat/3dforge-composite` was deleted after merge.
 
-## Immediate next step
-
-Begin the repository-wide dependency completeness audit.
-
 ### 3JSForge migration
 
-See [migration plan](3jsforge-migration-plan.md). Native Three.js scope, pinned upstream source, canonical mirror and validation contract are implemented on feat/3jsforge. Static package and mirror validation succeeded; GitHub Actions did not start due to account billing/spending restrictions. Runtime verification and independent review remain outstanding. See PR #37 and AI Chat.md.
+See [migration plan](3jsforge-migration-plan.md). Native Three.js scope, pinned upstream source, canonical package and validation contract were merged to `main` (PR #37 / `28aad21`); runtime verification remains subject to browser/GPU CI execution. See PR #37 and `AI Chat.md`.
+
+### Skill pruning and canonical single-tree cleanup
+
+- Removed standalone `diagnosing-superpowers`, `fleet-auditor`, and `using-superpowers` from `.agent/skills/` (`aa2c402`).
+- Removed `.claude-plugin/`, `claude/`, and `scripts/sync-claude-skills.py` (`320a776` and follow-up synchronization), leaving `.agent/skills/` as the sole canonical skill tree.

@@ -208,7 +208,7 @@ _STACK_QUERY_NAMES = {
 
 AVAILABLE_STACKS = list(STACK_CONFIG.keys())
 
-_INDEX_VERSION = 2
+_INDEX_VERSION = 3
 _SEARCH_CALIBRATION_VERSION = "2026-08-12-v1"
 
 # Search calibration uses evidence coverage first; raw BM25 floors are kept
@@ -344,7 +344,7 @@ class BM25:
         self.idf = {}
         self.doc_freqs = defaultdict(int)
         self.N = 0
-        self._term_freqs = []  # precomputed per-doc term frequencies
+        self._postings = {}  # term -> {document index: frequency}
 
     def tokenize(self, text):
         """Lowercase, normalize synonyms, split, remove punctuation, filter stopwords"""
@@ -356,44 +356,38 @@ class BM25:
         """Build BM25 index from documents"""
         self.corpus = [self.tokenize(doc) for doc in documents]
         self.N = len(self.corpus)
-        if self.N == 0:
-            return
         self.doc_lengths = [len(doc) for doc in self.corpus]
-        self.avgdl = sum(self.doc_lengths) / self.N or 1.0
-
-        self._term_freqs = []
-        for doc in self.corpus:
-            tf = defaultdict(int)
+        self.avgdl = (sum(self.doc_lengths) / self.N or 1.0) if self.N else 0
+        # Re-fitting an index must also discard terms absent from the new data.
+        self._postings.clear()
+        self.doc_freqs.clear()
+        self.idf.clear()
+        for idx, doc in enumerate(self.corpus):
             for word in doc:
-                tf[word] += 1
-            self._term_freqs.append(tf)
-            for word in tf:
-                self.doc_freqs[word] += 1
+                if word not in self._postings:
+                    self._postings[word] = {}
+                postings = self._postings[word]
+                postings[idx] = postings.get(idx, 0) + 1
 
-        for word, freq in self.doc_freqs.items():
+        for word, postings in self._postings.items():
+            freq = len(postings)
+            self.doc_freqs[word] = freq
             self.idf[word] = log((self.N - freq + 0.5) / (freq + 0.5) + 1)
 
     def score(self, query):
-        """Score all documents against query"""
-        query_tokens = self.tokenize(query)
-        scores = []
+        """Accumulate only matching terms, retaining query order and repeated terms."""
+        scores = [0] * self.N
+        for token in self.tokenize(query):
+            if token not in self.idf:
+                continue
+            idf = self.idf[token]
+            for idx, tf in self._postings[token].items():
+                numerator = tf * (self.k1 + 1)
+                denominator = tf + self.k1 * (1 - self.b + self.b * self.doc_lengths[idx] / self.avgdl)
+                scores[idx] += idf * numerator / denominator
 
-        for idx in range(self.N):
-            score = 0
-            doc_len = self.doc_lengths[idx]
-            term_freqs = self._term_freqs[idx]
-
-            for token in query_tokens:
-                if token in self.idf:
-                    tf = term_freqs.get(token, 0)
-                    idf = self.idf[token]
-                    numerator = tf * (self.k1 + 1)
-                    denominator = tf + self.k1 * (1 - self.b + self.b * doc_len / self.avgdl)
-                    score += idf * numerator / denominator
-
-            scores.append((idx, score))
-
-        return sorted(scores, key=lambda x: x[1], reverse=True)
+        # Callers rely on tied rows staying in CSV order, including zero scores.
+        return sorted(enumerate(scores), key=lambda x: x[1], reverse=True)
 
     def vocabulary(self):
         """All indexed terms, for suggestion/typo-recovery purposes."""
@@ -460,7 +454,7 @@ def _query_coverage(index, query):
     tokens = set(index.tokenize(query))
     if not tokens:
         return 0.0
-    vocabulary = set(index.vocabulary())
+    vocabulary = index.idf.keys()
     return sum(token in vocabulary for token in tokens) / len(tokens)
 
 
@@ -555,6 +549,17 @@ def _passes_threshold(index, query, threshold):
                  or top_score - runner_up_score >= threshold["min_margin"]))
 
 
+_SUGGEST_MIN_RATIO = 0.72
+
+
+def _suggestion_ratio(source, target):
+    """Skip exact matching only if an upper bound already rules the pair out."""
+    if 2 * min(len(source), len(target)) < _SUGGEST_MIN_RATIO * (len(source) + len(target)):
+        return 0.0
+    matcher = difflib.SequenceMatcher(None, source, target)
+    return matcher.ratio() if matcher.quick_ratio() >= _SUGGEST_MIN_RATIO else 0.0
+
+
 def _suggest_terms(bm25, query, limit=6, threshold=None):
     """Nearest known vocabulary terms for a query that returned 0 hits,
     so the caller can retry instead of silently reporting nothing."""
@@ -568,9 +573,9 @@ def _suggest_terms(bm25, query, limit=6, threshold=None):
     for term in bm25.vocabulary():
         if term in query_tokens:
             continue
-        similarity = max(difflib.SequenceMatcher(None, token, term).ratio()
+        similarity = max(_suggestion_ratio(token, term)
                          for token in query_tokens)
-        if (similarity >= 0.72
+        if (similarity >= _SUGGEST_MIN_RATIO
                 and (threshold is None or _passes_threshold(bm25, term, threshold))):
             candidates.append((-similarity, -bm25.doc_freqs.get(term, 0), term))
     return [term for _, _, term in sorted(candidates)[:limit]]
@@ -589,10 +594,10 @@ def _suggest_identities(rows, query, fields, limit=6):
             if not identity_tokens:
                 continue
             similarity = max(
-                difflib.SequenceMatcher(None, source, target).ratio()
+                _suggestion_ratio(source, target)
                 for source in query_tokens for target in identity_tokens
             )
-            if similarity >= 0.72 and identity.casefold() != str(query).strip().casefold():
+            if similarity >= _SUGGEST_MIN_RATIO and identity.casefold() != str(query).strip().casefold():
                 candidates.append((-similarity, len(identity_tokens), identity))
     return [identity for _, _, identity in sorted(set(candidates))[:limit]]
 
@@ -672,7 +677,7 @@ def _rewrite_query_for_domain(query, domain, index):
     if not domain or domain not in _domain_keywords():
         return query, []
     normalized = _normalize(query.lower())
-    vocabulary = set(index.vocabulary())
+    vocabulary = index.idf.keys()
     rewrites = []
     replacement_terms = []
     for keyword in _domain_keywords()[domain]:

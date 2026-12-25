@@ -5,13 +5,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[4]
 SKILLS = ROOT/".agent"/"skills"
 CANONICAL = SKILLS/"CreativeForge"
-MIRROR = ROOT/"claude"/"skills"/"creativeforge"
 
 class Integration(unittest.TestCase):
-    def test_mirror(self):
-        def files(folder):
-            return {p.relative_to(folder):p.read_bytes() for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
-        self.assertEqual(files(CANONICAL),files(MIRROR))
+    def test_package(self):
         text = (CANONICAL/"SKILL.md").read_text(encoding="utf-8")
         self.assertIn("name: creativeforge",text)
         for link in re.findall(r"\]\((references/[^)]+)\)",text):

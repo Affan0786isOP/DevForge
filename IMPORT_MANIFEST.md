@@ -2,8 +2,8 @@
 
 ## Skill entrypoints
 
-- Lists `117` `SKILL.md` entrypoint paths from the current repository tree.
-- These represent `117` unique skill definitions by Git blob identity.
+- Lists `123` `SKILL.md` paths from the current repository tree (`122` DevForge skill entrypoints plus the verbatim upstream FFmpeg snapshot at `.agent/skills/DemoForge/references/ffmpeg/upstream/SKILL.md`).
+- These represent `123` unique skill definitions by Git blob identity.
 - No duplicate skill-entrypoint blob groups are present in the canonical `.agent/skills/` tree.
 
 - `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
@@ -40,9 +40,7 @@
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes-registry/SKILL.md`
 - `.agent/skills/DemoForge/references/hyperframes/hyperframes/SKILL.md`
 - `.agent/skills/DemoForge/SKILL.md`
-- `.agent/skills/diagnosing-superpowers/SKILL.md`
 - `.agent/skills/doc-audit-sync/SKILL.md`
-- `.agent/skills/fleet-auditor/SKILL.md`
 - `.agent/skills/gravitas/SKILL.md`
 - `.agent/skills/imagegen-frontend/SKILL.md`
 - `.agent/skills/media-use/SKILL.md`
@@ -86,6 +84,15 @@
 - `.agent/skills/REAForge/reverse-engineer-anything/SKILL.md`
 - `.agent/skills/REAForge/SKILL.md`
 - `.agent/skills/resume-checkpoint/SKILL.md`
+- `.agent/skills/RobloxForge/SKILL.md`
+- `.agent/skills/RobloxForge/cinematics/SKILL.md`
+- `.agent/skills/RobloxForge/discovery/SKILL.md`
+- `.agent/skills/RobloxForge/game-design/SKILL.md`
+- `.agent/skills/RobloxForge/monetization/SKILL.md`
+- `.agent/skills/RobloxForge/retention/SKILL.md`
+- `.agent/skills/RobloxForge/studio/SKILL.md`
+- `.agent/skills/RobloxForge/ui/SKILL.md`
+- `.agent/skills/RobloxForge/world/SKILL.md`
 - `.agent/skills/RustForge/SKILL.md`
 - `.agent/skills/screenshot-driven-ui/SKILL.md`
 - `.agent/skills/UIForge/apple-design/SKILL.md`
@@ -102,7 +109,6 @@
 - `.agent/skills/UIForge/ui-ux-pro-max/SKILL.md`
 - `.agent/skills/UIForge/visual-redesign/SKILL.md`
 - `.agent/skills/UIForge/web-design-guidelines/SKILL.md`
-- `.agent/skills/using-superpowers/SKILL.md`
 - `.agent/skills/VoiceForge/blader-rewrite/SKILL.md`
 - `.agent/skills/VoiceForge/legacy-humanizer/SKILL.md`
 - `.agent/skills/VoiceForge/shir-validation/SKILL.md`
@@ -140,7 +146,7 @@
 
 ## UIForge composite
 
-- Added `color-expert` as the thirteenth specialist for palette decisions, contrast, semantic tokens and SVG comparisons, with local Python tools, tests, source attribution and an identical Claude mirror.
+- Added `color-expert` as the thirteenth specialist for palette decisions, contrast, semantic tokens and SVG comparisons, with local Python tools, tests, and source attribution.
 
 - Added `.agent/skills/UIForge/SKILL.md` as the composite entrypoint and nested 12 specialist directories beneath `.agent/skills/UIForge/`: `apple-design`, `break-ui`, `dark-mode-engineering`, `landing-page-design`, `mobile-native`, `pick-ui-library`, `pixel-perfect`, `prototype`, `ui-craft`, `ui-ux-pro-max`, `visual-redesign`, and `web-design-guidelines`.
 - `ui-craft` merges `impeccable`, `unslop`, and `emil-design-eng` into five core modes (`critique`, `audit`, `polish`, `unslop`, `component-craft`), preserving `scripts/impeccable`, `scripts/snapshot.mjs`, and progressive `references/`.
@@ -178,7 +184,7 @@
 - `references/earshot/earshot/SKILL.md` and `references/earshot/real-sound/SKILL.md` are optional nested audio modules. They are loaded only for `--real-sfx` / `--real-soundtrack`; Openverse discovery and licence checks are routed through DemoForge's adapter.
 - Earshot runtime is installed separately at pinned release `v0.4.1`; it is not a DevForge or default DemoForge dependency. Vendored code and its MIT licence remain under `references/earshot/`.
 - Default DemoForge remains usable without Earshot. The CI workflows validate both this independence and the opt-in Earshot path on the integration branch and main.
-- Added the locally authored `references/production-craft-standard.md` as the shared production/reliability contract; its Claude mirror is byte-identical. This is one supporting reference, not a new skill entrypoint, so the 113-entrypoint manifest count is unchanged.
+- Added the locally authored `references/production-craft-standard.md` as the shared production/reliability contract. This is one supporting reference, not a new skill entrypoint.
 
 
 ## DemoForge and HyperFrames supporting-file migration
@@ -188,7 +194,7 @@
 - Restored every Markdown/reference, script, example, palette, frame preset, font, and music/cue file found in the source HyperFrames trees.
 - The pinned SFX source manifest inventories 260 Kenney CC0 recordings from `latent-spaces/brag` commit `06379432a9243c951dfcc051153be18d2d261044`; nine casino clips are tracked in the repository and the remaining 251 are restored into isolated run/CI workspaces on demand.
 - Added `scripts/sync_sfx_assets.py`, which restores missing source files and verifies every asset against its pinned Git blob SHA-1 and byte count; the CI restore job independently re-hashes all 260 files.
-- Added locally authored `scripts/run_hyperframes_render_tests.py` and `scripts/test_validator_integration.py`; strengthened the existing `scripts/validate_run.py` and `scripts/test_validate_run.py`. These five scripts have byte-identical Claude mirrors.
+- Added locally authored `scripts/run_hyperframes_render_tests.py` and `scripts/test_validator_integration.py`; strengthened the existing `scripts/validate_run.py` and `scripts/test_validate_run.py`.
 - The HyperFrames integration fixture renders four modes (normal, no-music, no-SFX, and both disabled) at a user-selected frame-aligned duration. CI publishes the MP4, separate JPEG poster, editable fixture project, snapshots, contact sheets, and factual QA reports as an expiring artifact; generated media binaries are not committed.
 - The HyperFrames skill documents are references owned by DemoForge, not standalone skill entrypoints. DemoForge's workflow remains authoritative for intake, creative planning, storyboard, and delivery.
 
@@ -222,7 +228,7 @@
 - Preserved the browser visual companion as the optional `.agent/skills/AutoForge/visual-companion/SKILL.md` package, including its scripts, HTML template, session handling, and cleanup procedure.
 - Restored upstream `writing-good-tests.md` from `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7` beneath the TDD specialist.
 - Moved the DevForge-authored pre-merge change-review checklist to `.agent/skills/AutoForge/references/change-review.md` and moved the spec/plan reviewer prompt templates to AgentForge references. These local references are not attributed as upstream imports.
-- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `using-superpowers`, `diagnosing-superpowers`, and `writing-skills` retain their own procedures; AutoForge routes to them without forcing the software-development lifecycle.
+- Kept `subagent-driven-development` and `dispatching-parallel-agents` outside this composite for AgentForge. `writing-skills` retains its own procedure without forcing the software-development lifecycle (`using-superpowers` and `diagnosing-superpowers` were later removed).
 - Updated canonical paths in this manifest, README, and source register.
 
 
@@ -258,7 +264,7 @@
 
 - Every directly invoked DevForge skill hands off to AutoForge once for universal intake and routing. A skill invoked by an active AutoForge workflow continues without re-entry.
 - AutoForge routes work to the owning domain workflow (including 3JSForge, UIForge, AnimForge, DemoForge, RankForge, VoiceForge, QualityForge, RustForge, REAForge, and focused standalone specialists) rather than replacing their technical procedures.
-- The full project precontext and software-development lifecycle run only for software-project work. Skill authoring, past-session diagnosis, pure content/media/video tasks, and read-only domain audits use their dedicated workflows.
+- The full project precontext and software-development lifecycle run only for software-project work. Skill authoring, pure content/media/video tasks, and read-only domain audits use their dedicated workflows.
 - AgentForge is invoked only after AutoForge decides that one or more subagents will actually be dispatched. AutoForge retains the delegation decision; AgentForge owns coordination after dispatch is selected.
 - The four upstream/source snapshots under VoiceForge remain source material and are not modified with DevForge routing instructions.
 
@@ -266,23 +272,32 @@
 ## DemoForge FFmpeg media module
 
 - `.agent/skills/DemoForge/references/ffmpeg/SKILL.md` is the local DevForge wrapper and independently invocable optional specialist. It contains the mandatory AutoForge handoff contract.
-- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is intentionally excluded from the current 116-entrypoint inventory and universal routing checks.
-- The upstream `scripts/`, `references/`, `SKILL.md`, and MIT `LICENSE` remain unchanged at the pinned source commit. The Claude-compatible mirror retains the same FFmpeg module files.
+- `references/ffmpeg/upstream/SKILL.md` is a verbatim upstream source snapshot, not a DevForge skill entrypoint. It is intentionally excluded from DevForge entrypoint counts and universal routing checks.
+- The upstream `scripts/`, `references/`, `SKILL.md`, and MIT `LICENSE` remain unchanged at the pinned source commit.
 - The CI smoke test exercises the vendored `probe.py`, `look.py`, and `loudness.py` tools against generated disposable media with FFmpeg/ffprobe installed.
 
 ## 3JSForge migration
 
 - Replaces the former 3DForge router and 11 nested specialists with one native Three.js router and 12 specialists, for 114 canonical DevForge skill entrypoints in this migration tree (excluding the FFmpeg upstream snapshot).
 - Imported and adapted the 12 native Three.js skills from CloudAI-X/threejs-skills at `0e181866f095b5f06d005133876e926515390d95`; the R3F specialist and React-specific sections were excluded. See .agent/skills/3JSForge/PROVENANCE.md and LICENSE. Topic references are not additional skill entrypoints.
-- Updated AutoForge and DemoForge routing, canonical/Claude mirror mapping and CI; preserved historical 3DForge records only as history.
+- Updated AutoForge and DemoForge routing, canonical mapping and CI; preserved historical 3DForge records only as history.
 
 ## AnimForge cinematic scroll extension
 
 - Existing `.agent/skills/AnimForge/scroll-animations/SKILL.md` enhanced in place; no new entrypoint or specialist count change.
-- MIT-derived eight pattern references, optional visual direction, checkpoint workflow and adapted `scripts/scrollshot.mjs` under the specialist; original local fixtures and browser CI. Canonical files mirrored to `claude/skills/animforge/scroll-animations/`.
+- MIT-derived eight pattern references, optional visual direction, checkpoint workflow and adapted `scripts/scrollshot.mjs` under the specialist; original local fixtures and browser CI.
 - Pinned upstream `c8f31ea93ee21ffc1531f7acdcc9a76d9775f062`; restricted library builds/assets and full-source prompts excluded. See `PROVENANCE.md` and `LICENSE-MIT` in the specialist.
 
 ## CreativeForge integration
-- Added one canonical entrypoint and its Claude mirror. AntiAlgorithm's methodology, seed vocabulary and SVG algorithms are adapted from `8e00a8ef02820454e02553e4af3f2ab597122455` (MIT).
+- Added one canonical entrypoint. AntiAlgorithm's methodology, seed vocabulary and SVG algorithms are adapted from `8e00a8ef02820454e02553e4af3f2ab597122455` (MIT).
 - Added selective AutoForge and domain handoffs, stateless defaults, opt-in project-local SQLite history, guarded trusted static SVG tooling and regression fixtures. No upstream plugin packaging, translations, showcase images or automatic runtime dependencies.
 - Runtime verification and comparative creative-output evaluation are distinct gates; report only checks actually performed.
+
+## Skill pruning and Claude mirror removal
+
+- Removed `.agent/skills/diagnosing-superpowers`, `.agent/skills/fleet-auditor`, and `.agent/skills/using-superpowers`, along with their routing and host-adapter references.
+- Removed `.claude-plugin/`, `claude/`, and `scripts/sync-claude-skills.py`; `.agent/skills/` is now the sole canonical skill tree, and CI/test suites validate `.agent/skills/` directly without mirror parity checks.
+
+## RobloxForge
+
+Eight specialists use ten local references, including two upstream templates, and an optional offline balance calculator. See [source mapping and retained licenses](.agent/skills/RobloxForge/PROVENANCE.md).

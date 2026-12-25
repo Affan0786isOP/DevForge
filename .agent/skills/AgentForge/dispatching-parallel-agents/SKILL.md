@@ -17,7 +17,7 @@ Do not parallelize merely because there are multiple files, tests, or tasks. Dis
 
 ## Verify host support
 1. Inspect the tools and capabilities available in the current session. Confirm that separate subagent contexts and concurrent execution are actually available.
-2. If a host-specific adapter exists under `.agent/skills/using-superpowers/references/`, consult only the adapter for the active host to learn its invocation syntax. An adapter is documentation, not proof that the mapped tool is available now.
+2. Consult the active host's documented capability and tool syntax. Documentation alone is not proof that a mapped tool is available now.
 3. Confirm that the host explicitly documents or exposes concurrent dispatch semantics. Do not infer concurrency merely because multiple calls can be written in one response.
 4. Check relevant concurrency limits, permissions, isolation guarantees, and cancellation behavior before dispatch.
 

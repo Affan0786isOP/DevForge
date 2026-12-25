@@ -7,18 +7,20 @@ on:
       - "IMPORT_MANIFEST.md"
       - "README.md"
       - ".github/workflows/autoforge-validation.yml"
-      - "scripts/sync-claude-skills.py"
       - "scripts/test-interface-workflows.py"
-      - "claude/skills/**"
+      - "scripts/skill_metadata.py"
+      - "scripts/test_skill_inventory.py"
+      - ".gitattributes"
   pull_request:
     paths:
       - ".agent/skills/**"
       - "IMPORT_MANIFEST.md"
       - "README.md"
       - ".github/workflows/autoforge-validation.yml"
-      - "scripts/sync-claude-skills.py"
       - "scripts/test-interface-workflows.py"
-      - "claude/skills/**"
+      - "scripts/skill_metadata.py"
+      - "scripts/test_skill_inventory.py"
+      - ".gitattributes"
 
 permissions:
   contents: read
@@ -35,13 +37,12 @@ jobs:
         run: python -m unittest discover -s .agent/skills/AutoForge/tests -p "test_*.py" -v
       - name: Validate targeted interface workflow references
         run: python scripts/test-interface-workflows.py
-      - name: Regenerate and verify the checked Claude mirrors
+      - name: Validate skill metadata, inventory and invocation rules
         run: |
-          python scripts/sync-claude-skills.py
-          checked=(claude/skills/creativeforge claude/skills/autoforge/SKILL.md claude/skills/voiceforge/SKILL.md claude/skills/demoforge/SKILL.md claude/skills/rankforge/SKILL.md claude/skills/animforge/SKILL.md claude/skills/brandkit-gen/SKILL.md claude/skills/imagegen-frontend-web/SKILL.md claude/skills/rustforge claude/skills/3jsforge claude/skills/uiforge/SKILL.md claude/skills/uiforge/prototype claude/skills/qualityforge/SKILL.md claude/skills/qualityforge/code-review-workflow claude/skills/animforge/review-animations)
-          git diff --exit-code -- "${checked[@]}"
-          untracked=$(git ls-files --others --exclude-standard -- "${checked[@]}")
-          if [[ -n "$untracked" ]]; then
-            printf 'Untracked generated skill files:\n%s\n' "$untracked"
-            exit 1
-          fi
+          python -m pip install PyYAML==6.0.4
+          python scripts/test_skill_inventory.py
+      - name: Check UIForge search parity and data integrity
+        working-directory: .agent/skills/UIForge/ui-ux-pro-max/scripts
+        run: |
+          python test_search_performance.py
+          python validate_data.py

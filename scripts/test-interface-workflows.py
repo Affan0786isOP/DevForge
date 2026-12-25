@@ -27,15 +27,12 @@ class InterfaceWorkflowsTest(unittest.TestCase):
         for composite, request, specialist in routes:
             with self.subTest(composite=composite):
                 source = ROOT / ".agent" / "skills" / composite / "SKILL.md"
-                mirror = ROOT / "claude" / "skills" / composite.lower() / "SKILL.md"
                 rows = source.read_text(encoding="utf-8").splitlines()
                 self.assertTrue(any(request in row and specialist in row for row in rows))
-                self.assertEqual(source.read_bytes(), mirror.read_bytes())
 
     def test_packaged_workflow_references(self):
         for composite, specialist, filename, gate, invariants in WORKFLOWS:
             src = ROOT / ".agent" / "skills" / composite / specialist
-            mirror = ROOT / "claude" / "skills" / composite.lower() / specialist
             reference = "references/" + filename
             license_path = "references/jakub-krehel-MIT.txt"
             with self.subTest(specialist=specialist):
@@ -52,9 +49,6 @@ class InterfaceWorkflowsTest(unittest.TestCase):
                 notice = (src / license_path).read_text(encoding="utf-8")
                 self.assertIn("Copyright (c) 2026 Jakub Krehel", notice)
                 self.assertIn("OUT OF OR IN CONNECTION WITH", notice)
-                for path in ("SKILL.md", reference, license_path):
-                    self.assertEqual((src / path).read_bytes(),
-                                     (mirror / path).read_bytes(), path)
 
 
 if __name__ == "__main__":

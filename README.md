@@ -8,6 +8,7 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 
 ## Composite skills
 
+- [RobloxForge](.agent/skills/RobloxForge/SKILL.md) — eight specialists cover game design, world building, cinematics, UI, Studio implementation, discovery, retention and monetization. See [research and sample requests](docs/robloxforge-research.md).
 - [3JSForge](.agent/skills/3JSForge/SKILL.md) — native Three.js-only router for WebGL/WebGPU, scene engineering, shaders/TSL, interaction, animation, asset loading and measured optimization; 12 pinned-source specialists with progressive references.
 - [QualityForge](.agent/skills/QualityForge/SKILL.md) — routes bug hunting, code review, dead-code analysis, over-engineering assessment, and security auditing to eight independently invocable specialists; security audit retains its dedicated safety workflow.
 - [REAForge](.agent/skills/REAForge/SKILL.md) — routes authorized reverse-engineering work through REA's shipped-artifact and runtime-evidence workflow, with focused specialists for REA tool design, defects, performance, CI/tests, and release notes. Includes pinned references and the MIT notice; it does not install REA or its analysis engines.

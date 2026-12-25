@@ -87,11 +87,6 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertFalse(separate_entrypoint.exists())
         self.assertNotIn(".agent/skills/AutoForge/precontext/SKILL.md", self.autoforge)
 
-        claude_autoforge = ROOT / "claude" / "skills" / "autoforge" / "SKILL.md"
-        claude_precontext = ROOT / "claude" / "skills" / "autoforge" / "precontext" / "SKILL.md"
-        self.assertFalse(claude_precontext.exists())
-        self.assertIn(required_sections[0], claude_autoforge.read_text(encoding="utf-8"))
-
     def test_adhd_interaction_defaults_are_always_active_and_integrated_inline(self):
         required_contract = (
             "## ADHD-aware interaction defaults (always active)",
@@ -123,17 +118,10 @@ class UniversalRoutingContractTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertFalse(path.exists())
 
-        claude_autoforge = ROOT / "claude" / "skills" / "autoforge" / "SKILL.md"
-        self.assertEqual(
-            claude_autoforge.read_text(encoding="utf-8"),
-            self.autoforge,
-            "Claude AutoForge mirror must exactly match the canonical skill.",
-        )
-
     def test_specialist_and_non_development_routes_are_explicit(self):
         for route in (
             "UIForge", "AnimForge", "DemoForge", "RankForge", "VoiceForge",
-            "QualityForge", "writing-skills", "diagnosing-superpowers",
+            "QualityForge", "writing-skills",
             "project-intelligence", "doc-audit-sync",
             "write-swift", "imagegen-frontend", "brandkit-gen", "media-use",
             "screenshot-driven-ui", "ask-sonner", "3JSForge",
@@ -142,28 +130,29 @@ class UniversalRoutingContractTests(unittest.TestCase):
             with self.subTest(route=route):
                 self.assertIn(route, self.autoforge)
 
-    def test_autoforge_does_not_route_to_missing_token_skills(self):
+    def test_autoforge_does_not_route_to_missing_or_removed_skills(self):
         for missing_skill in ("token-coach", "token-dashboard", "token-optimizer"):
             with self.subTest(skill=missing_skill):
                 self.assertNotIn(missing_skill, self.autoforge)
 
-        for removed_route in ("fleet-auditor", "resume-checkpoint"):
+        for removed_route in (
+            "fleet-auditor",
+            "resume-checkpoint",
+            "diagnosing-superpowers",
+            "using-superpowers",
+        ):
             with self.subTest(skill=removed_route):
                 self.assertNotIn(removed_route, self.autoforge)
 
-    def test_3jsforge_native_only_package_and_mirrors(self):
+    def test_3jsforge_native_only_package(self):
         import re
         canonical = SKILLS_ROOT / "3JSForge"
-        claude = ROOT / "claude" / "skills" / "3jsforge"
         topics = ["fundamentals","geometry","materials","lighting","textures","animation","loaders","shaders","postprocessing","interaction","performance","asset-pipeline"]
         expected = {"SKILL.md"} | {f"{topic}/SKILL.md" for topic in topics}
         actual = {p.relative_to(canonical).as_posix() for p in canonical.rglob("SKILL.md")}
         self.assertEqual(actual, expected)
         self.assertFalse((SKILLS_ROOT / "3DForge").exists())
-        self.assertFalse((ROOT / "claude" / "skills" / "3dforge").exists())
         files = {p.relative_to(canonical).as_posix(): p for p in canonical.rglob("*") if p.is_file()}
-        mirrored = {p.relative_to(claude).as_posix(): p for p in claude.rglob("*") if p.is_file()}
-        self.assertEqual(set(files), set(mirrored))
         names = set()
         for relative in expected:
             content = files[relative].read_text(encoding="utf-8")
@@ -175,7 +164,6 @@ class UniversalRoutingContractTests(unittest.TestCase):
             self.assertRegex(content, r"(?m)^description: Use when ")
         for relative, path in files.items():
             with self.subTest(path=relative):
-                self.assertEqual(path.read_bytes(), mirrored[relative].read_bytes())
                 if path.suffix != ".md":
                     continue
                 content = path.read_text(encoding="utf-8")
@@ -217,9 +205,8 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertIn("Profile representative target devices before optimizing", performance)
         self.assertIn("no universal FPS or triangle threshold", performance)
 
-    def test_skill_authoring_and_session_diagnosis_bypass_software_precontext(self):
+    def test_skill_authoring_bypasses_software_precontext(self):
         self.assertIn("do not run software precontext", self.autoforge)
-        self.assertIn("strict read-only boundary", self.autoforge)
         self.assertIn("Do not run this procedure for pure writing", self.autoforge)
 
     def test_agentforge_is_conditional_on_actual_subagent_dispatch(self):
@@ -280,12 +267,8 @@ class UniversalRoutingContractTests(unittest.TestCase):
             "verification-before-completion/SKILL.md",
         )
         for suffix in removed:
-            for root in (
-                SKILLS_ROOT / "AutoForge",
-                ROOT / "claude" / "skills" / "autoforge",
-            ):
-                with self.subTest(root=root, suffix=suffix):
-                    self.assertFalse((root / suffix).exists())
+            with self.subTest(suffix=suffix):
+                self.assertFalse((SKILLS_ROOT / "AutoForge" / suffix).exists())
 
         for retained in (
             "test-driven-development/SKILL.md",
@@ -298,16 +281,11 @@ class UniversalRoutingContractTests(unittest.TestCase):
 
     def test_visual_companion_is_preserved_as_an_optional_skill(self):
         canonical = SKILLS_ROOT / "AutoForge" / "visual-companion"
-        claude = ROOT / "claude" / "skills" / "autoforge" / "visual-companion"
         self.assertTrue((canonical / "SKILL.md").is_file())
         self.assertTrue((canonical / "scripts" / "server.cjs").is_file())
         self.assertTrue((canonical / "scripts" / "start-server.sh").is_file())
         self.assertTrue((canonical / "scripts" / "stop-server.sh").is_file())
         self.assertTrue((canonical / "scripts" / "frame-template.html").is_file())
-        self.assertEqual(
-            (canonical / "SKILL.md").read_text(encoding="utf-8"),
-            (claude / "SKILL.md").read_text(encoding="utf-8"),
-        )
         self.assertIn("Obtain approval before starting", (canonical / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_review_templates_are_owned_by_agentforge(self):
@@ -324,24 +302,9 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertFalse((SKILLS_ROOT / "AutoForge" / "verification-before-completion").exists())
         self.assertIn("references/change-review.md", self.autoforge)
 
-    def test_retained_lifecycle_policy_mirrors_match(self):
-        pairs = (
-            ("test-driven-development/SKILL.md", "test-driven-development/SKILL.md"),
-            ("using-git-worktrees/SKILL.md", "using-git-worktrees/SKILL.md"),
-            ("finishing-a-development-branch/SKILL.md", "finishing-a-development-branch/SKILL.md"),
-        )
-        claude_root = ROOT / "claude" / "skills" / "autoforge"
-        for canonical_rel, mirror_rel in pairs:
-            with self.subTest(skill=canonical_rel):
-                self.assertEqual(
-                    (SKILLS_ROOT / "AutoForge" / canonical_rel).read_text(encoding="utf-8"),
-                    (claude_root / mirror_rel).read_text(encoding="utf-8"),
-                )
-
 
 class AgentForgeContractTests(unittest.TestCase):
     AGENTFORGE = SKILLS_ROOT / "AgentForge"
-    CLAUDE_AGENTFORGE = ROOT / "claude" / "skills" / "agentforge"
 
     def setUp(self):
         self.router = (self.AGENTFORGE / "SKILL.md").read_text(encoding="utf-8")
@@ -397,22 +360,6 @@ class AgentForgeContractTests(unittest.TestCase):
         self.assertIn("host-verified concurrent dispatch", manifest)
         self.assertIn("adapted for host-verified concurrent dispatch", sources)
         self.assertNotIn("moved without content changes", sources)
-
-    def test_changed_agentforge_files_match_claude_mirrors(self):
-        mirrored = (
-            "SKILL.md",
-            "dispatching-parallel-agents/SKILL.md",
-            "references/delegation-and-task-decomposition.md",
-            "references/handoff-contracts.md",
-            "references/spec-document-reviewer-prompt.md",
-            "references/plan-document-reviewer-prompt.md",
-        )
-        for relative in mirrored:
-            with self.subTest(path=relative):
-                self.assertEqual(
-                    (self.AGENTFORGE / relative).read_text(encoding="utf-8"),
-                    (self.CLAUDE_AGENTFORGE / relative).read_text(encoding="utf-8"),
-                )
 
 
 if __name__ == "__main__":

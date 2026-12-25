@@ -89,21 +89,6 @@ class FFmpegIntegrationSmokeTests(unittest.TestCase):
             self.assertTrue(measured.stdout.strip() or measured.stderr.strip(),
                             "loudness.py returned no measurement output")
 
-    def test_local_wrapper_and_smoke_test_match_claude_mirror(self):
-        pairs = (
-            (
-                DEMOFORGE / "references" / "ffmpeg" / "SKILL.md",
-                ROOT / "claude" / "skills" / "demoforge" / "references" / "ffmpeg" / "SKILL.md",
-            ),
-            (
-                Path(__file__),
-                ROOT / "claude" / "skills" / "demoforge" / "scripts" / "test_ffmpeg_integration.py",
-            ),
-        )
-        for canonical, mirror in pairs:
-            with self.subTest(path=str(canonical.relative_to(ROOT))):
-                self.assertEqual(canonical.read_bytes(), mirror.read_bytes())
-
 
 if __name__ == "__main__":
     unittest.main()

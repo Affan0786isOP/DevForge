@@ -122,7 +122,7 @@ After a change:
 4. Verify the parent composite and related routing still behave correctly.
 5. Confirm unique functionality and required safety boundaries remain intact.
 6. Test meaningful behavior and structural contracts; avoid brittle tests that merely assert exact prose.
-7. Update canonical mirrors using the repository's synchronization mechanism and verify parity.
+7. Keep related documentation, manifests, and validation checks synchronized after the change.
 8. Update README, manifests, source registers, licence notices, and other documents when the change requires it.
 9. Inspect the complete diff for accidental deletions, unrelated changes, and broken dependencies.
 10. Report exact checks and results. Never claim verification that was not performed.

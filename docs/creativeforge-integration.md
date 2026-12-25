@@ -15,12 +15,11 @@ CreativeForge is a selective shared creative-direction companion, not a mandator
 
 ## Validation
 
-Canonical package and Claude mirror are updated together; synchronization mapping, source/manifest/license records, plugin metadata and CI checks are included. Execute:
+Source/manifest/license records and CI checks are included. Execute:
 ```sh
 python -m unittest discover -s .agent/skills/CreativeForge/tests -p "test_*.py" -v
 python -m unittest discover -s .agent/skills/AutoForge/tests -p "test_*.py" -v
 python scripts/test-interface-workflows.py
-python scripts/sync-claude-skills.py
 ```
 
 For SVG rendering tests, set CREATIVEFORGE_RENDER_TESTS=1 and provision the documented optional dependencies in an isolated environment. For manual behavior evaluation, compare at least five representative open creative briefs with and without CreativeForge; rate specificity, originality, usability and constraint preservation blindly. Include fixed-reference and routine-fix negative cases. Do not claim creative improvement until measured.
