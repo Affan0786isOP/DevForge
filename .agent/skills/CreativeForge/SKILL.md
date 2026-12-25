@@ -34,3 +34,5 @@ A selective creative-direction companion adapted from AntiAlgorithm, not a secon
 - When invoked directly, route through `AutoForge` once for intake and authorization.
 - If invoked inside an active AutoForge workflow, continue without re-entering AutoForge.
 - Use `AgentForge` only after actual subagent dispatch has been selected.
+
+For reusable frontend creative effects and layouts, reuse the owning workflow's [ComponentForge selection](../AutoForge/references/componentforge.md). Skip unrelated lookups.

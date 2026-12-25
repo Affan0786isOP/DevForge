@@ -1,0 +1,105 @@
+calendar-density	uiforge	Our booking calendar falls apart when six appointments overlap. Can you rethink the day view?
+breadcrumb-overflow	uiforge	How should breadcrumbs handle deeply nested folders on narrow displays?
+password-feedback	uiforge	Mock up inline password requirements that stay legible while someone types.
+rtl-layout	uiforge	Adapt the messaging interface for Arabic readers, including icon placement.
+editor-toolbar	uiforge	Group these editing tools into a sensible toolbar for tablet users.
+map-legends	uiforge	The map legend obscures most of the route. Suggest a better placement and size.
+touch-targets	uiforge	Space out the controls on this smartwatch timer for gloved hands.
+comparison-slider	uiforge	Design a before-and-after image slider with an obvious draggable handle.
+kiosk-layout	uiforge	Draw up an ordering interface for a portrait touchscreen at a coffee shop.
+file-picker	uiforge	Make selected files easier to distinguish from available ones in this upload panel.
+numeric-alignment	uiforge	Get the decimals to line up neatly across the invoice preview.
+command-palette	uiforge	What should the keyboard shortcut hints look like in our command palette?
+step-indicator	uiforge	Show applicants which documents are outstanding in a compact progress tracker.
+notification-priority	uiforge	Visually separate urgent system alerts from routine updates in our inbox.
+chart-labels	uiforge	These labels collide on the revenue chart. Find a cleaner way to display them.
+search-facets	uiforge	Lay out the filters for a catalog with hundreds of selectable brands.
+icon-consistency	uiforge	Unify the strokes and corner radii across this toolbar icon set.
+focus-indicators	uiforge	Give keyboard focus a consistent, visible treatment across all our web controls.
+print-styles	uiforge	Make the receipt page fit neatly on a single printed sheet using CSS.
+split-pane	uiforge	What proportions would suit a desktop email client with three resizable panes?
+progress-smoothing	animforge	Our progress bar jumps whenever a chunk finishes. Ease it toward the latest value.
+flip-counter	animforge	I'd like the score digits to roll upward whenever someone earns points.
+route-exit	animforge	Keep the outgoing React view mounted until its fade finishes.
+interrupted-motion	animforge	Rapid clicks make the toggle animation restart abruptly. Let it reverse from its current position.
+expanding-search	animforge	Morph the magnifier into a full search field when tapped.
+loop-seam	animforge	Eliminate the tiny hitch every time my CSS logo marquee repeats.
+path-following	animforge	Move this little delivery van icon along the winding SVG route.
+pause-offscreen	animforge	Can we suspend the decorative keyframes while their section is offscreen?
+touch-ripple	animforge	Start the button ripple exactly where my finger lands.
+accordion-sequencing	animforge	Wait until the previous FAQ closes before sliding the next answer down.
+timeline-scrubbing	animforge	Wire a range input to scrub through my GSAP timeline in either direction.
+tab-underline	animforge	Glide the active indicator between tabs of different widths.
+mask-reveal	animforge	Uncover the portfolio thumbnail with a diagonal CSS mask on pointer entry.
+elastic-boundary	animforge	Add rubber band resistance when someone pulls the panel beyond its limit.
+animated-gradient	animforge	Make the background colors drift slowly without a noticeable reset.
+animation-testing	animforge	How do I preview this Web Animations API sequence at quarter speed?
+carousel-direction	animforge	Reverse the slide direction when visitors go back to the previous testimonial.
+cursor-magnet	animforge	Have the CTA gently lean toward nearby pointer movement and return when it leaves.
+pop-in-origin	animforge	Scale the context menu out from the exact point where I right-clicked.
+timeline-cleanup	animforge	Stop old GSAP timelines replaying after I navigate back to this component.
+clipping-plane	3jsforge	Cut away half the engine in Three.js so customers can inspect the pistons.
+decal-placement	3jsforge	Project a sticker onto the curved helmet wherever I click in the WebGL viewer.
+depth-fighting	3jsforge	Two overlapping floor meshes flicker as my Three.js camera moves. What's causing that?
+voxel-editor	3jsforge	Implement block placement on the face of a selected cube in Three.js.
+distance-fog	3jsforge	Fade distant mountains into the horizon with exponential fog in Three.js.
+morph-target	3jsforge	Drive a glTF face's mouth morph targets from a slider in the browser.
+panorama	3jsforge	Display this equirectangular interior photo as a draggable 360-degree Three.js tour.
+gpu-picking	3jsforge	Can my WebGL viewer identify a hovered object through a color ID buffer?
+normal-maps	3jsforge	The dents look raised on my Three.js mesh after importing a normal map.
+webxr	3jsforge	Enable headset viewing for my existing Three.js museum scene.
+terrain-height	3jsforge	Displace a subdivided ground plane using this grayscale elevation map in Three.js.
+object-labels	3jsforge	Anchor HTML labels to moving satellites in my Three.js simulation.
+stencil-portal	3jsforge	Use the WebGL stencil buffer to show another room through a portal.
+instance-colors	3jsforge	Recolor one seat in a Three.js InstancedMesh when it becomes unavailable.
+canvas-export	3jsforge	My Three.js canvas downloads as a black PNG. Fix the screenshot function.
+local-coordinates	3jsforge	Convert a world position into coordinates relative to a rotated Three.js parent.
+line-thickness	3jsforge	Render thick dashed measurement lines in a browser-based Three.js CAD viewer.
+material-variants	3jsforge	Switch between the fabric variants embedded in this glTF sofa from Three.js.
+procedural-sky	3jsforge	Generate a procedural sunset skybox for my WebGL flight simulator.
+frustum-culling	3jsforge	Why does my shader-displaced Three.js terrain disappear near the edge of the screen?
+demo-redaction	demoforge	Blur customer email addresses throughout this dashboard recording, even as the page scrolls.
+webcam-overlay	demoforge	Place my webcam feed in the lower corner of the coding tutorial video.
+keystroke-overlay	demoforge	Show the shortcuts I'm pressing as keycaps over the screencast.
+device-frame	demoforge	Wrap the mobile app recording in a realistic phone frame for our promo video.
+demo-localization	demoforge	Produce a Spanish version of this walkthrough video with translated on-screen instructions.
+footage-stabilization	demoforge	Steady the shaky handheld shot of our touchscreen in the product reel.
+audio-cleanup	demoforge	Remove the steady fan hum from my recorded tutorial without distorting speech.
+freeze-frame	demoforge	Hold the results screen for four extra seconds in the final video.
+cursor-repair	demoforge	Hide the wandering mouse pointer during the presentation portion of my screencast.
+demo-thumbnail	demoforge	Pull a clean poster frame from the instant the report appears in this demo.
+video-alpha	demoforge	Render the rotating app badge as a transparent video overlay for my screencast.
+color-matching	demoforge	Match the white balance across these two camera angles in our hardware demonstration.
+recording-plan	demoforge	Which windows should I capture for a live demo video of our browser extension?
+demo-watermark	demoforge	Burn a discreet beta watermark into every frame of the preview video.
+video-speed	demoforge	Speed up the installation segment tenfold while leaving the rest of the tutorial untouched.
+multi-track-edit	demoforge	Switch the video from presenter to screen share whenever the instructor starts typing.
+video-safe-area	demoforge	Move the lower thirds clear of the player controls in this course recording.
+batch-render	demoforge	Render the same onboarding video with a different company name for each client.
+codec-repair	demoforge	This recorded app walkthrough plays audio only in the browser. Convert it to a compatible format.
+demo-outro	demoforge	End our feature teaser with a five-second shot of the signup URL.
+apple-invocation	uiforge	Apply $apple-design to the inspector in our Mac drawing app.
+theme-invocation	uiforge	Use $dark-mode-engineering to fix the glaring white dropdowns at night.
+motion-invocation	animforge	Have $review-animations inspect how the floating action button enters and exits.
+lighting-invocation	3jsforge	Try $3jsforge-lighting on this dim virtual showroom.
+ffmpeg-invocation	demoforge	Use $demoforge-ffmpeg to extract the audio track from my presentation recording.
+unclear-balance	ambiguous	The two halves feel unbalanced. Could you take another pass?
+unclear-rotation	ambiguous	Can you make it turn when I move my hand?
+unclear-format	ambiguous	Would this work better in portrait?
+unclear-focus	ambiguous	The main thing gets lost halfway through. How would you fix that?
+unclear-export	ambiguous	What settings should I choose before exporting this?
+everyday-conversion	direct_answer	How many inches are in three feet?
+everyday-puzzle	direct_answer	What word reads the same backward and forward?
+everyday-crafts	direct_answer	How do I fold a paper fan?
+physical-installation	unavailable	Mount the lobby display on our office wall and connect the HDMI cable.
+physical-repair	unavailable	Replace the broken glass on my drawing tablet and return it by courier.
+model-then-interface	3jsforge+uiforge	Implement exploded views in Three.js, then design the controls for adjusting part separation.
+motion-then-theme	animforge+uiforge	Smooth out the tooltip entrance, then restyle the tooltip for high contrast.
+interface-then-copy	uiforge+voiceforge	Arrange the cancellation screen, then rewrite its warning in a friendlier tone.
+demo-then-copy	demoforge+voiceforge	Assemble the release screencast, then write a short newsletter blurb introducing it.
+review-then-motion	qualityforge+animforge	Review the modal code for bugs, then add a gentle exit animation.
+copy-then-demo	voiceforge+demoforge	Humanize this narration draft, then produce a screen tutorial using the revised script.
+theme-then-demo	uiforge+demoforge	Create a high-contrast editor theme, then film a screencast showing how to activate it.
+motion-then-model	animforge+3jsforge	Build the animated page curtain first, then load a Three.js sculpture behind it.
+model-then-review	3jsforge+qualityforge	Implement drag controls for the WebGL scene, then audit the code for leaks.
+model-interface-demo	3jsforge+uiforge+demoforge	Render the 3D floor plan in Three.js, design its room selector, then record a tour.

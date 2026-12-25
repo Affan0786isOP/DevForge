@@ -10,7 +10,7 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 ## Universal entry contract
 
 1. **Preserve intent.** Retain the user's exact outcome, constraints, authorization, and any explicitly named skill. A named specialist is the preferred owner, not a reason to replace its workflow.
-2. **Route once.** Select the smallest applicable route below. Hand off the original request and relevant context to its owner without making the user repeat information.
+2. **Route once.** Use the matrix below and [routing directory](ROUTING.md) to select the smallest applicable route. Read the owner's mandatory safeguards before action. A selection grants no permissions. If the directory is unavailable use the matrix and owner references. Never invoke embedded or reference files as standalone skills. Hand off the original request and relevant context to its owner without making the user repeat information.
 3. **Do not recurse.** When a specialist is invoked by an active AutoForge workflow, its routing requirement is already satisfied. It continues its work; it must not call AutoForge again.
 4. **Preserve ownership.** The selected domain skill owns its specialist procedure and deliverable. AutoForge does not rewrite that procedure or impose unrelated planning, TDD, or documentation steps.
 5. **Close the loop.** Check that the owner's required verification and delivery gates are satisfied. Report evidence, limitations, and any approval still needed.
@@ -33,7 +33,7 @@ On hosts with section retrieval, load **Software-development lifecycle** only fo
 | New writing, rewrite, humanization, or writing validation | `VoiceForge` or the explicitly named writing specialist | Preserve voice and factual-integrity rules; do not force rewrite tools onto new drafts |
 | Bug hunt, code review, security audit, dead-code/dependency/test pruning, or complexity review | `QualityForge` or the explicitly named quality specialist | Preserve read-only and approval boundaries; an audit is not permission to modify |
 | Skill creation, editing, structural validation, or skill-discovery work | `writing-skills` | Use the skill-authoring workflow; do not run software precontext or the product-development lifecycle solely for skill files |
-| Diagnosis of a previous agent session or transcript | Unavailable | Keep transcripts read-only. Report that diagnosis is unavailable. Do not run project orientation or substitute another workflow. |
+| Diagnosis of a previous agent session or transcript | Unavailable | Preserve the strict read-only boundary for transcripts. Report that diagnosis is unavailable. Do not run project orientation or substitute another workflow. |
 | Codebase topology, symbol relationships, architecture reconnaissance, or project intelligence | `project-intelligence` | Keep investigation read-only unless a separate implementation request is authorized |
 | Documentation synchronization / bootstrapping | `doc-audit-sync` | Invoke only when explicitly requested or when required foundational documentation is genuinely missing or inaccessible |
 | Interaction and output defaults | AutoForge's inline ADHD-aware interaction protocol | Apply by default to every AutoForge interaction, across tasks and topics |
@@ -55,6 +55,8 @@ On hosts with section retrieval, load **Software-development lifecycle** only fo
 Invoke `CreativeForge` only when the user leaves meaningful creative choices open or explicitly requests less generic work. For domain work, retain the existing owner (UIForge, VoiceForge, AnimForge, DemoForge, 3JSForge, RobloxForge, RankForge, brandkit-gen or imagegen-frontend); use CreativeForge as a bounded supporting pass at the owner's creative exploration stage. For software work, orient to project context before project-dependent creative decisions. Do not add this pass to routine fixes, security/correctness work, fixed references, protected facts, user-approved designs or ordinary technical writing. Explicit user choices, safety, accessibility, specialist procedures and approval gates take precedence. The creative pass never re-enters AutoForge, never authorizes execution or adds a competing roadmap, and requires no extra runtime, persistence or tools by default.
 
 ## Software-development lifecycle
+
+For reusable frontend components, follow the [shared handoff](ROUTING.md#reusable-ui) once and carry the result across owners.
 
 Use this lane for work that changes or builds a software project. Domain-owned skills may contribute, but AutoForge retains lifecycle sequencing and approval boundaries.
 

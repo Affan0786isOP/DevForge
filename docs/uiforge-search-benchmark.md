@@ -52,7 +52,7 @@ On Windows with Python 3.13.5, the linked search revision (`8e75e4b`) matched al
 
 The current manifest contains 113 DevForge entrypoints and the upstream FFmpeg snapshot. Run `python scripts/test_skill_inventory.py` with PyYAML installed to check the manifest, parsed metadata and routing rules. The routing checks cover unavailable transcript diagnosis, user invocation of both restricted specialists, disclosure of single-agent review and separate authorization for publishing reports.
 
-With `o200k_base` and LF line endings the current AutoForge file costs 5,551 tokens. Omitting only the section from `## Software-development lifecycle` up to but excluding `## Task-size policy` leaves 2,953 tokens. This is a static estimate for hosts that support section retrieval. Software work still requires that section. The tests check written instructions and section boundaries. They cannot detect repeated dispatch on a live host.
+With `o200k_base` and LF line endings the pre-integration audit branch (52ccd76) AutoForge file cost 5,599 tokens. Omitting only the section from `## Software-development lifecycle` up to but excluding `## Task-size policy` leaves 2,957 tokens. This is a historical static estimate, not a measurement of the integrated routing revision, for hosts that support section retrieval. Software work still requires that section. The tests check written instructions and section boundaries. They cannot detect repeated dispatch on a live host.
 
 ## Skill audit at the baseline
 

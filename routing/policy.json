@@ -1,0 +1,644 @@
+{
+  "3jsforge": {
+    "mode": "owner",
+    "owner": "3jsforge",
+    "path": "3JSForge/SKILL.md"
+  },
+  "3jsforge-animation": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/animation/SKILL.md"
+  },
+  "3jsforge-asset-pipeline": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/asset-pipeline/SKILL.md"
+  },
+  "3jsforge-fundamentals": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/fundamentals/SKILL.md"
+  },
+  "3jsforge-geometry": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/geometry/SKILL.md"
+  },
+  "3jsforge-interaction": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/interaction/SKILL.md"
+  },
+  "3jsforge-lighting": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/lighting/SKILL.md"
+  },
+  "3jsforge-loaders": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/loaders/SKILL.md"
+  },
+  "3jsforge-materials": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/materials/SKILL.md"
+  },
+  "3jsforge-performance": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/performance/SKILL.md"
+  },
+  "3jsforge-postprocessing": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/postprocessing/SKILL.md"
+  },
+  "3jsforge-shaders": {
+    "aliases": [
+      "shaders"
+    ],
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/shaders/SKILL.md"
+  },
+  "3jsforge-textures": {
+    "mode": "specialist",
+    "owner": "3jsforge",
+    "path": "3JSForge/textures/SKILL.md"
+  },
+  "agentforge": {
+    "mode": "owner",
+    "owner": "agentforge",
+    "path": "AgentForge/SKILL.md"
+  },
+  "animation-engineering": {
+    "mode": "specialist",
+    "owner": "animforge",
+    "path": "AnimForge/animation-engineering/SKILL.md"
+  },
+  "animation-performance": {
+    "mode": "specialist",
+    "owner": "animforge",
+    "path": "AnimForge/animation-performance/SKILL.md"
+  },
+  "animation-vocabulary": {
+    "mode": "specialist",
+    "owner": "animforge",
+    "path": "AnimForge/animation-vocabulary/SKILL.md"
+  },
+  "animforge": {
+    "mode": "owner",
+    "owner": "animforge",
+    "path": "AnimForge/SKILL.md"
+  },
+  "apple-design": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/apple-design/SKILL.md"
+  },
+  "ask-sonner": {
+    "mode": "helper",
+    "owner": "ask-sonner",
+    "path": "ask-sonner/SKILL.md"
+  },
+  "autoforge": {
+    "mode": "owner",
+    "owner": "autoforge",
+    "path": "AutoForge/SKILL.md",
+    "required": [
+      "universal-entry-contract",
+      "adhd-aware-interaction-defaults-always-active",
+      "universal-authority-and-safety-boundaries",
+      "task-size-policy",
+      "delegation-boundary",
+      "software-development-lifecycle"
+    ]
+  },
+  "awwwards-motion": {
+    "mode": "specialist",
+    "owner": "animforge",
+    "path": "AnimForge/awwwards-motion/SKILL.md"
+  },
+  "blader-rewrite": {
+    "mode": "specialist",
+    "owner": "voiceforge",
+    "path": "VoiceForge/blader-rewrite/SKILL.md"
+  },
+  "brandkit-gen": {
+    "mode": "owner",
+    "owner": "brandkit-gen",
+    "path": "brandkit-gen/SKILL.md"
+  },
+  "break-ui": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/break-ui/SKILL.md"
+  },
+  "bug-hunt": {
+    "mode": "explicit_only",
+    "owner": "qualityforge",
+    "path": "QualityForge/bug-hunt/SKILL.md"
+  },
+  "code-review-workflow": {
+    "mode": "specialist",
+    "owner": "qualityforge",
+    "path": "QualityForge/code-review-workflow/SKILL.md"
+  },
+  "color-expert": {
+    "aliases": [
+      "colour-expert"
+    ],
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/color-expert/SKILL.md",
+    "sections": {
+      "contrast": "choose-a-path"
+    }
+  },
+  "creativeforge": {
+    "mode": "owner",
+    "owner": "creativeforge",
+    "path": "CreativeForge/SKILL.md"
+  },
+  "dark-mode-engineering": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/dark-mode-engineering/SKILL.md"
+  },
+  "demoforge": {
+    "mode": "owner",
+    "owner": "demoforge",
+    "path": "DemoForge/SKILL.md"
+  },
+  "demoforge-ffmpeg": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/ffmpeg/SKILL.md"
+  },
+  "dispatching-parallel-agents": {
+    "mode": "specialist",
+    "owner": "agentforge",
+    "path": "AgentForge/dispatching-parallel-agents/SKILL.md"
+  },
+  "doc-audit-sync": {
+    "mode": "helper",
+    "owner": "doc-audit-sync",
+    "path": "doc-audit-sync/SKILL.md"
+  },
+  "earshot": {
+    "mode": "reference",
+    "owner": "demoforge",
+    "path": "DemoForge/references/earshot/earshot/SKILL.md"
+  },
+  "ffmpeg-skill": {
+    "mode": "reference",
+    "owner": "demoforge",
+    "path": "DemoForge/references/ffmpeg/upstream/SKILL.md"
+  },
+  "find-animation-opportunities": {
+    "mode": "specialist",
+    "owner": "animforge",
+    "path": "AnimForge/find-animation-opportunities/SKILL.md"
+  },
+  "finishing-a-development-branch": {
+    "mode": "specialist",
+    "owner": "autoforge",
+    "path": "AutoForge/finishing-a-development-branch/SKILL.md"
+  },
+  "gravitas": {
+    "mode": "owner",
+    "owner": "gravitas",
+    "path": "gravitas/SKILL.md"
+  },
+  "humanizer": {
+    "mode": "reference",
+    "owner": "voiceforge",
+    "path": "VoiceForge/legacy-humanizer/SKILL.md"
+  },
+  "hyperframes": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/hyperframes/hyperframes/SKILL.md"
+  },
+  "hyperframes-animation": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/hyperframes/hyperframes-animation/SKILL.md"
+  },
+  "hyperframes-audio": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/hyperframes/hyperframes-audio/SKILL.md"
+  },
+  "hyperframes-cli": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/hyperframes/hyperframes-cli/SKILL.md"
+  },
+  "hyperframes-core": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/hyperframes/hyperframes-core/SKILL.md"
+  },
+  "hyperframes-creative": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/hyperframes/hyperframes-creative/SKILL.md"
+  },
+  "hyperframes-keyframes": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/hyperframes/hyperframes-keyframes/SKILL.md"
+  },
+  "hyperframes-registry": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/hyperframes/hyperframes-registry/SKILL.md"
+  },
+  "imagegen-frontend-web": {
+    "aliases": [
+      "imagegen-frontend"
+    ],
+    "mode": "owner",
+    "owner": "imagegen-frontend-web",
+    "path": "imagegen-frontend/SKILL.md"
+  },
+  "improve-animations": {
+    "mode": "specialist",
+    "owner": "animforge",
+    "path": "AnimForge/improve-animations/SKILL.md"
+  },
+  "landing-page-design": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/landing-page-design/SKILL.md"
+  },
+  "media-use": {
+    "mode": "owner",
+    "owner": "media-use",
+    "path": "media-use/SKILL.md"
+  },
+  "mobile-native": {
+    "aliases": [
+      "mobile-web"
+    ],
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/mobile-native/SKILL.md"
+  },
+  "over-engineering-review": {
+    "mode": "specialist",
+    "owner": "qualityforge",
+    "path": "QualityForge/over-engineering-review/SKILL.md"
+  },
+  "pick-ui-library": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/pick-ui-library/SKILL.md"
+  },
+  "pixel-perfect": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/pixel-perfect/SKILL.md"
+  },
+  "project-intelligence": {
+    "mode": "helper",
+    "owner": "project-intelligence",
+    "path": "project-intelligence/SKILL.md"
+  },
+  "prototype": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/prototype/SKILL.md"
+  },
+  "prune-dead-code": {
+    "mode": "specialist",
+    "owner": "qualityforge",
+    "path": "QualityForge/prune-dead-code/SKILL.md"
+  },
+  "prune-dependencies": {
+    "mode": "specialist",
+    "owner": "qualityforge",
+    "path": "QualityForge/prune-dependencies/SKILL.md"
+  },
+  "prune-docs-and-comments": {
+    "mode": "specialist",
+    "owner": "qualityforge",
+    "path": "QualityForge/prune-docs-and-comments/SKILL.md"
+  },
+  "prune-tests": {
+    "mode": "specialist",
+    "owner": "qualityforge",
+    "path": "QualityForge/prune-tests/SKILL.md"
+  },
+  "qualityforge": {
+    "mode": "owner",
+    "owner": "qualityforge",
+    "path": "QualityForge/SKILL.md"
+  },
+  "rankforge": {
+    "mode": "owner",
+    "owner": "rankforge",
+    "path": "RankForge/SKILL.md"
+  },
+  "rea-analysis-optimization": {
+    "mode": "specialist",
+    "owner": "reaforge",
+    "path": "REAForge/rea-analysis-optimization/SKILL.md"
+  },
+  "rea-bug-fix": {
+    "mode": "specialist",
+    "owner": "reaforge",
+    "path": "REAForge/rea-bug-fix/SKILL.md"
+  },
+  "rea-changelog-update": {
+    "mode": "specialist",
+    "owner": "reaforge",
+    "path": "REAForge/rea-changelog-update/SKILL.md"
+  },
+  "rea-ci-tests-audit": {
+    "mode": "specialist",
+    "owner": "reaforge",
+    "path": "REAForge/rea-ci-tests-audit/SKILL.md"
+  },
+  "rea-tool-design": {
+    "mode": "specialist",
+    "owner": "reaforge",
+    "path": "REAForge/rea-tool-design/SKILL.md"
+  },
+  "reaforge": {
+    "mode": "owner",
+    "owner": "reaforge",
+    "path": "REAForge/SKILL.md"
+  },
+  "real-sound": {
+    "mode": "embedded",
+    "owner": "demoforge",
+    "path": "DemoForge/references/earshot/real-sound/SKILL.md"
+  },
+  "remove-animations": {
+    "mode": "specialist",
+    "owner": "animforge",
+    "path": "AnimForge/remove-animations/SKILL.md"
+  },
+  "resume-checkpoint": {
+    "mode": "helper",
+    "owner": "resume-checkpoint",
+    "path": "resume-checkpoint/SKILL.md"
+  },
+  "reverse-engineer-anything": {
+    "mode": "specialist",
+    "owner": "reaforge",
+    "path": "REAForge/reverse-engineer-anything/SKILL.md"
+  },
+  "review-animations": {
+    "mode": "explicit_only",
+    "owner": "animforge",
+    "path": "AnimForge/review-animations/SKILL.md"
+  },
+  "robloxforge": {
+    "mode": "owner",
+    "owner": "robloxforge",
+    "path": "RobloxForge/SKILL.md"
+  },
+  "robloxforge-cinematics": {
+    "mode": "specialist",
+    "owner": "robloxforge",
+    "path": "RobloxForge/cinematics/SKILL.md"
+  },
+  "robloxforge-discovery": {
+    "mode": "specialist",
+    "owner": "robloxforge",
+    "path": "RobloxForge/discovery/SKILL.md"
+  },
+  "robloxforge-game-design": {
+    "mode": "specialist",
+    "owner": "robloxforge",
+    "path": "RobloxForge/game-design/SKILL.md"
+  },
+  "robloxforge-monetization": {
+    "mode": "specialist",
+    "owner": "robloxforge",
+    "path": "RobloxForge/monetization/SKILL.md"
+  },
+  "robloxforge-retention": {
+    "mode": "specialist",
+    "owner": "robloxforge",
+    "path": "RobloxForge/retention/SKILL.md"
+  },
+  "robloxforge-studio": {
+    "mode": "specialist",
+    "owner": "robloxforge",
+    "path": "RobloxForge/studio/SKILL.md"
+  },
+  "robloxforge-ui": {
+    "mode": "specialist",
+    "owner": "robloxforge",
+    "path": "RobloxForge/ui/SKILL.md"
+  },
+  "robloxforge-world": {
+    "mode": "specialist",
+    "owner": "robloxforge",
+    "path": "RobloxForge/world/SKILL.md"
+  },
+  "rustforge": {
+    "mode": "owner",
+    "owner": "rustforge",
+    "path": "RustForge/SKILL.md"
+  },
+  "screenshot-driven-ui": {
+    "mode": "owner",
+    "owner": "screenshot-driven-ui",
+    "path": "screenshot-driven-ui/SKILL.md"
+  },
+  "scroll-animations": {
+    "mode": "specialist",
+    "owner": "animforge",
+    "path": "AnimForge/scroll-animations/SKILL.md"
+  },
+  "security-audit": {
+    "mode": "specialist",
+    "owner": "qualityforge",
+    "path": "QualityForge/security-audit/SKILL.md"
+  },
+  "seo-agentic": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-agentic/SKILL.md"
+  },
+  "seo-audit": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-audit/SKILL.md"
+  },
+  "seo-backlinks": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-backlinks/SKILL.md"
+  },
+  "seo-cluster": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-cluster/SKILL.md"
+  },
+  "seo-competitor-pages": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-competitor-pages/SKILL.md"
+  },
+  "seo-content": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-content/SKILL.md"
+  },
+  "seo-content-brief": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-content-brief/SKILL.md"
+  },
+  "seo-dataforseo": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-dataforseo/SKILL.md"
+  },
+  "seo-drift": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-drift/SKILL.md"
+  },
+  "seo-flow": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-flow/SKILL.md"
+  },
+  "seo-geo": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-geo/SKILL.md"
+  },
+  "seo-google": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-google/SKILL.md"
+  },
+  "seo-image-gen": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-image-gen/SKILL.md"
+  },
+  "seo-images": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-images/SKILL.md"
+  },
+  "seo-page": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-page/SKILL.md"
+  },
+  "seo-plan": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-plan/SKILL.md"
+  },
+  "seo-programmatic": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-programmatic/SKILL.md"
+  },
+  "seo-schema": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-schema/SKILL.md"
+  },
+  "seo-sitemap": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-sitemap/SKILL.md"
+  },
+  "seo-sxo": {
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-sxo/SKILL.md"
+  },
+  "seo-technical": {
+    "aliases": [
+      "technical-seo"
+    ],
+    "mode": "specialist",
+    "owner": "rankforge",
+    "path": "RankForge/seo-technical/SKILL.md"
+  },
+  "shir-validation": {
+    "mode": "specialist",
+    "owner": "voiceforge",
+    "path": "VoiceForge/shir-validation/SKILL.md"
+  },
+  "sloptrim-diagnostics": {
+    "mode": "specialist",
+    "owner": "voiceforge",
+    "path": "VoiceForge/sloptrim-validation/SKILL.md"
+  },
+  "subagent-driven-development": {
+    "mode": "specialist",
+    "owner": "agentforge",
+    "path": "AgentForge/subagent-driven-development/SKILL.md"
+  },
+  "test-driven-development": {
+    "mode": "specialist",
+    "owner": "autoforge",
+    "path": "AutoForge/test-driven-development/SKILL.md"
+  },
+  "ui-craft": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/ui-craft/SKILL.md"
+  },
+  "ui-ux-pro-max": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/ui-ux-pro-max/SKILL.md"
+  },
+  "uiforge": {
+    "handoff": ".agent/skills/AutoForge/references/componentforge.md",
+    "mode": "owner",
+    "owner": "uiforge",
+    "path": "UIForge/SKILL.md"
+  },
+  "using-git-worktrees": {
+    "mode": "specialist",
+    "owner": "autoforge",
+    "path": "AutoForge/using-git-worktrees/SKILL.md"
+  },
+  "visual-companion": {
+    "mode": "helper",
+    "owner": "autoforge",
+    "path": "AutoForge/visual-companion/SKILL.md"
+  },
+  "visual-redesign": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/visual-redesign/SKILL.md"
+  },
+  "voiceforge": {
+    "mode": "owner",
+    "owner": "voiceforge",
+    "path": "VoiceForge/SKILL.md"
+  },
+  "web-design-guidelines": {
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/web-design-guidelines/SKILL.md"
+  },
+  "write-swift": {
+    "mode": "owner",
+    "owner": "write-swift",
+    "path": "write-swift/SKILL.md"
+  },
+  "writing-skills": {
+    "mode": "owner",
+    "owner": "writing-skills",
+    "path": "writing-skills/SKILL.md"
+  }
+}

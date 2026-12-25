@@ -1,4 +1,5 @@
 """Build-time validation of canonical skill metadata."""
+
 import re
 from pathlib import Path
 import yaml
@@ -14,7 +15,9 @@ class StrictLoader(yaml.SafeLoader):
         for key, _ in node.value:
             name = self.construct_object(key)
             if not isinstance(name, str) or name in seen:
-                raise yaml.constructor.ConstructorError(None, None, "invalid or duplicate key", key.start_mark)
+                raise yaml.constructor.ConstructorError(
+                    None, None, "invalid or duplicate key", key.start_mark
+                )
             seen.add(name)
         return super().construct_mapping(node, deep)
 
@@ -27,14 +30,27 @@ def read_frontmatter(path):
     try:
         data = yaml.load(match[1], Loader=StrictLoader)
     except yaml.YAMLError as exc:
-        raise ValueError(f"{path}:{getattr(getattr(exc, 'problem_mark', None), 'line', 0) + 2}: {exc}") from exc
+        raise ValueError(
+            f"{path}:{getattr(exc.problem_mark, 'line', 0) + 2}: {exc}"
+        ) from exc
     if not isinstance(data, dict):
         raise ValueError(f"{path}:2: expected mapping")
-    for key, kind in (("name", str), ("description", str), ("disable-model-invocation", bool)):
+    for key, kind in (
+        ("name", str),
+        ("description", str),
+        ("disable-model-invocation", bool),
+    ):
         if key == "disable-model-invocation" and key not in data:
             continue
         if type(data.get(key)) is not kind or (kind is str and not data[key].strip()):
-            line = next((n for n, s in enumerate(text.splitlines(), 1) if s.startswith(key + ":")), 2)
+            line = next(
+                (
+                    n
+                    for n, s in enumerate(text.splitlines(), 1)
+                    if s.startswith(key + ":")
+                ),
+                2,
+            )
             raise ValueError(f"{path}:{line}: invalid {key}")
     if not re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", data["name"]):
         raise ValueError(f"{path}:2: invalid name")
@@ -43,10 +59,10 @@ def read_frontmatter(path):
 
 def inventory():
     result = {}
-    for path in sorted(SKILLS.rglob("SKILL.md")):
+    for path in sorted(SKILLS.rglob("*")):
         if path.is_symlink() or not path.resolve().is_relative_to(SKILLS.resolve()):
             raise ValueError(f"unsafe path {path}")
-        if not path.is_file():
+        if path.name != "SKILL.md" or not path.is_file():
             continue
         data = read_frontmatter(path)
         if data["name"] in result:
