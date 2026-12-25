@@ -50,11 +50,14 @@ def codex(home):
                     break
         return results
     finally:
-        t.cancel()
-        p.stdin.close()
         try:
-            p.wait(2)
-        except subprocess.TimeoutExpired:
-            p.kill()
-            p.wait()
-        p.stdout.close()
+            p.stdin.close()
+        finally:
+            t.cancel()
+            try:
+                p.wait(2)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                p.wait()
+            finally:
+                p.stdout.close()

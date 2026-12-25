@@ -11,12 +11,21 @@ from pathlib import Path
 
 from limits import ROOT
 
+GITHUB_HOST = "github.com"
 REPO = "repos/Affan0786isOP/MemoryForge"
 FILES = ("README.md", "PREFERENCES.md", "ABOUT.md", "GOALS.md", "PROJECTS.md")
 
 
+SECRET = re.compile(
+    r"(?i)github_pat_|gh[pousr]_|sk-[a-z0-9_-]{16,}|(?:AKIA|ASIA)[A-Z0-9]{16}"
+    r"|AIza[\w-]{24,}|xox[baprs]-|glpat-|npm_[\w-]{16,}|hf_[\w-]{16,}"
+    r"|-----BEGIN [^\r\n]*PRIVATE KEY|bearer\s+\S+"
+    r'''|(?:password|passwd|api[_ -]?key|token|secret|access[_-]?key)['"]?\s*[:=]\s*\S+'''
+)
+
+
 def github(path, body=None):
-    cmd = ["gh", "api", REPO + path]
+    cmd = ["gh", "api", "--hostname", GITHUB_HOST, REPO + path]
     if body is not None:
         cmd += ["--method", "PUT", "--input", "-"]
     p = subprocess.run(
@@ -72,16 +81,18 @@ def publish(name, revision, draft):
         raise ValueError("Expected a nonempty Markdown draft")
     if contents == source.read_bytes():
         return
-    if re.search(
-        r"github_pat_|gh[pousr]_|sk-(?:proj-)?[A-Za-z0-9_-]{16,}|-----BEGIN .*PRIVATE KEY|(?i:bearer\s+\S+|(?:password|api[_-]?key|token)\s*[:=]\s*\S+)",
-        contents.decode("utf8"),
-    ):
+    if SECRET.search(contents.decode("utf8")):
         raise ValueError("Possible secret in draft")
     # No force/update retry. A changed target is always re-read and merged by the owner.
     if github("/contents/" + name + "?ref=" + head())["sha"] != expected:
         raise RuntimeError(
             "Concurrent update. Keep draft and reconcile against current file."
         )
+    repo = github("")
+    if (not isinstance(repo, dict) or repo.get("private") is not True
+            or repo.get("visibility") != "private"
+            or repo.get("full_name") != REPO.removeprefix("repos/")):
+        raise RuntimeError("Expected the private MemoryForge repository on github.com")
     result = github(
         "/contents/" + name,
         {

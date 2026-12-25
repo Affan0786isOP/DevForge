@@ -8,7 +8,7 @@ import sqlite3
 import sys
 import time
 
-from limits import IDS, ROOT, bound_claude, claude_status, read_all, summarize
+from limits import FRESH, IDS, ROOT, bound_claude, claude_status, read_all, summarize
 
 LEASE = 900
 
@@ -25,12 +25,34 @@ def connect(root=ROOT):
         CREATE UNIQUE INDEX IF NOT EXISTS one_pool ON jobs(pool) WHERE status='active';
         CREATE TABLE IF NOT EXISTS tickets(task TEXT PRIMARY KEY, provider TEXT, owner TEXT,
             valid_until REAL, consumed INTEGER);
-        CREATE TABLE IF NOT EXISTS admissions(task TEXT PRIMARY KEY, provider TEXT, owner TEXT, nonce TEXT, issued REAL, hooked INTEGER, receipt TEXT);
+        CREATE TABLE IF NOT EXISTS eligibility(provider TEXT PRIMARY KEY, state TEXT,
+            observed REAL, valid_until REAL);
+        CREATE TABLE IF NOT EXISTS pool_holds(pool TEXT, window TEXT, source TEXT,
+            observed REAL, reset REAL, PRIMARY KEY(pool, window));
         CREATE TABLE IF NOT EXISTS launches(task TEXT PRIMARY KEY, nonce TEXT);
         CREATE TABLE IF NOT EXISTS last_reading(provider TEXT PRIMARY KEY, short_end REAL, weekly_end REAL);
         CREATE TABLE IF NOT EXISTS holds(provider TEXT PRIMARY KEY, window TEXT, reset REAL);
         CREATE TABLE IF NOT EXISTS blocked(provider TEXT PRIMARY KEY, observed REAL);
     """)
+
+    def migrate():
+        columns = db.execute("PRAGMA table_info(admissions)").fetchall()
+        legacy = any(c["name"] == "task" and c["pk"] for c in columns)
+        if legacy:
+            db.execute("ALTER TABLE admissions RENAME TO old_admissions")
+        db.execute("""CREATE TABLE IF NOT EXISTS admissions(
+            task TEXT, provider TEXT, owner TEXT, nonce TEXT PRIMARY KEY,
+            issued REAL, hooked INTEGER, receipt TEXT, revoked INTEGER DEFAULT 0)""")
+        if legacy:
+            db.execute("""INSERT INTO admissions(task,provider,owner,nonce,issued,hooked,receipt)
+                SELECT task,provider,owner,nonce,issued,hooked,receipt FROM old_admissions""")
+            db.execute("DROP TABLE old_admissions")
+            # No durable eligibility accompanied legacy permits.
+            db.execute("DELETE FROM tickets")
+            db.execute("UPDATE admissions SET revoked=1 WHERE hooked=0 AND receipt IS NULL")
+        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_receipt ON admissions(receipt)")
+
+    atomic(db, migrate)
     return db
 
 
@@ -45,44 +67,96 @@ def atomic(db, action):
         raise
 
 
-def check(db, rows, now, task=None, candidates=(), pools=None, checkpointable=False):
+def revoke(db, provider):
+    db.execute("DELETE FROM tickets WHERE provider=?", (provider,))
+    db.execute("""UPDATE admissions SET revoked=1 WHERE provider=?
+        AND hooked=0 AND receipt IS NULL AND revoked=0""", (provider,))
+
+
+def members(pools, provider):
+    pool = pools.get(provider, provider)
+    return {k for k in set(IDS) | set(pools) | {provider} if pools.get(k, k) == pool}
+
+
+def hold_pool(db, pools, provider, window, observed, reset):
+    pool = pools.get(provider, provider)
+    db.execute("""INSERT INTO pool_holds VALUES (?,?,?,?,?)
+        ON CONFLICT(pool,window) DO UPDATE SET source=excluded.source,
+        observed=excluded.observed, reset=excluded.reset
+        WHERE excluded.observed >= pool_holds.observed""",
+        (pool, window, provider, observed, reset))
+    for member in members(pools, provider):
+        revoke(db, member)
+
+
+def migrate_holds(db, pools):
+    # Upgrade old window blocks only once the pool mapping is available.
+    for block in db.execute("""SELECT * FROM blocked JOIN holds USING(provider)
+            WHERE window IN ('short','weekly')""").fetchall():
+        k = block["provider"]
+        hold_pool(db, pools, k, block["window"], block["observed"], block["reset"])
+        db.execute("DELETE FROM blocked WHERE provider=?", (k,))
+        db.execute("DELETE FROM holds WHERE provider=?", (k,))
+
+
+def record_eligibility(db, rows, info, pools, current):
+    """Apply observations and holds before occupancy masks a provider's state."""
+    migrate_holds(db, pools)
+    for k, r in rows.items():
+        state = info[k]["state"]
+        observed = r.get("at", current) if state not in ("stale", "unknown") else current
+        previous = db.execute("SELECT observed FROM eligibility WHERE provider=?", (k,)).fetchone()
+        if previous and observed < previous["observed"]:
+            info[k]["state"] = "stale"
+            continue
+        valid = current
+        if state == "ready":
+            valid = min(observed + FRESH, r["short"][1], r["weekly"][1])
+        else:
+            revoke(db, k)
+        db.execute("INSERT OR REPLACE INTO eligibility VALUES (?,?,?,?)",
+                   (k, state, observed, valid))
+        if "short" in r and "weekly" in r and state not in ("stale", "unknown"):
+            db.execute("INSERT OR REPLACE INTO last_reading VALUES (?,?,?)",
+                       (k, r["short"][1], r["weekly"][1]))
+            for window in ("short", "weekly"):
+                pct, reset = r[window]
+                if pct == 0 and reset > current and len(members(pools, k)) > 1:
+                    hold_pool(db, pools, k, window, observed, reset)
+
+    for hold in db.execute("SELECT * FROM pool_holds").fetchall():
+        k, reset, window = hold["source"], hold["reset"], hold["window"]
+        if (reset and current >= reset > hold["observed"] and k in info
+                and pools.get(k, k) == hold["pool"] and info[k]["state"] == "ready"
+                and rows[k]["at"] >= reset and rows[k][window][1] > reset):
+            db.execute("DELETE FROM pool_holds WHERE pool=? AND window=?",
+                       (hold["pool"], window))
+
+    blocked = {row[0] for row in db.execute("SELECT provider FROM blocked")}
+    held = {row[0] for row in db.execute("SELECT pool FROM pool_holds")}
+    for k in info:
+        if k in blocked or pools.get(k, k) in held:
+            revoke(db, k)
+            if info[k]["state"] == "ready":
+                info[k]["state"] = "blocked"
+
+
+def check(db, rows, now=None, task=None, candidates=(), pools=None, checkpointable=False,
+          *, clock=time.time):
     pools = pools or {}
 
     def run():
-        info = summarize(rows, now)
+        current = clock() if now is None else now
+        info = summarize(rows, current)
+        record_eligibility(db, rows, info, pools, current)
+
+        # Occupancy is a scheduling constraint, never a quota observation.
         for row in db.execute("SELECT * FROM jobs WHERE status='active'"):
             for k in info:
                 if k == row["provider"] or pools.get(k, k) == row["pool"]:
                     info[k].update(
-                        state="busy" if row["until"] > now else "expired - reconcile"
+                        state="busy" if row["until"] > current else "expired - reconcile"
                     )
-        for k, r in rows.items():
-            if (
-                "short" in r
-                and "weekly" in r
-                and info[k]["state"] not in ("stale", "unknown")
-            ):
-                db.execute(
-                    "INSERT OR REPLACE INTO last_reading VALUES (?,?,?)",
-                    (k, r["short"][1], r["weekly"][1]),
-                )
-        for block in db.execute("SELECT * FROM blocked"):
-            k = block["provider"]
-            hold = db.execute("SELECT * FROM holds WHERE provider=?", (k,)).fetchone()
-            if k not in info:
-                continue
-            if (
-                hold
-                and hold["reset"]
-                and now >= hold["reset"] > block["observed"]
-                and info[k]["state"] == "ready"
-                and rows[k]["at"] >= hold["reset"]
-                and rows[k][hold["window"]][1] > hold["reset"]
-            ):
-                db.execute("DELETE FROM holds WHERE provider=?", (k,))
-                db.execute("DELETE FROM blocked WHERE provider=?", (k,))
-            else:
-                info[k].update(state="blocked")
         if not checkpointable and task:
             for k in candidates:
                 if k in info and info[k]["state"] == "ready":
@@ -98,7 +172,7 @@ def check(db, rows, now, task=None, candidates=(), pools=None, checkpointable=Fa
             return result
         job = db.execute("SELECT * FROM jobs WHERE task=?", (task,)).fetchone()
         if job and job["status"] != "paused":
-            raise ValueError("Task already active or finished")
+            return ValueError("Task already active or finished")
         k = max(ready, key=lambda a: info[a]["priority"])
         owner = secrets.token_hex(12)
         db.execute(
@@ -108,13 +182,13 @@ def check(db, rows, now, task=None, candidates=(), pools=None, checkpointable=Fa
                 owner,
                 k,
                 pools.get(k, k),
-                now + LEASE,
+                current + LEASE,
                 "active",
                 job["checkpoint"] if job else "",
             ),
         )
         limit = min(
-            now + 90, rows[k]["at"] + 120, rows[k]["short"][1], rows[k]["weekly"][1]
+            current + 90, rows[k]["at"] + FRESH, rows[k]["short"][1], rows[k]["weekly"][1]
         )
         db.execute(
             "INSERT OR REPLACE INTO tickets VALUES (?,?,?,?,0)", (task, k, owner, limit)
@@ -124,28 +198,50 @@ def check(db, rows, now, task=None, candidates=(), pools=None, checkpointable=Fa
         result.update(selected=k, lease=owner, task=task, title=f"[{task}:{nonce}]")
         return result
 
-    return atomic(db, run)
+    result = atomic(db, run)
+    if isinstance(result, ValueError):
+        # A reservation conflict must not roll back the fresh observations.
+        raise result
+    return result
 
 
-def block_provider(db, provider, window, now):
+def block_provider(db, provider, window, now=None, pools=None, *, clock=time.time):
     def run():
-        last = db.execute(
-            "SELECT * FROM last_reading WHERE provider=?", (provider,)
-        ).fetchone()
-        reset = (
-            last[window + "_end"] if last and window in ("short", "weekly") else None
-        )
-        db.execute(
-            "INSERT OR REPLACE INTO holds VALUES (?,?,?)", (provider, window, reset)
-        )
-        db.execute("INSERT OR REPLACE INTO blocked VALUES (?,?)", (provider, now))
-        db.execute("DELETE FROM tickets WHERE provider=?", (provider,))
+        migrate_holds(db, pools or {})
+        observed = clock() if now is None else now
+        if window in ("short", "weekly"):
+            last = db.execute(
+                "SELECT * FROM last_reading WHERE provider=?", (provider,)
+            ).fetchone()
+            hold_pool(db, pools or {}, provider, window, observed,
+                      last[window + "_end"] if last else None)
+        else:
+            db.execute("DELETE FROM holds WHERE provider=?", (provider,))
+            db.execute("INSERT OR REPLACE INTO blocked VALUES (?,?)", (provider, observed))
+            revoke(db, provider)
 
     atomic(db, run)
 
 
-def update(db, action, task, owner, now, checkpoint=None, confirmed=False):
+def clear_confirmed(db, provider, pools=None, *, pool=False):
     def run():
+        migrate_holds(db, pools or {})
+        if pool:
+            name = (pools or {}).get(provider, provider)
+            db.execute("DELETE FROM pool_holds WHERE pool=?", (name,))
+            return {"reconciled_pool": name}
+        db.execute("DELETE FROM blocked WHERE provider=?", (provider,))
+        db.execute("DELETE FROM holds WHERE provider=?", (provider,))
+        if len(members(pools or {}, provider)) == 1:
+            db.execute("DELETE FROM pool_holds WHERE pool=? AND source=?",
+                       ((pools or {}).get(provider, provider), provider))
+        return {"reconciled": provider}
+    return atomic(db, run)
+
+
+def update(db, action, task, owner, now=None, checkpoint=None, confirmed=False, *, clock=time.time):
+    def run():
+        current = clock() if now is None else now
         row = db.execute(
             "SELECT * FROM jobs WHERE task=? AND status='active' AND owner=?",
             (task, owner),
@@ -153,11 +249,11 @@ def update(db, action, task, owner, now, checkpoint=None, confirmed=False):
         if not row:
             raise ValueError("No matching active owner")
         if action == "reconcile":
-            if row["until"] > now or not confirmed:
+            if row["until"] > current or not confirmed:
                 raise ValueError("Reconcile only expired, confirmed stopped work")
             action_status = "paused"
         else:
-            if now >= row["until"]:
+            if current >= row["until"]:
                 raise ValueError(
                     "Expired lease: inspect worker and actual side effects first"
                 )
@@ -170,40 +266,45 @@ def update(db, action, task, owner, now, checkpoint=None, confirmed=False):
         note = checkpoint if checkpoint is not None else row["checkpoint"]
         db.execute(
             "UPDATE jobs SET status=?,until=?,checkpoint=? WHERE task=?",
-            (action_status, now + LEASE, note, task),
+            (action_status, current + LEASE, note, task),
         )
         return dict(task=task, status=action_status)
 
     return atomic(db, run)
 
 
-def dispatch(db, result, now):
+def dispatch(db, result, now=None, *, clock=time.time):
     """Consume the reservation before releasing a host-visible launch title."""
     from guard import accept
     if not result.get("selected"):
         return result
-    selected=result["selected"]
-    args={"title":result["title"],"target":{"providerInstanceId":selected}}
-    if not accept(db,args,now,issue=True):
+    args = {"title": result["title"], "target": {"providerInstanceId": result["selected"]}}
+    if not accept(db, args, now, issue=True, clock=clock):
         raise ValueError("Launch denied. Reconcile reservation before any retry.")
     return result
 
-def receipt(db,task,owner,provider,reference):
-    if not reference or len(reference)>512 or any(c.isspace() for c in reference):
+
+def receipt(db, task, owner, provider, reference):
+    if not reference or len(reference) > 512 or any(c.isspace() for c in reference):
         raise ValueError('Expected a host task ID')
+
     def record():
-        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_receipt ON admissions(receipt)")
         if db.execute("""UPDATE admissions SET receipt=? WHERE task=? AND owner=? AND provider=?
              AND receipt IS NULL AND EXISTS (SELECT 1 FROM jobs WHERE jobs.task=admissions.task
              AND jobs.owner=admissions.owner AND jobs.status='active')""",
-             (reference,task,owner,provider)).rowcount!=1:
+             (reference, task, owner, provider)).rowcount != 1:
             raise ValueError("Mismatched or duplicate launch. Stop and reconcile.")
-        return {"task":task,"confirmed":True}
-    return atomic(db,record)
+        return {"task": task, "confirmed": True}
+
+    return atomic(db, record)
+
 
 def recover(db, task, summary):
     # The durable job always wins over an incomplete or stale summary.
-    row = db.execute("SELECT * FROM jobs WHERE task=?", (task,)).fetchone()
+    row = db.execute("""SELECT j.*, l.nonce, a.receipt, a.hooked, a.revoked FROM jobs j
+        LEFT JOIN launches l ON j.task=l.task
+        LEFT JOIN admissions a ON a.task=j.task AND a.owner=j.owner AND a.nonce=l.nonce
+        WHERE j.task=?""", (task,)).fetchone()
     if not row:
         raise ValueError("Missing job; reconcile scope before resuming")
     return dict(row)
@@ -240,15 +341,19 @@ def main():
         "--window", choices=["short", "weekly", "unknown"], default="unknown"
     )
     parser.add_argument("--confirmed-stopped", action="store_true")
+    parser.add_argument("--pool", action="store_true", help="clear only the shared quota hold")
     a = parser.parse_args()
+    if a.pool and a.action != "clear-confirmed":
+        parser.error("--pool requires clear-confirmed")
     op = a.action
     if op == "statusline":
         statusline()
         return
     db = connect()
-    if op in ("check", "reserve", "watch", "enroll"):
+    if op in ("check", "reserve", "watch", "enroll", "block", "clear-confirmed"):
         pools_file = ROOT / "pools.json"
         pools = json.loads(pools_file.read_text()) if pools_file.exists() else {}
+    if op in ("check", "reserve", "watch", "enroll"):
         if op == "reserve" and (len(a.args) < 2 or not set(a.args[1:]).issubset(IDS)):
             parser.error("reserve TASK ELIGIBLE_PROVIDER [OTHER_EQUAL_CANDIDATES...]")
         import re
@@ -259,18 +364,17 @@ def main():
         previous = None
         while True:
             rows = read_all(enroll=op == "enroll")
-            now = time.time()
             result = check(
                 db,
                 rows,
-                now,
+                None,
                 a.args[0] if op == "reserve" else None,
                 a.args[1:],
                 pools,
                 a.checkpointable,
             )
             if op == "reserve":
-                result=dispatch(db,result,time.time())
+                result = dispatch(db, result)
             if op != "watch":
                 break
             states = {k: v["state"] for k, v in result["accounts"].items()}
@@ -280,6 +384,7 @@ def main():
             remain = end - time.monotonic()
             if remain <= 0:
                 return
+            now = time.time()
             wake = min(
                 [300, remain]
                 + [
@@ -291,7 +396,9 @@ def main():
             )
             time.sleep(max(1, wake))
     elif op == "receipt":
-        result=receipt(db,*a.args)
+        if len(a.args) != 4:
+            parser.error("receipt TASK LEASE PROVIDER HOST_TASK_ID")
+        result = receipt(db, *a.args)
     elif op == "recover":
         result = recover(db, a.args[0], None)
     elif op == "list":
@@ -302,12 +409,11 @@ def main():
         if len(a.args) != 1 or a.args[0] not in IDS:
             parser.error("clear-confirmed PROVIDER")
         # Explicit reconciliation only. Never grants a ticket or skips a preflight.
-        db.execute("DELETE FROM blocked WHERE provider=?", (a.args[0],))
-        result = {"reconciled": a.args[0]}
+        result = clear_confirmed(db, a.args[0], pools, pool=a.pool)
     elif op == "block":
         if len(a.args) != 1 or a.args[0] not in IDS:
             parser.error("block PROVIDER")
-        block_provider(db, a.args[0], a.window, time.time())
+        block_provider(db, a.args[0], a.window, pools=pools)
         result = {"blocked": a.args[0]}
     else:
         task, owner = a.args
@@ -330,7 +436,7 @@ def main():
             ):
                 parser.error("Use checkpoint fields in the runbook")
             note = json.dumps(data)
-        result = update(db, op, task, owner, time.time(), note, a.confirmed_stopped)
+        result = update(db, op, task, owner, checkpoint=note, confirmed=a.confirmed_stopped)
     print(json.dumps(result))
     if op == "reserve" and "selected" not in result:
         raise SystemExit(2)

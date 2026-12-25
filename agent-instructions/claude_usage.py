@@ -17,7 +17,7 @@ def seat(account):
     plan=account.get("subscriptionType")
     if plan=="Claude Pro":
         plan="pro"
-    if not email or provider!="firstParty" or plan!="pro":
+    if not isinstance(email, str) or not email.strip() or provider!="firstParty" or plan!="pro":
         raise ValueError("unexpected Claude account")
     return hashlib.sha256((email.casefold()+"\0"+provider+"\0"+plan).encode()).hexdigest()
 
@@ -32,31 +32,53 @@ def parse(reply, pin):
         if idx in data or result.get('subtype')!='success':
             raise ValueError('Unexpected control response')
         data[idx]=result['response']
+    if set(data) != {"0", "1"}:
+        raise ValueError("Missing or unexpected control response")
     acct=data['0']['account']
     if seat(acct)!=pin:
         raise ValueError("Claude seat changed")
-    if data['1']['rate_limits_available'] is not True:
+    if data['1'].get('rate_limits_available') is not True:
         raise ValueError('Claude usage unavailable')
-    usage=data['1']['rate_limits']
+    usage = data['1'].get('rate_limits')
+
+    def locked(row):
+        if not isinstance(row, dict):
+            raise ValueError("Malformed Claude limit")
+        reason = row.get("locked_reason")
+        if reason is not None and not isinstance(reason, str):
+            raise ValueError("Malformed Claude lock")
+        return bool(reason)
+
     def parse_window(row):
-        reset=dt.datetime.fromisoformat(row['resets_at'])
+        if not isinstance(row.get("resets_at"), str):
+            raise ValueError("Malformed Claude reset")
+        reset = dt.datetime.fromisoformat(row["resets_at"])
         if not reset.tzinfo:
-            raise ValueError('timestamp has no timezone')
-        used=percent(row['utilization'])
-        return window(100-used,reset.timestamp())
-    short,week=usage['five_hour'],usage['seven_day']
-    allowed=not (short.get('locked_reason') or week.get('locked_reason'))
-    for extra in ('spend','spend_limit'):
-        budget=usage.get(extra)
-        if isinstance(budget,dict) and budget.get('utilization') is not None:
-            allowed=allowed and percent(budget['utilization'])<100
-    scoped=usage.get('model_scoped') or []
-    if isinstance(scoped,dict):
-        scoped=list(scoped.values())
-    for entry in scoped:
-        if isinstance(entry,dict) and entry.get('utilization') is not None and percent(entry['utilization'])>=100:
-            allowed=False
-    return dict(short=parse_window(short),weekly=parse_window(week),allowed=allowed,at=time.time())
+            raise ValueError("timestamp has no timezone")
+        return window(100 - percent(row.get("utilization")), reset.timestamp())
+
+    if not isinstance(usage, dict):
+        raise ValueError("Malformed Claude usage")
+    short, week = usage.get("five_hour"), usage.get("seven_day")
+    locks = [locked(short), locked(week)]
+    for extra in ("spend", "spend_limit"):
+        budget = usage.get(extra)
+        if budget is not None:
+            locks.append(locked(budget))
+            locks.append(percent(budget.get("utilization")) >= 100)
+    scoped = usage.get("model_scoped")
+    if scoped is not None:
+        if not isinstance(scoped, (dict, list)):
+            raise ValueError("Malformed model limits")
+        for entry in scoped.values() if isinstance(scoped, dict) else scoped:
+            locks.append(locked(entry))
+            if "utilization" in entry:
+                locks.append(percent(entry["utilization"]) >= 100)
+            elif not entry.get("locked_reason"):
+                raise ValueError("Missing model utilization")
+    return dict(short=parse_window(short), weekly=parse_window(week),
+                allowed=not any(locks), at=time.time())
+
 
 def request(args, stdin=b''):
     env=os.environ.copy()
@@ -82,6 +104,7 @@ def probe(enroll=False):
                           '--no-session-persistence','--strict-mcp-config','--mcp-config','{"mcpServers":{}}',
                           '--tools','','--setting-sources','user'],requests),key)
     if enroll:
+        pinfile.parent.mkdir(parents=True, exist_ok=True)
         with pinfile.open('x') as f:
             f.write(key)
     return result

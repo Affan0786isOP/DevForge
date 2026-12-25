@@ -1,0 +1,174 @@
+"""Offline provider fixtures. Never read a real login or invoke a CLI."""
+
+import hashlib
+import json
+import os
+import subprocess
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import Mock, call, patch
+
+import claude_usage as claude
+import limits
+import provider
+
+
+class ClaudeTests(unittest.TestCase):
+    def setUp(self):
+        self.account = dict(email="Example@test.invalid", apiProvider="firstParty",
+                            subscriptionType="Claude Pro")
+        self.pin = claude.seat(self.account)
+        self.usage = {
+            "five_hour": dict(utilization=15, resets_at="2027-01-01T00:00:00Z"),
+            "seven_day": dict(utilization=25, resets_at="2027-01-04T05:30:00+05:30"),
+        }
+
+    def reply(self, ids="01", available=True):
+        answers = {"0": dict(account=self.account),
+                   "1": dict(rate_limits_available=available, rate_limits=self.usage)}
+        return b"\n".join(json.dumps(dict(
+            type="control_response", response=dict(
+                request_id=i, subtype="success", response=answers[i]
+            ))).encode() for i in ids)
+
+    def test_seat_and_reading(self):
+        normalized = dict(self.account, subscriptionType="pro", email="example@test.invalid")
+        self.assertEqual(claude.seat(normalized), self.pin)
+        for change in (dict(apiProvider="other"), dict(subscriptionType="max"),
+                       dict(email=""), dict(email=None)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                claude.seat(dict(self.account, **change))
+        self.usage.update(spend=None, spend_limit=dict(utilization=20),
+                          model_scoped={"model": dict(utilization=50)})
+        row = claude.parse(self.reply("10"), self.pin)
+        self.assertTrue(row["allowed"])
+        self.assertEqual(row["short"], [85, 1798761600])
+        self.assertEqual(row["weekly"], [75, 1799020800])
+
+    def test_ambiguous_or_unavailable(self):
+        for reply, pin in [(self.reply(), "wrong"), (self.reply(available=False), self.pin),
+                           *((self.reply(ids), self.pin) for ids in ("001", "011", "1", "0"))]:
+            with self.assertRaises(ValueError):
+                claude.parse(reply, pin)
+        self.usage["five_hour"]["resets_at"] = "2027-01-01T00:00:00"
+        with self.assertRaises(ValueError):
+            claude.parse(self.reply(), self.pin)
+
+    def test_malformed_optional_limits_even_when_already_locked(self):
+        self.usage["seven_day"]["locked_reason"] = "blocked"
+        for key in ("spend", "spend_limit", "model_scoped"):
+            cases = [False, "", 1, {"utilization": True}, {"utilization": -1},
+                     {"utilization": "5"}, {"utilization": None}]
+            if key == "model_scoped":
+                cases += [[{}], [None], [{"utilization": False}], {"model": "bad"},
+                          [{"utilization": 101}], [{"locked_reason": [], "utilization": 1}]]
+            else:
+                cases += [{}, []]
+            for value in cases:
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    self.usage[key] = value
+                    claude.parse(self.reply(), self.pin)
+            del self.usage[key]
+
+    def test_locks_and_exhausted_budgets(self):
+        for name in ("five_hour", "seven_day"):
+            row = self.usage[name]
+            row["locked_reason"] = "disabled"
+            self.assertFalse(claude.parse(self.reply(), self.pin)["allowed"])
+            for reason in (0, {}, [], True):
+                row["locked_reason"] = reason
+                with self.assertRaises(ValueError):
+                    claude.parse(self.reply(), self.pin)
+            del row["locked_reason"]
+        for name, value in (("spend", dict(utilization=100)),
+                            ("spend_limit", dict(utilization=100)),
+                            ("model_scoped", [dict(locked_reason="disabled")]),
+                            ("model_scoped", {"m": dict(utilization=100)})):
+            self.usage[name] = value
+            self.assertFalse(claude.parse(self.reply(), self.pin)["allowed"])
+            del self.usage[name]
+
+    def test_request_isolation_and_failure(self):
+        keys = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN",
+                "ANTHROPIC_BASE_URL", "CLAUDECODE", "CLAUDE_CONFIG_DIR", "T3CODE_THREAD_ID")
+        with patch.dict(os.environ, dict.fromkeys(keys, "fixture")), patch.object(
+                claude.subprocess, "run") as run:
+            run.return_value.stdout = b"ok"
+            self.assertEqual(claude.request(["auth"], b"input"), b"ok")
+            options = run.call_args.kwargs
+            self.assertTrue(options["check"])
+            self.assertEqual(options["input"], b"input")
+            self.assertFalse(set(keys) & options["env"].keys())
+            run.side_effect = subprocess.CalledProcessError(1, "fixture")
+            with self.assertRaises(subprocess.CalledProcessError):
+                claude.request(["auth"])
+
+    def test_probe_requires_pin_and_refuses_replacement(self):
+        auth = json.dumps(dict(self.account, loggedIn=True, authMethod="claude.ai"))
+        with TemporaryDirectory() as folder, patch.object(claude, "ROOT", Path(folder)), \
+                patch.object(claude, "request") as request:
+            with self.assertRaises(FileNotFoundError):
+                claude.probe()
+            request.side_effect = [auth, self.reply(), self.reply(), auth, self.reply()]
+            self.assertTrue(claude.probe(enroll=True)["allowed"])
+            self.assertEqual((Path(folder) / "claude-seat").read_text(), self.pin)
+            self.assertTrue(claude.probe()["allowed"])
+            with self.assertRaises(FileExistsError):
+                claude.probe(enroll=True)
+
+
+class ProviderTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(TemporaryDirectory())).resolve()
+        self.enterContext(patch.multiple(limits, ROOT=self.root, T3=self.root))
+        self.profile = (self.root / "providers/antigravity" /
+                        hashlib.sha256(b"antigravity").hexdigest() / "usage-home")
+        (self.profile / ".gemini/antigravity-cli").mkdir(parents=True)
+        self.login = Mock(stdout=b"Signed in as Worker@test.invalid (Test User).\n")
+        self.other = Mock(stdout=b"Signed in as changed@test.invalid")
+        self.report = Mock(stdout=json.dumps(dict(status="SUCCESS", response=(
+            "Gemini Models\tFive Hour Limit Remaining\t10%\t2027-01-01T00:00:00Z\n"
+            "Gemini Models\tWeekly Limit Remaining\t80%\t2027-01-04T00:00:00Z"))))
+
+    def test_agy_enrollment_and_account_switch(self):
+        pin = self.root / "agy-seat"
+        with patch.object(limits.subprocess, "run") as run:
+            run.side_effect = [self.login, self.report, self.login] * 2
+            self.assertTrue(limits.read_agy(enroll=True)["allowed"])
+            expected = hashlib.sha256(b"worker@test.invalid").hexdigest()
+            self.assertEqual(pin.read_text(), expected)
+            self.assertTrue(limits.read_agy()["allowed"])
+            self.assertTrue(all(c.kwargs["cwd"] == self.profile for c in run.call_args_list))
+            self.assertEqual(run.call_args_list[0].args[0][1:], ["login", "--status"])
+            for enroll, replies in [(False, [self.other]), (True, [self.other]),
+                                    (False, [self.login, self.report, self.other])]:
+                run.side_effect = replies
+                with self.assertRaisesRegex(ValueError, "unverified Antigravity"):
+                    limits.read_agy(enroll=enroll)
+                self.assertEqual(pin.read_text(), expected)
+
+    def test_agy_missing_identity_pin_or_unstable_enrollment(self):
+        with patch.object(limits.subprocess, "run") as run:
+            for enroll, replies in [(False, [self.login]), (True, [Mock(stdout=b"Signed in")]),
+                                    (True, [self.login, self.report, self.other])]:
+                run.side_effect = replies
+                with self.assertRaises(ValueError):
+                    limits.read_agy(enroll=enroll)
+                self.assertFalse((self.root / "agy-seat").exists())
+
+    def test_close_failure_still_reaps_codex(self):
+        with patch.dict(os.environ, APPDATA=str(self.root)), \
+                patch.object(Path, "glob", return_value=iter(["fixture"])), \
+                patch.object(provider.subprocess, "Popen") as popen, \
+                patch.object(provider.threading, "Timer") as timer:
+            process = popen.return_value
+            process.stdout.__iter__.return_value = []
+            process.stdin.close.side_effect = BrokenPipeError()
+            process.wait.side_effect = [subprocess.TimeoutExpired("fixture", 2), 0]
+            with self.assertRaises(BrokenPipeError):
+                provider.codex(self.root)
+            timer.return_value.cancel.assert_called_once()
+            process.kill.assert_called_once()
+            self.assertEqual(process.wait.call_args_list, [call(2), call()])
+            process.stdout.close.assert_called_once()

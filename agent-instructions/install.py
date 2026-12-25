@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+from contextlib import contextmanager, nullcontext
+from functools import cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -35,10 +37,6 @@ def write(path, data):
     os.replace(temp.name, path)
 
 
-def text(path):
-    return path.read_text(encoding="utf-8-sig") if path.exists() else ""
-
-
 def managed(source, content):
     if START in source:
         before, rest = source.split(START, 1)
@@ -59,14 +57,21 @@ def managed(source, content):
 
 def changes():
     paths = {}
+    snapshot = cache(read)
+
+    def text(path):
+        return (snapshot(path) or b"").decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
 
     def put(path, data):
+        if data is None:
+            raise ValueError("Missing install source for " + str(path))
         if isinstance(data, str):
             data = data.encode()
         if path.is_symlink() or not path.resolve().is_relative_to(HOME.resolve()):
             raise ValueError("Unsafe target " + str(path))
-        if read(path) != data:
-            paths[path] = (read(path), data)
+        before = snapshot(path)
+        if before != data:
+            paths[path] = (before, data)
 
     for name in [
         "limits.py",
@@ -78,12 +83,12 @@ def changes():
         "benchmark.py",
         "memoryforge.md",
     ]:
-        put(DEST / name, (HERE / name).read_bytes())
-    runbook = (REPO / ".agent/skills/AgentForge/references/t3-team.md").read_bytes()
+        put(DEST / name, snapshot(HERE / name))
+    runbook = snapshot(REPO / ".agent/skills/AgentForge/references/t3-team.md")
     put(DEST / "t3-team.md", runbook)
     for f in (REPO / ".agent/rules").glob("*.md"):
         local = HOME / ".claude/rules" / f.name
-        put(DEST / "rules" / f.name, read(local) or f.read_bytes())
+        put(DEST / "rules" / f.name, snapshot(local) or snapshot(f))
     core = text(HERE / "shared-core.md")
 
     def adapter(name):
@@ -140,7 +145,7 @@ def changes():
         old = body
     old = old.replace("Report only:", "For routine changes report:")
     if (
-        digest(read(gem))
+        digest(snapshot(gem))
         == "d3bcc4d8743adb864177398136befe142d7294195ce70c22157a7a745ce20625"
     ):
         put(DEST / "gemini-engineering.md", old)
@@ -205,10 +210,29 @@ def changes():
     return paths
 
 
+@contextmanager
+def install_lock():
+    BACKUPS.mkdir(parents=True, exist_ok=True)
+    # OS locks are released even if the installer is interrupted.
+    with (BACKUPS / ".install.lock").open("a+b") as lock:
+        lock.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
 def restore(folder):
-    if folder.resolve().parent != BACKUPS.resolve():
-        raise ValueError("Expected a named team backup")
-    rows = json.loads((folder / "manifest.json").read_text())
+    with install_lock():
+        if folder.resolve().parent != BACKUPS.resolve():
+            raise ValueError("Expected a named team backup")
+        rollback(folder, json.loads((folder / "manifest.json").read_text()))
+
+
+def rollback(folder, rows):
     conflicts = []
     for row in reversed(rows):
         try:
@@ -241,6 +265,11 @@ def restore(folder):
 
 
 def apply(paths):
+    with install_lock():
+        return apply_locked(paths)
+
+
+def apply_locked(paths):
     folder = BACKUPS / datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     folder.mkdir(parents=True)
     rows = []
@@ -263,17 +292,21 @@ def apply(paths):
                 )
             write(folder / str(i), old)
         rows.append(row)
-    write(folder / "manifest.json", json.dumps(rows, indent=2).encode())
+    applied = []
+    manifest = folder / "manifest.json"
+    write(manifest, b"[]")
     print("Backup", folder)
     try:
-        for path, (before, after) in paths.items():
+        for row, (path, (before, after)) in zip(rows, paths.items(), strict=True):
             if read(path) != before:
                 raise ValueError("Changed since preview: " + str(path))
             write(path, after)
+            applied.append(row)
+            write(manifest, json.dumps(applied, indent=2).encode())
             if read(path) != after:
                 raise OSError("Write verification failed")
     except BaseException:
-        restore(folder)
+        rollback(folder, applied)
         raise
     return folder
 
@@ -287,9 +320,11 @@ if __name__ == "__main__":
     if a.restore:
         restore(a.restore)
     else:
-        plan = changes()
-        for p, (old, new) in plan.items():
-            print(p.relative_to(HOME), len(old or b""), "->", len(new))
-        if a.apply and plan:
-            apply(plan)
-            assert not changes()
+        with install_lock() if a.apply else nullcontext():
+            plan = changes()
+            for p, (old, new) in plan.items():
+                print(p.relative_to(HOME), len(old or b""), "->", len(new))
+            if a.apply and plan:
+                apply_locked(plan)
+                if changes():
+                    raise RuntimeError("Installation verification failed")

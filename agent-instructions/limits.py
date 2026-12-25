@@ -92,7 +92,21 @@ def parse_agy(response):
     )
 
 
-def read_agy():
+def agy_seat(binary, profile, env):
+    status = subprocess.run(
+        [binary, "login", "--status"], capture_output=True, timeout=15,
+        check=True, env=env, cwd=profile,
+    )
+    match = re.fullmatch(
+        r"Signed in as ([^@\s<>]+@[^@\s<>]+)(?: \([^()\r\n]*\)\.?)?",
+        status.stdout.decode("utf8").strip(),
+    )
+    if not match:
+        raise ValueError("unverified Antigravity account")
+    return hashlib.sha256(match[1].casefold().encode()).hexdigest()
+
+
+def read_agy(enroll=False):
     # Use T3's own isolated quota profile, never the unrelated default CLI login.
     profile = (
         T3
@@ -116,6 +130,12 @@ def read_agy():
     ):
         env.pop(key, None)
     binary = HOME / "AppData/Local/agy/bin/agy.exe"
+    pin = ROOT / "agy-seat"
+    seat = agy_seat(binary, profile, env)
+    enrolling = enroll and not pin.exists()
+    if not enrolling:
+        if not pin.is_file() or pin.read_text().strip() != seat:
+            raise ValueError("unverified Antigravity account")
     out = subprocess.run(
         [binary, "usage", "--json"],
         capture_output=True,
@@ -127,7 +147,14 @@ def read_agy():
     d = json.loads(out.stdout)
     if d["status"] != "SUCCESS":
         raise ValueError("no Gemini usage")
-    return parse_agy(d["response"])
+    result = parse_agy(d["response"])
+    if agy_seat(binary, profile, env) != seat:
+        raise ValueError("unverified Antigravity account")
+    if enrolling:
+        ROOT.mkdir(parents=True, exist_ok=True)
+        with pin.open("x") as f:
+            f.write(seat)
+    return result
 
 
 def bound_claude(thread):
@@ -229,7 +256,7 @@ def read_all(enroll=False):
                 from claude_usage import probe
                 return probe()
             else:
-                result = read_agy()
+                result = read_agy(enroll=enroll)
             return dict(result, at=time.time())
         except (
             OSError,
@@ -250,8 +277,14 @@ def read_all(enroll=False):
         if len(set(keys.values())) != 3:
             raise ValueError("duplicate Codex seats")
         ROOT.mkdir(parents=True, exist_ok=True)
-        with pins.open("x") as f:
-            json.dump(keys, f)
+        if pins.exists():
+            if saved != keys:
+                raise ValueError("Codex seats changed")
+        else:
+            with pins.open("x") as f:
+                json.dump(keys, f)
+        if "reason" in rows[IDS[4]]:
+            raise ValueError("unverified Antigravity account")
     return rows
 
 

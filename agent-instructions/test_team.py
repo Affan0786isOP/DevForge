@@ -2,14 +2,16 @@
 
 import io
 import json
+import sqlite3
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from threading import Barrier
+from threading import Barrier, Event
 from unittest.mock import patch
 
+import guard
 import limits
 import team
 
@@ -192,6 +194,143 @@ class TeamTests(unittest.TestCase):
             self.assertEqual(job["checkpoint"], checkpoint)
             self.assertEqual(job["owner"], reservation["lease"])
             self.assertEqual(job["status"], "active")
+
+
+    def reserve(self, provider=FIRST, pools=None):
+        return team.check(self.db, {provider: quota()}, NOW, "worker", [provider], pools)
+
+    @staticmethod
+    def request(job):
+        return dict(title=job["title"], target={"providerInstanceId": job["selected"]})
+
+    def test_new_observation_revokes_before_and_after_dispatch(self):
+        for issued in (False, True):
+            for failure in (quota(NOW + 1, short=0), quota(NOW + 1, weekly=0),
+                            {"reason": "seat changed or unverified"}, {}):
+                with self.subTest(issued=issued, failure=failure):
+                    job = self.reserve()
+                    if issued:
+                        team.dispatch(self.db, job, NOW)
+                    team.check(self.db, {FIRST: failure}, NOW + 1)
+                    self.assertFalse(guard.accept(self.db, self.request(job), NOW + 1,
+                                                  issue=not issued))
+                    # Recovery cannot resurrect a revoked title.
+                    team.check(self.db, {FIRST: quota(NOW + 2)}, NOW + 2)
+                    self.assertFalse(guard.accept(self.db, self.request(job), NOW + 2,
+                                                  issue=not issued))
+                    if issued:
+                        self.assertEqual(team.recover(self.db, "worker", None)["revoked"], 1)
+                    team.update(self.db, "pause", "worker", job["lease"], NOW + 2)
+                    self.db.execute("DELETE FROM eligibility")
+
+    def test_busy_does_not_mask_eligibility_and_guard_requires_it(self):
+        job = self.reserve()
+        info = team.check(self.db, {FIRST: quota(NOW + 1)}, NOW + 1)
+        self.assertEqual(info["accounts"][FIRST]["state"], "busy")
+        team.dispatch(self.db, job, NOW + 1)
+        self.db.execute("DELETE FROM eligibility")
+        self.assertFalse(guard.accept(self.db, self.request(job), NOW + 2))
+
+    def test_shared_observed_exhaustion_revokes_sibling_until_confirmed_reset(self):
+        pools = {FIRST: "shared", SECOND: "shared"}
+        job = self.reserve(SECOND, pools)
+        team.dispatch(self.db, job, NOW)
+        rows = {FIRST: quota(NOW + 1, short=0, short_reset=50), SECOND: quota(NOW + 1)}
+        team.check(self.db, rows, NOW + 1, pools=pools)
+        self.assertFalse(guard.accept(self.db, self.request(job), NOW + 1))
+        self.assertEqual(team.recover(self.db, "worker", None)["revoked"], 1)
+        team.update(self.db, "pause", "worker", job["lease"], NOW + 1)
+        self.assertNotIn("selected", team.check(
+            self.db, {SECOND: quota(NOW + 60)}, NOW + 60, "worker", [SECOND], pools))
+        rows = {FIRST: quota(NOW + 61), SECOND: quota(NOW + 61)}
+        self.assertEqual(team.check(self.db, rows, NOW + 61, "worker", [SECOND], pools)
+                         ["selected"], SECOND)
+
+    def test_manual_pool_and_independent_blocks_clear_separately(self):
+        pools = {FIRST: "shared", SECOND: "shared"}
+        job = self.reserve(SECOND, pools)
+        team.block_provider(self.db, FIRST, "unknown", NOW, pools)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM tickets").fetchone()[0], 1)
+        team.block_provider(self.db, FIRST, "weekly", NOW, pools)
+        self.assertFalse(guard.accept(self.db, self.request(job), NOW, issue=True))
+        team.update(self.db, "pause", "worker", job["lease"], NOW)
+        self.assertNotIn("selected", self.reserve(SECOND, pools))
+        team.clear_confirmed(self.db, SECOND, pools, pool=True)
+        self.assertNotIn("selected", self.reserve(FIRST, pools))
+        self.assertEqual(self.reserve(SECOND, pools)["selected"], SECOND)
+
+    def test_clock_is_sampled_after_contended_begin(self):
+        def contend(action, expired):
+            waiting = Event()
+            connected = Event()
+            start = Event()
+            now = NOW
+
+            def worker():
+                with closing(team.connect(self.root)) as db:
+                    db.set_trace_callback(lambda sql: waiting.set() if sql == "BEGIN IMMEDIATE" else None)
+                    connected.set()
+                    self.assertTrue(start.wait(5))
+                    return action(db, lambda: now)
+
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                future = pool.submit(worker)
+                # Establish the connection before taking the competing write lock.
+                self.assertTrue(connected.wait(5))
+                self.db.execute("BEGIN IMMEDIATE")
+                try:
+                    start.set()
+                    self.assertTrue(waiting.wait(5))
+                    now = expired
+                finally:
+                    self.db.commit()
+                return future.result(timeout=5)
+
+        result = contend(lambda db, clock: team.check(
+            db, {FIRST: quota()}, task="worker", candidates=[FIRST], clock=clock),
+            NOW + limits.FRESH + 1)
+        self.assertNotIn("selected", result)
+        self.db.execute("DELETE FROM eligibility")
+        job = self.reserve()
+        self.assertFalse(contend(lambda db, clock: guard.accept(
+            db, self.request(job), issue=True, clock=clock), NOW + 90))
+        team.dispatch(self.db, job, NOW)
+        self.assertFalse(contend(lambda db, clock: guard.accept(
+            db, self.request(job), clock=clock), NOW + 90))
+
+    def test_resume_retains_receipts_and_recovers_only_current_launch(self):
+        first = self.reserve()
+        team.dispatch(self.db, first, NOW)
+        team.receipt(self.db, "worker", first["lease"], FIRST, "host-1")
+        team.update(self.db, "pause", "worker", first["lease"], NOW)
+        second = self.reserve(SECOND)
+        team.dispatch(self.db, second, NOW)
+        self.assertIsNone(team.recover(self.db, "worker", None)["receipt"])
+        with self.assertRaises(sqlite3.IntegrityError):
+            team.receipt(self.db, "worker", second["lease"], SECOND, "host-1")
+        team.receipt(self.db, "worker", second["lease"], SECOND, "host-2")
+        latest = team.recover(self.db, "worker", None)
+        self.assertEqual(latest["receipt"], "host-2")
+        self.assertEqual(second["title"], f"[worker:{latest['nonce']}]")
+        self.assertEqual([r[0] for r in self.db.execute(
+            "SELECT receipt FROM admissions ORDER BY receipt")], ["host-1", "host-2"])
+
+    def test_legacy_admissions_migration_preserves_unique_receipts(self):
+        self.db.executescript("""
+            DROP TABLE admissions;
+            CREATE TABLE admissions(task TEXT PRIMARY KEY, provider TEXT, owner TEXT,
+                nonce TEXT, issued REAL, hooked INTEGER, receipt TEXT);
+            CREATE UNIQUE INDEX one_receipt ON admissions(receipt);
+            INSERT INTO admissions VALUES ('worker','codex','old','abc',0,1,'old-host');
+        """)
+        with closing(team.connect(self.root)) as migrated:
+            self.assertEqual(migrated.execute("SELECT receipt FROM admissions").fetchone()[0],
+                             "old-host")
+            migrated.execute("INSERT INTO admissions(task,nonce) VALUES ('worker','next')")
+            with self.assertRaises(sqlite3.IntegrityError):
+                migrated.execute("UPDATE admissions SET receipt='old-host' WHERE nonce='next'")
+        with closing(team.connect(self.root)) as reopened:
+            self.assertEqual(reopened.execute("SELECT count(*) FROM admissions").fetchone()[0], 2)
 
 
 class ParserTests(unittest.TestCase):

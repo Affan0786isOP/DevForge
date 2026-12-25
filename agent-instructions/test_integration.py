@@ -1,4 +1,6 @@
 import base64
+import json
+import os
 import tempfile
 import time
 import unittest
@@ -158,3 +160,148 @@ class Integration(unittest.TestCase):
             outcome = team.check(db, {k: row}, now + 66, "delayed", [k])
             self.assertEqual(outcome["accounts"][k]["state"], "blocked")
             self.assertNotIn("selected", outcome)
+
+
+class InstallerTests(unittest.TestCase):
+    def setUp(self):
+        self.home = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.backups = self.home / "backups"
+        self.enterContext(patch.multiple(
+            install, HOME=self.home, DEST=self.home / "team", BACKUPS=self.backups))
+
+    def prepare_home(self):
+        for home in limits.HOMES:
+            (self.home / home).mkdir()
+        for home in (".codex", ".claude"):
+            for skill in ("AutoForge", "AgentForge"):
+                dest = self.home / home / "skills" / skill / "SKILL.md"
+                dest.parent.mkdir(parents=True)
+                dest.write_bytes((install.REPO / ".agent/skills" / skill / "SKILL.md").read_bytes())
+        (self.home / ".claude/settings.json").write_text("{}")
+
+    def test_applied_plan_is_idempotent(self):
+        self.prepare_home()
+        plan = install.changes()
+        install.apply(plan)
+        self.assertEqual(install.changes(), {})
+
+    def test_plan_and_before_share_one_snapshot(self):
+        self.prepare_home()
+        target = self.home / ".codex/AGENTS.md"
+        target.write_bytes(b"original")
+        read = install.read
+        reads = []
+
+        def racing_read(path):
+            result = read(path)
+            if path == target:
+                reads.append(result)
+                path.write_bytes(b"concurrent")
+            return result
+
+        with patch.object(install, "read", side_effect=racing_read):
+            plan = install.changes()
+        self.assertEqual(reads, [b"original"])
+        before, after = plan[target]
+        self.assertEqual(before, b"original")
+        self.assertTrue(after.startswith(before))
+        with self.assertRaisesRegex(ValueError, "Changed since preview"):
+            install.apply({target: plan[target]})
+        self.assertEqual(target.read_bytes(), b"concurrent")
+
+    def test_partial_rollback_never_touches_unapplied_matching_content(self):
+        first, second, last = (self.home / name for name in ("first", "second", "last"))
+        second.write_bytes(b"other")
+        last.write_bytes(b"same")
+        with self.assertRaisesRegex(ValueError, "Changed since preview"):
+            install.apply({first: (None, b"created"), second: (None, b"planned"),
+                           last: (None, b"same")})
+        self.assertFalse(first.exists())
+        self.assertEqual(second.read_bytes(), b"other")
+        self.assertEqual(last.read_bytes(), b"same")
+        manifest = next(self.backups.glob("*/manifest.json"))
+        self.assertEqual([row["path"] for row in json.loads(manifest.read_text())], ["first"])
+        install.restore(manifest.parent)
+        self.assertTrue(last.exists())
+
+    def test_automatic_rollback_preserves_concurrent_edit(self):
+        target = self.home / "first"
+        write = install.write
+
+        def racing_write(path, data):
+            write(path, data)
+            if path == target:
+                path.write_bytes(b"edited")
+
+        with patch.object(install, "write", side_effect=racing_write):
+            with self.assertRaisesRegex(ValueError, "Concurrent edit preserved"):
+                install.apply({target: (None, b"new")})
+        self.assertEqual(target.read_bytes(), b"edited")
+
+    def test_install_and_restore_share_lock(self):
+        with install.install_lock():
+            with self.assertRaises(OSError):
+                install.apply({self.home / "file": (None, b"created")})
+            with self.assertRaises(OSError):
+                install.restore(self.backups / "missing")
+        self.assertFalse((self.home / "file").exists())
+        install.restore(install.apply({self.home / "file": (None, b"created")}))
+
+
+class MemoryTests(unittest.TestCase):
+    def setUp(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(memory, "ROOT", root))
+        self.revision = "a" * 40
+        source = root / "memory" / self.revision / "ABOUT.md"
+        source.parent.mkdir(parents=True)
+        source.write_text("before")
+        source.with_suffix(".sha").write_text("old")
+        self.draft = root / "draft"
+        self.draft.write_text("reviewed")
+        self.private = dict(private=True, visibility="private",
+                            full_name=memory.REPO.removeprefix("repos/"))
+
+    def publish(self):
+        memory.publish("ABOUT.md", self.revision, self.draft)
+
+    def test_gh_hostname_is_explicit_for_reads_and_writes(self):
+        with patch.dict(os.environ, GH_HOST="elsewhere.invalid"), \
+                patch.object(memory.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = b"{}"
+            memory.github("")
+            memory.github("/contents/ABOUT.md", {})
+            for invocation in run.call_args_list:
+                cmd = invocation.args[0]
+                self.assertEqual(cmd[:4], ["gh", "api", "--hostname", "github.com"])
+                self.assertTrue(cmd[4].startswith(memory.REPO))
+
+    def test_private_repository_required_before_put(self):
+        for metadata in ({}, dict(self.private, private=False),
+                         dict(self.private, visibility="public"),
+                         dict(self.private, full_name="other/repo")):
+            with self.subTest(metadata=metadata), patch.object(memory, "head", return_value=self.revision), \
+                    patch.object(memory, "github", side_effect=[{"sha": "old"}, metadata]) as api:
+                with self.assertRaisesRegex(RuntimeError, "private MemoryForge"):
+                    self.publish()
+                self.assertTrue(all(len(c.args) == 1 for c in api.call_args_list))
+        responses = [{"sha": "old"}, self.private,
+                     {"content": {"sha": "new"}, "commit": {"sha": "commit"}}, {"sha": "new"}]
+        with patch.object(memory, "head", return_value=self.revision), \
+                patch.object(memory, "github", side_effect=responses) as api:
+            self.publish()
+            self.assertEqual(api.call_args_list[1].args, ("",))
+            self.assertEqual(api.call_args_list[2].args[1]["sha"], "old")
+
+    def test_secrets_refused_before_cloud_access(self):
+        for text in ('api_key = "fixture"', "token: 'fixture'", "password=fixture",
+                     '{"access_token": "fixture"}', '"client_secret": "fixture"',
+                     "github_pat_fixture", "ghp_fixture", "sk-proj-" + "x" * 20,
+                     "xoxb-fixture", "glpat-fixture", "AKIA" + "A" * 16,
+                     "AIza" + "X" * 32, "Bearer fixture", "-----BEGIN RSA PRIVATE KEY-----"):
+            with self.subTest(text=text), patch.object(memory, "github") as api:
+                self.draft.write_text(text)
+                with self.assertRaisesRegex(ValueError, "Possible secret"):
+                    self.publish()
+                api.assert_not_called()
