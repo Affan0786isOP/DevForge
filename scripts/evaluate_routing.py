@@ -108,6 +108,10 @@ def public_score(rows):
                 if unit["status"] in ("match", "explicit_only"):
                     offered.update((unit.get("owner"), unit.get("specialist")))
                     offered.update(key.split(":")[0] for key in unit.get("required", []))
+                    offered.update(unit.get("optional", []))
+                    if (unit.get("component") == "reuse"
+                            or d.C["skills"]["uiforge"]["handoff"] in unit.get("handoffs", [])):
+                        offered.add("componentforge")
                 for hit in unit.get("candidates", []):
                     offered.update((hit["id"], d.C["skills"][hit["id"]]["owner"]))
             leaks += bool(denied & offered)

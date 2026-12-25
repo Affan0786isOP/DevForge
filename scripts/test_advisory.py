@@ -6,6 +6,41 @@ class Advisory(unittest.TestCase):
     def setUp(self):
         d.C = d.read(d.INDEX / "catalog.json")
 
+    def test_project_exclusions_apply_in_both_directions(self):
+        button = "Use UIForge to build a button, no ComponentForge for the entire project"
+        chart = "Use UIForge to build a chart"
+        for suggest in (True, False):
+            for query in (button + "; " + chart, chart + "; " + button):
+                units = d.plan(query, suggest=suggest, state={"component": True})["units"]
+                self.assertEqual(len(units), 2)
+                for unit in units:
+                    self.assertEqual(unit["status"], "match")
+                    self.assertNotIn("component", unit)
+                    self.assertNotIn("handoffs", unit)
+                for unit in d.plan(query, suggest=suggest)["units"]:
+                    self.assertNotIn("handoffs", unit)
+        for scope in ("this button", "this project page"):
+            local = button.replace("the entire project", scope)
+            self.assertIn("handoffs", d.plan(local + "; " + chart, suggest=True)["units"][1])
+        for scope in ("project-wide", "throughout this task", "across the whole request"):
+            query = f"Use UIForge to brainstorm a dashboard, no CreativeForge {scope}; " \
+                    "use UIForge to brainstorm a chart"
+            self.assertNotIn("optional", d.plan(query, suggest=True)["units"][1])
+        self.assertNotIn("componentforge", d.excluded("no componentforge tests for the whole project", True))
+
+    def test_component_record_requires_completed_selection(self):
+        query = "Use UIForge to build a button"
+        selected = {"id": "button", "revision": "abc", "completed": True}
+        for record in (False, {}, {"status": "failed"}, {"id": "button"},
+                       {"id": "button", "revision": "abc"}, dict(selected, completed="true"),
+                       dict(selected, revision=" "), dict(selected, status="failed"),
+                       dict(selected, status="pending")):
+            answer = d.route(query, {"component": record})
+            self.assertIn("handoffs", answer, record)
+            self.assertNotIn("component", answer)
+        for record in (True, selected):
+            self.assertEqual(d.route(query, {"component": record})["component"], "reuse")
+
     def test_roblox_needs_platform_evidence(self):
         for query in ("Design a revenue chart for a web app", "Design an inventory UI with rewards"):
             self.assertNotIn("robloxforge", d.matches(d.clean(query)))

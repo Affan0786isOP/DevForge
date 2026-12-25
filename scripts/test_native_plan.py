@@ -289,6 +289,22 @@ class Plan(unittest.TestCase):
             with self.subTest(state=invalid), self.assertRaises(ValueError):
                 d.retrieve("uiforge", None, 32768, dict(invalid, revision=d.C["revision"]))
 
+    def test_reference_artifacts_keep_software_prerequisites(self):
+        for query in ("Use UIForge to build a React navbar matching this mockup",
+                      "Use UIForge to build the dashboard shown in this wireframe",
+                      "Use UIForge to build this mockup in React",
+                      "Use UIForge to make a wireframe and build a React app",
+                      "Use UIForge to create a React button like the wireframe"):
+            route = d.route(query)
+            self.assertEqual(route["lane"], "software", query)
+            self.assertEqual(route["orientation"], "required")
+            self.assertIn(d.LIFECYCLE, route["required"])
+            state = {k: route[k] for k in ("owner", "lane")}
+            self.assertIn(d.LIFECYCLE, d.retrieve("uiforge", None, 32768, state)["required"])
+        for query in ("Use UIForge to build a React navbar mockup",
+                      "Use UIForge to create new mobile wireframes for a React app"):
+            self.assertEqual(d.route(query)["lane"], "domain", query)
+
     def test_implementation_and_inspection_intent(self):
         for query in ("Use UIForge to write a React component",
                       "Use UIForge to write a React dashboard and review it",

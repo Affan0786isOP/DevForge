@@ -1,19 +1,17 @@
 """Build a host-specific copy without changing the Markdown source tree."""
 import argparse
-import posixpath
-import re
 import shutil
 import tempfile
 import time
 from pathlib import Path
-from urllib.parse import unquote
 
+from check_package import (NOTICES_PATH, NOTICES_SOURCE, POLICY_PATH, POLICY_SOURCE,
+                           SKILLS_PREFIX, remap_links, verify_relative_links)
 from skill_metadata import SKILLS, inventory, read_frontmatter
 
 ROOT = SKILLS.parents[1]
 HOSTS = {"claude": ".claude", "codex": ".agents", "gemini": ".agents",
          "antigravity": ".agent"}
-LINK = re.compile(rb"(\]\()((?:\.\./)+)([^/#?)\s]+)(?=[/#?)])")
 
 
 def package(source, dest, rename=True):
@@ -33,39 +31,22 @@ def package(source, dest, rename=True):
         shutil.copytree(source / old, target, ignore=shutil.ignore_patterns(
             "__pycache__", "*.pyc", ".pytest_cache", "node_modules"))
         for page in target.rglob("*.md"):
-            depth = len(page.relative_to(dest).parts) - 1
-
-            def remap(match):
-                key = match[3].decode()
-                levels = match[2].count(b"/")
-                if levels > depth:
-                    prefix = {1: ".agent/", 2: ""}.get(levels - depth)
-                    if prefix is None:
-                        raise ValueError(f"Link outside repository in {page}")
-                    return match[1] + b"https://github.com/Affan0786isOP/DevForge/blob/main/" + prefix.encode() + match[3]
-                if levels == depth and key in packages:
-                    return match[1] + match[2] + packages[key].encode()
-                return match[0]
-
+            origin = f"{SKILLS_PREFIX}{old}/{page.relative_to(target).as_posix()}"
+            installed = page.relative_to(dest).as_posix()
             before = page.read_bytes()
-            after = LINK.sub(remap, before)
+            after = remap_links(before, origin, installed, packages, ROOT)
             if before != after:
                 page.write_bytes(after)
-    shutil.copyfile(ROOT / "docs/third-party-notices.md", dest / "THIRD-PARTY-NOTICES.txt")
+    if "UIForge" in packages:
+        policy = dest / packages["UIForge"] / POLICY_PATH
+        policy.parent.mkdir(exist_ok=True)
+        with policy.open("xb") as output:
+            output.write((ROOT / POLICY_SOURCE).read_bytes())
+    notices = remap_links((ROOT / NOTICES_SOURCE).read_bytes(), NOTICES_SOURCE, NOTICES_PATH, packages, ROOT)
+    (dest / NOTICES_PATH).write_bytes(notices)
     shutil.copyfile(ROOT / "LICENSE", dest / "LICENSE")
-    verify(dest)
+    verify_relative_links(dest)
     return len(packages)
-
-
-def verify(dest):
-    paths = {p.relative_to(dest).as_posix() for p in dest.rglob("*")}
-    for page in dest.rglob("*.md"):
-        rel = page.relative_to(dest).as_posix()
-        for url in re.findall(r"\]\(((?:\.\./)+[^\s)]+)", page.read_text(encoding="utf-8")):
-            path = unquote(re.split("[?#]", url)[0])
-            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), path))
-            if resolved not in paths:
-                raise ValueError(f"Missing relative target in {rel}: {url}")
 
 
 def move_directory(src, dest):

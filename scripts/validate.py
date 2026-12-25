@@ -21,8 +21,9 @@ def main():
         checks.append((ROOT, [py, f"scripts/{script}.py"]))
     checks.append((ROOT, [py, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"]))
     if not args.core:
-        for folder in ("AutoForge", "CreativeForge", "RankForge", "VoiceForge", "UIForge/color-expert"):
-            checks.append((ROOT, [py, "-m", "unittest", "discover", "-s", str(SKILLS / folder / "tests")]))
+        for folder in ("AutoForge/tests", "CreativeForge/tests", "RankForge/tests", "VoiceForge/tests",
+                       "UIForge/color-expert/tests", "RobloxForge/scripts"):
+            checks.append((ROOT, [py, "-m", "unittest", "discover", "-s", str(SKILLS / folder)]))
         for script in ("test_search_performance.py", "validate_data.py"):
             checks.append((SKILLS / "UIForge/ui-ux-pro-max/scripts", [py, script]))
         checks.append((SKILLS / "DemoForge/scripts", [py, "-m", "unittest", "test_validate_run", "test_render_helpers"]))

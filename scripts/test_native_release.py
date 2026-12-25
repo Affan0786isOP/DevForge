@@ -1,4 +1,5 @@
 import json, os, subprocess, sys, unittest
+from unittest.mock import patch
 import devforge as d
 from evaluate_routing import data, score, public_score, benchmark, BASE
 
@@ -22,6 +23,16 @@ class Release(unittest.TestCase):
         self.assertEqual(scores["constraints"], 3)
         self.assertEqual(sum(scores["statuses"].values()), len(cases))
         self.assertEqual(scores["excluded_leaks"], 0)
+
+    def test_public_metrics_detect_optional_and_component_leaks(self):
+        d.C = d.read(d.INDEX / "catalog.json")
+        for name, field in (("CreativeForge", {"optional": ["creativeforge"]}),
+                            ("ComponentForge", {"handoffs": [d.C["skills"]["uiforge"]["handoff"]]}),
+                            ("ComponentForge", {"component": "reuse"})):
+            leaked = {"status": "match", "owner": "uiforge", **field}
+            with patch.object(d, "plan", return_value={"units": [leaked]}):
+                query = f"Use UIForge, do not use {name}"
+                self.assertEqual(public_score([("a", "uiforge", query)])["excluded_leaks"], 1, field)
 
     def test_benchmark_accounts_for_required_and_repeated_get(self):
         d.C = d.read(d.INDEX / "catalog.json")

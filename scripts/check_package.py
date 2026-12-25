@@ -1,12 +1,73 @@
 """Validate the installed package against its canonical source, including link semantics."""
-from pathlib import Path
 import os
 import posixpath
 import re
+from urllib.parse import quote, unquote
+
 from skill_metadata import SKILLS, read_frontmatter
 
-DEST = SKILLS.parents[1] / "claude/skills"
-LINK = re.compile(rb"\]\(((?:\.\./)+[^\s)]+)\)")
+ROOT = SKILLS.parents[1]
+DEST = ROOT / "claude/skills"
+SKILLS_PREFIX = ".agent/skills/"
+NOTICES_SOURCE = "docs/third-party-notices.md"
+NOTICES_PATH = "THIRD-PARTY-NOTICES.txt"
+POLICY_SOURCE = ".agent/rules/frontend-design-defaults.md"
+POLICY_PATH = "references/frontend-design-defaults.md"
+REPOSITORY = "https://github.com/Affan0786isOP/DevForge"
+LINK = re.compile(rb"\]\(([^\s)]+)(?=\s|\))")
+NON_RELATIVE = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/|#|\?)")
+
+
+def remap_links(data, origin, installed, mapping, root):
+    """Resolve links from their canonical origin before moving the document."""
+    notices = origin == NOTICES_SOURCE
+    installed_dir = posixpath.dirname(installed) or "."
+
+    def rewrite(match):
+        url = match[1].decode()
+        if NON_RELATIVE.match(url) or (not notices and not url.startswith("../")):
+            return match[0]
+        path, suffix = re.fullmatch(r"([^?#]*)(.*)", url).groups()
+        canonical = posixpath.normpath(posixpath.join(posixpath.dirname(origin), unquote(path)))
+        folder, _, tail = canonical.removeprefix(SKILLS_PREFIX).partition("/")
+        if canonical.startswith(SKILLS_PREFIX):
+            if folder not in mapping:
+                raise ValueError(f"{origin}: unknown skill in link {url}")
+            target = posixpath.join(mapping[folder], tail) if tail else mapping[folder]
+            if posixpath.normpath(posixpath.join(installed_dir, unquote(path))) == target:
+                return match[0]
+            url = quote(posixpath.relpath(target, installed_dir))
+            if path.endswith("/"):
+                url += "/"
+        else:
+            if canonical == ".." or canonical.startswith("../"):
+                raise ValueError(f"{origin}: link outside repository: {url}")
+            target = root / canonical
+            if not target.exists():
+                raise ValueError(f"{origin}: missing project link {url}")
+            kind = "tree" if target.is_dir() else "blob"
+            url = f"{REPOSITORY}/{kind}/main/{quote(canonical)}"
+        return b"](" + (url + suffix).encode()
+
+    data = LINK.sub(rewrite, data)
+    if origin.startswith(SKILLS_PREFIX + "UIForge/"):
+        policy = posixpath.relpath(f"{mapping['UIForge']}/{POLICY_PATH}", installed_dir)
+        data = data.replace(f"`{POLICY_SOURCE}`".encode(), f"[frontend-design-defaults.md]({policy})".encode())
+    return data
+
+
+def verify_relative_links(dest):
+    paths = {p.relative_to(dest).as_posix() for p in dest.rglob("*")}
+    for page in [*dest.rglob("*.md"), dest / NOTICES_PATH]:
+        rel = page.relative_to(dest).as_posix()
+        for match in LINK.finditer(page.read_bytes()):
+            url = match[1].decode()
+            if NON_RELATIVE.match(url) or (rel != NOTICES_PATH and not url.startswith("../")):
+                continue
+            path = unquote(re.split("[?#]", url, maxsplit=1)[0])
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), path))
+            if resolved not in paths:
+                raise ValueError(f"Missing relative target in {rel}: {url}")
 
 
 def verify_mode(source, installed):
@@ -14,45 +75,37 @@ def verify_mode(source, installed):
         raise ValueError(f"Executable permissions differ: {installed}")
 
 
-def check():
-    mapping = {f.parent.name: read_frontmatter(f)["name"] for f in SKILLS.glob("*/SKILL.md")}
-    targets = {p.relative_to(DEST).as_posix() for p in DEST.rglob("*")}
-    expected = {"THIRD-PARTY-NOTICES.txt", "LICENSE"}
-    if (DEST / "THIRD-PARTY-NOTICES.txt").read_bytes() != (SKILLS.parents[1] / "docs/third-party-notices.md").read_bytes():
-        raise ValueError("Package notices differ from canonical notices")
-    if (DEST / "LICENSE").read_bytes() != (SKILLS.parents[1] / "LICENSE").read_bytes():
-        raise ValueError("Package licence differs from canonical licence")
+def check(source=SKILLS, dest=DEST, rename=True, *, root=ROOT):
+    mapping = {f.parent.name: read_frontmatter(f)["name"] if rename else f.parent.name
+               for f in source.glob("*/SKILL.md")}
+    targets = {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()}
+    expected = set()
+
+    def verify_file(key, data):
+        expected.add(key)
+        if key not in targets or (dest / key).read_bytes() != data:
+            raise ValueError(f"Package mismatch: {key}")
+
+    notices = remap_links((root / NOTICES_SOURCE).read_bytes(), NOTICES_SOURCE, NOTICES_PATH, mapping, root)
+    verify_file(NOTICES_PATH, notices)
+    verify_file("LICENSE", (root / "LICENSE").read_bytes())
+    if "UIForge" in mapping:
+        verify_file(f"{mapping['UIForge']}/{POLICY_PATH}", (root / POLICY_SOURCE).read_bytes())
     for folder, name in mapping.items():
-        for src in (SKILLS / folder).rglob("*"):
+        for src in (source / folder).rglob("*"):
             if not src.is_file() or set(src.parts) & {"__pycache__", ".pytest_cache", "node_modules"} or src.suffix == ".pyc":
                 continue
-            rel = src.relative_to(SKILLS / folder).as_posix()
+            rel = src.relative_to(source / folder).as_posix()
             key = name + "/" + rel
-            expected.add(key)
             data = src.read_bytes()
             if src.suffix == ".md":
-                def rewrite(m):
-                    link = m[1].decode()
-                    canonical = posixpath.normpath(posixpath.join(src.parent.relative_to(SKILLS.parents[1]).as_posix(), link))
-                    if canonical.startswith(".agent/skills/"):
-                        root, _, tail = canonical[len(".agent/skills/"):].partition("/")
-                        if root == folder and not link.startswith("../" * len(Path(key).parent.parts) + folder + "/"):
-                            return m[0]
-                        url = "../" * len(Path(key).parent.parts) + mapping[root] + "/" + tail
-                        if link.endswith("/"):
-                            url += "/"
-                    else:
-                        if not (SKILLS.parents[1] / canonical.split("#")[0]).is_file():
-                            raise ValueError(f"{src}: missing project link {link}")
-                        url = "https://github.com/Affan0786isOP/DevForge/blob/main/" + canonical
-                    return b"](" + url.encode() + b")"
-                data = LINK.sub(rewrite, data)
-            if key not in targets or (DEST / key).read_bytes() != data:
-                raise ValueError(f"Package mismatch: {key}")
-            verify_mode(src, DEST / key)
-    extras = {p for p in targets - expected if (DEST / p).is_file()}
+                data = remap_links(data, f"{SKILLS_PREFIX}{folder}/{rel}", key, mapping, root)
+            verify_file(key, data)
+            verify_mode(src, dest / key)
+    extras = targets - expected
     if extras:
         raise ValueError(f"Extra packaged files: {sorted(extras)}")
+    verify_relative_links(dest)
     print(f"Verified {len(expected)} files across {len(mapping)} packages")
 
 

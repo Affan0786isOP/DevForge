@@ -338,6 +338,14 @@ def task_state(state):
         raise ValueError("invalid state owner")
     if "component" in state and not isinstance(state["component"], (bool, dict)):
         raise ValueError("expected component record or boolean")
+    component = state.get("component")
+    if isinstance(component, dict):
+        # A bridge dry run alone does not confirm that the host checks passed.
+        if (component.get("completed") is not True
+                or component.get("status", "selected") not in ("selected", "success", "completed")
+                or not all(isinstance(component.get(k), str) and component[k].strip()
+                           for k in ("id", "revision"))):
+            state = dict(state, component=False)
     previous = state.get("seen", [])
     if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):
         raise ValueError("state.seen must be a list of strings")
@@ -371,13 +379,15 @@ def software_work(owner, target, query):
         return False
     if requested and requested[1] in ("implement", "integrate", "patch", "refactor", "fix", "code", "edit", "update"):
         return True
-    if re.search(r"\b(?:mockups?|wireframes?)\b", query) and not re.search(
-        r"\b(?:from|using|based on) (?:\w+ ){0,2}(?:mockups?|wireframes?)\b", query
-    ):
-        return False
+    # Ignore only the design deliverable, preserving any separate implementation action.
+    framework = r"(?:react|luau|vue|svelte|next\.js|angular|roblox studio)"
+    query = re.sub(
+        r"\b(?:create|make|build|add|write) (?:(?:a|an|the|this|some) )?"
+        r"(?:(?!(?:from|using|matching|like|per)\b)[\w-]+ ){0,2}(?:mockups?|wireframes?)\b"
+        rf"(?! (?:in|using|with) {framework}\b)", "", query)
     return bool(target == "robloxforge-studio" or re.search(
         r"\b(?:fix|add|build|implement|integrate|patch|refactor)\b"
-        r"|\b(?:create|make|write|set up)\b.{0,80}\b(?:react|luau|vue|svelte|next\.js|angular|roblox studio)\b",
+        rf"|\b(?:create|make|write|set up)\b.{{0,80}}\b{framework}\b",
         query))
 
 
@@ -448,6 +458,8 @@ VERB = r"(?:use|using|invoke|invoking|run|running|call|calling|apply|applying|fo
 ADVERBS = {"ever", "again", "just", "also", "please"}
 JOINERS = {",", "or", "and", "nor"}
 RESOURCES = {"test", "tests", "validation", "suite", "script", "scripts", "docs", "file", "files", "check", "checks"}
+GLOBAL_SCOPE = re.compile(r"(?:(?:for|in|across|throughout) (?:the |this )?(?:entire |whole )?(?:project|task|request)"
+                          r"|(?:project|task|request)[ -]wide)(?=$| ,| (?:and|but|or)\b)")
 
 
 def excluded(text, invoked_only=False):
@@ -474,7 +486,8 @@ def excluded(text, invoked_only=False):
                     names[-1] = ""  # "the X tests" describes files, not an invocation
             elif word not in {"workflow", "skill"}:
                 break
-        if invoked_only and not invoked:
+        # Bare names normally apply only to this unit, unless explicitly scoped globally.
+        if invoked_only and not invoked and not GLOBAL_SCOPE.match(" ".join(words[i:i + 5])):
             continue
         for name in (n.lstrip("$") for n in names):
             if name == "componentforge":
