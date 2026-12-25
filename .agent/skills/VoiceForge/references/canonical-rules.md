@@ -55,4 +55,6 @@ Use Sloptrim's scan mode only. Do not apply `--clean` to the user's source or fi
 
 ## Completion
 
+For a hard length limit, count the exact deliverable after the last edit, including any required formatting. Follow the user’s or destination’s convention for words, visible characters, code points or bytes. Reuse a detector’s count only if its language rules and exclusions match. State material assumptions or an unverified count. If protected text or meaning cannot fit, report the conflict and ask which constraint may change.
+
 For review-only requests, return findings and leave text and files untouched. For rewrites, the default deliverable is the final text only. Provide validation findings, scores, or a change summary only when the user asks or when an unresolved factual or meaning issue must be surfaced. If a critical ambiguity prevents safe preservation, ask one focused question rather than guessing.

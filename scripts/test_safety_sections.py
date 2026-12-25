@@ -2,6 +2,7 @@
 import pathlib
 import re
 import unittest
+import devforge as d
 
 SKILLS = pathlib.Path(__file__).resolve().parents[1] / ".agent" / "skills"
 SECTIONS = {
@@ -24,6 +25,23 @@ class SafetySectionTest(unittest.TestCase):
                 found = re.search(rf"(?ms)^## {re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", text)
                 self.assertIsNotNone(found, heading)
                 self.assertTrue(found[1].strip(), heading)
+
+    def test_policy_sections_are_operative_and_in_source_order(self):
+        d.C = d.read(d.INDEX / "catalog.json")
+        answer = d.retrieve("uiforge", None, 32768, {"lane": "software"})
+        keys = [item["key"] for item in answer["content"]]
+        self.assertIn("uiforge:optional-creative-direction", keys)
+        self.assertNotIn("uiforge:specialist-skill-index", keys)
+        self.assertNotIn("autoforge:universal-routing-matrix", keys)
+        for name in ("prototype", "pixel-perfect", "pick-ui-library"):
+            self.assertTrue(any(warning.startswith(name) for warning in answer["warnings"]))
+        gate = keys.index("autoforge:software-development-lifecycle")
+        self.assertEqual(keys[gate + 1], "autoforge:software-lifecycle-reference")
+        for skill in ("autoforge", "uiforge"):
+            meta, _ = d.source(skill)
+            offsets = [meta["sections"][key][0] for name, key in map(lambda k: k.split(":"), keys)
+                       if name == skill and key in meta["sections"]]
+            self.assertEqual(offsets, sorted(offsets))
 
 
 if __name__ == "__main__":

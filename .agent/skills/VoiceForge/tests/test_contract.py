@@ -107,6 +107,29 @@ class HumanizationContractTests(unittest.TestCase):
                     "rewrite exceeded the 1.25x expansion ceiling",
                 )
 
+    def test_final_limit_cases(self):
+        words = CASES["exact_words"]
+        lint = ROOT / "shir-validation/scripts/ai_pattern_lint.py"
+        for version in ("before", "after"):
+            result = subprocess.run(
+                [sys.executable, str(lint), "--json"], input=words[version],
+                text=True, capture_output=True, timeout=15,
+            )
+            self.assertIn(result.returncode, (0, 1), result.stderr)
+            measured = json.loads(result.stdout)["words"]
+            self.assertEqual(measured == words["exact"], version == "after")
+
+        case = CASES["unicode_limit"]
+        final = case["after"]
+        self.assertEqual(len(final), case["max_codepoints"])
+        self.assertGreater(len(final + "."), case["max_codepoints"])
+        self.assertGreater(len(final.encode("utf-16-le")) // 2, case["max_codepoints"])
+        self.assertGreater(len(final.encode("utf-8")), case["max_codepoints"])
+        # A tighter byte limit cannot fit even the single protected URL.
+        self.assertGreater(len(case["preserve"][0].encode()), case["impossible_bytes"])
+        truncated = final.encode()[:case["impossible_bytes"]].decode("utf-8", "ignore")
+        self.assertEqual(self.run_preservation_check(final, truncated).returncode, 1)
+
     def test_already_natural_case_is_unchanged(self):
         case = CASES["already_natural"]
         self.assertEqual(case["after"], case["before"])

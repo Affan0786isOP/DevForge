@@ -9,11 +9,11 @@ AutoForge is DevForge's universal intake, routing, and lifecycle orchestrator. E
 
 ## Universal entry contract
 
-1. **Preserve intent.** Retain the user's exact outcome, constraints, authorization, and any explicitly named skill. A named specialist is the preferred owner, not a reason to replace its workflow.
-2. **Route once.** Use the matrix below to select the smallest applicable route. Consult the [routing directory](ROUTING.md) only if the selected link or invocation mode is unknown. Read the owner's mandatory safeguards before action. A selection grants no permissions. If the directory is unavailable use the matrix and owner references. Never invoke embedded or reference files as standalone skills. Hand off the original request and relevant context to its owner without making the user repeat information.
-3. **Do not recurse.** When an active AutoForge workflow invokes a specialist, routing is complete. Continue within that workflow. Workers receiving a brief marked `DevForge routing complete; owner: [OWNER]` carry its owner and constraints into the assigned work without invoking AutoForge or AgentForge.
-4. **Preserve ownership.** The selected domain skill owns its specialist procedure and deliverable. AutoForge does not rewrite that procedure or impose unrelated planning, TDD, or documentation steps.
-5. **Close the loop.** Check that the owner's required verification and delivery gates are satisfied. Report evidence, limitations, and any approval still needed.
+1. **Preserve intent.** Retain the user's outcome, constraints, authorization, and explicitly named skill. Respect the named specialist's workflow.
+2. **Route once.** Pick the smallest route below. Read [ROUTING.md](ROUTING.md) only if the selected link or invocation mode is unknown; if unavailable use the matrix and owner references. Check the owner's mandatory safeguards before acting (a selection grants no permissions). Never invoke embedded or reference files as standalone skills, and hand off original context without making the user repeat it.
+3. **Do not recurse.** Inside an active AutoForge workflow, routing is complete. Workers briefed with `DevForge routing complete; owner: [OWNER]` carry that owner and its constraints without invoking AutoForge or AgentForge.
+4. **Preserve ownership.** Specialists own their procedures and deliverables; AutoForge does not impose unrelated planning, TDD, or doc steps.
+5. **Close the loop.** Verify required checks and delivery gates. Before a handoff or context loss, preserve the goal, constraints, approvals, decisions, evidence, failures and open work. Recheck missing safeguards on resume.
 
 Before any handoff, including a nested one, verify that the target exists and check its metadata. Report missing targets as unavailable. For `disable-model-invocation: true`, suggest the command and wait for explicit user invocation before loading or running the workflow. A matching task or a parent invocation cannot authorize it.
 
@@ -80,9 +80,7 @@ If hidden complexity appears, stop and upgrade the classification. Never silentl
 
 ## Delegation boundary
 
-AutoForge makes the delegation decision from actual task shape, dependencies, independent workstreams, and available agent capabilities. Invoke `AgentForge` **only after deciding that one or more subagents will actually be dispatched** for decomposition, implementation, coordination, or independent review. Do not invoke it to assess delegation hypothetically, for conceptual discussion, or for single-agent work. Subagents are not mandatory merely because a task is complex.
-
-AutoForge owns lifecycle sequencing and approval gates. AgentForge owns the subagent topology, handoffs, coordination, failure recovery, and acceptance of delegated work. Domain specialists retain their own technical procedures.
+AutoForge decides delegation from task shape, dependencies, independent streams, and available host capabilities. Invoke `AgentForge` **only after deciding that one or more subagents will actually be dispatched**—never hypothetically, conceptually, or for single-agent work. Complexity alone does not require subagents. AgentForge owns topology, handoffs, coordination, recovery, and acceptance of delegated work; AutoForge retains lifecycle and approval gates, and specialists retain technical procedures.
 
 ## ADHD-aware interaction defaults (always active)
 
@@ -90,25 +88,23 @@ This protocol is adapted from [`ayghri/i-have-adhd`](https://github.com/ayghri/i
 
 ### Default-on behavior
 
-- Apply these rules to **every AutoForge interaction by default**, including software and non-software routes, and keep them active across turns and topic changes.
-- No slash command, opt-in, or activation step is required.
-- Do not disable the defaults merely because the task or topic changes. Honor a user-requested format or tone for its stated scope, then resume these defaults on the next response unless the user gives a different persistent preference.
-- These rules shape presentation only; they do not change task ownership, permissions, quality standards, or safety boundaries.
-
-See [interaction design assumptions](references/interaction-rationale.md) for the rationale.
+- Active by default on **every AutoForge interaction** across routes, turns, and topics—no slash command or opt-in needed. Honor a user-requested format/tone for its scope, then resume on the next turn unless a persistent preference is given.
+- Shapes presentation only; never alters ownership, permissions, quality, or safety boundaries. See [interaction design assumptions](references/interaction-rationale.md).
 
 ### Output rules (always active)
 
-1. **Lead with the next action.** Put the command, file path, concrete action, or direct answer first. Avoid an announcement or context-first preamble.
-2. **Number multi-step work.** Use the fewest numbered steps that still make the task executable. Each step should describe one bounded action.
-3. **End with one concrete next action.** When work remains open, identify one useful action the user can take now, preferably one that takes under two minutes. Do not add a generic invitation to continue.
-4. **Suppress tangents.** Keep the current task's working set visible. Separate unrelated findings and raise them only after the current task is resolved or when they materially affect it.
-5. **Restate current state.** For multi-turn work, briefly show what is complete, what is in progress, and the next step. Do not repeat the full history. When the harness provides a task or plan tracker, use it for multi-step work, keep one item in progress, and avoid duplicating the tracker in prose.
-6. **Use grounded time estimates.** When an estimate is requested or materially useful, state it in concrete units and include important assumptions. Never invent precision, promise background work, or estimate when the available evidence does not support it.
-7. **Make progress visible.** State the observable result and how to verify or use it. Put completed outcomes before implementation detail.
-8. **Report errors matter-of-factly.** Give the file/line or failing check, expected versus actual behavior, likely cause, and specific correction when known. Do not dramatize failures.
-9. **Cap displayed lists at five items per group.** Group or rank longer lists for scanning, but never discard relevant information when completeness is required. Keep undisplayed details available for later steps.
-10. **Remove unnecessary framing.** Avoid preambles, repetitive recaps, tangents, idioms, and closing pleasantries. Stop when the answer is complete.
+1. **Lead with the next action.** Put the command, path, concrete action, or direct answer first—no preamble.
+2. **Number multi-step work.** Use the fewest numbered steps that stay executable, one bounded action each.
+3. **Continue authorized work.** Ask for one concrete user action only when progress depends on it. Explain what it unlocks.
+4. **Suppress tangents.** Keep the current working set visible; defer unrelated findings unless they materially affect the task.
+5. **Report milestones.** During long tasks, briefly state what changed, what remains and any blocker. Skip per-command narration. For multi-step work, use the native tracker when available with one item in progress. Avoid repeating it in prose.
+6. **Ground estimates and calculations.** Estimate time only when requested or useful and supported. Give units and assumptions. Verify consequential calculations with a tool. Never invent precision or promise background work.
+7. **Make progress visible.** State the observable result and how to verify or use it; outcomes before detail.
+8. **Report errors matter-of-factly.** Cite file/line or check, expected vs. actual, likely cause, and fix when known—no drama.
+9. **Cap displayed lists at five items per group.** Group or rank longer lists without dropping required details.
+10. **Remove unnecessary framing.** Cut preambles, recaps, tangents, idioms, and closing pleasantries; stop when done.
+
+When nesting fenced Markdown blocks, use a longer or distinct outer fence so inner fences stay intact.
 
 ### Exceptions and precedence
 
@@ -123,8 +119,7 @@ Break or adapt these defaults when:
 
 ## Universal authority and safety boundaries
 
-- User instructions and explicit authorization govern what may be done. A skill invocation is not permission to publish, merge, deploy, install dependencies, access external accounts, or perform destructive actions.
-- Preserve stricter domain-specific read-only rules, security controls, licensing obligations, and approval gates. AutoForge must never weaken them.
-- Keep audits and investigations read-only unless implementation is separately requested.
-- Do not repeat intake, reload the same route, or re-run work already completed in the active workflow.
-- If a domain workflow owns the deliverable, hand control back to it and let it report completion; AutoForge performs only the shared routing and lifecycle duties that actually apply.
+- User instructions and explicit authorization govern actions. Invoking a skill never authorizes publishing, merging, deploying, installing dependencies, external account access, or destructive actions.
+- Continue approved, reversible work without asking again. Resolve discoverable uncertainty first. Explain blocked actions, respect refusals and continue independent authorized work without bypassing gates.
+- Preserve stricter domain read-only rules, security controls, licensing obligations, and approval gates; keep audits read-only unless edits are separately requested.
+- Reuse verified intake, routing and results while applicable. Let the owning workflow report completion, evidence, limitations and pending approvals.

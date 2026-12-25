@@ -341,6 +341,12 @@ class UniversalRoutingContractTests(unittest.TestCase):
         self.assertIn("(change-review.md)", self.lifecycle)
         self.assertIn("(software-lifecycle.md#operating-contract)", change_review.read_text(encoding="utf-8"))
 
+    def test_command_guidance_is_reached_through_the_software_gate(self):
+        gate = self.autoforge.split("## Software-development lifecycle", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("(references/software-lifecycle.md)", gate)
+        self.assertIn("### Command execution", self.lifecycle)
+        self.assertNotIn("### Command execution", self.autoforge)
+
     def test_retained_lifecycle_policy_mirrors_match(self):
         pairs = (
             ("test-driven-development/SKILL.md", "test-driven-development/SKILL.md"),

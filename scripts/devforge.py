@@ -1,12 +1,29 @@
 """Offline, advisory DevForge lookup. No skill scripts are executed."""
 
 import argparse, json, re, sys, hashlib
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__" and sys.flags.isolated:
     sys.path.insert(0, str(ROOT / "scripts"))
 INDEX = ROOT / "routing/index"
+DEFAULT_BUDGET = 32768
+_sources = ContextVar("request_sources", default=None)
+
+
+@contextmanager
+def request_scope():
+    """Share verified sources within one synchronous lookup request."""
+    if _sources.get() is not None:
+        yield
+        return
+    token = _sources.set({})
+    try:
+        yield
+    finally:
+        _sources.reset(token)
 
 
 def read(path):
@@ -274,82 +291,124 @@ def source(name):
     return index, text.splitlines(keepends=True)
 
 
+def verified_source(name):
+    cache = _sources.get()
+    key = C["revision"], name
+    if cache is None:
+        return source(name)
+    if key not in cache:
+        cache[key] = source(name)
+    return cache[key]
+
+
+LIFECYCLE = "autoforge:software-development-lifecycle"
+LIFECYCLE_REFERENCE = "autoforge:software-lifecycle-reference"
+SOFTWARE_OWNERS = {"autoforge", "rustforge", "write-swift", "3jsforge"}
+
+
 def requirements(owner, target, software):
-    keys = [
-        "universal-entry-contract",
-        "adhd-aware-interaction-defaults-always-active",
-        "universal-authority-and-safety-boundaries",
-        "delegation-boundary",
-        "task-size-policy",
-    ]
-    if software:
-        keys += ["software-development-lifecycle"]
-    required = ["autoforge:" + key for key in keys]
-    for n in dict.fromkeys([owner, target]):
-        if n and n != "autoforge":
+    required = []
+    for n in dict.fromkeys(["autoforge", owner, target]):
+        if not n:
+            continue
+        meta, _ = verified_source(n)
+        keys = C["skills"][n].get("required")
+        if keys is None:
             required.append(n + ":required")
+            continue
+        for key in sorted(keys, key=lambda key: meta["sections"][key][0]):
+            request = n + ":" + key
+            if request != LIFECYCLE or software:
+                required.append(request)
     return required
 
 
-def route(query, state=None):
-    state = {} if state is None else state
-    if state.get("seen") and not state.get("revision"):
+def task_state(state):
+    state = state or {}
+    previous = state.get("seen", [])
+    if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):
+        raise ValueError("state.seen must be a list of strings")
+    if previous and not state.get("revision"):
         raise ValueError("missing state revision")
     if state.get("revision", C["revision"]) != C["revision"]:
         raise ValueError("stale task")
+    if state.get("project_changed") is True:
+        return {}
+    if state.get("scope_changed") is True:
+        return {"oriented": True} if state.get("oriented") is True and state.get("context_lost") is not True else {}
+    if state.get("context_lost") is True:
+        return {key: state[key] for key in ("owner", "lane") if key in state}
+    return state
+
+
+def software_work(owner, target, query):
+    if owner not in ("uiforge", "qualityforge", "animforge", "reaforge", "rankforge", "robloxforge", "ask-sonner", "screenshot-driven-ui"):
+        return False
+    implementation = re.search(r"\b(?:fix|add|implement|build|patch|refactor)\b", query)
+    if not re.search(r"\b(?:implement|integrate|ship|patch|refactor)\b", query) and re.search(
+        r"\b(?:mockups?|wireframes?|design review)\b", query
+    ):
+        return False
+    return bool(implementation or target == "robloxforge-studio" or re.search(
+        r"\b(?:create|make|code|set up|integrate)\b.*\b(?:react|luau|vue|svelte|next\.js|angular|roblox studio)\b",
+        query))
+
+
+@request_scope()
+def route(query, state=None):
+    state = task_state(state)
+    q = clean(query)
+    parts = re.split(rf"\b({NEGATION})\b", q, maxsplit=1)
+    constraint = "".join(parts[1:]).strip()
+    denied = excluded(constraint)
+    if not denied:
+        return select_route(query, state)
+    positive = parts[0].strip(" ,.;")
+    if not positive:
+        return result("constraint", constraint=constraint)
+    answer = select_route(positive, state)
+    answer["constraint"] = constraint
+    return exclude_workflows(answer, denied, constraint)
+
+
+def select_route(query, state, *, lane=None):
     r = select(query, state)
     if r["status"] != "match":
         return r
     q = clean(query)
     owner = r["owner"]
     target = r.get("specialist")
-    software = owner in ("autoforge", "rustforge", "write-swift", "3jsforge") or (
-        owner in ("uiforge", "qualityforge", "animforge", "reaforge", "rankforge")
-        and bool(
-            re.search(
-                r"\b(?:fix|add|implement|build|patch|project|repository|pull request|diff|refactor|codebase)\b",
-                q,
-            )
-        )
-    )
-    if (
-        state.get("owner")
-        and state["owner"] != owner
-        and target is None
-        and owner == "autoforge"
-        and not r["reason"] == "exact"
-    ):
-        owner = r["owner"] = state["owner"]
-        if (
-            owner not in C["skills"]
-            or C["skills"][owner]["mode"] != "owner"
-            or owner == "agentforge"
-        ):
-            raise ValueError("invalid active owner")
-    if state.get("intake"):
+    software = (owner in SOFTWARE_OWNERS or lane == "software"
+                or (lane != "domain" and software_work(owner, target, q)))
+    if state.get("intake") is True:
         r["intake"] = "reuse"
     if software:
-        r["orientation"] = "reuse" if state.get("oriented") else "required"
+        r["orientation"] = "reuse" if state.get("oriented") is True else "required"
     r["lane"] = "software" if software else "domain"
     r["required"] = requirements(owner, target, software)
-    for name in dict.fromkeys(k.split(":")[0] for k in r["required"]):
-        source(name)
-    if owner == "uiforge" and re.search(
-        r"\b(?:components?|charts?|buttons?|navbar|dialog|carousel|icons?|toast|reusable)\b",
+    if owner == "uiforge" and (software or target == "pick-ui-library") and re.search(
+        r"\b(?:components?|charts?|buttons?|navbar|dialog|carousel|icons?|toast|reusable|dashboard)\b",
         q,
     ):
         if state.get("component"):
             r["component"] = "reuse"
         else:
             r["handoffs"] = [C["skills"]["uiforge"]["handoff"]]
-    if owner != "creativeforge" and re.search(
+    if owner != "creativeforge" and target not in ("pixel-perfect", "web-design-guidelines") and re.search(
         r"\b(?:brainstorm|creative freedom|open to ideas|explore directions)\b", q
+    ) and not re.search(
+        r"\b(?:fix|bug|security|accessibility|audit|review|approved|pixel-perfect|exact match|fixed reference|technical writing|rewrite)\b"
+        r"|\b(?:screenshot|reference|mockup)\b.*\bexactly\b", q
     ):
         r["optional"] = ["creativeforge"]
     if owner == "animforge" and "review" in q:
         r["warnings"] = ["review-animations is explicit-only"]
     if owner == "qualityforge" and re.search(r"bug|hunt", q):
         r["warnings"] = ["bug-hunt is explicit-only"]
+    opt_ins = C["skills"][owner].get("specialist_opt_ins", [])
+    if opt_ins and target is None:
+        r["warnings"] = [f"{name} requires an explicit request. {C['skills'][name]['opt_in']}"
+                         for name in opt_ins]
     r["next"] = "Read required sections. Verify before delivery."
     return r
 
@@ -389,7 +448,11 @@ def excluded(text, invoked_only=False):
                 break
         if invoked_only and not invoked:
             continue
-        denied.update(C["aliases"][n] for n in (n.lstrip("$") for n in names) if n in C["aliases"])
+        for name in (n.lstrip("$") for n in names):
+            if name == "componentforge":
+                denied.add(name)
+            elif name in C["aliases"]:
+                denied.add(C["aliases"][name])
     return denied
 
 
@@ -402,6 +465,13 @@ def exclude_workflows(response, denied, constraint):
         if denied & (required | {response.get("owner"), response.get("specialist")}):
             return result("blocked", reason="Requested workflow conflicts with an exclusion.",
                           constraint=constraint, next="Clarify the conflicting instructions.")
+        if "componentforge" in denied:
+            response.pop("handoffs", None)
+            response.pop("component", None)
+        if "optional" in response:
+            response["optional"] = [name for name in response["optional"] if name not in denied]
+            if not response["optional"]:
+                del response["optional"]
     if response["status"] == "candidates":
         allowed = [hit for hit in response.get("candidates", [])
                    if hit["id"] not in denied and C["skills"][hit["id"]]["owner"] not in denied]
@@ -411,9 +481,10 @@ def exclude_workflows(response, denied, constraint):
     return response
 
 
+@request_scope()
 def advisory(query, state=None, limit=3):
     """Only exact requests can select a workflow. Preserve exclusions for review."""
-    state = state or {}
+    state = task_state(state)
     q = re.sub(POLITE, "", clean(query))
     leading = re.match(
         rf"^({NEGATION}\b[^,]+),\s*(?:but\s+)?"
@@ -439,8 +510,9 @@ def advisory(query, state=None, limit=3):
     return r
 
 
+@request_scope()
 def plan(query, state=None, *, suggest=False):
-    shared = dict(state or {})
+    shared = dict(task_state(state))
     units = []
     constraints = []
     # A coordinated verb can still be governed by a preceding prohibition.
@@ -466,7 +538,7 @@ def plan(query, state=None, *, suggest=False):
         unit = re.sub(POLITE, "", unit)
         if not unit:
             continue
-        if suggest and re.match(rf"^{NEGATION}\b", unit):
+        if (suggest or excluded(unit)) and re.match(rf"^{NEGATION}\b", unit):
             clause = advisory(unit, shared)
             if clause["status"] == "constraint":
                 constraints.append(clause["constraint"])
@@ -474,7 +546,10 @@ def plan(query, state=None, *, suggest=False):
         requests.append(unit)
     # Collected up front: a later unit's exclusion also governs the earlier ones.
     denied = set().union(*(excluded(c) for c in constraints), *(excluded(u, True) for u in requests))
-    for unit in requests:
+    for i, unit in enumerate(requests):
+        if i:
+            shared.pop("dispatch_selected", None)
+            shared.pop("dispatch_authorized", None)
         selected = advisory(unit, shared) if suggest else route(unit, shared)
         if denied:
             selected = exclude_workflows(selected, denied, "; ".join(
@@ -496,65 +571,70 @@ def plan(query, state=None, *, suggest=False):
     )
 
 
+@request_scope()
 def retrieve(name, section, budget, state):
+    state = task_state(state)
     target = C["aliases"].get(name.casefold())
     if not target:
         return result("unavailable")
-    r = route("$" + target, state)
+    # A lane hint describes the selected owner for this get, never a new query.
+    owner = C["skills"][target]["owner"]
+    lane = state.get("lane") if state.get("owner", owner) == owner else None
+    r = select_route("$" + target, state, lane=lane)
     if r["status"] != "match":
         return r
-    if state.get("lane") == "software" and r["lane"] != "software":
-        r["lane"] = "software"
-        r["required"] = requirements(r["owner"], target, True)
-    index, _ = source(target)
+    index, _ = verified_source(target)
     if section and section not in index["sections"]:
         return result("unavailable", available=list(index["sections"]))
-    if target == "reverse-engineer-anything" and section:
-        # Keep only parent safety sections and the specialist's safety context for focused reads.
-        required = [key for key in r["required"] if key not in (target + ":required", "reaforge:required")]
-        r["required"] = required + ["reaforge:" + name for name in
-                                     ("entry", "scope", "native-capability-and-installation-boundary")] \
-            + [target + ":" + name for name in
-               ("entry", "authorized-defensive-use", "connect-only-when-needed")]
-    cache = {}
-    previous = state.get("seen", [])
-    if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):
-        raise ValueError("state.seen must be a list of strings")
-    seen = set(previous)
-    content = []
-    cost = 0
+    if section:
+        r["required"] = [
+            selected
+            for request in r["required"]
+            for selected in focused_requirement(request, target)
+        ]
+    requested = {}
     for request in r["required"] + ([target + ":" + section] if section else []):
         skill, key = request.split(":", 1)
-        if skill not in cache:
-            cache[skill] = source(skill)
-        meta, lines = cache[skill]
-        keys = meta["sections"] if key == "required" else [key]
-        for k in keys:
-            if key == "required" and re.search(
-                r"^(?:examples?|routing-smoke-tests|specialist-skill-index|optional-creative-direction|further-reading)(?:-|$)",
-                k,
-            ):
-                continue
+        requested.setdefault(skill, []).append(key)
+    seen = set(state.get("seen", []))
+    content = []
+    for skill, keys in requested.items():
+        meta, lines = verified_source(skill)
+        offsets = sorted({entry[0] for entry in meta["sections"].values()})
+        bits = {lo: 1 << i for i, lo in enumerate(offsets)}
+        mask = 0
+        for token in sorted(seen):
+            if token.startswith(skill + "="):
+                value = token.split("=", 1)[1]
+                if not re.fullmatch(r"[0-9a-f]+", value) or len(value) > (len(offsets) + 3) // 4:
+                    raise ValueError("invalid section reuse for " + skill)
+                mask |= int(value, 16)
+                seen.remove(token)
+        if mask >= 1 << len(offsets):
+            raise ValueError("invalid section reuse for " + skill)
+        if "required" in keys:
+            keys = [k for k in keys if k != "required"] + [
+                k for k in meta["sections"]
+                if k not in C["skills"][skill].get("sections", {}) and not re.search(
+                    r"^(?:examples?|routing-smoke-tests|further-reading)(?:-|$)", k
+                )
+            ]
+        for k in sorted(dict.fromkeys(keys), key=lambda key: meta["sections"][key][0]):
             lo, hi, checksum = meta["sections"][k]
             text = "".join(lines[lo:hi])
             if sha(text) != checksum:
                 raise ValueError("invalid section " + k)
             identity = meta["sha"] + ":" + str(lo) + ":" + checksum
-            if identity in seen:
-                continue
-            seen.add(identity)
-            content.append({"key": skill + ":" + k, "text": text})
-            cost += len(text.encode())
-    if "autoforge:software-development-lifecycle" in r["required"]:
-        guide = ROOT / ".agent/skills/AutoForge/references/software-lifecycle.md"
-        text = guide.read_text(encoding="utf-8")
-        if sha(text) != C["lifecycle"]:
-            raise ValueError("stale software lifecycle reference")
-        identity = "lifecycle:" + C["lifecycle"]
-        if identity not in seen:
-            content.append({"key": "autoforge:software-lifecycle-reference", "text": text})
-            cost += len(text.encode())
-            seen.add(identity)
+            key = skill + ":" + k
+            if not (mask & bits[lo] or identity in seen):
+                content.append({"key": key, "text": text})
+            seen.discard(identity)
+            mask |= bits[lo]
+            if key == LIFECYCLE:
+                append_lifecycle(seen, content)
+        if mask:
+            seen.add(f"{skill}={mask:x}")
+    cost = sum(len(item["text"].encode()) for item in content)
     r.update(
         content=content,
         bytes=cost,
@@ -564,11 +644,33 @@ def retrieve(name, section, budget, state):
             "seen": sorted(seen),
             "owner": r["owner"],
             "intake": True,
-            "lane": state.get("lane", r["lane"]),
+            "lane": r["lane"],
             **{k: v for k, v in state.items() if k in ("oriented", "component")},
         },
     )
     return r
+
+
+def focused_requirement(request, target):
+    skill, key = request.split(":", 1)
+    group = C["skills"][target].get("focused", {}).get(skill)
+    return [skill + ":" + key for key in group] if key == "required" and group else [request]
+
+
+def append_lifecycle(seen, content):
+    guide = ROOT / ".agent/skills/AutoForge/references/software-lifecycle.md"
+    cache = _sources.get()
+    key = C["revision"], guide
+    if key not in cache:
+        text = guide.read_text(encoding="utf-8")
+        if sha(text) != C["lifecycle"]:
+            raise ValueError("stale software lifecycle reference")
+        cache[key] = text
+    legacy = "lifecycle:" + C["lifecycle"]
+    if "lifecycle=1" not in seen and legacy not in seen:
+        content.append({"key": LIFECYCLE_REFERENCE, "text": cache[key]})
+    seen.discard(legacy)
+    seen.add("lifecycle=1")
 
 
 def main():
@@ -581,7 +683,7 @@ def main():
     parser.add_argument("--catalog", action="store_true")
     parser.add_argument("--section")
     parser.add_argument("--state", type=json.loads, default={})
-    parser.add_argument("--budget", type=int, default=32768, help="Advisory UTF-8 byte budget, never truncates safeguards")
+    parser.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="Advisory UTF-8 byte budget, never truncates safeguards")
     args = parser.parse_args()
     if not isinstance(args.state, dict):
         raise ValueError("expected object")

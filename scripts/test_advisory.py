@@ -30,6 +30,31 @@ class Advisory(unittest.TestCase):
         self.assertEqual(d.advisory("$review-animations")["status"], "explicit_only")
         self.assertEqual(d.advisory("never use $agentforge")["status"], "constraint")
 
+    def test_exclusions_cover_optional_work_and_handoffs(self):
+        fixed = d.advisory("Use UIForge to implement this screenshot exactly, open to ideas")
+        self.assertNotIn("optional", fixed)
+        self.assertIn("creativeforge", d.advisory("Use UIForge to brainstorm a dashboard")["optional"])
+        answer = d.advisory("Use UIForge to build a reusable button, but do not use ComponentForge")
+        self.assertEqual(answer["status"], "match")
+        self.assertNotIn("handoffs", answer)
+        answer = d.plan("Use UIForge to build a reusable button; never use ComponentForge", suggest=True)
+        self.assertNotIn("handoffs", answer["units"][0])
+        answer = d.advisory("Use UIForge to brainstorm a dashboard, without using CreativeForge")
+        self.assertNotIn("optional", answer)
+        answer = d.advisory("Use UIForge to fix a bug in an approved design, open to ideas")
+        self.assertNotIn("optional", answer)
+
+    def test_inspection_does_not_imply_development(self):
+        for query in ("Use QualityForge to review the diff",
+                      "Use UIForge to review a repository without editing"):
+            with self.subTest(query=query):
+                result = d.advisory(query, {"lane": "software"})
+                self.assertEqual(result["lane"], "domain")
+                self.assertNotIn("orientation", result)
+                self.assertNotIn("autoforge:software-development-lifecycle", result["required"])
+        self.assertIn("without editing", result["constraint"])
+        self.assertEqual(d.advisory("Use QualityForge to review and fix the diff")["lane"], "software")
+
     def test_review_only_and_exclusion_scope(self):
         for query in ("Only validate this rewrite against the original, do not change anything",
                       "Review my prose for AI tells without rewriting"):

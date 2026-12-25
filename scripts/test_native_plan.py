@@ -1,5 +1,7 @@
 import time
 import unittest
+from collections import Counter
+from pathlib import Path
 import devforge as d
 from unittest.mock import patch
 
@@ -217,6 +219,83 @@ class Plan(unittest.TestCase):
             ],
             ["uiforge", "voiceforge"],
         )
+
+    def test_lane_agrees_with_retrieval_and_scope(self):
+        for query, target in (("Use UIForge to create a React dashboard", "uiforge"),
+                              ("Implement a Luau inventory in Roblox Studio", "robloxforge")):
+            with self.subTest(query=query):
+                route = d.route(query)
+                self.assertEqual((route["lane"], route["orientation"]), ("software", "required"))
+                get = d.retrieve(route.get("specialist", target), None, 32768, {"lane": route["lane"]})
+                self.assertEqual(get["lane"], get["state"]["lane"])
+                self.assertEqual(get["orientation"], route["orientation"])
+                self.assertEqual(get["required"], route["required"])
+        state = {"lane": "software", "owner": "uiforge", "oriented": True}
+        self.assertEqual(d.route("Review the dashboard design in this project", state)["lane"], "domain")
+        self.assertEqual(d.route("Create wireframes for a React dashboard", state)["lane"], "domain")
+        units = d.plan("Use UIForge to create a React dashboard; use UIForge to review mockups; use 3JSForge", state)["units"]
+        self.assertEqual([u["lane"] for u in units], ["software", "domain", "software"])
+        self.assertEqual(units[-1]["orientation"], "reuse")
+
+    def test_context_loss_resets_reuse_and_preserves_revision_checks(self):
+        first = d.retrieve("uiforge", None, 32768, {"lane": "software", "oriented": True})
+        stale_context = dict(first["state"], context_lost=True, component=True)
+        fresh = d.retrieve("uiforge", None, 32768, stale_context)
+        self.assertTrue(fresh["content"])
+        self.assertEqual(fresh["lane"], "software")
+        self.assertEqual(fresh["orientation"], "required")
+        self.assertEqual(fresh["required"], first["required"])
+        self.assertNotIn("intake", fresh)
+        self.assertNotIn("oriented", fresh["state"])
+        with self.assertRaises(ValueError):
+            d.route("Use UIForge", dict(stale_context, revision="stale"))
+
+    def test_scope_change_preserves_project_orientation_only(self):
+        state = {"scope_changed": True, "oriented": True, "intake": True,
+                 "owner": "uiforge", "lane": "software", "component": True,
+                 "dispatch_selected": True, "dispatch_authorized": True}
+        self.assertEqual(d.route("$agentforge", state)["status"], "blocked")
+        answer = d.route("Use UIForge to create a React dashboard", state)
+        self.assertEqual(answer["orientation"], "reuse")
+        self.assertNotIn("intake", answer)
+        self.assertTrue(answer["handoffs"])
+        units = d.plan("Use UIForge; use AgentForge", dict(state, scope_changed=False), suggest=True)["units"]
+        self.assertEqual(units[1]["status"], "blocked")
+
+    def test_request_scope_verifies_each_source_once_and_expires(self):
+        with patch.object(d, "source", wraps=d.source) as source:
+            with d.request_scope():
+                route = d.route("Fix mobile overscroll in TALLY")
+                first = d.retrieve("mobile-web", None, d.DEFAULT_BUDGET, {"lane": route["lane"]})
+                repeat = d.retrieve("mobile-native", None, d.DEFAULT_BUDGET, first["state"])
+                self.assertEqual(Counter(call.args[0] for call in source.call_args_list),
+                                 {"autoforge": 1, "uiforge": 1, "mobile-native": 1})
+            self.assertFalse(repeat["content"])
+            original = Path.read_text
+
+            def tampered(path, *args, **kwargs):
+                text = original(path, *args, **kwargs)
+                return text + "changed" if path.name == "software-lifecycle.md" else text
+
+            with patch.object(Path, "read_text", tampered), self.assertRaisesRegex(ValueError, "stale software lifecycle"):
+                d.retrieve("mobile-native", None, d.DEFAULT_BUDGET, repeat["state"])
+
+    def test_legacy_reuse_migrates_and_aliases_share_identity(self):
+        first = d.retrieve("color-expert", "contrast", d.DEFAULT_BUDGET, {"lane": "software"})
+        legacy = []
+        for item in first["content"]:
+            skill, section = item["key"].split(":")
+            if section == "software-lifecycle-reference":
+                legacy.append("lifecycle:" + d.C["lifecycle"])
+                continue
+            meta, _ = d.source(skill)
+            lo, _, checksum = meta["sections"][section]
+            legacy.append(f"{meta['sha']}:{lo}:{checksum}")
+        answer = d.retrieve("color-expert", "choose-a-path", d.DEFAULT_BUDGET, dict(first["state"], seen=legacy))
+        self.assertEqual(answer["content"], [])
+        self.assertEqual(answer["state"], first["state"])
+        with self.assertRaisesRegex(ValueError, "invalid section reuse"):
+            d.retrieve("color-expert", None, d.DEFAULT_BUDGET, dict(first["state"], seen=["color-expert=ffffffffff"]))
 
     def test_get(self):
         r = d.retrieve("color-expert", "contrast", 1, {})

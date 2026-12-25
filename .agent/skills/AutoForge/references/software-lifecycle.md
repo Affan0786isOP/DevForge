@@ -20,11 +20,9 @@ media, video, SEO, or skill-authoring tasks in their non-development workflows.
    multi-hop relationships as needed. Verify relevant coverage with
    `check_index_coverage`. If unavailable, stale or incomplete, use focused
    repository reads and search instead and disclose the limitation.
-3. Read the affected domain contracts, for example package manifests and setup,
-   schemas and data/security policies, specifications and validators, or design
-   tokens, navigation and shared layouts. Reuse verified findings. Keep only
-   task-relevant context while retaining exact requirements, constraints,
-   interfaces, checks and evidence.
+3. Read affected contracts (manifests, schemas, security policies, specs,
+   validators or shared UI tokens). Start with the smallest relevant result.
+   Expand when evidence is missing, conflicting or incomplete.
 
 ## Pre-modification checklist
 
@@ -57,3 +55,9 @@ The [visual companion](../visual-companion/SKILL.md) remains available for genui
 5. **Implement with appropriate tests.** Production behavior changes and bug fixes follow the DevForge test-first policy. Use native test runners and tooling. Load [test-driven-development](../test-driven-development/SKILL.md) for the detailed policy when needed; don't duplicate generic testing tutorials in AutoForge.
 6. **Verify with evidence.** Run fresh, relevant checks after the final material change. Scale checks to risk and impact. Inspect the diff and acceptance criteria; read the [change-review checklist](change-review.md) for substantial, security-sensitive, cross-cutting, or pre-merge changes.
 7. **Finish safely.** Use [finishing-a-development-branch](../finishing-a-development-branch/SKILL.md) when branch integration is actually in scope. Confirm the target and authorization before merging, pushing, deleting, or cleaning up.
+
+### Command execution
+
+Use bounded native parallelism for independent checks within available capacity. Prefer the existing runner. Serialize dependencies and commands that compete for writable files, locks, caches, ports or services. Running commands concurrently grants no delegation authority.
+
+For long jobs use completion notifications or bounded waits. Check existing work before retrying. Verify each exit status and investigate warnings. Summarize relevant output and retain failure evidence.

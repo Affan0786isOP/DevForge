@@ -63,6 +63,33 @@
         "type": "string"
       }
     },
+    "orientation": {"enum": ["required", "reuse"]},
+    "intake": {"const": "reuse"},
+    "component": {"const": "reuse"},
+    "bytes": {"type": "integer", "minimum": 0},
+    "overrun": {"type": "integer", "minimum": 0},
+    "content": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "text"],
+        "properties": {
+          "key": {"type": "string"},
+          "text": {"type": "string"}
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": ["revision", "seen", "owner", "intake", "lane"],
+      "properties": {
+        "revision": {"type": "string"},
+        "seen": {"type": "array", "items": {"type": "string"}},
+        "owner": {"type": "string"},
+        "intake": {"const": true},
+        "lane": {"enum": ["domain", "software"]}
+      }
+    },
     "next": {
       "type": "string"
     },

@@ -1,9 +1,39 @@
 import json, os, subprocess, sys, unittest
 import devforge as d
-from evaluate_routing import data, score, BASE
+from evaluate_routing import data, score, public_score, benchmark, BASE
 
 
 class Release(unittest.TestCase):
+    def test_public_metrics_keep_abstentions_and_exclusions(self):
+        d.C = d.read(d.INDEX / "catalog.json")
+        cases = [
+            ("a", "rankforge", "Audit technical SEO"),
+            ("b", "rankforge", "Audit technical SEO, do not use RankForge"),
+            ("c", "rankforge", "$seo-technical"),
+            ("d", "rankforge", "zxqv"),
+            ("e", "rankforge+rustforge", "$seo-technical; then $rustforge"),
+            ("f", "ambiguous", "$rustforge; do not use RustForge"),
+            ("g", "ambiguous", "Do not use RustForge"),
+        ]
+        scores = public_score(cases)
+        self.assertEqual(scores["candidate_owner_at_3"], {"hits": 1, "n": 4, "percent": 25.0})
+        self.assertEqual(scores["exact_owner"]["hits"], 1)
+        self.assertEqual(scores["exact_plan"]["hits"], 1)
+        self.assertEqual(scores["constraints"], 3)
+        self.assertEqual(sum(scores["statuses"].values()), len(cases))
+        self.assertEqual(scores["excluded_leaks"], 0)
+
+    def test_benchmark_accounts_for_required_and_repeated_get(self):
+        d.C = d.read(d.INDEX / "catalog.json")
+        stats = benchmark([("fixture", "rustforge", "$rustforge")], count=len, cold_runs=0)
+        self.assertEqual(stats["correct_handoffs"], 1)
+        self.assertEqual(stats["budget_bytes"], 32768)
+        self.assertEqual(stats["historical_overruns"], 1)
+        self.assertGreater(stats["p95"]["handoff_tokens"], stats["p95"]["mandatory_tokens"])
+        self.assertGreater(stats["median"]["repeat_tokens"], stats["median"]["state_tokens"])
+        self.assertLess(stats["duplicate_reads"], stats["total_reads"])
+        self.assertNotIn("cold_ms", stats["p95"])
+
     def test_offline(self):
         # Deny all network access in a process without third-party packages, PATH or Node.
         snippet = """import sys, runpy

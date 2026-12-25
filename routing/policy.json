@@ -108,11 +108,11 @@
     "path": "AutoForge/SKILL.md",
     "required": [
       "universal-entry-contract",
-      "adhd-aware-interaction-defaults-always-active",
-      "universal-authority-and-safety-boundaries",
+      "software-development-lifecycle",
       "task-size-policy",
       "delegation-boundary",
-      "software-development-lifecycle"
+      "adhd-aware-interaction-defaults-always-active",
+      "universal-authority-and-safety-boundaries"
     ]
   },
   "awwwards-motion": {
@@ -294,11 +294,13 @@
   },
   "pick-ui-library": {
     "mode": "specialist",
+    "opt_in": "Ask for or authorize a frontend library choice.",
     "owner": "uiforge",
     "path": "UIForge/pick-ui-library/SKILL.md"
   },
   "pixel-perfect": {
     "mode": "specialist",
+    "opt_in": "Ask for pixel-perfect replication or exact reference matching.",
     "owner": "uiforge",
     "path": "UIForge/pixel-perfect/SKILL.md"
   },
@@ -309,6 +311,7 @@
   },
   "prototype": {
     "mode": "specialist",
+    "opt_in": "Ask to compare functional UI variants or preview existing component states.",
     "owner": "uiforge",
     "path": "UIForge/prototype/SKILL.md"
   },
@@ -388,6 +391,10 @@
     "path": "resume-checkpoint/SKILL.md"
   },
   "reverse-engineer-anything": {
+    "focused": {
+      "reaforge": ["entry", "scope", "native-capability-and-installation-boundary"],
+      "reverse-engineer-anything": ["entry", "authorized-defensive-use", "connect-only-when-needed"]
+    },
     "mode": "specialist",
     "owner": "reaforge",
     "path": "REAForge/reverse-engineer-anything/SKILL.md"
@@ -604,7 +611,14 @@
     "handoff": ".agent/skills/AutoForge/references/componentforge.md",
     "mode": "owner",
     "owner": "uiforge",
-    "path": "UIForge/SKILL.md"
+    "specialist_opt_ins": ["prototype", "pixel-perfect", "pick-ui-library"],
+    "path": "UIForge/SKILL.md",
+    "required": [
+      "entry",
+      "explicit-exclusions",
+      "direct-specialist-invocation",
+      "optional-creative-direction"
+    ]
   },
   "using-git-worktrees": {
     "mode": "specialist",
