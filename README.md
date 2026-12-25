@@ -76,6 +76,7 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 
 ## Sources, imports, and licenses
 
+- [Historical MIT licensing audit](docs/licensing-audit.md) and [supporting evidence](docs/license-evidence/README.md) for the December 22 baseline.
 - [License](LICENSE) — MIT terms for DevForge-authored material only.
 - [Sources and upstream acknowledgements](SOURCES.md) — central register of upstream Git repositories, external skills, references, and how DevForge uses them.
 - [Import manifest](IMPORT_MANIFEST.md) — exact imported skill entrypoint paths and documented migration coverage.

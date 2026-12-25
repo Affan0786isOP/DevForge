@@ -184,3 +184,7 @@ Historical: at the 3JSForge migration, the canonical tree contained 114 DevForge
 ## Scrolltide AI Studio
 
 - [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill), pinned at [c8f31ea93ee21ffc1531f7acdcc9a76d9775f062](https://github.com/scrolltide/ai-studio-skill/commit/c8f31ea93ee21ffc1531f7acdcc9a76d9775f062): MIT-licensed pattern and QA adaptation in AnimForge's existing scroll-animations specialist; adapted scrollshot runner with original fixtures. Restricted template builds, media, full-source prompts and marketplace metadata excluded. See [.agent/skills/AnimForge/scroll-animations/PROVENANCE.md](.agent/skills/AnimForge/scroll-animations/PROVENANCE.md).
+
+## Historical license evidence
+
+The [December 22 audit](docs/licensing-audit.md) records the earlier [Tracecat comparison](.agent/skills/QualityForge/security-audit/PROVENANCE-LICENSE.md) and [UI Craft license evidence](.agent/skills/UIForge/ui-craft/PROVENANCE-LICENSE.md). Use the [integration record](docs/integration-record.md) for the reconstructed sources.
