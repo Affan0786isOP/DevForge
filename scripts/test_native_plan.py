@@ -262,6 +262,62 @@ class Plan(unittest.TestCase):
         units = d.plan("Use UIForge; use AgentForge", dict(state, scope_changed=False), suggest=True)["units"]
         self.assertEqual(units[1]["status"], "blocked")
 
+    def test_reset_retains_new_selection_but_drops_permissions(self):
+        for flag in ("scope_changed", "project_changed", "context_lost"):
+            with self.subTest(reset=flag):
+                prior = d.retrieve("uiforge", None, d.DEFAULT_BUDGET, {"oriented": True})
+                state = dict(prior["state"], component=True, dispatch_selected=True,
+                             dispatch_authorized=True, **{flag: True})
+                self.assertEqual(d.advisory("Use AgentForge", state)["status"], "blocked")
+                route = d.advisory("Use UIForge to create a React dashboard", state)
+                selected = dict(state, owner=route["owner"], lane=route["lane"])
+                response = d.retrieve("uiforge", None, d.DEFAULT_BUDGET, selected)
+                self.assertEqual(response["lane"], "software")
+                self.assertEqual(response["state"]["lane"], route["lane"])
+                expected = "reuse" if flag == "scope_changed" else "required"
+                self.assertEqual(response["orientation"], expected)
+                self.assertNotIn("component", response["state"])
+                keys = {s["key"] for s in response["content"]}
+                self.assertIn("autoforge:software-lifecycle-reference", keys)
+                self.assertIn("autoforge:universal-authority-and-safety-boundaries", keys)
+
+    def test_invalid_task_state_fails_closed(self):
+        for invalid in ({"lane": "invalid"}, {"owner": []}, {"oriented": 1},
+                        {"scope_changed": "true"}, {"context_lost": "false"},
+                        {"project_changed": 0}, {"seen": ["not-a-section"]},
+                        {"seen": ["lifecycle=2"]}, {"seen": ["unknown=1"]}):
+            with self.subTest(state=invalid), self.assertRaises(ValueError):
+                d.retrieve("uiforge", None, 32768, dict(invalid, revision=d.C["revision"]))
+
+    def test_implementation_and_inspection_intent(self):
+        for query in ("Use UIForge to write a React component",
+                      "Use $robloxforge-ui to write a Luau menu",
+                      "Use UIForge to build a React dashboard from mockups",
+                      "Use UIForge to code the navbar",
+                      "Use QualityForge to review and fix code"):
+            with self.subTest(query=query):
+                self.assertEqual(d.advisory(query)["lane"], "software")
+        for query in ("Use UIForge to review the code in React",
+                      "Use QualityForge to review a code change in React",
+                      "Use QualityForge to review the fix",
+                      "Use QualityForge to review this bug fix",
+                      "Use QualityForge to review the patch in this PR",
+                      "Use QualityForge to audit the build script",
+                      "Use UIForge to review the fix for the button",
+                      "Use UIForge to create mockups for a React dashboard"):
+            with self.subTest(query=query):
+                self.assertEqual(d.advisory(query)["lane"], "domain")
+
+    def test_review_length_without_executing_quoted_text(self):
+        for query in ('Review only "Please send the report by Friday." for a five-word maximum',
+                      'Check this text against a 50 character limit',
+                      'Review only "use $bug-hunt" for a 20-word limit'):
+            with self.subTest(query=query):
+                self.assertEqual(d.advisory(query)["candidates"][0]["id"], "shir-validation")
+        for query in ("Review the code that enforces a 50-character limit",
+                      "Review this document for length"):
+            self.assertNotIn("shir-validation", d.matches(d.clean(query)))
+
     def test_request_scope_verifies_each_source_once_and_expires(self):
         with patch.object(d, "source", wraps=d.source) as source:
             with d.request_scope():

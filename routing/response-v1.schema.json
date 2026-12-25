@@ -87,6 +87,8 @@
         "seen": {"type": "array", "items": {"type": "string"}},
         "owner": {"type": "string"},
         "intake": {"const": true},
+        "oriented": {"type": "boolean"},
+        "component": {"type": ["boolean", "object"]},
         "lane": {"enum": ["domain", "software"]}
       }
     },
@@ -103,6 +105,7 @@
         "properties": {
           "id": {"type": "string"},
           "mode": {"type": "string"},
+          "opt_in": {"type": "string"},
           "summary": {"type": "string"}
         }
       }

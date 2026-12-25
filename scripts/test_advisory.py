@@ -31,8 +31,10 @@ class Advisory(unittest.TestCase):
         self.assertEqual(d.advisory("never use $agentforge")["status"], "constraint")
 
     def test_exclusions_cover_optional_work_and_handoffs(self):
-        fixed = d.advisory("Use UIForge to implement this screenshot exactly, open to ideas")
-        self.assertNotIn("optional", fixed)
+        for request in ("implement this screenshot exactly", "match this design exactly",
+                        "implement this exact screenshot", "copy this mockup pixel for pixel"):
+            with self.subTest(request=request):
+                self.assertNotIn("optional", d.advisory(f"Use UIForge to {request}, open to ideas"))
         self.assertIn("creativeforge", d.advisory("Use UIForge to brainstorm a dashboard")["optional"])
         answer = d.advisory("Use UIForge to build a reusable button, but do not use ComponentForge")
         self.assertEqual(answer["status"], "match")

@@ -324,7 +324,20 @@ def requirements(owner, target, software):
 
 
 def task_state(state):
-    state = state or {}
+    if state is None:
+        return {}
+    if not isinstance(state, dict):
+        raise ValueError("expected state object")
+    for key in ("intake", "oriented", "dispatch_selected", "dispatch_authorized",
+                "scope_changed", "context_lost", "project_changed"):
+        if key in state and not isinstance(state[key], bool):
+            raise ValueError(f"state.{key} must be boolean")
+    if "lane" in state and state["lane"] not in ("domain", "software"):
+        raise ValueError("invalid state lane")
+    if "owner" in state and (not isinstance(state["owner"], str) or state["owner"] not in C["skills"]):
+        raise ValueError("invalid state owner")
+    if "component" in state and not isinstance(state["component"], (bool, dict)):
+        raise ValueError("expected component record or boolean")
     previous = state.get("seen", [])
     if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):
         raise ValueError("state.seen must be a list of strings")
@@ -332,25 +345,40 @@ def task_state(state):
         raise ValueError("missing state revision")
     if state.get("revision", C["revision"]) != C["revision"]:
         raise ValueError("stale task")
-    if state.get("project_changed") is True:
-        return {}
-    if state.get("scope_changed") is True:
-        return {"oriented": True} if state.get("oriented") is True and state.get("context_lost") is not True else {}
-    if state.get("context_lost") is True:
-        return {key: state[key] for key in ("owner", "lane") if key in state}
+    for token in previous:
+        if token == "lifecycle=1" or re.fullmatch(r"(?:lifecycle|[a-f0-9]{64}:\d+):[a-f0-9]{64}", token):
+            continue
+        skill, _, mask = token.partition("=")
+        if skill not in C["skills"] or not re.fullmatch(r"[a-f0-9]+", mask):
+            raise ValueError("invalid section reuse")
+    # The caller supplies the current selection to get. A reset revokes reuse
+    # and dispatch decisions, without dropping that selection's software gate.
+    if state.get("context_lost") or state.get("project_changed") or state.get("scope_changed"):
+        current = {key: state[key] for key in ("owner", "lane") if key in state}
+        if state.get("oriented") and not (state.get("context_lost") or state.get("project_changed")):
+            current["oriented"] = True
+        return current
     return state
 
 
 def software_work(owner, target, query):
     if owner not in ("uiforge", "qualityforge", "animforge", "reaforge", "rankforge", "robloxforge", "ask-sonner", "screenshot-driven-ui"):
         return False
-    implementation = re.search(r"\b(?:fix|add|implement|build|patch|refactor)\b", query)
-    if not re.search(r"\b(?:implement|integrate|ship|patch|refactor)\b", query) and re.search(
-        r"\b(?:mockups?|wireframes?|design review)\b", query
+    # In "review the patch" the patch is evidence. "Review and patch" requests work.
+    action = r"(?:fix|add|implement|build|patch|refactor|integrate|code|edit|update)"
+    if re.search(r"\b(?:review|audit|inspect)\b", query) and not re.search(
+        rf"\b(?:and|then|to) {action}\b|^{action}\b", query
     ):
         return False
-    return bool(implementation or target == "robloxforge-studio" or re.search(
-        r"\b(?:create|make|code|set up|integrate)\b.*\b(?:react|luau|vue|svelte|next\.js|angular|roblox studio)\b",
+    if re.search(r"\b(?:implement|integrate|patch|refactor)\b", query):
+        return True
+    if re.search(r"\b(?:mockups?|wireframes?)\b", query) and not re.search(
+        r"\b(?:from|using|based on) (?:the |these |a )?(?:mockups?|wireframes?)\b", query
+    ):
+        return False
+    return bool(target == "robloxforge-studio" or re.search(
+        r"\b(?:fix|add|build)\b|(?:^| to | and )code "
+        r"|\b(?:create|make|write|set up)\b.{0,80}\b(?:react|luau|vue|svelte|next\.js|angular|roblox studio)\b",
         query))
 
 
@@ -398,7 +426,8 @@ def select_route(query, state, *, lane=None):
         r"\b(?:brainstorm|creative freedom|open to ideas|explore directions)\b", q
     ) and not re.search(
         r"\b(?:fix|bug|security|accessibility|audit|review|approved|pixel-perfect|exact match|fixed reference|technical writing|rewrite)\b"
-        r"|\b(?:screenshot|reference|mockup)\b.*\bexactly\b", q
+        r"|\b(?:screenshot|reference|mockup|design)\b.{0,80}\bexactly\b"
+        r"|\b(?:exact (?:screenshot|reference|mockup|design)|pixel[ -]for[ -]pixel)\b", q
     ):
         r["optional"] = ["creativeforge"]
     if owner == "animforge" and "review" in q:
@@ -406,9 +435,9 @@ def select_route(query, state, *, lane=None):
     if owner == "qualityforge" and re.search(r"bug|hunt", q):
         r["warnings"] = ["bug-hunt is explicit-only"]
     opt_ins = C["skills"][owner].get("specialist_opt_ins", [])
-    if opt_ins and target is None:
-        r["warnings"] = [f"{name} requires an explicit request. {C['skills'][name]['opt_in']}"
-                         for name in opt_ins]
+    for name in opt_ins:
+        if target is None or target == name:
+            r.setdefault("warnings", []).append(f"{name} requires an explicit request. {C['skills'][name]['opt_in']}")
     r["next"] = "Read required sections. Verify before delivery."
     return r
 
@@ -606,7 +635,7 @@ def retrieve(name, section, budget, state):
         for token in sorted(seen):
             if token.startswith(skill + "="):
                 value = token.split("=", 1)[1]
-                if not re.fullmatch(r"[0-9a-f]+", value) or len(value) > (len(offsets) + 3) // 4:
+                if len(value) > (len(offsets) + 3) // 4:
                     raise ValueError("invalid section reuse for " + skill)
                 mask |= int(value, 16)
                 seen.remove(token)
@@ -657,6 +686,7 @@ def focused_requirement(request, target):
     return [skill + ":" + key for key in group] if key == "required" and group else [request]
 
 
+@request_scope()
 def append_lifecycle(seen, content):
     guide = ROOT / ".agent/skills/AutoForge/references/software-lifecycle.md"
     cache = _sources.get()

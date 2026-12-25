@@ -80,6 +80,7 @@ def build(write=False):
         families.setdefault(owner, {})[name] = {
             "summary": " ".join(data["description"].split())[:190],
             "mode": rule["mode"],
+            **({"opt_in": rule["opt_in"]} if "opt_in" in rule else {}),
         }
         outputs["routing/index/sections/" + name + ".json"] = encode(
             dict(path=path, sha=digest(text), sections=parts)

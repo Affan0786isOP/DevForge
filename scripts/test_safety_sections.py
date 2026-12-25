@@ -35,6 +35,10 @@ class SafetySectionTest(unittest.TestCase):
         self.assertNotIn("autoforge:universal-routing-matrix", keys)
         for name in ("prototype", "pixel-perfect", "pick-ui-library"):
             self.assertTrue(any(warning.startswith(name) for warning in answer["warnings"]))
+            selected = d.retrieve(name, None, 32768, {})
+            self.assertEqual(len(selected["warnings"]), 1)
+            self.assertIn(d.C["skills"][name]["opt_in"], selected["warnings"][0])
+            self.assertEqual(d.search(name, 1)["results"][0]["opt_in"], d.C["skills"][name]["opt_in"])
         gate = keys.index("autoforge:software-development-lifecycle")
         self.assertEqual(keys[gate + 1], "autoforge:software-lifecycle-reference")
         for skill in ("autoforge", "uiforge"):

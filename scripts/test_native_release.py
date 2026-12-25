@@ -31,7 +31,8 @@ class Release(unittest.TestCase):
         self.assertEqual(stats["historical_overruns"], 1)
         self.assertGreater(stats["p95"]["handoff_tokens"], stats["p95"]["mandatory_tokens"])
         self.assertGreater(stats["median"]["repeat_tokens"], stats["median"]["state_tokens"])
-        self.assertLess(stats["duplicate_reads"], stats["total_reads"])
+        self.assertGreater(stats["total_reads"], 0)
+        self.assertEqual(stats["duplicate_reads"], 0)
         self.assertNotIn("cold_ms", stats["p95"])
 
     def test_offline(self):
