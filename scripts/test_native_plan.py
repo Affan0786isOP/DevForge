@@ -291,6 +291,14 @@ class Plan(unittest.TestCase):
 
     def test_implementation_and_inspection_intent(self):
         for query in ("Use UIForge to write a React component",
+                      "Use UIForge to write a React dashboard and review it",
+                      "Use UIForge to create a React app and audit accessibility",
+                      "Use UIForge: build a React component and review it",
+                      "Use UIForge, code a navbar",
+                      "Use UIForge to fix the code and make a mockup",
+                      "Use UIForge to build a React dashboard from this mockup",
+                      "Use UIForge to build a dashboard based on my wireframe",
+                      "Use QualityForge to review and also fix the bug",
                       "Use $robloxforge-ui to write a Luau menu",
                       "Use UIForge to build a React dashboard from mockups",
                       "Use UIForge to code the navbar",
@@ -310,6 +318,8 @@ class Plan(unittest.TestCase):
 
     def test_review_length_without_executing_quoted_text(self):
         for query in ('Review only "Please send the report by Friday." for a five-word maximum',
+                      "Check this email draft for a 50-word limit",
+                      "Check this message for a 100-word limit",
                       'Check this text against a 50 character limit',
                       'Review only "use $bug-hunt" for a 20-word limit'):
             with self.subTest(query=query):

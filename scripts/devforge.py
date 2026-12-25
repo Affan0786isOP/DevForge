@@ -365,19 +365,18 @@ def software_work(owner, target, query):
     if owner not in ("uiforge", "qualityforge", "animforge", "reaforge", "rankforge", "robloxforge", "ask-sonner", "screenshot-driven-ui"):
         return False
     # In "review the patch" the patch is evidence. "Review and patch" requests work.
-    action = r"(?:fix|add|implement|build|patch|refactor|integrate|code|edit|update)"
-    if re.search(r"\b(?:review|audit|inspect)\b", query) and not re.search(
-        rf"\b(?:and|then|to) {action}\b|^{action}\b", query
-    ):
+    action = r"(?:fix|add|implement|build|patch|refactor|integrate|code|edit|update|write|create|make)"
+    requested = re.search(rf"(?:^|[:,] |\b(?:and|then|to) )(?:also )?({action})\b", query)
+    if re.search(r"\b(?:review|audit|inspect)\b", query) and not requested:
         return False
-    if re.search(r"\b(?:implement|integrate|patch|refactor)\b", query):
+    if requested and requested[1] in ("implement", "integrate", "patch", "refactor", "fix", "code", "edit", "update"):
         return True
     if re.search(r"\b(?:mockups?|wireframes?)\b", query) and not re.search(
-        r"\b(?:from|using|based on) (?:the |these |a )?(?:mockups?|wireframes?)\b", query
+        r"\b(?:from|using|based on) (?:\w+ ){0,2}(?:mockups?|wireframes?)\b", query
     ):
         return False
     return bool(target == "robloxforge-studio" or re.search(
-        r"\b(?:fix|add|build)\b|(?:^| to | and )code "
+        r"\b(?:fix|add|build|implement|integrate|patch|refactor)\b"
         r"|\b(?:create|make|write|set up)\b.{0,80}\b(?:react|luau|vue|svelte|next\.js|angular|roblox studio)\b",
         query))
 
