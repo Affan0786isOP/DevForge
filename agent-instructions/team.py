@@ -118,15 +118,23 @@ def record_eligibility(db, rows, info, pools, current):
         observed = r.get("at", current) if state not in ("stale", "unknown") else current
         previous = db.execute("SELECT * FROM eligibility WHERE provider=?", (k,)).fetchone()
         reading = "short" in r and "weekly" in r and state not in ("stale", "unknown")
-        # A newer failed probe supersedes eligibility, but cannot prove replenishment.
-        if reading and len(members(pools, k)) > 1:
+        # A newer failed or delayed probe supersedes eligibility, but cannot drop exhaustion.
+        if (
+            "short" in r
+            and "weekly" in r
+            and isinstance(r.get("at"), (int, float))
+            and not isinstance(r.get("at"), bool)
+            and state != "unknown"
+            and len(members(pools, k)) > 1
+        ):
+            at = r["at"]
             for window in ("short", "weekly"):
                 pct, reset = r[window]
-                if pct == 0 and reset > observed:
+                if pct == 0 and reset > at:
                     if (previous and previous["state"] == "ready"
                             and reset <= previous["observed"] <= current < previous["valid_until"]):
                         continue
-                    hold_pool(db, pools, k, window, observed, reset)
+                    hold_pool(db, pools, k, window, at, reset)
         if previous and observed < previous["observed"]:
             info[k]["state"] = "stale"
             continue
@@ -354,6 +362,19 @@ def statusline():
         print(f"5h {row['short'][0]:g}% | 7d {row['weekly'][0]:g}% remaining")
 
 
+def load_pools(path=None):
+    pools_file = path or (ROOT / "pools.json")
+    if not pools_file.exists():
+        return {}
+    data = json.loads(pools_file.read_text())
+    if not isinstance(data, dict) or not all(
+        isinstance(k, str) and isinstance(v, str) and k and v
+        for k, v in data.items()
+    ):
+        raise ValueError("pools.json must map provider IDs to non-empty pool names")
+    return data
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -376,8 +397,12 @@ def main():
         return
     db = connect()
     if op in ("check", "reserve", "watch", "enroll", "block", "clear-confirmed"):
-        pools_file = ROOT / "pools.json"
-        pools = json.loads(pools_file.read_text()) if pools_file.exists() else {}
+        try:
+            pools = load_pools()
+        except (OSError, ValueError, TypeError):
+            if op in ("check", "reserve", "watch", "enroll"):
+                check(db, {k: {"reason": "unknown"} for k in IDS}, pools={})
+            raise
     if op in ("check", "reserve", "watch", "enroll"):
         if op == "reserve" and (len(a.args) < 2 or not set(a.args[1:]).issubset(IDS)):
             parser.error("reserve TASK ELIGIBLE_PROVIDER [OTHER_EQUAL_CANDIDATES...]")

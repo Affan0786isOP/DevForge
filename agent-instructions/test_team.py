@@ -3,6 +3,7 @@
 import io
 import json
 import sqlite3
+import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, redirect_stdout
@@ -476,6 +477,56 @@ class ParserTests(unittest.TestCase):
         for issue, response in cases:
             with self.subTest(issue=issue), self.assertRaises((KeyError, ValueError)):
                 limits.parse_agy(response)
+
+    def test_stale_delayed_exhaustion_still_holds_shared_pool(self):
+        with TemporaryDirectory() as tmp:
+            db = team.connect(Path(tmp))
+            try:
+                pools = {FIRST: "shared", SECOND: "shared"}
+                now = NOW
+                # Newer unknown reading arrives before a 121s-delayed exhaustion reading.
+                team.check(db, {FIRST: {"reason": "unknown"}, SECOND: quota(now)}, now=now, pools=pools)
+                delayed = quota(now - 121, short=0, weekly=50, short_reset=3600)
+                result = team.check(
+                    db,
+                    {FIRST: delayed, SECOND: quota(now + 1)},
+                    now=now + 1,
+                    task="sibling-after-stale",
+                    candidates=[SECOND],
+                    pools=pools,
+                )
+                self.assertNotIn("selected", result)
+                self.assertEqual(result["accounts"][SECOND]["state"], "blocked")
+                self.assertEqual(
+                    [tuple(r) for r in db.execute("SELECT pool,window,source FROM pool_holds").fetchall()],
+                    [("shared", "short", FIRST)],
+                )
+            finally:
+                db.close()
+
+    def test_malformed_pools_json_during_enroll_revokes_permits(self):
+        for payload in ("{not-json", '["nonempty-array"]', '{"codex": 123}'):
+            with self.subTest(payload=payload), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                db = team.connect(root)
+                try:
+                    now = int(team.time.time())
+                    job = team.check(db, {FIRST: quota(now)}, now=now, task="permit", candidates=[FIRST])
+                    req = {"title": job["title"], "target": {"providerInstanceId": FIRST}}
+                    pools_file = root / "pools.json"
+                    pools_file.write_text(payload)
+                    with (
+                        patch.object(team, "ROOT", root),
+                        patch.object(team, "connect", return_value=db),
+                        patch.object(team, "read_all") as read_all,
+                        patch.object(sys, "argv", ["team.py", "enroll"]),
+                    ):
+                        with self.assertRaises(ValueError):
+                            team.main()
+                    read_all.assert_not_called()
+                    self.assertFalse(guard.accept(db, req, now=now + 1, issue=True))
+                finally:
+                    db.close()
 
 
 if __name__ == "__main__":
