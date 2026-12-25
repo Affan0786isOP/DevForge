@@ -1,0 +1,1 @@
+Prefer the host's effective model, effort and speed settings over saved defaults. Use Astra at medium for coordination where selectable, increase effort for difficult decisions. Use an explicit T3 provider binding for cross-account work. Never change the active login to route a task.
