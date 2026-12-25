@@ -38,10 +38,17 @@ class IntegrationTests(unittest.TestCase):
                     if path.name == "PROVENANCE.md":
                         self.assertRegex(link, r"/blob/[0-9a-f]{40}/")
                     continue
-                target = (path.parent / link.split("#")[0]).resolve()
+                relative, _, anchor = link.partition("#")
+                target = (path.parent / relative).resolve()
                 self.assertTrue(target.is_file(), link)
-                reached.add(target)
-        for path in [*ROOT.glob("references/*.md"), *ROOT.glob("*/SKILL.md"), ROOT / "scripts/balance.py"]:
+                if anchor:
+                    headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf8"), re.M)
+                    self.assertIn(anchor, {h.lower().replace(" ", "-") for h in headings}, link)
+                # Attribution links alone must not make an orphaned workflow look reachable.
+                if path.name != "PROVENANCE.md" or target.is_relative_to(ROOT / "licenses"):
+                    reached.add(target)
+        for path in [*ROOT.glob("references/*.md"), *ROOT.glob("*/SKILL.md"),
+                     *ROOT.glob("licenses/*/LICENSE"), ROOT / "scripts/balance.py"]:
             self.assertIn(path, reached)
 
 

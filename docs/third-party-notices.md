@@ -687,4 +687,4 @@ HyperFrames' pinned Apache-2.0 text is also retained in its [embedded reference 
 
 ## RobloxForge
 
-RobloxForge incorporates MIT material from JoCoding-Inc, Roblox Dev Skills contributors and Roblox Corporation, plus Apache-2.0 material from GameDev. See [commit pins, license texts, notices and adaptation details](../.agent/skills/RobloxForge/PROVENANCE.md).
+RobloxForge incorporates MIT material from JoCoding-Inc, Roblox Dev Skills contributors and Roblox Corporation, plus Apache-2.0 material from GameDev. UI and Studio adapt BetterDesigns Game UI Design, copyright (c) 2026 Atomic Design Inc, under the [MIT license](../.agent/skills/RobloxForge/licenses/betterdesigns/LICENSE). See [commit pins, license texts, notices and adaptation details](../.agent/skills/RobloxForge/PROVENANCE.md).

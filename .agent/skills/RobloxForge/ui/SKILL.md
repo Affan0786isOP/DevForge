@@ -22,4 +22,8 @@ Preserve an intentional genre style when requested. Fix hierarchy, spacing and i
 
 ## Focused checks
 
-For an animated window, shop or inventory use the [panel transition matrix](../references/panels.md) during implementation and device testing.
+For match menus, follow a loss through retry or the lobby into the next round. Check which action has controller focus on each screen. Keep locked and selected states distinct and consistent. Label sample scores and balances in review material.
+
+For combat HUDs, can players spot low health in both bright and dark scenes with chat and the player list open?
+
+For an animated window, shop or inventory use the [panel transition matrix](../references/panels.md) during implementation and device testing. For shops and inventories also follow [one item from preview to equip](../references/panels.md#shop-and-inventory).

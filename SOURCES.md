@@ -84,7 +84,7 @@ These are local routing/orchestration entrypoints assembled around specialist sk
 - `.agent/skills/AnimForge/SKILL.md`
 - `.agent/skills/DemoForge/SKILL.md`
 
-- `.agent/skills/RobloxForge/SKILL.md` — original router and eight specialists. [Research and source links](docs/robloxforge-research.md). [Pinned upstream adaptations, templates and licenses](.agent/skills/RobloxForge/PROVENANCE.md).
+- `.agent/skills/RobloxForge/SKILL.md` — original router and eight specialists. [Research and source links](docs/robloxforge-research.md). [Pinned upstream adaptations, templates and licenses](.agent/skills/RobloxForge/PROVENANCE.md). UI and Studio adapt [BetterDesigns Game UI Design checks](.agent/skills/RobloxForge/PROVENANCE.md#panels) under MIT.
 - `.agent/skills/RustForge/SKILL.md` — Rust-specific composite router and reference map based on `rewrite-rs/skills`; upstream specialists are external pinned references, not local entrypoints.
 - `.agent/skills/QualityForge/SKILL.md` — DevForge-authored quality router. Its eight nested specialists retain their individual source relationships documented above; the router does not claim a single external upstream.
 - Supporting files absent from DevForge's prior tree were recovered from the matching paths in [Affan0786isOP/PULSE-2.1](https://github.com/Affan0786isOP/PULSE-2.1). PULSE-2.1 is recorded as a recovery mirror only, not as the original author or upstream source for these materials. Original upstream attribution and pinned source evidence for Code Review Workflow, Prune Dead Code, Over-Engineering Review, and Security Audit remain as recorded in the tables above.

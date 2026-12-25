@@ -31,4 +31,5 @@ When connecting to Studio, if `list_roblox_studios` is available, match the requ
 
 - For Luau and multiplayer changes follow the [runtime and replication checks](../references/runtime.md).
 - For saving, loading and migrations follow the [persistence checks](../references/persistence.md).
+- When implementing an approved screen, use the [native UI checks](../references/panels.md#native-ui) before editing and during Play.
 - For each reproducible issue use the [playtest finding record](../references/finding-format.md). Keep severity separate from scheduling priority. Retest the first divergent step on the same build conditions before closing.

@@ -1,6 +1,7 @@
 # RobloxForge provenance
 DevForge adapted these sections for selective local use. Prototype and finding templates are verbatim. The runtime guide includes a networking excerpt. The Python calculator is a bounded port of the pricing and buy-max logic. No upstream installer or MCP configuration runs on load.
 ## Licenses
+- [BetterDesigns Game UI Design MIT license](licenses/betterdesigns/LICENSE)
 - [RoDesignerAI LICENSE](licenses/RoDesignerAI/LICENSE)
 - [RoDesignerAI NOTICE.md](licenses/RoDesignerAI/NOTICE.md)
 - [emiliancristea LICENSE](licenses/emiliancristea/LICENSE)
@@ -24,6 +25,12 @@ DevForge adapted these sections for selective local use. Prototype and finding t
 
 - [RoDesignerAI / ui-mobile](https://github.com/RoDesignerAI/roblox-skills/blob/0dc5f16261657b761612c8c22712a48b6570dd87/plugins/roblox-skills/skills/roblox-ui-mobile/SKILL.md)
 - [RoDesignerAI / ui-mobile / references/4-opening-a-panel.md](https://github.com/RoDesignerAI/roblox-skills/blob/0dc5f16261657b761612c8c22712a48b6570dd87/plugins/roblox-skills/skills/roblox-ui-mobile/references/4-opening-a-panel.md)
+
+DevForge adapted the following checks from BetterDesigns Game UI Design by Atomic Design Inc. The integration excludes assets, plugin manifests, connectors, host setup and web export instructions.
+
+- [Game menus](https://github.com/betterdesignsai/betterdesigns/blob/7917cb39e83381366526e9dffcbfb9e0a484b6fa/plugins/game-ui-design/skills/game-ui-design/SKILL.md) and [HUDs](https://github.com/betterdesignsai/betterdesigns/blob/7917cb39e83381366526e9dffcbfb9e0a484b6fa/plugins/game-ui-design/skills/game-hud/SKILL.md) inform the [UI specialist's focused checks](ui/SKILL.md#focused-checks).
+- [Game shop and inventory](https://github.com/betterdesignsai/betterdesigns/blob/7917cb39e83381366526e9dffcbfb9e0a484b6fa/plugins/game-ui-design/skills/game-shop-and-inventory/SKILL.md) informs the [item walkthrough](references/panels.md#shop-and-inventory).
+- [Build in Roblox](https://github.com/betterdesignsai/betterdesigns/blob/7917cb39e83381366526e9dffcbfb9e0a484b6fa/plugins/game-ui-design/skills/build-in-roblox/SKILL.md) informs the [native UI checks](references/panels.md#native-ui) used by [Studio](studio/SKILL.md#focused-checks).
 
 ## market
 
