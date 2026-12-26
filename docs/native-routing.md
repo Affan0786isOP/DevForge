@@ -39,8 +39,33 @@ Python callers can wrap a related `route` and `retrieve` in `with devforge.reque
 
 Known limits: a prohibition scoped to part of a request, such as "Don't use UIForge for the header but use it for the footer", and a bare negation with no named skill, such as "no prototype yet, just audit the landing page accessibility", return only a `constraint` with no candidates. This is safe because the caller selects the workflow manually. The parser deliberately leaves both shapes unhandled. A plain `not rustforge` without `$` is not read as a prohibition; write `not $rustforge` or "do not use rustforge". `not $name` is always read as a prohibition, even in "whether or not $rustforge applies", so such a request is blocked for clarification; `not for $name` is not read as one. Only `not $` followed by a name counts, so a price such as `not $50` is ignored, and text inside typographic quotes (‘…’, “…”) is skipped like other quoted text.
 
+## MCP server
+
+`scripts/devforge_mcp.py` offers the same lookup to MCP clients through four read-only tools: `route`, `get_skill`, `search` and `read_reference`. `route` returns the AutoForge matrix for the calling model to choose from, and labels the classifier's candidates as unreliable hints. It starts no tasks. Scripts bundled with a skill do not run through MCP. Use either installed skills or this server in one client, not both.
+
+Hosted, with no sign-in. Request text is sent to the server, so use the local version for private work:
+
+```sh
+claude mcp add --transport http devforge https://devforge.affan.co.in/mcp
+```
+
+Local, from a checkout with Python 3.12 or newer:
+
+```sh
+python -m pip install mcp==2.3.0 PyYAML==6.0.4
+claude mcp add devforge -- python /absolute/path/to/DevForge/scripts/devforge_mcp.py
+```
+
+The hosted copy is the Vercel project `devforge-mcp`, which has no Git connection. A route on the `devforge` project rewrites `/mcp` to it. After changing skills, rules, the index or the server, redeploy from the repository root:
+
+```sh
+vercel deploy --prod --local-config scripts/vercel-mcp.json --project devforge-mcp
+```
+
+The hosted copy has no rate limit. Requests over 8,000 characters are rejected. Run `python scripts/test_devforge_mcp.py` before redeploying; without the `mcp` package it skips the protocol tests.
+
 ## Release gates
 
-Run `python -m unittest discover -s scripts -p 'test_native*.py'` and read the [evaluation](../evaluation/README.md). The stored report describes the original classifier revision. Catalog hashes also cover skill prose. The regression test re-scores both frozen suites against the live classifier without attributing historical timing measurements to the new catalog. Review both missed routes and unsafe activations before promotion. The schema is versioned for local callers. An MCP wrapper and automatic activation are outside this release.
+Run `python -m unittest discover -s scripts -p 'test_native*.py'` and read the [evaluation](../evaluation/README.md). The stored report describes the original classifier revision. Catalog hashes also cover skill prose. The regression test re-scores both frozen suites against the live classifier without attributing historical timing measurements to the new catalog. Review both missed routes and unsafe activations before promotion. The schema is versioned for local callers. Automatic activation is outside this release.
 
 Focused REA specialist reads include the requested section, entry, authorization, connection rules and shared owner safeguards. Other specialists retain their required context on section requests.

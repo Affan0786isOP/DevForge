@@ -18,7 +18,7 @@ This branch reconstructs selected changes from upstream pins and the pre-sync ba
 
 ## Notices and source access
 
-The root [MIT License](../LICENSE) covers DevForge's own material only. Third-party material keeps its own terms, so keep upstream notices with their files. Consult [third-party notices](third-party-notices.md) and the following package records.
+The root [MIT License](../LICENSE) covers DevForge's own material only. Third-party material keeps its own terms, so keep upstream notices with their files. Consult [third-party notices](third-party-notices.md) and the following package records. The hosted [MCP server](native-routing.md#mcp-server) also serves this third-party text publicly, so check the terms of new imports before redeploying it.
 
 - [Repowise references and corresponding sources](../.agent/skills/project-intelligence/PROVENANCE.md) carry AGPL-3.0-only terms.
 - [Original synthesized cues](../.agent/skills/media-use/audio/assets/sfx/CREDITS.md) are DevForge's own work under the root MIT License.

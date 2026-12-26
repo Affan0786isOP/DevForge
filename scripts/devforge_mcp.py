@@ -1,0 +1,148 @@
+"""Read-only MCP server over the DevForge lookup. No skill scripts are executed."""
+
+import functools
+import sys
+from pathlib import Path
+from typing import Any, Literal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import devforge as d
+from skill_metadata import SKILLS, read_frontmatter
+
+INSTRUCTIONS = """DevForge is a library of agent skills. For a task that may match one:
+1. Call route with the user's full request. Choose the owner yourself from the returned matrix. The hints come from a keyword matcher that is often wrong, so never pick a skill only because it is hinted.
+2. Call get_skill with that owner. If it lists specialists, pick the one whose description fits and call get_skill again. Use the owner alone when none fits.
+3. Follow the returned content. Resolve its relative links against the returned path and open them with read_reference when the content calls for them.
+A skill the user names wins over the matrix. If no row fits, answer directly without a skill. Ask when the request is too vague to choose. For several deliverables, choose one owner for each, in order. Respect anything the user excluded.
+A route never authorizes execution, delegation, publishing or spending. Bundled scripts are readable here but do not run through this server."""
+
+# Matching time grows with length, and the hosted server takes requests from anyone.
+MAX_QUERY = 8000
+READABLE = (SKILLS.resolve(), (d.ROOT / ".agent/rules").resolve())
+
+
+def load():
+    # Reloaded per call so an index rebuilt while the server runs is not reported as stale.
+    d.C = d.read(d.INDEX / "catalog.json")
+
+
+def route(request: str) -> dict[str, Any]:
+    """Start here. Returns the routing matrix for choosing which DevForge skill owns a request, plus the user's exclusions and weak keyword hints. Pass the user's full request in their own words, without long pasted material."""
+    load()
+    if not request.strip() or len(request) > MAX_QUERY:
+        raise ValueError(f"Provide the user's request in at most {MAX_QUERY} characters. Leave out pasted material first")
+    index, lines = d.verified_source("autoforge")
+    start, end = index["sections"]["universal-routing-matrix"][:2]
+    plan = d.plan(request, suggest=True)
+    units = plan.get("units", [])
+    hints = [
+        {k: unit[k] for k in ("status", "owner", "specialist") if k in unit}
+        | {"candidates": [c["id"] for c in unit.get("candidates", [])]}
+        for unit in units
+    ]
+    return {
+        "matrix": "".join(lines[start:end]),
+        "constraints": plan.get("constraints", []) + [u["constraint"] for u in units if "constraint" in u],
+        "keyword_hints": hints,
+        "next": "Choose the owner from the matrix by what the user wants delivered, then call get_skill. Hints are unreliable.",
+    }
+
+
+def get_skill(
+    name: str,
+    lane: Literal["domain", "software"] = "domain",
+    section: str | None = None,
+) -> dict[str, Any]:
+    """Load one skill's instructions with its required safeguards. Use lane "software" when the task will change project code or configuration, otherwise "domain". An owner's result lists its specialists with full descriptions."""
+    load()
+    found = d.retrieve(name, section, d.DEFAULT_BUDGET, {"lane": lane})
+    found.pop("state", None)
+    target = d.C["aliases"].get(name.casefold())
+    if target not in d.C["skills"]:
+        return found | {"next": "Unknown skill. Use route or search."}
+    found["path"] = d.verified_source(target)[0]["path"].removeprefix(".agent/skills/")
+    if found["status"] == "explicit_only":
+        found["next"] = "Stop unless the user named this skill. If they did, open path with read_reference."
+    elif found.get("reason") in ("embedded", "reference"):
+        found["next"] = "Not a standalone skill. Load its owner, which says when to open path with read_reference."
+    family = d.INDEX / "families" / f"{target}.json"
+    if family.exists():
+        found["specialists"] = [
+            {
+                "id": key,
+                "mode": entry["mode"],
+                "description": read_frontmatter(d.ROOT / d.verified_source(key)[0]["path"])["description"].strip(),
+            }
+            for key, entry in d.read(family).items()
+            if key != target
+        ]
+    return found
+
+
+def search(query: str, limit: int = 5) -> dict[str, Any]:
+    """Keyword search over skill names and sections. Use it to find a known topic, not to decide which skill owns a task."""
+    load()
+    if not query.strip() or len(query) > MAX_QUERY or not 1 <= limit <= 25:
+        raise ValueError(f"Provide a query of at most {MAX_QUERY} characters and a limit between 1 and 25")
+    return d.search(query, limit)
+
+
+def read_reference(path: str, start_line: int = 1, max_lines: int = 400) -> dict[str, Any]:
+    """Read a text file that a skill links to. path is relative to the skills folder, for example "UIForge/color-expert/SKILL.md". Shared rules are under "../rules/"."""
+    if start_line < 1 or not 1 <= max_lines <= 2000:
+        raise ValueError("start_line starts at 1 and max_lines is 1 to 2000")
+    target = (SKILLS / path).resolve()
+    if not any(target.is_relative_to(root) for root in READABLE):
+        raise ValueError("Path is outside the DevForge skills and rules folders")
+    if not target.is_file():
+        raise ValueError(f"No such file: {path}")
+    try:
+        lines = target.read_text(encoding="utf-8-sig").splitlines(keepends=True)
+    except UnicodeDecodeError:
+        raise ValueError(f"Not a text file: {path}") from None
+    end = start_line - 1 + max_lines
+    return {
+        "content": "".join(lines[start_line - 1 : end]),
+        "total_lines": len(lines),
+        "next_line": end + 1 if end < len(lines) else None,
+    }
+
+
+def server():
+    # Imported here so the lookup functions stay testable without the optional SDK.
+    from mcp.server import MCPServer
+    from mcp.server.mcpserver.exceptions import ToolError
+    from mcp.types import ToolAnnotations
+
+    def reported(tool):
+        # The SDK hides the text of any other exception from the client.
+        @functools.wraps(tool)
+        def call(*args, **kwargs):
+            try:
+                return tool(*args, **kwargs)
+            except (ValueError, KeyError, OSError) as e:
+                raise ToolError(str(e)) from e
+
+        return call
+
+    app = MCPServer("devforge", instructions=INSTRUCTIONS)
+    for tool in (route, get_skill, search, read_reference):
+        app.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))(reported(tool))
+    return app
+
+
+def http_app():
+    """The hosted ASGI app, serving /mcp without sessions so any instance can answer any request."""
+    from mcp.server.transport_security import TransportSecuritySettings
+
+    return server().streamable_http_app(
+        stateless_http=True,
+        json_response=True,
+        max_request_body_size=65536,
+        # Host checks protect private local servers. This one is public and read-only.
+        transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
+    )
+
+
+if __name__ == "__main__":
+    server().run()

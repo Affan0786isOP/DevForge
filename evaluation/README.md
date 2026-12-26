@@ -16,6 +16,12 @@ Three isolated agents authored 105 prompts and expected labels each per round, w
 
 [First pass](first-pass.json) is the blind estimate. Aggregate results informed subsequent changes. The [vocabulary experiment](vocabulary-experiment.json) increased false activations to 10/44. The [archived report](results.json) restricts weak vocabulary signals to suggestions after a domain match. Subsequent measurements reuse the same prompts and are exploratory. Obtain fresh independently reviewed labels for promotion.
 
+## Matrix selection check
+
+The MCP `route` tool returns the AutoForge matrix so the calling model can choose the owner. On December 26, 2026, one model chose owners from the matrix for 40 holdout prompts before seeing their labels. It matched 35 exactly. On the other five it chose no skill, where the labels were `direct_answer` (2), `ambiguous` (2) and `unavailable` (1). The prompts were sampled with seed 20261226 after excluding three rows whose labels had been seen.
+
+This is a small informal check, not promotion evidence. The model already knew the project, the labels are AI-written, and specialist choice within an owner was not scored. The picks are not archived, so the result cannot be re-scored from this repository.
+
 ## Reproduction
 
 Run `python scripts/evaluate_routing.py` for live offline scores. The command verifies six dataset hashes and prints JSON to stdout. Adding `--benchmark` requires optional tiktoken 0.14.0 with o200k_base cached locally. Neither mode updates archived evidence. Record human adjudications separately, including disagreements and sampling criteria.
