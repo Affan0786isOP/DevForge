@@ -1,8 +1,10 @@
 """Read-only MCP server over the DevForge lookup. No skill scripts are executed."""
 
 import functools
+import json
+import os
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Literal
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -91,6 +93,10 @@ def read_reference(path: str, start_line: int = 1, max_lines: int = 400) -> dict
     """Read a text file that a skill links to. path is relative to the skills folder, for example "UIForge/color-expert/SKILL.md". Shared rules are under "../rules/"."""
     if start_line < 1 or not 1 <= max_lines <= 2000:
         raise ValueError("start_line starts at 1 and max_lines is 1 to 2000")
+    # Reject non-relative paths before resolve() so UNC/device paths cannot trigger I/O on Windows.
+    win = PureWindowsPath(path)
+    if "\x00" in path or win.drive or win.root or PurePosixPath(path).is_absolute():
+        raise ValueError("Path is outside the DevForge skills and rules folders")
     target = (SKILLS / path).resolve()
     if not any(target.is_relative_to(root) for root in READABLE):
         raise ValueError("Path is outside the DevForge skills and rules folders")
@@ -112,7 +118,7 @@ def server():
     # Imported here so the lookup functions stay testable without the optional SDK.
     from mcp.server import MCPServer
     from mcp.server.mcpserver.exceptions import ToolError
-    from mcp.types import ToolAnnotations
+    from mcp.types import Icon, ToolAnnotations
 
     def reported(tool):
         # The SDK hides the text of any other exception from the client.
@@ -120,28 +126,69 @@ def server():
         def call(*args, **kwargs):
             try:
                 return tool(*args, **kwargs)
-            except (ValueError, KeyError, OSError) as e:
+            except (ValueError, KeyError) as e:
                 raise ToolError(str(e)) from e
+            except OSError as e:
+                raise ToolError("Unable to read requested resource") from e
 
         return call
 
-    app = MCPServer("devforge", instructions=INSTRUCTIONS)
-    for tool in (route, get_skill, search, read_reference):
-        app.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))(reported(tool))
+    # The registry listing and the running server describe themselves from one file.
+    listing = json.loads((d.ROOT / "server.json").read_text(encoding="utf-8"))
+    app = MCPServer(
+        "devforge",
+        title=listing["title"],
+        description=listing["description"],
+        version=listing["version"],
+        website_url=listing["websiteUrl"],
+        icons=[Icon(**icon) for icon in listing["icons"]],
+        instructions=INSTRUCTIONS,
+    )
+    for title, tool in (
+        ("Choose a skill", route),
+        ("Load a skill", get_skill),
+        ("Search skills", search),
+        ("Read a skill file", read_reference),
+    ):
+        app.tool(title=title, annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))(reported(tool))
     return app
+
+
+def web_page(app):
+    """Answer browsers and crawlers with a page. MCP clients must accept an event stream on GET, so they pass through."""
+    from starlette.datastructures import Headers
+    from starlette.responses import HTMLResponse
+
+    html = (Path(__file__).resolve().parent / "mcp.html").read_text(encoding="utf-8")
+    if os.environ.get("CATALOGUE_INDEXABLE") == "1":
+        html = html.replace('content="noindex, follow"', 'content="index, follow"')
+    page = HTMLResponse(html, headers={"Vary": "Accept"})
+
+    async def serve(scope, receive, send):
+        wants_page = (
+            scope["type"] == "http"
+            and scope["path"] == "/mcp"
+            and scope["method"] in ("GET", "HEAD")
+            and "text/event-stream" not in Headers(scope=scope).get("accept", "")
+        )
+        await (page if wants_page else app)(scope, receive, send)
+
+    return serve
 
 
 def http_app():
     """The hosted ASGI app, serving /mcp without sessions so any instance can answer any request."""
     from mcp.server.transport_security import TransportSecuritySettings
 
-    return server().streamable_http_app(
+    app = server().streamable_http_app(
         stateless_http=True,
         json_response=True,
         max_request_body_size=65536,
         # Host checks protect private local servers. This one is public and read-only.
         transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
     )
+    app.add_middleware(web_page)
+    return app
 
 
 if __name__ == "__main__":
