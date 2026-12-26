@@ -6,7 +6,8 @@
   "outputDirectory": "website/dist",
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/index.html/", "destination": "/", "permanent": true }
+    { "source": "/index.html/", "destination": "/", "permanent": true },
+    { "source": "/mcp/", "destination": "/mcp", "permanent": true }
   ],
   "headers": [
     {

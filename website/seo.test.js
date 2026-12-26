@@ -140,6 +140,7 @@ test('vercel.json configures redirects and headers safely', () => {
   assert.deepEqual(config.redirects, [
     { source: '/index.html', destination: '/', permanent: true },
     { source: '/index.html/', destination: '/', permanent: true },
+    { source: '/mcp/', destination: '/mcp', permanent: true },
   ])
   assert.ok(!config.redirects.some(r => r.source === '/'))
   const all = config.headers.find(rule => rule.source === '/(.*)')

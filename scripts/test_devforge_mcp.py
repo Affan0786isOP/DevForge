@@ -200,7 +200,14 @@ class Protocol(unittest.TestCase):
         page = hidden.get("/mcp", headers={"Accept": "text/html"})
         self.assertEqual(page.status_code, 200)
         self.assertIn('content="noindex, follow"', page.text)
-        self.assertIn('content="index, follow"', public.get("/mcp").text)
+        html = public.get("/mcp").text
+        self.assertIn('content="index, follow"', html)
+        article = json.loads(html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
+        listing = json.loads((Path(__file__).resolve().parents[1] / "server.json").read_text(encoding="utf-8"))
+        self.assertEqual(article["url"], listing["websiteUrl"])
+        self.assertEqual(article["about"]["codeRepository"], listing["repository"]["url"])
+        self.assertIn(f'<h1>{article["headline"]}</h1>', html)
+        self.assertIn('property="og:image:alt"', html)
         for tool in ("route", "get_skill", "search", "read_reference"):
             self.assertIn(f"<code>{tool}</code>", page.text)
         self.assertEqual(hidden.head("/mcp").status_code, 200)
