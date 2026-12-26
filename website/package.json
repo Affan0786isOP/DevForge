@@ -1,0 +1,12 @@
+{
+  "name": "devforge-catalogue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}
