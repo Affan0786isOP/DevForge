@@ -2,13 +2,32 @@
   font-family: Sofia;
   src: url(fonts/sofia-sans.woff2);
   font-weight: 100 900;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: Display;
   src: url(fonts/sofia-sans-extra-condensed.woff2);
   font-weight: 100 900;
-  font-display: swap;
+  font-display: block;
+}
+/* Stand-ins sized to match, used only if a font is very slow or missing. */
+@font-face {
+  font-family: Sofia Fallback;
+  src: local('Arial'), local('Roboto'), local('Liberation Sans');
+  size-adjust: 95.7%;
+  ascent-override: 94%;
+  descent-override: 31.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: Display Fallback;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'),
+    local('Liberation Sans Bold');
+  font-weight: 700 900;
+  size-adjust: 65.3%;
+  ascent-override: 137.8%;
+  descent-override: 45.9%;
+  line-gap-override: 0%;
 }
 :root {
   --ink: #191600;
@@ -37,6 +56,7 @@ body {
   color: var(--ink);
   font:
     450 16px/1.42 Sofia,
+    Sofia Fallback,
     sans-serif;
   overflow-wrap: anywhere;
 }
@@ -106,7 +126,7 @@ blockquote,
 .family strong,
 .route strong,
 .copy {
-  font-family: Display, sans-serif;
+  font-family: Display, Display Fallback, sans-serif;
   font-weight: 850;
   letter-spacing: -0.025em;
   line-height: 0.97;
@@ -162,7 +182,7 @@ h1 {
   gap: 0.65em;
   background: var(--gold);
   font-size: 15px;
-  font-family: Sofia, sans-serif;
+  font-family: Sofia, Sofia Fallback, sans-serif;
   font-weight: 700;
   letter-spacing: 0;
   padding: 0.52em 1em;
@@ -499,6 +519,12 @@ dialog .copy {
   width: 100%;
   margin-top: 12px;
   font-size: 15px;
+}
+/* Starts the phone menu closed, before app.js has loaded. */
+@media (scripting: enabled) and (max-width: 800px) {
+  header:has(#menu[aria-expanded='false']) nav {
+    display: none;
+  }
 }
 @media (max-width: 800px) {
   :root {

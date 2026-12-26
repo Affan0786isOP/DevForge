@@ -76,7 +76,8 @@ const html = `<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:image" content="${escape(process.env.SITE_URL || (process.env.VERCEL_URL ? 'https://' + process.env.VERCEL_URL : 'https://affan0786isop.github.io/DevForge'))}/share.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload" href="fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<link rel="stylesheet" href="style.css"><script defer blocking="render" src="app.js"></script>
 </head><body>
 <a class="skip" href="#skills">Skip to skills</a>
 <header><strong class="brand" translate="no">DevForge</strong>

@@ -1,5 +1,6 @@
 """Build first, then run with Python Playwright and Chromium."""
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -13,6 +14,30 @@ with sync_playwright() as pw:
     p.goto(url)
     p.evaluate("document.fonts.ready")
     find = p.locator
+    fonts = re.findall(r"url\((fonts/[^)]+)\)", Path("dist/style.css").read_text())
+    preloads = find("link[rel=preload][as=font][crossorigin]").evaluate_all("els=>els.map(el=>el.getAttribute('href'))")
+    assert len(fonts) == 2 and sorted(fonts) == sorted(preloads), (fonts, preloads)
+    # If a font never arrives, the stand-in must take almost the same space.
+    late = browser.new_page(viewport={"width": 390, "height": 844})
+    late.route("**/app.js", lambda route: route.abort())
+    late.goto(url, wait_until="commit")
+    expect(late.locator("nav")).not_to_be_visible()
+    late.close()
+    slow = browser.new_page(viewport={"width": 390, "height": 844})
+    slow.goto(url)
+    slow.evaluate("document.fonts.ready")
+    size = """() => ['h1', '.instruction'].map((s) => {
+      const r = document.createRange()
+      r.selectNodeContents(document.querySelector(s))
+      return r.getBoundingClientRect().width
+    })"""
+    real = slow.evaluate(size)
+    slow.route("**/*.woff2", lambda route: route.abort())
+    slow.reload()
+    slow.wait_for_timeout(300)
+    for a, b in zip(real, slow.evaluate(size)):
+        assert abs(a - b) / a < 0.08, (a, b)
+    slow.close()
     icon = find("link[rel=icon]").get_attribute("href")
     assert Path("dist", icon).is_file(), icon
     assert find("details.family:visible").count() == 3
