@@ -13,6 +13,8 @@ with sync_playwright() as pw:
     p.goto(url)
     p.evaluate("document.fonts.ready")
     find = p.locator
+    icon = find("link[rel=icon]").get_attribute("href")
+    assert Path("dist", icon).is_file(), icon
     assert find("details.family:visible").count() == 3
     p.set_viewport_size({"width": 1280, "height": 720})
     assert find("#how").evaluate("el=>el.offsetTop <= 460")
@@ -37,7 +39,7 @@ with sync_playwright() as pw:
     p.keyboard.press("Escape")
     expect(find("dialog")).not_to_be_visible()
     find("#more").click()
-    expect(find(".family:visible")).to_have_count(10)
+    expect(find(".family:visible")).to_have_count(11)
     find("#UIForge summary").click()
     find("#QualityForge summary").click()
     assert not find("#UIForge").evaluate("e=>e.open")
@@ -142,6 +144,6 @@ with sync_playwright() as pw:
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(url)
     plain.locator(".family").evaluate_all("els=>els.forEach(el=>el.open=true)")
-    expect(plain.locator('a[data-skill][href^="https://github.com/"]:visible')).to_have_count(101)
+    expect(plain.locator('a[data-skill][href^="https://github.com/"]:visible')).to_have_count(110)
     assert not errors, errors
     print("Catalogue browser checks passed")

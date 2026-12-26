@@ -4,9 +4,9 @@ import { load, description } from './data.js'
 
 test('live routing inventory', () => {
   const { skills, percent } = load()
-  assert.equal(skills.length, 101)
+  assert.equal(skills.length, 110)
   assert.equal(skills.filter((s) => s.group === 'Standalone').length, 14)
-  assert.equal(skills.filter((s) => s.lead).length, 9)
+  assert.equal(skills.filter((s) => s.lead).length, 10)
   assert.equal(
     skills.find((s) => s.id === 'security-audit').group,
     'QualityForge',

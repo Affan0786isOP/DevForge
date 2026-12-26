@@ -75,6 +75,7 @@ const html = `<!doctype html>
 <meta property="og:description" content="${meta}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="${escape(process.env.SITE_URL || (process.env.VERCEL_URL ? 'https://' + process.env.VERCEL_URL : 'https://affan0786isop.github.io/DevForge'))}/share.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
 </head><body>
 <a class="skip" href="#skills">Skip to skills</a>
@@ -119,6 +120,6 @@ ${order.map(section).join('\n')}
 </body></html>`
 rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist')
-for (const file of ['style.css', 'app.js', 'fonts', 'share.png'])
+for (const file of ['style.css', 'app.js', 'favicon.svg', 'fonts', 'share.png'])
   cpSync(file, 'dist/' + file, { recursive: true })
 writeFileSync('dist/index.html', html)
