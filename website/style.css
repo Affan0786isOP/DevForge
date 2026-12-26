@@ -30,9 +30,13 @@
   line-gap-override: 0%;
 }
 :root {
-  --ink: #191600;
-  --gold: #ffc90a;
-  --paper: #fff6cf;
+  /* From the DevForge icon */
+  --ink: #041d3c;
+  --ember: #ff6b0b;
+  --ember-light: #ff8919;
+  --focus: #a63b09;
+  --paper: #f4f6f8;
+  --tint: #ffe7d6;
   --pad: max(6%, (100% - 960px) / 2);
   --rule: 1.5px solid;
 }
@@ -101,7 +105,7 @@ summary:hover {
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 3px solid #1762dd;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 .skip:not(:focus) {
@@ -149,6 +153,14 @@ header {
   font-size: 28px;
 }
 header .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+footer {
+  --focus: var(--ember-light);
+}
+header .brand {
   margin-right: auto;
 }
 header a {
@@ -180,13 +192,17 @@ h1 {
 .copy {
   justify-content: center;
   gap: 0.65em;
-  background: var(--gold);
+  background: var(--ember);
   font-size: 15px;
   font-family: Sofia, Sofia Fallback, sans-serif;
   font-weight: 700;
   letter-spacing: 0;
   padding: 0.52em 1em;
   border-radius: 4px;
+}
+.copy:hover,
+form button:last-child:hover {
+  background: var(--ember-light);
 }
 .copy svg {
   width: 0.9em;
@@ -251,7 +267,8 @@ h1 {
   border-block: 2px solid;
 }
 .intro {
-  background: var(--gold);
+  background: var(--ink);
+  color: var(--paper);
   padding: 38px 32px 38px var(--inset);
   display: grid;
   align-content: center;
@@ -288,7 +305,7 @@ blockquote {
   font-size: 1.15em;
 }
 #arrows button:hover {
-  background: var(--gold);
+  background: var(--tint);
   text-decoration: none;
 }
 blockquote {
@@ -305,7 +322,7 @@ blockquote {
   margin-bottom: 12px;
 }
 .route strong {
-  background: var(--gold);
+  background: var(--ember);
   padding: 0.1em 0.2em;
   font-size: 1.55em;
 }
@@ -343,7 +360,7 @@ form {
   margin: 20px 0 24px;
 }
 form:focus-within {
-  outline: 3px solid #1762dd;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 input {
@@ -358,10 +375,10 @@ input::-webkit-search-cancel-button {
   display: none;
 }
 input::placeholder {
-  color: #665f44;
+  color: #425264;
 }
 form button:last-child {
-  background: var(--gold);
+  background: var(--ember);
   font-size: 21px;
   justify-content: center;
   width: 2.4em;
@@ -404,7 +421,7 @@ h3 {
   padding-bottom: 1em;
 }
 .rows a {
-  border-top: 1px solid #19160044;
+  border-top: 1px solid #041d3c44;
   text-decoration: none;
   padding: 0.35em;
   font-size: max(16px, 0.9em);
@@ -412,7 +429,7 @@ h3 {
 .rows a:hover,
 .family summary:hover,
 .family[open] summary {
-  background: var(--gold);
+  background: var(--tint);
   text-decoration: none;
 }
 #more {
@@ -427,7 +444,7 @@ footer {
   padding: 26px var(--pad) 12px;
 }
 footer h2 {
-  color: var(--gold);
+  color: var(--ember-light);
   font-size: 1.5em;
   margin-bottom: 0.2em;
 }
@@ -464,7 +481,7 @@ dialog {
   border: none;
   width: min(420px, 100%);
   max-width: 100%;
-  background: var(--gold);
+  background: var(--paper);
   color: var(--ink);
   --end: 26px;
   padding: 26px 26px var(--end);
@@ -472,7 +489,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #19160077;
+  background: #041d3c99;
 }
 dialog h2 {
   font-size: 36px;
@@ -486,7 +503,7 @@ dl {
 dt,
 dd {
   padding: 0.5em 0;
-  border-bottom: 1px solid #19160055;
+  border-bottom: 1px solid #041d3c55;
   font-size: 0.9em;
 }
 #file {
@@ -503,19 +520,17 @@ dd {
   .action {
     position: sticky;
     bottom: calc(-1 * var(--end)); /* stick to the edge, not the padding */
-    background: var(--gold);
+    background: var(--paper);
     margin-bottom: calc(-1 * var(--end));
     padding-bottom: var(--end);
   }
 }
 dialog .instruction {
-  background: var(--paper);
+  background: #fff;
   font-size: 16px;
   padding: 1em;
 }
 dialog .copy {
-  background: var(--ink);
-  color: var(--gold);
   width: 100%;
   margin-top: 12px;
   font-size: 15px;

@@ -45,8 +45,8 @@ const arrow =
   '<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13"/></svg>'
 const copyIcon =
   '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="1"/><path d="M5 16H2V2H16V5"/></svg>'
-const folder = `<svg class="folder" viewBox="0 0 530 490" aria-hidden="true" fill="var(--paper)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-<path fill="var(--gold)" d="M65 418L87 133Q90 108 116 108L499 132Q525 133 520 161L473 434Q470 466 437 466H97Z"/>
+const folder = `<svg class="folder" viewBox="0 0 530 490" aria-hidden="true" fill="#fff" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path fill="var(--ember)" d="M65 418L87 133Q90 108 116 108L499 132Q525 133 520 161L473 434Q470 466 437 466H97Z"/>
 ${['Quality', 'Motion', 'UI']
   .map(
     (
@@ -58,8 +58,9 @@ ${['Quality', 'Motion', 'UI']
 <path stroke-width="4" d="M${i === 2 ? 95 : 158} 36H327 M${i === 2 ? 95 : 158} 59H310"/></g></g>`,
   )
   .join('')}
-<path fill="var(--gold)" d="M11 237Q5 209 34 209H152Q168 209 180 225L194 246Q203 260 220 260H429Q455 260 457 285L476 437Q479 466 447 466H90Q66 466 61 442Z"/>
-<path stroke-width="12" stroke-linecap="butt" d="M414 370V430 M388 385L440 415 M388 415L440 385"/>
+<path fill="var(--ember)" d="M11 237Q5 209 34 209H152Q168 209 180 225L194 246Q203 260 220 260H429Q455 260 457 285L476 437Q479 466 447 466H90Q66 466 61 442Z"/>
+<rect x="172" y="284" width="146" height="146" rx="16" stroke-width="5"/>
+<image href="favicon.svg" x="180" y="292" width="130" height="130"/>
 </svg>`
 const title = `DevForge — ${skills.length} skills for coding agents in one catalogue`
 const meta =
@@ -70,7 +71,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${meta}">
-<meta name="theme-color" content="#FFC90A">
+<meta name="theme-color" content="#F4F6F8">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${meta}">
 <meta property="og:type" content="website">
@@ -80,7 +81,7 @@ ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload
 <link rel="stylesheet" href="style.css"><script defer blocking="render" src="app.js"></script>
 </head><body>
 <a class="skip" href="#skills">Skip to skills</a>
-<header><strong class="brand" translate="no">DevForge</strong>
+<header><strong class="brand" translate="no"><img src="favicon.svg" width="40" height="40" alt="">DevForge</strong>
 <nav id="links"><a href="#skills">Skills</a><a href="#how">How it works</a></nav>
 <a href="${repo}">GitHub ${arrow}</a><button id="menu" hidden aria-label="Navigation" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 3H30 M2 12H30 M2 21H30"/></svg></button></header>
 <main>
