@@ -196,11 +196,19 @@ def changes():
     settings = json.loads(text(p))
     hooks = settings.setdefault("hooks", {}).setdefault("PreToolUse", [])
     entry = {
-        "matcher": "^(mcp__t3_code(_direct)?__)?delegate_task$",
+        "matcher": "^(mcp__t3[-_]code(_direct)?__)?delegate_task$",
         "hooks": [{"type": "command", "command": command("guard.py"), "timeout": 8}],
     }
-    if entry not in hooks:
-        hooks.append(entry)
+
+    def add_guard(items):
+        # Update in place: a second guard would deny the one-shot admission.
+        for item in items:
+            if item.get("hooks") == entry["hooks"]:
+                item.update(entry)
+                return
+        items.append(entry)
+
+    add_guard(hooks)
     settings.setdefault(
         "statusLine", {"type": "command", "command": command("team.py") + " statusline"}
     )
@@ -212,7 +220,7 @@ def changes():
         payload = json.loads(text(target) or "{}")
         pre = payload.setdefault("hooks", {}).setdefault("PreToolUse", [])
         if entry not in pre:
-            pre.append(entry)
+            add_guard(pre)
             put(target, json.dumps(payload, indent=2) + "\n")
     if "# DevForge team guard" not in src:
         src = (

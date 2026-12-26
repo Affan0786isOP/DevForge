@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import re
 import tempfile
 import time
 import unittest
@@ -184,6 +185,22 @@ class InstallerTests(unittest.TestCase):
         plan = install.changes()
         install.apply(plan)
         self.assertEqual(install.changes(), {})
+
+    def test_guard_matches_t3_tool_and_upgrades_in_place(self):
+        self.prepare_home()
+        files = [self.home / ".claude/settings.json",
+                 *(self.home / h / "hooks.json" for h in (".codex_second", ".codex_third"))]
+        install.apply(install.changes())
+        for path in files:
+            settings = json.loads(path.read_text())
+            settings["hooks"]["PreToolUse"][0]["matcher"] = "^(mcp__t3_code(_direct)?__)?delegate_task$"
+            path.write_text(json.dumps(settings))
+        install.apply(install.changes())
+        for path in files:
+            (hook,) = json.loads(path.read_text())["hooks"]["PreToolUse"]
+            for tool in ("mcp__t3-code__delegate_task", "mcp__t3_code__delegate_task", "delegate_task"):
+                self.assertRegex(tool, hook["matcher"])
+            self.assertIsNone(re.search(hook["matcher"], "mcp__t3-code__task_status"))
 
     def test_plan_and_before_share_one_snapshot(self):
         self.prepare_home()
