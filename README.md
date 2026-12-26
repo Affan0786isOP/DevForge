@@ -16,6 +16,14 @@ python scripts/devforge.py get color-expert --section contrast
 
 Free text produces suggestions. An exact skill name requests that skill subject to its invocation policy. Review the applicable instructions before acting. A plan grants no permission to run commands or change files.
 
+MCP clients can use the same lookup without a checkout. In Claude Code:
+
+```sh
+claude mcp add --transport http devforge https://devforge.affan.co.in/mcp
+```
+
+The hosted server receives the request text you send. For private work or other setup details, see the [MCP server guide](docs/native-routing.md#mcp-server). Use either this server or installed skills in one client, not both.
+
 ## Project installation
 
 From a trusted DevForge checkout, run `python -m pip install PyYAML==6.0.4` in a virtual environment. Choose one command below. Replace `../my-project` with the destination project. The installer creates a new skills directory and refuses to overwrite an existing one. Codex and Gemini share a destination, so install once for both.

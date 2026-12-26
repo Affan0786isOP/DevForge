@@ -62,6 +62,8 @@ The hosted copy is the Vercel project `devforge-mcp`, which has no Git connectio
 vercel deploy --prod --local-config scripts/vercel-mcp.json --project devforge-mcp
 ```
 
+The hosted copy has no rate limit. Requests over 8,000 characters are rejected. Run `python scripts/test_devforge_mcp.py` before redeploying; without the `mcp` package it skips the protocol tests.
+
 ## Release gates
 
 Run `python -m unittest discover -s scripts -p 'test_native*.py'` and read the [evaluation](../evaluation/README.md). The stored report describes the original classifier revision. Catalog hashes also cover skill prose. The regression test re-scores both frozen suites against the live classifier without attributing historical timing measurements to the new catalog. Review both missed routes and unsafe activations before promotion. The schema is versioned for local callers. Automatic activation is outside this release.
