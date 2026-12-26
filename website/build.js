@@ -21,7 +21,7 @@ if (!rawSite.startsWith('https://') || /[?#\s\\]/.test(rawSite) ||
 site.pathname = site.pathname.replace(/\/?$/, '/')
 if (indexable && ![canonical, canonical.slice(0, -1)].includes(process.env.SITE_URL))
   throw Error('Indexable catalogue requires explicit SITE_URL at the canonical HTTPS root')
-const share = new URL('share.png', site).href
+const share = new URL('share.png', process.env.VERCEL_ENV === 'production' ? canonical : site).href
 const source = repo + '/blob/main/'
 const groups = Object.groupBy(skills, (s) => s.group)
 const featured = ['UIForge', 'AnimForge', 'QualityForge']
@@ -102,9 +102,10 @@ ${['Quality', 'Motion', 'UI']
 <rect x="172" y="284" width="146" height="146" rx="16" stroke-width="5"/>
 <image href="favicon.svg" x="180" y="292" width="130" height="130"/>
 </svg>`
-const title = `DevForge — ${skills.length} AI coding-agent skills`
-const meta =
-  'Browse skills for Claude Code, Codex, Gemini CLI and Antigravity’s local legacy layout. Find workflows by name, family or task with AutoForge.'
+const intro = 'DevForge is a free, open-source library of skills for AI coding agents.'
+const title = `DevForge — ${skills.length} skills for AI coding agents`
+const imageAlt = `DevForge: ${skills.length} skills for coding agents`
+const meta = `${intro} Browse ${skills.length} skills for Claude Code, Codex and Gemini CLI by name, family or task.`
 const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -112,8 +113,10 @@ const html = `<!doctype html>
 <title>${title}</title>
 <meta name="description" content="${meta}">
 <link rel="canonical" href="${canonical}">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'DevForge', url: canonical })}</script>
 ${indexable ? '' : '<meta name="robots" content="noindex, follow">'}
 <meta name="theme-color" content="#F4F6F8">
+<meta property="og:site_name" content="DevForge">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${meta}">
 <meta property="og:type" content="website">
@@ -121,12 +124,13 @@ ${indexable ? '' : '<meta name="robots" content="noindex, follow">'}
 <meta property="og:image" content="${escape(share)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DevForge skill catalogue">
+<meta property="og:image:alt" content="${escape(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${meta}">
 <meta name="twitter:image" content="${escape(share)}">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="twitter:image:alt" content="${escape(imageAlt)}">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload" href="fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="style.css"><script defer blocking="render" src="app.js"></script>
 </head><body>
@@ -137,12 +141,12 @@ ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload
 <main>
 <section class="hero">
 <h1>${skills.length} skills for<br> coding agents.</h1>
-<p>Give your agent one line.<br>AutoForge helps it choose the right skill.</p>
+<p>${intro} Design interfaces, write tests and review code with Claude Code, Codex or Gemini CLI.</p>
 <button hidden class="copy" id="start" aria-controls="line">${copyIcon} Copy starting line</button>
 <a class="explore" href="#skills">Explore skills ↓</a>
 <p class="instruction" id="line" translate="no" tabindex="0">${start}</p>
 ${folder}</section>
-<section id="how"><h2>How it works</h2><p>Ask your agent once. AutoForge finds a family, then a skill. Your agent checks the result. See <a href="${source}README.md#project-installation">project installation</a> for Claude Code, Codex, Gemini CLI and Antigravity’s local legacy layout.</p>
+<section id="how"><h2>How it works</h2><p>AutoForge helps your agent choose a skill. Your agent checks the result. <a href="${source}README.md#project-installation">Install skills in your project</a> from a trusted checkout. The installer also supports Antigravity’s legacy local layout. For read-only lookup without a checkout, connect an MCP client to <code translate="no">${canonical}mcp</code>. The <a href="${canonical}mcp">hosted MCP server</a> receives your request text. Use local lookup for private work. Choose one setup per client.</p>
 <button hidden id="play"></button>
 ${graph}</section>
 <section id="skills" tabindex="-1">
@@ -159,6 +163,7 @@ ${order.map(section).join('\n')}
 </section></main>
 <footer><div><h2>Lookup is a preview</h2><p>First choice correct on ${percent}% of eligible <a href="${source}evaluation/README.md">AI-generated blind test cases</a>. Target 95%. Human validation remains open.</p></div>
 <div><h2>Permissions</h2><p>Skills never grant permission to publish, install or delete.</p></div>
+<p>DevForge is a project by <a href="https://github.com/Affan0786isOP" translate="no">Affan0786isOP</a>. The <a href="${source}LICENSE">MIT License</a> covers only DevForge’s own work. Third-party material keeps its own licences. Four <a href="${source}.agent/skills/project-intelligence/PROVENANCE.md">Repowise guides</a> use AGPL-3.0-only.</p>
 <div class="bottom"><strong class="brand" translate="no">DevForge</strong><a href="${source}docs/third-party-notices.md">Sources &amp; licences ${arrow}</a>
 <details><summary>Credits</summary><p><a href="${source}SOURCES.md">Upstream sources</a> · <a href="fonts/sofia-sans.txt">Sofia Sans</a> · <a href="fonts/sofia-sans-extra-condensed.txt">Sofia Sans Extra Condensed</a> (SIL OFL). Design guided by UIForge, CreativeForge and AnimForge. Workflow, copy and review guided by AutoForge, VoiceForge, RankForge and QualityForge.</p></details>
 <a href="${repo}">GitHub ${arrow}</a></div></footer>
@@ -171,7 +176,7 @@ ${order.map(section).join('\n')}
 </body></html>`
 rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist')
-for (const file of ['style.css', 'app.js', 'favicon.svg', 'fonts', 'share.png'])
+for (const file of ['style.css', 'app.js', 'favicon.svg', 'favicon.png', 'fonts', 'share.png'])
   cpSync(file, 'dist/' + file, { recursive: true })
 writeFileSync('dist/index.html', html)
 
@@ -182,5 +187,5 @@ if (indexable) {
   writeFileSync('dist/sitemap.xml',
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
-    canonical + '</loc></url></urlset>\n')
+    canonical + '</loc></url><url><loc>' + canonical + 'mcp</loc></url></urlset>\n')
 }
