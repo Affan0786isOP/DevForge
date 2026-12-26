@@ -85,6 +85,15 @@ For frontend implementation or redesign, motion assets, dashboard components or 
 | [resume-checkpoint](../resume-checkpoint/SKILL.md) | resume-checkpoint | helper |
 | [reverse-engineer-anything](../REAForge/reverse-engineer-anything/SKILL.md) | reaforge | specialist |
 | [review-animations](../AnimForge/review-animations/SKILL.md) | animforge | explicit_only |
+| [robloxforge](../RobloxForge/SKILL.md) | robloxforge | owner |
+| [robloxforge-cinematics](../RobloxForge/cinematics/SKILL.md) | robloxforge | specialist |
+| [robloxforge-discovery](../RobloxForge/discovery/SKILL.md) | robloxforge | specialist |
+| [robloxforge-game-design](../RobloxForge/game-design/SKILL.md) | robloxforge | specialist |
+| [robloxforge-monetization](../RobloxForge/monetization/SKILL.md) | robloxforge | specialist |
+| [robloxforge-retention](../RobloxForge/retention/SKILL.md) | robloxforge | specialist |
+| [robloxforge-studio](../RobloxForge/studio/SKILL.md) | robloxforge | specialist |
+| [robloxforge-ui](../RobloxForge/ui/SKILL.md) | robloxforge | specialist |
+| [robloxforge-world](../RobloxForge/world/SKILL.md) | robloxforge | specialist |
 | [rustforge](../RustForge/SKILL.md) | rustforge | owner |
 | [screenshot-driven-ui](../screenshot-driven-ui/SKILL.md) | screenshot-driven-ui | owner |
 | [scroll-animations](../AnimForge/scroll-animations/SKILL.md) | animforge | specialist |

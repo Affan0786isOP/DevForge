@@ -1,5 +1,7 @@
 # Uniform 720p Baseline Aspect Ratio Scaling for Fixed-Viewport Stages & Desktop Pages
 
+> Project-specific reference for PULSE. Apply only when a project explicitly adopts these conventions. Other projects follow their own requirements and user instructions.
+
 ## Scope & Intent
 This rule governs responsive scaling across desktop views ($W \ge 768\text{px}$) in the PULSE application, guaranteeing geometric proportions, eliminating vertical clipping, and maintaining a canonical 1280×720 baseline.
 

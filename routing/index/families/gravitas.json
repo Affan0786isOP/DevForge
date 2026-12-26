@@ -1,1 +1,1 @@
-{"gravitas":{"mode":"owner","summary":"Use for software implementation, executing plans task-by-task, debugging, refactoring, review, migration, and other repository-changing engineering work where correctness must be verified. E"}}
+{"gravitas":{"mode":"owner","summary":"Use only when explicitly asked for Gravitas or its strict inline plan execution mode. Applies evidence and recovery checks within the active AutoForge workflow."}}

@@ -1,5 +1,7 @@
 {
+  "robloxforge": "roblox|luau|robux|rojo",
   "writing-skills": "skills?|skill\\.md",
+  "3jsforge-postprocessing": "post[ -]?processing|effectcomposer|unrealbloompass|bloom pass|(?:bloom|ssao|fxaa|smaa|depth of field).*(?:webgpu\\w*|three\\.?js|tsl)|(?:webgpu\\w*|three\\.?js|tsl).*(?:bloom|ssao|fxaa|smaa|depth of field)",
   "3jsforge-shaders": "shaders?|glsl|tsl",
   "3jsforge": "three\\.?js|3d|webgl\\w*|webgpu|glb|gltf|mesh|raycasting|buffergeometry|orbitcontrols|geometry|raycaster|pbr|fbx|gltfloader|instancing|cubemap",
   "rustforge": "rust|cargo|crate|tokio|serde|borrow checker|borrowed|unwrap|lifetimes?|crates?|rustc|clippy|borrow\\w*|impl|rustup|rustfmt",
@@ -16,6 +18,7 @@
   "security-audit": "security audit|insecure|vulnerabilit\\w*",
   "qualityforge": "bug hunt|hunt (?:for )?bugs?|dead code|unused (?:dependencies|packages)|overengineering|audit.*code|code quality|prune|codebase review|review comments|staged changes|test coverage|find.*bugs?|code audit|audit.*(?:tests?|coverage|dependencies|code)|dependencies|complexity|inspect|check.*(?:diff|patch)|review|regression\\w*|refactoring review|vulnerable|security|bugs?|flaky|dead (?:exports?|files?)",
   "blader-rewrite": "rewrite|humanize|rephrase",
+  "shir-validation": "shir|(?:validate|review|lint|check|audit)\\b.{0,70}\\b(?:writing|prose|rewrite|ai writing|ai tells|voice|copy)\\b|(?:prose|writing|rewrite) (?:review|validation|lint)|(?:validate|review|check|audit)\\b.{0,70}\\b(?:sounds? ai[- ](?:written|generated|authored)|(?:sounds?|reads?) like ai)\\b|(?:check|review|validate)(?: only)?(?: (?:this|the|my) (?:text|paragraph|sentence|message|draft|email(?: draft)?))? (?:for|against) (?:a |an |the )?[\\w-]{1,20}[- ](?:word|character) (?:limit|maximum|minimum|cap)",
   "voiceforge": "copy|writing|article|email|newsletter|tone|prose|headline|introductio[n]|pitch|essay\\w*|memo|announcement|blog post|write.*(?:guide|story|post|letter)|draft|edit.*(?:text|paragraph)|paragraph|sentences?|editorial|wording|polish.*(?:prose|text)|letters?|articles?|announcement\\w*|posts?|author|newsletters?|tagline|biography|bio|proofread|voice|readability|readers?|storytelling|narrative|captions?|dialogue|blog|press release|reword|grammar|blurb|message|apology|subject line",
   "uiforge": "charts?|buttons?|components?|dashboard|layout|interface|ui|ux|website|web page|landing page|navigation|form|dialog|typography|redesign|sidebar|spacing|screens?|homepage|frontend|prototype|design tokens|user interface|responsive|accessibility|usability|wireframe\\w*|mockup\\w*|modal|menus?|popover|tooltip|toast|tabs?|badges?|grid|header|footer|pages?|site|sidebars?|toolbars?|cards?|dropdown|tables?|font\\w*|css|icons?|widget|input|spacing|checkout|visual hierarchy|align\\w*|onboarding|design system",
   "mobile-native": "mobile|phone|overscroll|safe areas?|iphone|android",

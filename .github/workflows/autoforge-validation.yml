@@ -11,8 +11,9 @@ on:
       - "scripts/test-interface-workflows.py"
       - "scripts/skill_metadata.py"
       - "scripts/test_skill_inventory.py"
+      - "scripts/check_skill_shrinkage.py"
+      - "scripts/test_skill_shrinkage.py"
       - ".gitattributes"
-      - "claude/skills/**"
   pull_request:
     paths:
       - ".agent/skills/**"
@@ -23,18 +24,26 @@ on:
       - "scripts/test-interface-workflows.py"
       - "scripts/skill_metadata.py"
       - "scripts/test_skill_inventory.py"
+      - "scripts/check_skill_shrinkage.py"
+      - "scripts/test_skill_shrinkage.py"
       - ".gitattributes"
-      - "claude/skills/**"
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - run: python -m pip install PyYAML==6.0.4
@@ -45,14 +54,17 @@ jobs:
       - name: Validate targeted interface workflow references
         run: python scripts/test-interface-workflows.py
       - name: Verify generated packages against canonical skills
-        run: |
-          for source in .agent/skills/*/SKILL.md; do
-            dir=$(dirname "$source")
-            name=$(sed -n "s/^name: *//p" "$source" | head -1 | tr -d "\r")
-            diff -qr --exclude=__pycache__ "$dir" "claude/skills/$name"
-          done
+        run: python scripts/check_package.py
+      - run: python -m unittest discover -s .agent/skills/UIForge/color-expert/tests
       - name: Validate skill metadata, inventory and invocation rules
         run: python scripts/test_skill_inventory.py
+      - name: Test SKILL.md shrinkage check
+        run: python scripts/test_skill_shrinkage.py -v
+      - name: Check for large SKILL.md body shrinkage
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python scripts/check_skill_shrinkage.py "$PR_BASE_SHA"
       - name: Check UIForge search parity and data integrity
         working-directory: .agent/skills/UIForge/ui-ux-pro-max/scripts
         run: |

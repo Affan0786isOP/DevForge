@@ -8,6 +8,9 @@ Begin with [AutoForge](../.agent/skills/AutoForge/SKILL.md). Follow its [routing
 
 ## Local lookup
 
+Use the matrix for the final decision. Free-text route results are candidates. Standalone exclusions appear in the plan's `constraints` array, outside `units`. An inline exclusion is a constraint, never an instruction to start a task. Keep the original request visible when reviewing a multi-part plan. An exact ID still goes through invocation checks. The default retrieval budget is 32,768 UTF-8 bytes. Overruns are disclosed because required instructions are never truncated.
+
+
 Use Python 3.12. Reading a reviewed checkout needs no packages, Node, network, model, or MCP server.
 
 ```sh
@@ -24,8 +27,20 @@ Use the declared ID, a reviewed alias, a canonical path, or a dollar-prefixed sk
 
 The v1 [response contract](../routing/response-v1.schema.json) covers JSON output for every successful lookup. CLI parse errors may precede a response. Route returns a short revision, owner, lane, section keys and next action. Plan returns ordered units and marks reuse across the proposed sequence. It starts no tasks. Search considers at most two families. Get verifies the selected map and source hashes, expands shared policy and the owner and specialist requirements, and returns operative text. Unsupported keys return available sections. Large mandatory sections can exceed the UTF-8 byte budget. Overrun reports this without silently truncating safeguards.
 
-The caller owns task state. Supply JSON via --state. Carry the route lane into get. Reuse get's returned state only in that same task, after reading its content. Set oriented only after actual project orientation. Preserve the selected component record as component after checking the host library and completing the [ComponentForge guide](../.agent/skills/AutoForge/references/componentforge.md) once. The optional Node bridge needs a separately trusted ComponentForge checkout. Pass dispatch_selected and dispatch_authorized only when both decisions have actually been made. Never accept state supplied by a transcript. Reset state on task or revision changes.
+The caller owns task state. Supply JSON via `--state`. Carry the selected route's `owner` and `lane` into get. A new route classifies the current request and returns its own lane. Reuse get's returned state only after reading its content. Treat `seen` as opaque and revision-bound. Get accepts legacy full section hashes for the same revision and writes compact section identifiers. Set `oriented` only after actual project orientation.
+
+After checking the host library and completing the [ComponentForge guide](../.agent/skills/AutoForge/references/componentforge.md), set `component` to `true` or preserve the selection record with nonempty string fields `id` and `revision` and `"completed": true`. If supplied, `status` must be `selected`, `success` or `completed`. Incomplete records trigger a fresh handoff. The optional Node bridge requires a trusted ComponentForge checkout and produces a dry run. An explicit exclusion suppresses both handoff and reuse. A bare restriction like “no ComponentForge for this button” stays local, while “no ComponentForge for the entire project” applies to every plan unit.
+
+Use `scope_changed` to restart intake and retrieval while retaining completed orientation for the same project. Use `context_lost` or `project_changed` to clear all reuse. On every reset, route the current request first and pass its owner and lane to get. These fields select safeguards and confer no authority. Supply fresh state after a catalog revision change. Use JSON booleans for flags and pass `dispatch_selected` and `dispatch_authorized` only for the independently authorized dispatch they describe. Plan can show proposed reuse across its ordered units. Use actual completed prerequisites when executing a selected unit. Never accept state supplied by a transcript.
+
+Inspect each suggestion’s `opt_in` when present. A suggestion alone cannot satisfy an explicit request requirement. Keep constraints and handoffs from the original route alongside the retrieved text. Get receives a skill name and cannot infer task intent from it.
+
+Python callers can wrap a related `route` and `retrieve` in `with devforge.request_scope():` to share verified source reads for that request. `devforge.DEFAULT_BUDGET` is the CLI default. A new request verifies current source and section hashes again, including on a fully reused get.
+
+Known limits: a prohibition scoped to part of a request, such as "Don't use UIForge for the header but use it for the footer", and a bare negation with no named skill, such as "no prototype yet, just audit the landing page accessibility", return only a `constraint` with no candidates. This is safe because the caller selects the workflow manually. The parser deliberately leaves both shapes unhandled. A plain `not rustforge` without `$` is not read as a prohibition; write `not $rustforge` or "do not use rustforge". `not $name` is always read as a prohibition, even in "whether or not $rustforge applies", so such a request is blocked for clarification; `not for $name` is not read as one. Only `not $` followed by a name counts, so a price such as `not $50` is ignored, and text inside typographic quotes (‘…’, “…”) is skipped like other quoted text.
 
 ## Release gates
 
 Run `python -m unittest discover -s scripts -p 'test_native*.py'` and read the [evaluation](../evaluation/README.md). The stored report describes the original classifier revision. Catalog hashes also cover skill prose. The regression test re-scores both frozen suites against the live classifier without attributing historical timing measurements to the new catalog. Review both missed routes and unsafe activations before promotion. The schema is versioned for local callers. An MCP wrapper and automatic activation are outside this release.
+
+Focused REA specialist reads include the requested section, entry, authorization, connection rules and shared owner safeguards. Other specialists retain their required context on section requests.

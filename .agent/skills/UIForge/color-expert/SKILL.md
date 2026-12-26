@@ -30,7 +30,4 @@ Use the smallest applicable path. Preserve the user brief, project rules, approv
 Return results to the caller. UI craft owns hierarchy and polish, dark-mode engineering owns switching, persistence and flash prevention, and visual redesign preserves existing behaviour. Do not recursively invoke another design pass. Brand-kit creation, image generation and animation implementation stay outside this specialist.
 
 [Source, adaptation notes and optional research](references/sources.md)
-## DevForge Orchestration (Mandatory)
-- When this skill is invoked directly, invoke the `AutoForge` skill first to route the task through DevForge's central workflow, approval gates, and verification standards.
-- If invoked within an already active AutoForge workflow, do not re-enter AutoForge; continue within that workflow. This prevents recursive orchestration.
-- `AgentForge` is used only when AutoForge determines that subagents are actually needed. Do not invoke AgentForge for single-agent work.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

@@ -1,4 +1,13 @@
-# Preserve the upstream snapshot and the two repaired CRLF documents byte for byte.
+# Preserve the upstream snapshot and the repaired CRLF documents byte for byte.
 .agent/skills/DemoForge/references/ffmpeg/upstream/SKILL.md -text
 .agent/skills/brandkit-gen/SKILL.md -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
 .agent/skills/imagegen-frontend/SKILL.md -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+.agent/skills/ask-sonner/SKILL.md -text whitespace=cr-at-eol
+.agent/skills/gravitas/SKILL.md -text whitespace=cr-at-eol
+.agent/skills/project-intelligence/SKILL.md -text whitespace=cr-at-eol
+.agent/skills/write-swift/SKILL.md -text whitespace=cr-at-eol
+.agent/skills/writing-skills/SKILL.md -text whitespace=cr-at-eol
+*.sh text eol=lf
+.agent/skills/AgentForge/subagent-driven-development/scripts/* text eol=lf
+.agent/skills/gravitas/scripts/* text eol=lf
+.agent/skills/UIForge/ui-craft/scripts/impeccable text eol=lf

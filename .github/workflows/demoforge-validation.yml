@@ -12,60 +12,48 @@ on:
   push:
     paths:
       - ".agent/skills/DemoForge/**"
-      - "claude/skills/demoforge/**"
       - ".agent/skills/DemoForge/scripts/**"
       - ".agent/skills/DemoForge/assets/sfx/**"
       - ".agent/skills/DemoForge/references/production-craft-standard.md"
       - ".agent/skills/DemoForge/references/step-3-compose.md"
       - ".agent/skills/DemoForge/references/visual-direction/story-and-visual-qa.md"
-      - "claude/skills/demoforge/assets/sfx/**"
-      - "claude/skills/demoforge/scripts/**"
-      - "claude/skills/demoforge/references/production-craft-standard.md"
-      - "claude/skills/demoforge/references/step-3-compose.md"
-      - "claude/skills/demoforge/references/step-4-deliver.md"
-      - "claude/skills/demoforge/references/visual-direction/story-and-visual-qa.md"
-      - "claude/skills/demoforge/SKILL.md"
       - ".agent/skills/DemoForge/references/step-2-plan.md"
       - ".agent/skills/DemoForge/references/step-4-deliver.md"
       - ".agent/skills/DemoForge/SKILL.md"
       - ".agent/skills/DemoForge/references/ffmpeg/**"
-      - "claude/skills/demoforge/references/ffmpeg/**"
-      - "claude/skills/demoforge/scripts/test_ffmpeg_integration.py"
       - ".github/workflows/demoforge-validation.yml"
   pull_request:
     paths:
       - ".agent/skills/DemoForge/**"
-      - "claude/skills/demoforge/**"
       - ".agent/skills/DemoForge/scripts/**"
       - ".agent/skills/DemoForge/assets/sfx/**"
       - ".agent/skills/DemoForge/references/production-craft-standard.md"
       - ".agent/skills/DemoForge/references/step-3-compose.md"
       - ".agent/skills/DemoForge/references/visual-direction/story-and-visual-qa.md"
-      - "claude/skills/demoforge/assets/sfx/**"
-      - "claude/skills/demoforge/scripts/**"
-      - "claude/skills/demoforge/references/production-craft-standard.md"
-      - "claude/skills/demoforge/references/step-3-compose.md"
-      - "claude/skills/demoforge/references/step-4-deliver.md"
-      - "claude/skills/demoforge/references/visual-direction/story-and-visual-qa.md"
-      - "claude/skills/demoforge/SKILL.md"
       - ".agent/skills/DemoForge/references/step-2-plan.md"
       - ".agent/skills/DemoForge/references/step-4-deliver.md"
       - ".agent/skills/DemoForge/SKILL.md"
       - ".agent/skills/DemoForge/references/ffmpeg/**"
-      - "claude/skills/demoforge/references/ffmpeg/**"
-      - "claude/skills/demoforge/scripts/test_ffmpeg_integration.py"
       - ".github/workflows/demoforge-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validator:
-    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m pip install PyYAML==6.0.4
-      - run: python3 scripts/sync-claude-skills.py
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
+      - run: python -m pip install PyYAML==6.0.4
+      - run: python scripts/sync-claude-skills.py
       - name: Run standard-library tests
         working-directory: .agent/skills/DemoForge/scripts
         run: |
@@ -77,7 +65,7 @@ jobs:
       - name: Check canonical and Claude DemoForge mirror parity
         run: |
           set -euo pipefail
-          cmp .agent/skills/DemoForge/SKILL.md claude/skills/demoforge/SKILL.md
+          python scripts/check_package.py
           cmp .agent/skills/DemoForge/assets/sfx/README.md claude/skills/demoforge/assets/sfx/README.md
           cmp .agent/skills/DemoForge/assets/sfx/source-manifest.json claude/skills/demoforge/assets/sfx/source-manifest.json
           cmp .agent/skills/DemoForge/references/audio.md claude/skills/demoforge/references/audio.md
@@ -96,14 +84,15 @@ jobs:
 
 
   ffmpeg-smoke:
-    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m pip install PyYAML==6.0.4
-      - run: python3 scripts/sync-claude-skills.py
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
+      - run: python -m pip install PyYAML==6.0.4
+      - run: python scripts/sync-claude-skills.py
       - name: Install FFmpeg and a deterministic text-rendering font
         run: |
           sudo apt-get update
@@ -112,23 +101,23 @@ jobs:
         run: python -m unittest discover -s .agent/skills/DemoForge/scripts -p "test_*integration.py" -v
 
   hyperframes-render:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m pip install PyYAML==6.0.4
-      - run: python3 scripts/sync-claude-skills.py
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
-      - uses: actions/setup-node@v4
+      - run: python -m pip install PyYAML==6.0.4
+      - run: python scripts/sync-claude-skills.py
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22.19.0"
       - name: Install FFmpeg, fonts and image inspection dependency
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
-          python -m pip install --disable-pip-version-check Pillow
+          python -m pip install --disable-pip-version-check Pillow==13.0.0
       - name: Render all audio modes through HyperFrames
         env:
           REQUESTED_DURATION: ${{ github.event.inputs.duration_seconds || vars.DEMOFORGE_RENDER_TEST_DURATION_SECONDS || '24' }}
@@ -139,21 +128,22 @@ jobs:
             --output-dir "$RUNNER_TEMP/demoforge-hyperframes"
       - name: Publish HyperFrames videos, posters, contact sheets and QA reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: demoforge-hyperframes-renders-${{ github.run_id }}
           path: ${{ runner.temp }}/demoforge-hyperframes/
           if-no-files-found: warn
           retention-days: 14
   sfx-restore:
-    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m pip install PyYAML==6.0.4
-      - run: python3 scripts/sync-claude-skills.py
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
+      - run: python -m pip install PyYAML==6.0.4
+      - run: python scripts/sync-claude-skills.py
       - name: Restore all 260 pinned SFX assets into an isolated directory
         run: |
           python .agent/skills/DemoForge/scripts/sync_sfx_assets.py \

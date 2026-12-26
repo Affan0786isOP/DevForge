@@ -1,12 +1,29 @@
 """Offline, advisory DevForge lookup. No skill scripts are executed."""
 
 import argparse, json, re, sys, hashlib
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__" and sys.flags.isolated:
     sys.path.insert(0, str(ROOT / "scripts"))
 INDEX = ROOT / "routing/index"
+DEFAULT_BUDGET = 32768
+_sources = ContextVar("request_sources", default=None)
+
+
+@contextmanager
+def request_scope():
+    """Share verified sources within one synchronous lookup request."""
+    if _sources.get() is not None:
+        yield
+        return
+    token = _sources.set({})
+    try:
+        yield
+    finally:
+        _sources.reset(token)
 
 
 def read(path):
@@ -14,14 +31,16 @@ def read(path):
 
 
 def clean(query):
-    return (
+    # Whitespace is collapsed so no later pattern rescans long runs of it.
+    return " ".join(
         re.sub(
-            r'(?ms)^\s*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|(?<!\w)\x27[^\x27]*\x27',
+            r'(?ms)^\s*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|‘(?:[^’]|’(?=\w))*’|(?<!\w)\x27[^\x27]*\x27',
             " ",
             query,
         )
-        .strip()
+        .replace("\u2019", "'")  # after quote stripping, so no new quoted spans appear
         .casefold()
+        .split()
     )
 
 
@@ -43,6 +62,7 @@ def matches(q):
         if re.search(r"\b(?:" + pattern + r")\b", q):
             scores[name] = 10
     for names, boost in [
+        ("3jsforge-postprocessing shir-validation", 12),
         ("mobile-native color-expert dark-mode-engineering", 3),
         ("3jsforge-shaders seo-technical seo-schema seo-sitemap", 7),
         (
@@ -232,6 +252,7 @@ def search(query, limit):
             score = (
                 (100 if n == exact else 0)
                 + (20 if n in names else 0)
+                + (5 if names and n == names[0] else 0)
                 + len(words & set(re.findall(r"\w+", n + " " + row["summary"].lower())))
             )
             if score:
@@ -270,96 +291,310 @@ def source(name):
     return index, text.splitlines(keepends=True)
 
 
+def verified_source(name):
+    cache = _sources.get()
+    key = C["revision"], name
+    if cache is None:
+        return source(name)
+    if key not in cache:
+        cache[key] = source(name)
+    return cache[key]
+
+
+LIFECYCLE = "autoforge:software-development-lifecycle"
+LIFECYCLE_REFERENCE = "autoforge:software-lifecycle-reference"
+SOFTWARE_OWNERS = {"autoforge", "rustforge", "write-swift", "3jsforge"}
+
+
 def requirements(owner, target, software):
-    keys = [
-        "universal-entry-contract",
-        "adhd-aware-interaction-defaults-always-active",
-        "universal-authority-and-safety-boundaries",
-        "delegation-boundary",
-        "task-size-policy",
-    ]
-    if software:
-        keys += ["software-development-lifecycle"]
-    required = ["autoforge:" + key for key in keys]
-    for n in dict.fromkeys([owner, target]):
-        if n and n != "autoforge":
+    required = []
+    for n in dict.fromkeys(["autoforge", owner, target]):
+        if not n:
+            continue
+        meta, _ = verified_source(n)
+        keys = C["skills"][n].get("required")
+        if keys is None:
             required.append(n + ":required")
+            continue
+        for key in sorted(keys, key=lambda key: meta["sections"][key][0]):
+            request = n + ":" + key
+            if request != LIFECYCLE or software:
+                required.append(request)
     return required
 
 
-def route(query, state=None):
-    state = {} if state is None else state
-    if state.get("seen") and not state.get("revision"):
+def task_state(state):
+    if state is None:
+        return {}
+    if not isinstance(state, dict):
+        raise ValueError("expected state object")
+    for key in ("intake", "oriented", "dispatch_selected", "dispatch_authorized",
+                "scope_changed", "context_lost", "project_changed"):
+        if key in state and not isinstance(state[key], bool):
+            raise ValueError(f"state.{key} must be boolean")
+    if "lane" in state and state["lane"] not in ("domain", "software"):
+        raise ValueError("invalid state lane")
+    if "owner" in state and (not isinstance(state["owner"], str) or state["owner"] not in C["skills"]):
+        raise ValueError("invalid state owner")
+    if "component" in state and not isinstance(state["component"], (bool, dict)):
+        raise ValueError("expected component record or boolean")
+    component = state.get("component")
+    if isinstance(component, dict):
+        # A bridge dry run alone does not confirm that the host checks passed.
+        if (component.get("completed") is not True
+                or component.get("status", "selected") not in ("selected", "success", "completed")
+                or not all(isinstance(component.get(k), str) and component[k].strip()
+                           for k in ("id", "revision"))):
+            state = dict(state, component=False)
+    previous = state.get("seen", [])
+    if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):
+        raise ValueError("state.seen must be a list of strings")
+    if previous and not state.get("revision"):
         raise ValueError("missing state revision")
     if state.get("revision", C["revision"]) != C["revision"]:
         raise ValueError("stale task")
+    for token in previous:
+        if token == "lifecycle=1" or re.fullmatch(r"(?:lifecycle|[a-f0-9]{64}:\d+):[a-f0-9]{64}", token):
+            continue
+        skill, _, mask = token.partition("=")
+        if skill not in C["skills"] or not re.fullmatch(r"[a-f0-9]+", mask):
+            raise ValueError("invalid section reuse")
+    # The caller supplies the current selection to get. A reset revokes reuse
+    # and dispatch decisions, without dropping that selection's software gate.
+    if state.get("context_lost") or state.get("project_changed") or state.get("scope_changed"):
+        current = {key: state[key] for key in ("owner", "lane") if key in state}
+        if state.get("oriented") and not (state.get("context_lost") or state.get("project_changed")):
+            current["oriented"] = True
+        return current
+    return state
+
+
+def software_work(owner, target, query):
+    if owner not in ("uiforge", "qualityforge", "animforge", "reaforge", "rankforge", "robloxforge", "ask-sonner", "screenshot-driven-ui"):
+        return False
+    # In "review the patch" the patch is evidence. "Review and patch" requests work.
+    action = r"(?:fix|add|implement|build|patch|refactor|integrate|code|edit|update|write|create|make)"
+    requested = re.search(rf"(?:^|[:,] |\b(?:and|then|to) )(?:also )?({action})\b", query)
+    if re.search(r"\b(?:review|audit|inspect)\b", query) and not requested:
+        return False
+    if requested and requested[1] in ("implement", "integrate", "patch", "refactor", "fix", "code", "edit", "update"):
+        return True
+    # Ignore only the design deliverable, preserving any separate implementation action.
+    framework = r"(?:react|luau|vue|svelte|next\.js|angular|roblox studio)"
+    query = re.sub(
+        r"\b(?:create|make|build|add|write) (?:(?:a|an|the|this|some) )?"
+        r"(?:(?!(?:from|using|matching|like|per)\b)[\w-]+ ){0,2}(?:mockups?|wireframes?)\b"
+        rf"(?! (?:in|using|with) {framework}\b)", "", query)
+    return bool(target == "robloxforge-studio" or re.search(
+        r"\b(?:fix|add|build|implement|integrate|patch|refactor)\b"
+        rf"|\b(?:create|make|write|set up)\b.{{0,80}}\b{framework}\b",
+        query))
+
+
+@request_scope()
+def route(query, state=None):
+    state = task_state(state)
+    q = clean(query)
+    parts = re.split(rf"\b({NEGATION})\b", q, maxsplit=1)
+    constraint = "".join(parts[1:]).strip()
+    denied = excluded(constraint)
+    if not denied:
+        return select_route(query, state)
+    positive = parts[0].strip(" ,.;")
+    if not positive:
+        return result("constraint", constraint=constraint)
+    answer = select_route(positive, state)
+    answer["constraint"] = constraint
+    return exclude_workflows(answer, denied, constraint)
+
+
+def select_route(query, state, *, lane=None):
     r = select(query, state)
     if r["status"] != "match":
         return r
     q = clean(query)
     owner = r["owner"]
     target = r.get("specialist")
-    software = owner in ("autoforge", "rustforge", "write-swift", "3jsforge") or (
-        owner in ("uiforge", "qualityforge", "animforge", "reaforge", "rankforge")
-        and bool(
-            re.search(
-                r"\b(?:fix|add|implement|build|patch|project|repository|pull request|diff|refactor|codebase)\b",
-                q,
-            )
-        )
-    )
-    if (
-        state.get("owner")
-        and state["owner"] != owner
-        and target is None
-        and owner == "autoforge"
-        and not r["reason"] == "exact"
-    ):
-        owner = r["owner"] = state["owner"]
-        if (
-            owner not in C["skills"]
-            or C["skills"][owner]["mode"] != "owner"
-            or owner == "agentforge"
-        ):
-            raise ValueError("invalid active owner")
-    if state.get("intake"):
+    software = (owner in SOFTWARE_OWNERS or lane == "software"
+                or (lane != "domain" and software_work(owner, target, q)))
+    if state.get("intake") is True:
         r["intake"] = "reuse"
     if software:
-        r["orientation"] = "reuse" if state.get("oriented") else "required"
+        r["orientation"] = "reuse" if state.get("oriented") is True else "required"
     r["lane"] = "software" if software else "domain"
     r["required"] = requirements(owner, target, software)
-    for name in dict.fromkeys(k.split(":")[0] for k in r["required"]):
-        source(name)
-    if owner == "uiforge" and re.search(
-        r"\b(?:components?|charts?|buttons?|navbar|dialog|carousel|icons?|toast|reusable)\b",
+    if owner == "uiforge" and (software or target == "pick-ui-library") and re.search(
+        r"\b(?:components?|charts?|buttons?|navbar|dialog|carousel|icons?|toast|reusable|dashboard)\b",
         q,
     ):
         if state.get("component"):
             r["component"] = "reuse"
         else:
             r["handoffs"] = [C["skills"]["uiforge"]["handoff"]]
-    if owner != "creativeforge" and re.search(
+    if owner != "creativeforge" and target not in ("pixel-perfect", "web-design-guidelines") and re.search(
         r"\b(?:brainstorm|creative freedom|open to ideas|explore directions)\b", q
+    ) and not re.search(
+        r"\b(?:fix|bug|security|accessibility|audit|review|approved|pixel-perfect|exact match|fixed reference|technical writing|rewrite)\b"
+        r"|\b(?:screenshot|reference|mockup|design)\b.{0,80}\bexactly\b"
+        r"|\b(?:exact (?:screenshot|reference|mockup|design)|pixel[ -]for[ -]pixel)\b", q
     ):
         r["optional"] = ["creativeforge"]
     if owner == "animforge" and "review" in q:
         r["warnings"] = ["review-animations is explicit-only"]
     if owner == "qualityforge" and re.search(r"bug|hunt", q):
         r["warnings"] = ["bug-hunt is explicit-only"]
+    opt_ins = C["skills"][owner].get("specialist_opt_ins", [])
+    for name in opt_ins:
+        if target is None or target == name:
+            r.setdefault("warnings", []).append(f"{name} requires an explicit request. {C['skills'][name]['opt_in']}")
     r["next"] = "Read required sections. Verify before delivery."
     return r
 
 
-def plan(query, state=None):
-    shared = dict(state or {})
+NEGATION = r"(?:do not|don't|never|without|avoid|exclude|no|not(?=\s+\$\d*[a-z]{2}))"  # bare "not" only before an explicit $name, never a price
+POLITE = rf"^please\s+(?={NEGATION}\b)"
+NEGATOR = NEGATION + r"\b"
+VERB = r"(?:use|using|invoke|invoking|run|running|call|calling|apply|applying|follow|following)"
+ADVERBS = {"ever", "again", "just", "also", "please"}
+JOINERS = {",", "or", "and", "nor"}
+RESOURCES = {"test", "tests", "validation", "suite", "script", "scripts", "docs", "file", "files", "check", "checks"}
+GLOBAL_SCOPE = re.compile(r"(?:(?:for|in|across|throughout) (?:the |this )?(?:entire |whole )?(?:project|task|request)"
+                          r"|(?:project|task|request)[ -]wide)(?=$| ,| (?:and|but|or)\b)")
+
+
+def excluded(text, invoked_only=False):
+    """Skill ids ruled out for the whole request, whatever target a prohibition names (blocks when in doubt); linear word scan."""
+    denied = set()
+    for segment in re.split(rf"\b{NEGATOR}", text)[1:]:
+        sentence = re.split(r"[.;!?](?:\s|$)", segment)[0]
+        words = [w for w in re.findall(r"\$?[\w-]+|,", sentence) if w not in ADVERBS]
+        i = 0
+        while i < len(words) and (re.fullmatch(VERB, words[i]) or i and words[i] in JOINERS):
+            i += 1
+        invoked = i or "".join(words[:1]).startswith("$")
+        names, expect = [], True
+        for i in range(i, len(words)):
+            word = words[i]
+            if expect:
+                if word not in JOINERS | {"the", "a", "an", "any", "either"} and not (words[i - 1] != "," and re.fullmatch(VERB, word)):
+                    names.append(word)
+                    expect = False
+            elif word in JOINERS:
+                expect = True
+            elif word in RESOURCES:
+                if not names[-1].startswith("$"):
+                    names[-1] = ""  # "the X tests" describes files, not an invocation
+            elif word not in {"workflow", "skill"}:
+                break
+        # Bare names normally apply only to this unit, unless explicitly scoped globally.
+        if invoked_only and not invoked and not GLOBAL_SCOPE.match(" ".join(words[i:i + 5])):
+            continue
+        for name in (n.lstrip("$") for n in names):
+            if name == "componentforge":
+                denied.add(name)
+            elif name in C["aliases"]:
+                denied.add(C["aliases"][name])
+    return denied
+
+
+def exclude_workflows(response, denied, constraint):
+    """Preserve explicit exclusions, including those in a separate plan clause."""
+    if not denied:
+        return response
+    if response["status"] in ("match", "explicit_only"):
+        required = {item.split(":")[0] for item in response.get("required", [])}
+        if denied & (required | {response.get("owner"), response.get("specialist")}):
+            return result("blocked", reason="Requested workflow conflicts with an exclusion.",
+                          constraint=constraint, next="Clarify the conflicting instructions.")
+        if "componentforge" in denied:
+            response.pop("handoffs", None)
+            response.pop("component", None)
+        if "optional" in response:
+            response["optional"] = [name for name in response["optional"] if name not in denied]
+            if not response["optional"]:
+                del response["optional"]
+    if response["status"] == "candidates":
+        allowed = [hit for hit in response.get("candidates", [])
+                   if hit["id"] not in denied and C["skills"][hit["id"]]["owner"] not in denied]
+        if not allowed:
+            return result("ambiguous", constraint=constraint)
+        response["candidates"] = allowed
+    return response
+
+
+@request_scope()
+def advisory(query, state=None, limit=3):
+    """Only exact requests can select a workflow. Preserve exclusions for review."""
+    state = task_state(state)
+    q = re.sub(POLITE, "", clean(query))
+    leading = re.match(
+        rf"^({NEGATION}\b[^,]+),\s*(?:but\s+)?"
+        r"((?:use|run|fix|design|audit|review|build|implement|write|create|test|check|draft|explain|summarize)\b.+)$", q)
+    if leading:
+        answer = advisory(leading[2], state, limit)
+        answer["constraint"] = " ".join(filter(None, [leading[1], answer.get("constraint")]))
+        return exclude_workflows(answer, excluded(leading[1]), answer["constraint"])
+    parts = re.split(rf"\b({NEGATION})\b", q, maxsplit=1)
+    positive = parts[0]
+    constraint = "".join(parts[1:]).strip()
+    positive = positive.strip(" ,.;")
+    if not positive:
+        return result("constraint" if constraint else "ambiguous", constraint=constraint)
+    r = route(positive, state)
+    if r["status"] == "match" and r.get("reason") != "exact":
+        hits = search(positive, limit).get("results", [])
+        r = result("candidates", candidates=hits,
+                   next="Check the AutoForge matrix and exclusions before selecting a workflow.")
+    if constraint:
+        r["constraint"] = constraint
+        return exclude_workflows(r, excluded(constraint), constraint)
+    return r
+
+
+@request_scope()
+def plan(query, state=None, *, suggest=False):
+    shared = dict(task_state(state))
     units = []
-    for unit in re.split(
-        r"\s*(?:[,;]\s*(?:and\s+)?then\s+|;|\band then\b|\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b))\s*",
-        clean(query),
-    ):
+    constraints = []
+    # A coordinated verb can still be governed by a preceding prohibition.
+    clauses = re.split(r"\s*(?:[,;]\s*(?:and\s+)?then\s+|;|\band then\b)\s*", clean(query))
+    work = []
+    for clause in clauses:
+        if suggest and re.search(rf"\b{NEGATION}\b", clause):
+            if re.match(r"^no\s+", clause):
+                work.extend(re.split(r"\band\s+(?=(?:review|fix|build|create|write|audit)\b)", clause))
+            else:
+                work.append(clause)
+        else:
+            # "a tool to inspect clips and find where motion would help" describes the tool.
+            motion = ("" if re.search(r"\b(?:to|that|which)\b|:", clause.split("find where motion")[0])
+                      else r"|find\s+where\s+motion\s+(?:would|could|should|can|might)\b")
+            work.extend(re.split(
+                r"\s*\band\s+(?=(?:audit|review|build|animate|rewrite|design|implement|create|write|source|record|optimize|draft|check|test|fix|add)\b"
+                + motion + r"|remove\s+its\s+(?:\w+\s+)?animations?\b)",
+                clause,
+            ))
+    requests = []
+    for unit in work:
+        unit = re.sub(POLITE, "", unit)
         if not unit:
             continue
-        selected = route(unit, shared)
+        if (suggest or excluded(unit)) and re.match(rf"^{NEGATION}\b", unit):
+            clause = advisory(unit, shared)
+            if clause["status"] == "constraint":
+                constraints.append(clause["constraint"])
+                continue
+        requests.append(unit)
+    # Collected up front: a later unit's exclusion also governs the earlier ones.
+    denied = set().union(*(excluded(c) for c in constraints), *(excluded(u, True) for u in requests))
+    for i, unit in enumerate(requests):
+        if i:
+            shared.pop("dispatch_selected", None)
+            shared.pop("dispatch_authorized", None)
+        selected = advisory(unit, shared) if suggest else route(unit, shared)
+        if denied:
+            selected = exclude_workflows(selected, denied, "; ".join(
+                constraints + ["excluded: " + ", ".join(sorted(denied))]))
         if selected["status"] == "match":
             shared["intake"] = True
             if selected.get("orientation") == "required":
@@ -369,52 +604,78 @@ def plan(query, state=None):
         units.append(selected)
     return result(
         "match"
-        if units and all(u["status"] == "match" for u in units)
-        else "ambiguous",
+        if units and not constraints and all(u["status"] == "match" for u in units)
+        else "constraint" if constraints and not units else "ambiguous",
         units=units,
+        constraints=constraints,
         next="Review prerequisites in order. No work started.",
     )
 
 
+@request_scope()
 def retrieve(name, section, budget, state):
+    state = task_state(state)
     target = C["aliases"].get(name.casefold())
     if not target:
         return result("unavailable")
-    r = route("$" + target, state)
+    # A lane hint describes the selected owner for this get, never a new query.
+    owner = C["skills"][target]["owner"]
+    lane = state.get("lane") if state.get("owner", owner) == owner else None
+    r = select_route("$" + target, state, lane=lane)
     if r["status"] != "match":
         return r
-    if state.get("lane") == "software" and r["lane"] != "software":
-        r["lane"] = "software"
-        r["required"] = requirements(r["owner"], target, True)
-    index, _ = source(target)
+    index, _ = verified_source(target)
     if section and section not in index["sections"]:
         return result("unavailable", available=list(index["sections"]))
-    cache = {}
-    seen = set(state.get("seen", []))
-    content = []
-    cost = 0
+    if section:
+        r["required"] = [
+            selected
+            for request in r["required"]
+            for selected in focused_requirement(request, target)
+        ]
+    requested = {}
     for request in r["required"] + ([target + ":" + section] if section else []):
         skill, key = request.split(":", 1)
-        if skill not in cache:
-            cache[skill] = source(skill)
-        meta, lines = cache[skill]
-        keys = meta["sections"] if key == "required" else [key]
-        for k in keys:
-            if key == "required" and re.search(
-                r"^(?:examples?|routing-smoke-tests|specialist-skill-index|optional-creative-direction|further-reading)(?:-|$)",
-                k,
-            ):
-                continue
+        requested.setdefault(skill, []).append(key)
+    seen = set(state.get("seen", []))
+    content = []
+    for skill, keys in requested.items():
+        meta, lines = verified_source(skill)
+        offsets = sorted({entry[0] for entry in meta["sections"].values()})
+        bits = {lo: 1 << i for i, lo in enumerate(offsets)}
+        mask = 0
+        for token in sorted(seen):
+            if token.startswith(skill + "="):
+                value = token.split("=", 1)[1]
+                if len(value) > (len(offsets) + 3) // 4:
+                    raise ValueError("invalid section reuse for " + skill)
+                mask |= int(value, 16)
+                seen.remove(token)
+        if mask >= 1 << len(offsets):
+            raise ValueError("invalid section reuse for " + skill)
+        if "required" in keys:
+            keys = [k for k in keys if k != "required"] + [
+                k for k in meta["sections"]
+                if k not in C["skills"][skill].get("sections", {}) and not re.search(
+                    r"^(?:examples?|routing-smoke-tests|further-reading)(?:-|$)", k
+                )
+            ]
+        for k in sorted(dict.fromkeys(keys), key=lambda key: meta["sections"][key][0]):
             lo, hi, checksum = meta["sections"][k]
             text = "".join(lines[lo:hi])
             if sha(text) != checksum:
                 raise ValueError("invalid section " + k)
             identity = meta["sha"] + ":" + str(lo) + ":" + checksum
-            if identity in seen:
-                continue
-            seen.add(identity)
-            content.append({"key": skill + ":" + k, "text": text})
-            cost += len(text.encode())
+            key = skill + ":" + k
+            if not (mask & bits[lo] or identity in seen):
+                content.append({"key": key, "text": text})
+            seen.discard(identity)
+            mask |= bits[lo]
+            if key == LIFECYCLE:
+                append_lifecycle(seen, content)
+        if mask:
+            seen.add(f"{skill}={mask:x}")
+    cost = sum(len(item["text"].encode()) for item in content)
     r.update(
         content=content,
         bytes=cost,
@@ -424,11 +685,34 @@ def retrieve(name, section, budget, state):
             "seen": sorted(seen),
             "owner": r["owner"],
             "intake": True,
-            "lane": state.get("lane", r["lane"]),
+            "lane": r["lane"],
             **{k: v for k, v in state.items() if k in ("oriented", "component")},
         },
     )
     return r
+
+
+def focused_requirement(request, target):
+    skill, key = request.split(":", 1)
+    group = C["skills"][target].get("focused", {}).get(skill)
+    return [skill + ":" + key for key in group] if key == "required" and group else [request]
+
+
+@request_scope()
+def append_lifecycle(seen, content):
+    guide = ROOT / ".agent/skills/AutoForge/references/software-lifecycle.md"
+    cache = _sources.get()
+    key = C["revision"], guide
+    if key not in cache:
+        text = guide.read_text(encoding="utf-8")
+        if sha(text) != C["lifecycle"]:
+            raise ValueError("stale software lifecycle reference")
+        cache[key] = text
+    legacy = "lifecycle:" + C["lifecycle"]
+    if "lifecycle=1" not in seen and legacy not in seen:
+        content.append({"key": LIFECYCLE_REFERENCE, "text": cache[key]})
+    seen.discard(legacy)
+    seen.add("lifecycle=1")
 
 
 def main():
@@ -441,7 +725,7 @@ def main():
     parser.add_argument("--catalog", action="store_true")
     parser.add_argument("--section")
     parser.add_argument("--state", type=json.loads, default={})
-    parser.add_argument("--budget", type=int, default=3200, help="UTF-8 byte budget")
+    parser.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="Advisory UTF-8 byte budget, never truncates safeguards")
     args = parser.parse_args()
     if not isinstance(args.state, dict):
         raise ValueError("expected object")
@@ -458,8 +742,8 @@ def main():
     if args.command == "get":
         return retrieve(args.query, args.section, args.budget, args.state)
     if args.command == "plan":
-        return plan(args.query, args.state)
-    return route(args.query, args.state)
+        return plan(args.query, args.state, suggest=True)
+    return advisory(args.query, args.state, args.limit)
 
 
 if __name__ == "__main__":

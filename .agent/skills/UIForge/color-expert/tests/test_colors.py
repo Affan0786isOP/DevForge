@@ -80,7 +80,7 @@ class TestColor(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)/'tokens.json'
             p.write_text(cli('generate-palette','#235675'))
-            doc = json.loads(p.read_text())
+            doc = json.loads(p.read_text(encoding='utf-8'))
             self.assertEqual(json.loads(cli('export-tokens',p,'--format','json')),doc)
             output = cli('export-tokens',p)
             self.assertEqual(output.strip(),css(doc))
@@ -119,7 +119,7 @@ class TestColor(unittest.TestCase):
             self.assertEqual(json.loads(cli('extract-palette',path)),[{'hex':'#ff0000','share':1}])
 
     def test_routing_contract(self):
-        index = (ROOT.parent/'SKILL.md').read_text()
+        index = (ROOT.parent/'SKILL.md').read_text(encoding='utf-8')
         rows = [r for r in index.splitlines() if r.startswith('| [`')]
         self.assertEqual(len(rows),13)
         row, = [r for r in rows if '(color-expert/SKILL.md)' in r]
@@ -127,5 +127,9 @@ class TestColor(unittest.TestCase):
             self.assertIn(phrase,row)
         for name in ('prototype','pixel-perfect','ui-ux-pro-max','ui-craft',
                      'dark-mode-engineering','visual-redesign','landing-page-design'):
-            self.assertIn('../color-expert/SKILL.md',(ROOT.parent/name/'SKILL.md').read_text())
+            self.assertIn('../color-expert/SKILL.md',(ROOT.parent/name/'SKILL.md').read_text(encoding='utf-8'))
         self.assertGreaterEqual(index.count('Explicit opt-in only'),2)
+
+
+if __name__ == '__main__':
+    unittest.main()

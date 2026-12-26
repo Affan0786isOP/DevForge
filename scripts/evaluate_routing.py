@@ -2,6 +2,9 @@
 
 import sys, json, hashlib, math, time, subprocess
 from pathlib import Path
+from collections import Counter, defaultdict
+from contextlib import nullcontext
+from statistics import median
 import devforge as d
 
 BASE = d.ROOT / "evaluation"
@@ -78,17 +81,54 @@ def score(rows):
     }
 
 
+def public_score(rows):
+    """Score public suggestions and exact selections separately, including misses."""
+    candidates, owners, exact, plans = [], [], [], []
+    statuses = Counter()
+    constraints = leaks = 0
+    for _, label, q in rows:
+        r = d.advisory(q)
+        statuses[r["status"]] += 1
+        plan = d.plan(q, suggest=True)
+        units = plan.get("units", [])
+        if "+" in label:
+            plans.append([u.get("owner") if u["status"] == "match" else None
+                          for u in units] == label.split("+"))
+        elif label not in OTHER:
+            ids = [hit["id"] for hit in r.get("candidates", [])[:3]]
+            candidates.append(label in ids)
+            owners.append(any(d.C["skills"][i]["owner"] == label for i in ids))
+            exact.append(r["status"] == "match" and r.get("owner") == label)
+        constraints += bool(r.get("constraint") or plan.get("constraints")
+                            or any(u.get("constraint") for u in units))
+        denied = d.excluded(d.clean(q), invoked_only=True)
+        if denied:
+            offered = set()
+            for unit in [r, *units]:
+                if unit["status"] in ("match", "explicit_only"):
+                    offered.update((unit.get("owner"), unit.get("specialist")))
+                    offered.update(key.split(":")[0] for key in unit.get("required", []))
+                    offered.update(unit.get("optional", []))
+                    if (unit.get("component") == "reuse"
+                            or d.C["skills"]["uiforge"]["handoff"] in unit.get("handoffs", [])):
+                        offered.add("componentforge")
+                for hit in unit.get("candidates", []):
+                    offered.update((hit["id"], d.C["skills"][hit["id"]]["owner"]))
+            leaks += bool(denied & offered)
+    return dict(statuses=dict(statuses), candidate_id_at_3=fraction(candidates),
+                candidate_owner_at_3=fraction(owners), exact_owner=fraction(exact),
+                exact_plan=fraction(plans), constraints=constraints, excluded_leaks=leaks)
+
+
 def p95(xs):
     return sorted(xs)[math.ceil(0.95 * len(xs)) - 1]
 
 
-def benchmark(rows):
-    import tiktoken
-
-    enc = tiktoken.get_encoding("o200k_base")
-
-    def count(s):
-        return len(enc.encode_ordinary(s))
+def benchmark(rows, *, count=None, cold_runs=10):
+    if count is None:
+        import tiktoken
+        enc = tiktoken.get_encoding("o200k_base")
+        count = lambda s: len(enc.encode_ordinary(s))
 
     def encode(r):
         return count(json.dumps(r, ensure_ascii=True))
@@ -98,42 +138,43 @@ def benchmark(rows):
 
     def measure(path, *args, **kw):
         s = original(path, *args, **kw)
-        stats.append(len(s.encode()))
+        stats.append((path, len(s.encode())))
         return s
 
-    times = []
-    tokens = []
-    manual = []
-    handoff = []
-    reads = []
-    sizes = []
-    cold = []
-    required = []
-    overruns = 0
+    samples = defaultdict(list)
+    budget = getattr(d, "DEFAULT_BUDGET", 32768)
+    scope = getattr(d, "request_scope", nullcontext)
+    overruns = historical = 0
     try:
         Path.read_text = measure
         for _, label, q in rows:
             stats.clear()
-            start = time.perf_counter()
-            r = d.route(q)
-            times.append((time.perf_counter() - start) * 1000)
-            tokens.append(encode(r))
-            if r["status"] != "match" or r["owner"] != label:
-                continue
-            name = r.get("specialist", label)
-            res = d.retrieve(name, None, 3200, {"lane": r["lane"]})
-            reads.append(len(stats))
-            sizes.append(sum(stats))
-            handoff.append(encode(r) + encode(res))
-            required.append(sum(count(section["text"]) for section in res["content"]))
+            with scope():
+                start = time.perf_counter()
+                r = d.route(q)
+                samples["warm_ms"].append((time.perf_counter() - start) * 1000)
+                samples["route_tokens"].append(encode(r))
+                if r["status"] != "match" or r["owner"] != label:
+                    continue
+                name = r.get("specialist", label)
+                res = d.retrieve(name, None, budget, {"lane": r["lane"]})
+            samples["reads"].append(len(stats))
+            samples["duplicate_reads"].append(len(stats) - len({p for p, _ in stats}))
+            samples["bytes"].append(sum(size for _, size in stats))
+            samples["handoff_tokens"].append(encode(r) + encode(res))
+            samples["mandatory_tokens"].append(sum(count(s["text"]) for s in res["content"]))
+            samples["state_tokens"].append(encode(res["state"]))
+            repeat = d.retrieve(name, None, budget, res["state"])
+            samples["repeat_tokens"].append(encode(repeat))
             overruns += int(bool(res["overrun"]))
-            manual.append(
+            historical += res["bytes"] > 3200
+            samples["manual_tokens"].append(
                 sum(
                     count(d.source(n)[0]["path"]) + count("".join(d.source(n)[1]))
                     for n in dict.fromkeys(["autoforge", label, name])
                 )
             )
-            if len(cold) < 10:
+            if len(samples.get("cold_ms", [])) < cold_runs:
                 start = time.perf_counter()
                 subprocess.run(
                     [
@@ -148,26 +189,16 @@ def benchmark(rows):
                     check=True,
                     stdout=subprocess.DEVNULL,
                 )
-                cold.append((time.perf_counter() - start) * 1000)
+                samples["cold_ms"].append((time.perf_counter() - start) * 1000)
     finally:
         Path.read_text = original
     return dict(
-        correct_handoffs=len(reads),
-        overruns=overruns,
-        optional_tokens=0,
-        **{
-            k: round(p95(v), 2)
-            for k, v in dict(
-                cold_ms=cold,
-                warm_ms=times,
-                route_tokens=tokens,
-                manual_tokens=manual,
-                handoff_tokens=handoff,
-                mandatory_tokens=required,
-                reads=reads,
-                bytes=sizes,
-            ).items()
-        },
+        correct_handoffs=len(samples.get("reads", [])),
+        budget_bytes=budget, overruns=overruns, historical_overruns=historical,
+        total_reads=sum(samples.get("reads", [])),
+        duplicate_reads=sum(samples.get("duplicate_reads", [])),
+        median={k: round(median(v), 2) for k, v in samples.items()},
+        p95={k: round(p95(v), 2) for k, v in samples.items()},
     )
 
 
@@ -185,10 +216,9 @@ if __name__ == "__main__":
         "ai_development": score(dev),
         "excluded_overlap": len(sets["eval"]) - len(dev),
         "ai_holdout": score(sets["holdout"]),
+        "public_holdout": public_score(sets["holdout"]),
         "human_validated": None,
     }
-    print(json.dumps(report), flush=True)
     if "--benchmark" in sys.argv:
-        report["p95"] = benchmark(sets["holdout"])
-        (BASE / "results.json").write_text(json.dumps(report, indent=2) + "\n")
-        print(report["p95"])
+        report["benchmark"] = benchmark(sets["holdout"])
+    print(json.dumps(report))

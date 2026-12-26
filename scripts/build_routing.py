@@ -54,6 +54,7 @@ def build(write=False):
     outputs = {}
     rows = []
     paths = []
+    section_maps = {}
     for name, (file, data) in sorted(items.items()):
         rule = policy[name]
         owner = rule["owner"]
@@ -61,6 +62,7 @@ def build(write=False):
         paths.append(path)
         text = file.read_text(encoding="utf-8")
         parts = sections(text)
+        section_maps[name] = parts
         if rule.get("handoff") and not (ROOT / rule["handoff"]).is_file():
             raise ValueError("missing handoff " + name)
         for alias, key in rule.get("sections", {}).items():
@@ -78,11 +80,22 @@ def build(write=False):
         families.setdefault(owner, {})[name] = {
             "summary": " ".join(data["description"].split())[:190],
             "mode": rule["mode"],
+            **({"opt_in": rule["opt_in"]} if "opt_in" in rule else {}),
         }
         outputs["routing/index/sections/" + name + ".json"] = encode(
             dict(path=path, sha=digest(text), sections=parts)
         )
         rows.append(f"| [{name}](../{rule['path']}) | {owner} | {rule['mode']} |")
+    for name, rule in policy.items():
+        for skill in rule.get("specialist_opt_ins", []):
+            if skill not in policy or policy[skill]["owner"] != name or not policy[skill].get("opt_in"):
+                raise ValueError(f"{name}: invalid specialist opt-in {skill}")
+        for skill, keys in rule.get("focused", {}).items():
+            if skill not in {name, rule["owner"]} or not keys:
+                raise ValueError(f"{name}: invalid focused skill {skill}")
+            for key in keys:
+                if key not in section_maps[skill]:
+                    raise ValueError(f"{name}: missing focused section {skill}:{key}")
     rules = json.loads((ROOT / "routing/rules.json").read_text())
     for name, pattern in rules.items():
         if name not in items or policy[name]["mode"] not in ("owner", "specialist"):
@@ -93,10 +106,12 @@ def build(write=False):
     from vocabulary import vocabulary
 
     outputs["routing/index/terms.json"] = encode(vocabulary(items, policy))
+    lifecycle = digest((ROOT / ".agent/skills/AutoForge/references/software-lifecycle.md").read_text(encoding="utf8"))
     revision = digest(
         encode(
             [
                 outputs,
+                lifecycle,
                 policy,
                 rules,
                 (ROOT / "scripts/devforge.py").read_text(encoding="utf8"),
@@ -107,6 +122,7 @@ def build(write=False):
     outputs["routing/index/catalog.json"] = encode(
         dict(
             revision=revision,
+            lifecycle=lifecycle,
             aliases=aliases,
             maps={
                 n: digest(outputs["routing/index/sections/" + n + ".json"])

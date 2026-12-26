@@ -4,12 +4,54 @@ A curated skill library for development and autonomous coding agents.
 
 **For AI agents** — Start with [AutoForge](.agent/skills/AutoForge/SKILL.md) once. Follow its routing directory to the relevant owner and read the applicable safeguards before acting. GitHub read access is sufficient.
 
+## Quick start
+
+For a read-only GitHub workflow, open [AutoForge](.agent/skills/AutoForge/SKILL.md), apply its approval rules and choose one owner from the [directory](.agent/skills/AutoForge/ROUTING.md). You can also search a trusted local checkout with Python 3.12. No package installation is needed for lookup.
+
+```sh
+python scripts/devforge.py search "contrast"
+python scripts/devforge.py route "Review the mobile navigation"
+python scripts/devforge.py get color-expert --section contrast
+```
+
+Free text produces suggestions. An exact skill name requests that skill subject to its invocation policy. Review the applicable instructions before acting. A plan grants no permission to run commands or change files.
+
+## Project installation
+
+From a trusted DevForge checkout, run `python -m pip install PyYAML==6.0.4` in a virtual environment. Choose one command below. Replace `../my-project` with the destination project. The installer creates a new skills directory and refuses to overwrite an existing one. Codex and Gemini share a destination, so install once for both.
+
+| Host | Command | Project directory |
+|---|---|---|
+| Claude Code | `python scripts/sync-claude-skills.py --host claude --project ../my-project` | `.claude/skills` |
+| Codex | `python scripts/sync-claude-skills.py --host codex --project ../my-project` | `.agents/skills` |
+| Gemini CLI | `python scripts/sync-claude-skills.py --host gemini --project ../my-project` | `.agents/skills` |
+| Antigravity local legacy layout | `python scripts/sync-claude-skills.py --host antigravity --project ../my-project` | `.agent/skills` |
+
+Reopen the project and check the host's skill list for AutoForge. If discovery differs, check the host version and project trust settings or use GitHub navigation. Package checks verify files and links. Availability of tools, nested specialists and automatic activation depends on the host. For updates, generate into a separate empty project and review differences before replacing managed files.
+
+**Reuse and distribution.** DevForge's own material is under the [MIT License](LICENSE). Third-party material, including media assets, keeps its own terms, including Apache-2.0, BSD-3-Clause, CC BY 4.0, CC0 and AGPL-3.0-only, and MIT does not replace them. Review [third-party conditions](docs/third-party-notices.md) before copying or publishing. See [contribution and validation instructions](CONTRIBUTING.md).
+
+## Standalone skills
+
+- [ask-sonner](.agent/skills/ask-sonner/SKILL.md)
+- [brandkit-gen](.agent/skills/brandkit-gen/SKILL.md)
+- [doc-audit-sync](.agent/skills/doc-audit-sync/SKILL.md)
+- [gravitas](.agent/skills/gravitas/SKILL.md)
+- [imagegen-frontend](.agent/skills/imagegen-frontend/SKILL.md)
+- [media-use](.agent/skills/media-use/SKILL.md)
+- [project-intelligence](.agent/skills/project-intelligence/SKILL.md)
+- [resume-checkpoint](.agent/skills/resume-checkpoint/SKILL.md)
+- [screenshot-driven-ui](.agent/skills/screenshot-driven-ui/SKILL.md)
+- [write-swift](.agent/skills/write-swift/SKILL.md)
+- [writing-skills](.agent/skills/writing-skills/SKILL.md)
+
 ## Skill loading model
 
-DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and its inline project-precontext procedure. Specialists retain their own procedures, safety limits, and verification standards.
+DevForge uses progressive loading and a universal AutoForge intake/dispatch layer. Every directly invoked skill routes through AutoForge once; AutoForge then hands control to the smallest owning domain workflow. Only software-project work enters the full development lifecycle and its required software lifecycle reference. Specialists retain their own procedures, safety limits, and verification standards.
 
 ## Composite skills
 
+- [RobloxForge](.agent/skills/RobloxForge/SKILL.md) — eight specialists cover game design, world building, cinematics, UI, Studio implementation, discovery, retention and monetization. See [research and sample requests](docs/robloxforge-research.md).
 - [3JSForge](.agent/skills/3JSForge/SKILL.md) — native Three.js-only router for WebGL/WebGPU, scene engineering, shaders/TSL, interaction, animation, asset loading and measured optimization; 12 pinned-source specialists with progressive references.
 - [QualityForge](.agent/skills/QualityForge/SKILL.md) — routes bug hunting, code review, dead-code analysis, over-engineering assessment, and security auditing to eight independently invocable specialists; security audit retains its dedicated safety workflow.
 - [REAForge](.agent/skills/REAForge/SKILL.md) — routes authorized reverse-engineering work through REA's shipped-artifact and runtime-evidence workflow, with focused specialists for REA tool design, defects, performance, CI/tests, and release notes. Includes pinned references and the MIT notice; it does not install REA or its analysis engines.
@@ -35,6 +77,8 @@ DevForge uses progressive loading and a universal AutoForge intake/dispatch laye
 
 ## Sources, imports, and licenses
 
+- [Historical MIT licensing audit](docs/licensing-audit.md) and [supporting evidence](docs/license-evidence/README.md) for the December 22 baseline.
+- [License](LICENSE) — MIT terms for DevForge-authored material only.
 - [Sources and upstream acknowledgements](SOURCES.md) — central register of upstream Git repositories, external skills, references, and how DevForge uses them.
 - [Import manifest](IMPORT_MANIFEST.md) — exact imported skill entrypoint paths and documented migration coverage.
 - [Third-party notices](docs/third-party-notices.md) — license and copyright notices for identified third-party materials.
