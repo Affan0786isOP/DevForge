@@ -46,6 +46,18 @@ with sync_playwright() as pw:
     p.set_viewport_size({"width": 390, "height": 844})
     expect(find("#menu")).to_be_visible()
     assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=36")
+    for w, h in [(390, 844), (1440, 900)]:
+        p.set_viewport_size({"width": w, "height": h})
+        p.evaluate("scrollTo(0, 0)")
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), (w, h)
+        for sel in [".explore", "#line"]:
+            box = find(sel).bounding_box()
+            assert box and box["y"] >= 0 and box["y"] + box["height"] <= h, (sel, w, h, box)
+        how_p = find("#how p").bounding_box()
+        graph = find(".graph").bounding_box()
+        assert how_p["y"] + how_p["height"] <= graph["y"], (w, h, how_p, graph)
+    p.set_viewport_size({"width": 320, "height": 800})
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), 320
     for w in [320, 360, 390, 430, 600, 768, 800, 801, 900, 1024, 1280, 1440, 1920, 3440]:
         p.set_viewport_size({"width": w, "height": 800})
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
