@@ -10,11 +10,6 @@ const order = [
   ...featured,
   ...Object.keys(families).filter((name) => !featured.includes(name)),
 ]
-const examples = [
-  ['My scroll animation stutters.', 'animation-performance'],
-  ['Fix the safe areas on my phone.', 'mobile-native'],
-  ['Make this draft sound natural.', 'blader-rewrite'],
-]
 const start = 'Read github.com/Affan0786isOP/DevForge and start with AutoForge.'
 const file = (s) => source + '.agent/skills/' + s.path
 const escape = (s) =>
@@ -30,15 +25,6 @@ function section(name) {
    .sort((a, b) => Number(b.lead) - Number(a.lead))
    .map(link)
    .join('\n')}</div></details>`
-}
-
-function example([quote, id], i) {
-  const skill = skills.find((s) => s.id === id)
-  return `<div class="example" ${i ? 'hidden' : ''}>
- <blockquote>“${quote}”</blockquote>
- <div class="route" translate="no"><svg aria-hidden="true" viewBox="0 0 58 64"><path d="M2 0V55H54M44 46L54 55L44 63"/></svg>
- <strong>${skill.group}</strong><span>${id}</span></div>
- <a data-example="${id}" href="${file(skill)}">Open skill ${arrow}</a></div>`
 }
 
 const arrow =
@@ -92,10 +78,7 @@ ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload
 <a class="explore" href="#skills">Explore skills ↓</a>
 <p class="instruction" id="line" translate="no" tabindex="0">${start}</p>
 ${folder}</section>
-<section id="how"><div class="intro" id="order"><h2>How it works</h2><p>Ask your agent once. AutoForge finds a family, then a skill. Your agent checks the result.</p></div>
-<div class="demo"><div class="controls">Try an example
-<div hidden id="arrows"><span id="position">01 / 03</span><button id="prev" aria-label="Previous example">←</button><button id="next" aria-label="Next example">→</button></div></div>
-<div aria-live="polite">${examples.map(example).join('')}</div></div></section>
+<section id="how"><h2>How it works</h2><p>Ask your agent once. AutoForge finds a family, then a skill. Your agent checks the result.</p></section>
 <section id="skills" tabindex="-1">
 <h2>What do you need <span>help with?</span></h2>
 <p>Search ${skills.length} skills for coding agents.</p>

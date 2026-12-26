@@ -28,19 +28,6 @@ $('header').addEventListener('focusout', (e) => {
     setMenu(false)
 })
 
-const examples = all('.example')
-let index = 0
-function showExample(change) {
-  index = (index + change + examples.length) % examples.length
-  examples.forEach((el, i) => (el.hidden = i !== index))
-  $('#position').textContent = [index + 1, examples.length]
-    .map((n) => String(n).padStart(2, '0'))
-    .join(' / ')
-}
-$('#arrows').hidden = false
-$('#prev').onclick = () => showExample(-1)
-$('#next').onclick = () => showExample(1)
-
 const groups = all('.family')
 const search = $('input')
 const more = $('#more')
@@ -53,7 +40,6 @@ for (const a of all('[data-skill]')) {
   files.set(id, a.href)
   a.href = '#' + id
 }
-for (const a of all('[data-example]')) a.href = '#' + a.dataset.example
 let expanded = false
 const tokens = (s) =>
   s.toLowerCase().replace(/[-_]/g, ' ').trim().split(/\s+/).filter(Boolean)
@@ -140,7 +126,7 @@ function route() {
   $('#name').focus({ preventScroll: true })
 }
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('[data-skill],[data-example]')
+  const a = e.target.closest('[data-skill]')
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return
   e.preventDefault()
   a.focus({ preventScroll: true })

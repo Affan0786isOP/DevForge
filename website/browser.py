@@ -54,15 +54,6 @@ with sync_playwright() as pw:
         assert find("h1").evaluate("el=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight))") == 2, w
         assert find("#start").evaluate("el=>el.offsetHeight>=44")
         assert find(".hero").evaluate("el=>el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft)<=1281")
-        for skill in ["mobile-native", "blader-rewrite", "animation-performance"]:
-            find("#next").click()
-            expect(find("[data-example]:visible")).to_have_attribute("data-example", skill)
-            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
-    find("#prev").click()
-    find("[data-example]:visible").click()
-    expect(find("dialog h2")).to_have_text("blader-rewrite")
-    p.keyboard.press("Escape")
-    expect(find("dialog")).not_to_be_visible()
     find("#more").click()
     expect(find(".family:visible")).to_have_count(11)
     find("#UIForge summary").click()
@@ -71,6 +62,10 @@ with sync_playwright() as pw:
     row = find('[data-skill="security-audit"]')
     row.press("Enter")
     expect(find("dialog h2")).to_be_focused()
+    p.keyboard.press("Escape")
+    expect(find("dialog")).not_to_be_visible()
+    expect(row).to_be_focused()
+    row.press("Enter")
     assert p.url.endswith("#security-audit")
     p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>window.copied=t}})")
     find("dialog button.copy").click()
