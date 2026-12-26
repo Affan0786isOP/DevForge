@@ -3,6 +3,25 @@ import { load, families } from './data.js'
 
 const { skills, percent } = load()
 const repo = 'https://github.com/Affan0786isOP/DevForge'
+const canonical = 'https://devforge.affan.co.in/'
+const legacy = 'https://affan0786isop.github.io/DevForge/'
+const flag = process.env.CATALOGUE_INDEXABLE
+if (flag !== undefined && flag !== '0' && flag !== '1')
+  throw Error('CATALOGUE_INDEXABLE must be 0 or 1')
+const indexable = flag === '1'
+const rawSite = process.env.SITE_URL ?? (process.env.VERCEL_URL
+  ? 'https://' + process.env.VERCEL_URL
+  : legacy)
+const site = new URL(rawSite)
+// A preview may be served at a project subpath; publication is only at the canonical root.
+if (!rawSite.startsWith('https://') || /[?#\s\\]/.test(rawSite) ||
+    /\/(?:\.{1,2})(?:\/|$)/.test(rawSite) || site.protocol !== 'https:' || site.username || site.password || site.search ||
+    site.hash || site.port || !/^\/(?:[A-Za-z0-9._~-]+\/)*[A-Za-z0-9._~-]*$/.test(site.pathname))
+  throw Error('SITE_URL must be an HTTPS URL with a clean path and no credentials, query or fragment')
+site.pathname = site.pathname.replace(/\/?$/, '/')
+if (indexable && ![canonical, canonical.slice(0, -1)].includes(process.env.SITE_URL))
+  throw Error('Indexable catalogue requires explicit SITE_URL at the canonical HTTPS root')
+const share = new URL('share.png', site).href
 const source = repo + '/blob/main/'
 const groups = Object.groupBy(skills, (s) => s.group)
 const featured = ['UIForge', 'AnimForge', 'QualityForge']
@@ -83,20 +102,30 @@ ${['Quality', 'Motion', 'UI']
 <rect x="172" y="284" width="146" height="146" rx="16" stroke-width="5"/>
 <image href="favicon.svg" x="180" y="292" width="130" height="130"/>
 </svg>`
-const title = `DevForge — ${skills.length} skills for coding agents in one catalogue`
+const title = `DevForge — ${skills.length} AI coding-agent skills`
 const meta =
-  'Find a skill for your coding agent by name, family or task. Copy a single instruction to use it directly or let AutoForge guide your agent to the right skill.'
+  'Browse skills for Claude Code, Codex, Gemini CLI and Antigravity’s local legacy layout. Find workflows by name, family or task with AutoForge.'
 const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${meta}">
+<link rel="canonical" href="${canonical}">
+${indexable ? '' : '<meta name="robots" content="noindex, follow">'}
 <meta name="theme-color" content="#F4F6F8">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${meta}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="${escape(process.env.SITE_URL || (process.env.VERCEL_URL ? 'https://' + process.env.VERCEL_URL : 'https://affan0786isop.github.io/DevForge'))}/share.png">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${escape(share)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DevForge skill catalogue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${meta}">
+<meta name="twitter:image" content="${escape(share)}">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload" href="fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="style.css"><script defer blocking="render" src="app.js"></script>
@@ -113,7 +142,7 @@ ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload
 <a class="explore" href="#skills">Explore skills ↓</a>
 <p class="instruction" id="line" translate="no" tabindex="0">${start}</p>
 ${folder}</section>
-<section id="how"><h2>How it works</h2><p>Ask your agent once. AutoForge finds a family, then a skill. Your agent checks the result.</p>
+<section id="how"><h2>How it works</h2><p>Ask your agent once. AutoForge finds a family, then a skill. Your agent checks the result. See <a href="${source}README.md#project-installation">project installation</a> for Claude Code, Codex, Gemini CLI and Antigravity’s local legacy layout.</p>
 <button hidden id="play"></button>
 ${graph}</section>
 <section id="skills" tabindex="-1">
@@ -128,7 +157,7 @@ ${graph}</section>
 ${order.map(section).join('\n')}
 <button hidden id="more" aria-expanded="false">View all families ↓</button>
 </section></main>
-<footer><div><h2>Lookup is a preview</h2><p>First choice correct on ${percent}% of eligible <a href="${source}evaluation/README.md">blind test cases</a>. Target 95%.</p></div>
+<footer><div><h2>Lookup is a preview</h2><p>First choice correct on ${percent}% of eligible <a href="${source}evaluation/README.md">AI-generated blind test cases</a>. Target 95%. Human validation remains open.</p></div>
 <div><h2>Permissions</h2><p>Skills never grant permission to publish, install or delete.</p></div>
 <div class="bottom"><strong class="brand" translate="no">DevForge</strong><a href="${source}docs/third-party-notices.md">Sources &amp; licences ${arrow}</a>
 <details><summary>Credits</summary><p><a href="${source}SOURCES.md">Upstream sources</a> · <a href="fonts/sofia-sans.txt">Sofia Sans</a> · <a href="fonts/sofia-sans-extra-condensed.txt">Sofia Sans Extra Condensed</a> (SIL OFL). Design guided by UIForge, CreativeForge and AnimForge. Workflow, copy and review guided by AutoForge, VoiceForge, RankForge and QualityForge.</p></details>
@@ -145,3 +174,13 @@ mkdirSync('dist')
 for (const file of ['style.css', 'app.js', 'favicon.svg', 'fonts', 'share.png'])
   cpSync(file, 'dist/' + file, { recursive: true })
 writeFileSync('dist/index.html', html)
+
+// The live teaser and legacy Pages host are not published by this build.
+// Only an explicitly approved canonical catalogue release emits discovery files.
+if (indexable) {
+  writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + canonical + 'sitemap.xml\n')
+  writeFileSync('dist/sitemap.xml',
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
+    canonical + '</loc></url></urlset>\n')
+}

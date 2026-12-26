@@ -1,6 +1,10 @@
 # DevForge
 
-A curated skill library for development and autonomous coding agents.
+A curated AI coding-agent skill library for Claude Code, Codex, Gemini CLI and Antigravity's local legacy layout. Start with AutoForge to route software-development requests to relevant specialist workflows for planning, implementation, testing, code review, UI design and SEO.
+
+[Catalogue website (preview / coming soon)](https://devforge.affan.co.in/) · [Quick start](#quick-start) · [Project installation](#project-installation) · [Routing evaluation](evaluation/README.md)
+
+Automatic classification is [advisory](docs/native-routing.md); human validation remains open. Actual skill discovery and tool availability depend on the host.
 
 **For AI agents** — Start with [AutoForge](.agent/skills/AutoForge/SKILL.md) once. Follow its routing directory to the relevant owner and read the applicable safeguards before acting. GitHub read access is sufficient.
 
