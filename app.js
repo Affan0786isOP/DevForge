@@ -121,7 +121,7 @@ function route() {
     return
   }
   $('#name').textContent = link.textContent
-  $('#description').textContent = link.dataset.description
+  $('#description').textContent = link.dataset.description.replaceAll('`', '')
   $('#family').textContent = link.closest('details').id
   $('#call').textContent =
     {
