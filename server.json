@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Affan0786isOP/devforge",
+  "title": "DevForge agent skills",
+  "description": "Find and load agent skills for coding, UI, SEO and review work through four read-only tools.",
+  "version": "0.1.0",
+  "websiteUrl": "https://devforge.affan.co.in/mcp",
+  "repository": {
+    "url": "https://github.com/Affan0786isOP/DevForge",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://devforge.affan.co.in/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://devforge.affan.co.in/mcp"
+    }
+  ]
+}
