@@ -28,6 +28,144 @@ $('header').addEventListener('focusout', (e) => {
     setMenu(false)
 })
 
+const graph = $('.graph')
+const routes = all('#families button')
+const pick = $('#pick')
+const play = $('#play')
+const live = all('.live')
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+const stacked = matchMedia('(max-width:999px)')
+const DRAW = 1500
+const HOLD = 2400
+let current = 0
+let playing = !calm.matches
+let visible = false
+let timer
+let drawing = []
+pick.href = '#' + pick.dataset.open
+
+// Node edges in the graph's own pixels, so lines follow any layout.
+function box(el) {
+  const { left, top } = graph.getBoundingClientRect()
+  const b = el.getBoundingClientRect()
+  const x = b.left - left
+  const y = b.top - top
+  return {
+    left: x,
+    right: x + b.width,
+    top: y,
+    bottom: y + b.height,
+    x: x + b.width / 2,
+    y: y + b.height / 2,
+  }
+}
+function curve(a, b) {
+  const mid = (a.right + b.left) / 2
+  return `M${a.right} ${a.y}C${mid} ${a.y} ${mid} ${b.y} ${b.left} ${b.y}`
+}
+function lines(button) {
+  const [ask, hub, family, skill, done] = [
+    $('#ask'),
+    $('#hub'),
+    button,
+    pick,
+    $('#done'),
+  ].map(box)
+  if (!stacked.matches)
+    return [
+      curve(ask, hub),
+      curve(hub, family),
+      curve(family, skill),
+      curve(skill, done),
+    ]
+  const side = family.x < hub.x ? family.right : family.left
+  return [
+    `M${hub.x} ${ask.bottom}V${hub.top}`,
+    `M${hub.x} ${hub.bottom}V${family.y}H${side}`,
+    `M${side} ${family.y}H${hub.x}V${skill.top}`,
+    `M${hub.x} ${skill.bottom}V${done.top}`,
+  ]
+}
+function setRoute(button) {
+  lines(button).forEach((d, i) => live[i].setAttribute('d', d))
+}
+function drawEdges() {
+  $('.edges').setAttribute('d', routes.flatMap(lines).join(''))
+  setRoute(routes[current])
+}
+// Lights the chosen route from left to right, or top to bottom.
+function show(index) {
+  current = index
+  const button = routes[index]
+  routes.forEach((el) => el.setAttribute('aria-pressed', String(el === button)))
+  pick.textContent = button.dataset.name
+  pick.dataset.open = button.dataset.id
+  pick.href = '#' + button.dataset.id
+  setRoute(button)
+  drawing.forEach((animation) => animation.cancel())
+  const steps = [$('#ask'), $('#hub'), button, pick, $('#done')]
+  graph.querySelectorAll('.on').forEach((el) => el.classList.remove('on'))
+  graph.classList.toggle('still', calm.matches)
+  void graph.offsetWidth // restart the node transitions
+  steps.forEach((el, i) => {
+    el.style.setProperty('--wait', (DRAW / 4) * i + 'ms')
+    el.classList.add('on')
+  })
+  drawing = calm.matches
+    ? []
+    : live.map((path, i) =>
+        path.animate(
+          { strokeDashoffset: [1, 0] },
+          { duration: DRAW / 4, delay: (DRAW / 4) * i, fill: 'backwards' },
+        ),
+      )
+}
+function schedule() {
+  clearTimeout(timer)
+  if (playing && visible) timer = setTimeout(advance, DRAW + HOLD)
+}
+function advance() {
+  // Never swap the link while someone is using the graph.
+  if (!graph.matches(':focus-within') && !pick.matches(':hover'))
+    show((current + 1) % routes.length)
+  schedule()
+}
+function setPlaying(value) {
+  playing = value
+  play.textContent = playing ? 'Pause' : 'Play'
+  play.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' the graph')
+  schedule()
+}
+play.hidden = calm.matches
+play.onclick = () => {
+  setPlaying(!playing)
+  if (playing) show((current + 1) % routes.length)
+}
+calm.onchange = () => {
+  play.hidden = calm.matches
+  setPlaying(!calm.matches)
+  show(current)
+}
+routes.forEach((button, i) => {
+  button.onclick = () => {
+    setPlaying(false)
+    show(i)
+  }
+})
+new ResizeObserver(drawEdges).observe(graph)
+document.fonts.ready.then(drawEdges)
+new IntersectionObserver(
+  ([entry]) => {
+    const entered = entry.isIntersecting && !visible
+    visible = entry.isIntersecting
+    if (entered && playing) show(current)
+    schedule()
+  },
+  { threshold: 0.35 },
+).observe(graph)
+setPlaying(playing)
+if (calm.matches) show(0)
+
 const groups = all('.family')
 const search = $('input')
 const more = $('#more')
@@ -126,7 +264,7 @@ function route() {
   $('#name').focus({ preventScroll: true })
 }
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('[data-skill]')
+  const a = e.target.closest('[data-skill],[data-open]')
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return
   e.preventDefault()
   a.focus({ preventScroll: true })

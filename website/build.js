@@ -27,6 +27,41 @@ function section(name) {
    .join('\n')}</div></details>`
 }
 
+// One real skill per family for the graph. A new family falls back to its first.
+const picks = {
+  RankForge: 'seo-audit',
+  UIForge: 'mobile-native',
+  '3JSForge': '3jsforge-shaders',
+  AnimForge: 'animation-performance',
+  QualityForge: 'security-audit',
+  RobloxForge: 'robloxforge-studio',
+  REAForge: 'rea-tool-design',
+  VoiceForge: 'blader-rewrite',
+  AgentForge: 'dispatching-parallel-agents',
+  Standalone: 'brandkit-gen',
+}
+const routes = order
+  .filter((name) => name !== 'AutoForge')
+  .map((name) => {
+    const list = groups[name]
+    const skill =
+      list.find((s) => s.id === picks[name]) ||
+      list.find((s) => !s.lead) ||
+      list[0]
+    return { name, skill }
+  })
+const graph = `<div class="graph" role="group" aria-label="Choose a family to see the route to one of its skills">
+<svg aria-hidden="true"><path class="edges"/>${'<path class="live" pathLength="1"/>'.repeat(4)}</svg>
+<div class="node" id="ask">Your request</div>
+<div class="node" id="hub" translate="no">AutoForge</div>
+<div id="families">${routes
+  .map(
+    ({ name, skill }, i) =>
+      `<button type="button" class="node" translate="no" aria-pressed="${!i}" data-id="${skill.id}" data-name="${skill.name}" data-file="${file(skill)}">${name}</button>`,
+  )
+  .join('')}</div>
+<a class="node" id="pick" translate="no" data-open="${routes[0].skill.id}" href="${file(routes[0].skill)}">${routes[0].skill.name}</a>
+<div class="node" id="done">Checked result</div></div>`
 const arrow =
   '<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13"/></svg>'
 const copyIcon =
@@ -78,7 +113,9 @@ ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload
 <a class="explore" href="#skills">Explore skills ↓</a>
 <p class="instruction" id="line" translate="no" tabindex="0">${start}</p>
 ${folder}</section>
-<section id="how"><h2>How it works</h2><p>Ask your agent once. AutoForge finds a family, then a skill. Your agent checks the result.</p></section>
+<section id="how"><h2>How it works</h2><p>Ask your agent once. AutoForge finds a family, then a skill. Your agent checks the result.</p>
+<button hidden id="play"></button>
+${graph}</section>
 <section id="skills" tabindex="-1">
 <h2>What do you need <span>help with?</span></h2>
 <p>Search ${skills.length} skills for coding agents.</p>

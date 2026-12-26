@@ -42,17 +42,18 @@ with sync_playwright() as pw:
     assert Path("dist", icon).is_file(), icon
     assert find("details.family:visible").count() == 3
     p.set_viewport_size({"width": 1280, "height": 720})
-    assert find("#how").evaluate("el=>el.offsetTop <= 460")
     assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=56")
     p.set_viewport_size({"width": 390, "height": 844})
     expect(find("#menu")).to_be_visible()
-    assert find("#how").evaluate("el=>el.offsetTop <= 560")
     assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=36")
     for w in [320, 360, 390, 430, 600, 768, 800, 801, 900, 1024, 1280, 1440, 1920, 3440]:
         p.set_viewport_size({"width": w, "height": 800})
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
         assert find("h1").evaluate("el=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight))") == 2, w
         assert find("#start").evaluate("el=>el.offsetHeight>=44")
+        for section in ["#how", "#skills"]:
+            assert find(section).evaluate("el=>el.offsetHeight>=innerHeight"), (section, w)
+        assert find("#how").evaluate("el=>el.offsetTop>=innerHeight-2"), w
         assert find(".hero").evaluate("el=>el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft)<=1281")
     find("#more").click()
     expect(find(".family:visible")).to_have_count(11)
@@ -94,6 +95,25 @@ with sync_playwright() as pw:
     expect(find("[data-skill]:focus")).to_have_count(1)
     find("#clear").click()
     expect(find(".family[open]")).to_have_count(0)
+    for size in [(1440, 900), (390, 844)]:
+        g = browser.new_page(viewport={"width": size[0], "height": size[1]})
+        g.goto(url)
+        first = g.locator("#pick").inner_text()
+        g.evaluate("document.querySelector('#how').scrollIntoView()")
+        g.wait_for_function("[...document.querySelectorAll('.live')].every(el=>el.getAnimations().length===1)")
+        expect(g.locator("#pick")).not_to_have_text(first, timeout=8000)
+        g.locator("#families button", has_text="VoiceForge").click()
+        expect(g.locator("#play")).to_have_text("Play")
+        expect(g.locator("#families [aria-pressed=true]")).to_have_text("VoiceForge")
+        g.wait_for_timeout(1800)
+        assert g.locator(".node.on").count() == 5
+        g.wait_for_timeout(2800)
+        expect(g.locator("#pick")).to_have_text("blader-rewrite")
+        g.locator("#pick").click()
+        expect(g.locator("dialog h2")).to_have_text("blader-rewrite")
+        g.locator("#close").click()
+        expect(g.locator("#pick")).to_be_focused()
+        g.close()
     p.set_viewport_size({"width": 390, "height": 844})
     p.emulate_media(reduced_motion="reduce")
     p.goto(url + "#unknown")
@@ -107,6 +127,8 @@ with sync_playwright() as pw:
     row.tap()
     expect(find("dialog")).to_be_visible()
     assert p.evaluate("document.getAnimations().length===0")
+    expect(find("#play")).to_be_hidden()
+    assert find(".node.on").count() == 5
     find("#close").tap()
     expect(row).to_be_focused()
     p.wait_for_function("y=>Math.abs(scrollY-y)<2", arg=y)
