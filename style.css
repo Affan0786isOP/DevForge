@@ -51,7 +51,6 @@ h1,
 h2,
 h3,
 p,
-blockquote,
 dd {
   margin: 0;
 }
@@ -125,10 +124,8 @@ svg:not(.folder) {
 }
 h1,
 h2,
-blockquote,
 .brand,
 .family strong,
-.route strong,
 .copy {
   font-family: Display, Display Fallback, sans-serif;
   font-weight: 850;
@@ -137,8 +134,6 @@ blockquote,
 }
 header,
 nav,
-.controls,
-#arrows,
 .bottom {
   display: flex;
   align-items: center;
@@ -175,6 +170,22 @@ nav {
   align-items: center;
   gap: 0 min(2vw, 32px);
   padding: 32px var(--pad) 44px;
+  /* The header and hero fill the first screen together. */
+  min-height: calc(100svh - 64px);
+  grid-template-rows: 1fr repeat(4, auto) 1fr;
+}
+h1 {
+  grid-row: 2;
+}
+.hero > p:not(.instruction) {
+  grid-row: 3;
+}
+#start,
+.explore {
+  grid-row: 4;
+}
+.hero > .instruction {
+  grid-row: 5;
 }
 h1,
 .hero p {
@@ -218,9 +229,9 @@ form button:last-child:hover {
 }
 .folder {
   grid-column: 3;
-  grid-row: 1/5;
+  grid-row: 1/-1;
   justify-self: center;
-  width: min(90%, 276px);
+  width: min(100%, 384px);
   overflow: visible;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -261,85 +272,110 @@ form button:last-child:hover {
   }
 }
 #how {
-  display: grid;
-  grid-template-columns: calc(50% - min(9vw, 104px)) 1fr;
-  --inset: max(6vw, (100vw - 960px) / 2);
-  border-block: 2px solid;
-}
-.intro {
   background: var(--ink);
   color: var(--paper);
-  padding: 38px 32px 38px var(--inset);
   display: grid;
+  grid-template: auto auto / auto 1fr auto;
+  align-items: center;
   align-content: center;
-  gap: 14px;
+  gap: 32px 60px;
+  padding: 32px var(--pad);
+  min-height: 100svh;
+  --focus: var(--ember-light);
 }
-h2,
-blockquote {
-  font-size: clamp(32px, 3vw, 38px);
-}
-.intro p {
-  font-size: 16px;
-  max-width: 32ch;
-}
-.demo {
-  padding: 24px var(--inset) 24px 40px;
-  align-self: center;
-  min-width: 0;
-}
-.controls {
-  justify-content: space-between;
-  border-bottom: var(--rule);
-  padding-bottom: 8px;
-  font-weight: 600;
-}
-#arrows {
-  gap: 0.55em;
-}
-#arrows button {
+#play {
   justify-content: center;
+  min-width: 76px;
   border: var(--rule);
-  border-radius: 50%;
-  width: max(44px, 2.2em);
-  aspect-ratio: 1;
-  font-size: 1.15em;
+  border-radius: 4px;
 }
-#arrows button:hover {
-  background: var(--tint);
-  text-decoration: none;
+.graph {
+  grid-column: 1/-1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 116px 104px 128px 212px 124px;
+  justify-content: space-between;
+  align-items: center;
 }
-blockquote {
-  margin: 18px 0 12px;
-  min-height: 1.05em;
-  line-height: 1.05;
-  text-wrap: initial;
+.graph svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: #647b91;
+  stroke-width: 1.5;
 }
-.route {
+.graph .live {
+  stroke: var(--ember);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+}
+#families {
+  display: grid;
+  gap: 5px;
+}
+.node {
+  position: relative; /* above the lines */
   display: flex;
   align-items: center;
-  gap: 0.65em;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1.5px solid #647b91;
+  border-radius: 6px;
+  background: var(--ink);
+  font-weight: 650;
   font-size: 15px;
-  margin-bottom: 12px;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
 }
-.route strong {
+.node.on {
   background: var(--ember);
-  padding: 0.1em 0.2em;
-  font-size: 1.55em;
+  border-color: var(--ember);
+  color: var(--ink);
+  transition:
+    background-color 0.18s ease-out var(--wait),
+    border-color 0.18s ease-out var(--wait),
+    color 0.18s ease-out var(--wait);
 }
-.route svg {
-  width: 1.75em;
-  align-self: flex-end;
-  margin-bottom: 0.8em;
+.still .node {
+  transition: none;
 }
-.route span:before {
-  content: '→ ';
-  font-size: 1.25em;
+#families .node:hover {
+  border-color: var(--ember-light);
+}
+@media (max-width: 999px) {
+  .graph {
+    grid-template-columns: minmax(0, 360px);
+    justify-content: center;
+    justify-items: center;
+    gap: 22px;
+  }
+  #families {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 44px;
+  }
+  .graph > .node {
+    min-width: 150px;
+  }
+}
+h2 {
+  font-size: clamp(32px, 3vw, 38px);
+}
+#how p {
+  font-size: 16px;
+  max-width: 80ch;
 }
 #skills {
   max-width: 740px;
   width: 72%;
   margin: auto;
-  padding: 36px 0 26px;
+  min-height: 100svh;
+  /* Anchored from the top so opening a family never moves the search. */
+  padding: clamp(36px, 20svh, 220px) 0 26px;
 }
 #skills h2,
 #skills p {
@@ -571,15 +607,15 @@ dialog .copy {
     justify-content: space-around;
     border-block: var(--rule);
   }
-  .hero,
-  #how,
   footer {
     display: block;
   }
   .hero {
     padding: 16px var(--pad) 12px;
+    min-height: calc(100svh - 54px);
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: stretch;
   }
   h1 {
@@ -598,59 +634,35 @@ dialog .copy {
     margin-top: 10px;
   }
   .folder {
-    width: min(46%, 162px);
-    margin: 14px auto 0;
+    width: min(68%, 260px);
+    margin: 28px auto 14px;
   }
   .explore {
     order: 1;
     align-self: center;
   }
-  .intro,
-  .demo,
+  #how,
   #skills {
-    padding: 24px var(--pad);
+    padding-inline: var(--pad);
     width: 100%;
   }
-  .intro {
-    gap: 8px;
+  #how {
+    padding-block: 24px;
   }
-  h2,
-  blockquote {
+  h2 {
     font-size: 27px;
   }
-  .intro p {
+  #how {
+    grid-template-columns: 1fr auto;
+    gap: 10px 20px;
+  }
+  #how p {
+    grid-row: 2;
+    grid-column: 1/-1;
     font-size: 15px;
-    max-width: 33ch;
   }
-  .controls {
-    padding-bottom: 4vw;
-    font-size: 0.95em;
-  }
-  #arrows {
-    gap: 6px;
-  }
-  blockquote {
-    margin: 16px 0 10px;
-    min-height: 0;
-  }
-  .route {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 8px 14px;
-    margin-bottom: 10px;
-    font-size: 1em;
-  }
-  .route strong {
-    justify-self: start;
-  }
-  .route svg {
-    margin-bottom: 1em;
-  }
-  .route span {
-    grid-column: 2;
-  }
-  .route span:before {
-    content: none;
+  .graph {
+    margin-top: 10px;
   }
   #skills {
     border-top: var(--rule);
