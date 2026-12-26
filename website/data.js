@@ -1,0 +1,55 @@
+import { readFileSync } from 'node:fs'
+import { parse } from 'yaml'
+
+const read = (path) =>
+  readFileSync(new URL('../' + path, import.meta.url), 'utf8')
+export const families = {
+  RankForge: 'Search visibility',
+  UIForge: 'Interface design',
+  '3JSForge': '3D',
+  AnimForge: 'Motion',
+  QualityForge: 'Code review',
+  RobloxForge: 'Roblox games',
+  REAForge: 'Reverse engineering',
+  AutoForge: 'Lifecycle',
+  VoiceForge: 'Writing',
+  AgentForge: 'Agent coordination',
+  Standalone: 'Individual skills',
+}
+export function description(source) {
+  const front = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
+  const value = front && parse(front[1]).description
+  if (typeof value !== 'string' || !value.trim())
+    throw Error('Missing description')
+  return value.trim()
+}
+export function load(policy = JSON.parse(read('routing/policy.json'))) {
+  const entries = Object.entries(policy).filter(
+    ([, s]) => !['reference', 'embedded'].includes(s.mode),
+  )
+  const owners = Object.groupBy(entries, ([, s]) => s.owner)
+  const skills = entries.map(([id, { owner, path, mode }]) => {
+    const family = path.split('/')[0]
+    const group = owners[owner].length === 1 ? 'Standalone' : family
+    if (!Object.hasOwn(families, group))
+      throw Error('Missing family label for ' + group)
+    const lead = group !== 'Standalone' && owner === id
+    const name =
+      (lead || group === 'Standalone') && family.toLowerCase() === id
+        ? family
+        : id
+    return {
+      id,
+      name,
+      group,
+      lead,
+      path,
+      mode,
+      description: description(read('.agent/skills/' + path)),
+    }
+  })
+  const percent = JSON.parse(read('evaluation/first-pass.json')).ai_holdout.top1
+    .percent
+  if (!Number.isFinite(percent)) throw Error('Missing evaluation')
+  return { skills, percent }
+}
