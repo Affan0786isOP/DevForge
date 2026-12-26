@@ -2,7 +2,35 @@ const $ = (selector) => document.querySelector(selector)
 const all = (selector) => [...document.querySelectorAll(selector)]
 const menu = $('#menu')
 const nav = $('nav')
-const narrow = matchMedia('(max-width:800px)')
+const narrow = matchMedia('(width < 768px)')
+const shell = $('.page-shell')
+const header = $('header')
+let baselineScale = 1
+
+// Desktop uses a 1280 × 720 design space. Keep the physical viewport height
+// in that space, and leave the native dialog and mobile document unscaled.
+function measureHeader() {
+  if (shell.hasAttribute('data-baseline'))
+    shell.style.setProperty('--header-height', header.getBoundingClientRect().height / baselineScale + 'px')
+}
+function updateBaseline() {
+  const desktop =
+    !narrow.matches &&
+    !shell.hasAttribute('data-disable-scaling') &&
+    CSS.supports('zoom', '1.1')
+  baselineScale = desktop ? Math.min(innerWidth / 1280, innerHeight / 720) : 1
+  shell.toggleAttribute('data-baseline', desktop)
+  shell.style.zoom = desktop && baselineScale !== 1 ? String(baselineScale) : ''
+  if (desktop) {
+    shell.style.setProperty('--stage-height', innerHeight / baselineScale + 'px')
+    measureHeader()
+  } else {
+    shell.style.removeProperty('--stage-height')
+    shell.style.removeProperty('--header-height')
+  }
+}
+updateBaseline()
+new ResizeObserver(measureHeader).observe(header)
 function setMenu(open) {
   menu.hidden = !narrow.matches
   nav.hidden = narrow.matches && !open
@@ -34,7 +62,7 @@ const pick = $('#pick')
 const play = $('#play')
 const live = all('.live')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
-const stacked = matchMedia('(max-width:999px)')
+const stacked = matchMedia('(width < 1000px)')
 const DRAW = 1500
 const HOLD = 2400
 let current = 0
@@ -48,15 +76,17 @@ pick.href = '#' + pick.dataset.open
 function box(el) {
   const { left, top } = graph.getBoundingClientRect()
   const b = el.getBoundingClientRect()
-  const x = b.left - left
-  const y = b.top - top
+  const x = (b.left - left) / baselineScale
+  const y = (b.top - top) / baselineScale
+  const width = b.width / baselineScale
+  const height = b.height / baselineScale
   return {
     left: x,
-    right: x + b.width,
+    right: x + width,
     top: y,
-    bottom: y + b.height,
-    x: x + b.width / 2,
-    y: y + b.height / 2,
+    bottom: y + height,
+    x: x + width / 2,
+    y: y + height / 2,
   }
 }
 function curve(a, b) {
@@ -71,7 +101,7 @@ function lines(button) {
     pick,
     $('#done'),
   ].map(box)
-  if (!stacked.matches)
+  if (shell.hasAttribute('data-baseline') || !stacked.matches)
     return [
       curve(ask, hub),
       curve(hub, family),
@@ -151,6 +181,10 @@ routes.forEach((button, i) => {
     setPlaying(false)
     show(i)
   }
+})
+window.addEventListener('resize', () => {
+  updateBaseline()
+  drawEdges()
 })
 new ResizeObserver(drawEdges).observe(graph)
 document.fonts.ready.then(drawEdges)

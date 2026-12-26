@@ -130,6 +130,7 @@ ${indexable ? '' : '<meta name="robots" content="noindex, follow">'}
 ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload" href="fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="style.css"><script defer blocking="render" src="app.js"></script>
 </head><body>
+<div class="page-shell">
 <a class="skip" href="#skills">Skip to skills</a>
 <header><strong class="brand" translate="no"><img src="favicon.svg" width="40" height="40" alt="">DevForge</strong>
 <nav id="links"><a href="#skills">Skills</a><a href="#how">How it works</a></nav>
@@ -162,6 +163,7 @@ ${order.map(section).join('\n')}
 <div class="bottom"><strong class="brand" translate="no">DevForge</strong><a href="${source}docs/third-party-notices.md">Sources &amp; licences ${arrow}</a>
 <details><summary>Credits</summary><p><a href="${source}SOURCES.md">Upstream sources</a> · <a href="fonts/sofia-sans.txt">Sofia Sans</a> · <a href="fonts/sofia-sans-extra-condensed.txt">Sofia Sans Extra Condensed</a> (SIL OFL). Design guided by UIForge, CreativeForge and AnimForge. Workflow, copy and review guided by AutoForge, VoiceForge, RankForge and QualityForge.</p></details>
 <a href="${repo}">GitHub ${arrow}</a></div></footer>
+</div>
 <dialog aria-labelledby="name"><button id="close">← Back</button>
 <h2 id="name" translate="no" tabindex="-1"></h2>
 <p id="description"></p>
