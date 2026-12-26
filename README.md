@@ -93,4 +93,4 @@ The import manifest records migrated skill entrypoints, composite skill structur
 
 ## Native routing preview
 
-Use the [offline commands and manual fallback](docs/native-routing.md) to accelerate lookup. Automatic classification remains advisory. See the [independent AI evaluation and open human-validation gate](evaluation/README.md).
+Use the [offline commands and manual fallback](docs/native-routing.md) to accelerate lookup, or connect an MCP client to the [read-only MCP server](docs/native-routing.md#mcp-server). Automatic classification remains advisory. See the [independent AI evaluation and open human-validation gate](evaluation/README.md).

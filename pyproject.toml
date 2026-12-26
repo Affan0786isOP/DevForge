@@ -1,0 +1,9 @@
+# Only for hosting the MCP server. The lookup itself needs no packages.
+[project]
+name = "devforge-mcp"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["mcp==2.3.0", "PyYAML==6.0.4"]
+
+[tool.vercel]
+entrypoint = "scripts.devforge_http:app"
