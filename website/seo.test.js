@@ -28,12 +28,17 @@ function common(dist, html, image) {
   assert.ok(html.includes(`<link rel="canonical" href="${root}">`))
   const ld = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
   assert.equal(ld.length, 1)
-  assert.deepEqual(JSON.parse(ld[0][1]), {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'DevForge',
-    url: root,
-  })
+  const graph = JSON.parse(ld[0][1])['@graph']
+  const kind = (type) => graph.find((node) => node['@type'] === type)
+  assert.deepEqual(graph.map((node) => node['@type']), ['WebSite', 'Person', 'SoftwareSourceCode', 'CollectionPage'])
+  assert.equal(kind('WebSite').url, root)
+  // Every reference resolves, and the list matches the skills on the page.
+  const known = new Set(graph.map((node) => node['@id']))
+  for (const [, ref] of JSON.stringify(graph).matchAll(/\{"@id":"([^"]+)"\}/g)) assert.ok(known.has(ref), ref)
+  const listed = kind('CollectionPage').mainEntity
+  const cards = [...html.matchAll(/data-skill="([^"]+)"/g)].map((m) => m[1])
+  assert.equal(listed.numberOfItems, cards.length)
+  assert.deepEqual(listed.itemListElement.map((item) => item.url), cards.map((card) => root + '#' + card))
   assert.ok(html.includes('<meta property="og:site_name" content="DevForge">'))
   assert.ok(html.includes(`<meta property="og:url" content="${root}">`))
   assert.ok(html.includes(`<meta property="og:image" content="${image}">`))
@@ -61,12 +66,34 @@ function common(dist, html, image) {
   assert.equal(png.toString('ascii', 12, 16), 'IHDR')
   assert.equal(png.readUInt32BE(16), 96)
   assert.equal(png.readUInt32BE(20), 96)
-  const how = html.match(/<section id="how">([\s\S]*?)<\/section>/)[1]
-  assert.equal((how.match(/<p>/g) || []).length, 1)
-  assert.ok(how.includes('href="https://github.com/Affan0786isOP/DevForge/blob/main/README.md#project-installation"'))
-  assert.ok(how.includes(`<code translate="no">${root}mcp</code>`))
-  assert.ok(how.includes(`href="${root}mcp"`))
-  assert.ok(how.includes('receives your request text. Use local lookup for private work.'))
+  const setup = html.match(/<section id="setup">([\s\S]*?)<\/section>/)[1]
+  assert.ok(setup.includes('href="https://github.com/Affan0786isOP/DevForge/blob/main/README.md#project-installation"'))
+  assert.ok(setup.includes(`<code translate="no">${root}mcp</code>`))
+  assert.ok(setup.includes(`href="${root}mcp"`))
+  assert.ok(setup.includes('receives your request text. Use local lookup for private work.'))
+  // The commands and folders on the page match the README's installer table.
+  assert.ok(readme.includes(`claude mcp add --transport http devforge ${root}mcp`))
+  const hosts = [...setup.matchAll(/value="(\w+)" data-dest="([^"]+)"/g)]
+  assert.equal(hosts.length, 4)
+  for (const [, host, dest] of hosts)
+    assert.ok(readme.includes(`--host ${host} --project ../my-project\` | \`${dest}\``), host)
+  for (const name of ['animated-icons', 'animated-beam'])
+    assert.match(readFileSync(join(dist, 'licenses', name + '.txt'), 'utf8'), /^MIT License/)
+  const base = new URL(image).pathname.replace('share.png', '')
+  // Recovery pages must work when nothing else can be fetched.
+  for (const name of ['404', '500', 'offline', 'connection']) {
+    const lost = readFileSync(join(dist, name + '.html'), 'utf8')
+    assert.ok(lost.includes('content="noindex"') && lost.includes('<style>'), name)
+    assert.ok(!/<link rel="stylesheet"|<script src/.test(lost), name)
+    assert.ok(lost.includes(`<a class="brand" translate="no" href="${base}">`), name)
+  }
+  // The offline worker only lists files that exist.
+  const worker = readFileSync(join(dist, 'sw.js'), 'utf8')
+  assert.ok(!worker.includes('__'))
+  for (const file of JSON.parse(worker.match(/const FILES = (.*)/)[1]))
+    assert.ok(existsSync(join(dist, file.split('?')[0] || 'index.html')), file)
+  const manifest = JSON.parse(readFileSync(join(dist, 'manifest.webmanifest'), 'utf8'))
+  for (const icon of manifest.icons) assert.ok(existsSync(join(dist, icon.src)), icon.src)
   assert.ok(html.includes('DevForge is a project by <a href="https://github.com/Affan0786isOP" translate="no">Affan0786isOP</a>. The <a href="https://github.com/Affan0786isOP/DevForge/blob/main/LICENSE">MIT License</a> covers only DevForge’s own work. Third-party material keeps its own licences. Four <a href="https://github.com/Affan0786isOP/DevForge/blob/main/.agent/skills/project-intelligence/PROVENANCE.md">Repowise guides</a> use AGPL-3.0-only.'))
   assert.ok(html.includes('Human validation remains open.'))
   assert.ok(existsSync(join(dist, 'share.png')))

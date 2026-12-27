@@ -688,3 +688,7 @@ HyperFrames' pinned Apache-2.0 text is also retained in its [embedded reference 
 ## RobloxForge
 
 RobloxForge incorporates MIT material from JoCoding-Inc, Roblox Dev Skills contributors and Roblox Corporation, plus Apache-2.0 material from GameDev. UI and Studio adapt BetterDesigns Game UI Design, copyright (c) 2026 Atomic Design Inc, under the [MIT license](../.agent/skills/RobloxForge/licenses/betterdesigns/LICENSE). See [commit pins, license texts, notices and adaptation details](../.agent/skills/RobloxForge/PROVENANCE.md).
+
+## Catalogue website — ComponentForge and Magic UI
+
+The website's copy buttons, notices, loading indicators and recovery pages use ComponentForge Animated state icons, Copyright (c) 2026 Affan, under the [MIT license](../website/components/animated-icons/LICENSE-MIT.txt). Its routing graph adapts the travelling gradient of Magic UI's Animated beam, Copyright (c) Magic UI, under the [MIT license](../website/components/animated-beam/LICENSE.txt). See the [pins and changes](../website/components/README.md). Both notices ship with the built site.
