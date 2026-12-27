@@ -645,6 +645,12 @@
     "owner": "uiforge",
     "path": "UIForge/web-design-guidelines/SKILL.md"
   },
+  "website-polish": {
+    "aliases": ["website-finishing"],
+    "mode": "specialist",
+    "owner": "uiforge",
+    "path": "UIForge/website-polish/SKILL.md"
+  },
   "write-swift": {
     "mode": "owner",
     "owner": "write-swift",

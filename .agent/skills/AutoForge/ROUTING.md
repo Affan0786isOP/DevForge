@@ -131,5 +131,6 @@ For frontend implementation or redesign, motion assets, dashboard components or 
 | [visual-redesign](../UIForge/visual-redesign/SKILL.md) | uiforge | specialist |
 | [voiceforge](../VoiceForge/SKILL.md) | voiceforge | owner |
 | [web-design-guidelines](../UIForge/web-design-guidelines/SKILL.md) | uiforge | specialist |
+| [website-polish](../UIForge/website-polish/SKILL.md) | uiforge | specialist |
 | [write-swift](../write-swift/SKILL.md) | write-swift | owner |
 | [writing-skills](../writing-skills/SKILL.md) | writing-skills | owner |

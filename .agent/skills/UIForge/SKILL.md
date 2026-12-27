@@ -1,13 +1,13 @@
 ---
 name: uiforge
-description: Route frontend design, UI craft, redesign, prototyping, stress testing, colour schemes, color palettes, dark mode, mobile web, library selection, and interface audits to the smallest relevant nested specialist skill.
+description: Route frontend design, UI craft, redesign, prototyping, stress testing, colour schemes, color palettes, dark mode, mobile web, library selection, website finishing, and interface audits to the smallest relevant nested specialist skill.
 ---
 
 # UIForge
 
 For component selection or implementation, use the [ComponentForge reuse guide](../AutoForge/references/componentforge.md) once per relevant task. Skip registry loading for unrelated work.
 
-Lightweight composite entrypoint for DevForge's frontend design and engineering skills. Thirteen specialist skills are nested beneath this directory; load only the selected nested `SKILL.md` and the references it explicitly requires.
+Lightweight composite entrypoint for DevForge's frontend design and engineering skills. Fourteen specialist skills are nested beneath this directory; load only the selected nested `SKILL.md` and the references it explicitly requires.
 
 Follow `.agent/rules/frontend-design-defaults.md` and existing project constraints across all UIForge specialists.
 
@@ -27,6 +27,7 @@ Follow `.agent/rules/frontend-design-defaults.md` and existing project constrain
 | [`dark-mode-engineering`](dark-mode-engineering/SKILL.md) | Designing dark themes, preventing theme flash, or auditing dark-mode contrast | Dark-mode implementation & audit |
 | [`mobile-native`](mobile-native/SKILL.md) | Fixing phone-browser behavior, touch targets, safe areas, overscroll, or viewport units | Platform/hardware concerns only |
 | [`pick-ui-library`](pick-ui-library/SKILL.md) | Choosing a frontend library (charts, tables, DnD, command menus, etc.) | Only when user asks for or authorizes a library choice |
+| [`website-polish`](website-polish/SKILL.md) | Site-wide finishing checklist: error surfaces, scrolling, browser integration, utilities, print and sharing | Feature selection and verification; delegates specialist work |
 | [`web-design-guidelines`](web-design-guidelines/SKILL.md) | Auditing frontend source files against Vercel Web Interface Guidelines | Read-only unless fixes are explicitly requested |
 
 ## Explicit Exclusions
