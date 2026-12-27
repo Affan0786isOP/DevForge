@@ -45,6 +45,11 @@
   --rule: 1.5px solid;
   --snap: cubic-bezier(0.23, 1, 0.32, 1);
 }
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 * {
   box-sizing: border-box;
 }
@@ -121,6 +126,12 @@ summary:hover,
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+  border-radius: 4px;
+}
+button,
+label {
+  user-select: none;
+  -webkit-user-select: none;
 }
 [tabindex='-1']:focus {
   outline: none;
@@ -183,6 +194,7 @@ header {
   font-size: 28px;
 }
 header .brand {
+  view-transition-name: brand;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -300,6 +312,7 @@ h1 {
   border-radius: 12px;
 }
 #strike svg {
+  view-transition-name: anvil;
   display: block;
   width: 100%;
   stroke: none;
@@ -574,9 +587,16 @@ form button:focus-visible {
 .label::after {
   content: ' ·';
 }
-.scene {
+.view {
+  display: block;
   width: min(100%, 460px);
   justify-self: center;
+  cursor: zoom-in;
+  position: relative;
+}
+.scene {
+  display: block;
+  width: 100%;
   overflow: visible;
   stroke: #9db1c6;
   stroke-width: 2.6;
@@ -672,7 +692,7 @@ form button:focus-visible {
 }
 /* While searching, results sit straight under the search box. */
 [data-query] #rail,
-[data-query] .scene,
+[data-query] .view,
 [data-query] .tagline,
 [data-query] .facts {
   display: none;
@@ -842,7 +862,7 @@ svg.external {
 body:has(dialog[open]) {
   overflow: hidden;
 }
-dialog {
+#panel {
   --focus: #a63b09;
   color-scheme: light;
   height: 100%;
@@ -861,17 +881,17 @@ dialog {
 dialog::backdrop {
   background: #020f21b8;
 }
-dialog h2 {
+#panel h2 {
   font-size: 46px;
   margin: 0.5em 0 0.4em;
 }
-dl {
+#panel dl {
   display: grid;
   grid-template-columns: 28% 1fr;
   border-top: 2px solid;
 }
-dt,
-dd {
+#panel dt,
+#panel dd {
   padding: 0.5em 0;
   border-bottom: 1px solid #041d3c55;
   font-size: 0.9em;
@@ -896,7 +916,7 @@ dd {
 }
 /* Keeps the copy button in view while a long description scrolls. */
 @media (min-height: 480px) {
-  dialog {
+  #panel {
     scroll-padding-bottom: 200px;
   }
   .action {
@@ -907,40 +927,335 @@ dd {
     padding-bottom: var(--end);
   }
 }
-dialog dl {
+#panel dl {
   margin-top: 20px;
   margin-bottom: 20px;
 }
-dialog .instruction {
+#panel .instruction {
   background: #fff;
   color: inherit;
   font-size: 16px;
   padding: 1em;
 }
-dialog .copy {
+#panel .copy {
   width: 100%;
   margin-top: 12px;
 }
 
-/* 404 */
-.lost {
-  min-height: 100svh;
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Scroll furniture */
+#progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 5;
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+#progress.busy {
+  transform: none !important;
+  background: linear-gradient(90deg, #0000, var(--ember), #ffe2c2, #0000) 0 0 / 40% 100% no-repeat;
+}
+.own-scroll {
+  scrollbar-width: none;
+}
+#scroll {
+  position: fixed;
+  inset: 4px 0 4px auto;
+  width: 16px;
+  z-index: 5;
+  touch-action: none;
+}
+#thumb {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  width: 7px;
+  border-radius: 4px;
+  background: #8ba0b6;
+  box-shadow: 0 0 0 1px #020f2199;
+}
+#top {
+  position: fixed;
+  right: max(28px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--navy);
+  box-shadow: 0 0 0 1px #041d3c55;
+}
+#pull {
+  position: fixed;
+  left: 50%;
+  top: -48px;
+  z-index: 6;
+  width: 44px;
+  height: 44px;
   display: grid;
-  place-content: center;
-  padding: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--navy);
+  font-size: 22px;
 }
-.lost h1 {
-  font-size: clamp(56px, 12vw, 128px);
+#pull i:not([data-state])::before {
+  width: 0.8em;
+  height: 0.8em;
+  border: 0.13em solid;
+  border-right-color: transparent;
+  border-radius: 50%;
 }
-.lost p {
-  margin: 20px 0;
-  font-size: 18px;
+#pull.ready {
+  background: var(--ember);
+}
+@media (hover: none) {
+  html {
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Popovers */
+[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--navy);
+  color-scheme: light;
+  font-size: 14px;
+  border-radius: 4px;
+}
+#hint {
+  padding: 5px 10px 6px;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px #041d3c44;
+}
+#menu-context {
+  width: max-content;
+  min-width: 230px;
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px #000a;
+}
+#menu-context button {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  gap: 24px;
+  justify-content: space-between;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+#menu-context button:focus {
+  background: var(--navy);
+  color: var(--paper);
+  outline: none;
+}
+#menu-context button:focus kbd {
+  color: inherit;
+}
+#menu-context small {
+  display: block;
+  padding: 7px 10px 4px;
+  margin-top: 4px;
+  border-top: 1px solid #041d3c33;
+  color: #425264;
+  font-size: 13px;
+}
+#notice {
+  left: 50%;
+  translate: -50%;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 650;
+  box-shadow: 0 8px 30px #0009;
+}
+
+/* Share, shortcuts and drawing viewer */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sheet {
+  --focus: #a63b09;
+  color-scheme: light;
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  border: 0;
+  border-radius: 8px;
+  padding: 26px 28px;
+  background: var(--paper);
+  color: var(--navy);
+  overscroll-behavior: contain;
+}
+.sheet h2 {
+  font-size: 36px;
+}
+.sheet p {
+  margin: 12px 0 18px;
+}
+.grip {
+  display: none;
+}
+#share-what {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.link {
+  display: flex;
+  gap: 8px;
+}
+.link input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid #647b91;
+  border-radius: 4px;
+  background: #fff;
+  padding: 0 12px;
+  font-size: 16px;
+}
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 14px 0 10px;
+}
+.places > * {
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+.sheet .done {
+  font-weight: 650;
+  border: 1.5px solid #647b91;
+  border-radius: 4px;
+  padding: 0 18px;
+}
+#keys dl {
+  margin-top: 16px;
+}
+#keys dl div {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  min-height: 38px;
+  border-bottom: 1px solid #041d3c22;
+}
+#keys dt {
+  display: flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+.check {
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 8px;
+  font-weight: 600;
+}
+.check input {
+  position: static;
+  opacity: 1;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--navy);
+}
+#lightbox {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background: var(--night);
+  color: var(--paper);
+  overflow: hidden;
+}
+#lightbox[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+#lightbox h2 {
+  font-size: 34px;
+  margin-right: auto;
+}
+#lightbox button {
+  flex: none;
+  font-weight: 600;
+}
+#lightbox p {
+  text-align: center;
+  color: #dbe3eb;
+}
+#art {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  touch-action: none;
+  cursor: grab;
+}
+#art .scene {
+  width: min(100%, 118vh, 900px);
+  max-height: 100%;
+  pointer-events: none;
+}
+#art.zoomed .scene {
+  scale: 2;
+}
+.sheet::backdrop {
+  background: #020f21b8;
 }
 
 /* Hover. Touch screens never get stuck in these states. */
 @media (hover: hover) and (pointer: fine) {
   header a:hover {
     background-size: 100% 2px;
+  }
+  #scroll:hover #thumb,
+  #scroll.held #thumb {
+    width: 11px;
+    right: 3px;
+    background: var(--ember);
+  }
+  #top:hover {
+    background: var(--ember-light);
+  }
+  .view:hover .scene {
+    stroke: var(--paper);
+  }
+  [data-share]:hover,
+  #shortcuts:hover,
+  .bar button:hover,
+  .places > :hover {
+    text-decoration: underline 2px var(--ember);
+    text-underline-offset: 0.3em;
   }
   .copy:hover {
     background-color: var(--ember-light);
@@ -1051,7 +1366,51 @@ dialog .copy {
   .folder .sheet2 {
     transition: transform 0.2s var(--snap);
   }
-  dialog[open] {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.3s;
+    animation-timing-function: var(--snap, ease-out);
+  }
+  /* The focus ring closes in on its target. */
+  :focus-visible {
+    animation: ring 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @keyframes ring {
+    from {
+      outline-offset: 9px;
+    }
+  }
+  #progress.busy {
+    animation: load 1s linear infinite;
+  }
+  @keyframes load {
+    from {
+      background-position: -70% 0;
+    }
+    to {
+      background-position: 170% 0;
+    }
+  }
+  .sheet[open] {
+    animation: lift 0.22s var(--snap);
+  }
+  #lightbox[open] {
+    animation: fade 0.18s;
+  }
+  @keyframes lift {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+  #thumb {
+    transition:
+      width 0.14s,
+      background-color 0.14s;
+  }
+  #panel[open] {
     animation: enter 0.24s cubic-bezier(0.32, 0.72, 0, 1);
   }
   dialog[open]::backdrop {
@@ -1243,7 +1602,7 @@ dialog .copy {
   input[type='search'] {
     font-size: 16px;
   }
-  kbd {
+  .find kbd {
     display: none;
   }
   #clear {
@@ -1265,7 +1624,7 @@ dialog .copy {
     min-height: 0;
     padding: 56px 0 32px;
   }
-  .scene {
+  .view {
     align-self: center;
     width: min(100%, 300px);
   }
@@ -1330,7 +1689,39 @@ dialog .copy {
     order: 3;
     flex-basis: 100%;
   }
-  dialog {
+  #top {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  /* Phones get bottom sheets. */
+  .sheet {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+    padding: 0 var(--pad) max(20px, env(safe-area-inset-bottom));
+  }
+  .grip {
+    display: grid;
+    place-items: center;
+    height: 34px;
+    touch-action: none;
+  }
+  .grip::before {
+    content: '';
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: #8595a6;
+  }
+  .sheet .done {
+    width: 100%;
+    justify-content: center;
+  }
+  #shortcuts {
+    display: none;
+  }
+  #panel {
     width: 100%;
     --end: max(24px, env(safe-area-inset-bottom));
     padding: max(16px, env(safe-area-inset-top)) var(--pad) var(--end);

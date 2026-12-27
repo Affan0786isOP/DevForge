@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#020F21">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevForge MCP server: agent skills for coding assistants</title>
 <meta name="description" content="Connect Claude Code or another MCP client to DevForge. Find and load agent skills through four read-only tools, with no sign-in.">
@@ -35,12 +36,16 @@
 }
 </script>
 <style>
-body { margin: 0 auto; max-width: 44rem; padding: 2.5rem 1.25rem; background: #f4f6f8; color: #041d3c; font: 1.0625rem/1.6 system-ui, sans-serif; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+:root { color-scheme: dark; }
+::selection { background: #ff6b0b; color: #041d3c; }
+body { margin: 0 auto; max-width: 44rem; padding: 2.5rem 1.25rem; background: #020f21; color: #f4f6f8; font: 1.0625rem/1.6 system-ui, sans-serif; }
 h1, h2 { line-height: 1.2; }
+h1 { font-size: 2.75rem; letter-spacing: -0.02em; }
 h2 { margin-top: 2.5rem; }
-a { color: #a63b09; }
-a:focus-visible, pre:focus-visible { outline: 3px solid #a63b09; outline-offset: 3px; }
-pre { overflow-x: auto; padding: 1rem; border: 1.5px solid; }
+a { color: #ff9a42; text-underline-offset: 0.2em; }
+a:focus-visible, pre:focus-visible { outline: 3px solid #ff8919; outline-offset: 3px; }
+pre { overflow-x: auto; padding: 1rem; border: 1px solid #21456b; border-radius: 6px; background: #0a2949; }
 dt { font-weight: 700; }
 dd { margin: 0 0 1rem; }
 </style>

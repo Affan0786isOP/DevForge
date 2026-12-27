@@ -1,6 +1,9 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { load, families, taglines } from './data.js'
 import { scene } from './scenes.js'
+import { anvil } from './mark.js'
+import { names, page } from './pages.js'
+import { createHash } from 'node:crypto'
 
 const { skills, percent } = load()
 const repo = 'https://github.com/Affan0786isOP/DevForge'
@@ -38,6 +41,7 @@ function link(s) {
   const text = escape(s.description.replaceAll('`', ''))
   return `<a class="card${s.lead ? ' lead' : ''}" data-skill="${s.id}" data-name="${s.name}" data-mode="${s.mode}" aria-describedby="about-${s.id}" href="${file(s)}"><strong translate="no">${s.name}</strong>${s.lead ? '<em>Start here</em>' : ''}<span aria-hidden="true" id="about-${s.id}">${text}</span></a>`
 }
+const leadFirst = (list) => [...list].sort((a, b) => Number(b.lead) - Number(a.lead))
 const plural = (n) => `${n} skill${n === 1 ? '' : 's'}`
 function section(name) {
   const list = groups[name]
@@ -45,9 +49,8 @@ function section(name) {
 <div class="head"><div><h3 id="title-${name}" translate="no">${name}</h3>
 <p class="tagline">${taglines[name]}</p>
 <p class="facts"><span class="label">${families[name]}</span> <span class="count">${plural(list.length)}</span></p></div>
-${scene(name)}</div>
-<div class="rows">${[...list]
-    .sort((a, b) => Number(b.lead) - Number(a.lead))
+<button type="button" class="view" data-view="${name}" data-tip="Enlarge drawing"><span class="unseen">Enlarge the ${name} drawing</span>${scene(name)}</button></div>
+<div class="rows">${leadFirst(list)
     .map(link)
     .join('\n')}</div></section>`
 }
@@ -94,6 +97,21 @@ const hosts = [
   ['gemini', 'Gemini CLI', '.agents/skills'],
   ['antigravity', 'Antigravity (legacy)', '.agent/skills'],
 ]
+const overlays = `<div id="progress" aria-hidden="true"></div>
+<div id="scroll" aria-hidden="true" hidden><i id="thumb"></i></div>
+<div id="pull" aria-hidden="true" hidden><i class="cf-state-icon"></i></div>
+<button hidden type="button" id="top" aria-label="Back to top" data-tip="Back to top (T)" aria-keyshortcuts="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 12l8-8l8 8"/></svg></button>
+<div id="hint" aria-hidden="true" popover="manual"></div>
+<div id="menu-context" role="menu" aria-label="Page actions" popover="manual"></div>
+<div id="notice" role="status" popover="manual"></div>
+<dialog id="share" class="sheet" aria-labelledby="share-title"><i class="grip" aria-hidden="true"></i><h2 id="share-title">Share</h2><p id="share-what"></p>
+<div class="link"><input readonly aria-label="Link" id="share-link"><button type="button" class="copy" id="share-copy">Copy link</button></div>
+<div class="places"></div><button type="button" class="done">Close</button></dialog>
+<dialog id="keys" class="sheet" aria-labelledby="keys-title"><i class="grip" aria-hidden="true"></i><h2 id="keys-title">Keyboard shortcuts</h2><dl></dl>
+<label class="check"><input type="checkbox" id="single" checked> Use single-key shortcuts</label>
+<p>Right-click opens the DevForge menu. Hold Shift for your browser’s own menu.</p><button type="button" class="done">Close</button></dialog>
+<dialog id="lightbox" aria-labelledby="art-title"><div class="bar"><h2 id="art-title" translate="no"></h2><span id="art-count"></span><button type="button" id="art-zoom" aria-pressed="false">Zoom</button><button type="button" class="done">Close</button></div>
+<div id="art"></div><div class="bar"><button type="button" id="art-back">← Previous</button><p id="art-text"></p><button type="button" id="art-next">Next →</button></div></dialog>`
 const arrow =
   '<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13"/></svg>'
 const copyIcon =
@@ -115,21 +133,37 @@ ${['Quality', 'Motion', 'UI']
 <rect x="172" y="284" width="146" height="146" rx="16" stroke-width="5"/>
 <image href="favicon.svg" x="180" y="292" width="130" height="130"/>
 </svg>`
-// The DevForge mark from favicon.svg, lit for a dark stage.
-const mark = readFileSync(new URL('favicon.svg', import.meta.url), 'utf8')
-const shape = (id) => mark.match(new RegExp(`d="([^"]+)" fill="url\\(#${id}\\)"`, 'g')).map((m) => m.slice(3, m.indexOf('"', 3)))
-const anvil = `<svg viewBox="290 306 670 494" aria-hidden="true"><defs>
-<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#5d7c9b"/><stop offset=".3" stop-color="#2c4d70"/><stop offset="1" stop-color="#0d2745"/></linearGradient>
-<linearGradient id="hot" x2="0" y2="1"><stop stop-color="#ffd08a"/><stop offset="1" stop-color="#ff6b0b"/></linearGradient>
-<radialGradient id="glow"><stop stop-color="#ff6b0b" stop-opacity=".75"/><stop offset="1" stop-color="#ff6b0b" stop-opacity="0"/></radialGradient>
-<clipPath id="body"><path d="${shape('anvil')[0]}"/></clipPath></defs>
-<path fill="url(#steel)" d="${shape('anvil')[0]}"/>
-<g clip-path="url(#body)"><path fill="#86a0b8" opacity=".55" d="${shape('facet')[0]}"/><ellipse cx="620" cy="560" rx="300" ry="120" fill="url(#glow)"/><path fill="url(#hot)" d="${shape('ember')[0]}"/></g>
-<g fill="#f4f6f8">${shape('bracket').map((d) => `<path d="${d}"/>`).join('')}</g><path fill="url(#hot)" d="${shape('slash')[0]}"/></svg>`
 const intro = 'DevForge is a free, open-source library of skills for AI coding agents.'
 const title = `DevForge — ${skills.length} skills for AI coding agents`
 const imageAlt = `DevForge: ${skills.length} skills for coding agents`
 const meta = `${intro} Browse ${skills.length} skills for Claude Code, Codex and Gemini CLI by name, family or task.`
+// Only facts that are visible on the page or in the repository.
+const id = (name) => canonical + '#' + name
+const author = { '@id': id('author') }
+const graphData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': id('website'), name: 'DevForge', url: canonical, description: intro, inLanguage: 'en', publisher: author },
+    { '@type': 'Person', '@id': author['@id'], name: 'Affan0786isOP', url: 'https://github.com/Affan0786isOP' },
+    { '@type': 'SoftwareSourceCode', '@id': id('source'), name: 'DevForge', description: intro, codeRepository: repo, url: canonical, author, isAccessibleForFree: true },
+    {
+      '@type': 'CollectionPage', '@id': id('page'), name: title, url: canonical, description: meta,
+      isPartOf: { '@id': id('website') }, about: { '@id': id('source') },
+      primaryImageOfPage: { '@type': 'ImageObject', url: canonical + 'share.png', width: 1200, height: 630 },
+      mainEntity: {
+        '@type': 'ItemList', name: 'DevForge skills', numberOfItems: skills.length,
+        itemListElement: order.flatMap((name) => leadFirst(groups[name])).map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: id(s.id) })),
+      },
+    },
+  ],
+}
+const base = site.pathname
+const local = (path) => new URL(path, import.meta.url)
+const css = readFileSync('style.css', 'utf8') + '\n/* ComponentForge Animated state icons, MIT: licenses/animated-icons.txt */\n' + readFileSync(local('components/animated-icons/icons.css'), 'utf8')
+const code = { 'style.css': css, 'app.js': readFileSync('app.js', 'utf8'), 'extras.js': readFileSync(local('extras.js'), 'utf8') }
+const hash = (text) => createHash('sha256').update(text).digest('hex').slice(0, 10)
+// The address changes with the content, so a cached copy is never out of date.
+const versioned = (name) => name + '?v=' + hash(code[name])
 const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -137,7 +171,7 @@ const html = `<!doctype html>
 <title>${title}</title>
 <meta name="description" content="${meta}">
 <link rel="canonical" href="${canonical}">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'DevForge', url: canonical })}</script>
+<script type="application/ld+json">${JSON.stringify(graphData).replaceAll('<', '\\u003c')}</script>
 ${indexable ? '' : '<meta name="robots" content="noindex, follow">'}
 <meta name="theme-color" content="#020F21">
 <meta property="og:site_name" content="DevForge">
@@ -156,12 +190,13 @@ ${indexable ? '' : '<meta name="robots" content="noindex, follow">'}
 <meta name="twitter:image:alt" content="${escape(imageAlt)}">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload" href="fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
-<link rel="stylesheet" href="style.css"><script defer blocking="render" src="app.js"></script>
+<link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="${versioned('style.css')}"><script defer blocking="render" src="${versioned('app.js')}"></script><script defer fetchpriority="low" src="${versioned('extras.js')}"></script>
 </head><body>
 <div class="page-shell">
 <a class="skip" href="#skills">Skip to skills</a>
 <header><strong class="brand" translate="no"><img src="favicon.svg" width="40" height="40" alt="">DevForge</strong>
-<nav id="links"><a href="#skills">Skills</a><a href="#how">How it works</a><a href="#setup">Set up</a></nav>
+<nav id="links"><a href="#skills">Skills</a><a href="#how">How it works</a><a href="#setup">Set up</a><button type="button" data-share hidden aria-keyshortcuts="s">Share</button></nav>
 <a href="${repo}">GitHub ${arrow}</a><button id="menu" hidden aria-label="Navigation" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 3H30 M2 12H30 M2 21H30"/></svg></button></header>
 <main>
 <section class="hero">
@@ -171,7 +206,7 @@ ${['sofia-sans', 'sofia-sans-extra-condensed'].map((name) => `<link rel="preload
 <div class="actions"><button hidden class="copy" id="start" aria-controls="line">${copyIcon} Copy starting line</button>
 <a class="explore" href="#skills">Explore skills ↓</a></div>
 <p class="instruction" id="line" translate="no" tabindex="0">${start}</p>
-<div class="forge"><button type="button" id="strike" aria-label="Strike the anvil">${anvil}</button>
+<div class="forge"><button type="button" id="strike" aria-label="Strike the anvil">${anvil()}</button>
 <div class="caption"><span>Every spark is a skill.</span><button hidden type="button" id="still">Pause sparks</button></div></div>
 <div id="tip" aria-hidden="true" hidden></div></section>
 <section id="how"><h2>How it works</h2><p>AutoForge helps your agent choose a skill. Your agent checks the result. Choose a family to follow its route.</p>
@@ -208,30 +243,41 @@ python scripts/sync-claude-skills.py --host <b id="host">claude</b> --project ..
 <p>DevForge is a project by <a href="https://github.com/Affan0786isOP" translate="no">Affan0786isOP</a>. The <a href="${source}LICENSE">MIT License</a> covers only DevForge’s own work. Third-party material keeps its own licences. Four <a href="${source}.agent/skills/project-intelligence/PROVENANCE.md">Repowise guides</a> use AGPL-3.0-only.</p>
 <div class="bottom"><strong class="brand" translate="no">DevForge</strong><a href="${source}docs/third-party-notices.md">Sources &amp; licences ${arrow}</a>
 <details><summary>Credits</summary><p><a href="${source}SOURCES.md">Upstream sources</a> · <a href="fonts/sofia-sans.txt">Sofia Sans</a> · <a href="fonts/sofia-sans-extra-condensed.txt">Sofia Sans Extra Condensed</a> (SIL OFL) · <a href="licenses/animated-icons.txt">ComponentForge Animated state icons</a> · <a href="licenses/animated-beam.txt">Magic UI Animated beam</a> (MIT). Design guided by UIForge, CreativeForge and AnimForge. Workflow, copy and review guided by AutoForge, VoiceForge, RankForge and QualityForge.</p></details>
-<a href="${repo}">GitHub ${arrow}</a></div></footer>
+<button hidden type="button" id="shortcuts" aria-keyshortcuts="?">Shortcuts</button><a href="${repo}">GitHub ${arrow}</a></div></footer>
 </div>
-<dialog aria-labelledby="name"><button id="close">← Back</button>
+<dialog id="panel" aria-labelledby="name"><div class="bar"><button id="close">← Back</button><button type="button" data-share hidden>Share</button></div>
 <h2 id="name" translate="no" tabindex="-1"></h2>
 <p id="description"></p>
 <dl><dt>Family</dt><dd id="family"></dd><dt>Called</dt><dd id="call"></dd><dt>File</dt><dd><a id="file"></a></dd></dl>
 <div id="related"><h3></h3><div></div></div>
 <div class="action"><p id="prompt" class="instruction" translate="no" tabindex="0"></p>
 <button class="copy" aria-controls="prompt">${copyIcon} Copy line for this skill</button></div></dialog>
+${overlays}
 </body></html>`
 rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist')
-for (const file of ['style.css', 'app.js', 'favicon.svg', 'favicon.png', 'fonts', 'share.png'])
+for (const file of ['favicon.svg', 'favicon.png', 'fonts', 'share.png'])
   cpSync(file, 'dist/' + file, { recursive: true })
+for (const [name, text] of Object.entries(code)) writeFileSync('dist/' + name, text)
+cpSync(local('icons'), 'dist/icons', { recursive: true })
 // ComponentForge pieces ship with their notices.
-const part = (path) => new URL('components/' + path, import.meta.url)
-writeFileSync('dist/style.css', readFileSync('style.css', 'utf8') + '\n/* ComponentForge Animated state icons, MIT: licenses/animated-icons.txt */\n' + readFileSync(part('animated-icons/icons.css'), 'utf8'))
 mkdirSync('dist/licenses')
-cpSync(part('animated-icons/LICENSE-MIT.txt'), 'dist/licenses/animated-icons.txt')
-cpSync(part('animated-beam/LICENSE.txt'), 'dist/licenses/animated-beam.txt')
+cpSync(local('components/animated-icons/LICENSE-MIT.txt'), 'dist/licenses/animated-icons.txt')
+cpSync(local('components/animated-beam/LICENSE.txt'), 'dist/licenses/animated-beam.txt')
 writeFileSync('dist/index.html', html)
-writeFileSync('dist/404.html', `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found — DevForge</title><meta name="robots" content="noindex"><meta name="theme-color" content="#020F21"><link rel="icon" href="${site.pathname}favicon.png"><link rel="stylesheet" href="${site.pathname}style.css"></head>
-<body class="lost"><main><h1>Nothing forged here.</h1><p>This page doesn’t exist.</p><a class="copy" href="${site.pathname}">Browse the skills</a></main></body></html>`)
+writeFileSync('dist/manifest.webmanifest', JSON.stringify({
+  name: 'DevForge', short_name: 'DevForge', description: intro, start_url: './', scope: './', display: 'standalone',
+  background_color: '#020f21', theme_color: '#020f21',
+  icons: [192, 512].map((size) => ({ src: `icons/icon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose: 'any maskable' })),
+}))
+const recovery = names.map((name) => [name + '.html', page(name, base, skills.map((s) => s.id))])
+for (const [name, text] of recovery) writeFileSync('dist/' + name, text)
+// Keep what the catalogue and its recovery pages need to work offline.
+const keep = ['', '500.html', 'offline.html', 'connection.html', ...Object.keys(code).map(versioned),
+  'fonts/sofia-sans.woff2', 'fonts/sofia-sans-extra-condensed.woff2', 'favicon.svg', 'favicon.png', 'manifest.webmanifest']
+writeFileSync('dist/sw.js', readFileSync(local('sw.js'), 'utf8')
+  .replace('__VERSION__', 'devforge-' + hash(html + recovery.map((r) => r[1]).join('')))
+  .replace('__FILES__', JSON.stringify(keep)))
 
 // The live teaser and legacy Pages host are not published by this build.
 // Only an explicitly approved canonical catalogue release emits discovery files.

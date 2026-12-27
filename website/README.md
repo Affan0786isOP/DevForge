@@ -1,6 +1,6 @@
 # DevForge Catalogue
 
-From this directory on Node 22 or newer, run `npm ci --ignore-scripts`, `npm test` and `npm run build`. Serve only `dist/` with `python -m http.server 8000 --directory dist`. For optional browser tests install Python Playwright and Chromium, then run `python browser.py`. Set CHROMIUM to use an existing Chromium executable.
+From this directory on Node 22 or newer, run `npm ci --ignore-scripts`, `npm test` and `npm run build`. Serve only `dist/` with `python -m http.server 8000 --directory dist`. For optional browser tests install Python Playwright and Chromium, then run `python browser.py` and, for the recovery pages and conveniences, `python recovery.py`. Set CHROMIUM to use an existing Chromium executable.
 
 The build reads the parent repository’s routing policy, skill front matter and blind evaluation. Review the inventory test, family labels, featured groups and social card when adding skills. A new family also needs a tagline in `data.js` and a drawing in `scenes.js`; a test fails without them. Set `SITE_URL` to the full HTTPS URL, including any project path, for absolute social image metadata. By default the catalogue is a non-indexable preview with `noindex, follow`; it emits neither sitemap nor robots.txt. A preview uses its actual asset URL (including the legacy GitHub Pages project path) rather than assuming the production domain serves the catalogue. Vercel production builds (`VERCEL_ENV=production`) always use the canonical share image while remaining `noindex, follow`.
 
@@ -20,6 +20,17 @@ The page opens on an anvil. Each of the sparks above it is one real skill, and e
 Search drops filler words, accepts a few everyday synonyms and ranks by name, then family, then description. When fewer than three skills match every word it adds the closest others and says so. Ctrl K or ⌘K focuses it.
 
 `components/` holds the pieces taken from ComponentForge, with their notices.
+
+## Recovery pages, scrolling and shortcuts
+
+`extras.js` adds everything the page can do without: the scrollbar, progress line, tooltips, right-click menu, shortcuts, share dialog, drawing viewer and pull-to-refresh. It loads after `app.js` at low priority.
+
+- **Recovery pages.** `pages.js` builds `404.html`, `500.html`, `offline.html` and `connection.html` with their styles, art and script inside. Vercel serves the first two itself. Browsers can only show the last two through the service worker, so they need one earlier visit over HTTPS.
+- **Service worker.** `sw.js` asks the network for pages first, and uses saved copies only when that fails. `build.js` writes its file list and version, and versions the script and stylesheet addresses. To retire it, ship a `sw.js` that deletes its caches and unregisters itself; removing the file is not enough.
+- **Scrolling stays native.** The scrollbar follows the page and is hidden from touch, forced colours and pages without JavaScript, which keep the browser's own.
+- **Right-click.** Shift + right-click, text fields and long presses always give the browser's menu.
+- **Shortcuts.** `/`, `[`, `]`, `S`, `T` and `?`. They do nothing while typing and can be turned off in the shortcuts dialog.
+- **Structured data.** The JSON-LD lists only facts shown on the page or in the repository.
 
 ## Responsive geometry
 

@@ -339,8 +339,15 @@ for (const idea of all('#ideas button'))
     search.value = idea.textContent
     filter()
   }
+// The 404 page's search box lands here.
+const asked = new URLSearchParams(location.search).get('q')
+if (asked) {
+  search.value = asked
+  filter()
+  if (!location.hash) $('#skills').scrollIntoView()
+}
 document.addEventListener('keydown', (e) => {
-  if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k' && !dialog.open) {
+  if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k' && !$('dialog[open]')) {
     e.preventDefault()
     search.focus()
     search.select()
@@ -373,7 +380,7 @@ directory.addEventListener('pointermove', (e) => {
   card.style.setProperty('--y', (e.clientY - r.top) / baselineScale + 'px')
 })
 
-const dialog = $('dialog')
+const dialog = $('#panel')
 function route() {
   const id = location.hash.slice(1)
   const link = skills.get(id)
