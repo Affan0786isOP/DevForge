@@ -18,7 +18,7 @@ export const families = {
 }
 export const taglines = {
   RankForge: 'Audit a site, plan the work and measure its search visibility.',
-  UIForge: 'Design an interface, polish it and try to break it.',
+  UIForge: 'Design an interface, try to break it and finish the whole site.',
   '3JSForge': 'Build native Three.js scenes, from geometry to shaders.',
   AnimForge: 'Add motion where it helps and remove it where it doesn’t.',
   QualityForge: 'Hunt bugs, review changes and prune what nothing uses.',
