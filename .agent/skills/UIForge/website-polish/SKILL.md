@@ -35,4 +35,4 @@ Own the cross-site finishing inventory, feature selection and acceptance evidenc
 
 For isolated component polish use [UI Craft](../ui-craft/SKILL.md); for mobile-browser problems use [Mobile Native](../mobile-native/SKILL.md); for theme engineering use [Dark Mode Engineering](../dark-mode-engineering/SKILL.md). Do not invoke all owners by default.
 
-**Direct invocation** — route through AutoForge once. In an active workflow do not re-enter AutoForge. Respect the target's invocation and approval boundaries.
+If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge. Respect the target's invocation and approval boundaries.
