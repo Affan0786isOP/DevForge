@@ -56,11 +56,19 @@ python -m pip install mcp==2.3.0 PyYAML==6.0.4
 claude mcp add devforge -- python /absolute/path/to/DevForge/scripts/devforge_mcp.py
 ```
 
-The hosted copy is the Vercel project `devforge-mcp`, which has no Git connection. A route on the `devforge` project rewrites `/mcp` to it. After changing skills, rules, the index or the server, redeploy from the repository root:
+The hosted copy is the Vercel project `devforge-mcp`, which has no Git connection. A route on the `devforge` project rewrites `/mcp` to it. After changing skills, rules, the index or the server, redeploy it.
+
+Vercel builds from the `vercel.json` it finds in the upload, which is the website's, and ignores `--local-config` there. Deploy a clean copy of `main` with the server's settings in its place. From the repository root, in a POSIX shell or PowerShell:
 
 ```sh
-vercel deploy --prod --local-config scripts/vercel-mcp.json --project devforge-mcp
+git fetch origin main
+git worktree add --detach ../devforge-mcp-release origin/main
+cp ../devforge-mcp-release/scripts/vercel-mcp.json ../devforge-mcp-release/vercel.json
+vercel deploy --prod --yes --project devforge-mcp --cwd ../devforge-mcp-release
+git worktree remove --force ../devforge-mcp-release
 ```
+
+The error `Indexable catalogue requires explicit SITE_URL` means the website's `vercel.json` was used. A failed deploy leaves the running server alone.
 
 Opening `/mcp` in a browser shows `scripts/mcp.html`. It stays `noindex` unless the `devforge-mcp` project sets `CATALOGUE_INDEXABLE=1`, so set it there at the same time as on the website.
 

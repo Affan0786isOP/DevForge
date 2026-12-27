@@ -73,6 +73,8 @@ const routes = order
   .filter((name) => name !== 'AutoForge')
   .map((name) => {
     const list = groups[name]
+    if (picks[name] && !list.some((s) => s.id === picks[name]))
+      throw Error(`Choose another skill for ${name} in picks: ${picks[name]} is gone`)
     const skill =
       list.find((s) => s.id === picks[name]) ||
       list.find((s) => !s.lead) ||
