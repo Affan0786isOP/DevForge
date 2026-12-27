@@ -61,12 +61,22 @@ function common(dist, html, image) {
   assert.equal(png.toString('ascii', 12, 16), 'IHDR')
   assert.equal(png.readUInt32BE(16), 96)
   assert.equal(png.readUInt32BE(20), 96)
-  const how = html.match(/<section id="how">([\s\S]*?)<\/section>/)[1]
-  assert.equal((how.match(/<p>/g) || []).length, 1)
-  assert.ok(how.includes('href="https://github.com/Affan0786isOP/DevForge/blob/main/README.md#project-installation"'))
-  assert.ok(how.includes(`<code translate="no">${root}mcp</code>`))
-  assert.ok(how.includes(`href="${root}mcp"`))
-  assert.ok(how.includes('receives your request text. Use local lookup for private work.'))
+  const setup = html.match(/<section id="setup">([\s\S]*?)<\/section>/)[1]
+  assert.ok(setup.includes('href="https://github.com/Affan0786isOP/DevForge/blob/main/README.md#project-installation"'))
+  assert.ok(setup.includes(`<code translate="no">${root}mcp</code>`))
+  assert.ok(setup.includes(`href="${root}mcp"`))
+  assert.ok(setup.includes('receives your request text. Use local lookup for private work.'))
+  // The commands and folders on the page match the README's installer table.
+  assert.ok(readme.includes(`claude mcp add --transport http devforge ${root}mcp`))
+  const hosts = [...setup.matchAll(/value="(\w+)" data-dest="([^"]+)"/g)]
+  assert.equal(hosts.length, 4)
+  for (const [, host, dest] of hosts)
+    assert.ok(readme.includes(`--host ${host} --project ../my-project\` | \`${dest}\``), host)
+  for (const name of ['animated-icons', 'animated-beam'])
+    assert.match(readFileSync(join(dist, 'licenses', name + '.txt'), 'utf8'), /^MIT License/)
+  const base = new URL(image).pathname.replace('share.png', '')
+  const lost = readFileSync(join(dist, '404.html'), 'utf8')
+  assert.ok(lost.includes(`href="${base}style.css"`) && lost.includes('content="noindex"'))
   assert.ok(html.includes('DevForge is a project by <a href="https://github.com/Affan0786isOP" translate="no">Affan0786isOP</a>. The <a href="https://github.com/Affan0786isOP/DevForge/blob/main/LICENSE">MIT License</a> covers only DevForge’s own work. Third-party material keeps its own licences. Four <a href="https://github.com/Affan0786isOP/DevForge/blob/main/.agent/skills/project-intelligence/PROVENANCE.md">Repowise guides</a> use AGPL-3.0-only.'))
   assert.ok(html.includes('Human validation remains open.'))
   assert.ok(existsSync(join(dist, 'share.png')))

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { load, description } from './data.js'
+import { load, description, families, taglines } from './data.js'
+import { drawn } from './scenes.js'
 
 test('live routing inventory', () => {
   const { skills, percent } = load()
@@ -28,4 +29,8 @@ test('invalid source data fails', () => {
       }),
     /family label/,
   )
+})
+test('every family has a tagline and a drawing', () => {
+  assert.deepEqual(Object.keys(taglines), Object.keys(families))
+  assert.deepEqual([...drawn].sort(), Object.keys(families).sort())
 })

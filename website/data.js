@@ -16,6 +16,19 @@ export const families = {
   AgentForge: 'Agent coordination',
   Standalone: 'Individual skills',
 }
+export const taglines = {
+  RankForge: 'Audit a site, plan the work and measure its search visibility.',
+  UIForge: 'Design an interface, polish it and try to break it.',
+  '3JSForge': 'Build native Three.js scenes, from geometry to shaders.',
+  AnimForge: 'Add motion where it helps and remove it where it doesn’t.',
+  QualityForge: 'Hunt bugs, review changes and prune what nothing uses.',
+  RobloxForge: 'Design, build and grow Roblox experiences.',
+  REAForge: 'Inspect shipped software you’re authorised to examine.',
+  AutoForge: 'Start here. It finds the right skill and sees software work through.',
+  VoiceForge: 'Draft, rewrite and check your writing.',
+  AgentForge: 'Split work between subagents and verify what comes back.',
+  Standalone: 'Focused skills that work without a family.',
+}
 export function description(source) {
   const front = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
   const value = front && parse(front[1]).description

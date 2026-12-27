@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     late = browser.new_page(viewport={"width": 390, "height": 844})
     late.route("**/app.js", lambda route: route.abort())
     late.goto(url, wait_until="commit")
-    expect(late.locator("nav")).not_to_be_visible()
+    expect(late.locator("#links")).not_to_be_visible()
     late.close()
     slow = browser.new_page(viewport={"width": 390, "height": 844})
     slow.goto(url)
@@ -40,7 +40,8 @@ with sync_playwright() as pw:
     slow.close()
     icon = find("link[rel=icon]").get_attribute("href")
     assert Path("dist", icon).is_file(), icon
-    assert find("details.family:visible").count() == 3
+    assert find(".family:visible").count() == 11
+    assert find(".card:visible").count() == 110
     # Fixed-screen stages use a 1280x720 design space, independent of the
     # physical viewport. Mobile remains ordinary, unzoomed document flow.
     geometry = """() => {
@@ -57,7 +58,7 @@ with sync_playwright() as pw:
         howHeight: rect('#how').height,
         skillsHeight: rect('#skills').height,
         titleSize: parseFloat(getComputedStyle(document.querySelector('h1')).fontSize),
-        title: ['h1', '.hero > p:not(.instruction)', '#start', '#line', '.folder'].map(s => {
+        title: ['h1', '.hero > p:not(.instruction)', '#start', '#line', '.forge'].map(s => {
           const r = rect(s), c = center(r)
           return [(c.x-origin.x)/zoom, (c.y-origin.y)/zoom, r.width/zoom, r.height/zoom]
         }),
@@ -71,7 +72,6 @@ with sync_playwright() as pw:
     p.evaluate("scrollTo(0, 0)")
     baseline = p.evaluate(geometry)
     assert baseline["zoom"] == 1
-    assert baseline["titleSize"] <= 56
     assert find("h1").evaluate("el=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight))") == 2
     for w, h in [(768, 800), (800, 800), (801, 800), (900, 800),
                  (1024, 800), (1280, 720), (1280, 800), (1366, 768),
@@ -97,7 +97,7 @@ with sync_playwright() as pw:
         assert abs(m["header"] - baseline["header"]) <= normalized_tolerance, (w, h, m)
         assert m["titleSize"] == baseline["titleSize"]
         assert find("#start").evaluate("el=>el.offsetHeight>=44")
-        assert find(".hero").evaluate("el=>el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft)<=1281")
+        assert find(".hero").evaluate("el=>el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft)<=1121")
         for actual, original in zip(m["title"], baseline["title"]):
             assert all(abs(a - b) <= normalized_tolerance for a, b in zip(actual, original)), (w, h, actual, original)
         assert all(abs(a-b) <= normalized_tolerance for a,b in zip(m["explore"],baseline["explore"])), (w,h,m["explore"])
@@ -125,7 +125,7 @@ with sync_playwright() as pw:
             document.querySelector('.page-shell')).zoom)-s)<1e-5""", arg=expected_zoom)
         if w < 768:
             expect(find("#menu")).to_be_visible()
-            assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=36")
+            expect(find("kbd")).to_be_hidden()
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), (w, h)
         for sel in [".explore", "#line"]:
             box = find(sel).bounding_box()
@@ -144,7 +144,7 @@ with sync_playwright() as pw:
         for section in ["#how", "#skills"]:
             assert find(section).evaluate("el=>el.getBoundingClientRect().height>=innerHeight"), (section, w)
         assert find("#how").evaluate("el=>el.getBoundingClientRect().top + scrollY>=innerHeight-2"), w
-        assert find(".hero").evaluate("el=>el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft)<=1281")
+        assert find(".hero").evaluate("el=>el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft)<=1121")
         p.wait_for_function("""() => {
           const path = document.querySelector('.edges')
           const r = document.querySelector('#ask').getBoundingClientRect()
@@ -166,18 +166,19 @@ with sync_playwright() as pw:
       dispatchEvent(new Event('resize'))
     }""")
     assert p.evaluate(geometry)["zoom"] == 1.5
-    find("#QualityForge summary").click()
     find('[data-skill="security-audit"]').press("Enter")
     expect(find("dialog")).to_be_visible()
-    assert find("dialog").evaluate("el=>el.getBoundingClientRect().width===420 && getComputedStyle(el).zoom==='1'")
+    assert find("dialog").evaluate("el=>el.getBoundingClientRect().width===460 && getComputedStyle(el).zoom==='1'")
     p.keyboard.press("Escape")
     expect(find("dialog")).not_to_be_visible()
-    find("#QualityForge summary").click()
-    find("#more").click()
-    expect(find(".family:visible")).to_have_count(11)
-    find("#UIForge summary").click()
-    find("#QualityForge summary").click()
-    assert not find("#UIForge").evaluate("e=>e.open")
+    # Every family rail link lands on its chapter, clear of the sticky rail.
+    for name in ["QualityForge", "Standalone", "UIForge"]:
+        find(f'#rail a[href="#{name}"]').click()
+        p.wait_for_function("""name => {
+          const top = document.getElementById(name).getBoundingClientRect().top
+          return Math.abs(top - document.querySelector('#rail').getBoundingClientRect().bottom) < 3
+        }""", arg=name)
+        expect(find("#rail [aria-current]")).to_have_text(name)
     row = find('[data-skill="security-audit"]')
     row.press("Enter")
     expect(find("dialog h2")).to_be_focused()
@@ -189,6 +190,13 @@ with sync_playwright() as pw:
     p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>window.copied=t}})")
     find("dialog button.copy").click()
     assert p.evaluate("window.copied").endswith("use its security-audit skill.")
+    # Related skills swap the panel; one step back still returns to the page.
+    find("#related a").first.click()
+    expect(find("dialog h2")).not_to_have_text("security-audit")
+    assert find("#related a").count() == 4
+    p.go_back()
+    expect(find("dialog")).not_to_be_visible()
+    row.press("Enter")
     p.go_back()
     expect(row).to_be_focused()
     p.go_forward()
@@ -200,7 +208,7 @@ with sync_playwright() as pw:
     p.evaluate("Object.defineProperty(navigator,'clipboard',{value:null})")
     find("#start").click()
     assert p.evaluate("getSelection().toString()") == find("#line").inner_text()
-    search = find("input")
+    search = find("input[type=search]")
     search.fill("xyz" * 300)
     expect(find("#empty")).to_be_visible()
     find("#empty button").click()
@@ -212,7 +220,50 @@ with sync_playwright() as pw:
     find("form button[type=button] + button").click()
     expect(find("[data-skill]:focus")).to_have_count(1)
     find("#clear").click()
-    expect(find(".family[open]")).to_have_count(0)
+    expect(find("[data-skill]:visible")).to_have_count(110)
+    assert find(".family").evaluate_all("els=>els.map(e=>e.id)") == find("#rail a").evaluate_all("els=>els.map(e=>e.textContent)")
+    # Everyday phrases put the right skill first.
+    for phrase, first in [("I want to review my code", "code-review-workflow"),
+                          ("Write tests", "test-driven-development"),
+                          ("dark mode", "dark-mode-engineering"),
+                          ("is my app secure? security audit", "security-audit"),
+                          ("make my animations faster", "animation-performance")]:
+        search.fill(phrase)
+        assert find("[data-skill]:visible").first.get_attribute("data-skill") == first, phrase
+    for idea in find("#ideas button").all():
+        idea.click()
+        assert find("[data-skill]:visible").count() > 0
+        assert find("#results").inner_text()
+    p.keyboard.press("Control+k")
+    expect(search).to_be_focused()
+    find("#clear").click()
+    # The installer command and folder follow the chosen agent.
+    for host, dest in [("codex", ".agents/skills"), ("antigravity", ".agent/skills"), ("claude", ".claude/skills")]:
+        find(f'label:has([value={host}])').click()
+        assert f"--host {host} --project" in find("#install").inner_text()
+        expect(find("#dest")).to_have_text(dest)
+    # One spark per skill. Hovering names it and clicking opens it.
+    f = browser.new_page(viewport={"width": 1440, "height": 900})
+    f.on("pageerror", lambda error: errors.append(str(error)))
+    f.goto(url)
+    assert f.evaluate("sparks.length === 110 && new Set(sparks.map(s => s.a)).size === 110")
+    f.wait_for_timeout(2200)
+    f.locator("#still").click()
+    at = f.evaluate("""() => {
+      const s = sparks.find((s) => s.a.dataset.skill === 'seo-audit')
+      const r = hero.getBoundingClientRect()
+      return [r.left + s.x * baselineScale, r.top + s.y * baselineScale]
+    }""")
+    f.mouse.move(*at)
+    expect(f.locator("#tip strong")).to_have_text("seo-audit")
+    f.mouse.click(*at)
+    expect(f.locator("dialog h2")).to_have_text("seo-audit")
+    f.locator("#close").click()
+    expect(f.locator("#strike")).to_be_focused()
+    # Paused sparks stop drawing once the pointer leaves.
+    f.mouse.move(5, 5)
+    f.wait_for_function("frame === 0")
+    f.close()
     for size in [(1440, 900), (390, 844)]:
         g = browser.new_page(viewport={"width": size[0], "height": size[1]})
         g.goto(url)
@@ -237,15 +288,16 @@ with sync_playwright() as pw:
     p.goto(url + "#unknown")
     expect(find("dialog")).not_to_be_visible()
     find("#menu").tap()
-    find("nav a").first.tap()
+    find("#links a").first.tap()
     expect(find("#menu")).to_have_attribute("aria-expanded", "false")
-    find("#QualityForge summary").tap()
     row.scroll_into_view_if_needed()
     y = p.evaluate("scrollY")
     row.tap()
     expect(find("dialog")).to_be_visible()
     assert p.evaluate("document.getAnimations().length===0")
     expect(find("#play")).to_be_hidden()
+    expect(find("#still")).to_be_hidden()
+    assert p.evaluate("frame === 0")
     assert find(".node.on").count() == 5
     find("#close").tap()
     expect(row).to_be_focused()
@@ -257,7 +309,7 @@ with sync_playwright() as pw:
             a.click()
             const d=document.querySelector('dialog')
             if (!d.open || d.scrollWidth>d.clientWidth ||
-                d.querySelector('h2').textContent!==a.textContent) return false
+                d.querySelector('h2').textContent!==a.dataset.name) return false
           }
           return true
         }"""), width
@@ -303,7 +355,6 @@ with sync_playwright() as pw:
     expect(direct.locator("dialog")).not_to_be_visible()
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(url)
-    plain.locator(".family").evaluate_all("els=>els.forEach(el=>el.open=true)")
     expect(plain.locator('a[data-skill][href^="https://github.com/"]:visible')).to_have_count(110)
     assert not errors, errors
     print("Catalogue browser checks passed")

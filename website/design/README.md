@@ -4,6 +4,8 @@ Approved 22 December 2026. These are design references for the catalogue on this
 
 [Desktop mockup](desktop.png) · [Mobile mockup](mobile.png)
 
+Superseded on 27 December 2026 by the cinematic forge design described in the [catalogue README](../README.md#the-forge). The folder illustration, palette, type and section order carry over. Every skill is now on the page instead of behind collapsed rows.
+
 The page introduces one action at a time.
 
 1. **Start with AutoForge.** Lead with the copy button and show the instruction it copies. The folder illustration shows the open pose of the proposed animation. Keep that pose still for reduced motion.
