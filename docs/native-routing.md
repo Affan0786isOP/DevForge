@@ -62,6 +62,10 @@ The hosted copy is the Vercel project `devforge-mcp`, which has no Git connectio
 vercel deploy --prod --local-config scripts/vercel-mcp.json --project devforge-mcp
 ```
 
+Opening `/mcp` in a browser shows `scripts/mcp.html`. It stays `noindex` unless the `devforge-mcp` project sets `CATALOGUE_INDEXABLE=1`, so set it there at the same time as on the website.
+
+`server.json` holds the server's title, description and version, and is the listing for the [MCP Registry](https://registry.modelcontextprotocol.io). Keep its version equal to `pyproject.toml`. To publish it, sign in with `mcp-publisher login github`, then run `mcp-publisher publish` from the repository root. Redeploy first.
+
 The hosted copy has no rate limit. Requests over 8,000 characters are rejected. Run `python scripts/test_devforge_mcp.py` before redeploying; without the `mcp` package it skips the protocol tests.
 
 ## Release gates

@@ -493,8 +493,12 @@ footer h2 {
   font-size: 1.5em;
   margin-bottom: 0.2em;
 }
+#how p a,
 footer p a {
   display: inline;
+}
+footer > p {
+  grid-column: 1/-1;
 }
 .bottom {
   grid-column: 1/-1;
@@ -717,7 +721,8 @@ dialog .copy {
   footer {
     padding: 22px var(--pad) max(12px, env(safe-area-inset-bottom));
   }
-  footer > div {
+  footer > div,
+  footer > p {
     margin-bottom: 16px;
   }
   footer h2 {

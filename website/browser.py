@@ -71,7 +71,10 @@ with sync_playwright() as pw:
     p.evaluate("scrollTo(0, 0)")
     baseline = p.evaluate(geometry)
     assert baseline["zoom"] == 1
-    for w, h in [(768, 800), (1280, 720), (1280, 800), (1366, 768),
+    assert baseline["titleSize"] <= 56
+    assert find("h1").evaluate("el=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight))") == 2
+    for w, h in [(768, 800), (800, 800), (801, 800), (900, 800),
+                 (1024, 800), (1280, 720), (1280, 800), (1366, 768),
                  (1440, 900), (1920, 1080), (2560, 1440), (3840, 2160),
                  (3440, 1440), (1920, 600)]:
         p.set_viewport_size({"width": w, "height": h})
@@ -89,6 +92,8 @@ with sync_playwright() as pw:
         assert m["skillsHeight"] >= h - 0.05, (w, h, m)
         assert abs(m["header"] - baseline["header"]) <= 0.05, (w, h, m)
         assert m["titleSize"] == baseline["titleSize"]
+        assert find("#start").evaluate("el=>el.offsetHeight>=44")
+        assert find(".hero").evaluate("el=>el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft)<=1281")
         for actual, original in zip(m["title"], baseline["title"]):
             assert all(abs(a - b) <= 0.05 for a, b in zip(actual, original)), (w, h, actual, original)
         assert all(abs(a-b) <= 0.05 for a,b in zip(m["explore"],baseline["explore"])), (w,h,m["explore"])
@@ -108,6 +113,22 @@ with sync_playwright() as pw:
               close(end, b.left, (b.top+b.bottom)/2)
           })
         }""")
+    for w, h in [(390, 844), (1440, 900)]:
+        p.set_viewport_size({"width": w, "height": h})
+        p.evaluate("scrollTo(0, 0)")
+        expected_zoom = min(w / 1280, h / 720) if w >= 768 else 1
+        p.wait_for_function("""s => Math.abs(Number(getComputedStyle(
+            document.querySelector('.page-shell')).zoom)-s)<1e-5""", arg=expected_zoom)
+        if w < 768:
+            expect(find("#menu")).to_be_visible()
+            assert find("h1").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)<=36")
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), (w, h)
+        for sel in [".explore", "#line"]:
+            box = find(sel).bounding_box()
+            assert box and box["y"] >= 0 and box["y"] + box["height"] <= h, (sel, w, h, box)
+        how_p = find("#how p").bounding_box()
+        graph = find(".graph").bounding_box()
+        assert how_p["y"] + how_p["height"] <= graph["y"], (w, h, how_p, graph)
     for w in [320, 360, 390, 430, 600, 767]:
         p.set_viewport_size({"width": w, "height": 800})
         p.wait_for_function("!document.querySelector('.page-shell').hasAttribute('data-baseline') && !document.querySelector('.page-shell').style.zoom")
@@ -118,6 +139,8 @@ with sync_playwright() as pw:
         assert find("#start").evaluate("el=>el.getBoundingClientRect().height>=44")
         for section in ["#how", "#skills"]:
             assert find(section).evaluate("el=>el.getBoundingClientRect().height>=innerHeight"), (section, w)
+        assert find("#how").evaluate("el=>el.getBoundingClientRect().top + scrollY>=innerHeight-2"), w
+        assert find(".hero").evaluate("el=>el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft)<=1281")
         p.wait_for_function("""() => {
           const path = document.querySelector('.edges')
           const r = document.querySelector('#ask').getBoundingClientRect()

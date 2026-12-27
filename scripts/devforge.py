@@ -3,6 +3,7 @@
 import argparse, json, re, sys, hashlib
 from contextlib import contextmanager
 from contextvars import ContextVar
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +11,7 @@ if __name__ == "__main__" and sys.flags.isolated:
     sys.path.insert(0, str(ROOT / "scripts"))
 INDEX = ROOT / "routing/index"
 DEFAULT_BUDGET = 32768
+MAX_UNITS = 64
 _sources = ContextVar("request_sources", default=None)
 
 
@@ -30,18 +32,137 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def read_cached(path):
+    cache = _sources.get()
+    if cache is None:
+        return read(path)
+    key = C["revision"], path
+    if key not in cache:
+        cache[key] = read(path)
+    return cache[key]
+
+
+_CLEAN_BASE = (
+    r'(?ms)^[^\S\n]*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)'
+    r'|\x60[^\x60]*\x60|"[^"]*"|(?<!\w)\x27[^\x27]*\x27'
+)
+_CLEAN_TOKENS = {
+    (True, True): re.compile(_CLEAN_BASE + r"|\u201c|\u2018"),
+    (True, False): re.compile(_CLEAN_BASE + r"|\u201c"),
+    (False, True): re.compile(_CLEAN_BASE + r"|\u2018"),
+    (False, False): re.compile(_CLEAN_BASE),
+}
+_CLOSE_SQ = re.compile(r"\u2019(?!\w)")
+
+
 def clean(query):
+    # Track remaining closing curly quotes so unclosed openers never rescan the tail.
+    out = []
+    pos = 0
+    last_dq = query.rfind("\u201d") if "\u201c" in query else -1
+    last_sq = query.rfind("\u2019") if "\u2018" in query else -1
+    has_sq_boundary = last_sq >= 0
+    scan = _CLEAN_TOKENS[(last_dq >= 0, last_sq >= 0)]
+    while m := scan.search(query, pos):
+        start = m.start()
+        ch = m.group()
+        if ch == "\u201c":
+            if m.end() <= last_dq:
+                out.append(query[pos:start])
+                out.append(" ")
+                pos = query.find("\u201d", m.end()) + 1
+            else:
+                out.append(query[pos : m.end()])
+                pos = m.end()
+                last_dq = -1
+                scan = _CLEAN_TOKENS[(False, last_sq >= 0)]
+        elif ch == "\u2018":
+            if m.end() <= last_sq:
+                close_m = _CLOSE_SQ.search(query, m.end()) if has_sq_boundary else None
+                if close_m:
+                    end = close_m.end()
+                else:
+                    has_sq_boundary = False
+                    end = last_sq + 1
+                out.append(query[pos:start])
+                out.append(" ")
+                pos = end
+            else:
+                out.append(query[pos : m.end()])
+                pos = m.end()
+                last_sq = -1
+                scan = _CLEAN_TOKENS[(last_dq >= 0, False)]
+        else:
+            out.append(query[pos:start])
+            out.append(" ")
+            pos = m.end()
+    out.append(query[pos:])
     # Whitespace is collapsed so no later pattern rescans long runs of it.
     return " ".join(
-        re.sub(
-            r'(?ms)^\s*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|‘(?:[^’]|’(?=\w))*’|(?<!\w)\x27[^\x27]*\x27',
-            " ",
-            query,
-        )
+        "".join(out)
         .replace("\u2019", "'")  # after quote stripping, so no new quoted spans appear
         .casefold()
         .split()
     )
+
+
+def _has_pair(left, right, text):
+    # Match A.*B sequentially so repeated A without B stays linear.
+    pos = 0
+    while m := left.search(text, pos):
+        end = text.find("\n", m.end())
+        if right.search(text, m.end(), len(text) if end < 0 else end):
+            return True
+        if end < 0:
+            return False
+        pos = end + 1
+    return False
+
+
+def _split_top_level(pattern):
+    parts, start, depth, in_class, escaped = [], 0, 0, False, False
+    for i, ch in enumerate(pattern):
+        if escaped:
+            escaped = False
+        elif ch == "\\":
+            escaped = True
+        elif in_class:
+            if ch == "]":
+                in_class = False
+        elif ch == "[":
+            in_class = True
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        elif ch == "|" and depth == 0:
+            parts.append(pattern[start:i])
+            start = i + 1
+    parts.append(pattern[start:])
+    return parts
+
+
+@lru_cache(maxsize=None)
+def _compile_rule(pattern):
+    plain, pairs = [], []
+    for part in _split_top_level(pattern):
+        if part.count(".*") == 1:
+            left, right = part.split(".*", 1)
+            pairs.append((re.compile(r"\b(?:" + left + ")"), re.compile("(?:" + right + r")\b")))
+        else:
+            plain.append(part)
+    fast = re.compile(r"\b(?:" + "|".join(plain) + r")\b") if plain else None
+    return fast, tuple(pairs)
+
+
+_ANIMATED = re.compile("animated")
+_CHART = re.compile("chart")
+_DIAG1_LEFT = re.compile(r"\b(?:diagnos\w*|analy[sz]\w*|audit)\b")
+_DIAG1_RIGHT = re.compile(r"(?:transcript|previous agent session|conversation log)")
+_DIAG2_LEFT = re.compile(r"(?:diagnos|analy[sz])")
+_DIAG2_RIGHT = re.compile(r"(?:transcript|agent session|conversation log)")
+_DESIGN_LEFT = re.compile(r"\b(?:design|create|make|build|add)\b")
+_DESIGN_RIGHT = re.compile(r"\b(?:chart|component|button)s?\b")
 
 
 def related(q):
@@ -59,7 +180,8 @@ def related(q):
 def matches(q):
     scores = {}
     for name, pattern in C["rules"].items():
-        if re.search(r"\b(?:" + pattern + r")\b", q):
+        fast, pairs = _compile_rule(pattern)
+        if (fast and fast.search(q)) or any(_has_pair(left, right, q) for left, right in pairs):
             scores[name] = 10
     for names, boost in [
         ("3jsforge-postprocessing shir-validation", 12),
@@ -103,7 +225,7 @@ def matches(q):
         r"\b(?:copy|rewrite|prose|draft|email|writing)\b", q
     ):
         scores["voiceforge"] += 4
-    if "uiforge" in scores and re.search("animated.*chart", q):
+    if "uiforge" in scores and _has_pair(_ANIMATED, _CHART, q):
         scores["uiforge"] += 5
     if "creativeforge" in scores and re.search("concept|brainstorm|idea|creative", q):
         scores["creativeforge"] += 6
@@ -144,10 +266,7 @@ def result(status, **kw):
 
 def select(query, state):
     q = clean(query)
-    if re.search(
-        r"\b(?:diagnos\w*|analy[sz]\w*|audit)\b.*(?:transcript|previous agent session|conversation log)",
-        q,
-    ):
+    if _has_pair(_DIAG1_LEFT, _DIAG1_RIGHT, q):
         return result("unavailable", next="Keep the transcript read-only.")
     requested = re.match(r"^(?:use|invoke|run|apply|follow)\s+([a-z0-9-]+)\b", q)
     if requested and requested[1] in C["aliases"]:
@@ -160,9 +279,7 @@ def select(query, state):
     if not name and (
         explicit
         or key in ("using-superpowers", "fleet-auditor", "diagnosing-superpowers")
-        or re.search(
-            r"(diagnos|analy[sz]).*(transcript|agent session|conversation log)", q
-        )
+        or _has_pair(_DIAG2_LEFT, _DIAG2_RIGHT, q)
     ):
         return result(
             "unavailable", next="No reviewed workflow. Keep transcripts read-only."
@@ -192,9 +309,7 @@ def select(query, state):
         target = "animforge"
     if (
         not name
-        and re.search(
-            r"\b(?:design|create|make|build|add)\b.*\b(?:chart|component|button)s?\b", q
-        )
+        and _has_pair(_DESIGN_LEFT, _DESIGN_RIGHT, q)
         and "animated" in q
     ):
         target = "uiforge"
@@ -241,14 +356,14 @@ def search(query, limit):
     owners = list(dict.fromkeys(C["skills"][n]["owner"] for n in names))[:2]
     words = set(re.findall(r"\w+", q))
     if not owners:
-        descriptions = read(INDEX / "owners.json")
+        descriptions = read_cached(INDEX / "owners.json")
         owners = sorted(
             descriptions,
             key=lambda n: -len(words & set(descriptions[n].lower().split())),
         )[:2]
     hits = []
     for owner in owners:
-        for n, row in read(INDEX / "families" / (owner + ".json")).items():
+        for n, row in read_cached(INDEX / "families" / (owner + ".json")).items():
             score = (
                 (100 if n == exact else 0)
                 + (20 if n in names else 0)
@@ -579,12 +694,16 @@ def plan(query, state=None, *, suggest=False):
         unit = re.sub(POLITE, "", unit)
         if not unit:
             continue
-        if (suggest or excluded(unit)) and re.match(rf"^{NEGATION}\b", unit):
+        if re.match(rf"^{NEGATION}\b", unit) and (suggest or excluded(unit)):
             clause = advisory(unit, shared)
             if clause["status"] == "constraint":
                 constraints.append(clause["constraint"])
                 continue
         requests.append(unit)
+        if len(requests) > MAX_UNITS:
+            raise ValueError(
+                f"Request splits into too many parts (at most {MAX_UNITS}). Split it into smaller requests."
+            )
     # Collected up front: a later unit's exclusion also governs the earlier ones.
     denied = set().union(*(excluded(c) for c in constraints), *(excluded(u, True) for u in requests))
     for i, unit in enumerate(requests):
