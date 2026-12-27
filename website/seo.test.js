@@ -199,6 +199,8 @@ test('vercel.json configures redirects and headers safely', () => {
     { source: '/index.html/', destination: '/', permanent: true },
     { source: '/mcp/', destination: '/mcp', permanent: true },
     { source: '/skills/:slug/', destination: '/skills/:slug', permanent: true },
+    { source: '/skills/:slug/index.html', destination: '/skills/:slug', permanent: true },
+    { source: '/skills/:slug/index.html/', destination: '/skills/:slug', permanent: true },
   ])
   assert.ok(!config.redirects.some(r => r.source === '/'))
   const all = config.headers.find(rule => rule.source === '/(.*)')
