@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     icon = find("link[rel=icon]").get_attribute("href")
     assert Path("dist", icon).is_file(), icon
     assert find(".family:visible").count() == 11
-    assert find(".card:visible").count() == 110
+    assert find(".card:visible").count() == 111
     # Fixed-screen stages use a 1280x720 design space, independent of the
     # physical viewport. Mobile remains ordinary, unzoomed document flow.
     geometry = """() => {
@@ -220,7 +220,7 @@ with sync_playwright() as pw:
     find("form button[type=button] + button").click()
     expect(find("[data-skill]:focus")).to_have_count(1)
     find("#clear").click()
-    expect(find("[data-skill]:visible")).to_have_count(110)
+    expect(find("[data-skill]:visible")).to_have_count(111)
     assert find(".family").evaluate_all("els=>els.map(e=>e.id)") == find("#rail a").evaluate_all("els=>els.map(e=>e.textContent)")
     # Everyday phrases put the right skill first.
     for phrase, first in [("I want to review my code", "code-review-workflow"),
@@ -246,7 +246,7 @@ with sync_playwright() as pw:
     f = browser.new_page(viewport={"width": 1440, "height": 900})
     f.on("pageerror", lambda error: errors.append(str(error)))
     f.goto(url)
-    assert f.evaluate("sparks.length === 110 && new Set(sparks.map(s => s.a)).size === 110")
+    assert f.evaluate("sparks.length === 111 && new Set(sparks.map(s => s.a)).size === 111")
     f.wait_for_timeout(2600)
     f.locator("#still").click()
     # The canvas covers the hero exactly and the sparks are centred on the anvil,
@@ -382,6 +382,6 @@ with sync_playwright() as pw:
     expect(direct.locator("#panel")).not_to_be_visible()
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(url)
-    expect(plain.locator('a[data-skill][href^="https://github.com/"]:visible')).to_have_count(110)
+    expect(plain.locator('a[data-skill][href^="https://github.com/"]:visible')).to_have_count(111)
     assert not errors, errors
     print("Catalogue browser checks passed")

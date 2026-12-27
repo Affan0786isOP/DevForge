@@ -121,7 +121,7 @@ class TestColor(unittest.TestCase):
     def test_routing_contract(self):
         index = (ROOT.parent/'SKILL.md').read_text(encoding='utf-8')
         rows = [r for r in index.splitlines() if r.startswith('| [`')]
-        self.assertEqual(len(rows),13)
+        self.assertEqual(len(rows),14)
         row, = [r for r in rows if '(color-expert/SKILL.md)' in r]
         for phrase in ('colour schemes','color palettes','known token','theme switching'):
             self.assertIn(phrase,row)

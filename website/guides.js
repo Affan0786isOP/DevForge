@@ -10,14 +10,15 @@ export const guides = {
     slug: 'ui-design',
     link: 'Guide to the UI design skills',
     title: 'UI design skills for Claude Code and Codex | DevForge',
-    meta: 'Open-source skills that help a coding agent design, redesign and stress-test interfaces, choose colours, build dark mode and fix phone browser bugs.',
+    meta: 'Open-source skills that help a coding agent design and stress-test interfaces, choose colours, build dark mode, fix phone bugs and polish a whole site.',
     h1: 'UI design skills for coding agents',
-    lead: 'UIForge is the DevForge family for interface work. It sends a request to one specialist, such as landing pages, colour, dark mode or phone browsers, so the agent reads the guidance for that job and leaves the rest alone.',
+    lead: 'UIForge is the DevForge family for interface work. It sends a request to one specialist, such as landing pages, colour, dark mode, phone browsers or finishing a site, so the agent reads the guidance for that job and leaves the rest alone.',
     asks: [
       ['Redesign this settings page without losing any features.', 'visual-redesign', 'diagnoses the page first, then changes it in steps while keeping behaviour, content and brand.'],
       ['Try to break this card with awful data.', 'break-ui', 'feeds it long names, missing fields, huge counts and non-Latin text, then shows what fails.'],
       ['Our dark theme flashes white when it loads.', 'dark-mode-engineering', 'covers theme flash, contrast and the surface colours of a dark theme.'],
       ['Hover states get stuck after I tap on my phone.', 'mobile-native', 'fixes touch, viewport and safe-area problems that desktop previews don’t show.'],
+      ['Run a website polish pass before we launch.', 'website-polish', 'checks error pages, loading, scrolling, sharing and print across the site, then picks only the changes worth making.'],
       ['Check this page against Vercel’s interface guidelines.', 'web-design-guidelines', 'reads the source files and reports problems. It changes nothing unless you ask for fixes.'],
     ],
     limits: [
@@ -27,6 +28,7 @@ export const guides = {
     ],
     questions: [
       ['Which skill should I use for a landing page?', 'Use landing-page-design. It covers page structure, the hero, visual rhythm and conversion. If the page already exists and must keep its content and brand, use visual-redesign.'],
+      ['What is the difference between website-polish and ui-craft?', 'Use website-polish for a finishing pass over a whole site, such as its 404 page, scrolling and print styles. Use ui-craft to polish the design of one interface or component.'],
       ['Can a skill stop an interface looking AI-generated?', 'The ui-craft skill has a mode for that. It looks for generic patterns and replaces them with choices that suit the product.'],
     ],
     near: ['AnimForge', '3JSForge', 'QualityForge'],

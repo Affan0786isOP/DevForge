@@ -5,7 +5,7 @@ See the [current integration record](docs/integration-record.md) for revised pin
 
 ## Skill entrypoints
 
-123 canonical skill files.
+124 canonical skill files.
 
 - `.agent/skills/3JSForge/SKILL.md`
 - `.agent/skills/3JSForge/animation/SKILL.md`
@@ -114,6 +114,7 @@ See the [current integration record](docs/integration-record.md) for revised pin
 - `.agent/skills/UIForge/ui-ux-pro-max/SKILL.md`
 - `.agent/skills/UIForge/visual-redesign/SKILL.md`
 - `.agent/skills/UIForge/web-design-guidelines/SKILL.md`
+- `.agent/skills/UIForge/website-polish/SKILL.md`
 - `.agent/skills/VoiceForge/SKILL.md`
 - `.agent/skills/VoiceForge/blader-rewrite/SKILL.md`
 - `.agent/skills/VoiceForge/legacy-humanizer/SKILL.md`
@@ -149,6 +150,8 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 - REAForge includes one local composite router and six adapted, independently invocable upstream entrypoints, plus 10 progressive references, a responsible-use reference, and the upstream MIT license. The imported material is pinned to `morluto/rea` commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9`; REA runtime code and providers are not vendored.
 
 ## UIForge composite
+
+- Added local, original `website-polish` as the fourteenth specialist: site-wide feature selection and finishing guidance with progressive references, reusing existing domain owners. No third-party source or runtime imported.
 
 - Added `color-expert` as the thirteenth specialist for palette decisions, contrast, semantic tokens and SVG comparisons, with local Python tools, tests, source attribution and an identical Claude mirror.
 
