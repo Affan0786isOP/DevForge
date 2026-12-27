@@ -5,8 +5,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
+import { load, families } from './data.js'
+import { guides } from './guides.js'
 
 const source = fileURLToPath(new URL('.', import.meta.url))
+const { skills } = load()
+const featured = ['UIForge', 'AnimForge', 'QualityForge']
+const pages = [...featured, ...Object.keys(families).filter((name) => !featured.includes(name))]
+  .filter((name) => guides[name]).map((name) => [name, guides[name]])
 const root = 'https://devforge.affan.co.in/'
 function build(t, options, validate) {
   const dir = mkdtempSync(join(tmpdir(), 'catalogue-seo-'))
@@ -99,6 +105,27 @@ function common(dist, html, image) {
   assert.ok(existsSync(join(dist, 'share.png')))
   assert.equal((html.match(/<h1>/g) || []).length, 1)
 }
+test('each family has one accurate, linked guide', (t) => {
+  assert.deepEqual(Object.keys(guides).sort(), Object.keys(families).filter((name) => name !== 'Standalone').sort())
+  build(t, {}, (dist, html) => {
+    for (const [name, it] of pages) {
+      const page = readFileSync(join(dist, 'skills', it.slug, 'index.html'), 'utf8')
+      const url = root + 'skills/' + it.slug
+      const mine = skills.filter((s) => s.group === name).map((s) => s.id)
+      assert.ok(it.title.length <= 60 && it.meta.length >= 90 && it.meta.length <= 160, name)
+      assert.ok(html.includes(`href="skills/${it.slug}"`), name)
+      assert.ok(page.includes(`<link rel="canonical" href="${url}">`) && page.includes('content="noindex, follow"'), name)
+      assert.equal((page.match(/<h1>/g) || []).length, 1)
+      for (const [, skill] of it.asks) assert.ok(mine.includes(skill), skill)
+      const [list, crumbs] = JSON.parse(page.match(/ld\+json">(.*?)<\/script>/s)[1])['@graph']
+      assert.deepEqual(list.mainEntity.itemListElement.map((i) => i.url).sort(), mine.map((id) => url + '#' + id).sort())
+      assert.deepEqual([...page.matchAll(/<li id="([^"]+)"/g)].map((m) => m[1]).sort(), [...mine].sort())
+      assert.equal(crumbs.itemListElement.at(-1).item, url)
+    }
+    const llms = readFileSync(join(dist, 'llms.txt'), 'utf8')
+    for (const [, path] of llms.matchAll(/DevForge\/main\/([^)]+)\)/g)) assert.ok(existsSync(join(source, '..', path)), path)
+  })
+})
 test('unset environment remains a noindex preview', (t) => {
   build(t, {}, (dist, html) => {
     common(dist, html, 'https://affan0786isop.github.io/DevForge/share.png')
@@ -137,7 +164,10 @@ test('explicit canonical launch emits the sitemap and robots', (t) => {
     assert.equal(readFileSync(join(dist, 'robots.txt'), 'utf8'),
       'User-agent: *\nAllow: /\nSitemap: ' + root + 'sitemap.xml\n')
     const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
-    assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), [root, root + 'mcp'])
+    assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), [root, root + 'mcp', ...pages.map(([, { slug }]) => root + 'skills/' + slug)])
+    assert.equal(new Set(pages.map(([, it]) => it.title)).size, pages.length)
+    for (const [, { slug }] of pages)
+      assert.ok(!readFileSync(join(dist, 'skills', slug, 'index.html'), 'utf8').includes('name="robots"'), slug)
     assert.ok(sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'))
     const [same, preview] = run({})
     assert.equal(same, dist)
@@ -168,6 +198,7 @@ test('vercel.json configures redirects and headers safely', () => {
     { source: '/index.html', destination: '/', permanent: true },
     { source: '/index.html/', destination: '/', permanent: true },
     { source: '/mcp/', destination: '/mcp', permanent: true },
+    { source: '/skills/:slug/', destination: '/skills/:slug', permanent: true },
   ])
   assert.ok(!config.redirects.some(r => r.source === '/'))
   const all = config.headers.find(rule => rule.source === '/(.*)')

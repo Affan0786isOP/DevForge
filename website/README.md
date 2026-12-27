@@ -32,6 +32,16 @@ Search drops filler words, accepts a few everyday synonyms and ranks by name, th
 - **Shortcuts.** `/`, `[`, `]`, `S`, `T` and `?`. They do nothing while typing and can be turned off in the shortcuts dialog.
 - **Structured data.** The JSON-LD lists only facts shown on the page or in the repository.
 
+## Search and answer engines
+
+Written with RankForge (seo-technical, seo-page, seo-schema, seo-programmatic and seo-geo).
+
+- `guides.js` holds one hand-written guide per family, built to `/skills/<slug>`. Each needs its own title, description, example requests, limits and answers, taken from that family's skill files. There are no pages per skill: 110 pages of reworded descriptions would be thin.
+- A new family needs a guide. A test checks that guides match the inventory, are linked from the home page and use distinct titles.
+- An indexable build lists the home page, `/mcp` and every guide in the sitemap. It has no `lastmod`, because the build can't know when a page's content really changed.
+- `robots.txt` allows every crawler. Search crawlers such as `OAI-SearchBot` and training crawlers such as `GPTBot` are separate, so training can be blocked without losing AI search.
+- `llms.txt` is for agents that read the site. Google doesn't use it.
+
 ## Responsive geometry
 
 On desktop (viewport width ≥ 768 CSS px), the catalogue uses the 1280 × 720

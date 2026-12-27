@@ -728,6 +728,39 @@ form button:focus-visible {
   gap: 72px;
   padding: 88px var(--pad);
 }
+.guide {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
+}
+#questions {
+  padding: 80px var(--pad);
+}
+#questions h2 {
+  font-size: 68px;
+  margin-bottom: 32px;
+}
+#questions > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 60px;
+}
+#questions h3 {
+  font: 750 20px/1.25 Sofia, Arial, sans-serif;
+  letter-spacing: 0;
+  margin-bottom: 6px;
+}
+#questions p {
+  color: #dbe3eb;
+}
+#questions p a {
+  display: inline;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
 #setup h2 {
   font-size: 68px;
 }
@@ -1250,6 +1283,7 @@ dialog::backdrop {
   .view:hover .scene {
     stroke: var(--paper);
   }
+  .guide:hover,
   [data-share]:hover,
   #shortcuts:hover,
   .bar button:hover,
@@ -1720,6 +1754,15 @@ dialog::backdrop {
   }
   #shortcuts {
     display: none;
+  }
+  #questions {
+    padding: 56px var(--pad);
+  }
+  #questions h2 {
+    font-size: 44px;
+  }
+  #questions > div {
+    grid-template-columns: 1fr;
   }
   #panel {
     width: 100%;
