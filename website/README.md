@@ -1,12 +1,83 @@
-# DevForge Catalogue
+# DevForge website
 
-From this directory on Node 22 or newer, run `npm ci --ignore-scripts`, `npm test` and `npm run build`. Serve only `dist/` with `python -m http.server 8000 --directory dist`. For optional browser tests install Python Playwright and Chromium, then run `python browser.py` and, for the recovery pages and conveniences, `python recovery.py`. Set CHROMIUM to use an existing Chromium executable.
+The source of [devforge.affan.co.in](https://devforge.affan.co.in/). It is a static site with no framework: `build.js` reads the skills in this repository and writes plain HTML, CSS and JavaScript to `dist/`.
 
-The build reads the parent repository’s routing policy, skill front matter and blind evaluation. Review the inventory test, family labels, featured groups and social card when adding skills. A new family also needs a tagline in `data.js` and a drawing in `scenes.js`; a test fails without them. Set `SITE_URL` to the full HTTPS URL, including any project path, for absolute social image metadata. By default the catalogue is a non-indexable preview with `noindex, follow`; it emits neither sitemap nor robots.txt. A preview uses its actual asset URL (including the legacy GitHub Pages project path) rather than assuming the production domain serves the catalogue. Vercel production builds (`VERCEL_ENV=production`) always use the canonical share image while remaining `noindex, follow`.
+**Adding, removing or renaming a skill or family? Follow [UPDATING.md](UPDATING.md).**
 
-Only after explicit approval to launch the catalogue at the canonical domain, build with `SITE_URL=https://devforge.affan.co.in/ CATALOGUE_INDEXABLE=1 npm run build`. This requires the exact canonical root and emits a sitemap listing the homepage and `/mcp`, and robots.txt referring to it. Deploy the MCP server with its page first, and set `CATALOGUE_INDEXABLE=1` on the `devforge-mcp` project too. Keep the existing teaser's noindex and legacy Pages deployment unchanged until independently approved. `vercel.json` turns off automatic Vercel Git deployments for every branch.
+## Run it
 
-Sofia Sans and Sofia Sans Extra Condensed are the Latin variable weight subsets from Fontsource 5.3.1. Their SIL Open Font License notices ship with the fonts. The favicon is the DevForge icon from the `devforge-web` branch. The page palette is taken from it: navy, ember orange and cool off-white, set at the top of `style.css`. The mockups in `design/` show the earlier layout and yellow palette. The share card is a 1200 × 630 rendering of the hero.
+You need Node 22 or newer. From this directory:
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run build
+python -m http.server 8000 --directory dist
+```
+
+Then open <http://localhost:8000>. Edit the source files, never `dist/`: each build replaces it. Rebuild to see a change.
+
+The browser tests also need Python Playwright and Chromium. Build first, then run them. Set `CHROMIUM` to use a Chromium you already have.
+
+```sh
+python browser.py
+python recovery.py
+```
+
+## Find the right file
+
+| To change | Edit |
+| --- | --- |
+| A skill's name or description | Its `SKILL.md`, not the website |
+| Home page text, sections, questions and routing graph | `build.js` |
+| Family labels, order and taglines | `data.js` |
+| Family guides at `/skills/<slug>` | `guides.js` |
+| Family drawings | `scenes.js` |
+| The anvil | `mark.js` |
+| Colours, type, layout and hovers | `style.css`, with the palette at the top |
+| Search, the side panel, the graph's behaviour and the sparks | `app.js` |
+| Scrollbar, tooltips, menus, shortcuts, share and drawing viewer | `extras.js` |
+| 404, 500, offline and connection pages | `pages.js` |
+| Offline behaviour | `sw.js` |
+| Redirects and response headers | `vercel.json` in the repository root |
+| The page at `/mcp` | `scripts/mcp.html`, which belongs to the MCP server |
+| The image shown when a link is shared | Nothing by hand. Run `python share.py` after a build |
+
+| Test | Covers |
+| --- | --- |
+| `data.test.js` | Skill numbers, and that every family has its text and drawing |
+| `seo.test.js` | Guides, metadata, sitemap, redirects and indexing rules |
+| `browser.py` | The home page in a real browser: layout, search, sparks and keyboard use |
+| `recovery.py` | Recovery pages, offline use, scrolling, menus and dialogs |
+
+GitHub runs all four on every push and pull request.
+
+## Publish
+
+**Merging to `main` doesn't publish anything.** `vercel.json` turns off automatic deployments, so a maintainer with access to the Vercel projects publishes by hand. In Vercel, open the `devforge` project, go to **Deployments**, create a deployment from `main` and make sure it is for production.
+
+Or use the Vercel CLI from the root of an up-to-date `main` checkout. It uploads your local files, so have no uncommitted changes:
+
+```sh
+vercel deploy --prod --project devforge
+```
+
+If skills, rules, the routing index or the MCP server changed, publish the MCP server too. Follow [its instructions](../docs/native-routing.md#mcp-server), which include a test to run first.
+
+Afterwards, open the live site and check the number in the headline and one page you changed. Visitors who have been before may see saved files only when they are offline.
+
+### Indexing
+
+A build is hidden from search engines unless both of these are set. The live project has them. Previews must not.
+
+- `SITE_URL=https://devforge.affan.co.in/`
+- `CATALOGUE_INDEXABLE=1`
+
+With them, the build also writes `sitemap.xml` and `robots.txt`. The build stops if `CATALOGUE_INDEXABLE` is used with any other address. Without them, pages say `noindex, follow`, and `SITE_URL` only changes the address of the share image. A production build on Vercel always uses the live share image. The `devforge-mcp` project has its own `CATALOGUE_INDEXABLE`; keep the two the same.
+
+## Fonts and artwork
+
+Sofia Sans and Sofia Sans Extra Condensed are the Latin variable weight subsets from Fontsource 5.3.1. Their SIL Open Font License notices ship with the fonts. The favicon is the DevForge icon from the `devforge-web` branch, and the palette comes from it: navy, ember orange and cool off-white. The mockups in `design/` show the earlier layout and yellow palette.
 
 ## The forge
 
@@ -36,7 +107,7 @@ Search drops filler words, accepts a few everyday synonyms and ranks by name, th
 
 Written with RankForge (seo-technical, seo-page, seo-schema, seo-programmatic and seo-geo).
 
-- `guides.js` holds one hand-written guide per family, built to `/skills/<slug>`. Each needs its own title, description, example requests, limits and answers, taken from that family's skill files. There are no pages per skill: 110 pages of reworded descriptions would be thin.
+- `guides.js` holds one hand-written guide per family, built to `/skills/<slug>`. Each needs its own title, description, example requests, limits and answers, taken from that family's skill files. There are no pages per skill, because a page that only rewords a description would be thin.
 - A new family needs a guide. A test checks that guides match the inventory, are linked from the home page and use distinct titles.
 - An indexable build lists the home page, `/mcp` and every guide in the sitemap. It has no `lastmod`, because the build can't know when a page's content really changed.
 - `robots.txt` allows every crawler. Search crawlers such as `OAI-SearchBot` and training crawlers such as `GPTBot` are separate, so training can be blocked without losing AI search.

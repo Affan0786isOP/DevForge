@@ -1,10 +1,14 @@
 """Build first, then run with Python Playwright and Chromium."""
 import os
 import re
+import subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 url = Path("dist/index.html").resolve().as_uri()
+# The inventory comes from the routing policy, so adding a skill changes no number here.
+count = "import('./data.js').then(d=>{const s=d.load().skills;console.log(s.length,new Set(s.map(x=>x.group)).size)})"
+total, families = map(int, subprocess.check_output(["node", "-e", count], text=True).split())
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     p = browser.new_page(has_touch=True)
@@ -40,8 +44,8 @@ with sync_playwright() as pw:
     slow.close()
     icon = find("link[rel=icon]").get_attribute("href")
     assert Path("dist", icon).is_file(), icon
-    assert find(".family:visible").count() == 11
-    assert find(".card:visible").count() == 111
+    assert find(".family:visible").count() == families
+    assert find(".card:visible").count() == total
     # Fixed-screen stages use a 1280x720 design space, independent of the
     # physical viewport. Mobile remains ordinary, unzoomed document flow.
     geometry = """() => {
@@ -213,14 +217,14 @@ with sync_playwright() as pw:
     expect(find("#empty")).to_be_visible()
     find("#empty button").click()
     search.fill("QualityForge")
-    expect(find("[data-skill]:visible")).to_have_count(9)
+    expect(find("[data-skill]:visible")).to_have_count(find("#QualityForge .card").count())
     search.fill("comprehensive security guidance")
     expect(row).to_be_visible()
     search.fill("animation performance")
     find("form button[type=button] + button").click()
     expect(find("[data-skill]:focus")).to_have_count(1)
     find("#clear").click()
-    expect(find("[data-skill]:visible")).to_have_count(111)
+    expect(find("[data-skill]:visible")).to_have_count(total)
     assert find(".family").evaluate_all("els=>els.map(e=>e.id)") == find("#rail a").evaluate_all("els=>els.map(e=>e.textContent)")
     # Everyday phrases put the right skill first.
     for phrase, first in [("I want to review my code", "code-review-workflow"),
@@ -246,7 +250,7 @@ with sync_playwright() as pw:
     f = browser.new_page(viewport={"width": 1440, "height": 900})
     f.on("pageerror", lambda error: errors.append(str(error)))
     f.goto(url)
-    assert f.evaluate("sparks.length === 111 && new Set(sparks.map(s => s.a)).size === 111")
+    assert f.evaluate("n => sparks.length === n && new Set(sparks.map(s => s.a)).size === n", total)
     f.wait_for_timeout(2600)
     f.locator("#still").click()
     # The canvas covers the hero exactly and the sparks are centred on the anvil,
@@ -382,6 +386,6 @@ with sync_playwright() as pw:
     expect(direct.locator("#panel")).not_to_be_visible()
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(url)
-    expect(plain.locator('a[data-skill][href^="https://github.com/"]:visible')).to_have_count(111)
+    expect(plain.locator('a[data-skill][href^="https://github.com/"]:visible')).to_have_count(total)
     assert not errors, errors
     print("Catalogue browser checks passed")
