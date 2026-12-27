@@ -12,7 +12,7 @@ Sofia Sans and Sofia Sans Extra Condensed are the Latin variable weight subsets 
 
 The page opens on an anvil. Each of the sparks above it is one real skill, and each spray is one family, so the picture grows with the inventory. Hovering a spark names its skill and clicking opens it. The same skills are ordinary links further down, so nothing depends on the canvas.
 
-- `app.js` draws the sparks from the clock and scroll offset alone. Drawing stops when the hero is off screen, the tab is hidden, or the sparks are paused and settled.
+- `app.js` gives each family a wedge of the dome above the anvil and pushes neighbours apart, so every spark can be pointed at. A strike throws the sparks and springs carry them back. Positions are measured from the anvil on every frame. Drawing stops when the hero is off screen, the tab is hidden, or the sparks are paused and settled.
 - `scenes.js` holds one line drawing per family. CSS view timelines draw it as its chapter scrolls in. Browsers without them show the finished drawing.
 - With reduced motion there is no animation at all: the sparks, drawings and routing graph appear in their final state.
 - Hover styles sit in one `(hover: hover) and (pointer: fine)` block, so touch screens never get stuck in them.

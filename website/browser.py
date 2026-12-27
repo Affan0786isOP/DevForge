@@ -247,8 +247,35 @@ with sync_playwright() as pw:
     f.on("pageerror", lambda error: errors.append(str(error)))
     f.goto(url)
     assert f.evaluate("sparks.length === 110 && new Set(sparks.map(s => s.a)).size === 110")
-    f.wait_for_timeout(2200)
+    f.wait_for_timeout(2600)
     f.locator("#still").click()
+    # The canvas covers the hero exactly and the sparks are centred on the anvil,
+    # whatever the window does. Pointing at any spark names that spark.
+    for w, h in [(1920, 950), (1536, 730), (1440, 900)]:
+        f.set_viewport_size({"width": w, "height": h})
+        f.wait_for_timeout(1900)
+        off = f.evaluate("""() => {
+          const h = hero.getBoundingClientRect(), c = canvas.getBoundingClientRect(), a = strike.getBoundingClientRect()
+          const xs = sparks.map((s) => s.x)
+          const middle = (Math.min(...xs) + Math.max(...xs)) / 2
+          return [c.left - h.left, c.width - h.width, c.height - h.height,
+            h.left + stage.x * baselineScale - (a.left + a.width * 0.493), (middle - stage.x) / 5]
+        }""")
+        assert max(map(abs, off)) < 1.5, (w, h, off)
+        spots = f.evaluate("""() => {
+          const r = canvas.getBoundingClientRect()
+          return sparks.map((s) => [r.left + s.x / stage.w * r.width, r.top + s.y / stage.h * r.height, s.a.dataset.name])
+        }""")
+        for x, y, name in spots[:: 1 if w == 1440 else 9]:
+            f.mouse.move(x, y)
+            assert f.evaluate("hot?.a.dataset.name") == name, (w, name)
+        f.wait_for_timeout(300)
+        label = f.evaluate("""() => {
+          const t = tip.getBoundingClientRect(), c = canvas.getBoundingClientRect()
+          const point = parseFloat(tip.style.getPropertyValue('--point')) * baselineScale
+          return t.left + t.width / 2 + point - (c.left + hot.x / stage.w * c.width)
+        }""")
+        assert abs(label) < 1.5, (w, label)
     at = f.evaluate("""() => {
       const s = sparks.find((s) => s.a.dataset.skill === 'seo-audit')
       const r = hero.getBoundingClientRect()

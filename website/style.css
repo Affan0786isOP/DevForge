@@ -224,8 +224,9 @@ header a {
   overflow: clip;
   /* The header and hero fill the first screen together. */
   min-height: calc(var(--stage-height, 100svh) - var(--header-height, 64px));
+  /* app.js keeps the glow on the anvil. */
   background: radial-gradient(
-    590px 390px at 74% calc(50% + 150px),
+    600px 430px at var(--glow-x, 72.5%) var(--glow-y, calc(50% + 130px)),
     #6b2c0f 0%,
     #3a1f1e 32%,
     #0a1c33 68%,
@@ -235,6 +236,12 @@ header a {
 .hero > * {
   position: relative;
   grid-column: 1;
+}
+/* Without its own area, an absolute child starts after the hero's padding, and
+   everything drawn or pointed at is off centre. */
+#sparks,
+#tip {
+  grid-area: auto;
 }
 #sparks {
   position: absolute;
@@ -311,6 +318,14 @@ h1 {
   width: 100%;
   border-radius: 12px;
 }
+/* Only the drawing can be struck. Its empty corners belong to the sparks. */
+#strike,
+#strike svg {
+  pointer-events: none;
+}
+#strike path {
+  pointer-events: visiblePainted;
+}
 #strike svg {
   view-transition-name: anvil;
   display: block;
@@ -338,7 +353,7 @@ h1 {
 #tip {
   position: absolute;
   z-index: 2;
-  translate: -50% calc(-100% - 16px);
+  translate: -50% calc(-100% - 18px);
   background: var(--paper);
   color: var(--navy);
   padding: 7px 12px 8px;
@@ -347,6 +362,28 @@ h1 {
   line-height: 1.25;
   white-space: nowrap;
   pointer-events: none;
+}
+/* Points at the spark, even when the label is held inside the page. */
+#tip::after {
+  content: '';
+  position: absolute;
+  left: calc(50% + var(--point, 0px));
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+#tip.under {
+  translate: -50% 18px;
+}
+#tip.under::after {
+  bottom: auto;
+  top: -4px;
+}
+.slash {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
 }
 #tip strong {
   display: block;
@@ -1283,6 +1320,10 @@ dialog::backdrop {
   .view:hover .scene {
     stroke: var(--paper);
   }
+  /* The hammer lifts, ready to fall. */
+  #strike:hover .slash {
+    transform: translate(7px, -20px) rotate(3deg);
+  }
   .guide:hover,
   [data-share]:hover,
   #shortcuts:hover,
@@ -1399,6 +1440,18 @@ dialog::backdrop {
   .folder .sheet1,
   .folder .sheet2 {
     transition: transform 0.2s var(--snap);
+  }
+  .slash {
+    transition: transform 0.2s var(--snap);
+  }
+  #tip:not([hidden]) {
+    animation: name 0.14s var(--snap);
+  }
+  @keyframes name {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
   }
   @view-transition {
     navigation: auto;
@@ -1583,7 +1636,7 @@ dialog::backdrop {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    background: radial-gradient(90% 40% at 50% 84%, #6b2c0f, #3a1f1e 32%, #0a1c33 68%, transparent);
+    background: radial-gradient(90% 330px at 50% var(--glow-y, 84%), #6b2c0f, #3a1f1e 32%, #0a1c33 68%, transparent);
   }
   h1 {
     font-size: clamp(56px, 18.5vw, 100px);

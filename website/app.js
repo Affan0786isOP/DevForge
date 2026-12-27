@@ -494,19 +494,25 @@ $('fieldset').onchange = ({ target }) => {
   $('#dest').textContent = target.dataset.dest
 }
 
-// The forge. Each spark is one skill and each spray is one family. A strike
-// throws them off the anvil. Positions come from the clock and the scroll
-// offset alone, so scrolling back always returns the same picture.
+// The forge. Each spark is one skill and each wedge is one family. The slash
+// strikes the anvil and throws them out; springs carry them to their places.
+// Everything is measured from the anvil, so the picture stays centred on it.
 const hero = $('.hero')
 const canvas = $('#sparks')
 const strike = $('#strike')
+const slash = strike.querySelector('.slash')
+const flash = strike.querySelector('.flash')
 const still = $('#still')
 const tip = $('#tip')
 const pen = canvas.getContext('2d')
-const FLIGHT = 1500
+const FALL = 170
+const SPRING = 34
+const DRAG = 6.4
 const sparks = []
-let stage = { w: 0, h: 0 }
+let stage = { w: 0, h: 0, x: 0, y: 0, key: '' }
 let struck = -Infinity
+let waiting = 0
+let moving = 0
 let hot = null
 let pointer = null
 let drifting = true
@@ -515,23 +521,36 @@ let frame = 0
 let clock = 0
 let before = 0
 
-groups.forEach((group, f) => {
-  const links = [...group.querySelectorAll('[data-skill]')]
-  links.forEach((a, i) => {
-    // Steady scatter: the same skill always lands in the same place.
-    const jitter = Math.sin((f + 1) * 12.9 + i * 78.2)
-    sparks.push({
-      a,
-      family: f,
-      angle: ((-166 + (152 * f) / (groups.length - 1) + jitter * 5.5) * Math.PI) / 180,
-      reach: 0.4 + (0.6 * (i + 1)) / links.length + jitter * 0.03,
-      size: a.matches('.lead') ? 3.4 : 2 + Math.abs(jitter) * 0.7,
-      delay: (i / links.length) * 260 + Math.abs(jitter) * 160,
-      phase: jitter * 9,
-      heat: 0,
+{
+  // A wedge is as wide as its family, so sparks are evenly spread.
+  const lists = groups.map((group) => [...group.querySelectorAll('[data-skill]')])
+  const whole = lists.reduce((sum, list) => sum + list.length + 3, 0)
+  let from = 0
+  lists.forEach((list, family) => {
+    const width = (list.length + 3) / whole
+    list.forEach((a, i) => {
+      const phase = i * 2.4 + family * 1.7
+      sparks.push({
+        a,
+        family,
+        turn: from + width * (0.12 + 0.76 * ((i * 0.618 + 0.3) % 1)),
+        reach: Math.sqrt((i + 0.5) / list.length),
+        size: a.matches('.lead') ? 3.3 : 2 + 0.6 * Math.abs(Math.sin(phase * 5)),
+        phase,
+        heat: 0,
+        calm: 0,
+        dim: 1,
+        rest: [0, 0],
+        px: 0,
+        py: 0,
+        vx: 0,
+        vy: 0,
+        out: false,
+      })
     })
+    from += width
   })
-})
+}
 const glow = document.createElement('canvas')
 glow.width = glow.height = 64
 {
@@ -543,117 +562,257 @@ glow.width = glow.height = 64
   g.fillStyle = fill
   g.fillRect(0, 0, 64, 64)
 }
-function measureStage() {
+// Read the layout as fractions of the hero, whatever zoom applies. Called every
+// frame: an anvil that moves without resizing tells no observer.
+function locate() {
   const h = hero.getBoundingClientRect()
   const a = strike.getBoundingClientRect()
+  if (!h.width) return
   const w = h.width / baselineScale
   const height = h.height / baselineScale
-  const x = (a.left + a.width * 0.493 - h.left) / baselineScale
-  const y = (a.top + a.height * 0.5 - h.top) / baselineScale
-  // On phones the sparks stay below the copy.
-  const top = narrow.matches ? $('#line').getBoundingClientRect().bottom - h.top : 0
-  stage = {
-    w,
-    h: height,
-    x,
-    y,
-    rx: Math.min(470, narrow.matches ? w * 0.47 : w - x - 24),
-    ry: Math.min(450, y - top - 14),
-  }
+  const x = ((a.left + a.width * 0.493 - h.left) / h.width) * w
+  const y = ((a.top + a.height * 0.5 - h.top) / h.height) * height
   const density = Math.min(devicePixelRatio, 2) * baselineScale
+  const key = [w, height, x, a.width, density].map((n) => n.toFixed(2)).join()
+  if (Math.abs(stage.x - x) + Math.abs(stage.y - y) > 0.5) {
+    hero.style.setProperty('--glow-x', x.toFixed(1) + 'px')
+    hero.style.setProperty('--glow-y', (y + 20).toFixed(1) + 'px')
+  }
+  stage.x = x
+  stage.y = y
+  if (key === stage.key) return
+  Object.assign(stage, { key, w, h: height })
   canvas.width = Math.round(w * density)
   canvas.height = Math.round(height * density)
   pen.setTransform(canvas.width / w, 0, 0, canvas.height / height, 0, 0)
-  paint()
+  arrange(h, a)
 }
-const easeOut = (t) => 1 - (1 - t) ** 4
-function place(s, u, spread) {
-  const r = s.reach * u * spread
-  return [
-    stage.x + Math.cos(s.angle) * r * stage.rx,
-    stage.y + Math.sin(s.angle) * r * stage.ry + 46 * u * u * (s.reach - 0.3),
-  ]
+// Give every spark its own space in a dome around the anvil, clear of the copy
+// on one side, the edge on the other and the brackets in the middle.
+function arrange(h, a) {
+  const { w, x, y } = stage
+  const copy = narrow.matches ? 14 : ($('.hero > p').getBoundingClientRect().right - h.left) / baselineScale + 20
+  const top = narrow.matches ? ($('#line').getBoundingClientRect().bottom - h.top) / baselineScale + 6 : 22
+  const rx = Math.min(430, x - copy, w - x - 24)
+  const ry = Math.min(460, y - top)
+  const ix = Math.min((a.width / baselineScale) * 0.44, rx * 0.72)
+  const iy = Math.min((a.height / baselineScale) * 0.5 + 16, ry * 0.62)
+  const dome = (angle, radiusX, radiusY) => {
+    const [c, s] = [Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle))]
+    return ((c / radiusX) ** 2.4 + (s / radiusY) ** 2.4) ** (-1 / 2.4)
+  }
+  const keep = (s) => {
+    const angle = Math.min(-0.2, Math.max(-Math.PI + 0.2, Math.atan2(s.rest[1], s.rest[0])))
+    const far = dome(angle, rx, ry)
+    const r = Math.min(far, Math.max(Math.min(far, dome(angle, ix, iy)), Math.hypot(...s.rest)))
+    s.rest = [Math.cos(angle) * r, Math.sin(angle) * r]
+  }
+  for (const s of sparks) {
+    const angle = -Math.PI + 0.22 + s.turn * (Math.PI - 0.44)
+    const near = Math.min(dome(angle, rx, ry), dome(angle, ix, iy))
+    const r = near + (dome(angle, rx, ry) - near) * s.reach
+    s.rest = [Math.cos(angle) * r, Math.sin(angle) * r]
+  }
+  // Push neighbours apart, so each one can be pointed at.
+  const gap = narrow.matches ? 21 : 29
+  for (let round = 0; round < 60; round++) {
+    for (let i = 0; i < sparks.length; i++)
+      for (let j = i + 1; j < sparks.length; j++) {
+        const [p, q] = [sparks[i].rest, sparks[j].rest]
+        const [dx, dy] = [q[0] - p[0] || 0.01, q[1] - p[1]]
+        const d = Math.hypot(dx, dy)
+        if (d >= gap) continue
+        const push = (gap - d) / 2 / d
+        p[0] -= dx * push
+        p[1] -= dy * push
+        q[0] += dx * push
+        q[1] += dy * push
+      }
+    sparks.forEach(keep)
+  }
+  if (calm.matches || struck === -Infinity) return
+  // After a resize the springs would drag every spark across the page.
+  if (performance.now() - struck > 1800) for (const s of sparks) [s.px, s.py] = s.rest
 }
+function throwSparks() {
+  waiting = 0
+  struck = performance.now()
+  for (const s of sparks) {
+    const away = Math.hypot(...s.rest) || 1
+    const [nx, ny] = [s.rest[0] / away, s.rest[1] / away]
+    // The first strike throws each spark from the metal. A later one knocks it
+    // outwards from wherever it is, hardest near the anvil.
+    const force = s.out ? 520 * Math.exp(-Math.hypot(s.px, s.py) / 330) + 90 : away * 5.4
+    const swerve = Math.sin(s.phase * 3) * force * 0.16
+    if (!s.out) s.px = s.py = 0
+    s.vx += nx * force - ny * swerve
+    s.vy += ny * force + nx * swerve
+    s.out = true
+  }
+}
+function move(seconds) {
+  for (let left = seconds; left > 0; left -= 1 / 120) {
+    const dt = Math.min(left, 1 / 120)
+    for (const s of sparks) {
+      s.vx += ((s.rest[0] - s.px) * SPRING - s.vx * DRAG) * dt
+      s.vy += ((s.rest[1] - s.py) * SPRING - s.vy * DRAG) * dt
+      s.px += s.vx * dt
+      s.py += s.vy * dt
+    }
+  }
+}
+const goal = (s) => (s === hot ? 1 : hot && s.family === hot.family ? 0.5 : 0)
+const mix = (a, b, k) => a + (b - a) * k
 function paint() {
-  const { w, h } = stage
+  const { w, h, x: ox, y: oy } = stage
   if (!w) return
-  const past = calm.matches ? 0 : Math.min(1, Math.max(0, scrollY / innerHeight))
-  const spread = 1 + past * 0.7
+  const quiet = calm.matches
+  const past = quiet ? 0 : Math.min(1, Math.max(0, scrollY / innerHeight))
+  const since = performance.now() - struck
   pen.clearRect(0, 0, w, h)
   pen.lineCap = 'round'
   pen.globalCompositeOperation = 'lighter'
+  // Light thrown up by the blow, then a slow breath from the hot metal.
+  const blow = quiet || since > 900 ? 0 : (1 - since / 900) ** 3
+  const breath = quiet ? 0.5 : 0.5 + 0.5 * Math.sin(clock / 1400)
+  const wide = strike.offsetWidth * (0.42 + blow * 0.9)
+  pen.globalAlpha = Math.min(1, 0.26 + breath * 0.12 + blow * 0.7) * (1 - past)
+  pen.drawImage(glow, ox - wide, oy - wide * 0.42, wide * 2, wide * 0.84)
+  if (blow) {
+    const ring = strike.offsetWidth * 0.95 * (1 - blow)
+    pen.globalAlpha = blow * 0.8
+    pen.strokeStyle = '#ffb066'
+    pen.lineWidth = 0.5 + blow * 4
+    pen.beginPath()
+    pen.ellipse(ox, oy, ring, ring * 0.2, 0, Math.PI, 0)
+    pen.stroke()
+  }
   for (const s of sparks) {
-    const t = calm.matches ? 1 : Math.min(1, Math.max(0, (performance.now() - struck - s.delay) / FLIGHT))
-    if (!t) continue
-    const u = easeOut(t)
-    const drift = calm.matches ? 0 : t * 4
-    let [x, y] = place(s, u, spread)
-    x += Math.sin(clock / 1700 + s.phase) * drift
-    y += Math.cos(clock / 2100 + s.phase * 2) * drift
-    const chosen = hot && s.family === hot.family
-    const want = s === hot ? 1 : chosen ? 0.45 : 0
-    s.heat += (want - s.heat) * (calm.matches ? 1 : 0.18)
-    const flicker = calm.matches ? 0.8 : 0.72 + 0.2 * Math.sin(clock / 900 + s.phase * 3)
-    const alpha = (hot && !chosen ? 0.35 : flicker) * (1 - past)
-    // A tail while flying, a faint thread back to the anvil when chosen.
-    if (t < 1) {
-      const [tx, ty] = place(s, easeOut(Math.max(0, t - 0.07)), spread)
-      pen.strokeStyle = `rgba(255,170,90,${0.85 * (1 - t) + 0.05})`
+    if (quiet) {
+      ;[s.px, s.py] = s.rest
+      s.out = true
+    }
+    if (!s.out) continue
+    const spread = 1 + past * 0.7
+    const sway = quiet ? 0 : (1 - s.calm) * 4.5
+    const x = ox + s.px * spread + Math.sin(clock / 1500 + s.phase) * sway
+    const y = oy + s.py * spread + Math.cos(clock / 1900 + s.phase * 2) * sway
+    s.x = x
+    s.y = y
+    // Warmth rolls outwards from the metal through every spark.
+    const wave = quiet ? 0 : Math.max(0, Math.sin(clock / 700 - Math.hypot(s.px, s.py) / 62)) ** 6
+    const speed = Math.hypot(s.vx, s.vy)
+    if (speed > 60 && !quiet) {
+      const tail = Math.min(0.07, 26 / speed + 0.03)
+      pen.globalAlpha = Math.min(0.9, speed / 700) * (1 - past)
+      pen.strokeStyle = '#ffaa5a'
       pen.lineWidth = s.size * 0.8
       pen.beginPath()
-      pen.moveTo(tx, ty)
+      pen.moveTo(x - s.vx * tail, y - s.vy * tail)
       pen.lineTo(x, y)
       pen.stroke()
     }
-    if (s.heat > 0.02) {
-      const [mx, my] = place(s, 0.5, spread)
-      pen.strokeStyle = `rgba(255,137,25,${s.heat * 0.5})`
-      pen.lineWidth = 1
-      pen.beginPath()
-      pen.moveTo(stage.x, stage.y)
-      pen.quadraticCurveTo(mx, my, x, y)
-      pen.stroke()
-    }
-    const size = s.size * (narrow.matches ? 0.8 : 1) * (1 + s.heat * 1.3)
-    pen.globalAlpha = Math.max(0, alpha)
+    if (s.heat > 0.02) thread(s, x, y, ox, oy, 1 - past)
+    const size = s.size * (narrow.matches ? 0.8 : 1) * (1 + s.heat * 0.9 + wave * 0.35)
+    pen.globalAlpha = Math.min(1, (0.62 + wave * 0.38 + blow * 0.3 + s.heat * 0.4) * s.dim) * (1 - past)
     pen.drawImage(glow, x - size * 5, y - size * 5, size * 10, size * 10)
-    pen.fillStyle = s.heat > 0.6 ? '#fff' : '#ffd9ae'
+    pen.fillStyle = s.heat > 0.4 ? '#fff' : '#ffd9ae'
     pen.beginPath()
     pen.arc(x, y, size * 0.62, 0, 7)
     pen.fill()
-    pen.globalAlpha = 1
-    s.x = x
-    s.y = y
   }
   if (hot) {
-    tip.style.left = Math.min(w - 110, Math.max(110, hot.x)) + 'px'
-    tip.style.top = hot.y + 'px'
+    // A ring marks exactly which spark the label names.
+    pen.globalCompositeOperation = 'source-over'
+    pen.globalAlpha = hot.heat
+    pen.strokeStyle = '#fff'
+    pen.lineWidth = 1.5
+    pen.beginPath()
+    pen.arc(hot.x, hot.y, 9 + (1 - hot.heat) * 9, 0, 7)
+    pen.stroke()
+    const half = tip.offsetWidth / 2 + 8
+    const left = Math.min(w - half, Math.max(half, hot.x))
+    tip.style.left = (left / w) * 100 + '%'
+    tip.style.top = (hot.y / h) * 100 + '%'
+    tip.style.setProperty('--point', hot.x - left + 'px')
+    tip.classList.toggle('under', hot.y < tip.offsetHeight + 24)
   }
+  pen.globalAlpha = 1
+}
+// A line grows from the metal to the spark: up first, then out. A pulse runs
+// along the one being named.
+function thread(s, x, y, ox, oy, alpha) {
+  const grown = Math.min(1, s.heat * 2.2)
+  const [cx, cy] = [ox + (x - ox) * 0.22, oy + (y - oy) * 0.62]
+  const at = (t) => [
+    (1 - t) ** 2 * ox + 2 * t * (1 - t) * cx + t * t * x,
+    (1 - t) ** 2 * oy + 2 * t * (1 - t) * cy + t * t * y,
+  ]
+  pen.globalAlpha = s.heat * 0.62 * alpha
+  // Faint at the metal, where every line of the family meets.
+  const fade = pen.createLinearGradient(ox, oy, x, y)
+  fade.addColorStop(0, 'rgba(255,137,25,.12)')
+  fade.addColorStop(0.45, 'rgba(255,137,25,.8)')
+  fade.addColorStop(1, '#ff9a3c')
+  pen.strokeStyle = fade
+  pen.lineWidth = 0.7 + s.heat * 0.9
+  pen.beginPath()
+  pen.moveTo(ox, oy)
+  pen.quadraticCurveTo(mix(ox, cx, grown), mix(oy, cy, grown), ...at(grown))
+  pen.stroke()
+  if (s !== hot || calm.matches || !drifting) return
+  const [bx, by] = at((clock % 1100) / 1100)
+  pen.globalAlpha = s.heat * alpha
+  pen.drawImage(glow, bx - 11, by - 11, 22, 22)
 }
 function tick(now) {
   frame = 0
-  if (drifting) clock += Math.min(50, now - before)
+  const gone = Math.min(50, now - before)
   before = now
-  if (pointer) aim()
+  if (drifting) clock += gone
+  if (waiting && now >= waiting) throwSparks()
+  locate()
+  move(gone / 1000)
+  // Heat follows the pointer at the same pace on any screen.
+  const k = 1 - Math.exp(-gone / 55)
+  for (const s of sparks) {
+    const want = goal(s)
+    s.heat = mix(s.heat, want, k)
+    s.calm = mix(s.calm, want ? 1 : 0, k)
+    s.dim = mix(s.dim, hot && !want ? 0.4 : 1, k)
+  }
   paint()
+  if (pointer) aim()
   run()
 }
 // Runs only while there is something to see.
 function run() {
-  const flying = performance.now() - struck < FLIGHT + 500
-  const settling = sparks.some((s) => Math.abs(s.heat - (s === hot ? 1 : hot?.family === s.family ? 0.45 : 0)) > 0.02)
-  if (!frame && lit && !document.hidden && !calm.matches && (drifting || flying || settling))
-    frame = requestAnimationFrame(tick)
+  if (frame || !lit || document.hidden || calm.matches) return
+  const busy =
+    drifting ||
+    waiting ||
+    performance.now() < moving ||
+    performance.now() - struck < 1000 ||
+    sparks.some((s) => Math.abs(s.heat - goal(s)) > 0.01 || Math.abs(s.vx) + Math.abs(s.vy) > 1)
+  if (busy) frame = requestAnimationFrame(tick)
 }
 function wake() {
-  if (calm.matches) paint()
-  else run()
+  if (!calm.matches) return run()
+  locate()
+  for (const s of sparks) {
+    s.heat = goal(s)
+    s.dim = hot && !s.heat ? 0.4 : 1
+  }
+  paint()
 }
 function aim() {
-  let near = pointer.reach ** 2
+  let near = pointer.reach
   let found = null
   for (const s of sparks) {
-    const d = (s.x - pointer.x) ** 2 + (s.y - pointer.y) ** 2
+    if (!s.out) continue
+    // Hold on to the current spark a little, so the label doesn't flicker
+    // between two neighbours.
+    const d = Math.hypot(s.x - pointer.x, s.y - pointer.y) - (s === hot ? 4 : 0)
     if (d < near) {
       near = d
       found = s
@@ -668,24 +827,25 @@ function aim() {
     name.textContent = hot.a.dataset.name
     tip.replaceChildren(name, hot.a.closest('.family').id)
   }
+  if (frame) return
+  wake()
 }
 function point(e) {
   const r = hero.getBoundingClientRect()
-  const busy = e.target.closest('a,button,.instruction,h1,p')
+  const taken = e.target.closest('a,button,.instruction,h1,p')
+  locate()
   pointer = {
-    x: busy ? -999 : (e.clientX - r.left) / baselineScale,
-    y: busy ? -999 : (e.clientY - r.top) / baselineScale,
-    reach: e.pointerType === 'touch' ? 30 : 24,
+    x: taken ? -999 : ((e.clientX - r.left) / r.width) * stage.w,
+    y: taken ? -999 : ((e.clientY - r.top) / r.height) * stage.h,
+    reach: e.pointerType === 'touch' ? 30 : 22,
   }
   aim()
-  wake()
 }
 hero.addEventListener('pointermove', point)
 hero.addEventListener('pointerleave', () => {
   pointer = { x: -999, y: -999, reach: 1 }
   aim()
   pointer = null
-  wake()
 })
 hero.addEventListener('click', (e) => {
   if (e.target.closest('a,button,.instruction') || getSelection().toString()) return
@@ -696,12 +856,31 @@ hero.addEventListener('click', (e) => {
   visit(hash)
 })
 function hit() {
-  struck = performance.now()
-  if (!calm.matches)
-    strike.firstElementChild.animate(
-      { transform: ['none', 'translateY(7px) scale(1.03,.95)', 'translateY(-2px)', 'none'] },
-      { duration: 320, easing: 'cubic-bezier(0.23,1,0.32,1)' },
-    )
+  if (calm.matches) return wake()
+  if (waiting) return
+  // The slash is the hammer: it lifts, falls and lands as the sparks leave.
+  const land = { duration: FALL + 420, easing: 'linear' }
+  const at = FALL / (FALL + 420)
+  slash.animate(
+    [
+      { transform: 'none', easing: 'cubic-bezier(0.23,1,0.32,1)' },
+      { transform: 'translate(22px,-70px) rotate(7deg)', offset: at * 0.6, easing: 'cubic-bezier(0.7,0,1,1)' },
+      { transform: 'translateY(10px)', offset: at, easing: 'cubic-bezier(0.23,1,0.32,1)' },
+      { transform: 'none' },
+    ],
+    land,
+  )
+  strike.firstElementChild.animate(
+    [
+      { transform: 'none', offset: 0 },
+      { transform: 'none', offset: at },
+      { transform: 'translateY(6px) scale(1.025,.955)', offset: at + 0.06, easing: 'cubic-bezier(0.23,1,0.32,1)' },
+      { transform: 'none' },
+    ],
+    land,
+  )
+  flash.animate({ opacity: [0, 0.95, 0], offset: [0, 0.04, 1] }, { duration: 1100, delay: FALL, easing: 'ease-out' })
+  waiting = performance.now() + FALL
   wake()
 }
 strike.onclick = hit
@@ -712,10 +891,14 @@ still.onclick = () => {
 }
 function settle() {
   still.hidden = calm.matches
+  if (calm.matches) waiting = 0
   wake()
 }
 calm.addEventListener('change', settle)
-document.addEventListener('visibilitychange', wake)
+document.addEventListener('visibilitychange', () => {
+  before = performance.now()
+  wake()
+})
 window.addEventListener('scroll', () => {
   if (lit && !frame && !calm.matches) frame = requestAnimationFrame(tick)
 }, { passive: true })
@@ -723,8 +906,16 @@ new IntersectionObserver(([entry]) => {
   lit = entry.isIntersecting
   wake()
 }).observe(hero)
-new ResizeObserver(measureStage).observe(hero)
-new ResizeObserver(measureStage).observe(strike)
-measureStage()
+// A resize can take a few frames to finish moving the anvil, so keep looking
+// for a moment, even while paused.
+function recentre() {
+  moving = performance.now() + 400
+  if (calm.matches) requestAnimationFrame(wake)
+  wake()
+}
+new ResizeObserver(recentre).observe(hero)
+new ResizeObserver(recentre).observe(strike)
+addEventListener('resize', recentre)
+locate()
 settle()
 hit()

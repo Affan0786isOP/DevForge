@@ -22,9 +22,9 @@ export function anvil(state = 'hot') {
 <radialGradient id="glow"><stop stop-color="#ff6b0b" stop-opacity=".75"/><stop offset="1" stop-color="#ff6b0b" stop-opacity="0"/></radialGradient>
 <clipPath id="body"><path d="${steel}"/></clipPath></defs>
 <path fill="url(#steel)" d="${steel}"/>
-<g clip-path="url(#body)"><path fill="#86a0b8" opacity=".55" d="${shape('facet')[0]}"/>${cold ? '' : '<ellipse cx="620" cy="560" rx="300" ry="120" fill="url(#glow)"/>'}<path fill="${heat}" d="${shape('ember')[0]}"/></g>
+<g clip-path="url(#body)"><path fill="#86a0b8" opacity=".55" d="${shape('facet')[0]}"/>${cold ? '' : '<ellipse cx="620" cy="560" rx="300" ry="120" fill="url(#glow)"/>'}<path fill="${heat}" d="${shape('ember')[0]}"/>${state === 'hot' ? `<path class="flash" fill="#fff6e6" opacity="0" d="${shape('ember')[0]}"/>` : ''}</g>
 <g fill="${cold ? '#9db1c6' : '#f4f6f8'}"><path transform="translate(${-gap})" d="${left}"/><path transform="translate(${gap})" d="${right}"/></g>
-${state === 'missing' ? `<path fill="none" stroke="#ff8919" stroke-width="5" stroke-dasharray="16 11" d="${slash}"/>` : `<path fill="${heat}" d="${slash}"/>`}
+${state === 'missing' ? `<path fill="none" stroke="#ff8919" stroke-width="5" stroke-dasharray="16 11" d="${slash}"/>` : `<path class="slash" fill="${heat}" d="${slash}"/>`}
 ${state === 'broken' ? '<path fill="none" stroke="#ffd08a" stroke-width="9" stroke-linejoin="round" d="M640 582L600 624L648 660L612 704L636 748"/>' : ''}
 ${state === 'apart' ? '<path fill="none" stroke="#ff8919" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18" d="M506 412H760"/>' : ''}</svg>`
 }
