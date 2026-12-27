@@ -3,6 +3,7 @@ import { load, families, taglines } from './data.js'
 import { scene } from './scenes.js'
 import { anvil } from './mark.js'
 import { names, page } from './pages.js'
+import { guide, guides } from './guides.js'
 import { createHash } from 'node:crypto'
 
 const { skills, percent } = load()
@@ -48,7 +49,7 @@ function section(name) {
   return `<section class="family" id="${name}" tabindex="-1" aria-labelledby="title-${name}">
 <div class="head"><div><h3 id="title-${name}" translate="no">${name}</h3>
 <p class="tagline">${taglines[name]}</p>
-<p class="facts"><span class="label">${families[name]}</span> <span class="count">${plural(list.length)}</span></p></div>
+<p class="facts"><span class="label">${families[name]}</span> <span class="count">${plural(list.length)}</span></p>${guides[name] ? `<a class="guide" href="skills/${guides[name].slug}">${guides[name].link}</a>` : ''}</div>
 <button type="button" class="view" data-view="${name}" data-tip="Enlarge drawing"><span class="unseen">Enlarge the ${name} drawing</span>${scene(name)}</button></div>
 <div class="rows">${leadFirst(list)
     .map(link)
@@ -144,8 +145,8 @@ const graphData = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': id('website'), name: 'DevForge', url: canonical, description: intro, inLanguage: 'en', publisher: author },
-    { '@type': 'Person', '@id': author['@id'], name: 'Affan0786isOP', url: 'https://github.com/Affan0786isOP' },
-    { '@type': 'SoftwareSourceCode', '@id': id('source'), name: 'DevForge', description: intro, codeRepository: repo, url: canonical, author, isAccessibleForFree: true },
+    { '@type': 'Person', '@id': author['@id'], name: 'Affan0786isOP', url: 'https://github.com/Affan0786isOP', sameAs: ['https://github.com/Affan0786isOP'] },
+    { '@type': 'SoftwareSourceCode', '@id': id('source'), name: 'DevForge', description: intro, codeRepository: repo, url: canonical, sameAs: [repo], author, isAccessibleForFree: true },
     {
       '@type': 'CollectionPage', '@id': id('page'), name: title, url: canonical, description: meta,
       isPartOf: { '@id': id('website') }, about: { '@id': id('source') },
@@ -158,6 +159,16 @@ const graphData = {
   ],
 }
 const base = site.pathname
+const robots = indexable ? '' : '<meta name="robots" content="noindex, follow">'
+const familyCount = order.filter((name) => name !== 'Standalone').length
+const questions = [
+  ['What is DevForge?', `DevForge is a free library of ${skills.length} skills for AI coding agents, made by <a href="https://github.com/Affan0786isOP" translate="no">Affan0786isOP</a> and kept <a href="${repo}">on GitHub</a>. ${plural(skills.length - groups.Standalone.length)} belong to ${familyCount} families, such as UI design, code review and SEO. The other ${groups.Standalone.length} work alone.`],
+  ['What is an agent skill?', 'An agent skill is a folder with a <code>SKILL.md</code> file of instructions, sometimes with references or scripts. A coding agent reads it when a task calls for it, so it works from written guidance for that job.'],
+  ['Which coding agents does it work with?', 'There are installers for Claude Code, Codex and Gemini CLI, plus Antigravity’s older layout. Any client that supports Streamable HTTP can use the MCP server. Other agents can read the skills on GitHub.'],
+  ['Do I have to install anything?', 'No. You can paste the starting line into an agent that reads GitHub, or connect the MCP server. Install the skills if you want them kept in your project.'],
+  ['How does the right skill get chosen?', '<a href="skills/autoforge">AutoForge</a> reads your request and picks the smallest skill that fits. Its choice is a suggestion, and you can name a skill yourself.'],
+  ['Is DevForge free?', 'Yes. DevForge’s own work is under the MIT License. Some skills come from other projects and keep their own licences.'],
+]
 const local = (path) => new URL(path, import.meta.url)
 const css = readFileSync('style.css', 'utf8') + '\n/* ComponentForge Animated state icons, MIT: licenses/animated-icons.txt */\n' + readFileSync(local('components/animated-icons/icons.css'), 'utf8')
 const code = { 'style.css': css, 'app.js': readFileSync('app.js', 'utf8'), 'extras.js': readFileSync(local('extras.js'), 'utf8') }
@@ -172,7 +183,7 @@ const html = `<!doctype html>
 <meta name="description" content="${meta}">
 <link rel="canonical" href="${canonical}">
 <script type="application/ld+json">${JSON.stringify(graphData).replaceAll('<', '\\u003c')}</script>
-${indexable ? '' : '<meta name="robots" content="noindex, follow">'}
+${robots}
 <meta name="theme-color" content="#020F21">
 <meta property="og:site_name" content="DevForge">
 <meta property="og:title" content="${title}">
@@ -237,6 +248,7 @@ ${graph}</section>
 python scripts/sync-claude-skills.py --host <b id="host">claude</b> --project ../my-project</pre>
 <button hidden class="copy" aria-controls="install">${copyIcon} Copy commands</button>
 <p>Replace <code>../my-project</code> with your project. Skills go in <code id="dest">.claude/skills</code>, and an existing folder is never overwritten. <a href="${source}README.md#project-installation">Read the installation guide</a>.</p></div></div></section>
+<section id="questions"><h2>Questions</h2><div>${questions.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('\n')}</div></section>
 </main>
 <footer><div><h2>Lookup is a preview</h2><p>First choice correct on ${percent}% of eligible <a href="${source}evaluation/README.md">AI-generated blind test cases</a>. Target 95%. Human validation remains open.</p></div>
 <div><h2>Permissions</h2><p>Skills never grant permission to publish, install or delete.</p></div>
@@ -270,6 +282,36 @@ writeFileSync('dist/manifest.webmanifest', JSON.stringify({
   background_color: '#020f21', theme_color: '#020f21',
   icons: [192, 512].map((size) => ({ src: `icons/icon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose: 'any maskable' })),
 }))
+for (const [name, { slug }] of Object.entries(guides)) {
+  mkdirSync('dist/skills/' + slug, { recursive: true })
+  writeFileSync(`dist/skills/${slug}/index.html`, guide(name, {
+    base, canonical, repo, file, skills: leadFirst(groups[name]), author, robots, share, total: skills.length,
+  }))
+}
+// For agents reading the site. Google doesn't use this file, and it isn't here for ranking.
+const raw = 'https://raw.githubusercontent.com/Affan0786isOP/DevForge/main/'
+writeFileSync('dist/llms.txt', `# DevForge
+
+> ${intro} It has ${skills.length} skills. Project by Affan0786isOP.
+
+Start with AutoForge. It picks the smallest skill that fits a request. Read that skill before acting. A skill grants no permission to publish, install or delete.
+
+## Start here
+
+- [AutoForge](${raw}.agent/skills/AutoForge/SKILL.md): entry point and approval rules
+- [Routing directory](${raw}.agent/skills/AutoForge/ROUTING.md): every skill and its owner
+- [MCP server](${canonical}mcp): read-only lookup over Streamable HTTP, with no sign-in
+- [Installation](${raw}README.md): installers for Claude Code, Codex and Gemini CLI
+
+## Guides
+
+${order.filter((name) => guides[name]).map((name) => `- [${name}](${canonical}skills/${guides[name].slug}): ${guides[name].meta}`).join('\n')}
+
+## Optional
+
+- [Source repository](${repo})
+- [Sources and licences](${raw}docs/third-party-notices.md)
+`)
 const recovery = names.map((name) => [name + '.html', page(name, base, skills.map((s) => s.id))])
 for (const [name, text] of recovery) writeFileSync('dist/' + name, text)
 // Keep what the catalogue and its recovery pages need to work offline.
@@ -283,8 +325,8 @@ writeFileSync('dist/sw.js', readFileSync(local('sw.js'), 'utf8')
 // Only an explicitly approved canonical catalogue release emits discovery files.
 if (indexable) {
   writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + canonical + 'sitemap.xml\n')
+  const urls = [canonical, canonical + 'mcp', ...order.filter((name) => guides[name]).map((name) => canonical + 'skills/' + guides[name].slug)]
   writeFileSync('dist/sitemap.xml',
-    '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
-    canonical + '</loc></url><url><loc>' + canonical + 'mcp</loc></url></urlset>\n')
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+    urls.map((url) => `<url><loc>${url}</loc></url>`).join('') + '</urlset>\n')
 }

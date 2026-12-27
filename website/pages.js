@@ -5,7 +5,7 @@ import { anvil } from './mark.js'
 // that failed may not be able to send anything else.
 const icons = readFileSync(new URL('components/animated-icons/icons.css', import.meta.url), 'utf8')
 const logo = encodeURIComponent(readFileSync(new URL('favicon.svg', import.meta.url), 'utf8'))
-const css = (base) => `@font-face{font-family:Sofia;src:url(${base}fonts/sofia-sans.woff2);font-weight:100 900;font-display:swap}
+export const css = (base) => `@font-face{font-family:Sofia;src:url(${base}fonts/sofia-sans.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Display;src:url(${base}fonts/sofia-sans-extra-condensed.woff2);font-weight:100 900;font-display:swap}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 :root{color-scheme:dark;-webkit-tap-highlight-color:transparent}
@@ -13,8 +13,8 @@ const css = (base) => `@font-face{font-family:Sofia;src:url(${base}fonts/sofia-s
 ::selection{background:#ff6b0b;color:#041d3c}
 body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:#020f21;color:#f4f6f8;font:450 18px/1.42 Sofia,Arial,sans-serif;overflow-wrap:anywhere;padding:max(10px,env(safe-area-inset-top)) max(6%,(100% - 1120px)/2) max(24px,env(safe-area-inset-bottom))}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;width:fit-content;color:inherit;text-decoration:none;font:850 28px/1 Display,Arial Narrow,sans-serif;letter-spacing:-.025em;view-transition-name:brand}
-.brand img{width:40px;height:40px;background:#f4f6f8;border-radius:9px;padding:3px}
-main{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.brand img{width:40px;height:40px;background:#f4f6f8;border-radius:9px;padding:3px}`
+const layout = `main{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
 h1{font:850 clamp(56px,9vw,118px)/.9 Display,Arial Narrow,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
 p{margin:22px 0;max-width:32em;color:#dbe3eb}
 main>svg{width:min(100%,420px);justify-self:center;overflow:visible;view-transition-name:anvil}
@@ -92,7 +92,8 @@ if(hit){const g=document.querySelector('#guess'),a=g.querySelector('a');a.textCo
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${it.title} — DevForge</title><meta name="robots" content="noindex"><meta name="theme-color" content="#020F21">
-<link rel="icon" href="${base}favicon.png"><style>${css(base)}</style></head>
+<link rel="icon" href="${base}favicon.png"><style>${css(base)}
+${layout}</style></head>
 <body><header><a class="brand" translate="no" href="${base}"><img src="data:image/svg+xml,${logo}" alt="">DevForge</a></header>
 <main><div><h1>${it.h1}</h1><p>${it.text}</p>${it.noRetry ? search : ''}
 <div class="actions">${it.noRetry ? '' : '<button hidden class="main" id="again">Try again</button>'}<a href="${home}">${it.home ?? 'Browse the skills'}</a><button hidden id="back">Go back</button></div>${it.after ?? ''}</div>

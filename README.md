@@ -2,7 +2,7 @@
 
 DevForge is a free, open-source library of skills for AI coding agents. Start with AutoForge to find a skill for planning, implementation, testing, code review, UI design or SEO. You can install skills for Claude Code, Codex and Gemini CLI, or use Antigravity’s legacy local layout.
 
-[Catalogue website (preview / coming soon)](https://devforge.affan.co.in/) · [Quick start](#quick-start) · [Project installation](#project-installation) · [Routing evaluation](evaluation/README.md)
+[Catalogue website](https://devforge.affan.co.in/) · [Quick start](#quick-start) · [Project installation](#project-installation) · [Routing evaluation](evaluation/README.md)
 
 Automatic classification is [advisory](docs/native-routing.md); human validation remains open. Actual skill discovery and tool availability depend on the host.
 

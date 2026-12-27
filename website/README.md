@@ -12,7 +12,7 @@ Sofia Sans and Sofia Sans Extra Condensed are the Latin variable weight subsets 
 
 The page opens on an anvil. Each of the sparks above it is one real skill, and each spray is one family, so the picture grows with the inventory. Hovering a spark names its skill and clicking opens it. The same skills are ordinary links further down, so nothing depends on the canvas.
 
-- `app.js` draws the sparks from the clock and scroll offset alone. Drawing stops when the hero is off screen, the tab is hidden, or the sparks are paused and settled.
+- `app.js` gives each family a wedge of the dome above the anvil and pushes neighbours apart, so every spark can be pointed at. A strike throws the sparks and springs carry them back. Positions are measured from the anvil on every frame. Drawing stops when the hero is off screen, the tab is hidden, or the sparks are paused and settled.
 - `scenes.js` holds one line drawing per family. CSS view timelines draw it as its chapter scrolls in. Browsers without them show the finished drawing.
 - With reduced motion there is no animation at all: the sparks, drawings and routing graph appear in their final state.
 - Hover styles sit in one `(hover: hover) and (pointer: fine)` block, so touch screens never get stuck in them.
@@ -31,6 +31,16 @@ Search drops filler words, accepts a few everyday synonyms and ranks by name, th
 - **Right-click.** Shift + right-click, text fields and long presses always give the browser's menu.
 - **Shortcuts.** `/`, `[`, `]`, `S`, `T` and `?`. They do nothing while typing and can be turned off in the shortcuts dialog.
 - **Structured data.** The JSON-LD lists only facts shown on the page or in the repository.
+
+## Search and answer engines
+
+Written with RankForge (seo-technical, seo-page, seo-schema, seo-programmatic and seo-geo).
+
+- `guides.js` holds one hand-written guide per family, built to `/skills/<slug>`. Each needs its own title, description, example requests, limits and answers, taken from that family's skill files. There are no pages per skill: 110 pages of reworded descriptions would be thin.
+- A new family needs a guide. A test checks that guides match the inventory, are linked from the home page and use distinct titles.
+- An indexable build lists the home page, `/mcp` and every guide in the sitemap. It has no `lastmod`, because the build can't know when a page's content really changed.
+- `robots.txt` allows every crawler. Search crawlers such as `OAI-SearchBot` and training crawlers such as `GPTBot` are separate, so training can be blocked without losing AI search.
+- `llms.txt` is for agents that read the site. Google doesn't use it.
 
 ## Responsive geometry
 
