@@ -375,6 +375,15 @@
     "owner": "reaforge",
     "path": "REAForge/SKILL.md"
   },
+  "reanimate": {
+    "focused": {
+      "reaforge": ["entry", "scope", "native-capability-and-installation-boundary"],
+      "reanimate": ["entry", "authorized-reference-motion", "native-first-capability-and-installation"]
+    },
+    "mode": "specialist",
+    "owner": "reaforge",
+    "path": "REAForge/reanimate/SKILL.md"
+  },
   "real-sound": {
     "mode": "embedded",
     "owner": "demoforge",

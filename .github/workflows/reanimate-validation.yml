@@ -1,0 +1,43 @@
+name: Reanimate runtime validation
+on:
+  pull_request:
+    paths:
+      - '.agent/skills/REAForge/reanimate/**'
+      - '.github/workflows/reanimate-validation.yml'
+  push:
+    paths:
+      - '.agent/skills/REAForge/reanimate/**'
+      - '.github/workflows/reanimate-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .agent/skills/REAForge/reanimate/scripts
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.18.0'
+      - name: Install explicit test prerequisites in isolated runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/reanimate-bun" --ignore-scripts @oven/bun-linux-x64@1.5.0
+          "$RUNNER_TEMP/reanimate-bun/node_modules/@oven/bun-linux-x64/bin/bun" install --frozen-lockfile --ignore-scripts
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Check dependencies and synthetic media
+        run: |
+          bash setup.sh --check
+          node --test runtime.test.mjs runtime.integration.mjs
+      - name: Provision sandboxed Chromium for synthetic loopback fixture
+        run: node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Run explicit browser fixture
+        run: |
+          export REANIMATE_TEST_CHROMIUM="$(node -p 'require("playwright").chromium.executablePath()')"
+          node --test --test-name-pattern='synthetic loopback' runtime.integration.mjs

@@ -81,6 +81,7 @@ For frontend implementation or redesign, motion assets, dashboard components or 
 | [rea-tool-design](../REAForge/rea-tool-design/SKILL.md) | reaforge | specialist |
 | [reaforge](../REAForge/SKILL.md) | reaforge | owner |
 | [real-sound](../DemoForge/references/earshot/real-sound/SKILL.md) | demoforge | embedded |
+| [reanimate](../REAForge/reanimate/SKILL.md) | reaforge | specialist |
 | [remove-animations](../AnimForge/remove-animations/SKILL.md) | animforge | specialist |
 | [resume-checkpoint](../resume-checkpoint/SKILL.md) | resume-checkpoint | helper |
 | [reverse-engineer-anything](../REAForge/reverse-engineer-anything/SKILL.md) | reaforge | specialist |

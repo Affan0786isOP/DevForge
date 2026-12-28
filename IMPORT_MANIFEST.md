@@ -5,7 +5,7 @@ See the [current integration record](docs/integration-record.md) for revised pin
 
 ## Skill entrypoints
 
-124 canonical skill files.
+125 canonical skill files.
 
 - `.agent/skills/3JSForge/SKILL.md`
 - `.agent/skills/3JSForge/animation/SKILL.md`
@@ -67,6 +67,7 @@ See the [current integration record](docs/integration-record.md) for revised pin
 - `.agent/skills/REAForge/rea-changelog-update/SKILL.md`
 - `.agent/skills/REAForge/rea-ci-tests-audit/SKILL.md`
 - `.agent/skills/REAForge/rea-tool-design/SKILL.md`
+- `.agent/skills/REAForge/reanimate/SKILL.md`
 - `.agent/skills/REAForge/reverse-engineer-anything/SKILL.md`
 - `.agent/skills/RankForge/SKILL.md`
 - `.agent/skills/RankForge/seo-agentic/SKILL.md`
@@ -148,6 +149,8 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 - RustForge includes a local routing entrypoint, specialist map, and BSD-3-Clause license. Its 28 upstream specialist files are pinned external links, not vendored files.
 - RustForge's optional fast-anything references (`.agent/skills/RustForge/references/fast-anything/`: `workflow.md`, `runtime-and-installation.md`, `verification-and-safety.md`, `PROVENANCE.md`, `LICENSE-MIT`) adapt the pinned upstream V3 workflow at `632f1fbcca5edff8f648c0db286e7555765ccf95` (release v3.2.0); no standalone skill, plugin or runtime source is imported. Dedicated CI builds the pinned runtime and exercises it with upstream's synthetic examples and DevForge-written reference ports.
 - REAForge includes one local composite router and six adapted, independently invocable upstream entrypoints, plus 10 progressive references, a responsible-use reference, and the upstream MIT license. The imported material is pinned to `morluto/rea` commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9`; REA runtime code and providers are not vendored.
+
+- Reanimate adds one independently invocable specialist to REAForge, pinned to `NiazMorshed2007/reanimate` commit `3f7a55a2986a84ca2173e86ee9127eefe31d046d`. See the [local provenance](.agent/skills/REAForge/reanimate/PROVENANCE.md) for adapted guidance, scripts, excluded features and MIT attribution. No upstream showcase assets or installed runtime dependencies are bundled.
 
 ## UIForge composite
 

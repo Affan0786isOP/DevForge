@@ -34,6 +34,7 @@ A lightweight composite entrypoint for the DevForge motion skill family. The nin
 
 ## Fast routing rules
 
+- **Measure an authorized animation reference or compare it frame by frame:** delegate investigation to `REAForge/reanimate`; keep original implementation and project motion policy with AnimForge. Do not load Reanimate for routine motion work.
 - **Build a new web or React Native animation or interaction:** `animation-engineering` (load only the matching platform references).
 - **Web scroll effects:** `scroll-animations`; add `animation-engineering` only when general component or platform-specific implementation guidance is needed.
 - **Audit/improve existing motion across a codebase:** `improve-animations` (read-only audit and plans). If the user wants a specific fix implemented now, route to `animation-engineering`; use `improve-animations execute <plan>` only when the user explicitly invokes an existing plan's execution workflow.
