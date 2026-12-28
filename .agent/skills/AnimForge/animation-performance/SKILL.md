@@ -86,6 +86,8 @@ Work down this list. It's ordered by how often each one is the cause:
 
 Confirm with a recording, not by feel: the DevTools Performance panel for dropped frames and long tasks, the Animations panel to slow motion down. Profile on a real mid-range phone over remote debugging. CPU throttling on a desktop models a slow CPU, not a weak GPU or a small memory budget.
 
+For GSAP, inspect [concurrent tweens and input handlers](../animation-engineering/references/gsap/core-and-timelines.md#performance-checks) and check for duplicate triggers after navigation. For Motion, compare the [host lifecycle](../animation-engineering/references/motion/implementation.md) and subscription count across remounts. [MotionScore](../animation-engineering/references/motion/optional-ai-kit.md) is optional. Compare like-for-like traces and distinguish static advice from measured frames.
+
 ### Phase 3: Report
 
 For each finding:

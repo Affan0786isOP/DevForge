@@ -16,3 +16,9 @@ Use these realistic requests to verify that [`../SKILL.md`](../SKILL.md) selects
 | "What is the stretchy snap-back effect called?" | `animation-vocabulary` | `glossary.md` only |
 | "Create a cinematic Awwwards-style landing-page sequence." | `awwwards-motion` | Add `scroll-animations` for scroll-linked behavior and `animation-engineering` for code implementation |
 | "Make all animations slower and more dramatic." | Clarify/audit with `improve-animations` | Do not load `awwwards-motion` unless the user confirms an editorial direction |
+| "Build a GSAP timeline for a drawer." | `animation-engineering` | GSAP playback and scoped teardown. No video workflow. |
+| "Pin with ScrollTrigger." | `scroll-animations` | Check static layout, refresh and unmount. |
+| "Use React ViewTransition." | `animation-engineering` | Check exports, history and ordinary fallback. |
+| "Use MotionScore without Plus." | `animation-performance` | Profile locally and report access limits. |
+| "Use Transitions.dev for a toast." | `animation-engineering` | Selective lookup only. Keep the collection external. |
+| "Audit a drawer that jumps on reversal." | `improve-animations` | Interruption testing, no application edits. |

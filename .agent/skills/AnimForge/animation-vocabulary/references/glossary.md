@@ -41,6 +41,8 @@ _A standalone curated reference for naming motion patterns. If the project later
 - **Accordion / Collapse** — A section smoothly expands and collapses its height to show or hide content.
 - **Direction-aware transition** — Content slides one way going forward and the opposite way going back, so navigation has a sense of direction.
 
+- **Sliding tab indicator** — A shared underline or pill travels to the selected tab.
+
 ### Scroll — motion tied to scrolling or navigating between views
 - **Scroll reveal** — Elements fade or slide into place as they enter the viewport.
 - **Scroll-driven animation** — An animation whose progress is tied directly to scroll position.
@@ -96,7 +98,8 @@ _A standalone curated reference for naming motion patterns. If the project later
 - **Line drawing** — An SVG path that draws itself in, like an invisible pen tracing it.
 - **Text morph** — Text that animates character by character when it changes, drawing attention to the new value.
 - **Skeleton / Shimmer** — A placeholder with a moving sheen shown while content loads.
-- **Number ticker** — Digits rolling or counting up to a value.
+- **Number ticker** — Individual digits roll into their new positions like an odometer.
+- **Count-up** — The displayed value rises through intermediate numbers while the digits stay in place.
 - **Tabular numbers** — Fixed-width digits so numbers don't shift around as they change. Essential for tickers, timers, and counters.
 - **Typewriter** — Text appearing one character at a time, as if being typed.
 

@@ -301,3 +301,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 ## RobloxForge
 
 Eight specialists use ten local references, including two upstream templates, and an optional offline balance calculator. See [source mapping and retained licenses](.agent/skills/RobloxForge/PROVENANCE.md).
+
+## AnimForge technical references
+
+[Web motion updates](.agent/skills/AnimForge/PROVENANCE.md) add progressive references and notices within the existing specialists. No additional skill entrypoints, runtime installations or automatic provider connections.

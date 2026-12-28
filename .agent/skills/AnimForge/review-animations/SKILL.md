@@ -28,7 +28,7 @@ The substantive bar comes from Emil Kowalski's animation philosophy (animations.
 
 For exact shared timing, easing, property, and accessibility requirements, consult [motion-policy.md](../references/motion-policy.md); for platform-specific gesture or implementation details, consult the relevant `animation-engineering` reference.
 
-When motion has a suspected one-frame jump, clipping, overlap, or abrupt interruption, use [frame-by-frame motion diagnosis](references/frame-review.md) to gather evidence. It does not change the motion policy or replace at-speed verification.
+For reversible controls, include [interruption checks](../improve-animations/references/interruption-testing.md) within the authorized review scope. Report findings only. When motion has a suspected one-frame jump, clipping, overlap, or abrupt interruption, use [frame-by-frame motion diagnosis](references/frame-review.md) to gather evidence. It does not change the motion policy or replace at-speed verification.
 
 ## The Ten Non-Negotiable Standards
 

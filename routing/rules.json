@@ -25,8 +25,8 @@
   "mobile-native": "mobile|phone|overscroll|safe areas?|iphone|android",
   "color-expert": "contrast|colou?rs?|palette",
   "dark-mode-engineering": "dark mode|dark theme",
-  "scroll-animations": "scroll(?:ing)?|parallax",
-  "animforge": "animat\\w*|motion|easing|spring|stagger|hover|transitions|bounces?|keyframes|stutter\\w*|fade\\w*|easings?|tween\\w*|keyframes?|framer|gsap|microinteraction\\w*|duration|stagger\\w*|animate\\w*|transitions?|bounc\\w*|jank|choreograph\\w*",
+  "scroll-animations": "scroll(?:ing)?|parallax|scrolltrigger",
+  "animforge": "animat\\w*|motion|easing|spring|stagger|hover|transitions|bounces?|keyframes|stutter\\w*|fade\\w*|easings?|tween\\w*|keyframes?|framer|gsap|motionscore|(?:start)?viewtransition|swipe[ -]to[ -]dismiss|microinteraction\\w*|duration|stagger\\w*|animate\\w*|transitions?|bounc\\w*|jank|choreograph\\w*",
   "creativeforge": "brainstorm|ideation|creative|concepts?|art direction\\w*|visual metaphor|story premise\\w*|ideas?|imagine|invent|originality|ideat\\w*|brainstorm\\w*|metaphors?|themes?|directions?|original|unexpected|unconventional|inspiration|naming",
   "autoforge": "implement|fix|refactor|build|add|configure|command|endpoint|api|migration|deploy|code|tests?|database|service|worker|feature branch|parser|repository|webhook|server|software|cli|backend|python|javascript|typescript|debug|configure|automate|persist|migrate|deploy\\w*|integrat\\w*|generate.*(?:file|fixture)|cache|sql|pipeline|request handler|module|codebase|function|automation|schema|adapter|script|git|validate|dependency|logs?|library|error|container|queue|files?|npm|test suite|router|settings|support|endpoint\\w*"
 }
