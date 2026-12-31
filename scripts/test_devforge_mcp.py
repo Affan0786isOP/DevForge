@@ -41,6 +41,29 @@ class Lookup(unittest.TestCase):
         self.assertIn(d.LIFECYCLE, keys("software"))
         self.assertNotIn(d.LIFECYCLE, keys("domain"))
 
+    def test_opt_in_reuse_preserves_all_required_content_and_default(self):
+        owner = m.get_skill("uiforge", "software", reuse_state={})
+        full = m.get_skill("color-expert", "software")
+        reused = m.get_skill("color-expert", "software", reuse_state=owner["state"])
+        retained = {c["key"]: c["text"] for c in owner["content"] + reused["content"]}
+        self.assertEqual({c["key"]: retained[c["key"]] for c in full["content"]},
+                         {c["key"]: c["text"] for c in full["content"]})
+        self.assertLess(reused["bytes"], full["bytes"])
+        self.assertNotIn("state", full)
+        self.assertIn(d.LIFECYCLE_REFERENCE, retained)
+        reset = m.get_skill("color-expert", "software",
+                            reuse_state=owner["state"] | {"context_lost": True})
+        self.assertEqual(reset["content"], full["content"])
+        with self.assertRaisesRegex(ValueError, "stale task"):
+            m.get_skill("color-expert", reuse_state=owner["state"] | {"revision": "stale"})
+        with self.assertRaises(ValueError):
+            m.get_skill("agentforge", reuse_state={"dispatch_selected": True,
+                                                   "dispatch_authorized": True})
+        self.assertEqual(m.get_skill("bug-hunt", reuse_state=owner["state"])["status"],
+                         "explicit_only")
+        self.assertEqual(m.get_skill("agentforge", reuse_state=owner["state"])["status"],
+                         "blocked")
+
     def test_invocation_policy_is_kept(self):
         hunt = m.get_skill("bug-hunt")
         self.assertEqual(hunt["status"], "explicit_only")
