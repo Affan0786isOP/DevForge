@@ -13,6 +13,7 @@ SECTIONS = {
     "QualityForge/SKILL.md": "Authority and safety boundaries",
     "QualityForge/security-audit/SKILL.md": "Universal execution safety",
     "REAForge/reverse-engineer-anything/SKILL.md": "Authorized defensive use",
+    "REAForge/reanimate/SKILL.md": "Authorized reference motion",
     "UIForge/visual-redesign/SKILL.md": "Authority",
 }
 

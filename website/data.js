@@ -23,7 +23,7 @@ export const taglines = {
   AnimForge: 'Add motion where it helps and remove it where it doesn’t.',
   QualityForge: 'Hunt bugs, review changes and prune what nothing uses.',
   RobloxForge: 'Design, build and grow Roblox experiences.',
-  REAForge: 'Inspect shipped software you’re authorised to examine.',
+  REAForge: 'Inspect authorised shipped software and measure reference motion.',
   AutoForge: 'Start here. It finds the right skill and sees software work through.',
   VoiceForge: 'Draft, rewrite and check your writing.',
   AgentForge: 'Split work between subagents and verify what comes back.',

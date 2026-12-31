@@ -5,7 +5,7 @@ import { drawn } from './scenes.js'
 
 test('live routing inventory', () => {
   const { skills, percent } = load()
-  assert.equal(skills.length, 111)
+  assert.equal(skills.length, 112)
   assert.equal(skills.filter((s) => s.group === 'Standalone').length, 14)
   assert.equal(skills.filter((s) => s.lead).length, 10)
   assert.equal(
@@ -13,6 +13,7 @@ test('live routing inventory', () => {
     'QualityForge',
   )
   assert.equal(skills.find((s) => s.id === 'website-polish').group, 'UIForge')
+  assert.equal(skills.find((s) => s.id === 'reanimate').group, 'REAForge')
   assert.ok(skills.some((s) => s.description.length > 190))
   assert.equal(percent, 56.85)
 })

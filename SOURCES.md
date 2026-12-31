@@ -157,13 +157,19 @@ Historical: at the 3JSForge migration, the canonical tree contained 114 DevForge
 
 ## REAForge — REA (MIT)
 
-- DevForge's `.agent/skills/REAForge/SKILL.md` is a local, capability-first composite router. It routes to six adapted REA entrypoints while preserving each upstream specialist's responsibility and evidence rules.
+- DevForge's `.agent/skills/REAForge/SKILL.md` is a local, capability-first composite router. It retains six adapted REA entrypoints while preserving each upstream specialist's responsibility and evidence rules, and includes the separately sourced Reanimate specialist (below).
 - Source: [morluto/rea](https://github.com/morluto/rea), pinned to commit `9258370c14e8dd5ea11b4c9aa57843e65bd72dd9` (2026-12-01), skill snapshot version `63`.
 - Adapted entrypoints: `.agents/skills/reverse-engineer-anything/SKILL.md`, `.agents/skills/rea-analysis-optimization/SKILL.md`, `.agents/skills/rea-bug-fix/SKILL.md`, `.agents/skills/rea-changelog-update/SKILL.md`, `.agents/skills/rea-ci-tests-audit/SKILL.md`, and `.agents/skills/rea-tool-design/SKILL.md`. DevForge integration notes were added, and source-relative links to REA root documentation were converted to pinned upstream links.
 - Supporting references preserve the eight `reverse-engineer-anything` reference files, the `rea-analysis-optimization` Kuna case study, and the `rea-ci-tests-audit` measurement/CI guide. The upstream disclaimer is retained at `.agent/skills/REAForge/references/responsible-use.md`. Internal reference links remain local; REA documentation/source links are pinned to the same commit.
 - Host-specific `agents/openai.yaml` files, runtime source, npm packages, provider binaries, vendor executables, and the broader upstream dependency/license inventory were inspected but not imported. REA setup and tool registration are not performed by this skill.
 - The upstream MIT license and copyright notice are retained at `.agent/skills/REAForge/LICENSE`; complete license terms are also recorded in `docs/third-party-notices.md`.
 
+
+## Reanimate — REAForge motion evidence (MIT)
+
+- Source: [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate/tree/3f7a55a2986a84ca2173e86ee9127eefe31d046d), commit `3f7a55a2986a84ca2173e86ee9127eefe31d046d` (2026-10-31).
+- Destination: `.agent/skills/REAForge/reanimate/`; one adapted entrypoint, progressive references, and scoped optional tooling for reference-motion measurement, media analysis and comparisons. DevForge retains native-first routing, reference authorization and local evidence handling.
+- Excluded: upstream showcase pages and their media/assets, arbitrary page-script injection, automatic asset collection and dependency installation. See [provenance](.agent/skills/REAForge/reanimate/PROVENANCE.md) for exact files, adaptations and limitations. The original [MIT notice](.agent/skills/REAForge/reanimate/LICENSE) is retained and recorded in [third-party notices](docs/third-party-notices.md#reanimate--reaforge-motion-evidence-mit).
 
 ## Historical 3DForge — selected game, web 3D, DCC, and shader guidance (superseded)
 

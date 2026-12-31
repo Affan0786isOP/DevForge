@@ -34,6 +34,6 @@ Load only the relevant specialist and selected references. Use [renderer and lif
 
 ## Boundaries
 
-AutoForge owns lifecycle and approvals. UIForge owns general UI/UX, AnimForge owns DOM/product motion, DemoForge owns composition/delivery and QualityForge owns independent audit. Route only actual Three.js work here, including scenes within those products. Do not route standalone Blender, Unity, R3F or generic UI requests here. Do not install tools, change renderer or upgrade packages without authorization. Verify installed versions, target hardware, renderer and measured constraints; numerical budgets are project-specific.
+AutoForge owns lifecycle and approvals. UIForge owns general UI/UX, AnimForge owns DOM/product motion, DemoForge owns composition/delivery and QualityForge owns independent audit. Route only actual Three.js work here, including scenes within those products. When the user needs authorized reference-motion measurements, `REAForge/reanimate` owns that separate evidence stage; 3JSForge retains implementation. Do not copy protected shaders, models or assets. Do not route standalone Blender, Unity, R3F or generic UI requests here. Do not install tools, change renderer or upgrade packages without authorization. Verify installed versions, target hardware, renderer and measured constraints; numerical budgets are project-specific.
 
 Upstream examples are pinned reference material, not an automatic upgrade requirement. See [provenance](PROVENANCE.md) and [license](LICENSE).

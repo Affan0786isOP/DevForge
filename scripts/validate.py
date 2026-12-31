@@ -20,6 +20,7 @@ def main():
     for script in ("check_inventory", "build_routing", "sync-claude-skills", "check_package", "test-interface-workflows"):
         checks.append((ROOT, [py, f"scripts/{script}.py"]))
     checks.append((ROOT, [py, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"]))
+    checks.append((ROOT, ["node", "--test", str(SKILLS / "REAForge/reanimate/scripts/runtime.test.mjs")]))
     if not args.core:
         for folder in ("AutoForge/tests", "CreativeForge/tests", "RankForge/tests", "VoiceForge/tests",
                        "UIForge/color-expert/tests", "RobloxForge/scripts"):
