@@ -41,7 +41,7 @@ Known limits: a prohibition scoped to part of a request, such as "Don't use UIFo
 
 ## MCP server
 
-`scripts/devforge_mcp.py` offers the same lookup to MCP clients through four read-only tools: `route`, `get_skill`, `search` and `read_reference`. `route` returns the AutoForge matrix for the calling model to choose from, and labels the classifier's candidates as unreliable hints. It starts no tasks. Scripts bundled with a skill do not run through MCP. Use either installed skills or this server in one client, not both.
+`scripts/devforge_mcp.py` offers the same lookup to MCP clients through four read-only tools: `route`, `get_skill`, `search` and `read_reference`. `route` returns the AutoForge matrix for the calling model to choose from, and labels the classifier's candidates as unreliable hints. It starts no tasks. To avoid reloading mandatory text during owner-to-specialist calls, opt in with `get_skill(name, reuse_state={})`. Pass the returned `state` as `reuse_state` only after reading and retaining its content; keep the current lane explicit. A subsequent get verifies source hashes and returns only unseen required sections. Start fresh with `{}` after any project/scope change, lost context or stale revision. Omit `reuse_state` for a complete result. Never use state from transcripts, another caller or a different task; reuse is not authority. Scripts bundled with a skill do not run through MCP. Use either installed skills or this server in one client, not both.
 
 Hosted, with no sign-in. Request text is sent to the server, so use the local version for private work:
 
