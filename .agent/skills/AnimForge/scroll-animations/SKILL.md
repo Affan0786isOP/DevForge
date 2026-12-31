@@ -22,7 +22,7 @@ Do not use a continuous scroll-linked system for a simple one-time reveal. Do no
 1. **CSS scroll-driven animations** — Prefer for simple declarative scroll or view timelines when the project's target-browser matrix supports the required features. Use feature detection and provide a useful static state or fallback. Check actual browser support for the project's targets instead of assuming universal support.
 2. **Intersection Observer** — Use for one-time or threshold-based entry/exit triggers. Keep the observer callback lightweight; do not run React state updates on every scroll frame. Content must remain visible and understandable if the observer never runs.
 3. **Existing motion library** — Use the project's installed library when it already provides scroll progress or viewport hooks. Derive animated values directly from the scroll source; avoid routing every frame through application state or triggering broad component re-renders.
-4. **GSAP ScrollTrigger or another specialist dependency** — Consider only for complex pinned timelines, coordinated multi-element choreography, or scrub behavior that the existing stack cannot express cleanly. Do not add a dependency for a simple fade, progress bar, or reveal.
+4. **GSAP ScrollTrigger or another specialist dependency** — Consider only for complex pinned timelines, coordinated multi-element choreography, or scrub behavior that the existing stack cannot express cleanly. Do not add a dependency for a simple fade, progress bar, or reveal. If GSAP is selected, use the [ScrollTrigger setup and teardown checks](references/gsap-scrolltrigger.md).
 
 Prefer the existing project stack. Do not introduce a second animation system when the current one can handle the task.
 
@@ -61,7 +61,7 @@ For all substantial scroll-linked changes, follow [verification](references/veri
 - For general component, gesture, or framework-specific motion implementation, consult `animation-engineering`.
 - For a frame-budget or rendering-pipeline problem, consult `animation-performance`.
 - For elaborate editorial choreography specifically requested by the user, optionally consult `awwwards-motion`.
-- For reviewing a motion diff, consult `review-animations`.
+- For a motion diff, offer `/review-animations` and wait for explicit invocation.
 
 ## Non-goals
 

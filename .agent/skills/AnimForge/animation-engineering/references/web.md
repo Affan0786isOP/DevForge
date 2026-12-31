@@ -46,7 +46,7 @@ Also check **function**: data the user is reading or acting on should not move f
 
 ### 3. Pick the tool — cheapest that works
 
-Walk down; stop at the first that fits.
+Respect an explicit choice and the installed stack. Pick the first adequate option. Assign one driver to a given property during each phase. For example, isolate GSAP transforms on a child if Motion owns the wrapper's layout. Check exports and support before use. Keep dependency changes separately authorized.
 
 | Need | Tool |
 | --- | --- |
@@ -54,7 +54,10 @@ Walk down; stop at the first that fits.
 | Entry animation on mount, no JS state | **CSS `@starting-style`** |
 | Predetermined motion that must stay smooth while the page is busy loading | **CSS animation** (eligible `transform` and `opacity` animations can run on the compositor) |
 | Programmatic control with CSS performance, no library | **WAAPI** (`element.animate()`) |
-| Springs, layout animations, exit animations, gesture-driven values | **Motion** (`motion.dev`) |
+| Occasional shared elements or navigation snapshots | [Native browser](view-transitions/native-web.md), [React](view-transitions/react.md) or [Next.js](view-transitions/nextjs.md) according to the update owner |
+| Springs, live layout, presence and gestures | [Motion](motion/implementation.md) when the existing framework needs it |
+| Complex reversible timelines, coordinated SVG or text | [GSAP](gsap/core-and-timelines.md) |
+| Scroll-driven effects including pinning | [Scroll specialist](../../scroll-animations/SKILL.md) owns selection and verification |
 
 CSS animations and WAAPI can be compositor-driven when the animated properties and browser support it; neither API guarantees off-main-thread execution for every property. Use CSS for predetermined motion, and a library or JS only when dynamic control, layout, exit, or gesture capabilities justify it.
 

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, symlinkSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, symlinkSync, rmSync, writeFileSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -25,7 +25,8 @@ test("fresh outputs only, rejects traversal, symlinks, non-contiguous frames",()
   try {
     process.chdir(dir);
     assert.throws(()=>outputDir("outside"));
-    assert.equal(outputDir(".reanimate/session"),join(dir,".reanimate/session"));
+    // macOS exposes the temporary directory through /var -> /private/var.
+    assert.equal(outputDir(".reanimate/session"),join(realpathSync(dir),".reanimate/session"));
     assert.throws(()=>outputDir(".reanimate/session"));
     mkdirSync("elsewhere");
     symlinkSync(join(dir,"elsewhere"),".reanimate/link",process.platform==="win32"?"junction":"dir");

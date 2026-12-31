@@ -92,10 +92,12 @@ function rubberband(overshoot, dimension, constant = 0.55) {
 Use this only for a pressable that passes the frequency/purpose gate in `react-native.md`; omit it for high-frequency navigation or controls that should respond immediately. The 120ms/3% example is a subtle discrete transition, not a blanket rule for every control. No gesture or shared value is needed.
 
 ```jsx
-import Animated from 'react-native-reanimated';
+import { useState } from 'react';
+import Animated, { cubicBezier, useReducedMotion } from 'react-native-reanimated';
 import { Pressable, StyleSheet } from 'react-native';
 
 function PressableScale({ onPress, children }) {
+  const reduced = useReducedMotion();
   const [pressed, setPressed] = useState(false);
   return (
     <Pressable
@@ -105,7 +107,7 @@ function PressableScale({ onPress, children }) {
       hitSlop={12}
       pressRetentionOffset={16}
     >
-      <Animated.View style={[styles.box, pressed && styles.pressed]}>{children}</Animated.View>
+      <Animated.View style={[styles.box, pressed && (reduced ? styles.dimmed : styles.pressed)]}>{children}</Animated.View>
     </Pressable>
   );
 }
@@ -113,10 +115,11 @@ function PressableScale({ onPress, children }) {
 const styles = StyleSheet.create({
   box: {
     transform: [{ scale: 1 }],
-    transitionProperty: 'transform',
+    transitionProperty: ['transform', 'opacity'],
     transitionDuration: '120ms',
-    transitionTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    transitionTimingFunction: cubicBezier(0.23, 1, 0.32, 1),
   },
+  dimmed: { opacity: 0.8 },
   pressed: { transform: [{ scale: 0.97 }] },
 });
 ```

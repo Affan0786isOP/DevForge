@@ -719,3 +719,7 @@ RobloxForge incorporates MIT material from JoCoding-Inc, Roblox Dev Skills contr
 ## Catalogue website — ComponentForge and Magic UI
 
 The website's copy buttons, notices, loading indicators and recovery pages use ComponentForge Animated state icons, Copyright (c) 2026 Affan, under the [MIT license](../website/components/animated-icons/LICENSE-MIT.txt). Its routing graph adapts the travelling gradient of Magic UI's Animated beam, Copyright (c) Magic UI, under the [MIT license](../website/components/animated-beam/LICENSE.txt). See the [pins and changes](../website/components/README.md). Both notices ship with the built site.
+
+## AnimForge choreography and GSAP guidance
+
+Additional Emil Kowalski adaptations retain the [Emil MIT notice](../.agent/skills/AnimForge/LICENSE-Emil-MIT). GreenSock skill guidance retains the [GreenSock MIT notice](../.agent/skills/AnimForge/animation-engineering/references/gsap/LICENSE-MIT), copyright (c) 2026 GreenSock. See [revision and distribution boundaries](../.agent/skills/AnimForge/PROVENANCE.md) for the exact scope. No runtime, premium source or Transitions.dev collection is included.

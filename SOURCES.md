@@ -195,3 +195,7 @@ Historical: at the 3JSForge migration, the canonical tree contained 114 DevForge
 ## Historical license evidence
 
 The [December 22 audit](docs/licensing-audit.md) records the earlier [Tracecat comparison](.agent/skills/QualityForge/security-audit/PROVENANCE-LICENSE.md) and [UI Craft license evidence](.agent/skills/UIForge/ui-craft/PROVENANCE-LICENSE.md). Use the [integration record](docs/integration-record.md) for the reconstructed sources.
+
+## AnimForge web motion references
+
+[Reviewed revisions and exclusions](.agent/skills/AnimForge/PROVENANCE.md) cover additional Emil Kowalski and GreenSock adaptations, original Motion AI Kit and Vercel View Transitions guides, and external Transitions.dev lookup.
