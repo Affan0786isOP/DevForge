@@ -40,17 +40,23 @@ export function handoff(checkout, host, query, selection) {
     selected.framework,
     "--dry-run",
   );
+  const external = selection.includes("/");
   return {
     id: selection,
     version: meta.version,
-    revision: meta.revision,
+    revision: meta.revision ?? meta.version,
+    repository: meta.repository ?? plan.repository ?? null,
+    sourceLocator: meta.locator ?? plan.locator ?? null,
+    sourceMode: plan.sourceMode ?? (external ? "legacy-bundled" : "original"),
+    sourceVerified: plan.sourceVerified === true,
+    catalogStatus: meta.status ?? null,
     docs: meta.docs ?? meta.guide,
     dependencies: plan.required ?? plan.dependencies,
     install: plan.install ?? [],
     conflicts:
       plan.conflicts ??
-      plan.changes.filter((c) => c.status === "modified").map((c) => c.file),
-    files: plan.changes.length,
+      (plan.changes ?? []).filter((c) => c.status === "modified").map((c) => c.file),
+    files: (plan.changes ?? []).length,
     setup: plan.setup,
   };
 }
