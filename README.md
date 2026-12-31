@@ -101,7 +101,7 @@ The import manifest records migrated skill entrypoints, composite skill structur
 
 ## Component reuse
 
-[ComponentForge](https://github.com/Affan0786isOP/ComponentForge) provides reusable original web components and curated, repository-linked guides to external providers. Discover from metadata, then retrieve only the selected upstream implementation. AutoForge and UIForge share [one selective lookup](.agent/skills/AutoForge/references/componentforge.md) for relevant frontend tasks.
+UIForge owns [ComponentForge, a single upstream catalogue](.agent/skills/UIForge/references/componentforge.md) of reusable frontend component providers. Prefer existing host components and consult only the relevant upstream repository. No separate checkout, CLI or registry is required.
 
 ## Native routing preview
 

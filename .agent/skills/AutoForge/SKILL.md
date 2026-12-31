@@ -63,11 +63,8 @@ project-dependent decisions. It covers mandatory orientation before development,
 selection, test-first, verification and integration procedures. Revisit this
 gate if the scope changes. Verify with evidence before claiming completion. Non-software routes skip the reference.
 
-For reusable frontend components, follow the [shared UI handoff](references/componentforge.md)
-once when reuse is relevant and carry the result across owners. Use it for
-frontend implementation and redesign, motion assets, dashboard components, or
-accessible primitives. Skip backend work, SEO-only tasks, writing, humanization,
-and non-UI debugging.
+For reusable frontend components, let UIForge own the selective upstream
+catalogue lookup. Reuse selections across relevant owners; skip unrelated work.
 
 ## Task-size policy
 

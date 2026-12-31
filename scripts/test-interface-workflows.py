@@ -31,7 +31,8 @@ class InterfaceWorkflowsTest(unittest.TestCase):
                 mirror = ROOT / "claude" / "skills" / composite.lower() / "SKILL.md"
                 rows = source.read_text(encoding="utf-8").splitlines()
                 self.assertTrue(any(request in row and specialist in row for row in rows))
-                expected = source.read_bytes().replace(b"](../AutoForge/", b"](../autoforge/")
+                expected = (source.read_bytes().replace(b"](../AutoForge/", b"](../autoforge/")
+                            .replace(b"](../UIForge/", b"](../uiforge/"))
                 if composite == "UIForge":
                     expected = expected.replace(POLICY, b"[frontend-design-defaults.md](references/frontend-design-defaults.md)")
                 self.assertEqual(expected, mirror.read_bytes())

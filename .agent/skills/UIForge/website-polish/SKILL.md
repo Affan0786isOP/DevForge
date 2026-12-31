@@ -18,7 +18,7 @@ Own the cross-site finishing inventory, feature selection and acceptance evidenc
 
 1. Identify page types, framework/hosting capabilities, browser/device targets, supported themes, existing components, and approved scope. Inspect actual routes and rendered states.
 2. Inventory each applicable feature as present, missing, defective, not applicable or not verified; include evidence and impact. Audit requests are read-only. For planning or implementation, select only justified changes; get approval for consequential behaviour or scope changes not already authorized.
-3. Load only the applicable reference below and the named existing specialist guidance it points to. Reuse the [ComponentForge handoff](../../AutoForge/references/componentforge.md) once if component implementation is relevant. Avoid parallel competing roadmaps, new dependencies without justification, or re-entering AutoForge.
+3. Load only the applicable reference below and the named existing specialist guidance it points to. Consult the [ComponentForge upstream catalogue](../references/componentforge.md) once if reusable component implementation is relevant. Avoid parallel competing roadmaps, new dependencies without justification, or re-entering AutoForge.
 4. Implement narrowly against the existing design system. Preserve native navigation, zoom, text selection, keyboard equivalents and user data. Keep real error semantics; do not add persistent caching or intercept browser gestures without assessing consequences.
 5. Verify selected features using [verification](references/verification.md); distinguish source inspection, automated checks and live browser/device evidence. Report remaining gaps and intentional omissions.
 

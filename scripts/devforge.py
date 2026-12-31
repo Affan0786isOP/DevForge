@@ -455,16 +455,6 @@ def task_state(state):
         raise ValueError("invalid state lane")
     if "owner" in state and (not isinstance(state["owner"], str) or state["owner"] not in C["skills"]):
         raise ValueError("invalid state owner")
-    if "component" in state and not isinstance(state["component"], (bool, dict)):
-        raise ValueError("expected component record or boolean")
-    component = state.get("component")
-    if isinstance(component, dict):
-        # A bridge dry run alone does not confirm that the host checks passed.
-        if (component.get("completed") is not True
-                or component.get("status", "selected") not in ("selected", "success", "completed")
-                or not all(isinstance(component.get(k), str) and component[k].strip()
-                           for k in ("id", "revision"))):
-            state = dict(state, component=False)
     previous = state.get("seen", [])
     if not isinstance(previous, list) or not all(isinstance(item, str) for item in previous):
         raise ValueError("state.seen must be a list of strings")
@@ -542,14 +532,6 @@ def select_route(query, state, *, lane=None):
         r["orientation"] = "reuse" if state.get("oriented") is True else "required"
     r["lane"] = "software" if software else "domain"
     r["required"] = requirements(owner, target, software)
-    if owner == "uiforge" and (software or target == "pick-ui-library") and re.search(
-        r"\b(?:components?|charts?|buttons?|navbar|dialog|carousel|icons?|toast|reusable|dashboard)\b",
-        q,
-    ):
-        if state.get("component"):
-            r["component"] = "reuse"
-        else:
-            r["handoffs"] = [C["skills"]["uiforge"]["handoff"]]
     if owner != "creativeforge" and target not in ("pixel-perfect", "web-design-guidelines") and re.search(
         r"\b(?:brainstorm|creative freedom|open to ideas|explore directions)\b", q
     ) and not re.search(
@@ -610,24 +592,31 @@ def excluded(text, invoked_only=False):
             continue
         for name in (n.lstrip("$") for n in names):
             if name == "componentforge":
+                # Recognize the retired name only as an explicit catalogue opt-out.
                 denied.add(name)
             elif name in C["aliases"]:
                 denied.add(C["aliases"][name])
     return denied
 
 
-def exclude_workflows(response, denied, constraint):
+def exclude_workflows(response, denied, constraint, *, plan_wide=False):
     """Preserve explicit exclusions, including those in a separate plan clause."""
     if not denied:
         return response
+    if "componentforge" in denied:
+        # The catalogue is a UIForge reference, not an executable workflow.
+        # A local opt-out might narrow the scope, so keep a plan-wide denial explicit.
+        existing = response.get("constraint", "")
+        marker = "exclude componentforge for the entire task" if plan_wide else "exclude componentforge"
+        present = (marker in [clause.strip() for clause in existing.split(";")]
+                   if plan_wide else "componentforge" in excluded(existing))
+        if not present:
+            response["constraint"] = "; ".join(filter(None, (existing, marker)))
     if response["status"] in ("match", "explicit_only"):
         required = {item.split(":")[0] for item in response.get("required", [])}
         if denied & (required | {response.get("owner"), response.get("specialist")}):
             return result("blocked", reason="Requested workflow conflicts with an exclusion.",
                           constraint=constraint, next="Clarify the conflicting instructions.")
-        if "componentforge" in denied:
-            response.pop("handoffs", None)
-            response.pop("component", None)
         if "optional" in response:
             response["optional"] = [name for name in response["optional"] if name not in denied]
             if not response["optional"]:
@@ -717,13 +706,11 @@ def plan(query, state=None, *, suggest=False):
         selected = advisory(unit, shared) if suggest else route(unit, shared)
         if denied:
             selected = exclude_workflows(selected, denied, "; ".join(
-                constraints + ["excluded: " + ", ".join(sorted(denied))]))
+                constraints + ["excluded: " + ", ".join(sorted(denied))]), plan_wide=True)
         if selected["status"] == "match":
             shared["intake"] = True
             if selected.get("orientation") == "required":
                 shared["oriented"] = True
-            if selected.get("handoffs"):
-                shared["component"] = True
         units.append(selected)
     return result(
         "match"
@@ -809,7 +796,7 @@ def retrieve(name, section, budget, state):
             "owner": r["owner"],
             "intake": True,
             "lane": r["lane"],
-            **{k: v for k, v in state.items() if k in ("oriented", "component")},
+            **{k: v for k, v in state.items() if k == "oriented"},
         },
     )
     return r

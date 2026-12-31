@@ -13,7 +13,6 @@ SKILLS = ROOT / ".agent/skills"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--core", action="store_true", help="Run only distribution and routing checks")
-    parser.add_argument("--componentforge", type=Path, help="Trusted ComponentForge checkout")
     args = parser.parse_args()
     checks = []
     py = sys.executable
@@ -38,8 +37,6 @@ def main():
             if not suites:
                 raise SystemExit(f"No Node suites found under {package}")
             checks.append((folder, ["node", "--test", "--test-concurrency=2", *suites]))
-    if args.componentforge:
-        checks.append((ROOT, ["node", "scripts/test-componentforge-routing.mjs", str(args.componentforge.resolve())]))
     failures = []
     for cwd, cmd in checks:
         print("+", cwd.relative_to(ROOT), *cmd, flush=True)

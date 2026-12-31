@@ -24,15 +24,12 @@ class Release(unittest.TestCase):
         self.assertEqual(sum(scores["statuses"].values()), len(cases))
         self.assertEqual(scores["excluded_leaks"], 0)
 
-    def test_public_metrics_detect_optional_and_component_leaks(self):
+    def test_public_metrics_detect_optional_workflow_leaks(self):
         d.C = d.read(d.INDEX / "catalog.json")
-        for name, field in (("CreativeForge", {"optional": ["creativeforge"]}),
-                            ("ComponentForge", {"handoffs": [d.C["skills"]["uiforge"]["handoff"]]}),
-                            ("ComponentForge", {"component": "reuse"})):
-            leaked = {"status": "match", "owner": "uiforge", **field}
-            with patch.object(d, "plan", return_value={"units": [leaked]}):
-                query = f"Use UIForge, do not use {name}"
-                self.assertEqual(public_score([("a", "uiforge", query)])["excluded_leaks"], 1, field)
+        leaked = {"status": "match", "owner": "uiforge", "optional": ["creativeforge"]}
+        with patch.object(d, "plan", return_value={"units": [leaked]}):
+            query = "Use UIForge, do not use CreativeForge"
+            self.assertEqual(public_score([("a", "uiforge", query)])["excluded_leaks"], 1)
 
     def test_benchmark_accounts_for_required_and_repeated_get(self):
         d.C = d.read(d.INDEX / "catalog.json")
@@ -125,9 +122,10 @@ runpy.run_path(sys.argv[0],run_name='__main__')
         self.assertEqual(
             d.route("use $review-animations on this diff")["status"], "explicit_only"
         )
-        self.assertEqual(
-            d.route("Add a button", {"component": True})["component"], "reuse"
-        )
+        ui = d.route("Add a button", {"component": True})
+        self.assertEqual(ui["owner"], "uiforge")
+        self.assertNotIn("component", ui)
+        self.assertNotIn("handoffs", ui)
         self.assertEqual(
             d.route("Add a button", {"oriented": True})["orientation"], "reuse"
         )

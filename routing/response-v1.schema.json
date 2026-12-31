@@ -45,12 +45,6 @@
         "type": "string"
       }
     },
-    "handoffs": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
     "warnings": {
       "type": "array",
       "items": {
@@ -65,7 +59,6 @@
     },
     "orientation": {"enum": ["required", "reuse"]},
     "intake": {"const": "reuse"},
-    "component": {"const": "reuse"},
     "bytes": {"type": "integer", "minimum": 0},
     "overrun": {"type": "integer", "minimum": 0},
     "content": {
@@ -88,7 +81,6 @@
         "owner": {"type": "string"},
         "intake": {"const": true},
         "oriented": {"type": "boolean"},
-        "component": {"type": ["boolean", "object"]},
         "lane": {"enum": ["domain", "software"]}
       }
     },

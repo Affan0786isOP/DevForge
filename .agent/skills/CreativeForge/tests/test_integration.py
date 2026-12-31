@@ -13,7 +13,8 @@ class Integration(unittest.TestCase):
             return {p.relative_to(folder):p.read_bytes() for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
         expected = files(CANONICAL)
         expected[Path("SKILL.md")] = expected[Path("SKILL.md")].replace(
-            b"](../AutoForge/", b"](../autoforge/")
+            b"](../AutoForge/", b"](../autoforge/").replace(
+            b"](../UIForge/", b"](../uiforge/")
         self.assertEqual(expected, files(MIRROR))
         text = (CANONICAL/"SKILL.md").read_text(encoding="utf-8")
         self.assertIn("name: creativeforge",text)

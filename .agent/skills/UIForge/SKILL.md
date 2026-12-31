@@ -5,7 +5,7 @@ description: Route frontend design, UI craft, redesign, prototyping, stress test
 
 # UIForge
 
-For component selection or implementation, use the [ComponentForge reuse guide](../AutoForge/references/componentforge.md) once per relevant task. Skip registry loading for unrelated work.
+For reusable frontend components, consult the [ComponentForge upstream catalogue](references/componentforge.md) once per relevant task after checking the existing host project. Skip unrelated lookups and honor explicit exclusions.
 
 Lightweight composite entrypoint for DevForge's frontend design and engineering skills. Fourteen specialist skills are nested beneath this directory; load only the selected nested `SKILL.md` and the references it explicitly requires.
 

@@ -617,7 +617,6 @@
     "path": "UIForge/ui-ux-pro-max/SKILL.md"
   },
   "uiforge": {
-    "handoff": ".agent/skills/AutoForge/references/componentforge.md",
     "mode": "owner",
     "owner": "uiforge",
     "specialist_opt_ins": ["prototype", "pixel-perfect", "pick-ui-library"],

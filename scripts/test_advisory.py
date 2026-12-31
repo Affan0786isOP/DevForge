@@ -11,35 +11,62 @@ class Advisory(unittest.TestCase):
         chart = "Use UIForge to build a chart"
         for suggest in (True, False):
             for query in (button + "; " + chart, chart + "; " + button):
-                units = d.plan(query, suggest=suggest, state={"component": True})["units"]
-                self.assertEqual(len(units), 2)
-                for unit in units:
-                    self.assertEqual(unit["status"], "match")
-                    self.assertNotIn("component", unit)
-                    self.assertNotIn("handoffs", unit)
-                for unit in d.plan(query, suggest=suggest)["units"]:
-                    self.assertNotIn("handoffs", unit)
+                for state in ({}, {"component": True}):
+                    units = d.plan(query, suggest=suggest, state=state)["units"]
+                    self.assertEqual(len(units), 2)
+                    for unit in units:
+                        self.assertEqual(unit["owner"], "uiforge")
+                        self.assertIn("componentforge", unit["constraint"])
+                        self.assertNotIn("component", unit)
+                        self.assertNotIn("handoffs", unit)
         for scope in ("this button", "this project page"):
             local = button.replace("the entire project", scope)
-            self.assertIn("handoffs", d.plan(local + "; " + chart, suggest=True)["units"][1])
+            units = d.plan(local + "; " + chart, suggest=True)["units"]
+            self.assertIn("componentforge", units[0]["constraint"])
+            self.assertNotIn("constraint", units[1])
         for scope in ("project-wide", "throughout this task", "across the whole request"):
             query = f"Use UIForge to brainstorm a dashboard, no CreativeForge {scope}; " \
                     "use UIForge to brainstorm a chart"
             self.assertNotIn("optional", d.plan(query, suggest=True)["units"][1])
         self.assertNotIn("componentforge", d.excluded("no componentforge tests for the whole project", True))
 
-    def test_component_record_requires_completed_selection(self):
+    def test_project_catalogue_opt_out_overrides_permissive_local_mention(self):
+        chart = "Use UIForge to build a chart, no animations but ComponentForge is okay"
+        button = "Use UIForge to build a button, no ComponentForge for the entire project"
+        for suggest in (True, False):
+            for query in (chart + "; " + button, button + "; " + chart):
+                units = d.plan(query, suggest=suggest)["units"]
+                self.assertEqual(len(units), 2)
+                for unit in units:
+                    self.assertIn("componentforge", d.excluded(unit["constraint"]))
+                    self.assertIn("exclude componentforge for the entire task", unit["constraint"])
+
+    def test_project_catalogue_opt_out_overrides_narrower_local_scope(self):
+        button = "Use UIForge to build a button, no ComponentForge for the entire project"
+        chart = "Use UIForge to build a chart, no ComponentForge for its labels"
+        for suggest in (True, False):
+            for query in (button + "; " + chart, chart + "; " + button):
+                units = d.plan(query, suggest=suggest)["units"]
+                self.assertEqual(len(units), 2)
+                for unit in units:
+                    self.assertIn("exclude componentforge for the entire task", unit["constraint"])
+                self.assertTrue(any("no componentforge for its labels" in u["constraint"] for u in units))
+        local = d.plan(chart, suggest=True)["units"][0]["constraint"]
+        self.assertEqual(local, "no componentforge for its labels")
+
+    def test_legacy_component_state_no_longer_controls_routing(self):
         query = "Use UIForge to build a button"
-        selected = {"id": "button", "revision": "abc", "completed": True}
-        for record in (False, {}, {"status": "failed"}, {"id": "button"},
-                       {"id": "button", "revision": "abc"}, dict(selected, completed="true"),
-                       dict(selected, revision=" "), dict(selected, status="failed"),
-                       dict(selected, status="pending")):
-            answer = d.route(query, {"component": record})
-            self.assertIn("handoffs", answer, record)
-            self.assertNotIn("component", answer)
-        for record in (True, selected):
-            self.assertEqual(d.route(query, {"component": record})["component"], "reuse")
+        answer = d.route(query)
+        retrieved = d.retrieve("uiforge", None, d.DEFAULT_BUDGET, {})
+        self.assertNotIn("handoffs", answer)
+        self.assertNotIn("component", answer)
+        self.assertNotIn("component", retrieved["state"])
+        for record in (False, True, {}, {"status": "failed"},
+                       {"id": "button", "revision": "abc", "completed": True},
+                       "invalid-old-shape"):
+            state = {"component": record}
+            self.assertEqual(d.route(query, state), answer)
+            self.assertEqual(d.retrieve("uiforge", None, d.DEFAULT_BUDGET, state), retrieved)
 
     def test_roblox_needs_platform_evidence(self):
         for query in ("Design a revenue chart for a web app", "Design an inventory UI with rewards"):
@@ -65,7 +92,7 @@ class Advisory(unittest.TestCase):
         self.assertEqual(d.advisory("$review-animations")["status"], "explicit_only")
         self.assertEqual(d.advisory("never use $agentforge")["status"], "constraint")
 
-    def test_exclusions_cover_optional_work_and_handoffs(self):
+    def test_exclusions_cover_optional_work_and_catalogue(self):
         for request in ("implement this screenshot exactly", "match this design exactly",
                         "implement this exact screenshot", "copy this mockup pixel for pixel"):
             with self.subTest(request=request):
@@ -73,8 +100,10 @@ class Advisory(unittest.TestCase):
         self.assertIn("creativeforge", d.advisory("Use UIForge to brainstorm a dashboard")["optional"])
         answer = d.advisory("Use UIForge to build a reusable button, but do not use ComponentForge")
         self.assertEqual(answer["status"], "match")
+        self.assertIn("do not use componentforge", answer["constraint"])
         self.assertNotIn("handoffs", answer)
         answer = d.plan("Use UIForge to build a reusable button; never use ComponentForge", suggest=True)
+        self.assertIn("componentforge", answer["units"][0]["constraint"])
         self.assertNotIn("handoffs", answer["units"][0])
         answer = d.advisory("Use UIForge to brainstorm a dashboard, without using CreativeForge")
         self.assertNotIn("optional", answer)
