@@ -16,7 +16,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   synthetic:
-    runs-on: ubuntu-24.04
+    # Ubuntu 22.04 supports Chromium's unprivileged user-namespace sandbox.
+    # Keep chromiumSandbox enabled; do not disable AppArmor or skip the browser fixture.
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     defaults:
       run:
