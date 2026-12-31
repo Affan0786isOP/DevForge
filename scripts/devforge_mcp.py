@@ -13,7 +13,7 @@ from skill_metadata import SKILLS, read_frontmatter
 
 INSTRUCTIONS = """DevForge is a library of agent skills. For a task that may match one:
 1. Call route with the user's full request. Choose the owner yourself from the returned matrix. The hints come from a keyword matcher that is often wrong, so never pick a skill only because it is hinted.
-2. Call get_skill with that owner. If it lists specialists, pick the one whose description fits and call get_skill again. Use the owner alone when none fits.
+2. Call get_skill with that owner and reuse_state={}. If it lists specialists, choose the relevant one and call get_skill with its returned state as reuse_state, only after reading and retaining all instructions. Use the owner alone when none fits. Start fresh (reuse_state={}) on changed scope, project, lost context or a stale revision; never reuse state from transcripts.
 3. Follow the returned content. Resolve its relative links against the returned path and open them with read_reference when the content calls for them.
 A skill the user names wins over the matrix. If no row fits, answer directly without a skill. Ask when the request is too vague to choose. For several deliverables, choose one owner for each, in order. Respect anything the user excluded.
 A route never authorizes execution, delegation, publishing or spending. Bundled scripts are readable here but do not run through this server."""
@@ -54,12 +54,25 @@ def get_skill(
     name: str,
     lane: Literal["domain", "software"] = "domain",
     section: str | None = None,
+    reuse_state: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Load one skill's instructions with its required safeguards. Use lane "software" when the task will change project code or configuration, otherwise "domain". An owner's result lists its specialists with full descriptions."""
+    """Load one skill and safeguards. Use lane "software" for project code/configuration changes. Owners list specialists. Opt into revision-bound reuse with {}, then pass the returned state only after reading and retaining its content. Omit or reset to {} for a full load; never reuse across changed scope, project, or lost context."""
     load()
-    found = d.retrieve(name, section, d.DEFAULT_BUDGET, {"lane": lane})
-    found.pop("state", None)
+    # Reuse is caller-owned and opt-in, not authorization. Do not expose CLI
+    # dispatch flags through the read-only MCP interface.
+    allowed = {"revision", "seen", "owner", "lane", "intake", "scope_changed",
+               "context_lost", "project_changed"}
+    if reuse_state is not None and (not isinstance(reuse_state, dict)
+                                    or set(reuse_state) - allowed):
+        raise ValueError("Invalid reuse state; use the returned state or {}")
+    state = dict(d.task_state(reuse_state))
     target = d.C["aliases"].get(name.casefold())
+    if target in d.C["skills"]:
+        state["owner"] = d.C["skills"][target]["owner"]
+    state["lane"] = lane
+    found = d.retrieve(name, section, d.DEFAULT_BUDGET, state)
+    if reuse_state is None:
+        found.pop("state", None)
     if target not in d.C["skills"]:
         return found | {"next": "Unknown skill. Use route or search."}
     found["path"] = d.verified_source(target)[0]["path"].removeprefix(".agent/skills/")
