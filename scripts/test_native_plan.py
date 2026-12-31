@@ -207,9 +207,10 @@ class Plan(unittest.TestCase):
         ):
             self.assertEqual(len(d.plan(query, suggest=True)["units"]), 1, query)
 
-    def test_handoff(self):
+    def test_ui_routes_share_orientation_not_catalogue_state(self):
         r = d.plan("Add an animated analytics line chart and add a button")
-        self.assertEqual(sum("handoffs" in u for u in r["units"]), 1)
+        self.assertEqual([u["owner"] for u in r["units"]], ["uiforge", "uiforge"])
+        self.assertTrue(all("handoffs" not in u and "component" not in u for u in r["units"]))
         self.assertEqual(sum(u.get("orientation") == "required" for u in r["units"]), 1)
         self.assertNotIn("handoffs", d.route("Rewrite the button copy"))
         self.assertEqual(
@@ -258,7 +259,8 @@ class Plan(unittest.TestCase):
         answer = d.route("Use UIForge to create a React dashboard", state)
         self.assertEqual(answer["orientation"], "reuse")
         self.assertNotIn("intake", answer)
-        self.assertTrue(answer["handoffs"])
+        self.assertNotIn("handoffs", answer)
+        self.assertNotIn("component", answer)
         units = d.plan("Use UIForge; use AgentForge", dict(state, scope_changed=False), suggest=True)["units"]
         self.assertEqual(units[1]["status"], "blocked")
 

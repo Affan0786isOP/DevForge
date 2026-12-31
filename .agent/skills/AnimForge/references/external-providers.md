@@ -1,6 +1,6 @@
 # Optional upstream lookup
 
-Start with the project's existing implementation and [web recipes](../animation-engineering/references/recipes-web.md). Reuse the owning workflow's [ComponentForge selection](../../AutoForge/references/componentforge.md) once for reusable components. Skip provider discovery when a local technique suffices.
+Start with the project's existing implementation and [web recipes](../animation-engineering/references/recipes-web.md). Reuse the owning workflow's selection or consult [UIForge's upstream catalogue](../../UIForge/references/componentforge.md) for relevant reusable components. Skip provider discovery when a local technique suffices.
 
 ## Transitions.dev
 

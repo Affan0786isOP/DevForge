@@ -34,7 +34,7 @@ The inline interaction defaults are adapted from
 presentation rules by default and preserves higher-priority instructions.
 The MIT notice is in [LICENSE-i-have-adhd](LICENSE-i-have-adhd).
 
-DevForge authors the routing, project orientation, ComponentForge handoff,
+DevForge authors the routing, project orientation, shared component discovery guidance,
 change-review guidance and contract tests. Former Superpowers entrypoints for
 brainstorming, plan writing and completion verification were consolidated into
 the lifecycle.

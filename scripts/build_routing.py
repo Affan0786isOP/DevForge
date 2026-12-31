@@ -63,8 +63,6 @@ def build(write=False):
         text = file.read_text(encoding="utf-8")
         parts = sections(text)
         section_maps[name] = parts
-        if rule.get("handoff") and not (ROOT / rule["handoff"]).is_file():
-            raise ValueError("missing handoff " + name)
         for alias, key in rule.get("sections", {}).items():
             if key not in parts:
                 raise ValueError(f"{name}: missing section {key}")
@@ -143,10 +141,6 @@ def build(write=False):
         "Apply [intake and safeguards](SKILL.md) once. Use the matrix there to choose an owner, then follow only the relevant link here. "
         "Explicit-only entries require a named request. References and embedded modules stay with their parent. "
         "Transcript diagnosis is unavailable. Routing grants no permission.\n\n"
-        "## Reusable UI\n\n"
-        "For frontend implementation or redesign, motion assets, dashboard components or accessible primitives, "
-        "use the [ComponentForge handoff](references/componentforge.md) once when reuse is relevant. "
-        "Share the selection across specialists. Skip backend work, SEO-only tasks, writing, humanization and non-UI debugging.\n\n"
         "## Skills\n\n"
         "| Skill | Owner | Invocation |\n| --- | --- | --- |\n"
         + "\n".join(rows)

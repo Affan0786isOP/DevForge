@@ -3,7 +3,7 @@
 See the [current integration record](docs/integration-record.md) for revised pins, retained adaptations and exclusions. Earlier migration entries describe their original revisions.
 
 
-This document is the central source register for DevForge. It records upstream Git repositories, individual skills, and external reference material that DevForge imports, adapts, combines, or consults.
+This document is the central source register for DevForge. It records upstream Git repositories, individual skills, and external reference material that DevForge imports, adapts, combines, or consults. For repository-linked frontend component discovery, see the single [UIForge upstream catalogue](.agent/skills/UIForge/references/componentforge.md); its providers are references, not imported packages.
 
 For exact imported paths and migration coverage, see [IMPORT_MANIFEST.md](IMPORT_MANIFEST.md). For license and copyright notices, see [docs/third-party-notices.md](docs/third-party-notices.md).
 

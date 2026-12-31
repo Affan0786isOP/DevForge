@@ -18,14 +18,23 @@ class Navigation(unittest.TestCase):
             target = (auto / path).resolve()
             self.assertTrue(target.is_relative_to(SKILLS) and target.is_file(), path)
 
-    def test_shared_handoff(self):
+    def test_single_ui_catalogue_reference(self):
         directory = (SKILLS / "AutoForge/ROUTING.md").read_text(encoding="utf8")
-        self.assertEqual(directory.count("](references/componentforge.md)"), 1)
-        for task in ("frontend", "redesign", "motion", "dashboard", "accessible", "backend", "SEO-only", "writing", "humanization", "non-UI debugging"):
-            self.assertIn(task, directory)
-        for name in ("UIForge", "AnimForge", "CreativeForge", "DemoForge", "QualityForge"):
+        self.assertIn("](../UIForge/SKILL.md)", directory)
+        self.assertNotIn("componentforge.md", directory)
+        catalogue = SKILLS / "UIForge/references/componentforge.md"
+        ui = (SKILLS / "UIForge/SKILL.md").read_text(encoding="utf8")
+        self.assertEqual(ui.count("](references/componentforge.md)"), 1)
+        for name in ("AnimForge", "CreativeForge", "DemoForge", "QualityForge"):
             skill = (SKILLS / name / "SKILL.md").read_text(encoding="utf8")
-            self.assertIn("](../AutoForge/references/componentforge.md)", skill)
-        contract = (SKILLS / "AutoForge/references/componentforge.md").read_text(encoding="utf8")
-        self.assertEqual(contract.count("ComponentForge/blob/main/ROUTING.md"), 1)
-        self.assertIn("](../../../../scripts/componentforge-plan.mjs)", contract)
+            self.assertIn("](../UIForge/references/componentforge.md)", skill)
+        self.assertEqual(list(SKILLS.rglob("componentforge.md")), [catalogue])
+        self.assertFalse((ROOT / "scripts/componentforge-plan.mjs").exists())
+        self.assertFalse((ROOT / "scripts/test-componentforge-routing.mjs").exists())
+        self.assertFalse((SKILLS / "ComponentForge").exists())
+        text = catalogue.read_text(encoding="utf8")
+        # Each catalogue row starts with a distinct canonical GitHub repository.
+        repositories = re.findall(r"^\| \[[^]]+\]\(https://github\.com/([^/\s)]+/[^/\s)]+)\) \|", text, re.M)
+        self.assertEqual(len(repositories), 20)
+        self.assertEqual(len(set(repo.casefold() for repo in repositories)), 20)
+        self.assertNotIn("affan0786isop/componentforge", text.casefold())

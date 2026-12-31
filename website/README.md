@@ -90,7 +90,7 @@ The page opens on an anvil. Each of the sparks above it is one real skill, and e
 
 Search drops filler words, accepts a few everyday synonyms and ranks by name, then family, then description. When fewer than three skills match every word it adds the closest others and says so. Ctrl K or ⌘K focuses it.
 
-`components/` holds the pieces taken from ComponentForge, with their notices.
+`components/` holds the historical ComponentForge pieces used by this site, with their notices. They are local website assets, independent of UIForge component discovery.
 
 ## Recovery pages, scrolling and shortcuts
 

@@ -32,4 +32,4 @@ A selective creative-direction companion adapted from AntiAlgorithm, not a secon
 
 **Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.
 
-For reusable frontend creative effects and layouts, reuse the owning workflow's [ComponentForge selection](../AutoForge/references/componentforge.md). Skip unrelated lookups.
+For reusable frontend creative effects and layouts, reuse the owning workflow's selection or consult [UIForge's upstream catalogue](../UIForge/references/componentforge.md) if relevant. Skip unrelated lookups.
