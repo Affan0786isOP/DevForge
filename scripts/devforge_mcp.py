@@ -11,12 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import devforge as d
 from skill_metadata import SKILLS, read_frontmatter
 
-INSTRUCTIONS = """DevForge is a library of agent skills. For a task that may match one:
-1. Call route with the user's full request. Choose the owner yourself from the returned matrix. The hints come from a keyword matcher that is often wrong, so never pick a skill only because it is hinted.
-2. Call get_skill with that owner and reuse_state={}. If it lists specialists, choose the relevant one and call get_skill with its returned state as reuse_state, only after reading and retaining all instructions. Use the owner alone when none fits. Start fresh (reuse_state={}) on changed scope, project, lost context or a stale revision; never reuse state from transcripts.
-3. Follow the returned content. Resolve its relative links against the returned path and open them with read_reference when the content calls for them.
-A skill the user names wins over the matrix. If no row fits, answer directly without a skill. Ask when the request is too vague to choose. For several deliverables, choose one owner for each, in order. Respect anything the user excluded.
-A route never authorizes execution, delegation, publishing or spending. Bundled scripts are readable here but do not run through this server."""
+INSTRUCTIONS = """DevForge: route the user's request once; choose the owner from the matrix, not unreliable keyword hints. Respect exclusions; a named skill takes precedence. For repeated routing within retained task context, pass the last matrix_revision as known_matrix_revision; start with "" to opt in. Recheck the current constraints each time.
+Load the exact user-named specialist directly, respecting explicit-only and embedded/reference controls, or load the selected owner with reuse_state={}. get_skill includes required owner safeguards. Only load a child if needed, passing the returned state after retaining its instructions. Use the appropriate lane. Restart retrieval on scope/project/lane change, context loss or stale revision; never use state from transcripts.
+Follow returned instructions; resolve links against path and read only relevant reference sections. No match: answer directly. Ambiguous: ask. Multiple deliverables: choose one owner per deliverable in sequence. Routing never authorizes execution, delegation, publishing or spending; bundled scripts are read-only here."""
 
 # Matching time grows with length, and the hosted server takes requests from anyone.
 MAX_QUERY = 8000
@@ -28,8 +25,8 @@ def load():
     d.C = d.read(d.INDEX / "catalog.json")
 
 
-def route(request: str) -> dict[str, Any]:
-    """Start here. Returns the routing matrix for choosing which DevForge skill owns a request, plus the user's exclusions and weak keyword hints. Pass the user's full request in their own words, without long pasted material."""
+def route(request: str, known_matrix_revision: str | None = None) -> dict[str, Any]:
+    """Choose an owner using the matrix, exclusions and weak hints. Pass the full request without pasted material. Opt into matrix reuse with ""; pass the returned revision only while retaining that matrix in the same task context."""
     load()
     if not request.strip() or len(request) > MAX_QUERY:
         raise ValueError(f"Provide the user's request in at most {MAX_QUERY} characters. Leave out pasted material first")
@@ -42,12 +39,19 @@ def route(request: str) -> dict[str, Any]:
         | {"candidates": [c["id"] for c in unit.get("candidates", [])]}
         for unit in units
     ]
-    return {
-        "matrix": "".join(lines[start:end]),
+    response = {
         "constraints": plan.get("constraints", []) + [u["constraint"] for u in units if "constraint" in u],
         "keyword_hints": hints,
         "next": "Choose the owner from the matrix by what the user wants delivered, then call get_skill. Hints are unreliable.",
     }
+    # A fresh request always verifies the canonical matrix and re-evaluates
+    # exclusions and hints, even when the caller retains the exact revision.
+    if known_matrix_revision is not None:
+        response["matrix_revision"] = d.C["revision"]
+        if known_matrix_revision == d.C["revision"]:
+            response["matrix_reused"] = True
+            return response
+    return {"matrix": "".join(lines[start:end]), **response}
 
 
 def get_skill(
@@ -68,7 +72,12 @@ def get_skill(
     state = dict(d.task_state(reuse_state))
     target = d.C["aliases"].get(name.casefold())
     if target in d.C["skills"]:
-        state["owner"] = d.C["skills"][target]["owner"]
+        owner = d.C["skills"][target]["owner"]
+        # Context reuse is limited to the same owner and lane. Changing either
+        # routes afresh so no required section can be assumed from old scope.
+        if state.get("owner") != owner or state.get("lane") != lane:
+            state = {}
+        state["owner"] = owner
     state["lane"] = lane
     found = d.retrieve(name, section, d.DEFAULT_BUDGET, state)
     if reuse_state is None:
