@@ -32,6 +32,8 @@ A lightweight composite entrypoint for the DevForge motion skill family. The nin
 5. **Keep execution boundaries intact.** A read-only advisor must not implement. A reviewer must not silently fix code. A subtractive skill must not add or retune animations.
 6. **Verify motion in context.** Check real interaction, reduced-motion behavior, responsiveness, performance, and the project's target browsers/devices where applicable.
 
+For web implementation, use the [engine decision table](animation-engineering/references/web.md#3-pick-the-tool--cheapest-that-works) only when choosing a technique. ScrollTrigger stays with scroll-animations. For named provider requests see [external lookup](references/external-providers.md). See [source scope](PROVENANCE.md) when maintaining these guides.
+
 ## Fast routing rules
 
 - **Build a new web or React Native animation or interaction:** `animation-engineering` (load only the matching platform references).

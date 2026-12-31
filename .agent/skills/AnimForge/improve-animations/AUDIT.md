@@ -31,7 +31,7 @@ Check whether the element has a meaningful source or destination:
 
 Determine whether users can trigger or reverse the same transition before it finishes. Use transitions for discrete retargetable state changes and springs for direct manipulation or velocity-carrying gesture motion. One-shot keyframes are appropriate only when a restart cannot create a visible jump or interrupt the user.
 
-Inspect exit/unmount behavior, rapid repeated input, and motion that waits on async callbacks.
+Use the [interruption probes](references/interruption-testing.md) for reversible controls. Inspect exit/unmount behavior, rapid repeated input, and motion that waits on async callbacks.
 
 ## 5. Performance
 

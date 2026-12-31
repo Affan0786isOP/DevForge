@@ -14,7 +14,7 @@ Evaluate the target platform and stack before writing code, then load the approp
 1. **Web Animations (React, Next.js, HTML/CSS, Vanilla JS)**
    - **Scope:** Web micro-interactions, popover enter/exits, layout animations (layoutId), staggered lists, page transitions, CSS vs WAAPI vs Motion/Framer Motion decisions.
    - **Reference File:** Read [web.md](references/web.md) for decision hierarchy, property rules, curves, and interruptibility.
-   - **Code Recipes:** Read [recipes-web.md](references/recipes-web.md) for copy-paste implementation recipes.
+   - For ordinary component patterns select one [web recipe](references/recipes-web.md). For multi-element sequences use [choreography](references/choreography.md). For direct manipulation use [gestures](references/gestures.md). Follow the relevant engine link in the web reference only when needed.
 
 2. **React Native & Expo Animations (iOS, Android)**
    - **Scope:** UI-thread worklet execution, Reanimated and Gesture Handler gestures, Expo Router screen transitions, expo-haptics tactile feedback, and draggable bottom sheets. Inspect the installed Reanimated/Expo versions before using version-specific APIs; the current Expo recipes target Reanimated 4.

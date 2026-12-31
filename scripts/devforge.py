@@ -181,7 +181,11 @@ def matches(q):
     scores = {}
     for name, pattern in C["rules"].items():
         fast, pairs = _compile_rule(pattern)
-        if (fast and fast.search(q)) or any(_has_pair(left, right, q) for left, right in pairs):
+        candidate = q
+        # A GSAP timeline alone describes playback. Preserve explicit video cues.
+        if name == "demoforge" and re.search(r"\b(?:gsap|scrolltrigger)\b", q):
+            candidate = re.sub(r"\b(?:timelines?|keyframes?)\b", "", q)
+        if (fast and fast.search(candidate)) or any(_has_pair(left, right, candidate) for left, right in pairs):
             scores[name] = 10
     for names, boost in [
         ("3jsforge-postprocessing shir-validation", 12),

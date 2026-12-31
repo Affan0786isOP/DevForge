@@ -169,12 +169,12 @@ This is an explicit layout-affecting exception, not a default property choice. K
 
 ## Stagger a group entrance
 
-Use one entrance per container. Use one entrance per container for a small, occasional group. Apply the animation to decorative items only. Keep essential content and controls visible throughout.
+For a small, occasional group, [budget the full sequence](choreography.md) and use one entrance per container. Apply the animation to decorative items only. Keep essential content and controls visible throughout.
 
 ```css
 .item {
   opacity: 1;
-  animation: stagger-in 300ms var(--ease-out, ease-out) backwards;
+  animation: stagger-in 180ms var(--ease-out, ease-out) backwards;
 }
 
 .item:nth-child(2) { animation-delay: 50ms; }
@@ -270,36 +270,16 @@ For the drawer, manage closed visibility with the component's own hidden or unmo
 
 ## Drag to dismiss
 
-The gesture recipe. Springs, not durations, because the user can reverse mid-motion.
+Follow the [gesture handoff](gestures.md) for capture, cancellation, stale samples and settling. For a downward dismissal, supply the current displacement in pixels from rest and recent signed velocity in pixels per second. Choose positive thresholds for the component and target devices.
 
 ```js
-// Dismiss on a flick, not just on distance
-const timeTaken = Date.now() - dragStartTime.current;
-const velocity = Math.abs(swipeAmount) / timeTaken; // px/ms
-// Choose this threshold for the component and target devices; do not reuse a universal ratio.
-if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > SWIPE_VELOCITY_THRESHOLD) {
-  dismiss();
+function shouldDismiss({ cancelled, distance, velocity, travelLimit, flickSpeed }) {
+  if (cancelled || velocity <= -flickSpeed) return false;
+  return distance >= travelLimit || (distance > 0 && velocity >= flickSpeed);
 }
 ```
 
-```js
-// Set transform on the dragged element directly.
-// Driving it through a CSS variable on the parent recalcs styles for every child.
-element.style.transform = `translateY(${distance}px)`;
-```
-
-Four details that separate a good drag from a bad one:
-
-- **Pointer capture** once the drag starts, so it continues when the pointer leaves the element's bounds.
-- **Multi-touch protection** — `if (isDragging) return` on new touch points, or switching fingers mid-drag makes the element jump.
-- **Damping past boundaries** — dragging beyond a natural edge moves the element less the further it goes. Real things slow before they stop.
-- **Friction, not a wall** — allow the over-drag with rising resistance rather than refusing it.
-
-Settle with a spring so an interrupted drag keeps its velocity:
-
-```js
-{ type: "spring", duration: 0.5, bounce: 0.2 }
-```
+Apply the drag transform to the element directly to avoid per-frame inherited style changes. If the design allows overdrag, progressively damp travel beyond the boundary. Seed the settling spring with the measured velocity in its expected units.
 
 ---
 
