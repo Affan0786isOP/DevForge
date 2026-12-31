@@ -27,6 +27,22 @@ class Lookup(unittest.TestCase):
             with self.assertRaises(ValueError):
                 tool("a" * (m.MAX_QUERY + 1))
 
+    def test_route_matrix_reuse_keeps_current_constraints_and_defaults(self):
+        query = "Use $color-expert. Do not use animforge."
+        default = m.route(query)
+        first = m.route(query, known_matrix_revision="")
+        self.assertEqual(default["matrix"], first["matrix"])
+        self.assertNotIn("matrix_revision", default)
+        reused = m.route("Use $uiforge. Do not use voiceforge.",
+                         known_matrix_revision=first["matrix_revision"])
+        self.assertTrue(reused["matrix_reused"])
+        self.assertNotIn("matrix", reused)
+        self.assertEqual(reused["constraints"], ["do not use voiceforge."])
+        stale = m.route(query, known_matrix_revision="stale")
+        self.assertEqual(stale["matrix"], default["matrix"])
+        self.assertNotIn("matrix_reused", stale)
+        self.assertEqual(stale["matrix_revision"], first["matrix_revision"])
+
     def test_every_owner_lists_all_specialists_uncut(self):
         for owner in d.read(d.INDEX / "owners.json"):
             family = set(d.read(d.INDEX / f"families/{owner}.json")) - {owner}
@@ -54,6 +70,10 @@ class Lookup(unittest.TestCase):
         reset = m.get_skill("color-expert", "software",
                             reuse_state=owner["state"] | {"context_lost": True})
         self.assertEqual(reset["content"], full["content"])
+        other_lane = m.get_skill("color-expert", "domain", reuse_state=owner["state"])
+        self.assertEqual(other_lane["content"], m.get_skill("color-expert", "domain")["content"])
+        other_owner = m.get_skill("autoforge", "software", reuse_state=owner["state"])
+        self.assertEqual(other_owner["content"], m.get_skill("autoforge", "software")["content"])
         with self.assertRaisesRegex(ValueError, "stale task"):
             m.get_skill("color-expert", reuse_state=owner["state"] | {"revision": "stale"})
         with self.assertRaises(ValueError):
@@ -166,14 +186,29 @@ class Protocol(unittest.TestCase):
             command = StdioServerParameters(command=sys.executable, args=[m.__file__])
             async with Client(command) as client:
                 tools = (await client.list_tools()).tools
-                loaded = await client.call_tool("get_skill", {"name": "uiforge", "lane": "software"})
+                loaded = await client.call_tool("get_skill", {"name": "uiforge", "lane": "software", "reuse_state": {}})
+                specialized = await client.call_tool("get_skill", {
+                    "name": "color-expert", "lane": "software",
+                    "reuse_state": loaded.structured_content["state"],
+                })
+                route = await client.call_tool("route", {
+                    "request": "Use $color-expert", "known_matrix_revision": "",
+                })
+                repeated = await client.call_tool("route", {
+                    "request": "Use $color-expert", "known_matrix_revision": route.structured_content["matrix_revision"],
+                })
                 refused = await client.call_tool("read_reference", {"path": "../../README.md"})
-                return tools, loaded, refused
+                return tools, loaded, specialized, repeated, refused
 
-        tools, loaded, refused = asyncio.run(session())
+        tools, loaded, specialized, repeated, refused = asyncio.run(session())
         self.assertEqual({t.name for t in tools}, {"route", "get_skill", "search", "read_reference"})
         self.assertTrue(all(t.annotations.read_only_hint for t in tools))
         self.assertEqual(loaded.structured_content["status"], "match")
+        self.assertEqual(specialized.structured_content["status"], "match")
+        self.assertNotIn(d.LIFECYCLE_REFERENCE,
+                         {c["key"] for c in specialized.structured_content["content"]})
+        self.assertTrue(repeated.structured_content["matrix_reused"])
+        self.assertNotIn("matrix", repeated.structured_content)
         self.assertTrue(refused.is_error)
         self.assertIn("outside", refused.content[0].text)
 
