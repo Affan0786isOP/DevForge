@@ -24,6 +24,7 @@ import sys
 import tempfile
 import time
 import tomllib
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -240,37 +241,74 @@ def score(case: Path, work: Path, message: str) -> dict:
             "check_log": done.stderr[-2000:]}
 
 
-def one_run(case: Path, agent: str, model: str, arm: str, args, exe: str, transcript: Path) -> dict:
+def scratch() -> Path:
+    """A new run folder. Not mkdtemp on Windows: its owner-only permissions hide from us every file that
+    Codex's sandbox account creates, while a plain folder inherits this user's access from %TEMP%."""
+    if os.name != "nt":
+        return Path(tempfile.mkdtemp(prefix="eval-"))
+    folder = Path(tempfile.gettempdir()) / f"eval-{uuid.uuid4().hex[:12]}"
+    folder.mkdir()
+    return folder
+
+
+def discard(folder: Path) -> None:
+    """Best effort: a sandbox account can leave folders that this user may not delete."""
+    shutil.rmtree(folder, ignore_errors=True)
+    if folder.exists():
+        print(f"  left behind (no permission to delete): {folder}", flush=True)
+
+
+def unreadable(work: Path) -> list[str]:
+    """Agent-made paths we may not read; a checker would see them as empty. __pycache__ is never scored."""
+    found = []
+    for folder, folders, files in os.walk(work, onerror=lambda error: found.append(str(error.filename))):
+        folders[:] = [name for name in folders if name != "__pycache__"]
+        for name in files:
+            try:
+                with open(os.path.join(folder, name), "rb"):
+                    pass
+            except PermissionError:
+                found.append(os.path.join(folder, name))
+    return [os.path.relpath(path, work) for path in found]
+
+
+def one_run(tmp: Path, case: Path, agent: str, model: str, arm: str, args, exe: str, transcript: Path) -> dict:
     record = {"score": None}
-    with tempfile.TemporaryDirectory(prefix="eval-", ignore_cleanup_errors=True) as tmp:
-        work, skills = Path(tmp) / "work", None
-        shutil.copytree(case / "workspace", work, ignore=IGNORE)
-        prompt = prompt_text(case)
-        if arm == "on":
-            # The skill library sits outside the workspace, away from this repository's checks.
-            skills = Path(tmp) / "agent"
-            shutil.copytree(ROOT / ".agent", skills, ignore=IGNORE)
-            entry = skills / "skills" / OWNERS[case.parent.name] / "SKILL.md"
-            prompt = (f"An agent skill is installed at {entry.as_posix()}. Read that file first and follow "
-                      f"it, including the files it points to, while doing this task.\n\n{prompt}")
-        argv = command(agent, exe, model, work, skills, args.budget_usd)
-        started = time.monotonic()
-        stdout, stderr, code = run_tree(argv, prompt, work, args.timeout)
-        record["seconds"] = round(time.monotonic() - started, 1)
-        transcript.write_text(stdout, encoding="utf-8")
-        seen = (parse_claude if agent == "claude" else parse_codex)(stdout)
-        for key in ("tool_calls", "tokens", "cost_usd", "skill_read", "loaded"):
-            if key in seen:
-                record[key] = seen[key]
-        record["status"] = outcome(seen, stderr, code)
-        record["changed_files"] = tree_hash.__wrapped__(work) != tree_hash(case / "workspace")
-        kept = transcript.parent / "files" / transcript.stem  # lets anyone rescore or inspect the run
-        shutil.rmtree(kept, ignore_errors=True)
+    work, skills = tmp / "work", None
+    shutil.copytree(case / "workspace", work, ignore=IGNORE)
+    prompt = prompt_text(case)
+    if arm == "on":
+        # The skill library sits outside the workspace, away from this repository's checks.
+        skills = tmp / "agent"
+        shutil.copytree(ROOT / ".agent", skills, ignore=IGNORE)
+        entry = skills / "skills" / OWNERS[case.parent.name] / "SKILL.md"
+        prompt = (f"An agent skill is installed at {entry.as_posix()}. Read that file first and follow "
+                  f"it, including the files it points to, while doing this task.\n\n{prompt}")
+    argv = command(agent, exe, model, work, skills, args.budget_usd)
+    started = time.monotonic()
+    stdout, stderr, code = run_tree(argv, prompt, work, args.timeout)
+    record["seconds"] = round(time.monotonic() - started, 1)
+    transcript.write_text(stdout, encoding="utf-8")
+    seen = (parse_claude if agent == "claude" else parse_codex)(stdout)
+    for key in ("tool_calls", "tokens", "cost_usd", "skill_read", "loaded"):
+        if key in seen:
+            record[key] = seen[key]
+    record["status"] = outcome(seen, stderr, code)
+    hidden = unreadable(work)
+    kept = transcript.parent / "files" / transcript.stem  # lets anyone rescore or inspect the run
+    shutil.rmtree(kept, ignore_errors=True)
+    try:
         shutil.copytree(work, kept, ignore=IGNORE)
-        if record["status"] in SCORED:
-            record.update(score(case, work, seen["final"]))
-        else:
-            record["error"] = str(seen.get("error") or seen["final"][:300] or stderr[-600:])
+    except OSError as error:  # shutil.Error included: the rest is still copied
+        record["copy_error"] = str(error)[:300]
+    if record["status"] in SCORED and hidden:
+        record["status"] = "ERROR"
+        seen["error"] = f"cannot read files the agent made, so no score: {hidden[:3]}"
+    if record["status"] in SCORED:
+        record["changed_files"] = tree_hash.__wrapped__(work) != tree_hash(case / "workspace")
+        record.update(score(case, work, seen["final"]))
+    else:
+        record["error"] = str(seen.get("error") or seen["final"][:300] or stderr[-600:])
     return record
 
 
@@ -324,7 +362,7 @@ def summary(runs: list[dict]) -> str:
 def tree_hash(folder: Path) -> str:
     digest = hashlib.sha256()
     for path in sorted(folder.rglob("*")):
-        if path.is_file() and "__pycache__" not in path.parts:
+        if "__pycache__" not in path.parts and path.is_file():
             digest.update(path.relative_to(folder).as_posix().encode() + b"\0" + path.read_bytes() + b"\0")
     return digest.hexdigest()
 
@@ -469,22 +507,31 @@ def main(argv: list[str] | None = None) -> int:
     for number, row in enumerate(pending, 1):
         exe, version = clis[row["agent"]]
         model = (row["agent"], row["model"])
-        if not exe:
-            record = {"status": "NOT RUN", "score": None, "error": f"`{row['agent']}` is not on PATH"}
-        elif model in limited:
-            record = {"status": "NOT RUN", "score": None, "error": "not started after a usage limit"}
-        else:
-            name = re.sub(r"[^\w.-]+", "-", "-".join(map(str, key(row))))
-            record = one_run(folders[row["case"]], *model, row["arm"], args, exe, out / f"{name}.jsonl")
-            record.update(cli=version, revision=meta["revision"])
-            if contaminated and row["agent"] == "codex":
-                record["global_instructions"] = True
-            print(f"  [{number}/{len(pending)}] {name}: {record['status']} score={record['score']}", flush=True)
-            if record["status"] == "NOT RUN":
-                limited.add(model)
-                print(f"  usage limit on {row['agent']}:{row['model']}: its remaining runs are NOT RUN", flush=True)
-        results[key(row)] = dict(row, **record)
-        save(out, meta, list(results.values()))
+        folder = None
+        try:
+            if not exe:
+                record = {"status": "NOT RUN", "score": None, "error": f"`{row['agent']}` is not on PATH"}
+            elif model in limited:
+                record = {"status": "NOT RUN", "score": None, "error": "not started after a usage limit"}
+            else:
+                name = re.sub(r"[^\w.-]+", "-", "-".join(map(str, key(row))))
+                try:
+                    folder = scratch()
+                    record = one_run(folder, folders[row["case"]], *model, row["arm"], args, exe, out / f"{name}.jsonl")
+                except Exception as error:  # one broken run must not end the batch
+                    record = {"status": "ERROR", "score": None, "error": f"{type(error).__name__}: {error}"[:600]}
+                record.update(cli=version, revision=meta["revision"])
+                if contaminated and row["agent"] == "codex":
+                    record["global_instructions"] = True
+                print(f"  [{number}/{len(pending)}] {name}: {record['status']} score={record['score']}", flush=True)
+                if record["status"] == "NOT RUN":
+                    limited.add(model)
+                    print(f"  usage limit on {row['agent']}:{row['model']}: its remaining runs are NOT RUN", flush=True)
+            results[key(row)] = dict(row, **record)
+            save(out, meta, list(results.values()))  # before cleanup, so a finished run is never lost
+        finally:
+            if folder:
+                discard(folder)
     save(out, meta, list(results.values()))
 
     table = summary(list(results.values()))

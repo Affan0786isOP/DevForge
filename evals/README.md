@@ -44,7 +44,7 @@ Do not point two commands at the same `--out` at once.
 |---|---|---|
 | `ok` | The agent finished. | yes |
 | `timeout` | It ran out of time after doing some work; the files are scored as they are. | yes |
-| `ERROR` | The CLI failed (sign-in, crash, per-run budget), the Codex sandbox blocked its commands or edits, or it hung without doing anything. | no |
+| `ERROR` | The CLI failed (sign-in, crash, per-run budget), the Codex sandbox blocked its commands or edits, it hung without doing anything, its files cannot be read, or the runner itself failed on it. The batch goes on. | no |
 | `NOT RUN` | The CLI is missing, or a usage or rate limit stopped it. The runner then starts no more runs for that model. | no |
 
 Exit code: 0 all scored, 1 some `ERROR`, 2 refused, 3 some `NOT RUN`.
@@ -67,6 +67,8 @@ Both arms get the same prompt, a fresh copy of the case's `workspace/` in a temp
 The **on** arm also gets a copy of `.agent/` outside the workspace and one extra sentence naming the owner's `SKILL.md`. So this measures what the skill's content does once it is read. It does **not** measure whether an agent would pick the skill by itself.
 
 On Windows the runner passes the `[windows] sandbox` mode from your Codex `config.toml` (`unelevated` if unset), because ignoring user config would otherwise leave Codex read-only.
+
+The Windows sandbox runs as another account. Folders it creates as owner-only cannot be deleted by you; the runner prints `left behind` with the path and carries on.
 
 Claude's shell is limited to `python`, `node` and `ls`; other commands are denied in both arms.
 
