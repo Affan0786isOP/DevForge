@@ -31,6 +31,12 @@ class DocumentationTests(unittest.TestCase):
     def test_media_use_commands_never_fetch_an_unpinned_release(self):
         self.assertEqual(matches(UNPINNED, [MEDIA_USE], {".md"}), [])
 
+    def test_translation_requests_reach_a_recipe(self):
+        entry = (DEMOFORGE / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("(../media-use/references/operations.md#translate)", entry)
+        recipe = (MEDIA_USE / "references" / "operations.md").read_text(encoding="utf-8")
+        self.assertRegex(recipe, r"(?m)^## Translate$")
+
     def test_script_paths_use_a_placeholder(self):
         self.assertEqual(matches(ROOT_RELATIVE, [DEMOFORGE, MEDIA_USE], {".md"}), [])
 

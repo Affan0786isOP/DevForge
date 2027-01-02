@@ -17,7 +17,7 @@ When creative direction is incomplete, author it yourself: premise, story arc, v
 
 ## Direct edit (existing video or recording)
 
-When the user wants a bounded change to a video or recording they already have (trim, cut, join, speed, hold a frame, reframe, stabilise, denoise, mute, captions, overlay, blur, convert, compress, extract audio or a frame), skip Steps 1-4. No production brief, composition, HyperFrames project, poster or delivery report is needed. Use HyperFrames only when the change needs designed motion, zooms or new scenes.
+When the user wants a bounded change to a video or recording they already have (trim, cut, join, speed, hold a frame, reframe, stabilise, denoise, mute, captions, translate, overlay, blur, convert, compress, extract audio or a frame), skip Steps 1-4. No production brief, composition, HyperFrames project, poster or delivery report is needed. Use HyperFrames only when the change needs designed motion, zooms or new scenes.
 
 1. Read [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md).
 2. Run the matching upstream script. Write a new file and never overwrite the source; if the user names no path, use the [output directory](#output-directory).
@@ -33,6 +33,7 @@ python <scripts>/fit.py in.mp4 --aspect 9:16 --width 1080 --fit crop -o vertical
 
 - **Trim:** keep `--accurate`. It re-encodes, so the cut starts and ends where asked; the default stream copy can only start on a keyframe. Expected frames = (end − start) × frame rate.
 - **Mute** copies the picture unchanged.
+- **Translate:** follow the [translation recipe](../media-use/references/operations.md#translate): translated subtitles stay local; dubbed speech uploads the video and needs the user's go-ahead.
 - **Reframe:** `--fit crop` cuts off the sides; `pad` or `blur` keeps the whole picture.
 - **Blur or redaction:** `redact.py` covers one fixed rectangle and does not follow content that scrolls or moves. Look at frames across the whole blurred span, because one missed frame exposes private data, and say so if you cannot cover it.
 

@@ -71,6 +71,13 @@ a **side-by-side** (local vs HeyGen) is the honest way to let them choose.
 After any op: `resolve --from out.ext --type <type>` to register the derived
 asset (it records provenance and auto-promotes to the global cache).
 
+## Translate
+
+Pick by what the viewer needs:
+
+- **Translated subtitles (local, free):** transcribe in the spoken language (not a `.en` model, which silently translates), translate the cue text and keep the timings, then burn or mux the SRT with DemoForge's `caption.py --srt`.
+- **Translated speech (dubbing):** `heygen video-translate create --output-languages es --mode precision --wait`. It uploads the video to HeyGen and can cost money, so confirm first and check the people in it agreed to be dubbed. `heygen video-translate languages list` lists languages; `--request-schema` on `create` shows how to pass the source video ([CLI examples](https://github.com/heygen-com/heygen-cli/blob/main/codegen/examples/video-translate.yaml)).
+
 > ponytail: media-use doesn't re-wrap ffmpeg/heygen here, that's deliberate
 > (OP1). The value it adds is the ledger + global reuse on the _output_, via
 > `--from`. Add a thin `process` verb only if agents repeatedly fumble these
