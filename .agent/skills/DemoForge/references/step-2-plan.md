@@ -7,6 +7,8 @@ This step turns the user's goal and inspected source material into a deliberate 
 1. Resolve the actual objective, audience, platform, duration and non-negotiable constraints from the user's message and project context. Infer sensible defaults when they are not stated.
 2. Review the source inventory and inspection evidence. Identify the most compelling real moments, the story they can support, visual motifs, material limitations and opportunities for original motion or compositing.
 3. Explore materially different creative directions internally when the project allows it. They must differ in premise, structure or visual language—not merely color or transition choice. Compare them for relevance, clarity, originality, source fit and feasibility.
+For a motion-led film or a supplied reference collection, use [Motion-graphics references](motion-graphics-references.md) to select the narrowest relevant lessons; for an enabled bed that needs choosing, use [Background music variety](background-music-variety.md) to make a distinct local soundtrack decision. Do not load either reference when its purpose is irrelevant.
+
 4. Select the strongest direction. Do not ask the user to choose between routine creative alternatives. Ask only when a real ambiguity affects factual meaning, brand/legal constraints, rights, consent, essential material or an irreversible decision.
 5. Build a concise `creative-treatment.md` for any edit with meaningful creative freedom. It is a working production decision, not a user approval form.
 

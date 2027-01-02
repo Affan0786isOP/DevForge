@@ -151,7 +151,7 @@ The five bundled tracks by Sascha Ende carry [CC BY 4.0 attribution](../assets/m
 
 ### Available tracks
 
-All tracks are "Happy Beats / Business Moves" by ende.app. Upbeat, clean, corporate-adjacent. Good across multiple tones.
+All tracks are "Happy Beats / Business Moves" by ende.app. Upbeat, clean, corporate-adjacent. Good across multiple tones, but not a distinct palette by themselves. For selecting a new bed, consult [Background music variety](background-music-variety.md), respect explicit choices and avoid recent repeats when history is available. Keep the bundled list as a local fallback; do not fetch music from external reference links.
 
 | Filename | Duration | Character | Best for |
 |---|---|---|---|
@@ -161,14 +161,14 @@ All tracks are "Happy Beats / Business Moves" by ende.app. Upbeat, clean, corpor
 | `happy-beats-business-moves-vol-11-by-ende-dot-app.mp3` | 1:28 | Warm and business-y | `yc-parody`, `app-store` |
 | `happy-beats-business-moves-vol-12-by-ende-dot-app.mp3` | 1:58 | Steady and clean | `polished`, `cinematic` |
 
-For `deadpan` tone: prefer vol-12 at very low volume (0.12-0.18). Skip music only if the plan explicitly chooses silence.
+For `deadpan` tone: use a distinctly restrained bed at very low volume (0.12-0.18), with vol-12 as one possible bundled fallback; silence may also be the right plan.
 
 ### In a composition
 
 After copying files (see Asset paths above), reference them with relative paths from `composition/`:
 
 ```html
-<audio id="bg-music" data-start="0" data-duration="[total]" data-track-index="10" data-volume="0.35" src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3"></audio>
+<audio id="bg-music" data-start="0" data-duration="[total]" data-track-index="10" data-volume="0.35" src="assets/music/<selected-track>.mp3"></audio>
 ```
 
 Volume: 0.3-0.4 for normal music beds. Use 0.12-0.22 for deadpan or very restrained parody. Never above 0.5. SFX at 0.55-0.85, with softer values for polished/deadpan.

@@ -53,14 +53,14 @@ Gate: `npx hyperframes@0.10.63 check --snapshots` passes with zero errors. Inspe
 
 ## Audio asset preparation
 
-Read [audio.md](audio.md). Copy the planned music into `<output-dir>/composition/assets/music/` before building the composition.
+Read [audio.md](audio.md). When music is enabled, copy the planned, authorized local music file into `<output-dir>/composition/assets/music/` before building the composition.
 
 ```bash
 mkdir -p <output-dir>/composition/assets/music
-cp <skill-dir>/assets/music/<track>.mp3 <output-dir>/composition/assets/music/
+cp <selected-authorized-local-file> <output-dir>/composition/assets/music/<selected-track>.mp3
 ```
 
-`<skill-dir>` is this skill's own directory (the directory containing DemoForge's top-level `SKILL.md`).
+`<skill-dir>` is this skill's own directory (the directory containing DemoForge's top-level `SKILL.md`). For a bundled track, the selected source is under `<skill-dir>/assets/music/`; custom music uses the authorized local file recorded in the music-selection manifest. Preserve the original and keep the matching file extension. No network fetch is required. Skip music copying when disabled; for `--real-soundtrack`, follow the separate route below and do not add a HyperFrames bed.
 
 Hyperframes copies any SFX it selects into the same `assets/` tree after choosing exact files.
 
