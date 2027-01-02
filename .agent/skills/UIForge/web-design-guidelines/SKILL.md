@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: Audit frontend UI source files against Vercel's Web Interface Guidelines. Use when asked to review a UI, audit accessibility or UX, check a site against best practices, or perform a frontend quality review. Read-only unless fixes are explicitly requested.
+description: "Use when Vercel's Web Interface Guidelines or a source-level checklist review of UI files (accessibility, UX, best practices, frontend quality) is wanted; reports file:line findings. For a design critique of how a UI looks or feels, use UI Craft. Read-only unless fixes are explicitly requested."
 metadata:
   author: DevForge, adapted from the workflow published by Vercel
   argument-hint: <file-or-pattern>
@@ -21,7 +21,7 @@ Perform a focused, evidence-based audit of the requested UI files against the cu
 
 ## Audit boundaries
 
-- This specialist is read-only. Do not edit files, create commits, or apply fixes during an audit.
+- The audit itself is read-only: do not edit files, create commits, or apply fixes while auditing.
 - If the user asks for fixes as well as an audit, complete the audit first, then make only the explicitly authorized changes and re-verify them.
 - Preserve the user's brief, product requirements, existing design system, framework conventions, and accessibility decisions. Treat the guidelines as review criteria, not permission to redesign the product or override a justified project-specific constraint.
 - Do not duplicate the full external checklist in this file. The live source is intentionally fetched for each review so the audit uses current rules.

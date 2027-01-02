@@ -75,7 +75,7 @@ Build the prompt from these parts, in this order:
 
 - Export as WebP or AVIF at twice the display size, with a real `alt` that says what is shown.
 - Match the image edges to the page background. If they do not match, fade them with a mask, like `mask-image: radial-gradient(closest-side, #000 70%, transparent)`, or a gradient overlay in the page color. A hard rectangle on a page of a different color is a sign of slop.
-- Keep it static by default. If motion genuinely improves the subject, describe the intent and route implementation through Motion Engineering; do not add parallax as decoration.
+- Keep it static by default. If motion genuinely improves the subject, describe the intent and route implementation through AnimForge; do not add parallax as decoration.
 - A treatment in code, like a duotone into the page palette, can make a generated image feel native. Use one only when it fits the character, and never as new decoration.
 - Load the hero image with high priority and give it fixed dimensions so the layout does not jump.
 

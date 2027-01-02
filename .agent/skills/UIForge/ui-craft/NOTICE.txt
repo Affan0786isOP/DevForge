@@ -76,3 +76,8 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Later upstream fixes ported into this copy (Impeccable, Apache-2.0)
+- scripts/impeccable.cmd: "read the download server's reply as text only", pbakaus/impeccable pull request #2380, commit 814eac1833422d0d17069e36d81cffcf32acd73e, ported 2 January 2027.
+- scripts/impeccable and scripts/impeccable.cmd: Windows on ARM falls back to a bundled x64 engine, commit 88070aa2890a526756e6b8c12c2b4a040a95079a.
+- references/audit.md, audit.native.md and critique.md: no Good rating while a P0 or P1 stands, commit 0547d2f5e.

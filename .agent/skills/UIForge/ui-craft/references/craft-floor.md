@@ -24,7 +24,7 @@ Page scaffolds:
 
 - Same-size icon+heading+text card grids as page structure; nested cards are always wrong.
 - Hero-metric template: big number, small label, supporting stats, accent.
-- Kicker or eyebrow above a heading (ban: no brief earns it back; delete the label).
+- Kicker or eyebrow above a heading (ban: delete the label; only the user or the project's existing design system brings it back).
 - Section numbers (01 / 02 / 03) unless sequence carries needed information.
 - Modals for tasks needing neither interruption nor protected focus.
 
@@ -32,7 +32,7 @@ Surface habits:
 
 - Gradient text (use weight or size).
 - Glass and blur as decoration rather than a specific effect.
-- A bar down one side of a rounded box (one-sided border, inset shadow, or pseudo-element), any color or state. Use a full border, tint, or leading icon/label.
+- A bar down one side of a rounded box (one-sided border, inset shadow, or pseudo-element) as decoration, in any color. Use a full border, tint, or leading icon/label. A severity marker in a status region is a functional use and stays.
 - Hard offset shadows (`box-shadow: 4px 4px 0`) outside a genuinely neobrutalist world.
 - Sparklines, progress rings, and soft-shadowed rounded rectangles standing in for content.
 - Monospace as a "technical" costume rather than for code, data, or measurement.

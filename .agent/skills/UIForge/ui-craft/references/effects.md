@@ -1,12 +1,12 @@
 # Effects
 
-These are optional visual-processing recipes, not a production motion specification. Render effects statically by default. Any ongoing animation loop, interaction, scheduling, timing or reduced-motion behavior must be designed and implemented through Motion Engineering.
+These are optional visual-processing recipes, not a production motion specification. Render effects statically by default. Any ongoing animation loop, interaction, scheduling, timing or reduced-motion behavior must be designed and implemented through AnimForge.
 
 Code treatments that turn an image into something made for this page. They are optional. Use one only when it fits the character in the direction, on the main visual only, and never as decoration on other elements.
 
 ## Glyphs
 
-Render the image as a static grid of characters, brightness picking the character. It works best when the characters come from the product's own material, so the image is literally made of what the product deals with. Keep the result static; if changing cells over time is genuinely useful, hand the motion intent to Motion Engineering.
+Render the image as a static grid of characters, brightness picking the character. It works best when the characters come from the product's own material, so the image is literally made of what the product deals with. Keep the result static; if changing cells over time is genuinely useful, hand the motion intent to AnimForge.
 
 - Money, invoices, finance: `. : 1 7 4 0 8 $ %`
 - Code, developer tools: `. : / { } < > = #`
@@ -84,7 +84,7 @@ These effects should render as a static image treatment:
 - Read pixels once when the image loads; do not repeatedly sample the source image.
 - Prepare glyph atlases and tinted cells ahead of time and draw them with `drawImage`.
 - Size the canvas for the device pixel ratio, but cap it at 2.
-- Do not add an animation loop here. If an animated variant is approved, Motion Engineering owns cadence, off-screen pausing and reduced-motion behavior.
+- Do not add an animation loop here. If an animated variant is approved, AnimForge owns cadence, off-screen pausing and reduced-motion behavior.
 
 ---
 
