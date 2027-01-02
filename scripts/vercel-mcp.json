@@ -3,7 +3,7 @@
   "framework": "python",
   "functions": {
     "scripts/devforge_http.py": {
-      "excludeFiles": "{evaluation/**,docs/**,claude/**,scripts/test*.py}",
+      "excludeFiles": "{evaluation/**,claude/**,scripts/test*.py}",
       "maxDuration": 30
     }
   }
