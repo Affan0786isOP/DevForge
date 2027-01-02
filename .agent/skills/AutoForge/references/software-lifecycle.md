@@ -26,7 +26,6 @@ media, video, SEO, or skill-authoring tasks in their non-development workflows.
 
 ## Pre-modification checklist
 
-- Verify relevant graph coverage or record the source fallback.
 - Distinguish active and deprecated routes, symbols and parameters.
 - Keep mutations in authoritative backend/API handlers.
 - Preserve required precision, performance and timing.

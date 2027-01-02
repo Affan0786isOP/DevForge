@@ -2,6 +2,23 @@
 
 **Load this reference when:** creating or editing skills, before deployment, to verify they work under pressure and resist rationalization.
 
+## Contents
+
+- [Overview](#overview)
+- [When to Use](#when-to-use)
+- [TDD Mapping for Skill Testing](#tdd-mapping-for-skill-testing)
+- [RED Phase: Baseline Testing (Watch It Fail)](#red-phase-baseline-testing-watch-it-fail)
+- [GREEN Phase: Write Minimal Skill (Make It Pass)](#green-phase-write-minimal-skill-make-it-pass)
+- [VERIFY GREEN: Pressure Testing](#verify-green-pressure-testing)
+- [REFACTOR Phase: Close Loopholes (Stay Green)](#refactor-phase-close-loopholes-stay-green)
+- [Meta-Testing (When GREEN Isn't Working)](#meta-testing-when-green-isnt-working)
+- [When Skill is Bulletproof](#when-skill-is-bulletproof)
+- [Example: TDD Skill Bulletproofing](#example-tdd-skill-bulletproofing)
+- [Common Mistakes (Same as TDD)](#common-mistakes-same-as-tdd)
+- [Quick Reference (TDD Cycle)](#quick-reference-tdd-cycle)
+- [The Bottom Line](#the-bottom-line)
+- [Real-World Impact](#real-world-impact)
+
 ## Overview
 
 **Testing skills is just TDD applied to process documentation.**
@@ -10,9 +27,9 @@ You run scenarios without the skill (RED - watch agent fail), write skill addres
 
 **Core principle:** If you didn't watch an agent fail without the skill, you don't know if the skill prevents the right failures.
 
-**REQUIRED BACKGROUND:** You MUST understand superpowers:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill provides skill-specific test formats (pressure scenarios, rationalization tables).
+**REQUIRED BACKGROUND:** You MUST understand [test-driven-development](../AutoForge/test-driven-development/SKILL.md) before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill provides skill-specific test formats (pressure scenarios, rationalization tables).
 
-**Complete worked example:** See examples/CLAUDE_MD_TESTING.md for a full test campaign testing CLAUDE.md documentation variants.
+**Example test plan:** [CLAUDE_MD_TESTING.md](examples/CLAUDE_MD_TESTING.md) sets out scenarios and CLAUDE.md documentation variants. It is a plan and records no results.
 
 ## When to Use
 
@@ -304,30 +321,6 @@ Meta-test: "Skill was clear, I should follow it"
 ```
 
 **Bulletproof achieved.**
-
-## Testing Checklist (TDD for Skills)
-
-Before deploying skill, verify you followed RED-GREEN-REFACTOR:
-
-**RED Phase:**
-- [ ] Created pressure scenarios (3+ combined pressures)
-- [ ] Ran scenarios WITHOUT skill (baseline)
-- [ ] Documented agent failures and rationalizations verbatim
-
-**GREEN Phase:**
-- [ ] Wrote skill addressing specific baseline failures
-- [ ] Ran scenarios WITH skill
-- [ ] Agent now complies
-
-**REFACTOR Phase:**
-- [ ] Identified NEW rationalizations from testing
-- [ ] Added explicit counters for each loophole
-- [ ] Updated rationalization table
-- [ ] Updated red flags list
-- [ ] Updated description with violation symptoms
-- [ ] Re-tested - agent still complies
-- [ ] Meta-tested to verify clarity
-- [ ] Agent follows rule under maximum pressure
 
 ## Common Mistakes (Same as TDD)
 

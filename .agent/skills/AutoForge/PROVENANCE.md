@@ -22,8 +22,9 @@ changes three of them:
   `/tmp/brainstorm` when launched without `BRAINSTORM_DIR`.
 
 `helper.js` and `frame-template.html` match the upstream blobs.
-`test-driven-development/writing-good-tests.md` is an upstream copy with one
-local edit: its skill reference names DevForge's `writing-skills`.
+`test-driven-development/writing-good-tests.md` is an upstream copy with two
+local edits: a contents list, and its skill reference names DevForge's
+`writing-skills`.
 The companion guide retains DevForge metadata and authority rules, with host
 launch recipes and screen markup split into `references/`. The three
 development policies preserve the DevForge lifecycle handoff and native-first

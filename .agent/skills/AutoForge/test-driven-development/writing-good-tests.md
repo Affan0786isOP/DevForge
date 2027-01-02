@@ -3,6 +3,16 @@
 **Load this reference when:** writing or changing tests, adding mocks, or
 adding cleanup/helper methods for tests.
 
+## Contents
+
+- [Overview](#overview)
+- [Principle 1: Name the Break](#principle-1-name-the-break)
+- [Principle 2: Exercise the Real Thing](#principle-2-exercise-the-real-thing)
+- [Tests Ship With the Implementation](#tests-ship-with-the-implementation)
+- [The Mutation Check](#the-mutation-check)
+- [Quick Reference](#quick-reference)
+- [Warning Signs](#warning-signs)
+
 ## Overview
 
 A test exists to catch a specific break. Two principles govern everything
@@ -48,8 +58,8 @@ retried 5 times and the 6th attempt never happens."
 contains an exact line proves only that the source is the source. Run
 scripts against controlled inputs and assert outputs, side effects, or
 exit codes. Documents that instruct agents are tested by the consuming
-agent's behavior (superpowers:writing-skills); prose for humans earns no
-test at all.
+agent's behavior ([writing-skills](../../writing-skills/SKILL.md)); prose for
+humans earns no test at all.
 
 **Your code, not the framework.** Test the contract your code makes at
 its boundaries — the route you register, the query you emit, the payload
