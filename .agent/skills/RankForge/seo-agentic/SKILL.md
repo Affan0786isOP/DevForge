@@ -31,7 +31,7 @@ explains Google's Lighthouse **Agentic Browsing** result.
 accessibility plus performance plus access policy, with a Markdown and
 discovery layer on top. WebMCP is an optional enhancement for sites with forms
 or transactions, not a foundation (WebKit opposes it, Mozilla is neutral, and
-only ChatGPT desktop calls tools by default).
+Chrome has not shipped it outside the origin trial; see the vendor matrix).
 
 ## Commands
 
@@ -51,8 +51,8 @@ only ChatGPT desktop calls tools by default).
    groups, content signals, llms.txt, Markdown negotiation, resource discovery,
    WebMCP markup and well-known endpoints. Use the
    [discovery reference](references/discovery-and-markdown.md). For ARD 1.0,
-   consumers check both supported discovery paths and publishers follow the
-   specification's current preference for ai-catalog.json.
+   consumers check both `/.well-known/ai-catalog.json` and `/.well-known/ard.json`,
+   and a first-time publisher should serve `ai-catalog.json`.
 3. Inspect keyboard navigation, accessible names and roles, reading order, and
    initial HTML vs rendered page if both are available. Document observations
    by device and source. Keep manual observations separate from Lighthouse.
@@ -61,26 +61,26 @@ only ChatGPT desktop calls tools by default).
 
 ## Priorities
 
-| Priority | Item | Tool check id |
+| Priority | Item | How to check |
 |---|---|---|
 | **P0** | Accessible names, valid roles, nothing interactive hidden from the tree | Lighthouse `agent-accessibility-tree` and available manual accessibility evidence |
 | **P0** | CLS at or under 0.1 | Lighthouse `cumulative-layout-shift` |
-| **P0** | Primary content present without JavaScript | `server-rendered` |
-| **P0** | robots.txt reachable, with deliberate groups per AI purpose | `robots-reachable`, `robots-ai-groups` |
-| **P0** | WAF lets verified bots and signed agents through; no CAPTCHA on content | `waf-ua-matrix` plus WAF logs |
-| P1 | Private paths protected by authentication, not robots.txt (user-triggered agents may ignore it) | `robots-user-agents` |
-| P1 | Content-Signal inside every relevant group (absence is info, a gap is warn) | `content-signal` |
-| P1 | llms.txt passing the Lighthouse rules (absence is info) | `llms-txt` |
-| P1 | Markdown via `.md` URLs or `Accept: text/markdown` with `Vary: Accept` | `markdown-delivery` |
-| P1 | Stable, visible confirmation states; no hover-only menus or focus traps | manual review (no script evidence; say so if not checked) |
-| P1 (transactional) / P2 | Imperative WebMCP tools bound to existing handlers | `webmcp-tools`, Lighthouse `webmcp-registered-tools` |
+| **P0** | Primary content present without JavaScript | compare the served HTML with the rendered page |
+| **P0** | robots.txt reachable, with deliberate groups per AI purpose | fetch robots.txt and read the groups |
+| **P0** | WAF lets verified bots and signed agents through; no CAPTCHA on content | WAF logs or configuration; a user-agent string sent by hand proves nothing |
+| P1 | Private paths protected by authentication, not robots.txt (user-triggered agents may ignore it) | request them without credentials (with permission) |
+| P1 | Content-Signal inside every relevant group (absence is info, a gap is warn) | read each group |
+| P1 | llms.txt passing the Lighthouse rules (absence is info) | Lighthouse `llms-txt` |
+| P1 | Markdown via `.md` URLs or `Accept: text/markdown` with `Vary: Accept` | request both and read the headers |
+| P1 | Stable, visible confirmation states; no hover-only menus or focus traps | manual review (say so if not checked) |
+| P1 (transactional) / P2 | Imperative WebMCP tools bound to existing handlers | Lighthouse `webmcp-registered-tools` |
 | P1 if tools exist | Tool safety: annotations, confirmation, logging, and no tool description that tells agents to skip confirmation | review the tool list and descriptions from Lighthouse `webmcp-registered-tools` (it sees tools registered by third-party scripts that the page source does not show) against `references/webmcp.md` |
-| P2 | WebMCP registered on `document.modelContext`, not only the legacy `navigator` entry point | `webmcp-entry-point` |
-| P2 | API Catalog, OAuth metadata (only if you run APIs) | `well-known:api-catalog`, `well-known:oauth-*` |
-| P3 | A2A agent card, UCP profile (only if you run them) | `well-known:agent-card.json`, `well-known:ucp` |
-| P3 | Declarative WebMCP form attributes (Chrome only) | `webmcp-form-annotations` (static); Lighthouse `webmcp-form-coverage` |
-| P3 (P1 when a catalog URL fails, including a catch-all 200 at the well-known path) | ai-catalog.json (only if you have agent resources) | `ard-catalog` |
-| P1 | Unknown URLs return a real 404 (a catch-all 200 fails llms-txt and ard-schema in Lighthouse) | `http-404` |
+| P2 | WebMCP registered on `document.modelContext`, not only the legacy `navigator` entry point | search the page source and scripts |
+| P2 | API Catalog, OAuth metadata (only if you run APIs) | fetch the `/.well-known/` paths |
+| P3 | A2A agent card, UCP profile (only if you run them) | fetch the `/.well-known/` paths |
+| P3 | Declarative WebMCP form attributes | read the forms; Lighthouse `webmcp-form-coverage` |
+| P3 (P1 when a catalog URL fails, including a catch-all 200 at the well-known path) | ai-catalog.json (only if you have agent resources) | Lighthouse `ard-schema`, or fetch and validate |
+| P1 | Unknown URLs return a real 404 (a catch-all 200 fails llms-txt and ard-schema in Lighthouse) | request a URL that cannot exist |
 
 Fix in order P0, then P1. Do not recommend lower priorities while a measured P0
 fails. A P0 you could not test (for example the WAF check on a third-party site)
@@ -89,8 +89,8 @@ are listed as options either way.
 
 ## Report structure
 
-1. **Summary**: Lighthouse `X/N` (mobile and desktop), the Agent-UX heuristic,
-   and the count of P0 failures. One sentence on what most limits agents today.
+1. **Summary**: Lighthouse `X/N` (mobile and desktop) and the count of P0
+   failures and untested P0 items. No separate agent score. One sentence on what most limits agents today.
 2. **Lighthouse Agentic Browsing**: each audit's status (pass, fail,
    informative, N/A) and the tested and advertised paths in the evidence that add a
    counted audit, stated as options, not goals.
@@ -164,7 +164,7 @@ version changes and update the cited date only when verified.
 |---|---|
 | Lighthouse evidence unavailable | Continue with manual checks and report the score as unmeasured. |
 | Browser evidence unavailable | Review observed source details and report rendered checks as unmeasured. |
-| Static WebMCP count differs from Lighthouse | `registerTool_call_sites` counts call sites, not tools. Report the Lighthouse `webmcp-registered-tools` list as the tool count. |
+| Static WebMCP count differs from Lighthouse | Calls to `registerTool` in source are not a tool count. Report the Lighthouse `webmcp-registered-tools` list. |
 | No agentic-browsing category in a saved report | The report predates Lighthouse 13.2; rerun with a current version. |
 | WebMCP audits N/A | The testing browser lacked WebMCP support, or the page registers nothing. Not a defect. |
 | Site blocks the audit fetcher | Report the status and headers; do not retry with spoofed agent user agents without an authorized access path. |

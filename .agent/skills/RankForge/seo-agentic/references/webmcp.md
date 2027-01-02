@@ -3,15 +3,15 @@
 WebMCP lets a page register tools (name, description, JSON Schema input,
 handler) that an in-browser agent can call instead of driving the UI. Treat it
 as a **progressive enhancement**: useful for sites with forms or
-transactions, never a replacement for a sound accessibility tree. Facts
-checked 2026-09-23.
+transactions, never a replacement for a sound accessibility tree. Chrome, spec,
+OpenAI and WebKit facts checked 2027-01-02; other rows date from 2026-09-23.
 
 ## Standards status
 
 | Item | Status |
 |---|---|
-| Spec | W3C Web Machine Learning Community Group draft ("not a W3C Standard nor on the Standards Track"); last spec commit 2026-09-17. Editors from Microsoft and Google. |
-| Chrome | Origin trial M149 to M156 (chromestatus 5117755740913664); dev flag `chrome://flags/#enable-webmcp-testing` (Chrome's WebMCP docs, updated 2026-08-07). No ship milestone is announced. |
+| Spec | W3C Web Machine Learning Community Group draft ("not a W3C Standard nor on the Standards Track"); last spec commit 2026-12-29. Editors from Microsoft and Google. |
+| Chrome | Origin trial from M149 (originally to M156; extensions to M162 and M166 filed); desktop shipping at M162 is "Proposed" (chromestatus 5117755740913664). Dev flag `chrome://flags/#enable-webmcp-testing` (Chrome's WebMCP docs, updated 2026-12-29). |
 | Edge | Testing in Canary/Dev; origin trial; MicrosoftEdge/webmcp-labs samples and WebMCP Explorer. No evidence Copilot consumes tools. |
 | WebKit | Position `oppose` (standards-positions #670): prefers the accessibility tree over a parallel tool layer. Exact dates and quotes come from secondary trackers. |
 | Mozilla | Position `neutral` (#1412): interest in the imperative API, not the declarative one. |
@@ -20,7 +20,7 @@ checked 2026-09-23.
 
 | Consumer | Imperative | Declarative | Notes |
 |---|---|---|---|
-| ChatGPT desktop built-in browser ("site tools") | yes | **no** | On by default; top-level document only (no iframes); not in Enterprise/Edu; confirmation policies still apply. Docs: learn.chatgpt.com/docs/webmcp |
+| ChatGPT desktop built-in browser ("site tools") | yes | yes | Top-level, same-origin and cross-origin iframes (secure contexts); can be turned off in Settings; each call gets a safety review. Docs: learn.chatgpt.com/docs/webmcp |
 | Chrome / Edge (origin trial or flag) | yes | yes | What Lighthouse and PSI see |
 | Brave Leo | experimental | ? | Nightly behind a flag |
 | Gemini in Chrome, Claude for Chrome, Perplexity Comet | no public signal | no | Rely on page text, DOM, screenshots and the accessibility tree |
@@ -41,7 +41,7 @@ checked 2026-09-23.
 - Permissions policy feature `tools` (default `'self'`): a cross-origin iframe
   needs `allow="tools"`; `Permissions-Policy: tools=()` disables it.
 
-Declarative (explainer; the spec section is still TODO, Chrome only):
+Declarative (explainer; the spec section was still TODO on 2026-09-23; Chrome and ChatGPT read it):
 `toolname`, `tooldescription` and `toolautosubmit` on `<form>`,
 `toolparamdescription` on controls; parameter names come from each control's
 `name`. `SubmitEvent.agentInvoked` (boolean) and `respondWith(Promise)` let the
@@ -104,7 +104,7 @@ form's own submit handler.
 
 - Absence of WebMCP is an opportunity, not a defect.
 - Recommend imperative tools only where a form or transaction exists (P2, or
-  P1 for transactional sites); declarative attributes are P3 (Chrome only).
+  P1 for transactional sites); declarative attributes are P3.
 - Label every WebMCP item "W3C CG draft" with the check date.
 - Never cite "token efficiency" percentages for WebMCP: the widely repeated
   figures trace to marketing posts, not benchmarks.
