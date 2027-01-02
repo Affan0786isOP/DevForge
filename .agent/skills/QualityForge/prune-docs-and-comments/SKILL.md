@@ -63,7 +63,7 @@ Agent instruction files (`CLAUDE.md`, `AGENTS.md`, rule files) get the same test
 - A style rule the project's linter or formatter configuration already enforces.
 - Advice any agent follows unasked: "write clean code".
 
-What stays in them is what an agent cannot discover: exact commands, tooling that differs from the default, traps, and the owner's stated preferences. A preference stays even when you would choose otherwise.
+What stays in them is what an agent cannot discover: exact commands, tooling that differs from the default, traps, and the owner's stated preferences. A preference stays even when you would choose otherwise. To add or update documentation rather than remove it, use [doc audit and sync](../../doc-audit-sync/SKILL.md).
 
 Rules these files state about documentation itself, such as how the product is named or which instruction files may exist, apply to this run. Follow them in headings and READMEs too.
 
