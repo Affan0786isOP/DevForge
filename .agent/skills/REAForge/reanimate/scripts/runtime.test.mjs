@@ -1,12 +1,30 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, symlinkSync, rmSync, writeFileSync, realpathSync } from "node:fs";
+import { mkdtempSync, mkdirSync, symlinkSync, rmSync, writeFileSync, readFileSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import * as lib from "./lib.ts";
 import { parseArgs, number, parseRect, requireRect, outputDir, validateSeries, listFrames, frameBudget } from "./lib.ts";
+
+test("a seek between low-rate frames retains the frame already on screen", t => {
+  if (["ffmpeg","ffprobe"].some(cmd=>spawnSync(cmd,["-version"]).error?.code==="ENOENT")) {
+    return t.skip("requires FFmpeg and ffprobe");
+  }
+  const cwd=mkdtempSync(join(tmpdir(),"rea-seek-"));
+  try {
+    const clip=spawnSync("ffmpeg",["-v","error","-f","lavfi","-i","testsrc2=size=64x64:rate=1:duration=3","-c:v","mpeg4","slow.mp4"],{cwd,encoding:"utf8"});
+    assert.equal(clip.status,0,clip.stderr);
+    const cli=join(dirname(fileURLToPath(import.meta.url)),"frames.ts");
+    const result=spawnSync(process.execPath,[cli,"--in","slow.mp4","--out",".reanimate/seek","--start","0.3","--end","2.3","--fps","10"],{cwd,encoding:"utf8"});
+    assert.equal(result.status,0,result.stderr);
+    assert.equal(JSON.parse(result.stdout).count,20);
+    const first=spawnSync("ffmpeg",["-v","error","-i","slow.mp4","-frames:v","1","first.png"],{cwd,encoding:"utf8"});
+    assert.equal(first.status,0,first.stderr);
+    assert.deepEqual(readFileSync(join(cwd,".reanimate/seek/0001.png")),readFileSync(join(cwd,"first.png")));
+  } finally { rmSync(cwd,{recursive:true,force:true}); }
+});
 
 test("rejects malformed, unauthorized or duplicate flags",()=>{
   assert.throws(()=>parseArgs(["--pre-js","alert(1)"],["url"]));

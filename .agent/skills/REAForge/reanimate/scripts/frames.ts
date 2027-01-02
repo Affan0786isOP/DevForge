@@ -31,10 +31,11 @@ try{
  const pts=run("ffprobe",["-v","error",...localArgs,"-select_streams","v:0","-read_intervals",`${offset+start}%${offset+end+TIME_LIMIT_SECONDS}`,"-show_entries","packet=pts_time","-of","csv=p=0",input]);
  source=sourceTiming(pts.split("\n").map(line=>parseFloat(line)-offset),start,end);
 }catch{/* Unreadable timing leaves timing unknown; frames are still usable for appearance. */}
-const out=outputDir(required(a,"out")),filters=[`fps=${fps}`];
+// Keep preroll until the fps filter samples time zero, including the frame spanning the seek.
+const out=outputDir(required(a,"out")),filters=[`fps=${fps}:start_time=0`];
 if(crop)filters.push(`crop=${crop.width}:${crop.height}:${crop.x}:${crop.y}:exact=1`);
 if(width!==w0)filters.push(`scale=${width}:${height}`);
-run("ffmpeg",["-hide_banner","-v","error","-nostdin","-n","-threads","1","-ss",String(start),...localArgs,"-i",input,"-t",String(end-start),"-map","0:v:0","-an","-sn","-dn","-vf",filters.join(","),"-threads","1","-frames:v",String(Math.min(FRAME_LIMIT,expected)),join(out,"%04d.png")]);
+run("ffmpeg",["-hide_banner","-v","error","-nostdin","-n","-threads","1","-noaccurate_seek","-ss",String(start),...localArgs,"-i",input,"-t",String(end-start),"-map","0:v:0","-an","-sn","-dn","-vf",filters.join(","),"-threads","1","-frames:v",String(Math.min(FRAME_LIMIT,expected)),join(out,"%04d.png")]);
 const files=listFrames(out),size=pngSize(files[0]);frameBudget(files.length,size.width,size.height);
 if(Math.abs(files.length-expected)>1)throw new Error("Extraction ended early; inspect the recording before using frames");
 const meta={schema:1,source:"media",fps,count:files.length,start,end,crop:crop??null,width:size.width,height:size.height,timestampsMs:files.map((_,i)=>i*1000/fps),sourceIntervalMs:source?.intervalMs??null,sourceTimestampsMs:source?.timestampsMs??null,note:"Frames and timestampsMs are an FFmpeg resampling grid for visual comparison. Timing is only as fine as sourceIntervalMs; sourceTimestampsMs are the source presentation times."};

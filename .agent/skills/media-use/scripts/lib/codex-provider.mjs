@@ -1,6 +1,7 @@
 // Modified by DevForge from heygen-com/hyperframes.
 import { execFileSync } from "node:child_process";
 import "./windows-exe-search.mjs";
+import { removeScratchDir } from "./freeze.mjs";
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
@@ -114,6 +115,17 @@ export async function codexImageGenerate(intent) {
   }
   // Private to this run: concurrent runs cannot see or overwrite each other.
   const workDir = mkdtempSync(join(tmpdir(), "media-use-codex-"));
+  let result;
+  try {
+    result = generateInDirectory(intent, flag, workDir);
+    return result;
+  } finally {
+    // On success the resolver owns cleanup until the image is frozen.
+    if (!result) removeScratchDir(workDir);
+  }
+}
+
+function generateInDirectory(intent, flag, workDir) {
   const outPath = join(workDir, "image.png");
   const prompt =
     `${intent}\n\n` +
@@ -163,6 +175,7 @@ export async function codexImageGenerate(intent) {
   }
   return {
     localPath: outPath,
+    cleanupDir: workDir,
     ext: ".png",
     source: "generated",
     metadata: { description: intent, provider: "codex.image_gen", provenance: { prompt: intent } },

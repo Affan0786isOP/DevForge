@@ -83,6 +83,11 @@ class SpecialistMaps(unittest.TestCase):
         wrong_pin = re.sub(r"(/rewrite-rs/skills/)[0-9a-f]{40}", r"\g<1>" + "0" * 40, specialist_map)
         self.assertTrue(rust_errors(skill, wrong_pin))
 
+    def test_rea_entry_fits_compaction_limit(self):
+        from validate import SKILL_SIZE_LIMIT
+        entry = REA / "reverse-engineer-anything" / "SKILL.md"
+        self.assertLessEqual(len(entry.read_text(encoding="utf-8").encode()), SKILL_SIZE_LIMIT)
+
     def test_rea_pins_and_local_links(self):
         router = (REA / "SKILL.md").read_text(encoding="utf-8")
         pin = re.search(r"commit \x60([0-9a-f]{40})\x60", router)[1]

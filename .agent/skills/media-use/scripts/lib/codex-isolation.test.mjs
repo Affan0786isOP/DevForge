@@ -2,7 +2,8 @@ import { test, mock } from "node:test";
 import assert from "node:assert/strict";
 import childProcess from "node:child_process";
 import { syncBuiltinESMExports } from "node:module";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { removeScratchDir } from "./freeze.mjs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -13,9 +14,11 @@ test("two runs at once: the one with no output takes nothing from the other", as
   process.env.CODEX_HOME = home;
   process.env.PATH = "";
   writeFileSync(join(home, "auth.json"), "{}");
+  let scratch;
   mock.method(childProcess, "execFileSync", (cmd, args, opts) => {
     if (cmd !== "codex") return "";
     if (args[0] === "features") return "image_generation  stable  false";
+    scratch = args[args.indexOf("--cd") + 1];
     const id = opts.input.startsWith("ok") ? "thread-ok" : "thread-missing";
     if (id === "thread-ok") {
       // Only the thread folder, as the image tool does.
@@ -33,9 +36,12 @@ test("two runs at once: the one with no output takes nothing from the other", as
     const { codexImageGenerate } = await import("./codex-provider.mjs");
     const missing = await codexImageGenerate("missing");
     assert.equal(missing, null, "took another session's image");
+    assert.ok(scratch && !existsSync(scratch));
     const ok = await codexImageGenerate("ok");
     assert.equal(readFileSync(ok.localPath, "utf8"), "image of ok");
-    rmSync(join(ok.localPath, ".."), { recursive: true, force: true });
+    assert.equal(ok.cleanupDir, scratch);
+    removeScratchDir(ok.cleanupDir);
+    assert.ok(!existsSync(scratch));
   } finally {
     mock.restoreAll();
     syncBuiltinESMExports();
