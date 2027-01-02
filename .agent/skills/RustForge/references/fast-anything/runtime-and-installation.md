@@ -1,5 +1,7 @@
 # Runtime and compatibility
 
+> **Windows warning:** fast-anything v3.2.0 and earlier start `git` by bare name from the project folder, so a `git.exe` committed to a project runs, even on read-only commands ([upstream fix in 3.5.0](https://github.com/EL4CTEO/fast-anything/commit/c13c67b)). On Windows, do not run those versions on a project you did not write.
+
 Reviewed source: [fast-anything v3.2.0](https://github.com/EL4CTEO/fast-anything/tree/632f1fbcca5edff8f648c0db286e7555765ccf95). V3 uses a Node.js CLI and a Rust worker. It needs Node.js 24.14+ and Git. Source builds also need npm, Rust 1.100+ and a native linker. Python replay needs a suitable Python installation. Cross-language ports need the compiler, target and bridge required by the actual port.
 
 ## Discover first
