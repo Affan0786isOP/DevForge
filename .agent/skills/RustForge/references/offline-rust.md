@@ -7,6 +7,16 @@ Use the relevant section when the pinned specialist is unavailable. Start with t
 - Prefer a safe implementation. Where unsafe code is necessary, describe the caller's obligations and the implementation's invariants at the smallest unsafe boundary. Check pointer provenance, alignment, initialization, bounds, lifetime and aliasing for every access. For raw slices, check size arithmetic and zero-length pointer requirements. Validate what the boundary can observe and document what the caller must guarantee.
 - Review layout and ABI against the foreign declaration using explicit ABI and suitable `repr(C)` types. Define null, length, encoding, error and panic handling. Document allocation ownership and provide release through the allocating side. Audit callback lifetime, threading and teardown before making a wrapper `Send` or `Sync`.
 - Exercise invalid inputs and ownership transitions through the actual bridge. Use existing Miri, sanitizer or target checks where supported and applicable. Review the safety argument even when those tests pass.
+- For a C contract, write down each pointer's validity and extent, whether two arguments may alias, who frees what, and which side may call from which thread.
+- On Edition 2024 write [`unsafe extern`](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html) blocks, [`#[unsafe(no_mangle)]`](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-attributes.html) (confirm the exported symbol is unique) and explicit [`unsafe` blocks inside `unsafe fn`](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html), each with its safety argument.
+
+## Pinned upstream errata
+
+Apply these over the pinned specialist text, checked on 2027-01-02:
+
+- `unsafe-rust` says zero is an invalid `bool`. It is not: `0x00` is `false` and `0x01` is `true`, and [any other byte is undefined behavior](https://doc.rust-lang.org/reference/types/boolean.html). Zero is invalid for references, and for an enum only when no variant has that value.
+- `rust-ffi` says unwinding into a foreign frame is undefined behavior. With `extern "C"`, a Rust panic that reaches the boundary [aborts the process](https://doc.rust-lang.org/nomicon/ffi.html#ffi-and-unwinding); a foreign exception entering Rust through a non-unwind ABI is undefined behavior. Keep `catch_unwind` where the caller must get an error instead of an abort, and use `"C-unwind"` only when unwinding must cross.
+- The `rust-ffi` example has `unsafe` blocks without `// SAFETY:` comments. Add them when copying it.
 
 ## Async cancellation
 
@@ -22,6 +32,12 @@ Use the relevant section when the pinned specialist is unavailable. Start with t
 
 - Define the seam before changing it. Record return values, errors, ordering, observable state and intentional quirks using the source implementation as the oracle. Check integers and overflow, floating-point equality, text encoding and boundary conventions. Preserve public signatures and rollout constraints.
 - Compare old and new implementations over independent fixture inputs and adversarial boundary cases that are appropriate for the project. Check side effects as well as returned values. Keep the original implementation available for rollback and exercise fallback under both missing and disabled native code when using a bridge.
+
+## Project posture before linting
+
+Record the pinned toolchain, each affected member's effective edition and `rust-version`, configured lints, and the feature combinations CI supports. Run checks per supported combination. `--all-features` is wrong when features are [mutually exclusive](https://doc.rust-lang.org/cargo/reference/features.html#mutually-exclusive-features), even if a specialist prescribes it. Check the declared MSRV with that toolchain, and keep [Clippy's MSRV](https://doc.rust-lang.org/clippy/lint_configuration.html#msrv) consistent with it.
+
+For FFI changes, an optional targeted check is `cargo clippy --all-targets -- -W clippy::undocumented_unsafe_blocks`, at the level the project approves.
 
 ## Performance and compatibility
 

@@ -11,6 +11,8 @@ If called directly, route through `AutoForge` once. In an active workflow, do no
 
 Map one onboarding funnel using [Roblox funnel events](https://create.roblox.com/docs/production/analytics/funnel-events). Example: joined → control ready → aimed beam → completed crossing → started another route. Define the exact completion trigger, event owner, unique counting unit and reset rule. Track retries separately. Keep labels stable and exclude personal or free-form player data.
 
+Roblox [completes skipped funnel steps automatically](https://create.roblox.com/docs/production/analytics/funnel-events#skipped-steps): logging only step 3 also counts steps 1 and 2. A dashboard funnel therefore cannot prove each step happened. Enforce order on the server, keep a raw trace of validated events, and compare it with the chart. Use [journey events](https://create.roblox.com/docs/production/analytics/journey-events) when paths branch.
+
 Verify the sequence on success, failure, respawn, rejoin and duplicate callbacks. Distinguish a missing event from abandonment. For each step report unique entrants, completions and elapsed time. Example: 60 of 100 reach the bridge and 45 cross. Crossing completion is 75% among entrants and 45% overall. Investigate the earlier 40 losses first.
 
 ## Make returning worthwhile

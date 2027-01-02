@@ -1,13 +1,15 @@
 # Modern Swift Quick Reference
 
+Versions name the first compiler that accepts the feature. Check the project's toolchain and deployment target first.
+
 ## Quick Reference
 
 | Need                               | Reach for                       | Not                                       |
 | ---------------------------------- | ------------------------------- | ----------------------------------------- |
 | A data type                        | `struct` / `enum`               | `class` without identity or sharing       |
-| Shared mutable state               | `actor`, or `@MainActor` class  | `class` + a lock you must remember        |
-| Move work off the main thread      | `@concurrent func … async`      | `Task.detached`, `DispatchQueue.global()` |
-| A library API's isolation          | `nonisolated`                   | `@MainActor`, `@concurrent`               |
+| Shared mutable state               | `actor`; `@MainActor` class if UI-bound | `class` + a lock you must remember |
+| Move work off the main thread      | `@concurrent func … async` (6.2+); before that, `nonisolated … async` | `Task.detached`, `DispatchQueue.global()` |
+| A library API's isolation          | `nonisolated`, unless the API is UI-bound | `@MainActor` or `@concurrent` by habit |
 | Fixed number of parallel jobs      | `async let`                     | N unstructured `Task`s                    |
 | Dynamic number of parallel jobs    | `withTaskGroup` (bounded)       | one task per element, unbounded           |
 | Children that return nothing       | `withDiscardingTaskGroup`       | `withTaskGroup` you never drain           |
@@ -21,11 +23,18 @@
 | A customization point              | protocol **requirement**        | a method only in an extension             |
 | Breaking a reference cycle         | restructure to a tree           | `weak` + `withExtendedLifetime`           |
 | Removing matching elements         | `removeAll(where:)` — O(n)      | `remove(at:)` in a loop — O(n²)           |
-| Direct access to contiguous memory | `.span`                         | `withUnsafeBufferPointer`                 |
-| Fixed-size buffer in a hot path    | `InlineArray<N, T>`             | `Array`                                   |
+| Direct access to contiguous memory | `.span` (6.2+)                  | `withUnsafeBufferPointer`                 |
+| Fixed-size buffer in a hot path    | `InlineArray<N, T>` (6.2+)      | `Array`                                   |
 | A new test                         | `@Test` + `#expect`             | `XCTestCase` + `XCTAssertEqual`           |
 | The same test over many inputs     | `@Test(arguments:)`             | a `for` loop, or copy-paste               |
 | Halting a test on failure          | `try #require`                  | `continueAfterFailure = false`            |
 | A temporarily broken test          | `withKnownIssue`                | `.disabled`, or commenting it out         |
-| Diagnostics in shipping code       | `Logger` + a correlation ID     | `print`                                   |
-| Deciding to optimize               | Instruments on a profiled test  | intuition                                 |
+| Diagnostics in shipping code       | `Logger` (Apple) or the project's logger, plus a correlation ID | `print` |
+| Deciding to optimize               | a profiler (Instruments, `perf`) on a representative run | intuition |
+
+## Syntax and topic index
+
+- [Macros](performance-testing-and-migration.md#12-macros)
+- [ARC and object lifetime](performance-testing-and-migration.md#10-arc-and-object-lifetime)
+- [Modern syntax with versions](performance-testing-and-migration.md#15-modern-syntax-you-should-be-using)
+- [Concurrency settings and where functions run](concurrency.md#where-an-async-function-runs)
