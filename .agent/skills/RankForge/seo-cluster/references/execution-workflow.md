@@ -2,13 +2,14 @@
 
 ## Overview
 
-The execution phase transforms a `cluster-plan.json` into actual content. It handles
-priority ordering, context injection for the blog writer, backward link updates,
-resume capability, and post-execution quality scoring.
+Execution turns a `cluster-plan.json` into one content brief per page. It covers
+priority order, the context each brief carries, resume, and the scorecard. The
+link placeholder and backward-link steps apply when the pages are later written,
+by the user or by a writing skill the user chooses.
 
 ## Priority Algorithm
 
-Content is created in this strict order:
+Briefs, and later pages, follow this order:
 
 1. **Pillar page first** -- The hub must exist before any spokes can link to it
 2. **Spokes by search volume (descending)** -- Highest-volume spokes first for
@@ -22,7 +23,7 @@ for faster compounding returns.
 
 ## Cluster Context Injection
 
-When invoking `blog-write` for each post, pass a structured context block:
+Pass each page's brief a structured context block:
 
 ```json
 {
@@ -36,7 +37,6 @@ When invoking `blog-write` for each post, pass a structured context block:
     "primary_keyword": "target keyword",
     "secondary_keywords": ["variant 1", "variant 2"],
     "template": "how-to",
-    "word_count_target": 1500,
     "outgoing_links": [
       { "url": "/pillar-url", "anchor": "main topic guide", "type": "mandatory" },
       { "url": "/sibling-post", "anchor": "related subtopic", "type": "recommended" }
@@ -58,7 +58,6 @@ When invoking `blog-write` for each post, pass a structured context block:
 | `primary_keyword` | The main target keyword for this post |
 | `secondary_keywords` | Additional keywords to naturally incorporate |
 | `template` | Content template to follow (how-to, listicle, comparison, etc.) |
-| `word_count_target` | Target word count (not a hard limit, a guideline) |
 | `outgoing_links` | Links this post MUST include, with suggested anchor text |
 | `incoming_link_placeholder` | HTML comment marker for future backward link injection |
 | `differentiation_note` | How this post differs from siblings targeting similar topics |
@@ -139,7 +138,7 @@ After execution completes (or on demand), generate `cluster-scorecard.md`:
 | Reverse Pillar Links | `spokes_linked_from_pillar / total_spokes * 100` | 100% |
 | Cross-Links | `implemented_cross_links / recommended_cross_links * 100` | >= 80% |
 | Cannibalization | Count of posts sharing a primary keyword | 0 |
-| Image Count | Posts with at least one image / total posts | >= 90% |
+| Images | Pages with at least one useful image / total pages | Report only |
 | Content Gaps | Planned posts not yet written | 0 |
 | Avg Word Count | Mean word count across all written posts | Descriptive only (no PASS/WARN/FAIL) |
 
@@ -176,7 +175,7 @@ Before marking execution as complete, verify:
 3. No post has fewer than 3 incoming internal links
 4. No two posts share the same primary keyword
 5. No orphan pages exist
-6. All posts show evidence that the content is adequate for the page's purpose (covers target intent, facts, and tasks; word counts are planning heuristics only, not pass/fail gates)
+6. All posts show evidence that the content is adequate for the page's purpose (covers target intent, facts, and tasks; length is never a pass/fail gate)
 
 If any gate fails, flag it in the scorecard and provide specific remediation
 instructions. Do NOT silently pass a failing cluster.

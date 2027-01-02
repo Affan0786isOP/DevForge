@@ -23,7 +23,7 @@ coverage; spokes provide deep dives into subtopics.
 
 | Attribute | Requirement |
 |-----------|-------------|
-| Word count | 2,500-4,000 words |
+| Length | As long as an overview of the subtopics needs; no fixed word count |
 | Keyword | Broadest, highest-volume keyword in the set |
 | Content type | Comprehensive overview covering all cluster subtopics |
 | Template | `ultimate-guide` (default) |
@@ -36,7 +36,7 @@ coverage; spokes provide deep dives into subtopics.
 
 | Attribute | Requirement |
 |-----------|-------------|
-| Word count | 1,200-1,800 words |
+| Length | As long as the intent needs; no fixed word count |
 | Keyword | Specific subtopic keyword (unique per post) |
 | Content type | Deep-dive into a single subtopic |
 | Template | Selected by intent (see template mapping below) |
@@ -51,7 +51,6 @@ coverage; spokes provide deep dives into subtopics.
 | Clusters per pillar | 2-5 |
 | Posts per cluster | 2-4 |
 | Total posts (including pillar) | 5-21 |
-| Max total estimated words | ~50,000 (pillar + 20 spokes at max) |
 
 ## Template Auto-Selection by Intent
 
@@ -107,28 +106,34 @@ coverage; spokes provide deep dives into subtopics.
 
 ### Pillar Page
 ```json
-[
-  { "@type": "Article", "headline": "...", "author": {...}, "datePublished": "..." },
-  { "@type": "BreadcrumbList", "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "..." },
-    { "@type": "ListItem", "position": 2, "name": "Pillar Title", "item": "..." }
-  ]},
-  { "@type": "ItemList", "name": "Topic Cluster", "itemListElement": [
-    { "@type": "ListItem", "position": 1, "url": "spoke-1-url" }
-  ]}
-]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", "headline": "...", "author": {"@type": "Person", "name": "..."}, "datePublished": "..." },
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "..." },
+      { "@type": "ListItem", "position": 2, "name": "Pillar Title", "item": "..." }
+    ]},
+    { "@type": "ItemList", "name": "Topic Cluster", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "url": "spoke-1-url" }
+    ]}
+  ]
+}
 ```
 
 ### Spoke Page
 ```json
-[
-  { "@type": "Article", "headline": "...", "author": {...}, "isPartOf": { "@id": "pillar-url" } },
-  { "@type": "BreadcrumbList", "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "..." },
-    { "@type": "ListItem", "position": 2, "name": "Pillar Title", "item": "pillar-url" },
-    { "@type": "ListItem", "position": 3, "name": "Spoke Title", "item": "..." }
-  ]}
-]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", "headline": "...", "author": {"@type": "Person", "name": "..."}, "isPartOf": { "@id": "pillar-url" } },
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "..." },
+      { "@type": "ListItem", "position": 2, "name": "Pillar Title", "item": "pillar-url" },
+      { "@type": "ListItem", "position": 3, "name": "Spoke Title", "item": "..." }
+    ]}
+  ]
+}
 ```
 
 ## cluster-plan.json Schema
