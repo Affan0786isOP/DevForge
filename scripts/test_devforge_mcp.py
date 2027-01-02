@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 import time
 import tomllib
 import unittest
@@ -11,6 +12,7 @@ from unittest.mock import patch
 
 import devforge as d
 import devforge_mcp as m
+from evaluate_routing import data
 
 
 class Lookup(unittest.TestCase):
@@ -176,6 +178,109 @@ class Lookup(unittest.TestCase):
                 with self.subTest(path=bad), self.assertRaises(ValueError):
                     m.read_reference(bad)
 
+    def test_every_hint_keeps_its_condition(self):
+        m.load()
+        gated = {n for n, row in d.C["skills"].items() if "opt_in" in row or row["mode"] == "explicit_only"}
+        affected = 0
+        for query in [q for _, _, q in data()["holdout"]]:
+            wanted = {c["id"] for u in d.plan(query, suggest=True).get("units", [])
+                      for c in u.get("candidates", [])} & gated
+            if not wanted:
+                continue
+            affected += 1
+            shown = {n: t for h in m.route(query)["keyword_hints"] for n, t in h.get("conditions", {}).items()}
+            self.assertLessEqual(wanted, set(shown), query)
+            self.assertTrue(all(t.startswith("Only when") for t in shown.values()))
+        self.assertGreaterEqual(affected, 10)
+        # A request that does ask keeps the selection, with its condition.
+        asked = m.route("Use $pick-ui-library to choose a frontend library")["keyword_hints"][0]
+        self.assertEqual((asked["status"], asked["specialist"]), ("match", "pick-ui-library"))
+        self.assertIn("pick-ui-library", asked["conditions"])
+        listed = {s["id"]: s.get("condition") for s in m.get_skill("uiforge")["specialists"]}
+        self.assertIn("authorize", listed["pick-ui-library"])
+        self.assertIsNone(listed["color-expert"])
+
+    def test_hints_can_be_left_out(self):
+        full = m.route("Fix contrast. Do not use uiforge.")
+        bare = m.route("Fix contrast. Do not use uiforge.", include_hints=False)
+        self.assertNotIn("keyword_hints", bare)
+        self.assertEqual((bare["matrix"], bare["constraints"]), (full["matrix"], full["constraints"]))
+        self.assertIn('lane="software"', bare["next"])
+
+    def test_omitted_lane_keeps_software_safeguards(self):
+        software = m.get_skill("color-expert", "software")
+        omitted = m.get_skill("color-expert")
+        self.assertEqual(omitted["content"], software["content"])
+        self.assertIn("lane", omitted["lane_notice"])
+        self.assertNotIn("lane_notice", software)
+        domain = m.get_skill("color-expert", "domain")
+        self.assertNotIn(d.LIFECYCLE, {c["key"] for c in domain["content"]})
+        state = m.get_skill("color-expert", "domain", reuse_state={})["state"]
+        # Bare resets and an old client that drops the lane after a domain call get everything.
+        for reset in ({}, {"context_lost": True}, state):
+            with self.subTest(reset=reset):
+                self.assertEqual(m.get_skill("color-expert", reuse_state=reset)["content"], software["content"])
+
+    def test_owner_get_reads_each_source_once(self):
+        read_text, seen = Path.read_text, []
+
+        def counting(path, *args, **kwargs):
+            seen.append(path)
+            return read_text(path, *args, **kwargs)
+
+        with patch.object(Path, "read_text", counting):
+            owner = m.get_skill("uiforge", "software")
+        self.assertEqual(sorted(seen), sorted(set(seen)))
+        self.assertTrue(all(s["description"] for s in owner["specialists"]))
+        # Verification is per request: a source that changes afterwards still fails closed.
+        changed = lambda path, *a, **k: read_text(path, *a, **k) + ("x" if path.name == "SKILL.md" else "")
+        with patch.object(Path, "read_text", changed), self.assertRaisesRegex(ValueError, "stale source"):
+            m.get_skill("uiforge", "software")
+
+    def pages(self, path, **first):
+        """Follow next_offset to the end, checking the size of every page."""
+        page = m.read_reference(path, **first)
+        parts = [page]
+        while page["next_offset"] is not None:
+            self.assertLessEqual(m.wire_bytes(page["content"]), m.PAGE_BYTES)
+            page = m.read_reference(path, offset=page["next_offset"])
+            parts.append(page)
+        self.assertLessEqual(m.wire_bytes(page["content"]), m.PAGE_BYTES)
+        return parts
+
+    def test_large_references_page_back_to_the_exact_file(self):
+        long_line = "a\u00e9\u4e2d\U0001f600\"\\\x01" * 157_143  # 1.1 million characters, one line
+        self.assertGreater(len(long_line), 1_100_000)
+        mixed = "first\r\n" + "\u4e2d" * 100_000 + "\r\nlast\n"
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            (root / "long.md").write_bytes(long_line.encode())
+            (root / "mixed.md").write_bytes(mixed.encode())
+            with patch.object(m, "SKILLS", root), patch.object(m, "READABLE", (root,)):
+                for name, text in (("long.md", long_line), ("mixed.md", mixed)):
+                    parts = self.pages(name)
+                    self.assertEqual("".join(p["content"] for p in parts), text, name)
+                    self.assertGreater(len(parts), 1)
+                partial = m.read_reference("long.md")
+                self.assertIsNone(partial["next_line"])
+                self.assertIn("offset=next_offset", partial["note"])
+                # An old client following next_line always moves forward.
+                self.assertEqual(m.read_reference("mixed.md")["next_line"], 2)
+                self.assertEqual(m.read_reference("mixed.md", start_line=2)["next_line"], 3)
+                self.assertEqual(m.read_reference("mixed.md", start_line=3)["content"], "last\n")
+        for path in ("UIForge/ui-craft/scripts/data/font-index.json", "UIForge/ui-ux-pro-max/data/google-fonts.csv"):
+            whole = (m.SKILLS / path).read_text(encoding="utf-8-sig")
+            parts = self.pages(path, max_lines=2000)
+            self.assertEqual("".join(p["content"] for p in parts).replace("\r\n", "\n"), whole, path)
+        with self.assertRaises(ValueError):
+            m.read_reference("UIForge/color-expert/SKILL.md", offset=-1)
+
+    def test_search_matches_ids_and_summaries_only(self):
+        self.assertEqual(m.search("color-expert")["results"][0]["id"], "color-expert")
+        self.assertIn("color-expert", [r["id"] for r in m.search("contrast colour palette")["results"]])
+        self.assertEqual(m.search("zxqv")["status"], "unavailable")
+        self.assertIn("does not read section text", m.search.__doc__)
+
 
 @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK is not installed")
 class Protocol(unittest.TestCase):
@@ -224,6 +329,141 @@ class Protocol(unittest.TestCase):
             )
         self.assertEqual(reply.status_code, 200, reply.text)
         self.assertEqual(reply.json()["result"]["structuredContent"]["status"], "match")
+
+    HEADERS = {"Accept": "application/json, text/event-stream"}
+
+    def post(self, client, method, params=None, **headers):
+        return client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}},
+                           headers=self.HEADERS | headers)
+
+    def call(self, client, name, /, **arguments):
+        return self.post(client, "tools/call", {"name": name, "arguments": arguments})
+
+    def test_lane_on_the_wire(self):
+        from starlette.testclient import TestClient
+
+        with TestClient(m.http_app(), base_url="https://example.com") as client:
+            schema = next(t for t in self.post(client, "tools/list").json()["result"]["tools"]
+                          if t["name"] == "get_skill")["inputSchema"]
+            self.assertEqual(schema["required"], ["name", "lane"])
+            self.assertEqual(schema["properties"]["lane"]["enum"], ["domain", "software"])
+
+            def keys(**arguments):
+                found = self.call(client, "get_skill", name="color-expert", **arguments).json()["result"]
+                self.assertFalse(found["isError"], found)
+                return found["structuredContent"]
+
+            lifecycle = lambda found: d.LIFECYCLE_REFERENCE in {c["key"] for c in found["content"]}
+            omitted = keys()
+            self.assertTrue(lifecycle(omitted) and omitted["lane_notice"])
+            self.assertTrue(lifecycle(keys(lane="software")))
+            self.assertFalse(lifecycle(keys(lane="domain")))
+            state = keys(lane="domain", reuse_state={})["state"]
+            self.assertTrue(lifecycle(keys(lane="software", reuse_state=state | {"scope_changed": True})))
+            self.assertTrue(lifecycle(keys(reuse_state={})))
+            self.assertTrue(lifecycle(keys(reuse_state=state)))
+
+    def test_origin_is_validated(self):
+        from starlette.testclient import TestClient
+
+        with TestClient(m.http_app(), base_url="https://example.com") as client:
+            self.assertEqual(self.post(client, "tools/list").status_code, 200)
+            for origin in ("https://devforge.affan.co.in", "http://localhost:6274", "http://127.0.0.1:3000",
+                           "http://localhost"):
+                self.assertEqual(self.post(client, "tools/list", Origin=origin).status_code, 200, origin)
+            for origin in ("https://unrelated.example", "null", "https://devforge.affan.co.in.evil.example",
+                           "http://localhost.evil.example:80"):
+                self.assertEqual(self.post(client, "tools/list", Origin=origin).status_code, 403, origin)
+
+    def test_rate_limit_is_shared_through_the_store(self):
+        from starlette.testclient import TestClient
+
+        with tempfile.TemporaryDirectory() as folder, patch.object(m.time, "time", return_value=1_000_000):
+            file = str(Path(folder) / "hits.db")
+            first = m.http_app(m.SQLiteStore(file), limit=3)
+            with patch.dict("os.environ", {"DEVFORGE_RATE_DB": file, "DEVFORGE_RATE_LIMIT": "3"}):
+                second = m.http_app()
+            with TestClient(first, base_url="https://example.com") as a, \
+                    TestClient(second, base_url="https://example.com") as b:
+                codes = [self.post(client, "tools/list").status_code for client in (a, b, a, b, a)]
+                self.assertEqual(codes, [200, 200, 200, 429, 429])
+                self.assertEqual(self.post(b, "tools/list").headers["retry-after"], "20")
+                self.assertEqual(a.get("/mcp").status_code, 200)  # the browser page is not a tool call
+        # Without a configured store nothing is limited, and nothing claims to be.
+        with patch.dict("os.environ", {"DEVFORGE_RATE_LIMIT": "1"}):
+            with TestClient(m.http_app(), base_url="https://example.com") as client:
+                self.assertEqual([self.post(client, "tools/list").status_code for _ in range(3)], [200] * 3)
+
+    def test_unknown_tools_and_non_integers(self):
+        from starlette.testclient import TestClient
+
+        with TestClient(m.http_app(), base_url="https://example.com") as client:
+            reply = self.call(client, "no_such_tool").json()
+            self.assertEqual(reply["error"]["code"], -32602)
+            self.assertNotIn("result", reply)
+            path = "UIForge/color-expert/SKILL.md"
+            for bad in ("5", True, 2.5):
+                for name, arguments in (("search", {"query": "x", "limit": bad}),
+                                        ("read_reference", {"path": path, "start_line": bad}),
+                                        ("read_reference", {"path": path, "max_lines": bad}),
+                                        ("read_reference", {"path": path, "offset": bad})):
+                    with self.subTest(arguments=arguments):
+                        result = self.call(client, name, **arguments).json()["result"]
+                        self.assertTrue(result["isError"], result)
+            for name, arguments in (("search", {"query": "x", "limit": 26}),
+                                    ("read_reference", {"path": path, "offset": -1}),
+                                    ("read_reference", {"path": "x" * 60_000})):
+                result = self.call(client, name, **arguments)
+                self.assertTrue(result.json()["result"]["isError"])
+                self.assertLess(len(result.content), 2_000)
+            tools = {t["name"]: t["inputSchema"]["properties"]
+                     for t in self.post(client, "tools/list").json()["result"]["tools"]}
+            self.assertEqual((tools["search"]["limit"]["minimum"], tools["search"]["limit"]["maximum"]), (1, 25))
+            self.assertEqual(tools["search"]["query"]["maxLength"], m.MAX_QUERY)
+            self.assertEqual(tools["read_reference"]["offset"]["minimum"], 0)
+
+        async def over_stdio():
+            from mcp import Client, MCPError, StdioServerParameters
+
+            async with Client(StdioServerParameters(command=sys.executable, args=[m.__file__])) as client:
+                with self.assertRaises(MCPError) as caught:
+                    await client.call_tool("no_such_tool", {})
+                return caught.exception.error.code
+
+        self.assertEqual(asyncio.run(over_stdio()), -32602)
+
+    def test_wire_responses_stay_under_the_cap(self):
+        from starlette.testclient import TestClient
+
+        m.load()
+        with TestClient(m.http_app(), base_url="https://example.com") as client:
+            def check(name, /, **arguments):
+                reply = self.call(client, name, **arguments)
+                self.assertLessEqual(len(reply.content), m.MAX_RESPONSE_BYTES, (name, arguments))
+                result = reply.json()["result"]
+                self.assertFalse(result["isError"], (name, arguments, result["content"][0]["text"][:200]))
+                return result["structuredContent"]
+
+            for skill in d.C["skills"]:
+                check("get_skill", name=skill, lane="software", reuse_state={})
+                for section in d.verified_source(skill)[0]["sections"]:
+                    check("get_skill", name=skill, lane="software", section=section, reuse_state={})
+            check("route", request=";".join(["review the design"] * 64))
+            check("search", query="design review audit", limit=25)
+            # The largest files in the corpus, paged exactly as a client would.
+            for path in sorted((p for p in m.SKILLS.rglob("*") if p.suffix in (".md", ".json", ".csv")),
+                               key=lambda p: -p.stat().st_size)[:4]:
+                relative = path.relative_to(m.SKILLS).as_posix()
+                page = check("read_reference", path=relative, max_lines=2000)
+                parts = [page["content"]]
+                while page["next_offset"] is not None:
+                    page = check("read_reference", path=relative, offset=page["next_offset"])
+                    parts.append(page["content"])
+                self.assertEqual("".join(parts), path.read_bytes().decode("utf-8-sig"), relative)
+            with patch.object(m, "MAX_RESPONSE_BYTES", 2_000):
+                refused = self.call(client, "route", request="Fix contrast").json()["result"]
+                self.assertTrue(refused["isError"])
+                self.assertIn("would exceed", refused["content"][0]["text"])
 
     def test_server_describes_itself_from_the_registry_listing(self):
         from starlette.testclient import TestClient
@@ -281,7 +521,7 @@ class Protocol(unittest.TestCase):
         secret = r"C:\internal\secret\skill.md"
         app = m.server()
         async def run():
-            with patch.object(Path, "read_text", side_effect=PermissionError(13, "Permission denied", secret)):
+            with patch.object(Path, "read_bytes", side_effect=PermissionError(13, "Permission denied", secret)):
                 with self.assertRaises(ToolError) as err:
                     await app.call_tool("read_reference", {"path": "UIForge/color-expert/SKILL.md"})
             self.assertNotIn(secret, str(err.exception))
