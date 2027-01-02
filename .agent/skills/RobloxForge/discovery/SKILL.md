@@ -20,9 +20,12 @@ Compare equivalent dates, devices and acquisition sources in [Creator Dashboard]
 | Observation | Next check |
 |---|---|
 | Few impressions | Verify visibility, audience eligibility and sample size before judging art |
-| Impressions without qualified play | Compare one packaging change and inspect load failures |
+| Weak play-through from Home, early survival stable | Test one truthful icon or thumbnail change |
+| Play-through steady, first-play bounce rising | Investigate load failures and the first three minutes before touching art |
 | Strong starts, weak first success | Watch the first encounter and check promise mismatch |
 | Healthy first success, few returns | Test a meaningful second-session goal with the retention specialist |
+
+On 2027-01-02 the [discovery documentation](https://create.roblox.com/docs/discovery) ranked these organic Recommended For You signals as most important: play-through rate, first-play bounce (under 60 seconds and 61 to 180 seconds), play days per user (day 1, days 2 to 7, days 8 to 28) and playtime per user (capped at 60 minutes a day). Intentional co-play, qualified play sessions and spend follow. [Thumbnail personalization](https://create.roblox.com/docs/production/publishing/thumbnails) is measured separately, on qualified play-through rate, and shifts traffic toward winning thumbnails while still exploring the others. Discovery has [explore and expand phases](https://create.roblox.com/docs/discovery-faq), so read a sudden change in who sees the game as a new cohort.
 
 Choose one primary measure and one downstream guardrail. Hold gameplay fixed for a creative test. Use randomized exposure when available. Treat before/after comparisons as directional. Report counts, dates, uncertainty and a keep, revise or inconclusive decision. Never spend, publish or change live metadata without authorization.
 
