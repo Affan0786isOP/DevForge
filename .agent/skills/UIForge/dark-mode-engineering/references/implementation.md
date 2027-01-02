@@ -111,7 +111,7 @@ The toggle calls `setTheme(...)` and shows the stored choice (including "system"
 
 ## Browser chrome colour
 
-`theme-color` with one `media` variant per scheme covers Android Chrome and installed web apps. Safari 26 and later ignore it for ordinary tabs and derive the bar from the page, so the page and any fixed header must already have the right background. Details: [mobile-native](../../mobile-native/references/fixes.md#10-browser-chrome-colour-does-not-match).
+`theme-color` with one `media` variant per scheme covers Android Chrome and installed web apps. Safari 26 and later ignore it for ordinary tabs, so give the page and any fixed header the right background and check on a device. Details: [mobile-native](../../mobile-native/references/fixes.md#11-browser-chrome-colour-does-not-match).
 
 ## React Native and Electron
 

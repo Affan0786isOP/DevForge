@@ -17,19 +17,24 @@ Touch has no hover, so browsers fake one: the first tap on an element applies `:
 
 Both conditions matter. `(hover: hover)` means the primary input can hover. `(pointer: fine)` means it's precise, like a mouse — it rules out touchscreens that claim hover support with a coarse pointer. In Tailwind v4 the `hover:` variant already compiles to `@media (hover: hover)`; in v3 set `future.hoverOnlyWhenSupported`.
 
-Touch users still need press feedback. Give it to them through `:active` (see §5), which works on every input type.
+Touch users still need press feedback. Give it to them through `:active` (see §6), which works on every input type.
 
 ### 2. Gray/blue flash on tap
 
-iOS Safari and Android Chrome paint a translucent highlight over any tapped element that has a click handler. It's the single loudest "this is a website" signal, and it fights whatever press feedback you designed.
+iOS Safari and Android Chrome paint a translucent highlight over any tapped element that has a click handler. It's a loud "this is a website" signal, and it fights whatever press feedback you designed.
 
 ```css
-html {
+.card {
   -webkit-tap-highlight-color: transparent;
+}
+.card:active {
+  background: var(--gray-4);
 }
 ```
 
-Set it once, globally. Then make sure every tappable element has its own `:active` state, because you've just removed the only feedback the browser was giving.
+The two belong together: the flash may be the only feedback the browser gives, so remove it only from something that has its own `:active` state. The property is inherited, so on `html` it silences every link and button in the app. That is right only when every control already has a pressed state.
+
+Safari on iOS may not apply `:active` unless a touch listener exists (Apple documents this for older releases). If the pressed state does not show on an iPhone, add a passive listener once, for example `document.addEventListener('touchstart', () => {}, { passive: true })`, then check on the device.
 
 ### 3. Layout has the wrong height
 
@@ -69,7 +74,38 @@ If the design calls for smaller text in inputs on desktop, scale it up only wher
 
 While you're in the inputs, set the keyboard: `inputmode="numeric"` for codes, `inputmode="decimal"` for amounts, `type="email"` and `type="tel"` for their fields, `autocapitalize="none"` and `autocorrect="off"` on usernames and codes, `enterkeyhint="send"` / `"search"` / `"done"` so the return key says what it does.
 
-### 5. Tap feels laggy
+### 5. Keyboard covers the submit button
+
+The browser scrolls the focused field into view, but the button below it can stay under the keyboard. iOS Safari resizes only the visual viewport for the keyboard, so `dvh` and `position: fixed` do not move. `interactive-widget=resizes-content` is not a fix on its own.
+
+On a short form that scrolls with the page, call `revealSubmit` when the keyboard opens and again after an inline error appears. Wait for scroll and resize events on both `window` and `visualViewport` to settle first. Leave up to 12px above the keyboard, and shrink that gap if the field and button only just fit.
+
+A short page can run out of scroll room. In that case put an empty `<div aria-hidden="true"></div>` at the end of the page content and pass it as `spacer`. Keep it in normal flow, prevent flex shrinking, and clear `spacer.style.height` when the keyboard closes or the form unmounts.
+
+```js
+function revealSubmit(field, submit, spacer) {
+  const view = window.visualViewport;
+  if (!view || view.scale !== 1 || document.activeElement !== field) return;
+  if (spacer) {
+    const covered = Math.max(0, document.documentElement.clientHeight - view.height);
+    spacer.style.height = `${Math.ceil(covered) + 12}px`;
+  }
+  const room = field.getBoundingClientRect().top - view.offsetTop;
+  const hidden = submit.getBoundingClientRect().bottom - (view.offsetTop + view.height);
+  if (hidden > room) return;
+  const gap = Math.min(12, (room - hidden) / 2);
+  const distance = Math.min(room, Math.ceil(hidden + gap));
+  if (distance > 0) window.scrollBy({ top: distance, behavior: 'instant' });
+}
+```
+
+In a sheet, measure, pad and scroll the sheet's own content instead. If the form is too tall, keep the field and its error visible and let the user scroll; never pull them back on every scroll event.
+
+Also test a wrong value, a correction and a second submit. If tapping submit blurs the field and validation immediately refocuses it, the keyboard can close and reopen. In that case, only for a touch press on the button (`pointerType === 'touch'` on `pointerdown`), prevent the default on `mousedown` while the field is focused. Keep `click`, form submission and keyboard navigation working.
+
+Adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT). Keyboard behaviour needs a real phone to verify.
+
+### 6. Tap feels laggy
 
 Two separate causes stack here.
 
@@ -92,9 +128,9 @@ button, a, [role="button"], .tappable {
 
 Make the pressed state visible immediately on pointer-down. This reference defines the state, not its animation: if a transition is desired, Motion Engineering owns timing/easing and should reuse the project's established motion system.
 
-### 6. Pull-to-refresh hijacks scroll
+### 7. Pull-to-refresh hijacks scroll
 
-Scrolling past the top of the page triggers pull-to-refresh on Android Chrome and the whole-page rubber band on iOS. Fine on a document. Wrong in an app with its own scroll containers, a drawer the user drags down, or a canvas.
+Scrolling past the top of the page triggers pull-to-refresh on Android Chrome and the whole-page rubber band on iOS. Fine on a document. Wrong in an app with its own scroll containers, a drawer the user drags down, or a canvas. Turn it off when that is the problem you are solving, not as a side effect: people use pull-to-refresh.
 
 ```css
 html, body {
@@ -113,7 +149,9 @@ Then, on any inner scrollable — a sheet's content, a chat list, a sidebar — 
 
 `contain` keeps the container's own bounce (which feels native) but stops the page behind it from moving. Use `none` on the root, `contain` on children. Never reach for a `touchmove` + `preventDefault()` listener for this — it blocks scrolling entirely and makes the listener non-passive, which costs frames.
 
-### 7. Content stops at the notch
+Safari applies `overscroll-behavior` only to a container that actually has something to scroll, so a short sheet still chains to the page. If that matters, stop the page from scrolling while the sheet is open, and check it on an iPhone.
+
+### 8. Content stops at the notch
 
 By default the browser letterboxes your page inside the safe area, leaving the notch, Dynamic Island, and home-indicator zones the body's background color. A native app paints edge to edge and pads its *content* away from those zones. Two steps:
 
@@ -133,9 +171,9 @@ By default the browser letterboxes your page inside the safe area, leaving the n
 }
 ```
 
-`viewport-fit=cover` lets the page under the notch; `env(safe-area-inset-*)` gives you the insets to pad back out. Without the meta tag the `env()` values are all `0px`. Fixed headers, bottom tab bars, toasts, and sheets are the elements that need this; normal page content usually gets it for free through the header's padding. Give `env()` a fallback (`env(safe-area-inset-bottom, 0px)`) when the value is used in a calc.
+`viewport-fit=cover` lets the page under the notch; `env(safe-area-inset-*)` gives you the insets to pad back out. Without the meta tag the `env()` values are all `0px`. Fixed headers, bottom tab bars, toasts, and sheets are the elements that need this; normal page content usually gets it for free through the header's padding. Give `env()` a fallback (`env(safe-area-inset-bottom, 0px)`) when the value is used in a calc. Do not count an inset twice: a fixed-height bar needs `box-sizing: border-box` with `height: calc(56px + env(safe-area-inset-bottom))` (or the inset on a wrapper), and the content behind it reserves that same total once.
 
-### 8. Long-press selects button text
+### 9. Long-press selects button text
 
 Hold a finger on a web button and iOS selects its label, or pops the copy/share callout on a link. Native controls never do that. Text that is a *control* shouldn't be selectable; text that is *content* must stay selectable.
 
@@ -149,7 +187,7 @@ button, [role="button"], .tab, .chip, .drag-handle {
 
 Never put `user-select: none` on `body`. Users copy addresses, error messages, and order numbers; that is content.
 
-### 9. Carousel scrolls vertically
+### 10. Carousel scrolls vertically
 
 A horizontal swipe on a carousel is ambiguous to the browser — it doesn't know whether you're scrolling the page or the track, so it guesses, and the guess is often the page jittering up while the carousel moves. Tell it which axes the element owns:
 
@@ -169,9 +207,12 @@ The values name what the *browser* may still do. `pan-y` on a horizontal carouse
 
 If the carousel is native scroll rather than a JS gesture, prefer `scroll-snap-type: x mandatory` on the track and `scroll-snap-align: start` on slides — the browser's own physics beat a hand-rolled spring, and `touch-action` becomes unnecessary.
 
-### 10. Status bar color doesn't match
+### 11. Browser chrome colour does not match
 
-The status bar and the browser chrome take their color from `theme-color`. One value means light mode gets a dark bar or dark mode gets a white one. Give each scheme its own:
+Where the colour comes from depends on the browser:
+
+- **Safari 26 and later, ordinary tabs:** `theme-color` is ignored (it is used only for installed web apps). Give the page (`html` or `body`) and any fixed header the intended background, then check on a device. Do not report a `theme-color` change as a fix here.
+- **Android Chrome and installed web apps:** `theme-color` applies. One value means light mode gets a dark bar or dark mode gets a white one, so give each scheme its own:
 
 ```html
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
@@ -181,7 +222,7 @@ The status bar and the browser chrome take their color from `theme-color`. One v
 
 Match the value to the color at the very top of your page — the header background, not the brand color. In Next.js set it through the `viewport` export (`themeColor: [{ media, color }]`). If the app switches theme with a class rather than the OS setting, update the tag from JavaScript on toggle. For an installed PWA, set the manifest's `theme_color` and `background_color` to the matching colors. On iOS, `apple-mobile-web-app-status-bar-style` selects `default`, `black`, or `black-translucent`.
 
-### 11. Right in Chrome, wrong on phone
+### 12. Right in Chrome, wrong on phone
 
 Nothing above reproduces in device emulation. Sticky hover, the tap highlight, the URL bar's effect on `vh`, input zoom, the click delay, overscroll, safe areas, the software keyboard — every one is a real-hardware behavior.
 
