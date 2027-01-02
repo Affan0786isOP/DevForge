@@ -15,7 +15,7 @@ check.
 
 ## THE 6 INVARIANTS
 
-Apply these checks within the active AutoForge lifecycle. The bundled scripts run project checks when invoked. Scope, retry recovery, and contract evidence are tracked by the executing agent.
+Apply these checks within the active AutoForge lifecycle. `scripts/verify.py` runs the project's checks and `scripts/detect_project.py` lists them ([usage](references/verification.md#scope-appropriate-verification)). Scope, retry recovery, and contract evidence are tracked by the executing agent.
 
 1. **Ground before mutating.** Read the target, its tests, and its callers
    before editing. Never act on assumed file state.

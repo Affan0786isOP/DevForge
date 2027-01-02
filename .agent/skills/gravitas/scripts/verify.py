@@ -1,43 +1,43 @@
 #!/usr/bin/env python3
 """Gravitas verification runner.
 
-Discovers project-declared validators (see gravitas_verify) instead of
-assuming toolchains from language. Historical language->command chains are
-kept only as a labeled last-resort fallback when discovery finds nothing.
+Runs the project's own checks: declared package scripts, configured linters
+and type checkers, and the test runner of each detected ecosystem.
+Exit codes: 0 PASS, 1 FAIL, 2 UNVERIFIED (a required check did not run).
 """
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import re
 import shlex
 import shutil
 import subprocess
 import sys
-import argparse
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "plugins" / "gravitas-antigravity" / "scripts"))
+ALIASES = {"ts": "typescript", "js": "typescript", "javascript": "typescript",
+           "py": "python", "rs": "rust", "kt": "kotlin"}
+EXCLUDE_DIRS = {".git", ".gradle", "build", "node_modules", "target", ".venv", "venv"}
 
-try:
-    from gravitas_verify import discover_validators
-    _DISCOVERY = True
-except ModuleNotFoundError:
-    _DISCOVERY = False
-
-# Last-resort fallback only: used solely when discovery finds no
-# project-declared validators. Never preferred over discovered commands.
-# Per-project refinements live in fallback_command() below (Gradle wrapper
-# vs system Gradle, Android vs JVM, SwiftPM vs Xcode, analyze-only when a
-# Dart/Flutter project has no tests).
-FALLBACK_CHAINS = {
-    "python": f'"{sys.executable}" -m pytest -q',
-    "rust": "cargo test",
-    "go": "go test ./...",
-    "kotlin": "./gradlew test",
-    "swift": "swift build && swift test",
-    "dart": "dart analyze && dart test",
-    "flutter": "flutter analyze && flutter test",
-}
+# Compiles in memory, so checking syntax leaves no bytecode in the project.
+SYNTAX_CHECK = """
+import os, sys, tokenize
+bad = 0
+for folder, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if d not in {".git", ".venv", "venv", "node_modules", "build", "dist"}]
+    for name in files:
+        if name.endswith(".py"):
+            path = os.path.join(folder, name)
+            try:
+                with tokenize.open(path) as source:
+                    compile(source.read(), path, "exec")
+            except (SyntaxError, UnicodeError, ValueError) as error:
+                print(f"{path}: {error}")
+                bad = 1
+sys.exit(bad)
+"""
 
 
 def _read_text(path: Path) -> str:
@@ -47,267 +47,272 @@ def _read_text(path: Path) -> str:
         return ""
 
 
-def _uses_flutter(cwd: Path) -> bool:
-    """True when pubspec.yaml declares the Flutter SDK (see detect_project)."""
-    text = _read_text(cwd / "pubspec.yaml")
-    if re.search(r"sdk:\s*flutter\b", text):
+def _package_scripts(root: Path) -> dict:
+    try:
+        package = json.loads(_read_text(root / "package.json"))
+    except json.JSONDecodeError:
+        return {}
+    scripts = package.get("scripts") if isinstance(package, dict) else None
+    return {k: v for k, v in scripts.items() if isinstance(v, str)} if isinstance(scripts, dict) else {}
+
+
+def _uses_flutter(root: Path) -> bool:
+    """True when pubspec.yaml declares the Flutter SDK."""
+    text = _read_text(root / "pubspec.yaml")
+    return bool(re.search(r"sdk:\s*flutter\b", text) or re.search(r"(?m)^\s*flutter:\s*$", text))
+
+
+def _has_kotlin_sources(root: Path) -> bool:
+    return any(not EXCLUDE_DIRS & set(path.relative_to(root).parts)
+               for pattern in ("*.kt", "*.kts") for path in root.rglob(pattern))
+
+
+def _is_android_project(root: Path) -> bool:
+    if (root / "AndroidManifest.xml").exists() or (root / "src/main/AndroidManifest.xml").exists():
         return True
-    return bool(re.search(r"(?m)^\s*flutter:\s*$", text))
+    return any("com.android" in _read_text(root / name) for name in ("build.gradle", "build.gradle.kts"))
 
 
-def _has_kotlin_sources(cwd: Path) -> bool:
-    exclude = {".git", ".gradle", "build", "node_modules"}
-    for ext in (".kt", ".kts"):
-        for path in cwd.rglob(f"*{ext}"):
-            try:
-                relative_parts = path.relative_to(cwd).parts
-            except ValueError:
-                continue
-            if not any(ex in relative_parts for ex in exclude):
-                return True
-    return False
+def detect_languages(root: Path) -> list[str]:
+    """Every ecosystem present at the project root."""
+    def has(*names):
+        return any((root / name).exists() for name in names)
+
+    def glob(*patterns):
+        return any(any(root.glob(pattern)) for pattern in patterns)
+
+    found = []
+    if has("package.json", "tsconfig.json"):
+        found.append("typescript")
+    if (has("pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "pytest.ini", "tox.ini")
+            or glob("test_*.py", "tests/test_*.py")):
+        found.append("python")
+    if has("Cargo.toml"):
+        found.append("rust")
+    if has("go.mod"):
+        found.append("go")
+    # Gradle Kotlin DSL, or Gradle/Maven with Kotlin sources, is Kotlin.
+    if has("build.gradle.kts", "settings.gradle.kts"):
+        found.append("kotlin")
+    elif has("pom.xml", "build.gradle"):
+        found.append("kotlin" if _has_kotlin_sources(root) else "java")
+    if has("Package.swift") or glob("*.xcodeproj", "*.xcworkspace"):
+        found.append("swift")
+    if has("pubspec.yaml"):
+        found.append("flutter" if _uses_flutter(root) else "dart")
+    if glob("*.sln", "*.csproj"):
+        found.append("csharp")
+    if has("Gemfile"):
+        found.append("ruby")
+    if has("composer.json"):
+        found.append("php")
+    return found
 
 
-def _is_android_project(cwd: Path) -> bool:
-    if (cwd / "AndroidManifest.xml").exists():
-        return True
-    if (cwd / "src" / "main" / "AndroidManifest.xml").exists():
-        return True
-    for name in ("build.gradle", "build.gradle.kts"):
-        if "com.android" in _read_text(cwd / name):
-            return True
-    return False
-
-
-def _has_dart_tests(cwd: Path) -> bool:
-    test_dir = cwd / "test"
-    if not test_dir.is_dir():
-        return False
-    return any(test_dir.rglob("*_test.dart"))
-
-
-def _discover_xcode_scheme(cwd: Path) -> str | None:
-    """Discover an Xcode test scheme via `xcodebuild -list -json`.
-
-    Prefers a test-sounding scheme; never guesses a scheme name. Returns
-    None when xcodebuild is unavailable, the listing fails, or no scheme
-    exists -- callers must report that honestly instead of faking a pass.
-    """
+def _discover_xcode_scheme(root: Path) -> str | None:
+    """A test-sounding scheme from `xcodebuild -list -json`; names are never guessed."""
     if not shutil.which("xcodebuild"):
         return None
     try:
-        result = subprocess.run(
-            ["xcodebuild", "-list", "-json"],
-            cwd=cwd, capture_output=True, text=True, timeout=60,
-        )
-    except (OSError, subprocess.TimeoutExpired):
+        result = subprocess.run(["xcodebuild", "-list", "-json"], cwd=root,
+                                capture_output=True, text=True, timeout=60)
+        data = json.loads(result.stdout) if result.returncode == 0 else {}
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
         return None
-    if result.returncode != 0:
-        return None
-    try:
-        data = json.loads(result.stdout)
-    except json.JSONDecodeError:
-        return None
-    schemes: list[str] = []
-    for section in ("project", "workspace"):
-        schemes.extend(data.get(section, {}).get("schemes", []) or [])
-    if not schemes:
-        return None
-    for scheme in schemes:
-        if "test" in scheme.lower():
-            return scheme
-    return schemes[0]
+    schemes = [s for section in ("project", "workspace") for s in data.get(section, {}).get("schemes", []) or []]
+    return next((s for s in schemes if "test" in s.lower()), schemes[0] if schemes else None)
 
 
-def detect_language() -> str:
-    cwd = Path.cwd()
-    checks = [
-        ("typescript", "tsconfig.json"),
-        ("python", "pyproject.toml"),
-        ("python", "setup.py"),
-        ("rust", "Cargo.toml"),
-        ("go", "go.mod"),
-        # Kotlin before Java: build.gradle.kts / settings.gradle.kts imply
-        # Kotlin; build.gradle / pom.xml imply Kotlin when .kt sources exist.
-        ("kotlin", "build.gradle.kts"),
-        ("kotlin", "settings.gradle.kts"),
-        ("java", "pom.xml"),
-        ("java", "build.gradle"),
-        ("swift", "Package.swift"),
-        ("ruby", "Gemfile"),
-        ("php", "composer.json"),
-    ]
-    for lang, marker in checks:
-        if (cwd / marker).exists():
-            if lang == "java" and _has_kotlin_sources(cwd):
-                return "kotlin"
-            return lang
-    # Glob markers: (cwd / "*.sln").exists() never matches a glob, so use
-    # Path.glob instead -- at the root and recursively.
-    if list(cwd.glob("*.sln")) or list(cwd.glob("*.csproj")):
-        return "csharp"
-    if list(cwd.glob("*.xcodeproj")) or list(cwd.glob("*.xcworkspace")):
-        return "swift"
-    if (cwd / "pubspec.yaml").exists():
-        return "flutter" if _uses_flutter(cwd) else "dart"
-    return "unknown"
+def _node_checks(root: Path) -> list:
+    scripts = _package_scripts(root)
+    local = root / "node_modules" / ".bin"
+
+    def tool(name):
+        return shutil.which(name, path=str(local)) or name
+
+    checks = []
+    if (root / "tsconfig.json").exists():
+        checks.append(("typecheck", [tool("tsc"), "--noEmit"]))
+    if "lint" in scripts:
+        checks.append(("lint", ["npm", "run", "lint"]))
+    elif any(root.glob(".eslintrc*")) or any(root.glob("eslint.config.*")):
+        checks.append(("lint", [tool("eslint"), ".", "--max-warnings", "0"]))
+    if "test" in scripts:
+        checks.append(("test", ["npm", "test"]))
+    elif shutil.which("vitest", path=str(local)):
+        checks.append(("test", [tool("vitest"), "run"]))
+    elif shutil.which("jest", path=str(local)):
+        checks.append(("test", [tool("jest")]))
+    if "build" in scripts:
+        checks.append(("build", ["npm", "run", "build"]))
+    return checks
 
 
-def fallback_command(language: str, cwd: Path | None = None) -> str | list[str] | None:
-    """Refined last-resort fallback for a language, or None.
+def _python_checks(root: Path) -> list:
+    python = next((str(path) for name in (".venv", "venv")
+                   for path in (root / name / "bin/python", root / name / "Scripts/python.exe")
+                   if path.is_file()), sys.executable)
 
-    None means there is no honest fallback for this project (e.g. an
-    Xcode-only project with no discoverable scheme/toolchain) -- the
-    caller must report FAIL, not invent a command.
-    """
-    cwd = cwd or Path.cwd()
+    def importable(module):
+        return subprocess.run([python, "-c", f"import {module}"], capture_output=True).returncode == 0
+
+    def module_or_tool(module):
+        return [python, "-m", module] if importable(module) else [module]
+
+    config = _read_text(root / "pyproject.toml") + _read_text(root / "setup.cfg") + _read_text(root / "tox.ini")
+    checks = [("syntax", [python, "-c", SYNTAX_CHECK])]
+    # Linters and type checkers run only when the project configures them.
+    if (root / "mypy.ini").exists() or re.search(r"(?m)^\[(tool\.)?mypy\b", config):
+        checks.append(("typecheck", module_or_tool("mypy") + ["."]))
+    if any((root / name).exists() for name in ("ruff.toml", ".ruff.toml")) or "[tool.ruff" in config:
+        checks.append(("lint", module_or_tool("ruff") + ["check", "."]))
+    elif (root / ".flake8").exists() or "[flake8]" in config:
+        checks.append(("lint", module_or_tool("flake8") + ["."]))
+    if importable("pytest"):
+        checks.append(("test", [python, "-m", "pytest", "-q"]))
+    elif shutil.which("pytest"):
+        checks.append(("test", ["pytest", "-q"]))
+    else:
+        start = ["-s", "tests"] if (root / "tests").is_dir() else []
+        checks.append(("test", [python, "-m", "unittest", "discover", *start, "-v"]))
+    return checks
+
+
+def _kotlin_checks(root: Path) -> list:
+    windows = os.name == "nt"
+    wrapper = root / ("gradlew.bat" if windows else "gradlew")
+    gradle = str(wrapper.resolve()) if wrapper.exists() else "gradle" if shutil.which("gradle") else None
+    build = _read_text(root / "build.gradle") + _read_text(root / "build.gradle.kts")
+    checks = []
+    if gradle and "detekt" in build:
+        checks.append(("lint", [gradle, "detekt"]))
+    elif gradle and "ktlint" in build:
+        checks.append(("lint", [gradle, "ktlintCheck"]))
+    elif shutil.which("ktlint"):
+        checks.append(("lint", ["ktlint"]))
+    if (root / "pom.xml").exists() and not wrapper.exists():
+        maven = root / ("mvnw.cmd" if windows else "mvnw")
+        checks.append(("test", [str(maven.resolve()) if maven.exists() else "mvn", "test"]))
+    elif gradle:
+        checks.append(("test", [gradle, "testDebugUnitTest" if _is_android_project(root) else "test"]))
+    return checks
+
+
+def plan_checks(root: Path, language: str) -> list[tuple[str, list[str]]]:
+    """(kind, argv) for one ecosystem. No "test" entry means tests cannot run."""
     if language == "typescript":
-        try:
-            package = json.loads(_read_text(cwd / "package.json"))
-        except json.JSONDecodeError:
-            package = {}
-        scripts = package.get("scripts") if isinstance(package, dict) else None
-        if isinstance(scripts, dict) and isinstance(scripts.get("test"), str):
-            return "npm test"
-        return "npx --no-install tsc --noEmit" if (cwd / "tsconfig.json").exists() else None
+        return _node_checks(root)
+    if language == "python":
+        return _python_checks(root)
+    if language == "rust":
+        clippy = shutil.which("cargo") and subprocess.run(
+            ["cargo", "clippy", "--version"], cwd=root, capture_output=True).returncode == 0
+        lint = [("lint", ["cargo", "clippy", "--", "-D", "warnings"])] if clippy else []
+        return [("typecheck", ["cargo", "check"]), *lint, ("test", ["cargo", "test"])]
+    if language == "go":
+        lint = [("lint", ["staticcheck", "./..."])] if shutil.which("staticcheck") else []
+        return [("typecheck", ["go", "vet", "./..."]), *lint, ("test", ["go", "test", "./...", "-v"])]
     if language == "kotlin":
-        if (cwd / "gradlew").exists():
-            wrapper = "./gradlew"
-        elif (cwd / "pom.xml").exists():
-            if (cwd / "mvnw").exists():
-                return "./mvnw test"
-            if shutil.which("mvn"):
-                return "mvn test"
-            return None
-        elif shutil.which("gradle"):
-            wrapper = "gradle"
-        else:
-            return None
-        if _is_android_project(cwd):
-            return f"{wrapper} testDebugUnitTest"
-        return f"{wrapper} test"
+        return _kotlin_checks(root)
     if language == "swift":
-        if (cwd / "Package.swift").exists():
-            command = "swift build && swift test"
-            if (cwd / ".swiftlint.yml").exists() and shutil.which("swiftlint"):
-                command = "swiftlint lint --strict && " + command
-            return command
-        if list(cwd.glob("*.xcodeproj")) or list(cwd.glob("*.xcworkspace")):
-            scheme = _discover_xcode_scheme(cwd)
-            if scheme is None:
-                return None
-            return ["xcodebuild", "test", "-scheme", scheme]
-        return None
+        if (root / "Package.swift").exists():
+            lint = ([("lint", ["swiftlint", "lint", "--strict"])]
+                    if (root / ".swiftlint.yml").exists() and shutil.which("swiftlint") else [])
+            return [*lint, ("build", ["swift", "build"]), ("test", ["swift", "test"])]
+        scheme = _discover_xcode_scheme(root)
+        return [("test", ["xcodebuild", "test", "-scheme", scheme])] if scheme else []
     if language in ("dart", "flutter"):
-        tool = "flutter" if language == "flutter" else "dart"
-        if _has_dart_tests(cwd):
-            return f"{tool} analyze && {tool} test"
-        # No *_test.dart under test/: analyze only, test step skipped.
-        return f"{tool} analyze"
-    return FALLBACK_CHAINS.get(language)
+        tests = any((root / "test").rglob("*_test.dart"))
+        return [("lint", [language, "analyze"])] + ([("test", [language, "test"])] if tests else [])
+    return []
 
 
-def _command_display(command: str | list[str] | list[list[str]]) -> str:
-    """Render commands for humans without changing argv boundaries."""
-    if isinstance(command, str):
-        return command
-    commands = [command] if command and isinstance(command[0], str) else command
-    return " && ".join(shlex.join(argv) for argv in commands)
-
-
-def run_verification(command: str | list[str] | list[list[str]]) -> tuple[bool, str]:
-    """Run the verification command and return (success, output).
-
-    Structured commands keep discovered argv intact. The legacy string form
-    remains for explicit ``--cmd`` overrides and historical fallback chains.
-    """
+def run_check(argv: list[str], root: Path) -> tuple[str, str]:
+    """Run one command and return (PASS | FAIL | UNVERIFIED, output)."""
+    # shutil.which also resolves Windows launchers such as npm.cmd.
+    executable = shutil.which(argv[0])
+    if not executable:
+        return "UNVERIFIED", f"ERROR: {argv[0]} not found; nothing was run"
     try:
-        if isinstance(command, str):
-            commands = [shlex.split(cmd.strip()) for cmd in command.split("&&") if cmd.strip()]
-        elif isinstance(command, list) and command and all(isinstance(part, str) for part in command):
-            commands = [command]
-        elif isinstance(command, list) and all(
-                isinstance(argv, list) and argv and all(isinstance(part, str) for part in argv)
-                for argv in command):
-            commands = command
-        else:
-            return False, "ERROR: verification command must be a string or non-empty argv list"
-        full_output = ""
-        for argv in commands:
-            result = subprocess.run(argv, capture_output=True, text=True, timeout=300)
-            full_output += result.stdout + result.stderr
-            if result.returncode != 0:
-                return False, full_output
-        return True, full_output
+        result = subprocess.run([executable, *argv[1:]], cwd=root, capture_output=True,
+                                encoding="utf-8", errors="replace", timeout=300)
     except subprocess.TimeoutExpired:
-        return False, "ERROR: verification timed out after 300 seconds"
-    except Exception as e:
-        return False, f"ERROR: {e}"
+        return "FAIL", "ERROR: verification timed out after 300 seconds"
+    except OSError as error:
+        return "UNVERIFIED", f"ERROR: {error}"
+    output = result.stdout + result.stderr
+    words = set(argv)
+    # pytest and unittest (3.12+) exit 5 when nothing was collected.
+    if words & {"pytest", "unittest"} and (result.returncode == 5 or re.search(r"(?m)^Ran 0 tests", output)):
+        return "UNVERIFIED", output + "\nNo tests were collected."
+    if result.returncode != 0:
+        return "FAIL", output
+    if argv[:2] == ["go", "test"] and not re.search(r"(?m)^\s*--- (PASS|FAIL)", output):
+        return "UNVERIFIED", output + "\nNo tests were run."
+    return "PASS", output
+
+
+def verify(root: Path, languages: list[str], command: str | None = None) -> dict:
+    results, notes = [], []
+    if command:
+        parts = [shlex.split(part) for part in command.split("&&") if part.strip()]
+        plan = [("test", argv) for argv in parts]
+    else:
+        plan = []
+        for language in languages:
+            checks = plan_checks(root, language)
+            if not any(kind == "test" for kind, _ in checks):
+                notes.append(f"No test command was found for {language}.")
+            plan += checks
+        if not languages:
+            notes.append("No supported project was detected.")
+    for kind, argv in plan:
+        shown = "python -c <syntax check>" if SYNTAX_CHECK in argv else shlex.join(
+            [Path(argv[0]).name, *argv[1:]])
+        status, output = run_check(argv, root)
+        results.append({"kind": kind, "command": shown, "status": status, "output": output})
+        if status == "FAIL" and command:
+            break
+    statuses = {check["status"] for check in results}
+    verdict = ("FAIL" if "FAIL" in statuses
+               else "UNVERIFIED" if notes or not results or "UNVERIFIED" in statuses
+               else "PASS")
+    return {"language": ", ".join(languages) or "unknown",
+            "command": " && ".join(check["command"] for check in results),
+            "success": verdict == "PASS", "verdict": verdict, "notes": notes, "checks": results,
+            "output": "".join(check["output"] for check in results)}
 
 
 def main():
     parser = argparse.ArgumentParser(description="Gravitas verification runner")
+    parser.add_argument("--root", default=".", help="Project directory")
     parser.add_argument("--lang", help="Override language detection")
     parser.add_argument("--cmd", help="Override verification command")
     parser.add_argument("--json", action="store_true", help="Output JSON")
     args = parser.parse_args()
 
-    language = args.lang or detect_language()
-
-    tests_skipped = False
-    if args.cmd:
-        command = args.cmd
-        provenance = "explicit --cmd"
-    else:
-        catalog = discover_validators(Path.cwd()) if _DISCOVERY else {"validators": []}
-        tests = [v for v in catalog["validators"] if v["kind"] == "test"]
-        if tests:
-            command = [list(v["command"]) for v in tests]
-            provenance = "discovered: " + ", ".join(v["id"] for v in tests)
-        else:
-            command = fallback_command(language)
-            if command is None:
-                print(f"VERDICT: UNVERIFIED -- no validators discovered for '{language}'")
-                if language == "swift":
-                    print("Xcode project with no discoverable scheme or no "
-                          "xcodebuild toolchain available; nothing was run.")
-                print("Specify --cmd to run verification manually.")
-                sys.exit(2)
-            provenance = f"fallback chain for {language} (no project-declared validators found)"
-            if language == "typescript" and command.startswith("npx "):
-                tests_skipped = True
-                provenance += "; no npm test script discovered"
-            if (language in ("dart", "flutter") and isinstance(command, str)
-                    and "test" not in command):
-                tests_skipped = True
-                provenance += "; test step skipped (no *_test.dart under test/)"
-
-    command_text = _command_display(command)
-    print(f"Language: {language}")
-    print(f"Command:  {command_text}")
-    print(f"Source:   {provenance}")
-    print("Running...")
-    print("-" * 60)
-
-    success, output = run_verification(command)
-    verdict = "FAIL" if not success else "UNVERIFIED" if tests_skipped else "PASS"
-
-    print(output)
-    print("-" * 60)
+    root = Path(args.root).resolve()
+    languages = [ALIASES.get(args.lang, args.lang)] if args.lang else detect_languages(root)
+    report = verify(root, languages, args.cmd)
+    # A console that cannot encode a test runner's symbols must not crash the report.
+    sys.stdout.reconfigure(errors="replace")
 
     if args.json:
-        result = {
-            "language": language,
-            "command": command_text,
-            "success": verdict == "PASS",
-            "output": output,
-            "verdict": verdict,
-        }
-        print(json.dumps(result, indent=2))
+        print(json.dumps(report, indent=2))
     else:
-        print(f"VERDICT: {verdict}")
+        print(f"Language: {report['language']}")
+        print("Source:   " + ("explicit --cmd" if args.cmd else "project checks"))
+        for check in report["checks"]:
+            print("-" * 60)
+            print(f"Command:  {check['command']}")
+            print(check["output"].rstrip())
+            print(f"{check['kind']}: {check['status']}")
+        print("-" * 60)
+        for note in report["notes"]:
+            print(note)
+        print(f"VERDICT: {report['verdict']}")
 
-    sys.exit({"PASS": 0, "FAIL": 1, "UNVERIFIED": 2}[verdict])
+    sys.exit({"PASS": 0, "FAIL": 1, "UNVERIFIED": 2}[report["verdict"]])
 
 
 if __name__ == "__main__":
