@@ -16,16 +16,17 @@ not collected rather than inventing numbers.
     "pages_crawled": 18,
     "html_pages": 16,
     "sitemap_urls": 20,
-    "data_sources": ["render_page", "transport_check", "page_checks", "WebSearch"],
+    "data_sources": ["served HTML", "rendered HTML", "robots.txt", "web search"],
     "unavailable": ["GSC", "GA4", "CrUX", "DataForSEO"]
   },
   "summary": {
-    "health_score": 0, "business_type": "detected type",
+    "business_type": "detected type",
     "top_findings": [], "quick_wins": []
   },
   "categories": [
     {
-      "name": "Technical SEO", "score": 0, "weight": 22,
+      "name": "Technical SEO", "status": "pass|warn|fail|not_assessed",
+      "counts": {"checked": 18, "failed": 2},
       "what_works": ["HTTPS enforced on single hop"],
       "findings": [
         {
@@ -93,7 +94,7 @@ not collected rather than inventing numbers.
       "effort": "Low|Medium|High"
     }
   ],
-  "ai_readiness": {"summary": "", "score": 0, "citability_score": 0, "agentic_fraction": "", "llms_txt": "Present|Missing", "crawlers": {}},
+  "ai_readiness": {"summary": "", "agentic_fraction": "", "llms_txt": "Present|Missing", "crawlers": {}},
   "assistant_visibility": {
     "tested_date": "2026-05-01",
     "recheck_date": "2026-05-31",
@@ -154,9 +155,11 @@ not collected rather than inventing numbers.
 
 ### Zero-Paid-Tool Fallbacks & Honest Labels
 - **Keyword Opportunities (strict null rule):** When DataForSEO and GSC are unavailable, use the supplied page inventory and available search evidence. Set unmeasured numeric fields to `null` (`search_volume: null`, `difficulty_score: null`, `current_position: null`), record any SERP spot-check in `current_ranking` as a qualified observation (such as `"Not in top 10 (WebSearch)"` or `"Observed #4 (WebSearch)"`, never a bare numeric rank like `"#4"`), infer qualitative `est_difficulty` and `opportunity` from top-10 SERP competition, and never fabricate numeric volumes, difficulty scores, or ranks.
-- **Measured keyword sources (allowlist):** Accept a numeric keyword metric (`search_volume`, `difficulty_score`, `current_position`, their aliases, or a bare numeric `current_ranking`) only when the `data_source` (or the item's own `data_source` / `source`) names one of: `gsc`, `google search console`, `search console`, `dataforseo`, `google ads`, `keyword planner`, `bing webmaster`, `ga4`, `google analytics` (case-insensitive, whole words). Any other source, and any label that marks a fallback, proxy or estimate, must leave those numeric fields `null`. `summary.health_score` must be a number from 0 to 100, `null`, or `"N/A"`.
+- **Measured keyword sources (allowlist):** Accept a numeric keyword metric (`search_volume`, `difficulty_score`, `current_position`, their aliases, or a bare numeric `current_ranking`) only when the `data_source` (or the item's own `data_source` / `source`) names one of: `gsc`, `google search console`, `search console`, `dataforseo`, `google ads`, `keyword planner`, `bing webmaster`, `ga4`, `google analytics` (case-insensitive, whole words). Any other source, and any label that marks a fallback, proxy or estimate, must leave those numeric fields `null`.
 - **PAA & Questions (`source_type` enum):** Tag every item with `source_type` set to `"live_serp_paa"`, `"autocomplete_or_forum"`, or `"inferred_question"`. When WebSearch hides live Google PAA boxes, label `data_source` as `"Question-mining fallback (live Google PAA box hidden in WebSearch)"`.
 - **Assistant Visibility Label:** Label WebSearch-only checks **"Search & Entity Grounding Check (WebSearch Proxy)"**; reserve **"Live Assistant Visibility Snapshot"** strictly for real assistant scrapers (DataForSEO AI Optimization).
+
+There is no numeric health score: categories carry `status` and `counts`.
 
 ## 2. Ready-to-Paste Fix Kit (`{domain}-audit/fixes/`)
 
@@ -174,9 +177,9 @@ Never invent unconfirmed prices, credentials, job titles, review ratings, custom
 ## 3. Upgraded Markdown Report Structures
 
 ### `FULL-AUDIT-REPORT.md`
-1. **Executive Verdict (Answer-First):** 3-sentence diagnosis, SEO Health Score (0-100), business type, single biggest lever, and top 3 blockers.
+1. **Executive Verdict (Answer-First):** 3-sentence diagnosis, category statuses, business type, single biggest lever, and top 3 blockers.
 2. **Coverage & Data Limitations (Upfront Table):** Pages crawled, HTML pages, sitemap count, live tools used vs unavailable (`GSC`, `GA4`, `CrUX`, `DataForSEO`, `Playwright`).
-3. **Weighted Score Breakdown:** Table showing every scored category (normally all 7), weights, raw scores, weighted points, and top takeaway. A Schema category left unverified by crawler gating (see below) is a row reading "Unverified (weight re-spread)" here; the HTML/PDF lists only scored categories and shows that status under limitations.
+3. **Category Status Table:** All seven categories with status (pass, warn, fail, not assessed), items checked and failed, and top takeaway. A Schema category left unverified by crawler gating (see below) reads "not assessed (crawler-gated)".
 4. **Keyword Opportunities & PAA / Questions:** 15-25 row keyword opportunity table + question table with answered-on-site status.
 5. **Competitor Snapshot & Content Gap Matrix:** 2-3 SERP competitors compared across dimensions + prioritized gap matrix.
 6. **AI/Agentic Readiness, Search & Entity Grounding Check (WebSearch Proxy) / Live Assistant Visibility Snapshot & Off-Site Entity Consistency:** Crawler matrix, agentic findings, verbatim 5-6 query test table, and cross-surface entity consistency matrix.
@@ -186,9 +189,12 @@ Never invent unconfirmed prices, credentials, job titles, review ratings, custom
 #### Schema & Structured Data findings
 Report current implementation, validation errors and missing opportunities.
 
-**Crawler-gated markup caveat:** Only when there is evidence of crawler gating (a vendor statement that markup is bot-only, or blocked or stripped responses such as HTTP 403/429 challenges or bot-filtered shells, not a normal 200 page without schema), do not report `Product` / `Offer` (or other) markup as absent from non-crawler fetches alone; verify with the Search Console URL Inspection result for an authorized property (when Search Console is configured) or the Rich Results Test as the manual check (or another search engine's equivalent; user-agent spoofing is not a substitute), and until verified report "not visible to non-crawler fetches; unverified for crawlers" rather than flagging a defect. Score visible non-gated schema normally without penalizing gated markup as missing; if crawler gating leaves the entire `Schema / Structured Data` category unverified, leave that category out of `categories` in `audit-data.json` (record the category as unverified in the limitations) and renormalize its 10% weight across the verified categories: multiply each remaining weight by 100/90 (Technical SEO 24.4, Content Quality 25.6, On-Page SEO 22.2, Performance (CWV) 11.1, AI Search Readiness 11.1, Images 5.6, sum 100) and compute `summary.health_score` from those. Record the unverified status in `limitations`, and show Schema as "Unverified (weight re-spread)" in the Weighted Score Breakdown. Without gating evidence, report and score missing markup normally even on hosted stores.
+**Crawler-gated markup caveat:** Only when there is evidence of crawler gating (a vendor statement that markup is bot-only, or blocked or stripped responses such as HTTP 403/429 challenges or bot-filtered shells, not a normal 200 page without schema), do not report `Product` / `Offer` (or other) markup as absent from non-crawler fetches alone; verify with the Search Console URL Inspection result for an authorized property (when Search Console is configured) or the Rich Results Test as the manual check (or another search engine's equivalent; user-agent spoofing is not a substitute), and until verified report "not visible to non-crawler fetches; unverified for crawlers" rather than flagging a defect. Judge visible non-gated schema normally without counting gated markup as missing; if crawler gating leaves the entire `Schema / Structured Data` category unverified, mark it `not_assessed` and record why in `limitations`. Without gating evidence, report missing markup normally even on hosted stores.
 
 ### `ACTION-PLAN.md`
+
+Produce this only when the audit was called directly. Inside `/rankforge`, omit the file and `action_plan`, and return the issue register (priority, effort, depends on, verify check) for RankForge to schedule.
+
 - Split into **Quick Wins (Days 1-7)** vs **Strategic Investments (Weeks 2-8)**.
 - Group or tag every task with: **Priority**, **Surface** (`Codebase/CMS` vs `Off-Site Accounts` vs `Hosting/DNS`), **Effort** (`Low`/`Medium`/`High`), **Unblocks / Depends On**, **Verify / Falsify Check**, and **Leading Indicator**.
 - End with a **30-Day Recheck Protocol**: exact date (+30 days), the 5-6 assistant queries to re-run, Rich Results / Search Console / transport checks, and success thresholds.
