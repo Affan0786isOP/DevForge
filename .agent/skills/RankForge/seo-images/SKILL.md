@@ -26,12 +26,11 @@ Check the [dependency catalog](../references/dependency-catalog.md) before using
 
 ### Alt Text
 - Classify images as content, functional controls or decorative before counting missing or empty alternatives.
-- Content images (product/article photos, CDN product paths, large intrinsic dimensions) must have descriptive alt text (`images-missing-alt`). Only **content-image** alt gaps drive the SEO content-image alt ratio.
-- Interactive images (`role="button"`/`"link"`, `tabindex="0"`, `onclick`, `usemap`) and images inside buttons, links (including empty `href=""`), or other Name-from-Content controls are functional, not decorative; an accompanying icon inside an already-labeled enclosing control is decorative only when the image sets `alt=""`, while a self-interactive image remains a control (named via `alt`, `aria-label`, resolved `aria-labelledby`, or `title`). Keep unlabeled control images as a separate accessibility finding (`control-images-missing-alt`).
-- Decorative/UI images include explicitly marked or hidden decoration (`aria-hidden="true"`, non-layout `role="presentation"`/`"none"`, or hidden controls) and unmarked UI assets outside content paths/filenames and controls (tracking pixels, icons/badges/sprites, graphics `<= 48px`, local tooltip/badge wrappers). Leave tracking pixels and explicit/hidden decoration out of `missing_alt` counts and findings, and report unmarked decorative images that omit `alt=""` as a separate **Low**-severity finding (`decorative-images-missing-alt`). A tracker-like URL never overrides an explicit size above 48px, and images from content/product paths stay content at any size. The size and URL rules are heuristics: a small meaningful image outside a content path (a height-only logo, for example) can still be classed decorative, so check the Low finding's samples before dismissing them.
+- Content images (product/article photos, CDN product paths, large intrinsic dimensions) must have descriptive alt text. Only **content-image** alt gaps drive the SEO content-image alt ratio.
+- Interactive images (`role="button"`/`"link"`, `tabindex="0"`, `onclick`, `usemap`) and images inside buttons, links (including empty `href=""`), or other Name-from-Content controls are functional, not decorative; an accompanying icon inside an already-labeled enclosing control is decorative only when the image sets `alt=""`, while a self-interactive image remains a control (named via `alt`, `aria-label`, resolved `aria-labelledby`, or `title`). Keep unlabeled control images as a separate accessibility finding.
+- Decorative/UI images include explicitly marked or hidden decoration (`aria-hidden="true"`, non-layout `role="presentation"`/`"none"`, or hidden controls) and unmarked UI assets outside content paths/filenames and controls (tracking pixels, icons/badges/sprites, graphics `<= 48px`, local tooltip/badge wrappers). Leave tracking pixels and explicit/hidden decoration out of missing-alt counts and findings, and report unmarked decorative images that omit `alt=""` as a separate **Low**-severity finding. A tracker-like URL never overrides an explicit size above 48px, and images from content/product paths stay content at any size. The size and URL rules are heuristics: a small meaningful image outside a content path (a height-only logo, for example) can still be classed decorative, so check the Low finding's samples before dismissing them.
 - Descriptive: describes the image content, not "image.jpg" or "photo"
 - Includes relevant keywords where natural, not keyword-stuffed
-- Length: 10-125 characters
 
 **Good examples:**
 - "Professional plumber repairing kitchen sink faucet"
@@ -56,13 +55,13 @@ Check the [dependency catalog](../references/dependency-catalog.md) before using
 Recommend compression to target thresholds where possible without quality loss.
 
 ### Format
-| Format | Browser Support | Use Case |
-|--------|-----------------|----------|
-| WebP | 97%+ | Default recommendation |
-| AVIF | 92%+ | Best compression, newer |
-| JPEG | 100% | Fallback for photos |
-| PNG | 100% | Graphics with transparency |
-| SVG | 100% | Icons, logos, illustrations |
+| Format | Use Case |
+|--------|----------|
+| WebP | Default recommendation |
+| AVIF | Often smaller than WebP, slower to encode |
+| JPEG | Fallback for photos |
+| PNG | Graphics with transparency |
+| SVG | Icons, logos, illustrations |
 
 Recommend WebP/AVIF over JPEG/PNG. Check for `<picture>` element with format fallbacks.
 
@@ -87,11 +86,14 @@ Use progressive enhancement with the most efficient format first:
 </picture>
 ```
 
-The browser will use the first supported format. Global browser support (caniuse.com, checked 2026-09-28): AVIF about 95.4%, WebP about 96.8%. Re-check caniuse before quoting.
+The browser will use the first supported format. Check current support on
+caniuse.com rather than quoting a remembered figure.
 
-#### JPEG XL: Emerging Format
+#### JPEG XL
 
-Third-party reporting and Wikipedia describe a Rust-based JPEG XL decoder as shipped in Chrome 145 stable (2026-02-10) behind the `chrome://flags/#enable-jxl-image-format` flag, not enabled by default; no Google-owned confirmation was retrieved in the fact pack. Because default support is not confirmed, it is not yet practical for production web delivery. Keep serving AVIF/WebP with JPEG fallback and monitor.
+JPEG XL support is uneven (caniuse.com, checked 2027-01-02: Chrome and Firefox
+yes, Safari partial, Edge no). Serve it only inside `<picture>` with an AVIF,
+WebP or JPEG fallback.
 
 ### Responsive Images
 - `srcset` attribute for multiple sizes
@@ -120,21 +122,13 @@ Third-party reporting and Wikipedia describe a Rust-based JPEG XL decoder as shi
 <img src="hero.jpg" alt="Hero image">
 ```
 
-#### Detected lazy-loader methods (`lazy_method` field)
+#### JavaScript lazy-loaders
 
-Inspect the image markup and browser requests to identify each lazy-loading mechanism:
-
-| `lazy_method` | Signal detected | Common stack |
-|---|---|---|
-| `native` | `loading="lazy"` HTML attribute | Modern browsers, plain HTML |
-| `perfmatters` | `data-perfmatters-src`/`-srcset` OR class `perfmatters-lazy` | WordPress + Perfmatters plugin |
-| `ewww` | `data-ewww-src` / `data-eio` OR class `lazyload-eio` | WordPress + EWWW Image Optimizer |
-| `js-generic` | `data-src` / `data-lazy-src` / `data-original` / `data-srcset` OR class `lazyload`/`lazyloaded`/`lazy` | Lazysizes, vanilla-lazyload, jQuery plugins |
-| `none` | Neither attribute nor class signal | Page is not lazy-loading this image |
-
-When auditing image SEO, report `lazy_method` alongside `loading` so users know
-whether their site is using a JS-driven lazy-loader (in which case the native
-`loading="lazy"` attribute is intentionally absent, that is not a regression).
+Inspect the markup and browser requests to name the mechanism per image: native
+`loading="lazy"`, a script loader (`data-src`, `data-lazy-src`, `data-srcset`,
+or a `lazyload`/`lazy` class, as used by lazysizes, Perfmatters or EWWW), or
+none. With a script loader, a missing `loading="lazy"` attribute is expected and
+is not a regression.
 
 ### `fetchpriority="high"` for LCP Images
 
@@ -180,6 +174,15 @@ Add `decoding="async"` to non-LCP images to prevent image decoding from blocking
 - Recommend CDN for image-heavy sites
 - Check for edge caching headers
 
+### Preferred Image and Large Previews
+
+- Name a preferred image per page with `og:image` or schema.org
+  `primaryImageOfPage`: relevant to the page, not a logo or an image of text, no
+  extreme aspect ratio, high resolution.
+- For large images in Google Discover: at least 1200 px wide, more than 300,000
+  pixels (16:9 recommended), enabled by `max-image-preview:large` (or AMP).
+- Google Search Central image SEO and Discover pages, checked 2027-01-02.
+
 ### Duplicate content
 
 Compare saved files byte for byte or use a standard file digest on authorized
@@ -224,32 +227,9 @@ Sorted by file size impact (largest savings first):
 
 ## Image SERP Analysis
 
-When DataForSEO MCP is available, enhance the image audit with competitive data.
-
-### `/rankforge images serp <keyword>`
-
-Cross-reference on-page images with the image results visible in the Google SERP.
-
-**Workflow:**
-1. The pinned DataForSEO MCP server (2.8.10) has no Google Images SERP tool.
-   Use the `images` element of `serp_organic_live_advanced` (depth=100) when the
-   SERP has one, and say plainly when no image SERP data is available
-2. Extract: top domains, image types, alt text patterns
-3. Output competitor image SERP landscape
-
-**Output:**
-
-| Rank | Domain | Title/Alt | Image URL | Page URL |
-|------|--------|-----------|-----------|----------|
-| 1 | example.com | "Blue running shoes..." | .../shoes.webp | /products/... |
-
-**Analysis includes:**
-- **Domain dominance**: which sites own the most image positions (top 10 by count)
-- **Alt text patterns**: common title/alt patterns in top-ranking images
-- **Format distribution**: WebP vs JPEG vs PNG in top results
-- **Opportunity score**: keywords where you have page rankings but no image presence
-
-If DataForSEO MCP is not available, inform user and suggest installing the extension.
+`/rankforge images serp <keyword>`: list ranking domains, images and pages only
+from a real source (a DataForSEO MCP result with an `images` element, or a
+supplied SERP capture). Otherwise report image SERP data as not available.
 
 ---
 
@@ -259,48 +239,67 @@ Optimize image files for SEO: format conversion, metadata injection, compression
 
 ### `/rankforge images optimize <path>`
 
-Optimize image file(s) for web and SEO. Converts to WebP/AVIF, injects IPTC
-metadata, compresses, and generates responsive variants.
+Optimize image file(s) for web and SEO. Converts to WebP/AVIF, writes IPTC/XMP
+metadata, compresses, and generates responsive variants. Work on a copy of each
+original.
 
-**Tools used (in order of preference):**
-- `exiftool` -- EXIF/IPTC/XMP read/write (install: `sudo apt install libimage-exiftool-perl`)
-- `cwebp` -- WebP conversion (install: `sudo apt install webp`)
-- ImageMagick `convert` -- Format conversion, resizing (pre-installed on most systems)
-- FFmpeg -- Fallback for format conversion (pre-installed)
+**Tools:**
+- `exiftool`: read, write and copy EXIF/IPTC/XMP
+- ImageMagick `magick`: conversion and resizing; keeps XMP and transparency
+- `cwebp` or FFmpeg: fallbacks that can drop metadata (see below)
 
-**Before running:** Check which tools are available with `which exiftool cwebp convert ffmpeg`.
+**Before running:** check with `command -v magick exiftool` (PowerShell:
+`Get-Command magick, exiftool`). ImageMagick 6, still shipped by some Linux
+distributions, names the command `convert`. On Windows, `convert` is a built-in
+disk tool, so never use it for images. If a tool is missing, ask before
+installing it with the user's package manager (winget, Homebrew, apt).
 
 ### Format Conversion
 
 Convert images to modern formats with metadata preservation:
 
 ```bash
-# WebP (recommended default) - with metadata preserved
-cwebp -q 82 -metadata all input.jpg -o output.webp
+# WebP (recommended default)
+magick input.jpg -quality 82 output.webp
 
-# WebP via ImageMagick (fallback if cwebp not installed)
-convert input.jpg -quality 82 output.webp
+# AVIF (slower encode)
+magick input.jpg -quality 60 output.avif
 
-# AVIF via FFmpeg (slower encode, best compression)
-ffmpeg -i input.jpg -c:v libaom-av1 -crf 30 -still-picture 1 output.avif
-
-# Responsive variants (400w, 800w, 1200w)
-convert input.jpg -resize 400x -quality 82 image-400.webp
-convert input.jpg -resize 800x -quality 82 image-800.webp
-convert input.jpg -resize 1200x -quality 82 image-1200.webp
+# Responsive variants; ">" shrinks only, so small sources are not upscaled
+magick input.jpg -resize "400x>" -quality 82 image-400.webp
+magick input.jpg -resize "800x>" -quality 82 image-800.webp
+magick input.jpg -resize "1200x>" -quality 82 image-1200.webp
 ```
+
+Do not rely on other encoders to carry metadata. `cwebp -metadata all` on
+Windows copies only the ICC profile, and an FFmpeg AVIF encode also drops
+transparency. After either, copy the tags with
+`exiftool -tagsFromFile input.jpg -XMP:all output.webp` and read them back.
 
 ### Metadata Injection (IPTC for Google Images Display)
 
 Google Images displays IPTC Creator, Credit Line, and Copyright in search results.
 This is **NOT a ranking factor** but can improve Google Images display and brand attribution.
 
-**With exiftool (preferred):**
+**With exiftool.** WebP, AVIF and PNG cannot take IPTC IIM tags: exiftool skips
+them and still exits successfully. Write XMP for every format, add IPTC only for
+JPEG, and read the file back.
+
 ```bash
 # Read all metadata
-exiftool image.jpg
+exiftool -a -G1 -s image.jpg
 
-# Inject IPTC + XMP metadata for Google Images rich results
+# XMP: works for JPEG, WebP, AVIF and PNG
+exiftool \
+  -XMP-dc:Title="Product Photo Description" \
+  -XMP-dc:Description="Detailed image description" \
+  -XMP-dc:Creator="Brand Name Photography" \
+  -XMP-dc:Rights="Copyright 2026 Brand Name" \
+  -XMP-photoshop:Credit="Brand Name" \
+  -XMP-photoshop:Source="brandname.com" \
+  image.webp
+
+# JPEG only: the IPTC IIM equivalents
 exiftool \
   -IPTC:ObjectName="Product Photo Description" \
   -IPTC:Caption-Abstract="Detailed image description" \
@@ -308,32 +307,14 @@ exiftool \
   -IPTC:Credit="Brand Name" \
   -IPTC:CopyrightNotice="Copyright 2026 Brand Name" \
   -IPTC:Source="brandname.com" \
-  -XMP:Title="Product Photo Description" \
-  -XMP:Description="Detailed image description" \
-  -XMP:Creator="Brand Name Photography" \
-  -XMP:Rights="Copyright 2026 Brand Name" \
   image.jpg
 
-# Batch inject to all images in directory
-exiftool -overwrite_original \
-  -IPTC:By-line="Brand Name" \
-  -IPTC:CopyrightNotice="Copyright 2026 Brand Name" \
-  *.jpg *.webp *.png
+# Batch over a folder of copies; exiftool keeps each file as *_original
+exiftool -XMP-dc:Creator="Brand Name" -XMP-dc:Rights="Copyright 2026 Brand Name" \
+  -ext jpg -ext webp -ext png -ext avif work-copy/
 ```
 
-**With ImageMagick (fallback):**
-```bash
-identify -verbose image.jpg | head -50
-
-convert input.jpg \
-  -set comment "Product Photo Description" \
-  -set IPTC:2:80 "Brand Name Photography" \
-  -set IPTC:2:116 "Copyright 2026 Brand Name" \
-  output.jpg
-```
-
-Note: WebP supports EXIF and XMP but not IPTC natively. For WebP files,
-use XMP fields instead of IPTC. exiftool handles this conversion automatically.
+Without exiftool, do not claim that metadata was written.
 
 ### AI-Generated Images: `DigitalSourceType` (Merchant Center requirement)
 
@@ -358,7 +339,7 @@ exiftool \
 
 # Audit: find images missing the label across a directory
 exiftool -if 'not $XMP-iptcExt:DigitalSourceType' \
-  -filename -DigitalSourceType *.jpg *.webp *.png
+  -filename -ext jpg -ext webp -ext png -ext avif images/
 ```
 
 Google extracts these IPTC `DigitalSourceType` values:
@@ -402,21 +383,26 @@ for the owner responsible for the Merchant Center feed.
 
 ```bash
 # Quick audit with exiftool
-exiftool -IPTC:all -XMP:all -EXIF:ImageDescription image.jpg
+exiftool -G1 -s -IPTC:all -XMP:all -EXIF:ImageDescription image.jpg
 
-# Batch audit - find images missing IPTC Creator
-exiftool -if 'not $IPTC:By-line' -filename *.jpg *.webp *.png
+# Batch audit: find images with no creator in either XMP or IPTC
+exiftool -if 'not ($XMP-dc:Creator or $IPTC:By-line)' -filename \
+  -ext jpg -ext webp -ext png -ext avif images/
 ```
 
 ### Full Optimization Pipeline
 
-For maximum image SEO, run this pipeline on each image:
+For maximum image SEO, run this pipeline on a copy of each image:
 
-1. **Audit existing metadata**: `exiftool -IPTC:all -XMP:all image.jpg`
-2. **Inject IPTC/XMP metadata**: Creator, Copyright, Description
-3. **Convert to WebP**: `cwebp -q 82 -metadata all image.jpg -o image.webp`
-4. **Generate responsive variants**: 400w, 800w, 1200w
-5. **Verify metadata preserved**: `exiftool image.webp`
+1. **Audit existing metadata**: `exiftool -G1 -s -IPTC:all -XMP:all image.jpg`
+2. **Write XMP** (and IPTC for JPEG): Creator, Copyright, Description, and
+   `DigitalSourceType` for AI images. Give existing IPTC-only values an XMP copy.
+3. **Convert**: `magick image.jpg -quality 82 image.webp`
+4. **Generate responsive variants**: 400w, 800w, 1200w, shrink only
+5. **Read back every output**: `exiftool -G1 -s -XMP:all image.webp`. If a field
+   from step 1 or 2 is missing, run
+   `exiftool -tagsFromFile image.jpg -XMP:all image.webp` and read it again. If
+   the AI label or rights fields are still missing, stop and report it.
 6. **Generate `<picture>` HTML**: AVIF > WebP > JPEG fallback chain
 
 ### What Matters vs What Doesn't for Google Images
@@ -424,7 +410,7 @@ For maximum image SEO, run this pipeline on each image:
 | Factor | Impact | Where to Set |
 |--------|--------|--------------|
 | Alt text | **CRITICAL** (ranking) | HTML `<img alt="">` |
-| Filename | **HIGH** (ranking) | File system (descriptive, hyphenated) |
+| Filename | **LOW** (a very light clue) | File system (descriptive, hyphenated) |
 | Page context | **HIGH** (ranking) | Surrounding HTML content |
 | File size/speed | **MEDIUM** (indirect via CWV) | Compression + format conversion |
 | IPTC Creator/Copyright | **LOW** (display only) | Image file metadata |
@@ -445,8 +431,8 @@ follow [image generation](references/image-generation.md).
 | URL unreachable | Report connection error with status code. Suggest verifying URL and checking if site requires authentication. |
 | No images found on page | Report that no `<img>` elements were detected. Suggest checking if images are loaded via JavaScript or CSS background-image. |
 | Images behind CDN or authentication | Note that image files could not be directly accessed for size analysis. Report available metadata (alt text, dimensions) and flag inaccessible resources. Mark their format as unverified: the URL extension is not the served format. |
-| exiftool not installed | Fall back to ImageMagick for metadata. Recommend: `sudo apt install libimage-exiftool-perl` |
-| cwebp not installed | Fall back to ImageMagick or FFmpeg for WebP conversion. Recommend: `sudo apt install webp` |
+| exiftool not installed | Do not write or claim metadata; `magick identify -verbose` can show part of it. Offer to install exiftool with the user's package manager. |
+| magick not installed | Use ImageMagick 6 `convert` (never on Windows), `cwebp` or FFmpeg, then copy and read back tags. |
 | DataForSEO MCP not available | Skip Image SERP Analysis section. Note extension is not installed. |
 
 ## Security

@@ -26,7 +26,7 @@ Check the [dependency catalog](../references/dependency-catalog.md) before using
 Count these from the served (or saved rendered) HTML, quote the evidence for each finding, and list anything you could not check (for example response headers for saved HTML, or word counts for Chinese, Japanese or Thai text) as **not checked**, never as passed.
 
 - Title, description: missing, duplicated, outside the display ranges below
-- Headings: missing or multiple H1, skipped levels (main content only)
+- Headings: missing or multiple H1, skipped levels (main content only; accessibility notes, not ranking defects)
 - Canonical and robots: missing or elsewhere-pointing canonical, `og:url` mismatch, `noindex` / `nofollow` (meta or `X-Robots-Tag`), meta refresh, hreflang without self-reference
 - Document: doctype, charset, `lang`, viewport, frames, deprecated tags, placeholder text
 - Images and links: missing alt or dimensions, lazy-loaded first image, links without text or with generic text, `http` links, mixed content
@@ -42,15 +42,15 @@ Severity depends on context: an intended `noindex` or a short contact page is no
 - Compare the title and description after trimming and normalizing whitespace.
   Flag descriptions that repeat the title and append only generic calls to
   action. Draft page-specific metadata from verified facts.
-- H1: exactly one, matches page intent, includes keyword
-- H2-H6: logical hierarchy (no skipped levels), descriptive
+- H1: present, matches page intent and names the topic naturally
+- H2-H6: descriptive. Report multiple H1s or skipped levels as accessibility notes: Google says heading order and count do not matter for Search (SEO starter guide, checked 2027-01-02)
 - URL: short, descriptive, hyphenated, no parameters
-- Internal links: sufficient, relevant anchor text, no orphan pages
+- Internal links: present, relevant anchor text. Whether pages are orphaned needs a crawl, so one page cannot show it
 - External links: to authoritative sources, reasonable count
 
 ### Content Quality
 - Content adequacy: verify that the content covers the facts, tasks, and decisions needed for the page's purpose; treat word counts as descriptive heuristics only (see quality-gates.md)
-- Readability: Flesch Reading Ease score, grade level
+- Readability: quote long or unclear passages; do not estimate a reading score
 - Keyword use: natural use of the topic, entities, and variations; no target density (Google publishes none); flag unnatural repetition as keyword stuffing
 - E-E-A-T signals: author bio, credentials, first-hand experience markers
 - Content freshness: publication date, last updated date
@@ -70,10 +70,10 @@ Severity depends on context: an intended `noindex` or a short contact page is no
 
 ### Images
 - Alt text: present and descriptive, naming the image's subject; the topic appears only where it naturally fits
-- File size: flag >200KB (warning), >500KB (critical)
+- File size: use the per-category thresholds in [image checks](../seo-images/SKILL.md#file-size)
 - Format: inspect the served bytes and response type. Recommend conversion only when the current format and size indicate a benefit. See [image checks](../seo-images/SKILL.md).
 - Dimensions: width/height set for CLS prevention
-- Lazy loading: report `lazy_method` per image (native | perfmatters | ewww | js-generic | none). Do not flag "not lazy-loaded" when JS lazy-loaders (Perfmatters, EWWW, lazysizes) are detected, they intentionally strip the native `loading="lazy"` attribute and use `data-src` placeholders
+- Lazy loading: name the mechanism per image (native `loading="lazy"`, a script loader, or none). Do not flag "not lazy-loaded" when JS lazy-loaders (Perfmatters, EWWW, lazysizes) are detected, they intentionally strip the native `loading="lazy"` attribute and use `data-src` placeholders
 
 ### Core Web Vitals (reference only, not measurable from HTML alone)
 - Flag potential LCP issues (huge hero images, render-blocking resources)
@@ -82,16 +82,17 @@ Severity depends on context: an intended `noindex` or a short contact page is no
 
 ## Output
 
-### Page Score Card
-```
-Overall Score: XX/100
+### Page Summary
 
-On-Page SEO:     XX/100  ████████░░
-Content Quality: XX/100  ██████████
-Technical:       XX/100  ███████░░░
-Schema:          XX/100  █████░░░░░
-Images:          XX/100  ████████░░
-```
+| Area | Pass | Warn | Fail | Not checked |
+|------|------|------|------|-------------|
+| On-Page SEO | | | | |
+| Content Quality | | | | |
+| Technical | | | | |
+| Schema | | | | |
+| Images | | | | |
+
+Fill in counts of checks actually run. Do not add a 0-100 score.
 
 ### Issues Found
 Organized by priority: Critical -> High -> Medium -> Low
@@ -104,7 +105,7 @@ Ready-to-use JSON-LD code for detected opportunities
 
 ## DataForSEO Integration (Optional)
 
-If DataForSEO MCP tools are available, use `serp_organic_live_advanced` for real SERP positions and `backlinks_summary` for backlink data and spam scores.
+If DataForSEO MCP tools are available, use `serp_organic_live_advanced` for real SERP positions and `backlinks_summary` for backlink data and spam scores. Before any billable call, follow the [shared cost check and ledger](../seo-dataforseo/references/cost-tiers.md#manual-cost-check-and-ledger).
 
 ## Error Handling
 
