@@ -115,17 +115,29 @@ Written with RankForge (seo-technical, seo-page, seo-schema, seo-programmatic an
 
 ## Responsive geometry
 
-On desktop (viewport width ≥ 768 CSS px), the catalogue uses the 1280 × 720
-baseline. The page shell applies `zoom = min(width / 1280, height / 720)`;
-its minimum height and each first-fold section use `height / zoom` in design
-pixels. The hero subtracts the measured, unscaled header height. Section
-content can grow naturally rather than being clipped. Desktop typography and
-spacing use baseline units, and the routing graph converts screen coordinates
-back to its unscaled SVG space.
+On desktop (a window of at least 768 CSS px at 100% zoom), the catalogue uses
+the 1280 × 720 baseline. The page shell applies
+`zoom = min(width / 1280, height / 720)`, measured on the window as it is at
+100%, so browser zoom still enlarges everything. Its minimum height and each
+first-fold section use `height / zoom` in design pixels. The hero subtracts the
+measured, unscaled header height. Section content can grow naturally rather
+than being clipped. The routing graph converts screen coordinates back to its
+unscaled SVG space.
 
-Below 768 CSS px the shell has no zoom, the mobile navigation and stacked
-graph take over, and the page scrolls normally. The native skill-detail dialog
-is outside the shell at all sizes. For a future explicitly unscaled page,
-add `data-disable-scaling` to its shell; without JavaScript or CSS zoom support
-the catalogue retains its responsive fallback. Keep the browser tests' 0.05 px
-geometry tolerance when changing the stage layout.
+`app.js` reads the zoom level as `outerWidth / innerWidth`. Never size the
+shell from the viewport alone: zoom shrinks the viewport by the same factor, so
+the two cancel and text stops growing. A docked side panel also reads as zoom.
+A browser that scales `outerWidth` with zoom keeps the old, non-enlarging fit.
+
+Layout breakpoints are container queries on the shell, so they follow design
+pixels, not the viewport. Use `cqw`, not `vw`, inside them, and `@media` only
+for elements outside the shell, such as dialogs. Under 768 design px the mobile
+navigation and stacked graph take over. Reached by browser zoom, that layout
+keeps desktop type sizes so no text shrinks on the way.
+
+The native skill-detail dialog is outside the shell at all sizes. For a future
+explicitly unscaled page, add `data-disable-scaling` to its shell; without
+JavaScript or CSS zoom support the catalogue retains its responsive fallback.
+Keep the browser tests' 0.05 px geometry tolerance when changing the stage
+layout. The zoom tests need the full Chromium build; the headless shell ignores
+page zoom.

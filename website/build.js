@@ -138,7 +138,7 @@ ${['Quality', 'Motion', 'UI']
 </svg>`
 const intro = 'DevForge is a free, open-source library of skills for AI coding agents.'
 const title = `DevForge — ${skills.length} skills for AI coding agents`
-const imageAlt = `DevForge: ${skills.length} skills for coding agents`
+const imageAlt = 'DevForge: skills for coding agents'
 const meta = `${intro} Browse ${skills.length} skills for Claude Code, Codex and Gemini CLI by name, family or task.`
 // Only facts that are visible on the page or in the repository.
 const id = (name) => canonical + '#' + name
@@ -246,7 +246,7 @@ ${graph}</section>
 <div><h3>Install skills in a project</h3>
 <p>Run this from a trusted DevForge checkout, in a Python virtual environment.</p>
 <fieldset hidden><legend>Your agent</legend>${hosts.map(([id, name, dest], i) => `<label><input type="radio" name="host" value="${id}" data-dest="${dest}"${i ? '' : ' checked'}><span>${name}</span></label>`).join('')}</fieldset>
-<pre id="install" translate="no" tabindex="0">python -m pip install PyYAML==6.0.4
+<pre id="install" translate="no" tabindex="0">python -m pip install PyYAML==6.0.5
 python scripts/sync-claude-skills.py --host <b id="host">claude</b> --project ../my-project</pre>
 <button hidden class="copy" aria-controls="install">${copyIcon} Copy commands</button>
 <p>Replace <code>../my-project</code> with your project. Skills go in <code id="dest">.claude/skills</code>, and an existing folder is never overwritten. <a href="${source}README.md#project-installation">Read the installation guide</a>.</p></div></div></section>
@@ -287,7 +287,7 @@ writeFileSync('dist/manifest.webmanifest', JSON.stringify({
 for (const [name, { slug }] of Object.entries(guides)) {
   mkdirSync('dist/skills/' + slug, { recursive: true })
   writeFileSync(`dist/skills/${slug}/index.html`, guide(name, {
-    base, canonical, repo, file, skills: leadFirst(groups[name]), author, robots, share, total: skills.length,
+    base, canonical, repo, file, skills: leadFirst(groups[name]), author, robots, share,
   }))
 }
 // For agents reading the site. Google doesn't use this file, and it isn't here for ranking.

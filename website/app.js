@@ -2,10 +2,11 @@ const $ = (selector) => document.querySelector(selector)
 const all = (selector) => [...document.querySelectorAll(selector)]
 const menu = $('#menu')
 const nav = $('#links')
-const narrow = matchMedia('(width < 768px)')
 const shell = $('.page-shell')
 const header = $('header')
 let baselineScale = 1
+// The shell is narrower than 768 design px, so the stacked layout applies.
+let narrow
 
 // Desktop uses a 1280 × 720 design space. Keep the physical viewport height
 // in that space, and leave the native dialog and mobile document unscaled.
@@ -13,13 +14,26 @@ function measureHeader() {
   if (shell.hasAttribute('data-baseline'))
     shell.style.setProperty('--header-height', header.getBoundingClientRect().height / baselineScale + 'px')
 }
+// Browser zoom shrinks innerWidth but leaves outerWidth alone, so their ratio
+// is the zoom level. Window borders keep it just above 1 at 100%. A frame has
+// no outerWidth of its own.
+// shortcut: a docked side panel reads as zoom, revisit if browsers expose it
+function zoomLevel() {
+  const ratio = window === top ? outerWidth / innerWidth : 1
+  return ratio > 1.05 ? ratio : 1
+}
 function updateBaseline() {
+  const zoom = zoomLevel()
   const desktop =
-    !narrow.matches &&
+    innerWidth * zoom >= 768 &&
     !shell.hasAttribute('data-disable-scaling') &&
     CSS.supports('zoom', '1.1')
-  baselineScale = desktop ? Math.min(innerWidth / 1280, innerHeight / 720) : 1
+  // Fit the window as it is at 100%, so browser zoom still enlarges the result.
+  // Once the window reads as a phone, keep enough design width to stack in.
+  const fit = Math.min(innerWidth / 1280, innerHeight / 720) * zoom
+  baselineScale = !desktop ? 1 : innerWidth < 768 ? Math.max(1, Math.min(fit, innerWidth / 400)) : fit
   shell.toggleAttribute('data-baseline', desktop)
+  shell.toggleAttribute('data-zoomed', desktop && zoom > 1)
   shell.style.zoom = desktop && baselineScale !== 1 ? String(baselineScale) : ''
   if (desktop) {
     shell.style.setProperty('--stage-height', innerHeight / baselineScale + 'px')
@@ -28,25 +42,26 @@ function updateBaseline() {
     shell.style.removeProperty('--stage-height')
     shell.style.removeProperty('--header-height')
   }
+  const was = narrow
+  narrow = shell.clientWidth < 768
+  if (narrow !== was) setMenu(false)
 }
 updateBaseline()
 new ResizeObserver(measureHeader).observe(header)
 function setMenu(open) {
-  menu.hidden = !narrow.matches
-  nav.hidden = narrow.matches && !open
+  menu.hidden = !narrow
+  nav.hidden = narrow && !open
   menu.setAttribute('aria-expanded', String(open))
 }
 menu.onclick = () => {
   setMenu(nav.hidden)
   if (!nav.hidden) nav.querySelector('a').focus()
 }
-narrow.onchange = () => setMenu(false)
-setMenu(false)
 document.addEventListener('click', (e) => {
   if (!menu.contains(e.target)) setMenu(false)
 })
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && narrow.matches && !nav.hidden) {
+  if (e.key === 'Escape' && narrow && !nav.hidden) {
     setMenu(false)
     menu.focus()
   }
@@ -64,7 +79,6 @@ const live = all('.live')
 const beam = $('.beam')
 const peek = $('.peek')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
-const stacked = matchMedia('(width < 1000px)')
 const DRAW = 1500
 const HOLD = 2400
 let current = 0
@@ -103,7 +117,7 @@ function lines(button) {
     pick,
     $('#done'),
   ].map(box)
-  if (shell.hasAttribute('data-baseline') || !stacked.matches)
+  if (shell.clientWidth >= 1000)
     return [
       curve(ask, hub),
       curve(hub, family),
@@ -591,8 +605,8 @@ function locate() {
 // on one side, the edge on the other and the brackets in the middle.
 function arrange(h, a) {
   const { w, x, y } = stage
-  const copy = narrow.matches ? 14 : ($('.hero > p').getBoundingClientRect().right - h.left) / baselineScale + 20
-  const top = narrow.matches ? ($('#line').getBoundingClientRect().bottom - h.top) / baselineScale + 6 : 22
+  const copy = narrow ? 14 : ($('.hero > p').getBoundingClientRect().right - h.left) / baselineScale + 20
+  const top = narrow ? ($('#line').getBoundingClientRect().bottom - h.top) / baselineScale + 6 : 22
   const rx = Math.min(430, x - copy, w - x - 24)
   const ry = Math.min(460, y - top)
   const ix = Math.min((a.width / baselineScale) * 0.44, rx * 0.72)
@@ -614,7 +628,7 @@ function arrange(h, a) {
     s.rest = [Math.cos(angle) * r, Math.sin(angle) * r]
   }
   // Push neighbours apart, so each one can be pointed at.
-  const gap = narrow.matches ? 21 : 29
+  const gap = narrow ? 21 : 29
   for (let round = 0; round < 60; round++) {
     for (let i = 0; i < sparks.length; i++)
       for (let j = i + 1; j < sparks.length; j++) {
@@ -713,7 +727,7 @@ function paint() {
       pen.stroke()
     }
     if (s.heat > 0.02) thread(s, x, y, ox, oy, 1 - past)
-    const size = s.size * (narrow.matches ? 0.8 : 1) * (1 + s.heat * 0.9 + wave * 0.35)
+    const size = s.size * (narrow ? 0.8 : 1) * (1 + s.heat * 0.9 + wave * 0.35)
     pen.globalAlpha = Math.min(1, (0.62 + wave * 0.38 + blow * 0.3 + s.heat * 0.4) * s.dim) * (1 - past)
     pen.drawImage(glow, x - size * 5, y - size * 5, size * 10, size * 10)
     pen.fillStyle = s.heat > 0.4 ? '#fff' : '#ffd9ae'

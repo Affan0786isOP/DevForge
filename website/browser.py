@@ -387,5 +387,60 @@ with sync_playwright() as pw:
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(url)
     expect(plain.locator('a[data-skill][href^="https://github.com/"]:visible')).to_have_count(total)
+    # Browser zoom keeps the window its size while the CSS viewport shrinks and
+    # devicePixelRatio grows. set_viewport_size resizes the window too, so it
+    # cannot imitate that: override the metrics of an unsized page instead.
+    sizes = """sels => sels.map((s) => {
+      const node = document.createTreeWalker(document.querySelector(s), NodeFilter.SHOW_TEXT,
+        (n) => n.textContent.trim() ? 1 : 2).nextNode()
+      const r = document.createRange(), i = node.textContent.search(/\\S/)
+      r.setStart(node, i)
+      r.setEnd(node, i + 1)
+      return r.getBoundingClientRect().height * devicePixelRatio
+    })"""
+    text = ["h1", ".hero > p:not(.instruction)", "#line", "#how p", ".find h2"]
+    for width, height in [(1280, 800), (1366, 768), (1920, 1080), (2560, 1440)]:
+        z = browser.new_page(no_viewport=True, reduced_motion="reduce")
+        z.set_default_timeout(5000)
+        z.on("pageerror", lambda error: errors.append(str(error)))
+        window = z.context.new_cdp_session(z)
+        previous = start = None
+        for zoom in [1, 1.1, 1.25, 1.5, 1.75, 2]:
+            at = (width, zoom)
+            window.send("Emulation.setDeviceMetricsOverride", {
+                "width": round(width / zoom), "height": round(height / zoom),
+                "screenWidth": width, "screenHeight": height,
+                "deviceScaleFactor": zoom, "mobile": False})
+            if not previous:
+                window.send("Browser.setWindowBounds", {
+                    "windowId": window.send("Browser.getWindowForTarget")["windowId"],
+                    "bounds": {"width": width, "height": height}})
+                z.goto(url)
+            else:
+                z.reload()
+            z.evaluate("document.fonts.ready")
+            assert z.evaluate("outerWidth") == width, (at, "window resized")
+            if zoom == 1:
+                assert z.evaluate("""Math.abs(getComputedStyle(document.querySelector('.page-shell')).zoom
+                  - Math.min(innerWidth / 1280, innerHeight / 720)) < 1e-4"""), at
+            now = z.evaluate(sizes, text)
+            if previous:
+                assert all(b > 1.02 * a for a, b in zip(previous, now)), (at, previous, now)
+            previous, start = now, start or now
+            assert z.evaluate("document.documentElement.scrollWidth <= innerWidth"), at
+        assert all(b >= 1.8 * a for a, b in zip(start, now)), (width, start, now)
+        # At 200% every window here is in the stacked layout.
+        z.locator("#menu").click()
+        z.locator('#links a[href="#how"]').click()
+        expect(z.locator("#links")).not_to_be_visible()
+        z.locator("input[type=search]").fill("security audit")
+        z.locator('[data-skill="security-audit"]').press("Enter")
+        expect(z.locator("#panel")).to_be_visible()
+        assert z.locator("#panel").evaluate("""el => {
+          const r = el.getBoundingClientRect()
+          return r.left >= -1 && r.right <= innerWidth + 1 &&
+            r.top >= -1 && r.bottom <= innerHeight + 1 && el.scrollWidth <= el.clientWidth
+        }"""), width
+        z.close()
     assert not errors, errors
     print("Catalogue browser checks passed")

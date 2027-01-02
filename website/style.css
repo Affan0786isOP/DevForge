@@ -81,6 +81,9 @@ body {
 }
 /* The JS-managed desktop shell uses canonical design units. Native dialogs
    are siblings, so their backdrop, dimensions and tap targets remain 1:1. */
+.page-shell {
+  container: shell / inline-size;
+}
 .page-shell[data-baseline] {
   min-height: var(--stage-height);
 }
@@ -1575,44 +1578,85 @@ dialog::backdrop {
   }
 }
 
-@media (width < 1000px) {
-  .page-shell:not([data-baseline]) .graph {
+/* Layout breakpoints measure the shell in design px, which browser zoom shrinks.
+   Only what sits outside the shell still asks the viewport. */
+@container shell (width < 1000px) {
+  .page-shell .graph {
     grid-template-columns: minmax(0, 360px);
     justify-content: center;
     justify-items: center;
     gap: 22px;
   }
-  .page-shell:not([data-baseline]) #families {
+  .page-shell #families {
     width: 100%;
     grid-template-columns: 1fr 1fr;
     gap: 6px 44px;
   }
-  .page-shell:not([data-baseline]) .graph > .node {
+  .page-shell .graph > .node {
     min-width: 150px;
   }
 }
 /* Starts the phone menu closed, before app.js has loaded. */
-@media (scripting: enabled) and (width < 768px) {
-  header:has(#menu[aria-expanded='false']) #links {
-    display: none;
+@media (scripting: enabled) {
+  @container shell (width < 768px) {
+    header:has(#menu[aria-expanded='false']) #links {
+      display: none;
+    }
   }
 }
 @media (width < 768px) {
   :root {
     --pad: max(6.4vw, env(safe-area-inset-left), env(safe-area-inset-right));
   }
-  h2,
-  .find h2,
-  #setup h2 {
+  h2 {
     font-size: clamp(38px, 12vw, 60px);
+  }
+  #top {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  /* Phones get bottom sheets. */
+  .sheet {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+    padding: 0 var(--pad) max(20px, env(safe-area-inset-bottom));
+  }
+  .grip {
+    display: grid;
+    place-items: center;
+    height: 34px;
+    touch-action: none;
+  }
+  .grip::before {
+    content: '';
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: #8595a6;
+  }
+  .sheet .done {
+    width: 100%;
+    justify-content: center;
+  }
+  #shortcuts {
+    display: none;
+  }
+  #panel {
+    width: 100%;
+    --end: max(24px, env(safe-area-inset-bottom));
+    padding: max(16px, env(safe-area-inset-top)) var(--pad) var(--end);
+  }
+}
+@container shell (width < 768px) {
+  .page-shell > * {
+    --pad: max(6.4cqw, env(safe-area-inset-left), env(safe-area-inset-right));
   }
   header {
     padding: max(5px, env(safe-area-inset-top)) var(--pad);
-    gap: 4vw;
+    gap: 4cqw;
     flex-wrap: wrap;
-  }
-  header .brand {
-    font-size: 24px;
   }
   #menu {
     min-width: 44px;
@@ -1632,17 +1676,13 @@ dialog::backdrop {
   }
   .hero {
     padding: 20px var(--pad) 12px;
-    min-height: calc(100svh - 54px);
+    min-height: calc(var(--stage-height, 100svh) - 54px);
     display: flex;
     flex-direction: column;
     align-items: stretch;
     background: radial-gradient(90% 330px at 50% var(--glow-y, 84%), #6b2c0f, #3a1f1e 32%, #0a1c33 68%, transparent);
   }
-  h1 {
-    font-size: clamp(56px, 18.5vw, 100px);
-  }
   .hero > p:not(.instruction) {
-    font-size: 16px;
     margin: 16px 0;
   }
   .actions {
@@ -1655,10 +1695,10 @@ dialog::backdrop {
   .forge {
     margin: auto auto 0;
     padding-top: 90px;
-    width: min(58vw, 240px);
+    width: min(58cqw, 240px);
   }
   .caption {
-    width: calc(100vw - 2 * var(--pad));
+    width: calc(100cqw - 2 * var(--pad));
     margin-left: 50%;
     translate: -50%;
   }
@@ -1670,7 +1710,6 @@ dialog::backdrop {
   #how p {
     grid-row: 2;
     grid-column: 1/-1;
-    font-size: 16px;
   }
   .graph {
     margin-top: 14px;
@@ -1678,9 +1717,6 @@ dialog::backdrop {
   .find {
     padding: 72px var(--pad) 28px;
     text-align: left;
-  }
-  .find > p {
-    font-size: 16px;
   }
   form {
     gap: 8px;
@@ -1715,14 +1751,10 @@ dialog::backdrop {
     align-self: center;
     width: min(100%, 300px);
   }
-  .head h3 {
-    font-size: clamp(60px, 21vw, 120px);
-  }
   .family:nth-child(even) .head > div {
     order: 0;
   }
   .tagline {
-    font-size: 20px;
     margin: 16px 0 8px;
   }
   .rows {
@@ -1764,7 +1796,7 @@ dialog::backdrop {
     flex-wrap: wrap;
     justify-content: space-between;
     margin-bottom: 0;
-    gap: 2vw;
+    gap: 2cqw;
   }
   .bottom .brand {
     display: none;
@@ -1776,54 +1808,63 @@ dialog::backdrop {
     order: 3;
     flex-basis: 100%;
   }
-  #top {
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
-  }
-  /* Phones get bottom sheets. */
-  .sheet {
-    width: 100%;
-    max-width: 100%;
-    margin: auto 0 0;
-    border-radius: 14px 14px 0 0;
-    padding: 0 var(--pad) max(20px, env(safe-area-inset-bottom));
-  }
-  .grip {
-    display: grid;
-    place-items: center;
-    height: 34px;
-    touch-action: none;
-  }
-  .grip::before {
-    content: '';
-    width: 44px;
-    height: 5px;
-    border-radius: 3px;
-    background: #8595a6;
-  }
-  .sheet .done {
-    width: 100%;
-    justify-content: center;
-  }
-  #shortcuts {
-    display: none;
-  }
   #questions {
     padding: 56px var(--pad);
-  }
-  #questions h2 {
-    font-size: 44px;
   }
   #questions > div {
     grid-template-columns: 1fr;
   }
-  #panel {
-    width: 100%;
-    --end: max(24px, env(safe-area-inset-bottom));
-    padding: max(16px, env(safe-area-inset-top)) var(--pad) var(--end);
+  /* Phones get smaller type. Browser zoom into this layout keeps desktop
+     sizes, or text would shrink on the way. */
+  :where(.page-shell:not([data-zoomed])) h2,
+  :where(.page-shell:not([data-zoomed])) .find h2,
+  :where(.page-shell:not([data-zoomed])) #setup h2 {
+    font-size: clamp(38px, 12cqw, 60px);
+  }
+  :where(.page-shell:not([data-zoomed])) header .brand {
+    font-size: 24px;
+  }
+  :where(.page-shell:not([data-zoomed])) h1 {
+    font-size: clamp(56px, 18.5cqw, 100px);
+  }
+  :where(.page-shell:not([data-zoomed])) .hero > p:not(.instruction) {
+    font-size: 16px;
+  }
+  :where(.page-shell:not([data-zoomed])) #how p {
+    font-size: 16px;
+  }
+  :where(.page-shell:not([data-zoomed])) .find > p {
+    font-size: 16px;
+  }
+  :where(.page-shell:not([data-zoomed])) .head h3 {
+    font-size: clamp(60px, 21cqw, 120px);
+  }
+  :where(.page-shell:not([data-zoomed])) .tagline {
+    font-size: 20px;
+  }
+  :where(.page-shell:not([data-zoomed])) #questions h2 {
+    font-size: 44px;
+  }
+  :where(.page-shell[data-zoomed]) h1 {
+    font-size: clamp(56px, 18.5cqw, 128px);
+  }
+  :where(.page-shell[data-zoomed]) h2 {
+    font-size: clamp(38px, 12cqw, 60px);
+  }
+  :where(.page-shell[data-zoomed]) .find h2 {
+    font-size: clamp(38px, 12cqw, 76px);
+  }
+  :where(.page-shell[data-zoomed]) #setup h2 {
+    font-size: clamp(38px, 12cqw, 68px);
+  }
+  :where(.page-shell[data-zoomed]) #questions h2 {
+    font-size: clamp(38px, 12cqw, 68px);
+  }
+  :where(.page-shell[data-zoomed]) .head h3 {
+    font-size: clamp(60px, 21cqw, 132px);
   }
 }
-@media (min-width: 768px) {
+@container shell (width >= 768px) {
   #start {
     min-width: 196px;
   }
