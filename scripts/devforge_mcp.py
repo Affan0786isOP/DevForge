@@ -39,7 +39,9 @@ PAGE_BYTES = 64_000
 ALLOWED_ORIGINS = ["https://devforge.affan.co.in", "http://localhost", "http://localhost:*",
                    "http://127.0.0.1", "http://127.0.0.1:*"]
 Lane = Literal["domain", "software"]
-READABLE = (SKILLS.resolve(), (d.ROOT / ".agent/rules").resolve())
+# The last entry is one file that a skill links to, not its folder.
+READABLE = (SKILLS.resolve(), (d.ROOT / ".agent/rules").resolve(),
+            (d.ROOT / "docs/skill-design-guidelines.md").resolve())
 
 
 def load():

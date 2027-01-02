@@ -105,6 +105,19 @@ class Lookup(unittest.TestCase):
             with self.assertRaises(ValueError, msg=bad):
                 m.read_reference(bad)
 
+    def test_only_the_linked_design_guideline_is_readable_from_docs(self):
+        guideline = (d.ROOT / "docs/skill-design-guidelines.md").read_bytes().decode("utf-8-sig")
+        # As linked from writing-skills, from the shared rule, and normalized by the client.
+        for path in ("writing-skills/../../../docs/skill-design-guidelines.md",
+                     "../rules/../../docs/skill-design-guidelines.md", "../../docs/skill-design-guidelines.md"):
+            self.assertEqual(m.read_reference(path)["content"], guideline, path)
+        for bad in ("../../docs", "../../docs/native-routing.md", "../../docs/third-party-notices.md",
+                    "../../docs/skill-design-guidelines.md/../native-routing.md",
+                    "../../docs/skill-design-guidelines.md/../../README.md",
+                    "../../docs/skill-design-guidelines.md.bak", "../../docs/skill-design-guidelines.md/x"):
+            with self.subTest(path=bad), self.assertRaisesRegex(ValueError, "outside|No such file"):
+                m.read_reference(bad)
+
     def test_route_and_clean_stay_linear_and_equivalent(self):
         old_pattern = re.compile(
             r'(?ms)^\s*>[^\n]*|~~~.*?(?:~~~|\Z)|\x60{3}.*?(?:\x60{3}|\Z)|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|‘(?:[^’]|’(?=\w))*’|(?<!\w)\x27[^\x27]*\x27'
@@ -320,21 +333,26 @@ class Protocol(unittest.TestCase):
     def test_http_answers_without_a_session(self):
         from starlette.testclient import TestClient
 
-        call = {"name": "get_skill", "arguments": {"name": "uiforge"}}
         with TestClient(m.http_app(), base_url="https://example.com") as client:
-            reply = client.post(
-                "/mcp",
-                json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": call},
-                headers={"Accept": "application/json, text/event-stream"},
-            )
+            reply = self.call(client, "get_skill", name="uiforge")
         self.assertEqual(reply.status_code, 200, reply.text)
         self.assertEqual(reply.json()["result"]["structuredContent"]["status"], "match")
 
     HEADERS = {"Accept": "application/json, text/event-stream"}
+    VERSION = "2026-07-28"
 
     def post(self, client, method, params=None, **headers):
-        return client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}},
-                           headers=self.HEADERS | headers)
+        """A current-protocol request: version and routing headers, and per-request metadata."""
+        params = (params or {}) | {"_meta": {
+            "io.modelcontextprotocol/protocolVersion": self.VERSION,
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {"name": "t", "version": "1"},
+        }}
+        routing = {"MCP-Protocol-Version": self.VERSION, "Mcp-Method": method}
+        if method == "tools/call":
+            routing["Mcp-Name"] = params["name"]
+        return client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
+                           headers=self.HEADERS | routing | headers)
 
     def call(self, client, name, /, **arguments):
         return self.post(client, "tools/call", {"name": name, "arguments": arguments})
@@ -432,23 +450,71 @@ class Protocol(unittest.TestCase):
 
         self.assertEqual(asyncio.run(over_stdio()), -32602)
 
-    def test_current_protocol_path_is_guarded_too(self):
+    def test_current_protocol_discovery_and_headers(self):
         from starlette.testclient import TestClient
 
-        version = "2026-07-28"
-        meta = {"io.modelcontextprotocol/protocolVersion": version, "io.modelcontextprotocol/clientCapabilities": {},
-                "io.modelcontextprotocol/clientInfo": {"name": "t", "version": "1"}}
-
-        def call(client, name, arguments, **headers):
-            return self.post(client, "tools/call", {"name": name, "arguments": arguments, "_meta": meta},
-                             **{"MCP-Protocol-Version": version, "Mcp-Method": "tools/call", "Mcp-Name": name}, **headers)
-
         with TestClient(m.http_app(), base_url="https://example.com") as client:
-            good = call(client, "search", {"query": "color-expert"})
-            self.assertEqual(good.json()["result"]["resultType"], "complete", good.text)
-            self.assertEqual(call(client, "no_such_tool", {}).json()["error"]["code"], -32602)
-            self.assertTrue(call(client, "search", {"query": "x", "limit": "5"}).json()["result"]["isError"])
-            self.assertEqual(call(client, "search", {"query": "x"}, Origin="https://unrelated.example").status_code, 403)
+            found = self.post(client, "server/discover").json()["result"]
+            self.assertEqual(found["resultType"], "complete")
+            self.assertIn(self.VERSION, found["supportedVersions"])
+            self.assertEqual(found["instructions"], m.INSTRUCTIONS)
+            listed = self.post(client, "tools/list").json()["result"]
+            self.assertEqual({t["name"] for t in listed["tools"]}, {"route", "get_skill", "search", "read_reference"})
+            search = {"name": "search", "arguments": {"query": "color-expert"}}
+            self.assertEqual(self.post(client, "tools/call", search).json()["result"]["resultType"], "complete")
+            for headers, code in (({"Mcp-Method": "tools/list"}, -32020), ({"Mcp-Name": "route"}, -32020),
+                                  ({"MCP-Protocol-Version": "2099-01-01"}, -32020)):
+                with self.subTest(headers=headers):
+                    reply = self.post(client, "tools/call", search, **headers)
+                    self.assertEqual((reply.status_code, reply.json()["error"]["code"]), (400, code), reply.text)
+            # The header and the request's own metadata agree on a version the server does not speak.
+            with patch.object(Protocol, "VERSION", "2099-01-01"):
+                reply = self.post(client, "tools/call", search)
+            self.assertEqual((reply.status_code, reply.json()["error"]["code"]), (400, -32022), reply.text)
+
+    def test_legacy_protocol_is_guarded_too(self):
+        from starlette.testclient import TestClient
+
+        version = "2025-11-25"
+        with TestClient(m.http_app(), base_url="https://example.com") as client:
+            def send(method, params, **headers):
+                return client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
+                                   headers=self.HEADERS | {"MCP-Protocol-Version": version} | headers)
+
+            started = send("initialize", {"protocolVersion": version, "capabilities": {},
+                                          "clientInfo": {"name": "t", "version": "1"}})
+            self.assertEqual(started.json()["result"]["protocolVersion"], version)
+            call = {"name": "get_skill", "arguments": {"name": "color-expert"}}
+            self.assertIn("lane_notice", send("tools/call", call).json()["result"]["structuredContent"])
+            self.assertEqual(send("tools/call", {"name": "no_such_tool"}).json()["error"]["code"], -32602)
+            self.assertEqual(send("tools/call", call, Origin="https://unrelated.example").status_code, 403)
+
+    def test_resets_return_the_full_fresh_response_on_any_instance(self):
+        from starlette.testclient import TestClient
+
+        with TestClient(m.http_app(), base_url="https://example.com") as one, \
+                TestClient(m.http_app(), base_url="https://example.com") as other:
+            def get(client, **arguments):
+                found = self.call(client, "get_skill", name="color-expert", **arguments).json()["result"]
+                self.assertFalse(found["isError"], found)
+                found["structuredContent"].pop("lane_notice", None)
+                return found["structuredContent"]
+
+            fresh = {lane: get(one, lane=lane, reuse_state={}) for lane in ("software", "domain")}
+            software, domain = fresh["software"]["state"], fresh["domain"]["state"]
+            # State from one instance is honoured by another.
+            self.assertEqual(get(other, lane="software", reuse_state=software)["content"], [])
+            for arguments, lane in (
+                ({"reuse_state": {}}, "software"),
+                ({"reuse_state": software | {"context_lost": True}}, "software"),
+                ({"lane": "software", "reuse_state": software | {"scope_changed": True}}, "software"),
+                ({"lane": "software", "reuse_state": software | {"project_changed": True}}, "software"),
+                ({"lane": "software", "reuse_state": domain}, "software"),
+                ({"reuse_state": domain}, "software"),
+                ({"lane": "domain", "reuse_state": software}, "domain"),
+            ):
+                with self.subTest(arguments=arguments):
+                    self.assertEqual(get(other, **arguments), fresh[lane])
 
     def test_wire_responses_stay_under_the_cap(self):
         from starlette.testclient import TestClient
