@@ -49,7 +49,7 @@ Subagent (general-purpose):
 
     ## Read-Only Review
 
-    Your review is read-only on this checkout. Do not mutate the working tree, the index, HEAD, or branch state in any way. Use tools like `git show`, `git diff`, and `git log` to inspect history. If you need a working copy of a different revision, check it out into a separate temporary directory (e.g. `git worktree add /tmp/review-[SHA] [SHA]`) — never move HEAD on this checkout.
+    Your review is read-only on this checkout. Do not mutate the working tree, the index, HEAD, or branch state in any way. Use tools like `git show`, `git diff`, and `git log` to inspect history. If you need a working copy of a different revision, use a temporary clone, which registers nothing in this repository: `git clone --quiet --no-checkout . <new temporary directory>`, then `git -C <that directory> checkout --quiet [SHA]`. Delete the directory when you finish — never move HEAD on this checkout.
 
     ## You Do Not Dispatch Subagents
 
@@ -94,6 +94,10 @@ Subagent (general-purpose):
 
     ## Calibration
 
+    Report every issue you can substantiate, including minor ones. Label severity
+    and say how sure you are instead of leaving one out; the caller decides what to
+    act on.
+
     Categorize issues by actual severity. Not everything is Critical.
     Acknowledge what was done well before listing issues — accurate praise
     helps the implementer trust the rest of the feedback.
@@ -124,6 +128,9 @@ Subagent (general-purpose):
     - What's wrong
     - Why it matters
     - How to fix (if not obvious)
+    - Introduced, worsened or pre-existing, with the evidence (the diff hunk, or the
+      same code at the base revision). Keep pre-existing issues out of the merge
+      verdict unless the change depends on them.
 
     ### Recommendations
     [Improvements for code quality, architecture, or process]

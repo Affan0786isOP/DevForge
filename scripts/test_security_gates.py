@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -61,7 +62,9 @@ case $url in
   *firebaseio*|*googleapis*) reply 403 '{"error":"PERMISSION_DENIED"}' ;;
   */auth/v1/signup) reply 422 '{"error_code":"signup_disabled"}' ;;
   */rest/v1/profiles*) reply 403 '{"code":"42501"}' ;;
-  */rest/v1/*) [ "$method" = PATCH ] && reply 401 '{"code":"42501"}'; reply 200 '[]' ;;
+  */rest/v1/*) case $method:${CURL_PATCH:-} in
+      PATCH:no-row) reply 200 '[]' ;; PATCH:changed) reply 200 '[{"id":"row-1","role":"admin"}]' ;;
+      PATCH:*) reply 401 '{"code":"42501"}' ;; *) reply 200 '[]' ;; esac ;;
   http://localhost:3000/api/me) [ -f "$STATE/started" ] && reply 401 no; dead 7 ;;
   http://localhost:3000/) reply 200 ok ;;
   */.well-known/security.txt) reply 200 'Expires: 2999-01-01T00:00:00Z' ;;
@@ -153,7 +156,7 @@ ENV = {
     "ANON": "dummy-anon", "TABLE": "notes", "GATE_EMAIL": "gate@example.test", "FB_PROJECT": "demo",
     "FB_BUCKET": "demo.example", "DOMAIN": "example.test", "IP": "192.0.2.1", "DB_URL": "dummy", "COOKIE_A": "a",
     "COOKIE_B": "b", "TEST_USER": "u", "EVT": "evt_dummy", "SUB": "sub_dummy", "MY_ID": "u", "MY_JWT": "dummy",
-    "GATE_ALLOW_WRITES": "1",
+    "GATE_ALLOW_WRITES": "1", "ROW_ID": "row-1",
 }
 
 
@@ -274,6 +277,28 @@ class GateTest(unittest.TestCase):
             self.assertTrue(any(line.startswith(expected) for line in results["PASS"]), expected)
         manual = r"printed above|compare the two timings|embed ->"
         self.assertEqual([line for line in results["NOT CHECKED"] if not re.search(manual, line)], [])
+
+    def test_anon_patch_is_judged_by_whether_a_row_changed(self):
+        # RLS USING refuses silently: zero rows and no error.
+        gate = [b for b in blocks() if "GATE 3 -> 4" in b and "anon PATCH" in b]
+        stubs = {**CLEAN, "git": f'exec "{self.real["git"]}" "$@"'}
+        for name, mode, env, expected in (
+                ("rls", "no-row", {}, "PASS"), ("open", "changed", {}, "FAIL"),
+                ("no-row-id", "no-row", {"ROW_ID": ""}, "NOT CHECKED"),
+                ("no-writes", "changed", {"GATE_ALLOW_WRITES": ""}, "NOT CHECKED")):
+            results = self.run_blocks(f"patch-{name}", stubs, gate, CURL_PATCH=mode, **env)
+            found = [kind for kind, lines in results.items() for line in lines if "anon PATCH" in line]
+            self.assertEqual(found, [expected], name)
+
+    def test_agent_rules_gate_does_not_require_one_vendor(self):
+        gate = [b for b in blocks() if "repo-specific agent security rules" in b]
+        stubs = {**CLEAN, "git": f'exec "{self.real["git"]}" "$@"'}
+        neutral = {k: v for k, v in FIXTURE.items() if not k.startswith(".claude/claude-") and k != ".claude/security-patterns.yaml"}
+        neutral.update({"AGENTS.md": "Never commit a secret.\n", ".semgrep.yml": "rules:\n  - id: x\n    pattern: queryRawUnsafe\n"})
+        with mock.patch.dict(FIXTURE, neutral, clear=True):
+            results = self.run_blocks("neutral", stubs, gate)
+        for expected in ("repo-specific agent security rules", "at least one deterministic"):
+            self.assertTrue(any(line.startswith(expected) for line in results["PASS"]), (expected, results["FAIL"]))
 
     def test_probe_live_does_not_call_a_partial_run_clean(self):
         stub = self.root / "probe/bin/curl"

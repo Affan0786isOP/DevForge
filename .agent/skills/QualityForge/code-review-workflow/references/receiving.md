@@ -27,7 +27,7 @@ WHEN receiving code review feedback:
 ## Forbidden Responses
 
 **NEVER:**
-- "You're absolutely right!" (explicit instruction-file violation)
+- "You're absolutely right!" (agreement before you have checked)
 - "Great point!" / "Excellent feedback!" (performative)
 - "Let me implement that now" (before verification)
 
@@ -41,10 +41,11 @@ WHEN receiving code review feedback:
 
 ```
 IF any item is unclear:
-  STOP - do not implement anything yet
-  ASK for clarification on unclear items
+  ASK for clarification on it
+  HOLD it and every item that depends on it or touches the same design decision
+  PROCEED with clear, independent items and say which ones you held
 
-WHY: Items may be related. Partial understanding = wrong implementation.
+WHY: Related items built on partial understanding come out wrong. Unrelated ones do not need to wait.
 ```
 
 **Example:**
@@ -52,8 +53,9 @@ WHY: Items may be related. Partial understanding = wrong implementation.
 your human partner: "Fix 1-6"
 You understand 1,2,3,6. Unclear on 4,5.
 
-❌ WRONG: Implement 1,2,3,6 now, ask about 4,5 later
-✅ RIGHT: "I understand items 1,2,3,6. Need clarification on 4 and 5 before proceeding."
+❌ WRONG: Implement 1,2,3,6 and stay silent about 4,5
+✅ RIGHT: "Doing 1,2,3,6, which do not depend on the others. Need clarification on 4 and 5: [question]."
+✅ RIGHT, if 4 or 5 could change how 1,2,3,6 are built: ask first.
 ```
 
 ## Source-Specific Handling
@@ -101,7 +103,7 @@ IF reviewer suggests "implementing properly":
 
 ```
 FOR multi-item feedback:
-  1. Clarify anything unclear FIRST
+  1. Ask about unclear items and hold whatever depends on them
   2. Then implement in this order:
      - Blocking issues (breaks, security)
      - Simple fixes (typos, imports)
@@ -138,14 +140,9 @@ When feedback IS correct:
 
 ❌ "You're absolutely right!"
 ❌ "Great point!"
-❌ "Thanks for catching that!"
-❌ "Thanks for [anything]"
-❌ ANY gratitude expression
 ```
 
-**Why no thanks:** Actions speak. Just fix it. The code itself shows you heard the feedback.
-
-**If you catch yourself about to write "Thanks":** DELETE IT. State the fix instead.
+A short thanks is fine. It never replaces checking the claim and stating what changed.
 
 ## Gracefully Correcting Your Pushback
 
@@ -170,7 +167,7 @@ State the correction factually and move on.
 | Batch without testing | One at a time, test each |
 | Assuming reviewer is right | Check if breaks things |
 | Avoiding pushback | Technical correctness > comfort |
-| Partial implementation | Clarify all items first |
+| Silent partial implementation | Say which items are held and why |
 | Can't verify, proceed anyway | State limitation, ask for direction |
 
 ## Real Examples
@@ -197,7 +194,7 @@ Reviewer: "Implement proper metrics tracking with database, date filters, CSV ex
 ```
 your human partner: "Fix items 1-6"
 You understand 1,2,3,6. Unclear on 4,5.
-✅ "Understand 1,2,3,6. Need clarification on 4 and 5 before implementing."
+✅ "1,2,3,6 are independent, doing them now. What should 4 and 5 do when [case]?"
 ```
 
 ## GitHub Thread Replies

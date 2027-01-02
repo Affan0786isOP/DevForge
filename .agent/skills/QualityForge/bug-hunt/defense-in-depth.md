@@ -4,7 +4,7 @@
 
 When you fix a bug caused by invalid data, adding validation at one place feels sufficient. But that single check can be bypassed by different code paths, refactoring, or mocks.
 
-**Core principle:** Validate at EVERY layer data passes through. Make the bug structurally impossible.
+**Core principle:** Where the bad data crosses a trust boundary or reaches a destructive operation, validate at each of those points so that one bypass cannot cause the damage. Elsewhere, one check at the source is enough: every extra layer must answer a named bypass path.
 
 ## Why Multiple Layers
 
@@ -94,7 +94,7 @@ When you find a bug:
 
 1. **Trace the data flow** - Where does bad value originate? Where used?
 2. **Map all checkpoints** - List every point data passes through
-3. **Add validation at each layer** - Entry, business, environment, debug
+3. **Add checks where they are needed** - At the entry point, plus each trust boundary or destructive operation that a named path can reach without it
 4. **Test each layer** - Try to bypass layer 1, verify layer 2 catches it
 
 ## Example from Session
@@ -123,4 +123,4 @@ All four layers were necessary. During testing, each layer caught bugs the other
 - Edge cases on different platforms needed environment guards
 - Debug logging identified structural misuse
 
-**Don't stop at one validation point.** Add checks at every layer.
+**Don't stop at one validation point when another path reaches a destructive operation or crosses a trust boundary.** A layer with no such path is complexity without a requirement.

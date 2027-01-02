@@ -49,7 +49,7 @@ COOKIE_A='session=<a real session cookie for your own test account>'
 
 ## 1. `BAAS-01` — Row Level Security never enabled on a public table
 
-**Mechanism.** PostgREST exposes every table in the `public` schema at `https://<ref>.supabase.co/rest/v1/<table>` to anyone holding the publishable key — which is in the shipped bundle by design. Row Level Security is the only thing between that URL and the rows. Supabase enables RLS by default **only for tables created in the Table Editor**; their docs say plainly that if you create a table in raw SQL or the SQL editor you must enable RLS yourself. Coding agents emit raw SQL migrations. That is the unprotected path, and the app works perfectly during development because the developer is logged in.
+**Mechanism.** PostgREST serves `public`-schema tables at `https://<ref>.supabase.co/rest/v1/<table>` to anyone holding the publishable key — which is in the shipped bundle by design — as far as table grants allow. Which tables have grants depends on the project's age and settings: since 30 May 2026 new projects no longer grant new `public` tables automatically, and from 30 October 2026 the same applies to tables created afterwards in existing projects, while existing tables keep their grants ([Supabase changelog 45329](https://supabase.com/changelog/45329)). Check grants and Row Level Security: on every granted table, RLS is the only thing between that URL and the rows. Supabase enables RLS by default **only for tables created in the Table Editor**; their docs say plainly that if you create a table in raw SQL or the SQL editor you must enable RLS yourself. Coding agents emit raw SQL migrations. That is the unprotected path, and the app works perfectly during development because the developer is logged in.
 
 **Why it ranks first.** Prevalence: the default is against you on exactly the path agents use. Discoverability: zero effort — the OpenAPI root at `/rest/v1/` self-documents every table and RPC, and one `curl` returns rows. Blast radius: the whole database, read **and** write, since `POST`/`PATCH`/`DELETE` work through the same interface.
 
@@ -244,10 +244,14 @@ Sources: `github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw` · 
 **Fastest detection.**
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' -H 'x-middleware-subrequest: middleware' "$APP/api/admin/users"
+# control first, then both header shapes: one value (before 13.2) and five (13.2+)
+p="$APP/api/admin/users"; five=middleware:middleware:middleware:middleware:middleware
+curl -s -o /dev/null -w 'control %{http_code}\n' "$p"
+curl -s -o /dev/null -w 'one     %{http_code}\n' -H 'x-middleware-subrequest: middleware' "$p"
+curl -s -o /dev/null -w 'five    %{http_code}\n' -H "x-middleware-subrequest: $five" "$p"
 ```
 
-*True positive:* anything other than a 401/403 — you reached an admin route with a header. This probe is logged on the target, so run it against your own app knowingly.
+*True positive:* the control is blocked (a redirect to login, 401, 403 or 404) and a header request returns 200. An unchanged status is not a bypass, and a control that already returns 200 means the path is public. This probe is logged on the target, so run it against your own app knowingly.
 
 The structural version of the check, which matters even on a fully patched Next.js:
 
@@ -257,17 +261,14 @@ for f in $(find app -name route.ts); do grep -qE 'auth\(|getUser\(|getSession\('
 
 On Next.js 16+ the middleware file is `proxy.ts` — grep for both names.
 
-**Minimal correct fix.** Upgrade, strip the header at the proxy, and re-check identity **inside** every handler, action and server component. Treat middleware as UX.
+**Minimal correct fix.** Upgrade, and re-check identity **inside** every handler, action and server component. Treat middleware as UX. If you cannot upgrade yet, drop `x-middleware-subrequest` from external requests before they reach Next.js, at a reverse proxy or WAF (nginx: `proxy_set_header x-middleware-subrequest "";`). A check inside the middleware does not help, because the header makes Next.js skip the middleware. The advisory says Vercel-hosted deployments are protected automatically.
 
 ```ts
 // middleware.ts — UX only. Never the authorization boundary.
 import { NextResponse, type NextRequest } from 'next/server'
 
 export function middleware(req: NextRequest) {
-  // defence in depth: refuse the bypass header outright
-  if (req.headers.has('x-middleware-subrequest')) {
-    return new NextResponse('Bad Request', { status: 400 })
-  }
+  // redirects and other UX only; a request can reach the handler without passing here
   return NextResponse.next()
 }
 export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'] }

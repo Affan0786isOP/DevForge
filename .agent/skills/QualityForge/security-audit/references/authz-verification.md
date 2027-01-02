@@ -802,7 +802,7 @@ describe('orgs/{orgId}/docs', () => {
 ```
 
 ```bash
-npm i -D @firebase/rules-unit-testing firebase vitest
+npm i -D @firebase/rules-unit-testing firebase vitest firebase-tools@16.0.1
 npx firebase emulators:exec "npx vitest run"
 ```
 

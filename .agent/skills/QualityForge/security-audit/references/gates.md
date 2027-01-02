@@ -238,7 +238,11 @@ else N "DNSSEC DS record (needs DOMAIN, dig and a resolver answer)"; fi
 # .npmrc  (repo AND ~/.npmrc)
 ignore-scripts=true
 save-exact=true
+min-release-age=7            # days; npm 11.10.0+
+strict-allow-scripts=true    # npm 11.16.0+; applies once ignore-scripts is removed
 ```
+
+npm 12 blocks dependency install scripts unless `allowScripts` in the root `package.json` allows them. `ignore-scripts=true` overrides that allowlist, so no dependency script runs even when approved; drop the line only when you rely on the allowlist.
 
 ```yaml
 # .github/dependabot.yml — cooldown is the control that actually works
@@ -321,9 +325,12 @@ if [ -f package-lock.json ]; then
     && F "lockfile resolves off-registry" || P "lockfile resolves to registry.npmjs.org only"
 else N "lockfile registry (no package-lock.json: check your package manager's lockfile)"; fi
 
-[ -f .claude/claude-security-guidance.md ] && [ -f .claude/security-patterns.yaml ] \
+# Any agent's instruction file counts when it states security rules.
+[ -f .claude/claude-security-guidance.md ] \
+  || grep -qisE 'secur|secret|authoriz' AGENTS.md CLAUDE.md GEMINI.md .github/copilot-instructions.md \
   && P "repo-specific agent security rules committed" || F "repo-specific agent security rules committed"
-grep -qE 'NEXT_PUBLIC_\[A-Z_\]\*\(KEY\|SECRET\|TOKEN\|PASSWORD\)|queryRawUnsafe' .claude/security-patterns.yaml 2>/dev/null \
+grep -qsE 'NEXT_PUBLIC_\[A-Z_\]\*\(KEY\|SECRET\|TOKEN\|PASSWORD\)|queryRawUnsafe' .claude/security-patterns.yaml \
+  || grep -rqsE '^[[:space:]]*(- )?pattern(s|-either|-regex)?:' .semgrep .semgrep.yml .semgrep.yaml semgrep.yml \
   && P "at least one deterministic repo rule" || F "at least one deterministic repo rule"
 
 # [ATTEST] screen check: Settings -> Advanced Security -> push protection ON (off by default)
@@ -356,7 +363,7 @@ else N "auto-dismissed dependabot alerts (gh missing or could not read them)"; f
 
 **Lane B note.** Fully runnable. Lane B repos still have a `package.json`, a lockfile, a CI config and an agent footprint — this gate is where a client-only project has the most to gain, because it has no server-side controls to fall back on.
 
-**Lane C substitution.** PyPI has **no `--ignore-scripts` equivalent**; the litellm/telnyx April 2026 incident used a `.pth` file, which CPython's `site` module executes "at every Python startup, regardless of whether a particular module is actually going to be used" (`litellm==1.82.8` was live 2h32m with over 119,000 downloads, GHSA-98x5-vq43-vc5p). Replace the `.npmrc` line with a hash-pinned lockfile check and `pip index versions <name>` for hallucination checks:
+**Lane C substitution.** PyPI has **no `--ignore-scripts` equivalent**; the litellm/telnyx March 2026 incident used a `.pth` file, which CPython's `site` module executes "at every Python startup, regardless of whether a particular module is actually going to be used" (GHSA-5mg7-485q-xm76; PyPI reports a 2h32m exposure and over 119,000 downloads of the compromised `litellm` releases). Replace the `.npmrc` line with a hash-pinned lockfile check and `pip index versions <name>` for hallucination checks:
 
 ```bash
 . "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
@@ -382,12 +389,16 @@ revoke update on public.profiles from anon, authenticated;
 grant  update (display_name, avatar_url, bio) on public.profiles to authenticated;
 
 -- 2. a trigger that pins the columns a policy cannot see
+-- Pins client roles only: a billing webhook running as service_role must still be able to write.
+-- Keep it security invoker (the default); under security definer current_user is the function owner.
 create or replace function public.pin_privileged_columns()
-returns trigger language plpgsql security definer set search_path = '' as $$
+returns trigger language plpgsql set search_path = '' as $$
 begin
-  new.role     := old.role;
-  new.credits  := old.credits;
-  new.is_pro   := old.is_pro;
+  if current_user in ('anon', 'authenticated') then
+    new.role     := old.role;
+    new.credits  := old.credits;
+    new.is_pro   := old.is_pro;
+  end if;
   return new;
 end $$;
 create trigger pin_privileged_columns before update on public.profiles
@@ -430,7 +441,7 @@ match /users/{uid} {
 The gate is **external**, with the public key, from outside the app. Every line sends a request to a deployment, so the owner runs it, against staging.
 
 ```bash
-# GATE 3 -> 4   OWNER-RUN: live probes. Needs curl; export URL=https://<ref>.supabase.co ANON=<publishable key> TABLE=<table>
+# GATE 3 -> 4   OWNER-RUN: live probes. Needs curl; export URL=https://<ref>.supabase.co ANON=<publishable key> TABLE=<table> ROW_ID=<seeded row id>
 . "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
 if [ -n "${URL:-}" ] && [ -n "${ANON:-}" ] && [ -n "${TABLE:-}" ]; then
@@ -444,15 +455,21 @@ if [ -n "${URL:-}" ] && [ -n "${ANON:-}" ] && [ -n "${TABLE:-}" ]; then
     esac
   else N "anon SELECT (no response)"; fi
 
-  # targets an id that matches no row
-  if http "$URL/rest/v1/$TABLE?id=eq.00000000-0000-0000-0000-000000000000" -X PATCH \
-       -H "apikey: $ANON" -H 'Content-Type: application/json' -d '{"role":"admin"}'; then
-    case $CODE:$BODY in
-      *'Invalid API key'*|*'No API key'*|404:*|5??:*) N "anon PATCH (HTTP $CODE: check the URL, key and table name)" ;;
-      401:*|403:*) P "anon PATCH refused ($CODE)" ;;
-      *) F "anon PATCH accepted ($CODE) — mass assignment open" ;;
-    esac
-  else N "anon PATCH (no response)"; fi
+  # WRITES: if the check fails, this changes the row. Seed a throwaway row on staging and export ROW_ID=<its id>.
+  # RLS refuses silently (200 and no rows), so judge by whether a row came back. A wrong ROW_ID also returns [].
+  if [ -z "${ROW_ID:-}" ]; then N "anon PATCH (set ROW_ID to a seeded throwaway row)"
+  elif writes "anon PATCH"; then
+    if http "$URL/rest/v1/$TABLE?id=eq.$ROW_ID" -X PATCH -H "apikey: $ANON" -H 'Content-Type: application/json' \
+         -H 'Prefer: return=representation' -d '{"role":"admin"}'; then
+      case $CODE:$BODY in
+        *'Invalid API key'*|*'No API key'*|404:*|5??:*) N "anon PATCH (HTTP $CODE: check the URL, key and table name)" ;;
+        '200:[]') P "anon PATCH changed no row" ;;
+        200:\[*) F "BAAS-08: anon PATCH changed a row — mass assignment open" ;;
+        401:*|403:*) P "anon PATCH refused ($CODE)" ;;
+        *) N "anon PATCH (HTTP $CODE: inspect the response)" ;;
+      esac
+    else N "anon PATCH (no response)"; fi
+  fi
 else
   N "anon SELECT (set URL, ANON and TABLE)"; N "anon PATCH (set URL, ANON and TABLE)"
 fi
@@ -1168,7 +1185,7 @@ if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = false ] \
 else N "lockfile age (not a Git repository with full history)"; fi
 
 { [ -f .github/dependabot.yml ] || [ -f renovate.json ]; } && P "update automation exists" || F "no update automation"
-grep -rqs 'minimumReleaseAge\|cooldown' .npmrc pnpm-workspace.yaml .github/dependabot.yml \
+grep -rqs 'minimumReleaseAge\|min-release-age\|cooldown' .npmrc pnpm-workspace.yaml .github/dependabot.yml \
   && P "release-age cooldown configured" || F "no cooldown — a 2.5-hour compromise window reaches you"
 
 # the refactor tripwire: authz lines deleted in the working diff
