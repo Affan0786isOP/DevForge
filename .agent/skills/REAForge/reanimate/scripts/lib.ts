@@ -128,6 +128,62 @@ export function frameSet(dir:string) {
   }
   return {files,...size,meta};
 }
+// Source presentation times covering [start,end] (seconds). The coarsest gap bounds what the recording can time.
+// shortcut: frames a recorder duplicated into a higher rate look like real samples; decode and compare them if that matters.
+export function sourceTiming(pts:number[],start:number,end:number):{timestampsMs:number[],intervalMs:number}|null {
+  const t=[...new Set(pts.filter(Number.isFinite))].sort((x,y)=>x-y);
+  if(!t.length)return null;
+  let lo=0;while(lo+1<t.length&&t[lo+1]<=start)lo++;
+  const hi=t.findIndex(x=>x>=end),span=t.slice(lo,hi<0?t.length:hi+1);
+  if(span[0]>start)span.unshift(start);
+  if(hi<0)span.push(end);
+  const ms=(s:number)=>Math.round(s*1e6)/1e3;
+  const intervalMs=Math.max(...span.slice(1).map((x,i)=>ms(x-span[i])));
+  return intervalMs>0?{timestampsMs:span.map(x=>ms(x-start)),intervalMs}:null;
+}
+// Finest time difference two captures support, or null when a recording's source cadence is unknown.
+export function timingResolutionMs(ref:any,clone:any):number|null {
+  const period=1000/ref.fps;
+  if(ref.source!=="media")return period;
+  const source=[ref.sourceIntervalMs,clone.sourceIntervalMs];
+  return source.every(v=>typeof v==="number"&&Number.isFinite(v)&&v>0)?Math.max(period,...source):null;
+}
+export function assertComparable(ref:{files:string[],width:number,height:number,meta:any},clone:{files:string[],width:number,height:number,meta:any}) {
+  if(ref.files.length!==clone.files.length||ref.width!==clone.width||ref.height!==clone.height||ref.meta.fps!==clone.meta.fps)throw new Error("Incompatible frame counts, dimensions or frame rates; re-capture");
+  for(const key of ["source","clock","viewport","trigger","triggerFrame","duration","clip","crop","start","end","colorScheme","reducedMotion","scrollBy","waitBefore"]) {
+    if(JSON.stringify(ref.meta[key]??null)!==JSON.stringify(clone.meta[key]??null))throw new Error(`Incompatible evidence metadata: ${key}`);
+  }
+}
+// Route handler for an approved loopback origin. Playwright buffers a body before its size is visible, so the byte
+// limits are admission and accounting limits, not a memory cap; disposal and inFlight bound how many stay alive.
+export function loopbackRoute(origin:string,limits={requests:128,responseBytes:8*1024*1024,totalBytes:32*1024*1024,inFlight:4}) {
+  const stats={blocked:0,requests:0,receivedBytes:0},waiting:(()=>void)[]=[];
+  let active=0;
+  const block=async(route:any)=>{stats.blocked++;await route.abort().catch(()=>{});};
+  const handle=async(route:any)=>{
+    const request=route.request(),u=new URL(request.url());
+    if(++stats.requests>limits.requests||u.origin!==origin||u.username||u.password||!["GET","HEAD"].includes(request.method()))return block(route);
+    while(active>=limits.inFlight)await new Promise<void>(resolve=>waiting.push(resolve));
+    active++;
+    let response:any;
+    try{
+      if(stats.receivedBytes>limits.totalBytes)return await block(route);
+      // Do not follow redirects or forward authentication/cookie headers. Route interception is defense-in-depth,
+      // not a security sandbox or permission to visit unknown/untrusted content.
+      const headers={...request.headers()};delete headers.authorization;delete headers.cookie;delete headers["proxy-authorization"];
+      response=await route.fetch({headers,maxRedirects:0,timeout:10_000});
+      if(response.status()>=300&&response.status()<400)return await block(route);
+      const responseHeaders={...response.headers()};delete responseHeaders["set-cookie"];
+      if(Number(responseHeaders["content-length"]??0)>limits.responseBytes)return await block(route);
+      const body=await response.body();stats.receivedBytes+=body.length;
+      if(body.length>limits.responseBytes||stats.receivedBytes>limits.totalBytes)return await block(route);
+      delete responseHeaders["content-length"];delete responseHeaders["content-encoding"];
+      await route.fulfill({response,headers:responseHeaders,body});
+    }catch{await block(route);}
+    finally{await response?.dispose().catch(()=>{});active--;waiting.shift()?.();}
+  };
+  return {handle,stats};
+}
 export function validateSeries(input: unknown):[number,number][] {
   if(!Array.isArray(input)||input.length<4||input.length>FRAME_LIMIT||input.some((s,i)=>!Array.isArray(s)||s.length!==2||s.some((x:any)=>typeof x!=="number"||!Number.isFinite(x)||Math.abs(x)>1e9)||(i>0&&s[0]<=input[i-1][0])))throw new Error("Expected 4..301 finite, strictly increasing timestamp/value pairs");
   return input as [number,number][];

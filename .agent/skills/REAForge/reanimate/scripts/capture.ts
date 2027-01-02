@@ -2,7 +2,7 @@
 // The bundled fallback observes trusted, authorized local fixtures; remote references must use native tools or supplied recordings.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, isAbsolute } from "node:path";
-import { parseArgs, required, number, parseRect, requireRect, parseSize, frameBudget, outputDir, requireDependency, pad, usage, writeJson, inputFile } from "./lib.ts";
+import { parseArgs, required, number, parseRect, requireRect, parseSize, frameBudget, outputDir, requireDependency, pad, usage, writeJson, inputFile, loopbackRoute } from "./lib.ts";
 const HELP="capture.ts --url http://127.0.0.1:PORT/path --authorize-origin http://127.0.0.1:PORT --clip x,y,w,h --out .reanimate/new [--viewport WxH --trigger load|none|hover|click|scroll --target CSS --track CSS, CSS --duration MS --fps N --color-scheme light|dark --reduced-motion no-preference|reduce --chromium /path]";
 const a=parseArgs(process.argv.slice(2),["url","authorize-origin","clip","out","viewport","trigger","target","track","duration","fps","chromium","color-scheme","reduced-motion","scroll-by","wait-before"]);
 if(a.help)usage(HELP);
@@ -31,29 +31,13 @@ const out=outputDir(required(a,"out")),frames=join(out,"frames");mkdirSync(frame
 let browser:any,context:any,timer:any;
 const now=()=>performance.now(),sleep=(ms:number)=>new Promise(resolve=>setTimeout(resolve,Math.max(0,ms)));
 const actual:number[]=[],samples:any[]=[],observed:any[]=[];
-let blocked=0,failed=false,requests=0,receivedBytes=0;
+const net=loopbackRoute(origin);
+let blocked=0,failed=false;
 try{
  browser=await chromium.launch({headless:true,chromiumSandbox:true,executablePath,timeout:15_000});
  timer=setTimeout(()=>{failed=true;void browser.close().catch(()=>{});},90_000);timer.unref?.();
  context=await browser.newContext({viewport,deviceScaleFactor:1,colorScheme:scheme,reducedMotion:reduced,serviceWorkers:"block",acceptDownloads:false,permissions:[],bypassCSP:false,ignoreHTTPSErrors:false});
- await context.route("**/*",async(route:any)=>{
-  const request=route.request();
-  const u=new URL(request.url());
-  if(++requests>128||u.origin!==origin||u.username||u.password||!["GET","HEAD"].includes(request.method())){blocked++;await route.abort();return;}
-  // Do not follow redirects or forward authentication/cookie headers. Route interception is defense-in-depth,
-  // not a security sandbox or permission to visit unknown/untrusted content.
-  const headers={...request.headers()};delete headers.authorization;delete headers.cookie;delete headers["proxy-authorization"];
-  try{const response=await route.fetch({headers,maxRedirects:0,timeout:10_000});
-      if(response.status()>=300&&response.status()<400){blocked++;await route.abort();return;}
-      const responseHeaders={...response.headers()};delete responseHeaders["set-cookie"];
-      const length=Number(responseHeaders["content-length"]??0);
-      if(length>8*1024*1024){blocked++;await route.abort();return;}
-      const body=await response.body();receivedBytes+=body.length;
-      if(body.length>8*1024*1024||receivedBytes>32*1024*1024){blocked++;await route.abort();return;}
-      delete responseHeaders["content-length"];delete responseHeaders["content-encoding"];
-      await route.fulfill({response,headers:responseHeaders,body});
-  }catch{blocked++;await route.abort().catch(()=>{});}
- });
+ await context.route("**/*",net.handle);
  if(typeof context.routeWebSocket!=="function")throw new Error("Browser runtime lacks WebSocket interception");
  await context.routeWebSocket("**/*",(ws:any)=>{blocked++;ws.close();});
  let page=await context.newPage();
@@ -109,7 +93,7 @@ try{
   observed.push(...record.animations.slice(0,64));
   writeFileSync(join(frames,pad(i+1)+".png"),image,{flag:"wx",mode:0o600});verifyPage();
  }
- if(blocked)throw new Error("Out-of-scope requests or windows were blocked; evidence incomplete, do not treat as a successful capture");
+ if(blocked+net.stats.blocked)throw new Error("Out-of-scope requests or windows were blocked; evidence incomplete, do not treat as a successful capture");
  const meta={schema:1,source:"browser",fps,count:actual.length,width:clip.width,height:clip.height,viewport,clip,trigger,triggerFrame:["hover","click","scroll"].includes(trigger)?2:1,triggerTimestampMs,duration,clock:"real",scrollBy:trigger==="scroll"?scroll:null,waitBefore:wait,colorScheme:scheme,reducedMotion:reduced,timestampsMs:actual,note:"Approximate wall-clock midpoint of each sample and screenshot, no virtual clock or guaranteed cadence. Load observation begins after DOMContentLoaded; use recording for earlier frames."};
  writeJson(join(out,"frames.json"),meta);
  writeJson(join(out,"track.json"),{selectors,samples,note:"Real-time sampled geometry and selected computed motion properties, not source code"});

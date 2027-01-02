@@ -23,6 +23,8 @@ node "$SKILL/scripts/capture.ts" --url http://127.0.0.1:4173/fixtures/motion \
   --track ".moving" --out .reanimate/example/reference
 ```
 
+The helper limits request count, response bytes and parallel fetches, and releases each response. A response body is buffered before its size is known, so the byte limits decide what is admitted and counted; they do not cap memory. Use small trusted fixtures.
+
 An origin argument is a technical restriction, not proof of permission. Use an isolated browser environment; confirm the exact navigation, crop, selectors and permitted trigger before capture. On a click/hover/scroll fixture, select a harmless target explicitly; never interact with controls that submit or change real service state. If frame content would include secrets or unrelated users, do not record it.
 
 Record viewport, crop, capture rate, actual timestamps, trigger, relevant role/selectors and any sampling gaps. Capture long enough to see start, movement and settling, or note that the available window clips the effect. Real-time timing is bounded by rendering/scheduling accuracy; do not present it as a deterministic virtual-clock capture.
@@ -37,7 +39,7 @@ node "$SKILL/scripts/frames.ts" --in recording.mp4 --out .reanimate/example/refe
   --start 0 --end 2 --fps 25 --crop 0,0,640,360
 ```
 
-Determine a useful crop from the existing recording; remove unrelated content, chrome and cursor if possible. Record any resizing and original rate, duration and timestamps. GIF durations and variable frame rates may limit timing precision. No audio is needed for motion characterization; never reproduce protected musical content to synchronize an animation.
+Determine a useful crop from the existing recording; remove unrelated content, chrome and cursor if possible. Record any resizing and original rate, duration and timestamps. GIF durations and variable frame rates may limit timing precision: extracted frames are a resampling grid for appearance, while `frames.json` keeps `sourceTimestampsMs` and `sourceIntervalMs`, the finest timing the recording supports. No audio is needed for motion characterization; never reproduce protected musical content to synchronize an animation.
 
 ## User-provided animation export
 
@@ -52,5 +54,7 @@ node "$SKILL/scripts/compare.ts" --ref "$REF_FRAMES" --clone "$CANDIDATE_FRAMES"
   --out .reanimate/example/comparison-1 --motion-threshold 0.08
 node "$SKILL/scripts/easing.ts" --track "$TRACK" --selector ".moving" --prop y
 ```
+
+Paired contact sheets (`sheet.ts compare`) apply the same compatibility checks as `compare.ts`, so sheets cannot pair different slices, crops or capture types; `sheets.json` lists both captures' times.
 
 Read the actual output and report unknowns. FFmpeg can generate contact sheets; their frame labels and timestamps are recorded in the adjacent `sheets.json`, not burned into the image. For maintainers, run `node --test scripts/runtime.test.mjs scripts/runtime.integration.mjs` from the skill directory with dependencies already installed. The browser fixture is opt-in through an absolute `REANIMATE_TEST_CHROMIUM` executable path; never disable browser sandboxing to make a test pass. A local script completing successfully does not in itself prove a motion match. Use the available sheet helper or an equivalent native image viewer to inspect each relevant time interval, not just the first and last frame.
