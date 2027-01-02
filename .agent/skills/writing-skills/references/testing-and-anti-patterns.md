@@ -1,5 +1,18 @@
 # Skill Testing, Red Flags & Anti-Patterns
 
+## Contents
+
+- [Testing All Skill Types](#testing-all-skill-types)
+- [Common Rationalizations for Skipping Testing](#common-rationalizations-for-skipping-testing)
+- [Match the Form to the Failure](#match-the-form-to-the-failure)
+- [Bulletproofing Skills Against Rationalization](#bulletproofing-skills-against-rationalization)
+- [Red Flags - STOP and Start Over](#red-flags---stop-and-start-over)
+- [RED-GREEN-REFACTOR for Skills](#red-green-refactor-for-skills)
+- [Anti-Patterns](#anti-patterns)
+- [STOP: Before Moving to Next Skill](#stop-before-moving-to-next-skill)
+- [Skill Creation Checklist (TDD Adapted)](#skill-creation-checklist-tdd-adapted)
+- [Discovery Workflow](#discovery-workflow)
+
 ## Testing All Skill Types
 
 Different skill types need different test approaches:

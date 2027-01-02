@@ -43,7 +43,7 @@ export function pickProvider(userProvider) {
       throw new Error(`invalid provider "${userProvider}" (heygen | elevenlabs | kokoro)`);
     if (userProvider === "heygen" && !heygenAvailable())
       throw new Error(
-        "provider=heygen but no HeyGen credentials (set $HEYGEN_API_KEY or run `npx hyperframes auth login`)",
+        "provider=heygen but no HeyGen credentials (set $HEYGEN_API_KEY or run `npx hyperframes@0.10.63 auth login`)",
       );
     if (userProvider === "elevenlabs" && !process.env.ELEVENLABS_API_KEY)
       throw new Error("provider=elevenlabs but $ELEVENLABS_API_KEY is not set");
@@ -285,7 +285,7 @@ export async function synthesizeOne({
   return synthResult(
     r,
     wavAbs,
-    "kokoro (npx hyperframes tts; HyperFrames is not downloaded for you: npm i -D hyperframes@0.10.63)",
+    "kokoro (npx hyperframes@0.10.63 tts; HyperFrames is not downloaded for you: npm i -D hyperframes@0.10.63)",
   );
 }
 
