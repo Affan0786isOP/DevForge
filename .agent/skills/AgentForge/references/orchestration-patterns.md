@@ -9,7 +9,9 @@ One agent completes the task. Prefer this for small, coupled, exploratory, or lo
 Run one worker at a time when each task consumes prior output or a shared resource must have one writer. Pass accepted artifacts and decisions forward explicitly.
 
 ## Parallel fan-out / fan-in
-Dispatch independent tasks concurrently only when each has bounded scope, separate ownership, and independently checkable output. Give concurrent writers separate worktrees and branches, then integrate serially. Read-only tasks may launch together even when the host's concurrency is unconfirmed. The coordinator waits for required results, verifies them, resolves conflicts, and integrates.
+Dispatch independent tasks concurrently only when each has bounded scope, separate ownership, and independently checkable output. Give concurrent writers separate worktrees and branches, then integrate serially. Read-only tasks may launch together even when the host's concurrency is unconfirmed. Do not infer concurrency merely because multiple calls can be written in one response. The coordinator waits for required results, verifies them, resolves conflicts, and integrates.
+
+Do not use parallel dispatch when tasks depend on each other's outputs, compete for shared mutable files/state/accounts, the root cause or task boundaries are not yet understood, the work writes and host concurrency or isolation is unknown, or coordination and verification cost outweigh the expected benefit. Run focused checks for each changed area; run the full suite only when the affected scope, project risk, or AutoForge completion criteria justify it.
 
 ## Staged pipeline
 Use discovery, design, implementation, and verification stages when later work depends on earlier findings. Each stage has a gate; do not launch downstream work on unverified assumptions.

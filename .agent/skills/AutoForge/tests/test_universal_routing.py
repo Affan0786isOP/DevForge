@@ -392,7 +392,7 @@ class AgentForgeContractTests(unittest.TestCase):
 
     def setUp(self):
         self.router = (self.AGENTFORGE / "SKILL.md").read_text(encoding="utf-8")
-        self.parallel = (self.AGENTFORGE / "dispatching-parallel-agents" / "SKILL.md").read_text(encoding="utf-8")
+        self.parallel = (self.AGENTFORGE / "references" / "orchestration-patterns.md").read_text(encoding="utf-8")
         self.delegation = (self.AGENTFORGE / "references" / "delegation-and-task-decomposition.md").read_text(encoding="utf-8")
         self.handoffs = (self.AGENTFORGE / "references" / "handoff-contracts.md").read_text(encoding="utf-8")
         self.spec_prompt = (self.AGENTFORGE / "references" / "spec-document-reviewer-prompt.md").read_text(encoding="utf-8")
@@ -407,20 +407,19 @@ class AgentForgeContractTests(unittest.TestCase):
         self.assertNotIn("Assess delegation value", self.router)
 
     def test_parallel_dispatch_requires_verified_host_concurrency(self):
-        self.assertIn("active host explicitly supports concurrent dispatch", self.parallel)
-        self.assertIn("Confirm that the host explicitly documents or exposes concurrent dispatch semantics", self.parallel)
-        self.assertIn("Do not infer concurrency", self.parallel)
-        self.assertIn("sequential topology", self.parallel)
+        self.assertIn("only when the host explicitly supports concurrent dispatch", self.router)
+        self.assertIn("Do not infer concurrency merely because multiple calls can be written in one response", self.parallel)
+        self.assertIn("sequential topology", self.router)
         self.assertNotIn("Subagent (general-purpose)", self.parallel)
         self.assertNotIn("Multiple dispatch calls in one response = parallel execution", self.parallel)
 
     def test_parallel_dispatch_does_not_claim_serial_work_is_parallel(self):
-        self.assertIn("Never label serial work as parallel", self.parallel)
-        self.assertIn("return the limitation to AutoForge", self.parallel)
+        self.assertIn("Never describe serial work as parallel", self.router)
+        self.assertIn("return that limitation to AutoForge", self.router)
 
     def test_verification_scales_to_scope_instead_of_always_running_full_suite(self):
         self.assertIn("Run focused checks for each changed area", self.parallel)
-        self.assertIn("Run the full suite only when", self.parallel)
+        self.assertIn("run the full suite only when", self.parallel)
         self.assertNotIn("- Run full test suite", self.parallel)
 
     def test_worker_routing_state_and_git_ownership_are_explicit(self):
@@ -473,7 +472,7 @@ class AgentForgeContractTests(unittest.TestCase):
     def test_changed_agentforge_files_match_claude_mirrors(self):
         mirrored = (
             "SKILL.md",
-            "dispatching-parallel-agents/SKILL.md",
+            "references/orchestration-patterns.md",
             "references/delegation-and-task-decomposition.md",
             "references/handoff-contracts.md",
             "references/spec-document-reviewer-prompt.md",

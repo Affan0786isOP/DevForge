@@ -32,10 +32,8 @@ jobs:
           python-version: "3.12"
       - name: Install test runner
         run: python -m pip install --disable-pip-version-check pytest==9.2.0
-      - name: Validate preserved DevForge Humanizer package
-        run: |
-          python .agent/skills/VoiceForge/legacy-humanizer/scripts/validate-package.py
-          python .agent/skills/VoiceForge/legacy-humanizer/scripts/test-humanizer.py
+      - name: Test VoiceForge contract and migrated legacy rules
+        run: python -m unittest discover -s .agent/skills/VoiceForge/tests
       - name: Test Shir validator and linter
         run: python -m pytest -q .agent/skills/VoiceForge/shir-validation/tests
       - name: Test Sloptrim detector and catalogue

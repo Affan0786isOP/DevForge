@@ -30,7 +30,7 @@ class MotionRoutes(unittest.TestCase):
 
     def test_reachable_references(self):
         root = d.ROOT / ".agent/skills/AnimForge"
-        self.assertEqual(len(list(root.glob("*/SKILL.md"))), 9)
+        self.assertEqual(len(list(root.glob("*/SKILL.md"))), 8)
         pending = [root / "SKILL.md"]
         seen = set()
         while pending:

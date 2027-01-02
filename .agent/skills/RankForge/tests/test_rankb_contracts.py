@@ -6,7 +6,6 @@ from pathlib import Path
 SEO = Path(__file__).resolve().parents[1]
 RANKB_FOLDERS = (
     "seo-google",
-    "seo-image-gen",
     "seo-images",
     "seo-page",
     "seo-plan",

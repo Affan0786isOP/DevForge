@@ -1,6 +1,6 @@
 # Web Animation Implementation Reference
 
-This web implementation reference is part of `animation-engineering`. Apply the shared [motion policy](../../references/motion-policy.md) before using local examples. This is the web-specific implementation reference for `animation-engineering`. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not audit a codebase (that's `improve-animations`), critique a diff (that's `review-animations`), hunt for places that could animate (that's `find-animation-opportunities`), or build for React Native (use the React Native/Expo reference in this skill).
+This web implementation reference is part of `animation-engineering`. Apply the shared [motion policy](../../references/motion-policy.md) before using local examples. This is the web-specific implementation reference for `animation-engineering`. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not audit a codebase (that's `improve-animations`), critique a diff (that's `review-animations`), hunt for places that could animate (that's `improve-animations`'s `find` mode, formerly `find-animation-opportunities`), or build for React Native (use the React Native/Expo reference in this skill).
 
 ## Operating Posture
 

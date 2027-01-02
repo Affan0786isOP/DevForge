@@ -16,7 +16,7 @@ Every run: read [canonical-rules.md](references/canonical-rules.md) and [routing
 - [Blader rewrite](blader-rewrite/SKILL.md) is the **only** primary rewriting engine.
 - [Shir validation](shir-validation/SKILL.md) checks rewrites and handles review-only requests. It does not rewrite.
 - [Sloptrim diagnostics](sloptrim-validation/SKILL.md) is a local detector for character or markup residue, Office, EPUB, or notebook input, and requests that name it. It does not rewrite or decide authorship.
-- [Legacy Humanizer](legacy-humanizer/SKILL.md) is retained only as a compatibility package. Its rules that Blader lacked are in the Blader wrapper; do not load it for writing or run it as another rewrite pass.
+- The former `legacy-humanizer` (`humanizer`) package has been retired; its rules that Blader lacked are in the Blader wrapper above, and `humanizer` remains an alias to `voiceforge`.
 
 ## Workflow
 

@@ -51,7 +51,7 @@ Real-recording audio for a DemoForge film follows that skill's stricter allow-li
 
 ## Record it in the project
 
-`resolve` records where an asset came from but has no licence, creator or attribution field. After `resolve --from <file-or-url> --type <type> --project <dir>`, keep an entry per outside asset in `<dir>/.media/LICENSES.md`, and paste the required credits into the delivery:
+`resolve --from <file-or-url> --type <type> --project <dir>` accepts optional `--license`, `--source-url` and `--attribution` flags to store those fields in the manifest record. Also keep an entry per outside asset in `<dir>/.media/LICENSES.md`, and paste the required credits into the delivery:
 
 ```text
 - file: .media/<path>

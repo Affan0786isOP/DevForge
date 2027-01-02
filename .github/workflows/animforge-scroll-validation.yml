@@ -53,3 +53,8 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/scroll-smoke"
           node --test "$GITHUB_WORKSPACE/.agent/skills/AnimForge/scroll-animations/tests/scrollshot.test.mjs"
+      - name: Test motion recipes in Chromium
+        if: matrix.browser == 'chromium'
+        env:
+          NODE_PATH: ${{ runner.temp }}/scroll-smoke/node_modules
+        run: node --test "$GITHUB_WORKSPACE/.agent/skills/AnimForge/animation-engineering/tests/test-motion-recipes.mjs"

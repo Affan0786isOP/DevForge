@@ -1,5 +1,17 @@
 # Skill Discovery Optimization (SDO)
 
+## Contents
+
+- [1. Rich Description Field](#1-rich-description-field)
+- [2. Keyword Coverage](#2-keyword-coverage)
+- [3. Descriptive Naming](#3-descriptive-naming)
+- [4. Token Efficiency (Critical)](#4-token-efficiency-critical)
+- [5. Cross-Referencing Other Skills](#5-cross-referencing-other-skills)
+- [Flowchart Usage](#flowchart-usage)
+- [Code Examples](#code-examples)
+- [File Organization](#file-organization)
+- [The Iron Law (Same as TDD)](#the-iron-law-same-as-tdd)
+
 ## Skill Discovery Optimization (SDO)
 
 **Critical for discovery:** Future agents need to FIND your skill
@@ -133,8 +145,8 @@ You: Searching...
 **When writing documentation that references other skills:**
 
 Use skill name only, with explicit requirement markers:
-- ✅ Good: `**REQUIRED SUB-SKILL:** Use superpowers:test-driven-development`
-- ✅ Good: `**REQUIRED BACKGROUND:** You MUST understand superpowers:systematic-debugging`
+- ✅ Good: `**REQUIRED SUB-SKILL:** Use test-driven-development`
+- ✅ Good: `**REQUIRED BACKGROUND:** You MUST understand bug-hunt`
 - ❌ Bad: `See skills/testing/test-driven-development` (unclear if required)
 - ❌ Bad: `@skills/testing/test-driven-development/SKILL.md` (force-loads, burns context)
 
@@ -166,9 +178,9 @@ digraph when_flowchart {
 - Linear instructions → Numbered lists
 - Labels without semantic meaning (step1, helper2)
 
-See `graphviz-conventions.dot` in this directory for graphviz style rules.
+See [`../graphviz-conventions.dot`](../graphviz-conventions.dot) for graphviz style rules.
 
-**Visualizing for your human partner:** Use `render-graphs.js` in this directory to render a skill's flowcharts to SVG:
+**Visualizing for your human partner:** Use [`../render-graphs.js`](../render-graphs.js) (run from the `writing-skills` folder) to render a skill's flowcharts to SVG:
 ```bash
 node ./render-graphs.js ../some-skill           # Each diagram separately
 node ./render-graphs.js ../some-skill --combine # All diagrams in one SVG
@@ -246,4 +258,4 @@ If a "fact" or "docs" edit also changes what an agent is told to do, treat it as
 
 Wrote the change before observing the failure? Get the baseline now from a copy without it, and do not claim an effect until both runs exist. Do not delete existing work to redo the order.
 
-**REQUIRED BACKGROUND:** The superpowers:test-driven-development skill explains why this matters. Same principles apply to documentation.
+**REQUIRED BACKGROUND:** The `test-driven-development` skill explains why this matters. Same principles apply to documentation.

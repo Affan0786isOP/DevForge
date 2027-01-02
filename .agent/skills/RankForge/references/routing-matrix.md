@@ -37,23 +37,22 @@ Find maps to lifecycle phases 1-2, Leverage to phases 2 and 5, Optimize to
 phases 3-4, and Win to phases 4 and 7. Local work uses only installed
 capabilities. A FLOW stage never advances or completes programme state.
 
+Attribution: FLOW SEO by Daniel Agrici ([AgriciDaniel/flow](https://github.com/AgriciDaniel/flow)). The source repository licenses its Markdown framework and prompts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This stage mapping is an adaptation; no source prompt text is bundled here.
+
 ## Installed routes
 
-The following 21 specialist entry points exist in DevForge and may be routed internally:
+The following 18 specialist entry points exist in DevForge and may be routed internally:
 
 - seo-agentic
 - seo-audit
 - seo-backlinks
 - seo-cluster
-- seo-competitor-pages
 - seo-content
 - seo-content-brief
 - seo-dataforseo
 - seo-drift
-- seo-flow
 - seo-geo
 - seo-google
-- seo-image-gen
 - seo-images
 - seo-page
 - seo-plan
@@ -63,6 +62,6 @@ The following 21 specialist entry points exist in DevForge and may be routed int
 - seo-sxo
 - seo-technical
 
-`seo-competitor-pages`, `seo-flow` and `seo-image-gen` are retired names kept for old requests: route them to seo-content-brief, the lifecycle and seo-images.
+Retired aliases kept for old requests: `seo-competitor-pages` routes to `seo-content-brief`, `seo-flow` routes to the RankForge lifecycle above, and `seo-image-gen` routes to `seo-images`.
 
 This installed-route list is authoritative. Never invent a specialist or route to a skill outside it. Where a relevant capability is not installed, use a specialist only if its documented scope genuinely fits; otherwise disclose the limitation.

@@ -5,8 +5,8 @@ from pathlib import Path
 SEO = Path(__file__).resolve().parents[1]
 FOLDERS = (
     "references", "seo-agentic", "seo-audit", "seo-backlinks", "seo-cluster",
-    "seo-competitor-pages", "seo-content", "seo-content-brief",
-    "seo-dataforseo", "seo-drift", "seo-flow", "seo-geo",
+    "seo-content", "seo-content-brief",
+    "seo-dataforseo", "seo-drift", "seo-geo",
 )
 # Runtime features DevForge does not ship, repo-only paths, and an unsupported ratio.
 BANNED = re.compile(

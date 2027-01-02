@@ -202,7 +202,7 @@ test("missing bundled SFX install returns a typed recovery command", () => {
   const parsed = JSON.parse(result.stdout);
   assert.equal(parsed.ok, false);
   assert.equal(parsed.code, "bundled_sfx_assets_missing");
-  assert.equal(parsed.fix, "npx hyperframes skills update media-use");
+  assert.equal(parsed.fix, "npx hyperframes@0.10.63 skills update media-use");
   assert.match(parsed.error, /bundled SFX assets are missing or incomplete/);
   assert.match(parsed.error, /manifest not found/);
   cleanup();
@@ -1134,6 +1134,55 @@ for (const [provider, type, expected] of [
     }
   });
 }
+
+test("--from records optional license, source_url and attribution metadata", () => {
+  setup();
+  const project = join(tmp, "project");
+  mkdirSync(project, { recursive: true });
+  const src = join(tmp, "sample.txt");
+  writeFileSync(src, "fixture bytes");
+  const result = spawnResolve(
+    [
+      "--type", "image",
+      "--from", src,
+      "--license", "CC-BY-4.0",
+      "--source-url", "https://example.org/photo/1",
+      "--attribution", "Example Author",
+      "--project", project,
+      "--local-only",
+      "--json",
+    ],
+    { env: { HOME: tmp, PATH: tmp } },
+  );
+  assert.equal(result.status, 0, result.stderr);
+  const parsed = JSON.parse(result.stdout);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.license, "CC-BY-4.0");
+  assert.equal(parsed.source_url, "https://example.org/photo/1");
+  assert.equal(parsed.attribution, "Example Author");
+  const manifest = readFileSync(join(project, ".media", "manifest.jsonl"), "utf8").trim();
+  const stored = JSON.parse(manifest);
+  assert.equal(stored.license, "CC-BY-4.0");
+  assert.equal(stored.source_url, "https://example.org/photo/1");
+  assert.equal(stored.attribution, "Example Author");
+  cleanup();
+});
+
+test("--from omits license, source_url and attribution when not supplied", () => {
+  setup();
+  const src = join(tmp, "plain.txt");
+  writeFileSync(src, "fixture bytes");
+  const result = spawnResolve(
+    ["--type", "image", "--from", src, "--project", tmp, "--local-only", "--json"],
+    { env: { HOME: tmp, PATH: tmp } },
+  );
+  assert.equal(result.status, 0, result.stderr);
+  const parsed = JSON.parse(result.stdout);
+  assert.equal("license" in parsed, false);
+  assert.equal("source_url" in parsed, false);
+  assert.equal("attribution" in parsed, false);
+  cleanup();
+});
 
 // --- run ---
 

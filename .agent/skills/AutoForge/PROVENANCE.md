@@ -19,7 +19,9 @@ changes three of them:
 - `stop-server.sh` deletes only the launcher's transient directory pattern, so
   project sessions under `/tmp` are retained.
 - `server.cjs` creates its own temporary directory instead of using
-  `/tmp/brainstorm` when launched without `BRAINSTORM_DIR`.
+  `/tmp/brainstorm` when launched without `BRAINSTORM_DIR`, and watches
+  `fs.realpathSync.native(CONTENT_DIR)` so libuv does not abort on Windows 8.3
+  short paths (`dd821c0`).
 
 `helper.js` and `frame-template.html` match the upstream blobs.
 `test-driven-development/writing-good-tests.md` is an upstream copy with two

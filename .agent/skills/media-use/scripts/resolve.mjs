@@ -85,6 +85,9 @@ const { values: args } = parseArgs({
     "dry-run": { type: "boolean", default: false },
     reuse: { type: "string" },
     from: { type: "string" },
+    license: { type: "string" },
+    "source-url": { type: "string" },
+    attribution: { type: "string" },
     params: { type: "string" },
     for: { type: "string" },
     analyze: { type: "boolean", default: false },
@@ -121,6 +124,9 @@ Options:
   --reuse <sha>   Import a specific global-cache asset (by content sha/prefix,
                   from --candidates) into this project
   --from <file>   Freeze a local file or direct public URL (ingest)
+  --license <id>  Optional licence identifier recorded with --from
+  --source-url <u> Optional source URL recorded with --from
+  --attribution <t> Optional attribution credit recorded with --from
   --params <json> Build an explicit parametric LUT (lut/grade only)
   --for <media>   Analyze a local image/video and add measured grade adjust
                   suggestions (grade only)
@@ -892,6 +898,9 @@ async function ingest(src) {
     path: localPath,
     source: "ingested",
     description: basename(src.split("?")[0]),
+    ...(args.license ? { license: args.license } : {}),
+    ...(args["source-url"] ? { source_url: args["source-url"] } : {}),
+    ...(args.attribution ? { attribution: args.attribution } : {}),
     provenance: { provider: "local", from: src },
   };
   appendRecord(projectDir, record);

@@ -35,7 +35,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
 
     def test_all_routes_exist(self):
         names = re.findall(r"(?m)^- (seo-[a-z0-9-]+)$", self.matrix)
-        self.assertEqual(len(set(names)), 21)
+        self.assertEqual(len(set(names)), 18)
         for name in set(names):
             self.assertTrue((SEO / name / "SKILL.md").is_file(), name)
 
@@ -170,7 +170,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
 
         former_gates = {
             "seo-content": r"Compare against page type minimums",
-            "seo-competitor-pages": r"minimum [0-9,]+ words",
+            "seo-content-brief": r"minimum [0-9,]+ words",
             "seo-sitemap": r"HARD STOP at [0-9]+\+ location pages",
             "seo-technical": r"below minimum word counts",
         }
@@ -186,9 +186,10 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         self.assertIn("third-party, sample-specific observations", geo)
 
     def test_optional_flow_does_not_claim_missing_prompt_pack(self):
-        flow = (SEO / "seo-flow" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("not bundled in DevForge", flow)
-        self.assertIn("no source prompt text is bundled here", flow)
+        matrix = (SEO / "references" / "routing-matrix.md").read_text(encoding="utf-8")
+        self.assertIn("no source prompt text is bundled here", matrix)
+        self.assertIn("CC BY 4.0", matrix)
+        self.assertFalse((SEO / "seo-flow").exists())
 
 
     def test_runtime_references_resolve(self):

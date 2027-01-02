@@ -29,7 +29,7 @@ def build_checks(core):
     if not core:
         checks.append((ROOT, ["node", "--test", str(SKILLS / "REAForge/reanimate/scripts/runtime.test.mjs")]))
         for folder in ("AutoForge/tests", "CreativeForge/tests", "RankForge/tests", "VoiceForge/tests",
-                       "UIForge/color-expert/tests", "RobloxForge/scripts"):
+                       "UIForge/color-expert/tests", "RobloxForge/scripts", "gravitas/tests"):
             checks.append((ROOT, [py, "-m", "unittest", "discover", "-s", str(SKILLS / folder)]))
         for script in ("test_search_performance.py", "validate_data.py"):
             checks.append((SKILLS / "UIForge/ui-ux-pro-max/scripts", [py, script]))
