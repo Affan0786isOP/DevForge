@@ -16,4 +16,11 @@ Inventory inputs, successful outcomes, denied actions and unexpected changes. Fo
 
 Example: a lever depresses locally but the gate is locked. Confirm the press immediately. Move the bolt only after server acceptance. On denial show the latch catching and the unmet condition. Replay with effects muted, rapid presses and simulated latency. Confirm a player can tell pending, success and denial apart. Remove added channels that obscure the next decision.
 
+## Roblox anchors
+
+- [Camera](https://create.roblox.com/docs/workspace/camera): with `CameraType` set to `Scriptable`, update `CFrame` and `Focus` every frame. Pair each `BindToRenderStep` with `UnbindFromRenderStep` on finish, skip, death and respawn, then restore the camera values you captured.
+- Beats: [`AnimationTrack:GetMarkerReachedSignal`](https://create.roblox.com/docs/reference/engine/classes/AnimationTrack#GetMarkerReachedSignal). Disconnect on every exit, and never let a marker grant progress.
+- New audio uses [audio objects](https://create.roblox.com/docs/audio/objects). Flat cue: `AudioPlayer` → `Wire` → `AudioDeviceOutput`. Positional cue: `AudioPlayer` → `Wire` → `AudioEmitter`, heard by an `AudioListener` → `Wire` → `AudioDeviceOutput`. Working `Sound` setups need no migration.
+- When [`GuiService.ReducedMotionEnabled`](https://create.roblox.com/docs/reference/engine/classes/GuiService#ReducedMotionEnabled) is true, drop shake and camera sweeps and keep the information.
+
 Adapted by DevForge. See [sources and licenses](../PROVENANCE.md#direction).
