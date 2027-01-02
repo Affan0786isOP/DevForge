@@ -676,7 +676,7 @@ So the agent has something concrete to install rather than a philosophy.
 semgrep scan --error && gitleaks dir -v . && osv-scanner scan -r .
 ```
 
-Use `semgrep scan --error` specifically. Bare `semgrep ci` exits 0 **"regardless of whether there were findings"** — it is a *reporting* step that will never fail the build, and putting it in a gate produces a green check that means nothing.
+Use `semgrep scan --error` for a local gate: it exits 1 on any finding. `semgrep ci` also exits 1, but only on findings your policy marks as blocking ([CLI reference](https://semgrep.dev/docs/cli-reference)); monitor and comment rules do not fail it, it needs a Semgrep account or an explicit `--config`, and by default it reports success after an internal error unless you pass `--no-suppress-errors` ([blocking findings and errors](https://semgrep.dev/docs/semgrep-ci/configuring-blocking-and-errors-in-ci)).
 
 ```yaml
 # .github/workflows/security.yml

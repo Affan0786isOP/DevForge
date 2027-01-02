@@ -373,7 +373,7 @@ printf '  git          : working tree only; Git index, ignore status and history
 section "TIER 0 — fifteen-minute triage" "if anything here fires, fix it before reading further"
 
 # --- T0.3 / SECRET-01 / BAAS-04 : real secrets, by shape ------------------
-SECRET_PAT='sb_secret_[A-Za-z0-9_-]{10,}|sk_live_[A-Za-z0-9]{10,}|rk_live_[A-Za-z0-9]{10,}|sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|SG\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|re_[A-Za-z0-9_-]{20,}|whsec_[A-Za-z0-9]{20,}|xoxb-[0-9]{8,}|glpat-[A-Za-z0-9_-]{20,}|postgres(ql)?://[^:@[:space:]]+:[^@[:space:]]+@'
+SECRET_PAT='sb_secret_[A-Za-z0-9_-]{10,}|sk_live_[A-Za-z0-9]{10,}|rk_live_[A-Za-z0-9]{10,}|sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|SG\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|re_[A-Za-z0-9_-]{20,}|whsec_[A-Za-z0-9]{20,}|xoxb-[0-9]{8,}|glpat-[A-Za-z0-9_-]{20,}|postgres(ql)?://[^:@[:space:]]+:[^@[:space:]]+@'
 HITS=$(scan "$SECRET_PAT" | grep -vE '(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock):' )
 finding CRIT "SECRET-01" "Secret-shaped credential literal in the repository" "$HITS" \
   "A placeholder in .env.example or a docs snippet is not a leak. Open the line: if the value is real, ROTATE AT THE PROVIDER FIRST — deleting the commit does not remediate (SECRET-05)."
@@ -554,7 +554,7 @@ done
 if [ -n "$AGENTPATHS" ]; then
   H=""
   for p in $AGENTPATHS; do
-    h=$(scan_under "$p" 'sk-[A-Za-z0-9]{20,}|sk_live_|sb_secret_|ghp_[A-Za-z0-9]{20,}|postgres(ql)?://[^:@[:space:]]+:[^@[:space:]]+@|eyJ[A-Za-z0-9_-]{20,}\.eyJ' 2>/dev/null)
+    h=$(scan_under "$p" 'sk-(proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20,}|sk_live_|sb_secret_|ghp_[A-Za-z0-9]{20,}|postgres(ql)?://[^:@[:space:]]+:[^@[:space:]]+@|eyJ[A-Za-z0-9_-]{20,}\.eyJ' 2>/dev/null)
     H="$H$h"
   done
   finding HIGH "SECRET-07" "Credential material inside an AI agent config file" "$H" \
@@ -1035,7 +1035,7 @@ if [ -d .github/workflows ]; then
     "Interpolation inside an 'env:' block and then referencing \$VAR in the script is the SAFE form and will also appear here — check which one this is. A PR title, branch name or issue body interpolated into a run: step is code execution."
   H=$(scan_under .github/workflows 'uses: *[^ ]+@v?[0-9]')
   finding HIGH "SUPPLY-03" "Action pinned to a mutable tag instead of a 40-character commit SHA" "$H" \
-    "Pinning to a tag is what almost every repo does and what the docs show, so this fires everywhere — report it as hardening, not as a live compromise. tj-actions/changed-files (CVE-2025-30066, CVSS 8.6, CISA KEV) proved the mechanism: an attacker re-pointed existing tags at a malicious commit that scanned Runner Worker memory for secrets and printed them into world-readable logs. 23,000+ repos affected, and 'uses: action@v44' became malicious with ZERO change on the consumer side. Fix: npx -y pinact@latest run."
+    "Pinning to a tag is what almost every repo does and what the docs show, so this fires everywhere — report it as hardening, not as a live compromise. tj-actions/changed-files (CVE-2025-30066, CVSS 8.6, CISA KEV) proved the mechanism: an attacker re-pointed existing tags at a malicious commit that scanned Runner Worker memory for secrets and printed them into world-readable logs. 23,000+ repos affected, and 'uses: action@v44' became malicious with ZERO change on the consumer side. Fix: pin each to a SHA, by hand or with pinact v5.0.2 (a Go tool, not on npm: go install github.com/suzuki-shunsuke/pinact/v5/cmd/pinact@v5.0.2, or its checksum-verified release binary), then pinact run."
   NOPERM=""
   for wf in .github/workflows/*.yml .github/workflows/*.yaml; do
     [ -f "$wf" ] || continue
@@ -1088,6 +1088,23 @@ if [ "$HAS_PY" = 1 ]; then
 "checked: pyproject.toml, requirements*.txt, uv.toml, pip.conf" \
       "None. CPython's site module executes lines in a .pth file that start with 'import ', 'at every Python startup, regardless of whether a particular module is actually going to be used'. PyPI's own incident report: malicious litellm and telnyx releases 'ran on install, harvesting sensitive credentials'; litellm==1.82.8 shipped litellm_init.pth stealing env vars, AWS/GCP/Azure creds, SSH keys and kube configs — live 2h32m, over 119,000 downloads (GHSA-98x5-vq43-vc5p). Controls: [tool.uv] exclude-newer = \"P3D\" or pip 26.1's uploaded-prior-to; hashed lockfiles (uv lock / pip-compile --generate-hashes); pip install --require-hashes. pip-audit documents its own limit — it 'is not a static code analyzer' and 'cannot defend against malicious packages'."
   fi
+fi
+
+# --- SUPPLY-09 : React Flight flaws, from locked versions -----------------
+FLIGHT=$("$PYTHON" -I -S -B "$SCRIPTDIR/flight-versions.py" .) || FLIGHT=$(printf 'unknown\tfailed')
+finding CRIT "SUPPLY-09" "React Flight remote code execution: this react-server-dom or next version is affected" \
+  "$(printf '%s\n' "$FLIGHT" | sed -n 's/^rce\t//p')" \
+  "Upgrade to a fixed release of the same line and redeploy: react-server-dom-* 19.0.9 / 19.1.10 / 19.2.9 / 19.3.1 or later; next 15.5.16 / 16.2.5 or later covers React Flight (take the latest patch). An app with no server-side React is not affected. See top-killers.md."
+finding HIGH "SUPPLY-09" "React Flight denial of service or source exposure: this next version is affected" \
+  "$(printf '%s\n' "$FLIGHT" | sed -n 's/^dos\t//p')" \
+  "Applies to App Router apps. Lines before 15.5 get no fix: move to 15.5.16 or 16.2.5 or later (take the latest patch)."
+FLIGHT_UNKNOWN=$(printf '%s\n' "$FLIGHT" | sed -n 's/^unknown\t//p')
+for f in package-lock.json npm-shrinkwrap.json pnpm-lock.yaml yarn.lock bun.lock; do
+  [ -f "$ABSROOT/$f" ] && [ ! -f "$f" ] && FLIGHT_UNKNOWN="$FLIGHT_UNKNOWN ./$f (too large or not a plain file)"
+done
+if [ -n "$FLIGHT_UNKNOWN" ]; then
+  note "SUPPLY-09" "React Flight version NOT CHECKED here: compare the installed version by hand" \
+    "$FLIGHT_UNKNOWN" "$FLIGHT_UNKNOWN"
 fi
 
 # ===========================================================================

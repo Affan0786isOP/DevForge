@@ -20,9 +20,11 @@ export PATH="$TEMP/tools:$PATH"
 # The test data is synthetic and never valid for a real provider.
 SYNTHETIC='sk_live_fixtureSecretOnly001'
 PASS='dummy-database-password'
+PROJECT_KEY='sk-proj-Dummy_Fixture-Dummy_Fixture-Dummy_Fixture'
 printf 'VITE_PRIVATE_KEY=%s\nDATABASE_URL=postgres://dev:%s@db.local/dev\n' "$SYNTHETIC" "$PASS" > "$TARGET/app/config file.ts"
 printf 'VITE_PUBLIC_SECRET=fixtures-value\n' >> "$TARGET/app/config file.ts"
 printf 'TOKEN_VALUE=fixture_env_dummy\n' > "$TARGET/.env"
+printf 'const k = "%s";\n' "$PROJECT_KEY" > "$TARGET/app/llm.ts"
 printf 'SECRET=sk_live_skippedLinkedBlob001\n' > "$TEMP/outside"
 # Hard links are supported by the normal Windows and POSIX fixture filesystems.
 ln -- "$TEMP/outside" "$TARGET/linked.ts"
@@ -32,7 +34,8 @@ check_report() {
   grep -q 'SECRET-01' "$report"
   grep -Fq './app/config file.ts:1' "$report"
   grep -q 'working tree only' "$report"
-  if grep -Eq "$SYNTHETIC|$PASS|fixtures-value|skippedLinkedBlob001|linked\.ts" "$report"; then
+  grep -Fq './app/llm.ts:1' "$report"
+  if grep -Eq "$SYNTHETIC|$PROJECT_KEY|$PASS|fixtures-value|skippedLinkedBlob001|linked\.ts" "$report"; then
     printf 'Audit report contained source text or a skipped path.\n' >&2
     exit 1
   fi

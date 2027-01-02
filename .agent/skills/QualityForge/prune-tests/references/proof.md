@@ -46,11 +46,13 @@ Run on the files the candidates cover, not the whole repository, where the tool 
 | Ecosystem | Tool | Command |
 | --- | --- | --- |
 | Python | mutmut | `mutmut run "my_module*"` |
-| JavaScript, TypeScript | StrykerJS | `npx stryker run`, with `mutate` set to the files |
+| JavaScript, TypeScript | StrykerJS | `npx --no -- stryker run`, with `mutate` set to the files (setup below) |
 | Rust | cargo-mutants | `cargo mutants -f 'src/path/*.rs'` (results in `mutants.out/`; exit code 2 means mutants were missed) |
 | Go | gremlins | `gremlins unleash` (no file filter confirmed; run it per module) |
 | Java, Kotlin | PIT | `mvn test-compile org.pitest:pitest-maven:mutationCoverage`, with `targetClasses` and `targetTests` |
 | C# | Stryker.NET | `dotnet stryker -m "**/File.cs"` |
+
+StrykerJS is the `@stryker-mutator/core` package; the unscoped `stryker` package is deprecated. Use the project's installed copy. If it has none, installing changes the manifest and lockfile, so ask first: `npm install --save-dev --save-exact @stryker-mutator/core@10.2.0` (Node 22 or later). `--no` stops `npx` from downloading anything itself.
 
 A function that the tests run, and whose whole body can be removed or replaced by a default return with no test failing, is called pseudo-tested. The Descartes engine for PIT automates that check for Java; by hand it is the first break to try.
 

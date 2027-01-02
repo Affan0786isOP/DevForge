@@ -39,7 +39,11 @@ Use equivalent platform capabilities while preserving role, write-isolation, pro
 
 ## Universal execution safety
 
-These rules apply in both operating modes. Source inspection is read-only. Use local, source-based assessment by default. When deployment behavior matters, ask for owner-provided evidence and explain the exact check it supports. Run target-controlled builds, tests, processes, browsers, emulators, fuzzers, and fixture processing only inside an OS-enforced sandbox that provides all of these controls:
+These rules apply in both operating modes. Source inspection is read-only. Use local, source-based assessment by default.
+
+**Who runs the commands in the references.** You may run commands that only read local files and local Git (the `LOCAL` blocks in [stage gates](references/gates.md)). Every command that reaches a network host, deployed service, database or provider account — including `curl`, `gh`, `dig`, `whois`, scanners that download rules or query an online database, and [`scripts/probe-live.sh`](scripts/probe-live.sh) — is **owner-run**, wherever a reference shows it: give it to the owner with its target and side effects, do not execute it, and treat the output they return as owner-provided evidence. Commands that build, test or start the project are owner-run unless the sandbox below is in place. A check nobody ran is NOT CHECKED, never a pass.
+
+ When deployment behavior matters, ask for owner-provided evidence and explain the exact check it supports. Run target-controlled builds, tests, processes, browsers, emulators, fuzzers, and fixture processing only inside an OS-enforced sandbox that provides all of these controls:
 
 - no external network; use only an isolated loopback namespace when the check needs local client/server traffic;
 - an empty environment populated from an explicit allowlist with safe values, with scratch-local `HOME`, temporary directories, and caches;

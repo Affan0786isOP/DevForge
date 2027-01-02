@@ -1,21 +1,35 @@
 # The exit gates: mechanically verifiable checks per stage
 
-Load this file after the audit has placed the project on the stage map and you need to decide one thing: *may this project move to the next stage, or not.* Every gate below is a block of commands whose output decides the answer, not a judgement call — the point of a gate is that the builder cannot talk their way past it and neither can you. Run the block for the stage the project is in, report PASS/FAIL per line, and do not clear the stage while any line reads FAIL. If the project is in Lane B (client-only SPA + BaaS), read the Lane B note in each stage before running anything: several gate lines are structurally unpassable there, and emitting them as failures is a bug in the skill, not a finding about the app.
+Load this file after the audit has placed the project on the stage map and you need to decide one thing: *may this project move to the next stage, or not.* Every gate below is a set of commands whose output decides the answer, not a judgement call — the point of a gate is that the builder cannot talk their way past it and neither can you. Run the blocks for the stage the project is in, report PASS, FAIL or NOT CHECKED per line, and do not clear the stage while any line reads FAIL or NOT CHECKED. If the project is in Lane B (client-only SPA + BaaS), read the Lane B note in each stage before running anything: several gate lines are structurally unpassable there, and emitting them as failures is a bug in the skill, not a finding about the app.
 
 ---
 
 ## How to run a gate
 
-Every block is standalone and copy-pasteable. Run with `bash`, from the repo root, with these set where the block uses them:
+Each stage has up to two kinds of block. Run them with `bash`, from the repo root.
+
+| Block | What it does | Who runs it |
+|---|---|---|
+| `LOCAL` | Reads local files and local Git. No network, no project code | The agent may run it |
+| `OWNER-RUN` | Contacts a deployment, database or provider account, or runs project code. Lines marked `WRITES` change data, send messages or flood, and stay NOT CHECKED until the owner sets `GATE_ALLOW_WRITES=1` against staging | The owner runs it and gives back the output |
+
+Every block loads [`scripts/gate-lib.sh`](../scripts/gate-lib.sh), which prints the results. Set these where a block uses them:
 
 ```bash
+export GATE_LIB="/path/to/security-audit/scripts/gate-lib.sh"
 export URL="https://<project-ref>.supabase.co"     # BaaS REST root
 export ANON="sb_publishable_..."                    # publishable / anon key ONLY, never the secret key
 export SITE="https://staging.example.com"           # the deployment under test — one you own
 export DOMAIN="example.com"
 ```
 
-Reporting convention used throughout: each check prints exactly one `PASS <name>` or `FAIL <name>` line, so the skill can collect them. A gate passes only when zero `FAIL` lines are printed. Lines marked **[ATTEST]** cannot be read from an API — the mechanism is a dated line in `security/attestations.yaml` that the check verifies exists and is fresh; a stale attestation is a FAIL exactly like a failing command.
+Reporting convention used throughout: every check prints one line.
+
+- `PASS <name>` — the check ran and found nothing.
+- `FAIL <name>` — the check ran and found the problem.
+- `NOT CHECKED <name>` — it did not happen: a tool or input is missing, a tool errored, a server did not answer, or the output needs a person to read it. It is never a pass.
+
+A gate passes only with zero `FAIL` and zero `NOT CHECKED` lines, apart from lines the project's lane cannot express (listed separately with what stands in for them). A line a person must read is closed when they have read it and recorded the result. Lines marked **[ATTEST]** cannot be read from an API — the mechanism is a dated line in `security/attestations.yaml` that the check verifies exists and is fresh; a stale attestation is a FAIL exactly like a failing command.
 
 ### Lane map
 
@@ -65,37 +79,55 @@ A Supabase publishable/anon key, a Firebase web config, a Stripe `pk_`, a PostHo
 ### GATE 0 → 1
 
 ```bash
-# GATE 0 -> 1   requires: repo root
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
+# GATE 0 -> 1   LOCAL: reads local files and local Git only. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
-test -f security/data-map.yaml    && P "data-map exists"        || F "data-map exists"
-test -f security/processors.yaml  && P "processor inventory"    || F "processor inventory"
-test -f security/retention.md     && P "retention policy"       || F "retention policy"
-test -f docs/breach-runbook.md    && P "breach runbook"         || F "breach runbook"
+[ -f security/data-map.yaml ]    && P "data-map exists"     || F "data-map exists"
+[ -f security/processors.yaml ]  && P "processor inventory" || F "processor inventory"
+[ -f security/retention.md ]     && P "retention policy"    || F "retention policy"
+[ -f docs/breach-runbook.md ]    && P "breach runbook"      || F "breach runbook"
 
 # every field names a reader, a purpose, a lawful basis and a retention period
-for k in read_by purpose lawful_basis retention; do
-  n=$(grep -c '^[[:space:]]*-[[:space:]]*name:' security/data-map.yaml 2>/dev/null)
-  m=$(grep -c "^[[:space:]]*${k}:" security/data-map.yaml 2>/dev/null)
-  [ "$n" -gt 0 ] && [ "$n" -eq "$m" ] && P "every field has $k ($m/$n)" || F "every field has $k ($m/$n)"
-done
-# and none of them is left blank
-grep -nE '^[[:space:]]*(read_by|purpose|lawful_basis|retention):[[:space:]]*$' security/data-map.yaml \
-  && F "empty values in data-map" || P "no empty values in data-map"
+if [ -f security/data-map.yaml ]; then
+  for k in read_by purpose lawful_basis retention; do
+    n=$(grep -c '^[[:space:]]*-[[:space:]]*name:' security/data-map.yaml)
+    m=$(grep -c "^[[:space:]]*${k}:" security/data-map.yaml)
+    [ "$n" -gt 0 ] && [ "$n" -eq "$m" ] && P "every field has $k ($m/$n)" || F "every field has $k ($m/$n)"
+  done
+  # and none of them is left blank
+  grep -qE '^[[:space:]]*(read_by|purpose|lawful_basis|retention):[[:space:]]*$' security/data-map.yaml \
+    && F "empty values in data-map" || P "no empty values in data-map"
+else
+  N "data-map fields (security/data-map.yaml is missing)"
+fi
 
 # no BAA required-but-unsigned  (this is the line that greys the deploy)
-grep -A3 'baa:[[:space:]]*required' security/processors.yaml 2>/dev/null | grep -q 'status:[[:space:]]*unsigned' \
-  && F "BAA required and unsigned" || P "no unsigned required BAA"
+if [ -f security/processors.yaml ]; then
+  grep -A3 'baa:[[:space:]]*required' security/processors.yaml | grep -q 'status:[[:space:]]*unsigned' \
+    && F "BAA required and unsigned" || P "no unsigned required BAA"
+else
+  N "unsigned BAA (security/processors.yaml is missing)"
+fi
 
 # the runbook carries all three deadlines
-for d in 72 60 45; do
-  grep -qE "\b${d}\b" docs/breach-runbook.md && P "runbook names the ${d} deadline" || F "runbook names the ${d} deadline"
-done
+if [ -f docs/breach-runbook.md ]; then
+  for d in 72 60 45; do
+    grep -qE "\b${d}\b" docs/breach-runbook.md && P "runbook names the ${d} deadline" || F "runbook names the ${d} deadline"
+  done
+else
+  N "runbook deadlines (docs/breach-runbook.md is missing)"
+fi
 
 # the processor list is built from the code's outbound hosts, not from memory
-grep -rhoE 'https?://[a-zA-Z0-9._-]+' src/ app/ lib/ 2>/dev/null | sed -E 's#https?://##' | sort -u \
- | while read -r h; do grep -q "$h" security/processors.yaml || F "outbound host missing from processors.yaml: $h"; done
-P "outbound-host diff complete"
+src=(); for d in src app lib; do [ -d "$d" ] && src+=("$d"); done
+if [ "${#src[@]}" -gt 0 ] && [ -f security/processors.yaml ]; then
+  missing=$(grep -rhoE 'https?://[a-zA-Z0-9._-]+' "${src[@]}" | sed -E 's#https?://##' | sort -u \
+    | while read -r h; do grep -qF "$h" security/processors.yaml || echo "$h"; done)
+  if [ -z "$missing" ]; then P "every outbound host is in processors.yaml"
+  else for h in $missing; do F "outbound host missing from processors.yaml: $h"; done; fi
+else
+  N "outbound-host diff (needs src/, app/ or lib/ plus security/processors.yaml)"
+fi
 ```
 
 **What the deadlines are.** 72 hours (GDPR Art. 33 notification), 60 days (16 CFR 318.4, the FTC Health Breach Notification Rule), 45 days (RCW 19.373 / Washington My Health My Data deletion, reaching "archived or backup systems").
@@ -130,35 +162,22 @@ P "outbound-host diff complete"
 ### GATE 1 → 2
 
 ```bash
-# GATE 1 -> 2   requires: gh authenticated, dig, whois; export DOMAIN=example.com
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
+# GATE 1 -> 2   LOCAL: reads local files, local Git and your agent/MCP config. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
-gh api repos/:owner/:repo/keys --jq 'length' 2>/dev/null | grep -qx '0' \
-  && P "no repo deploy keys" || F "repo deploy keys present (no expiry, write == org admin)"
+ignored ".mcp.json ignored" .mcp.json
+ignored "settings.local.json ignored" .claude/settings.local.json
+ignored ".env ignored" .env
 
-gh api repos/:owner/:repo/actions/permissions/workflow --jq '.default_workflow_permissions' 2>/dev/null \
-  | grep -qx 'read' && P "default workflow token is read-only" || F "default workflow token is write"
-
-gh api repos/:owner/:repo/rulesets --jq '.[].name' >/dev/null 2>&1 \
-  && P "rulesets readable" || F "cannot read rulesets"
-gh api repos/:owner/:repo/branches/main/protection --jq '.' >/dev/null 2>&1 \
-  && P "branch protection on main" || F "no branch protection on main"
-
-whois "$DOMAIN" | grep -qi 'clientTransferProhibited' \
-  && P "registrar transfer lock" || F "registrar transfer lock"
-[ -n "$(dig +short CAA "$DOMAIN")" ] && P "CAA record published" || F "CAA record published"
-[ -n "$(dig +short DS "$DOMAIN")" ]  && P "DNSSEC DS record"     || F "DNSSEC DS record"
-
-git check-ignore -q .mcp.json && P ".mcp.json ignored" || F ".mcp.json ignored"
-git check-ignore -q .claude/settings.local.json && P "settings.local.json ignored" || F "settings.local.json ignored"
-git check-ignore -q .env && P ".env ignored" || F ".env ignored"
-
-grep -rniE '(sk_live_|postgres://|SUPABASE_SERVICE)' ~/.claude.json .mcp.json 2>/dev/null \
-  && F "secret in agent/MCP config" || P "no secret in agent/MCP config"
+absent -i "no secret in agent/MCP config" '(sk_live_|postgres://|SUPABASE_SERVICE)' "$HOME/.claude.json" .mcp.json
 
 # the agent is not pointed at production
-test -f supabase/.temp/project-ref && cat supabase/.temp/project-ref
-grep -q 'read_only=true' .mcp.json 2>/dev/null && P "MCP read_only" || F "MCP read_only not set"
+[ -f supabase/.temp/project-ref ] && cat supabase/.temp/project-ref
+if [ -f .mcp.json ]; then
+  grep -q 'read_only=true' .mcp.json && P "MCP read_only" || F "MCP read_only not set"
+else
+  N "MCP read_only (no .mcp.json here: check where your MCP servers are configured)"
+fi
 
 # [ATTEST] screen-only facts, dated, max 90 days old
 for a in hw-keys-email hw-keys-registrar hw-keys-github hw-keys-hosting hw-keys-stripe \
@@ -167,6 +186,38 @@ for a in hw-keys-email hw-keys-registrar hw-keys-github hw-keys-hosting hw-keys-
   if [ -n "$d" ] && [ $(( ($(date +%s) - $(date -j -f %Y-%m-%d "$d" +%s 2>/dev/null || date -d "$d" +%s)) / 86400 )) -le 90 ]
   then P "[ATTEST] $a ($d)"; else F "[ATTEST] $a missing or older than 90 days"; fi
 done
+```
+
+```bash
+# GATE 1 -> 2   OWNER-RUN: read-only queries. Needs gh (authenticated), dig, whois; export DOMAIN=example.com
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+
+gh_get repos/:owner/:repo/keys --jq 'length'; rc=$?
+if [ "$rc" != 0 ]; then N "repo deploy keys (gh missing or could not read them)"
+elif [ "$OUT" = 0 ]; then P "no repo deploy keys"
+else F "repo deploy keys present (no expiry, write == org admin)"; fi
+
+if gh_get repos/:owner/:repo/actions/permissions/workflow --jq '.default_workflow_permissions'; then
+  [ "$OUT" = read ] && P "default workflow token is read-only" || F "default workflow token is write"
+else N "default workflow token (gh missing or could not read it)"; fi
+
+gh_get repos/:owner/:repo/rulesets --jq '.[].name' && P "rulesets readable" || N "rulesets (gh missing or could not read them)"
+
+if gh_get repos/:owner/:repo/branches/main/protection --jq '.url'; then P "branch protection on main"
+else case $OUT in
+  *"Branch not protected"*) F "no branch protection on main" ;;
+  *) N "branch protection on main (gh missing or could not read it)" ;;
+esac; fi
+
+if [ -n "${DOMAIN:-}" ] && have whois && out=$(whois "$DOMAIN" 2>/dev/null) \
+   && printf '%s\n' "$out" | grep -qiE '^[[:space:]]*(domain )?status:'; then
+  printf '%s\n' "$out" | grep -qi 'clientTransferProhibited' && P "registrar transfer lock" || F "registrar transfer lock"
+else N "registrar transfer lock (needs DOMAIN and a whois answer with status lines)"; fi
+
+if [ -n "${DOMAIN:-}" ] && dns CAA "$DOMAIN"; then [ -n "$ANSWER" ] && P "CAA record published" || F "CAA record published"
+else N "CAA record (needs DOMAIN, dig and a resolver answer)"; fi
+if [ -n "${DOMAIN:-}" ] && dns DS "$DOMAIN"; then [ -n "$ANSWER" ] && P "DNSSEC DS record" || F "DNSSEC DS record"
+else N "DNSSEC DS record (needs DOMAIN, dig and a resolver answer)"; fi
 ```
 
 **What the attestations must actually mean.** Two hardware keys registered on all five root accounts *and TOTP/SMS removed* wherever a passkey exists. Recovery codes printed on paper, not in cloud photos or `~/Downloads`. All four GitHub third-party surfaces audited — Installed GitHub Apps, Authorized GitHub Apps, Authorized OAuth Apps, org Third-party Access — knowing that uninstalling an app does **not** de-authorize it and suspending revokes neither; full revocation requires the "Authorized GitHub Apps" tab, which "will fully deactivate any tokens issued to the app on your behalf." Registrar contact email on a different domain at a different provider than the product domain.
@@ -217,7 +268,7 @@ npm view "$PKG" time.created repository maintainers   # 404 = hallucination; und
 pip index versions "$PKG"                             # Python equivalent
 ```
 
-Pin every GitHub Action to a full 40-char commit SHA (`npx -y pinact@latest run`) — `tj-actions/changed-files` (CVE-2025-30066, CVSS 8.6, CISA KEV, 23,000+ repos) was backdoored by re-pointing existing *tags*, so `uses: action@v44` became malicious with zero change on the consumer side. Add `permissions: contents: read` to every workflow. Never use `pull_request_target` with untrusted input, and never interpolate `github.event.*` into a `run:` step — pass through `env:`.
+Pin every GitHub Action to a full 40-char commit SHA. [pinact](https://github.com/suzuki-shunsuke/pinact) rewrites them: use its v5.0.2 release binary after checking the published checksum, or `go install github.com/suzuki-shunsuke/pinact/v5/cmd/pinact@v5.0.2`, then `pinact run` (`pinact run --fix=false --no-api` only checks). It is a Go tool; there is no npm package of that name. The reason to pin: `tj-actions/changed-files` (CVE-2025-30066, CVSS 8.6, CISA KEV, 23,000+ repos) was backdoored by re-pointing existing *tags*, so `uses: action@v44` became malicious with zero change on the consumer side. Add `permissions: contents: read` to every workflow. Never use `pull_request_target` with untrusted input, and never interpolate `github.event.*` into a `run:` step — pass through `env:`.
 
 Secrets, layered: `.gitignore` with `.env*` and `!.env.example`; a gitleaks pre-commit hook pinned to **v8.30.1** (the gitleaks README's own example still shows v8.24.2 — do not copy it); GitHub push protection turned **on**, because it is disabled by default and must be enabled by an admin/owner/security manager; on Vercel mark production secrets **Sensitive** (non-readable after creation, values ≥32 characters redacted in build logs).
 
@@ -232,37 +283,45 @@ Secrets, layered: `.gitignore` with `.env*` and `!.env.example`; a gitleaks pre-
 ### GATE 2 → 3
 
 ```bash
-# GATE 2 -> 3   requires: gitleaks, trufflehog, gh, node
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
+# GATE 2 -> 3   LOCAL: reads files and Git history. Needs git, gitleaks. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
 grep -q 'ignore-scripts=true' .npmrc 2>/dev/null && P "install scripts disabled" || F "install scripts disabled"
-git ls-files | grep -qE 'package-lock\.json|pnpm-lock\.yaml|yarn\.lock' \
-  && P "lockfile committed" || F "lockfile committed"
-git check-ignore -q .env && git check-ignore -q .env.local \
-  && P ".env family ignored" || F ".env family ignored"
+if tracked=$(git ls-files 2>/dev/null); then
+  printf '%s\n' "$tracked" | grep -qE 'package-lock\.json|pnpm-lock\.yaml|yarn\.lock' \
+    && P "lockfile committed" || F "lockfile committed"
+else N "lockfile committed (git failed)"; fi
+ignored ".env family ignored" .env .env.local
 
-# FULL HISTORY, not the working tree
-gitleaks git -v --log-opts="--all" . >/dev/null 2>&1 && P "gitleaks clean across full history" \
-  || F "gitleaks findings in history — rotate at the provider before anything else"
-trufflehog git file://. --results=verified 2>/dev/null | grep -q . \
-  && F "trufflehog found a VERIFIED-LIVE credential" || P "no verified-live credentials"
+# FULL HISTORY, not the working tree. A shallow clone has no full history.
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = false ]; then
+  leaks "gitleaks full history (a finding means rotate at the provider first)" git --log-opts=--all .
+else N "gitleaks full history (not a Git repository, or a shallow clone)"; fi
 
-npx -y pinact@latest run --check >/dev/null 2>&1 && P "all actions pinned to SHA" \
-  || { grep -rn 'uses: .*@v[0-9]' .github/workflows/ ; F "actions pinned to a mutable tag"; }
-grep -rqn 'permissions:' .github/workflows/ 2>/dev/null \
-  && P "explicit workflow permissions" || F "no explicit workflow permissions"
-grep -rqn 'pull_request_target' .github/workflows/ 2>/dev/null \
-  && F "pull_request_target in a workflow" || P "no pull_request_target"
+# every `uses:` is local, a 40-character commit SHA, or a docker digest
+if [ -n "$(find .github/workflows -type f \( -name '*.yml' -o -name '*.yaml' \) 2>/dev/null)" ]; then
+  ci=(.github/workflows); [ -d .github/actions ] && ci+=(.github/actions)
+  unpinned=$(find "${ci[@]}" -type f \( -name '*.yml' -o -name '*.yaml' \) \
+      -exec grep -HnE "^([^#]*[[:space:]{,])?[\"']?uses[\"']?[[:space:]]*:" {} + \
+    | grep -vE "uses[\"']?[[:space:]]*:[[:space:]]*[\"']?(\./|docker://[^\"' #]+@sha256:[0-9a-f]{64}|[^\"' #@]+@[0-9a-f]{40}([\"' ,}#[:space:]]|$))" \
+    | cut -d: -f1,2)
+  if [ -z "$unpinned" ]; then P "all actions pinned to SHA"
+  else F "actions pinned to a mutable tag or branch"; printf '%s\n' "$unpinned" | sed 's/^/             in /'; fi
+  grep -rq 'permissions:' .github/workflows && P "explicit workflow permissions" || F "no explicit workflow permissions"
+  grep -rq 'pull_request_target' .github/workflows && F "pull_request_target in a workflow" || P "no pull_request_target"
+else
+  N "all actions pinned to SHA (no workflow files here)"
+  N "explicit workflow permissions (no workflow files here)"
+  N "pull_request_target (no workflow files here)"
+fi
 
 # every resolved tarball comes from the public registry you think it does
-grep -rhoE '"resolved": *"[^"]*"' package-lock.json 2>/dev/null | grep -v registry.npmjs.org \
-  && F "lockfile resolves off-registry" || P "lockfile resolves to registry.npmjs.org only"
+if [ -f package-lock.json ]; then
+  grep -ohE '"resolved": *"[^"]*"' package-lock.json | grep -qvF 'https://registry.npmjs.org/' \
+    && F "lockfile resolves off-registry" || P "lockfile resolves to registry.npmjs.org only"
+else N "lockfile registry (no package-lock.json: check your package manager's lockfile)"; fi
 
-# the alerts you were never notified about
-n=$(gh api '/repos/:owner/:repo/dependabot/alerts?state=auto_dismissed' --paginate --jq 'length' 2>/dev/null | paste -sd+ - | bc)
-[ "${n:-0}" -eq 0 ] && P "no auto-dismissed dependabot alerts" || F "$n auto-dismissed dependabot alerts unread"
-
-test -f .claude/claude-security-guidance.md && test -f .claude/security-patterns.yaml \
+[ -f .claude/claude-security-guidance.md ] && [ -f .claude/security-patterns.yaml ] \
   && P "repo-specific agent security rules committed" || F "repo-specific agent security rules committed"
 grep -qE 'NEXT_PUBLIC_\[A-Z_\]\*\(KEY\|SECRET\|TOKEN\|PASSWORD\)|queryRawUnsafe' .claude/security-patterns.yaml 2>/dev/null \
   && P "at least one deterministic repo rule" || F "at least one deterministic repo rule"
@@ -272,6 +331,27 @@ grep -q 'push-protection-enabled' security/attestations.yaml 2>/dev/null \
   && P "[ATTEST] push protection enabled" || F "[ATTEST] push protection enabled"
 ```
 
+```bash
+# GATE 2 -> 3   OWNER-RUN: trufflehog sends every candidate secret to its provider to test it; gh reads your account. Needs trufflehog, gh
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+
+out=$(trufflehog git file://. --results=verified,unknown --json --no-update --fail --fail-on-scan-errors 2>/dev/null); rc=$?
+case $rc in
+  0) P "no verified-live credentials" ;;
+  183) case $out in   # never print $out: it holds the raw secrets
+         *'"Verified":true'*) F "trufflehog found a VERIFIED-LIVE credential" ;;
+         *) N "verified-live credentials (a candidate could not be verified)" ;;
+       esac ;;
+  *) N "verified-live credentials (trufflehog missing or failed, exit $rc)" ;;
+esac
+
+# the alerts you were never notified about
+if gh_get '/repos/:owner/:repo/dependabot/alerts?state=auto_dismissed' --paginate --jq '.[].number'; then
+  n=$(printf '%s' "$OUT" | grep -c .)
+  [ "$n" = 0 ] && P "no auto-dismissed dependabot alerts" || F "$n auto-dismissed dependabot alerts unread"
+else N "auto-dismissed dependabot alerts (gh missing or could not read them)"; fi
+```
+
 **If gitleaks hits history, the gate is not the fix.** Rotate at the provider first. GitHub's own words: "Simply removing the secret from the codebase, pushing a new commit, or deleting and recreating the repository do not prevent the secret from being exploited." Truffle Security's Cross Fork Object Reference research shows commits survive deletion of the fork *and* of the upstream, reachable at `/commit/<hash>`, with 4-hex-char short SHAs brute-forceable through the UI.
 
 **Lane B note.** Fully runnable. Lane B repos still have a `package.json`, a lockfile, a CI config and an agent footprint — this gate is where a client-only project has the most to gain, because it has no server-side controls to fall back on.
@@ -279,8 +359,8 @@ grep -q 'push-protection-enabled' security/attestations.yaml 2>/dev/null \
 **Lane C substitution.** PyPI has **no `--ignore-scripts` equivalent**; the litellm/telnyx April 2026 incident used a `.pth` file, which CPython's `site` module executes "at every Python startup, regardless of whether a particular module is actually going to be used" (`litellm==1.82.8` was live 2h32m with over 119,000 downloads, GHSA-98x5-vq43-vc5p). Replace the `.npmrc` line with a hash-pinned lockfile check and `pip index versions <name>` for hallucination checks:
 
 ```bash
-grep -qE '^\s*--hash=sha256:' requirements.txt && echo "PASS  hash-pinned requirements" \
-  || echo "FAIL  hash-pinned requirements"
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+present "hash-pinned requirements" '^[[:space:]]*--hash=sha256:' requirements.txt
 ```
 
 **False positive to expect.** `npm audit` noise will crowd this gate if you let it (`NOTVULN-12`). `brace-expansion` CVE-2025-5889 is **CVSS 1.3 LOW**; `ajv` CVE-2025-69873 is **disputed — 2.9 LOW from the CNA, 7.5 HIGH from CISA/Red Hat** — and only exploitable if you enable `$data`, off by default. Neither is a gate failure. `path-to-regexp` CVE-2026-4867 (CVSS 7.5, all versions **before 0.1.13**, reachable from any request to a matching route) is. Report reachability, not count.
@@ -347,33 +427,65 @@ match /users/{uid} {
 
 ### GATE 3 → 4
 
-The gate is **external**, with the public key, from outside the app.
+The gate is **external**, with the public key, from outside the app. Every line sends a request to a deployment, so the owner runs it, against staging.
 
 ```bash
-# GATE 3 -> 4   requires: curl; export URL=https://<ref>.supabase.co ANON=<publishable key> TABLE=<table>
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
+# GATE 3 -> 4   OWNER-RUN: live probes. Needs curl; export URL=https://<ref>.supabase.co ANON=<publishable key> TABLE=<table>
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
-r=$(curl -s "$URL/rest/v1/$TABLE?select=*&limit=1" -H "apikey: $ANON")
-[ "$r" = "[]" ] || echo "$r" | grep -q '"code"' \
-  && P "anon SELECT returns empty or an error" || F "BAAS-01: anon SELECT returned rows -> $r"
+if [ -n "${URL:-}" ] && [ -n "${ANON:-}" ] && [ -n "${TABLE:-}" ]; then
+  # seed one row first: an empty table also returns []
+  if http "$URL/rest/v1/$TABLE?select=*&limit=1" -H "apikey: $ANON"; then
+    case $CODE:$BODY in
+      '200:[]') P "anon SELECT returns no rows" ;;
+      200:\[*) F "BAAS-01: anon SELECT returned rows" ;;
+      401:*'"42501"'*|403:*'"42501"'*) P "anon SELECT refused ($CODE)" ;;
+      *) N "anon SELECT (HTTP $CODE: check the URL, key and table name)" ;;
+    esac
+  else N "anon SELECT (no response)"; fi
 
-c=$(curl -s -o /dev/null -w '%{http_code}' -X PATCH "$URL/rest/v1/$TABLE?id=eq.00000000-0000-0000-0000-000000000000" \
-      -H "apikey: $ANON" -H 'Content-Type: application/json' -d '{"role":"admin"}')
-case "$c" in 401|403|404) P "anon PATCH refused ($c)";; *) F "anon PATCH accepted ($c) — mass assignment open";; esac
+  # targets an id that matches no row
+  if http "$URL/rest/v1/$TABLE?id=eq.00000000-0000-0000-0000-000000000000" -X PATCH \
+       -H "apikey: $ANON" -H 'Content-Type: application/json' -d '{"role":"admin"}'; then
+    case $CODE:$BODY in
+      *'Invalid API key'*|*'No API key'*|404:*|5??:*) N "anon PATCH (HTTP $CODE: check the URL, key and table name)" ;;
+      401:*|403:*) P "anon PATCH refused ($CODE)" ;;
+      *) F "anon PATCH accepted ($CODE) — mass assignment open" ;;
+    esac
+  else N "anon PATCH (no response)"; fi
+else
+  N "anon SELECT (set URL, ANON and TABLE)"; N "anon PATCH (set URL, ANON and TABLE)"
+fi
 
-curl -s -X POST "$URL/auth/v1/signup" -H "apikey: $ANON" -H 'Content-Type: application/json' \
-     -d '{"email":"gatecheck@example.com","password":"aaaaaaaaaaaa"}' | grep -q 'access_token' \
-  && F "open signup mints a session instantly — 'to authenticated' is not authorization" \
-  || P "signup does not hand back an access_token"
+# WRITES: creates a real account. Use an address you own (GATE_EMAIL) and delete the user afterwards.
+if writes "open signup"; then
+  if [ -n "${URL:-}" ] && [ -n "${ANON:-}" ] && [ -n "${GATE_EMAIL:-}" ] \
+     && http "$URL/auth/v1/signup" -X POST -H "apikey: $ANON" -H 'Content-Type: application/json' \
+          -d "{\"email\":\"$GATE_EMAIL\",\"password\":\"Gc-$(date +%s)-$RANDOM$RANDOM\"}"; then
+    case $CODE:$BODY in
+      200:*access_token*) F "open signup mints a session instantly — 'to authenticated' is not authorization" ;;
+      200:*) P "signup does not hand back an access_token" ;;
+      4??:*signup_disabled*|4??:*"Signups not allowed"*) P "signup is disabled" ;;
+      *) N "open signup (HTTP $CODE)" ;;
+    esac
+  else N "open signup (set URL, ANON and GATE_EMAIL; or no response)"; fi
+fi
 
-# Firebase equivalents — expect 401 / 403 / PERMISSION_DENIED on all three
+# Firebase: expect 401 or 403 on all three
 # export FB_PROJECT=my-project FB_BUCKET=my-project.appspot.com COLL=users
-for u in "https://$FB_PROJECT.firebaseio.com/.json?shallow=true" \
-         "https://firestore.googleapis.com/v1/projects/$FB_PROJECT/databases/(default)/documents/$COLL" \
-         "https://firebasestorage.googleapis.com/v0/b/$FB_BUCKET/o"; do
-  b=$(curl -s "$u"); echo "$b" | grep -qiE 'PERMISSION_DENIED|"error"' \
-    && P "firebase denied: $u" || F "firebase OPEN: $u -> $(echo "$b" | head -c 120)"
-done
+if [ -n "${FB_PROJECT:-}" ]; then
+  for u in "https://$FB_PROJECT.firebaseio.com/.json?shallow=true" \
+           "https://firestore.googleapis.com/v1/projects/$FB_PROJECT/databases/(default)/documents/${COLL:-users}" \
+           "https://firebasestorage.googleapis.com/v0/b/${FB_BUCKET:-}/o"; do
+    if http "$u"; then
+      case $CODE in
+        401|403) P "firebase denied: $u" ;;
+        200) F "firebase OPEN: $u" ;;
+        *) N "firebase $u (HTTP $CODE)" ;;
+      esac
+    else N "firebase $u (no response)"; fi
+  done
+else N "firebase rules (set FB_PROJECT, FB_BUCKET and COLL, or skip on a non-Firebase project)"; fi
 ```
 
 ```sql
@@ -393,10 +505,14 @@ Plus, as machine-readable artifacts rather than opinions:
 **Lane B note.** This gate is *the whole security model* in Lane B. RLS policies and Security Rules **are** the DAL, written in SQL/CEL. Nothing here is substituted or skipped; if anything, tighten it, because PostgREST hands the caller a query builder, not just parameters — `select=`, `eq/gt/like/in/is/fts`, `order=`, and resource embedding (`?select=*,actors(*)`) that pivots through foreign keys into tables whose RLS you forgot. Add one extra line to the block for Lane B, walking every foreign key:
 
 ```bash
-for t in $(psql "$DB_URL" -Atc "select tablename from pg_tables where schemaname='public'"); do
-  echo -n "$t embed -> "; curl -s -o /dev/null -w '%{http_code}\n' \
-    "$URL/rest/v1/$TABLE?select=*,${t}(*)&limit=1" -H "apikey: $ANON"   # expect 4xx or []
-done
+# OWNER-RUN: queries the database and sends live requests.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+if tables=$(psql "$DB_URL" -Atc "select tablename from pg_tables where schemaname='public'" 2>/dev/null) && [ -n "$tables" ]; then
+  for t in $tables; do
+    http "$URL/rest/v1/$TABLE?select=*,${t}(*)&limit=1" -H "apikey: $ANON"
+    N "$t embed -> HTTP $CODE: read it; expect 4xx or []"
+  done
+else N "foreign-key embed walk (psql missing, or DB_URL returned no tables)"; fi
 ```
 
 **False positives this gate will produce if you are careless.**
@@ -446,45 +562,88 @@ One more non-finding worth pre-empting, because it wastes a whole audit cycle: `
 ### GATE 4 → 5
 
 ```bash
-# GATE 4 -> 5   requires: node, playwright; export COOKIE_A / COOKIE_B for two accounts in two tenants
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
+# GATE 4 -> 5   LOCAL: reads source and tests. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+
+# deny rows must OUTNUMBER allow rows
+if [ -f tests/authz.spec.ts ]; then
+  d=$(grep -c "expect: 'deny'" tests/authz.spec.ts)
+  a=$(grep -c "expect: 'allow'" tests/authz.spec.ts)
+  [ "$d" -gt "$a" ] && P "deny rows ($d) outnumber allow rows ($a)" || F "deny rows ($d) do not outnumber allow rows ($a)"
+else N "deny/allow ratio (no tests/authz.spec.ts)"; fi
+
+# quick manual sweeps
+routes=$(find app -name route.ts 2>/dev/null)
+if [ -z "$routes" ]; then N "route auth-call sweep (no app/**/route.ts)"
+else
+  bad=$(find app -name route.ts -exec grep -LE 'auth\(|getUser\(|getSession\(' {} +)
+  if [ -z "$bad" ]; then P "route auth-call sweep"
+  else while IFS= read -r f; do F "no auth call in $f"; done <<<"$bad"; fi
+fi
+if [ -n "$(find . -name node_modules -prune -o -name '*.ts' -print 2>/dev/null | head -n1)" ]; then
+  hits=$(grep -rn 'where: { id' --include='*.ts' --exclude-dir=node_modules . | grep -vE 'userId|orgId|tenantId|ownerId' | cut -d: -f1,2)
+  if [ -z "$hits" ]; then P "no unscoped object lookups"
+  else F "object lookup without an owner predicate"; printf '%s\n' "$hits" | sed 's/^/             in /'; fi
+else N "unscoped object lookups (no .ts files)"; fi
+grep -rqs 'userB\|otherUser\|tenantB' test/ tests/ \
+  && P "differential authz tests exist" || F "NO DIFFERENTIAL AUTHZ TESTS"
+```
+
+```bash
+# GATE 4 -> 5   OWNER-RUN: runs project code (use staging or a sandbox) and sends requests, some of which delete data. Needs node, curl, plus
+# `npm install --save-dev --save-exact tsx@4.23.16 @playwright/test@1.66.1`
+# export BASE_URL SITE COOKIE_A COOKIE_B VICTIM_POST_ID for two accounts in two tenants
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
 # 1. two-account, two-tenant replay across every route, as owner / other-tenant / anonymous
-COOKIE_A="$COOKIE_A" COOKIE_B="$COOKIE_B" npx tsx authz-diff.ts \
-  && P "differential authz replay clean" || F "differential authz replay leaked"
+if writes "differential authz replay"; then
+  if [ -f authz-diff.ts ] && npx --no -- tsx --version >/dev/null 2>&1 && [ -n "${COOKIE_A:-}" ] \
+     && [ -n "${COOKIE_B:-}" ] && http "${BASE_URL:-http://localhost:3000}/"; then
+    COOKIE_A="$COOKIE_A" COOKIE_B="$COOKIE_B" npx --no -- tsx authz-diff.ts \
+      && P "differential authz replay clean" || F "differential authz replay leaked or crashed: read its output"
+  else N "differential authz replay (needs authz-diff.ts, project-installed tsx, both cookies and a reachable server)"; fi
+fi
 
 # 2. table-driven role x endpoint x object-owner matrix, wired as a REQUIRED CI check
-npx playwright test tests/authz.spec.ts && P "authz matrix green" || F "authz matrix red"
+if [ -f tests/authz.spec.ts ] && npx --no -- playwright --version >/dev/null 2>&1; then
+  npx --no -- playwright test tests/authz.spec.ts && P "authz matrix green" || F "authz matrix red: read its output"
+else N "authz matrix (needs tests/authz.spec.ts and project-installed Playwright)"; fi
 
 # 3. route inventory diffed against the test matrix — nothing untested
-node scripts/route-coverage.mjs && P "every entrypoint appears in the matrix" || F "untested entrypoints"
+if [ -f scripts/route-coverage.mjs ] && have node; then
+  node scripts/route-coverage.mjs && P "every entrypoint appears in the matrix" || F "untested entrypoints: read its output"
+else N "route coverage (needs node and scripts/route-coverage.mjs)"; fi
 
-# 4. deny rows must OUTNUMBER allow rows
-d=$(grep -c "expect: 'deny'" tests/authz.spec.ts 2>/dev/null)
-a=$(grep -c "expect: 'allow'" tests/authz.spec.ts 2>/dev/null)
-[ "${d:-0}" -gt "${a:-0}" ] && P "deny rows ($d) outnumber allow rows ($a)" || F "deny rows ($d) do not outnumber allow rows ($a)"
+# 4. the fail-open check: boot with AUTH_SECRET deliberately unset, assert NON-200 on a protected route
+if http http://localhost:3000/api/me; then
+  N "fail-closed boot (something already answers on port 3000: stop it first)"
+elif have npm && have curl; then
+  AUTH_SECRET= npm run start >/dev/null 2>&1 &
+  pid=$!
+  for _ in 1 2 3 4 5 6 7 8 9 10; do sleep 2; http http://localhost:3000/api/me && break; done
+  kill "$pid" 2>/dev/null   # then confirm no child server is still listening on the port
+  case $CODE in
+    200) F "fails OPEN with AUTH_SECRET unset (200)" ;;
+    000|404) N "fail-closed boot (HTTP $CODE: the server did not start or /api/me does not exist)" ;;
+    *) P "fails closed with AUTH_SECRET unset ($CODE)" ;;
+  esac
+else N "fail-closed boot (needs npm and curl)"; fi
 
-# 5. quick manual sweeps
-for f in $(find app -name route.ts 2>/dev/null); do
-  grep -qE 'auth\(|getUser\(|getSession\(' "$f" || F "no auth call in $f"; done; P "route auth-call sweep complete"
-grep -rn 'where: { id' --include='*.ts' . | grep -v 'userId\|orgId\|tenantId\|ownerId' \
-  && F "object lookup without an owner predicate" || P "no unscoped object lookups"
-grep -rl 'userB\|otherUser\|tenantB' test/ tests/ >/dev/null 2>&1 \
-  && P "differential authz tests exist" || F "NO DIFFERENTIAL AUTHZ TESTS"
-
-# 6. the fail-open check: boot with AUTH_SECRET deliberately unset, assert NON-200 on a protected route
-AUTH_SECRET= npm run start >/dev/null 2>&1 &
-sleep 5; c=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/api/me); kill %1
-[ "$c" != "200" ] && P "fails closed with AUTH_SECRET unset ($c)" || F "fails OPEN with AUTH_SECRET unset (200)"
-
-# 7. cache-leak check — run the anonymous fetch TWICE, the leak often appears only once the entry is populated
-curl -s -H "Cookie: $COOKIE_A" "$SITE/api/me" -o /tmp/a.json
-curl -s -H "Cookie: $COOKIE_B" "$SITE/api/me" -o /tmp/b.json
-curl -s "$SITE/api/me" -o /tmp/anon1.json; curl -s "$SITE/api/me" -o /tmp/anon2.json
-cmp -s /tmp/a.json /tmp/b.json && F "same body for two identities — cache key ignores identity" || P "identity-distinct bodies"
-cmp -s /tmp/a.json /tmp/anon2.json && F "authenticated body served to anonymous on second fetch" || P "no anonymous cache leak"
-curl -sI -H "Cookie: $COOKIE_A" "$SITE/api/me" | grep -iE 'cache-control|vary|age|x-vercel-cache'
+# 5. cache-leak check — run the anonymous fetch TWICE, the leak often appears only once the entry is populated
+a= b=
+if [ -n "${SITE:-}" ] && [ -n "${COOKIE_A:-}" ] && [ -n "${COOKIE_B:-}" ]; then
+  http "$SITE/api/me" -H "Cookie: $COOKIE_A" && [ "$CODE" = 200 ] && a=$BODY && printf '%s\n' "$HEADERS" | grep -iE '^(cache-control|vary|age|x-vercel-cache):'
+  http "$SITE/api/me" -H "Cookie: $COOKIE_B" && [ "$CODE" = 200 ] && b=$BODY
+fi
+if [ -n "$a" ] && [ -n "$b" ]; then
+  [ "$a" = "$b" ] && F "same body for two identities — cache key ignores identity" || P "identity-distinct bodies"
+  if http "$SITE/api/me" && http "$SITE/api/me"; then
+    [ "$a" = "$BODY" ] && F "authenticated body served to anonymous on second fetch" || P "no anonymous cache leak"
+  else N "anonymous cache leak (no response)"; fi
+else N "cache-key checks (/api/me did not return 200 for both identities; set SITE and both cookies)"; fi
 ```
+
+Run the first block locally; the owner runs the second against staging.
 
 **Deny assertions accept only `[401,403,404]`.** A 200 fails even with an empty body. Deny rows must outnumber allow rows because an agent will delete an authz check to make an "expected 200, got 403" test pass, and only a test that asserts 403 survives that.
 
@@ -530,56 +689,74 @@ Plus, by inspection: (4) any per-invocation cost — model tokens, email, SMS, i
 **Never**
 
 - Never run DAST against production or a host you do not own. Run it against **staging you own**, with seeded data and a restorable database.
-- Never trust `semgrep ci` as a gate: bare `semgrep ci` exits 0 "regardless of whether there were findings" and is a *reporting* step that will never fail the build. Use `semgrep scan --error`.
+- Do not read a bare `semgrep ci` exit code as a full gate. It exits 1 on blocking findings ([CLI reference](https://semgrep.dev/docs/cli-reference)), but rules your policy only monitors or comments on do not block, and it reports success after an internal error unless you pass `--no-suppress-errors` ([blocking findings and errors](https://semgrep.dev/docs/semgrep-ci/configuring-blocking-and-errors-in-ci)). It also needs a Semgrep account or an explicit `--config`. Locally, `semgrep scan --error` exits 1 on any finding.
 
 ### GATE 5 → 6
 
 ```bash
-# GATE 5 -> 6   requires: npm, curl, docker, semgrep, gitleaks, osv-scanner; export SITE=https://staging.example.com
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
+# GATE 5 -> 6   LOCAL: reads an artifact that is already built. Needs gitleaks. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
-npm run build >/dev/null 2>&1 || F "build failed"
+# secrets behind a public prefix: names only, values are never printed
+if [ -n "$(find . -maxdepth 1 -name '.env*' -print -quit)" ]; then
+  names=$(grep -rhiE '^[[:space:]]*(export[[:space:]]+)?(NEXT_PUBLIC_|VITE_|PUBLIC_|REACT_APP_|EXPO_PUBLIC_)' .env* 2>/dev/null \
+    | grep -iE 'secret|service_role|private|token|password|sk_|sk-|api_key' | cut -d= -f1)
+  if [ -z "$names" ]; then P "no secret behind a public prefix"
+  else F "SECRET-01: a real secret behind a public env prefix"; printf '%s\n' "$names" | sed 's/^/             /'; fi
+else N "public env prefixes (no .env* file here: check the variable names on your host)"; fi
 
-# THE artifact grep — expect NO OUTPUT. This is the ground truth, not the .env grep.
-out=$(grep -rEo 'eyJ[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]+|sk-ant-[A-Za-z0-9-]+|AKIA[0-9A-Z]{16}|SG\.[A-Za-z0-9_-]{20,}|sb_secret_[A-Za-z0-9]+|service_role' .next/static/ dist/ build/ 2>/dev/null)
-[ -z "$out" ] && P "artifact grep clean" || F "SECRET IN BUILD ARTIFACT: $(echo "$out" | head -3)"
+# THE artifact grep. This is the ground truth, not the .env grep.
+absent "artifact grep clean" 'eyJ[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]+|sk-ant-[A-Za-z0-9_-]+|sk-(proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|SG\.[A-Za-z0-9_-]{20,}|sb_secret_[A-Za-z0-9]+|service_role' .next/static dist build
 
-grep -rn 'NEXT_PUBLIC_\|VITE_\|PUBLIC_\|REACT_APP_\|EXPO_PUBLIC_' .env* 2>/dev/null \
-  | grep -iE 'secret|service_role|private|token|password|sk_|api_key' \
-  && F "SECRET-01: a real secret behind a public env prefix" || P "no secret behind a public prefix"
+if [ -d .next ] || [ -d dist ] || [ -d build ]; then
+  [ -n "$(find .next dist build -name '*.map' -print -quit 2>/dev/null)" ] \
+    && F "source maps still in the artifact" || P "no source maps in the artifact"
+else N "source maps (no build artifact: build first)"; fi
 
-find .next dist build -name '*.map' 2>/dev/null | grep -q . \
-  && F "source maps still in the artifact" || P "no source maps in the artifact"
+leaks "gitleaks dir clean" dir .
+```
+
+```bash
+# GATE 5 -> 6   OWNER-RUN: builds the project, downloads rules, queries OSV and probes staging. Needs npm, curl, docker, semgrep, osv-scanner; export SITE=https://staging.example.com
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+
+have npm && npm run build >/dev/null 2>&1 && P "build succeeds" || N "build (npm missing or the build failed; the artifact checks need a fresh build)"
+
 for r in /api/debug /api/seed /api/test-email /graphql /docs /redoc /openapi.json; do
-  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$r")
-  case "$c" in 404|401|403) P "$r not exposed ($c)";; *) F "$r exposed ($c)";; esac
+  refused "$r not exposed" "${SITE:-}$r"
 done
 
-for h in strict-transport-security x-content-type-options x-frame-options referrer-policy permissions-policy content-security-policy; do
-  curl -sI "$SITE" | grep -qi "^$h:" && P "header $h" || F "header $h missing"
-done
-curl -sI "$SITE" | grep -qi '^x-powered-by:' && F "x-powered-by present" || P "no x-powered-by"
+if http "${SITE:-}/" && [ "$CODE" -lt 500 ]; then
+  for h in strict-transport-security x-content-type-options x-frame-options referrer-policy permissions-policy content-security-policy; do
+    printf '%s\n' "$HEADERS" | grep -qi "^$h:" && P "header $h" || F "header $h missing"
+  done
+  printf '%s\n' "$HEADERS" | grep -qi '^x-powered-by:' && F "x-powered-by present" || P "no x-powered-by"
+else N "security headers and x-powered-by (no usable response from SITE)"; fi
 
-# CORS must not reflect an arbitrary origin with credentials
-curl -sI -H 'Origin: https://evil.example.net' "$SITE/api/me" | grep -i 'access-control-allow-origin' \
-  | grep -q 'evil.example.net' && F "CORS reflects arbitrary origin" || P "CORS does not reflect"
+# CORS must not reflect an arbitrary origin
+if http "${SITE:-}/api/me" -H 'Origin: https://evil.example.net' && [ "$CODE" != 404 ] && [ "$CODE" -lt 500 ]; then
+  printf '%s\n' "$HEADERS" | grep -i '^access-control-allow-origin:' | grep -q 'evil.example.net' \
+    && F "CORS reflects arbitrary origin" || P "CORS does not reflect"
+else N "CORS reflection (no usable response from SITE/api/me)"; fi
 
-semgrep scan --error && P "semgrep clean" || F "semgrep findings"
-gitleaks dir -v . >/dev/null 2>&1 && P "gitleaks dir clean" || F "gitleaks dir findings"
-osv-scanner scan -r . >/dev/null 2>&1 && P "osv-scanner clean" || F "osv-scanner findings — check reachability, not count"
+scan "semgrep clean" 1 semgrep scan --error --strict --metrics=off --config p/default
+scan "osv-scanner clean (check reachability, not count)" 1 osv-scanner scan -r .
 
-docker run -v "$(pwd)":/zap/wrk/:rw -t ghcr.io/zaproxy/zaproxy:stable \
-  zap-baseline.py -t "$SITE" -J report.json && P "zap baseline clean" || F "zap baseline findings"
+if docker info >/dev/null 2>&1 && http "${SITE:-}/"; then
+  scan "zap baseline clean" "1 2" docker run -v "$(pwd)":/zap/wrk/:rw -t ghcr.io/zaproxy/zaproxy:2.17.0 \
+    zap-baseline.py -t "$SITE" -J report.json
+else N "zap baseline (needs a running docker and a reachable SITE)"; fi
 
 # a map file must 404 even if one slipped into the deploy
-c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/_next/static/chunks/main.js.map"); \
-  [ "$c" = "404" ] && P "map 404s ($c)" || F "map reachable ($c)"
+if http "${SITE:-}/_next/static/chunks/main.js.map"; then
+  case $CODE in 404) P "map 404s" ;; 5??) N "map file (server error $CODE)" ;; *) F "map reachable ($CODE)" ;; esac
+else N "map file (no response)"; fi
 ```
 
 **Lane C substitution.** Replace the header and debug-route lines with Django's own posture audit, which is the best free automated check in this whole skill:
 
 ```bash
-python manage.py check --deploy   # expect zero W-series warnings
+python manage.py check --deploy   # owner-run (executes project code); expect zero W-series warnings
 ```
 
 Confirm `SECRET_KEY` comes from `os.environ["SECRET_KEY"]` (bracket form, fail-closed), `ALLOWED_HOSTS` is explicit, `DEBUG` is False, and no ModelForm uses `fields = "__all__"` — Django's own docs say that pattern "has led to serious exploits on major websites (e.g. GitHub)". Flask/Werkzeug `debug=True` is unauthenticated RCE via the debug console, and the PIN is derivable offline from `uuid.getnode()` and `/etc/machine-id` given any file-read or SSRF primitive.
@@ -610,43 +787,72 @@ Confirm `SECRET_KEY` comes from `os.environ["SECRET_KEY"]` (bracket form, fail-c
 ### GATE 6 → 7
 
 ```bash
-# GATE 6 -> 7   requires: curl, jq, dig, nmap, vercel CLI; export SITE / DOMAIN / IP
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
+# GATE 6 -> 7   LOCAL: reads local files and local Git only. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
-# any 200 here is an INCIDENT, not a finding
-for p in .env .env.local .env.production .env.backup .git/config .git/HEAD docker-compose.yml dump.sql _src _logs; do
-  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/$p")
-  case "$c" in 404|401|403) P "$p not served ($c)";; *) F "INCIDENT: $p served ($c) — rotate every credential in it first";; esac
-done
-
-grep -q '"public"[[:space:]]*:[[:space:]]*true' vercel.json 2>/dev/null \
-  && F 'vercel.json has "public": true — /_src and /_logs are world-readable' || P "no public:true in vercel.json"
-
-# every historical hostname in CT logs resolves to something you still own, or has had its record deleted
-curl -s "https://crt.sh/?q=%25.$DOMAIN&output=json" \
-  | jq -r '.[].name_value | split("\n")[]' | sed 's/^\*\.//' | sort -u > /tmp/hosts.txt
-while read -r h; do
-  t=$(dig +short CNAME "$h"); [ -n "$t" ] && echo "  $h -> $t"; done < /tmp/hosts.txt
-P "CT-log CNAME inventory printed — every target must be a resource you still own"
-
-nmap -Pn -p 22,80,443,3000,5432,6379,27017,9200,2375 "$IP"   # run from OUTSIDE the box
-
-vercel env ls 2>/dev/null | grep -iE 'production.*preview.*development' \
-  && F "an env var covers Production+Preview+Development" || P "env vars scoped per environment"
-
-curl -s "$SITE/.well-known/security.txt" | grep -q '^Expires:' \
-  && P "security.txt has an Expires" || F "security.txt missing or has no Expires"
-curl -sI "$SITE" | grep -i 'set-cookie' | grep -q '__Host-' \
-  && P "__Host- cookie prefix" || F "__Host- cookie prefix"
-
-dig +short TXT "$DOMAIN" | grep -q 'v=spf1' && P "SPF published" || F "SPF published"
-dig +short TXT "_dmarc.$DOMAIN" | grep -q 'v=DMARC1' && P "DMARC published" || F "DMARC published"
+if [ -f vercel.json ]; then
+  grep -q '"public"[[:space:]]*:[[:space:]]*true' vercel.json \
+    && F 'vercel.json has "public": true — /_src and /_logs are world-readable' || P "no public:true in vercel.json"
+else N "vercel.json public flag (no vercel.json here)"; fi
 
 # [ATTEST] open a preview URL in a logged-out private window on a different network.
 # Seeing the app instead of a login wall is a FAIL.
 grep -q 'preview-protection-verified' security/attestations.yaml 2>/dev/null \
   && P "[ATTEST] previews gated" || F "[ATTEST] previews gated"
 ```
+
+```bash
+# GATE 6 -> 7   OWNER-RUN: live probes and a port scan of hosts you own. Needs curl, jq, dig, nmap, vercel CLI; export SITE DOMAIN IP
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+
+# any 200 here is an INCIDENT, not a finding
+for p in .env .env.local .env.production .env.backup .git/config .git/HEAD docker-compose.yml dump.sql _src _logs; do
+  if http "${SITE:-}/$p"; then
+    case $CODE in
+      404|401|403) P "$p not served ($CODE)" ;;
+      200) F "INCIDENT: $p served (200) — rotate every credential in it first" ;;
+      *) N "$p (HTTP $CODE: check by hand)" ;;
+    esac
+  else N "$p (no response)"; fi
+done
+
+# every historical hostname in CT logs resolves to something you still own, or has had its record deleted
+if ct_hosts "${DOMAIN:-}" && have dig; then
+  for h in $HOSTS; do dns CNAME "$h" && [ -n "$ANSWER" ] && echo "  $h -> $ANSWER"; done
+  N "CT-log CNAME inventory printed above: every target must be a resource you still own"
+else N "CT-log CNAME inventory (needs DOMAIN, jq, dig and an answer from crt.sh)"; fi
+
+# run from OUTSIDE the box
+if have nmap && [ -n "${IP:-}" ] && nmap -Pn -p 22,80,443,3000,5432,6379,27017,9200,2375 "$IP"; then
+  N "open ports printed above: read them"
+else N "port scan (needs nmap and IP)"; fi
+
+if out=$(vercel env ls 2>/dev/null) && [ -n "$out" ]; then
+  printf '%s\n' "$out" | grep -iqE 'production.*preview.*development' \
+    && F "an env var covers Production+Preview+Development" || P "env vars scoped per environment"
+else N "env var scopes (vercel CLI missing, not logged in or project not linked)"; fi
+
+if http "${SITE:-}/.well-known/security.txt"; then
+  case $CODE in
+    200) printf '%s\n' "$BODY" | grep -q '^Expires:' && P "security.txt has an Expires" || F "security.txt has no Expires" ;;
+    404) F "security.txt missing" ;;
+    *) N "security.txt (HTTP $CODE)" ;;
+  esac
+else N "security.txt (no response)"; fi
+
+if http "${SITE:-}/" && printf '%s\n' "$HEADERS" | grep -qi '^set-cookie:'; then
+  printf '%s\n' "$HEADERS" | grep -i '^set-cookie:' | grep -q '__Host-' && P "__Host- cookie prefix" || F "__Host- cookie prefix"
+else N "__Host- cookie prefix (no response, or / sets no cookie: check the login response)"; fi
+
+if [ -n "${DOMAIN:-}" ] && dns TXT "$DOMAIN"; then
+  printf '%s' "$ANSWER" | grep -q 'v=spf1' && P "SPF published" || F "SPF published"
+else N "SPF (needs DOMAIN, dig and a resolver answer)"; fi
+if [ -n "${DOMAIN:-}" ] && dns TXT "_dmarc.$DOMAIN"; then
+  printf '%s' "$ANSWER" | grep -q 'v=DMARC1' && P "DMARC published" || F "DMARC published"
+else N "DMARC (needs DOMAIN, dig and a resolver answer)"; fi
+```
+
+The owner can also run the wider read-only-style sweep in [`scripts/probe-live.sh`](../scripts/probe-live.sh): `bash probe-live.sh --i-own-this "$SITE"`. It sends real requests and one logged auth-bypass probe, and stops if the site does not answer.
 
 **Why the dotfile sweep is an incident tier of its own.** Unit 42 documented a crew that scanned "more than 230 million unique targets," hit 110,000 domains, harvested 90,000+ env var sets including 7,000 cloud access keys, then exfiltrated *and deleted* S3 objects. A 200 on `.env` means the credentials are already collected. Rotate before you investigate.
 
@@ -681,47 +887,74 @@ grep -q 'preview-protection-verified' security/attestations.yaml 2>/dev/null \
 ### GATE 7 → 8
 
 ```bash
-# GATE 7 -> 8   requires: curl, websocat (if you have sockets); export SITE
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
-
-# rate limiting actually engages under concurrency
-seq 1 30 | xargs -P 30 -I{} curl -s -o /dev/null -w '%{http_code}\n' \
-  -X POST "$SITE/api/auth/login" -H 'Content-Type: application/json' \
-  -d '{"email":"a@b.c","password":"x"}' | sort | uniq -c | tee /tmp/rl.txt
-grep -q ' 429' /tmp/rl.txt && P "429s observed under 30-way concurrency" || F "no 429 — limiter absent or per-instance"
+# GATE 7 -> 8   LOCAL: reads local files and local Git only. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
 # per-instance counters are not limits on serverless
-grep -rn 'express-rate-limit\|new Map()\|storage:\s*.memory.' --include='*.ts' . \
-  && F "in-memory rate limiter (limit becomes limit x concurrency)" || P "limiter uses shared state"
-
-# user enumeration: identical status, body AND timing for existing vs non-existing accounts
-for e in "known@example.com" "definitely-not-a-user@example.com"; do
-  curl -s -o /tmp/body.$$ -w "$e %{http_code} %{time_total}\n" -X POST "$SITE/api/auth/login" \
-    -H 'Content-Type: application/json' -d "{\"email\":\"$e\",\"password\":\"wrong\"}"
-  wc -c < /tmp/body.$$
-done
-P "enumeration triad printed — status, body size and time must match across both rows"
-
-# credit / quota race: the read-check-write shape fails here
-seq 1 50 | xargs -P 50 -I{} curl -s -o /dev/null -w '%{http_code}\n' -X POST "$SITE/api/spend-one-credit" \
-  | sort | uniq -c
-P "race printed — exactly one 2xx per available credit, or the update is not atomic"
-
-# unauthenticated send triggers
-for r in /api/email /api/send /api/sms /api/invite /api/contact; do
-  c=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$SITE$r" -H 'Content-Type: application/json' -d '{}')
-  case "$c" in 401|403|404) P "$r requires auth ($c)";; *) F "$r accepts unauthenticated POST ($c)";; esac
-done
-
-# pagination clamp
-n=$(curl -s "$SITE/api/items?limit=100000" | grep -o '"id"' | wc -l)
-[ "$n" -le 100 ] && P "limit clamped ($n rows)" || F "limit unclamped ($n rows) — this is a bulk-export API"
+if [ -n "$(find . -name node_modules -prune -o -name '*.ts' -print 2>/dev/null | head -n1)" ]; then
+  absent "limiter uses shared state (a hit means in-memory: limit x concurrency)" 'express-rate-limit|new Map\(\)|storage:[[:space:]]*.memory.' .
+else N "in-memory rate limiter (no .ts files)"; fi
 
 # [ATTEST] the provider-side facts
 for a in spend-cap-with-automatic-action supabase-mailer-notifications-all-enabled \
          security-events-table-append-only log-export-offprovider; do
   grep -q "^$a:" security/attestations.yaml 2>/dev/null && P "[ATTEST] $a" || F "[ATTEST] $a"
 done
+```
+
+```bash
+# GATE 7 -> 8   OWNER-RUN: floods and writes, STAGING only. Needs curl (websocat if you have sockets); export SITE
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+
+# user enumeration: identical status, body AND timing for existing vs non-existing accounts
+# (runs before the rate-limit test, which would answer both with 429)
+seen=()
+for e in "known@example.com" "definitely-not-a-user@example.com"; do
+  if http "${SITE:-}/api/auth/login" -X POST -H 'Content-Type: application/json' -d "{\"email\":\"$e\",\"password\":\"wrong\"}" \
+     && [ "$CODE" != 404 ] && [ "$CODE" != 429 ] && [ "$CODE" -lt 500 ]; then
+    printf '  %s HTTP %s, %s bytes, %ss\n' "$e" "$CODE" "${#BODY}" "$TIME"; seen+=("$CODE:${#BODY}")
+  fi
+done
+if [ "${#seen[@]}" != 2 ]; then N "user enumeration (no usable response from SITE/api/auth/login)"
+elif [ "${seen[0]}" != "${seen[1]}" ]; then F "user enumeration: status or body size differs"
+else N "user enumeration: status and size match; compare the two timings above by hand"; fi
+
+# WRITES: rate limiting actually engages under concurrency
+if writes "rate limiting"; then
+  codes=$(seq 1 30 | xargs -P 30 -I{} curl -s -m 30 -o /dev/null -w '%{http_code}\n' \
+    -X POST "${SITE:-}/api/auth/login" -H 'Content-Type: application/json' -d '{"email":"a@b.c","password":"x"}' 2>/dev/null)
+  if printf '%s\n' "$codes" | grep -qx 429; then P "429s observed under 30-way concurrency"
+  elif [ -z "$codes" ] || printf '%s\n' "$codes" | grep -qxE '000|404|5..'; then N "rate limiting (no usable responses)"
+  else F "no 429 — limiter absent or per-instance"; fi
+fi
+
+# WRITES: credit / quota race, the read-check-write shape fails here
+if writes "credit race" && have curl; then
+  seq 1 50 | xargs -P 50 -I{} curl -s -m 30 -o /dev/null -w '%{http_code}\n' -X POST "${SITE:-}/api/spend-one-credit" \
+    | sort | uniq -c
+  N "race counts printed above: exactly one 2xx per available credit, or the update is not atomic"
+fi
+
+# WRITES: unauthenticated send triggers (an open one really sends)
+if writes "unauthenticated send triggers"; then
+  for r in /api/email /api/send /api/sms /api/invite /api/contact; do
+    if http "${SITE:-}$r" -X POST -H 'Content-Type: application/json' -d '{}'; then
+      case $CODE in
+        401|403|404) P "$r requires auth ($CODE)" ;;
+        429|5??) N "$r (HTTP $CODE)" ;;
+        *) F "$r accepts unauthenticated POST ($CODE)" ;;
+      esac
+    else N "$r (no response)"; fi
+  done
+fi
+
+# pagination clamp
+if http "${SITE:-}/api/items?limit=100000" && [ "$CODE" = 200 ]; then
+  n=$(printf '%s' "$BODY" | grep -o '"id"' | wc -l | tr -d ' ')
+  if [ "$n" = 0 ]; then N "pagination clamp (no rows returned: seed data first)"
+  elif [ "$n" -le 100 ]; then P "limit clamped ($n rows)"
+  else F "limit unclamped ($n rows) — this is a bulk-export API"; fi
+else N "pagination clamp (SITE/api/items did not return 200)"; fi
 
 # realtime revocation, if you have sockets: hold the socket, log out, see if events still arrive
 # websocat "wss://$SITE/socket" &   then POST /api/auth/logout   then watch the socket
@@ -792,49 +1025,75 @@ export async function POST(req: Request) {
 ### GATE 8 → 9
 
 ```bash
-# GATE 8 -> 9   requires: curl, stripe CLI, psql
+# GATE 8 -> 9   LOCAL: reads local files and local Git only. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+
+# code-level invariants
+present "signature verification present" 'constructEvent' app api
+absent "webhook reads the raw body (a hit parses JSON before verifying)" 'req\.json\(\)' app/api/webhooks
+absent "prices resolved server-side from a catalog (a hit accepts client-priced line items)" 'price_data' app api
+present "idempotency table used" 'processed_webhook_events|onConflictDoNothing' app api
+if [ -d app ]; then
+  hits=$(grep -rlE 'checkout/success|/success' app | while IFS= read -r f; do grep -lE 'grant|is_pro|credits' "$f"; done)
+  if [ -z "$hits" ]; then P "no grant on the success redirect"
+  else F "entitlement granted on the success redirect"; printf '%s\n' "$hits" | sed 's/^/             in /'; fi
+else N "grant on the success redirect (no app/ directory)"; fi
+
+# secrets: file names only
+absent "no live Stripe secrets in the repo" 'whsec_|sk_live_|rk_live_' .
+```
+
+```bash
+# GATE 8 -> 9   OWNER-RUN: sends forged and replayed events and cancels a TEST subscription. Needs curl, stripe CLI (test mode), psql
 # export SITE DB_URL COOKIE_A
 # export TEST_USER=<uuid of a test account>  EVT=<evt_id of a genuine past event>  SUB=<sub_id to cancel>
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
-before=$(psql "$DB_URL" -Atc "select status||':'||credits from entitlements where user_id='$TEST_USER'")
+db(){ psql "$DB_URL" -Atc "$1" 2>/dev/null; }
+state="select status||':'||credits from entitlements where user_id='${TEST_USER:-}'"
+grants="select count(*) from entitlement_grants where user_id='${TEST_USER:-}'"
 
-# 1. forge an event — expect 400, and NO entitlement change
-c=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$SITE/api/webhooks/stripe" \
-  -H 'Content-Type: application/json' \
-  -d '{"type":"checkout.session.completed","data":{"object":{"metadata":{"userId":"me","plan":"pro"}}}}')
-[ "$c" = "400" ] && P "forged webhook rejected (400)" || F "forged webhook returned $c — expected 400"
-after=$(psql "$DB_URL" -Atc "select status||':'||credits from entitlements where user_id='$TEST_USER'")
-[ "$before" = "$after" ] && P "no entitlement change from the forgery" || F "FORGED EVENT GRANTED ENTITLEMENT: $before -> $after"
+# 1. WRITES if the check fails: forge an event — expect 400, and NO entitlement change
+if writes "forged webhook"; then
+  if before=$(db "$state") && [ -n "$before" ] \
+     && http "${SITE:-}/api/webhooks/stripe" -X POST -H 'Content-Type: application/json' \
+          -d '{"type":"checkout.session.completed","data":{"object":{"metadata":{"userId":"me","plan":"pro"}}}}'; then
+    case $CODE in
+      400) P "forged webhook rejected (400)" ;;
+      404|5??) N "forged webhook (HTTP $CODE)" ;;
+      *) F "forged webhook returned $CODE — expected 400" ;;
+    esac
+    if after=$(db "$state") && [ -n "$after" ]; then
+      [ "$before" = "$after" ] && P "no entitlement change from the forgery" || F "FORGED EVENT GRANTED ENTITLEMENT: $before -> $after"
+    else N "entitlement after the forgery (psql failed)"; fi
+  else N "forged webhook (needs psql, an entitlement row for TEST_USER and a response from SITE)"; fi
+fi
 
-# 2. replay a GENUINE event twice — expect exactly one grant
-g0=$(psql "$DB_URL" -Atc "select count(*) from entitlement_grants where user_id='$TEST_USER'")
-stripe events resend "$EVT"; sleep 5
-stripe events resend "$EVT"; sleep 5
-g1=$(psql "$DB_URL" -Atc "select count(*) from entitlement_grants where user_id='$TEST_USER'")
-[ $((g1-g0)) -eq 1 ] && P "replay granted exactly once" || F "replay granted $((g1-g0)) times — idempotency broken"
+# 2. WRITES: replay a GENUINE event twice — expect exactly one grant
+if writes "webhook replay"; then
+  if g0=$(db "$grants") && [ -n "$g0" ] && have stripe \
+     && r1=$(stripe events resend "${EVT:-}" 2>&1) && sleep 5 \
+     && r2=$(stripe events resend "${EVT:-}" 2>&1) && sleep 5 \
+     && case "$r1$r2" in *'"error"'*) false ;; esac && g1=$(db "$grants"); then
+    case $((g1 - g0)) in
+      1) P "replay granted exactly once" ;;
+      0) N "webhook replay (no new grant: use an event that has not been processed)" ;;
+      *) F "replay granted $((g1 - g0)) times — idempotency broken" ;;
+    esac
+  else N "webhook replay (needs psql, the stripe CLI and a resendable EVT)"; fi
+fi
 
-# 3. code-level invariants
-grep -rn 'constructEvent' app/ api/ >/dev/null 2>&1 \
-  && P "signature verification present" || F "no signature verification"
-grep -rn 'req.json()' app/api/webhooks/ 2>/dev/null \
-  && F "webhook parses JSON before verifying — verification will fail and get deleted" \
-  || P "webhook reads the raw body"
-grep -rn 'price_data' app/ api/ 2>/dev/null \
-  && F "server accepting client-priced line items" || P "prices resolved server-side from a catalog"
-grep -rn 'processed_webhook_events\|onConflictDoNothing' app/ api/ >/dev/null 2>&1 \
-  && P "idempotency table used" || F "no idempotency table"
-grep -rlE 'checkout/success|/success' app/ 2>/dev/null | xargs grep -ln 'grant\|is_pro\|credits' 2>/dev/null \
-  && F "entitlement granted on the success redirect" || P "no grant on the success redirect"
-
-# 4. secrets
-grep -rn 'whsec_\|sk_live_\|rk_live_' . --exclude-dir=node_modules --exclude-dir=.git \
-  && F "live Stripe secret in the repo" || P "no live Stripe secrets in the repo"
-
-# 5. lifecycle: cancel then refund a test subscription and confirm access is revoked both times
-stripe subscriptions cancel "$SUB"; sleep 5
-curl -s -o /dev/null -w 'gated route after cancel: %{http_code}\n' -H "Cookie: $COOKIE_A" "$SITE/api/pro-feature"
-# expect 402/403 — a 200 here is the whole gate failing
+# 3. WRITES: cancel then refund a test subscription and confirm access is revoked both times
+if writes "access after cancel"; then
+  if have stripe && stripe subscriptions cancel "${SUB:-}" && sleep 5 \
+     && http "${SITE:-}/api/pro-feature" -H "Cookie: ${COOKIE_A:-}"; then
+    case $CODE in
+      401|402|403) P "gated route refused after cancel ($CODE)" ;;
+      200) F "gated route still served after cancel" ;;
+      *) N "access after cancel (HTTP $CODE)" ;;
+    esac
+  else N "access after cancel (needs the stripe CLI, SUB and a response from SITE)"; fi
+fi
 ```
 
 Plus one browser check that no command can replace: with DevTools open through a full checkout, **no request to your own origin ever contains card digits**. If one does, you are in SAQ A-EP or SAQ D and the PCI decision was made accidentally.
@@ -844,10 +1103,21 @@ Plus one browser check that no command can replace: with DevTools open through a
 The only Gate 8 lines a Lane B project can run before that migration are the repo secret scan and the entitlement-column check — and the entitlement-column check is the one that saves it, because `supabase.from('profiles').update({is_pro:true})` from the browser console is exactly how a Lane B app gets its product taken for free:
 
 ```bash
+# OWNER-RUN, WRITES: uses your own staging account.
 # export MY_ID=<your own user uuid>  MY_JWT=<your own session access token>
-curl -s -o /dev/null -w '%{http_code}\n' -X PATCH "$URL/rest/v1/profiles?id=eq.$MY_ID" \
-  -H "apikey: $ANON" -H "Authorization: Bearer $MY_JWT" \
-  -H 'Content-Type: application/json' -d '{"is_pro":true,"credits":999999}'   # expect 401/403
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+if writes "client cannot write entitlement columns"; then
+  if http "${URL:-}/rest/v1/profiles?id=eq.${MY_ID:-}" -X PATCH -H "apikey: ${ANON:-}" \
+       -H "Authorization: Bearer ${MY_JWT:-}" -H 'Prefer: return=representation' \
+       -H 'Content-Type: application/json' -d '{"is_pro":true,"credits":999999}'; then
+    case $CODE:$BODY in
+      2??:*'"is_pro":true'*|2??:*'"credits":999999'*) F "client wrote entitlement columns ($CODE)" ;;
+      401:*'"42501"'*|403:*'"42501"'*) P "client cannot write entitlement columns ($CODE)" ;;
+      200:\[\{*) P "update accepted but entitlement columns unchanged" ;;
+      *) N "entitlement write (HTTP $CODE: check URL, token and MY_ID)" ;;
+    esac
+  else N "entitlement write (no response)"; fi
+fi
 ```
 
 **False positive to expect.** `pk_test_` and `pk_live_` in the bundle are `NOTVULN-03` — Stripe's own table marks publishable keys "Safe to expose: Yes… you can put in front-end code." The control that must exist is that all authorization and every amount and price is decided server-side. `sk_`, `rk_` and `sk_org_` are the opposite: "Only publishable keys are safe to expose outside your application's backend."
@@ -882,45 +1152,33 @@ curl -s -o /dev/null -w '%{http_code}\n' -X PATCH "$URL/rest/v1/profiles?id=eq.$
 ### GATE 9 (continuous — must be true at any moment)
 
 ```bash
-# GATE 9   run this on any day, at any time. Every line must PASS every time.
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
+# GATE 9   LOCAL: reads Git history and local files. Run it on any day, at any time. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
 # the lockfile has moved since launch day
-first=$(git log --reverse --format=%at -1)
-lock=$(git log -1 --format=%at -- package-lock.json pnpm-lock.yaml yarn.lock)
-[ -n "$lock" ] && [ "$lock" -gt "$first" ] && P "lockfile updated since first commit" \
-  || F "lockfile mtime == launch day — the maintenance clock was never installed"
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = false ] \
+   && first=$(git log --reverse --format=%at 2>/dev/null) && [ -n "$first" ]; then
+  first=$(printf '%s\n' "$first" | head -n1)
+  lock=$(git log -1 --format=%at -- package-lock.json pnpm-lock.yaml yarn.lock)
+  [ -n "$lock" ] && [ "$lock" -gt "$first" ] && P "lockfile updated since first commit" \
+    || F "lockfile never updated since launch — the maintenance clock was never installed"
+  # and within the last 60 days
+  [ -n "$lock" ] && [ $(( ($(date +%s) - lock) / 86400 )) -le 60 ] && P "lockfile updated in the last 60 days" \
+    || F "lockfile untouched for more than 60 days, or none committed"
+else N "lockfile age (not a Git repository with full history)"; fi
 
-# and within the last 60 days
-[ $(( ($(date +%s) - lock) / 86400 )) -le 60 ] && P "lockfile updated in the last 60 days" \
-  || F "lockfile untouched for $(( ($(date +%s) - lock) / 86400 )) days"
-
-ls .github/dependabot.yml renovate.json >/dev/null 2>&1 && P "update automation exists" || F "no update automation"
-grep -rqn 'minimumReleaseAge\|cooldown' .npmrc pnpm-workspace.yaml .github/dependabot.yml 2>/dev/null \
+{ [ -f .github/dependabot.yml ] || [ -f renovate.json ]; } && P "update automation exists" || F "no update automation"
+grep -rqs 'minimumReleaseAge\|cooldown' .npmrc pnpm-workspace.yaml .github/dependabot.yml \
   && P "release-age cooldown configured" || F "no cooldown — a 2.5-hour compromise window reaches you"
 
-# read the alerts nobody notified you about
-n=$(gh api '/repos/:owner/:repo/dependabot/alerts?state=auto_dismissed' --paginate --jq 'length' 2>/dev/null | paste -sd+ - | bc)
-[ "${n:-0}" -eq 0 ] && P "no silently auto-dismissed alerts" || F "$n auto-dismissed alerts unread"
-
-# security.txt still valid
-exp=$(curl -s "$SITE/.well-known/security.txt" | grep -i '^Expires:' | cut -d' ' -f2)
-[ -n "$exp" ] && [ "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \< "$exp" ] \
-  && P "security.txt Expires is in the future ($exp)" || F "security.txt expired or missing ($exp)"
-
-# KEV watch: anything added in the last 14 days that names your stack
-curl -s https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json \
- | jq -r --arg d "$(date -u -v-14d +%Y-%m-%d 2>/dev/null || date -u -d '14 days ago' +%Y-%m-%d)" \
-   '.vulnerabilities[] | select(.dateAdded >= $d) | "\(.cveID) \(.vendorProject) \(.product)"' \
- | grep -iE 'next\.?js|vercel|node|postgres|supabase|firebase|django|fastapi|flask|stripe' \
- && F "KEV entry naming your stack in the last 14 days — this is the IMMEDIATE tier" \
- || P "no fresh KEV entry naming your stack"
-
 # the refactor tripwire: authz lines deleted in the working diff
-git diff --unified=0 | grep -E '^-.*(auth|session|user_id|owner|role|can[A-Z])' \
-  && F "authorization lines deleted in this diff — re-audit before merge" || P "no authz lines deleted"
-files=$(git diff --name-only | wc -l); [ "$files" -le 30 ] && P "diff is $files files" \
-  || echo "WARN  diff touches $files files — treat as a refactor, re-audit"
+if diff=$(git diff --no-ext-diff --no-textconv --unified=0 2>/dev/null); then
+  n=$(printf '%s\n' "$diff" | grep -vE '^---' | grep -cE '^-.*(auth|session|user_id|owner|role|can[A-Z])')
+  [ "$n" = 0 ] && P "no authz lines deleted" || F "$n authorization lines deleted in this diff — re-audit before merge"
+  files=$(git diff --name-only | grep -c .)
+  [ "$files" -le 30 ] && P "diff is $files files" \
+    || N "diff touches $files files — treat as a refactor and re-audit"
+else N "working diff tripwire (git failed)"; fi
 
 # [ATTEST] quarterly and monthly facts, with dates
 for a in restore-drill-completed audit-logs-exported-offprovider credentials-rotated; do
@@ -933,6 +1191,34 @@ for a in restore-drill-completed audit-logs-exported-offprovider credentials-rot
   esac
   [ -n "$d" ] && [ "$age" -le "$lim" ] && P "[ATTEST] $a ($d, ${age}d)" || F "[ATTEST] $a stale or missing"
 done
+```
+
+```bash
+# GATE 9   OWNER-RUN: read-only queries to GitHub, your site and CISA. Needs gh, curl, jq; export SITE
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+
+# read the alerts nobody notified you about
+if gh_get '/repos/:owner/:repo/dependabot/alerts?state=auto_dismissed' --paginate --jq '.[].number'; then
+  n=$(printf '%s' "$OUT" | grep -c .)
+  [ "$n" = 0 ] && P "no silently auto-dismissed alerts" || F "$n auto-dismissed alerts unread"
+else N "auto-dismissed alerts (gh missing or could not read them)"; fi
+
+# security.txt still valid
+if http "${SITE:-}/.well-known/security.txt" && { [ "$CODE" = 200 ] || [ "$CODE" = 404 ]; }; then
+  exp=$(printf '%s\n' "$BODY" | grep -i '^Expires:' | cut -d' ' -f2 | tr -d '\r')
+  [ "$CODE" = 200 ] && [ -n "$exp" ] && [ "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \< "$exp" ] \
+    && P "security.txt Expires is in the future ($exp)" || F "security.txt expired or missing"
+else N "security.txt (no usable response from SITE)"; fi
+
+# KEV watch: anything added in the last 14 days that names your stack
+since=$(date -u -v-14d +%Y-%m-%d 2>/dev/null || date -u -d '14 days ago' +%Y-%m-%d)
+if have jq && http https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json && [ "$CODE" = 200 ] \
+   && kev=$(printf '%s' "$BODY" | jq -r --arg d "$since" \
+        '.vulnerabilities[] | select(.dateAdded >= $d) | "\(.cveID) \(.vendorProject) \(.product)"'); then
+  printf '%s\n' "$kev" | grep -iE 'next\.?js|vercel|node|react|postgres|supabase|firebase|django|fastapi|flask|stripe' \
+    && F "KEV entry naming your stack in the last 14 days — this is the IMMEDIATE tier" \
+    || P "no fresh KEV entry naming your stack"
+else N "KEV watch (needs jq and the CISA feed)"; fi
 ```
 
 **The restore drill is the only line here that cannot be faked.** "A backup exists" is not the claim; "I restored it into a scratch database and queried it, and it took N minutes" is. N is your RTO. The two failure modes are never-restored (silent zero-byte dumps, missing schemas, plan-tier restore gates) and sharing a blast radius with production — the Unit 42 crew exfiltrated *and deleted* the S3 objects.
@@ -964,20 +1250,8 @@ done
 ### GATE 10 (final)
 
 ```bash
-# GATE 10   requires: curl, jq, dig; export DOMAIN
-P(){ echo "PASS  $1"; }; F(){ echo "FAIL  $1"; }
-
-curl -s "https://crt.sh/?q=%25.$DOMAIN&output=json" \
-  | jq -r '.[].name_value | split("\n")[]' | sed 's/^\*\.//' | sort -u > /tmp/old-hosts.txt
-while read -r h; do
-  a=$(dig +short "$h")
-  [ -z "$a" ] && P "no resolution: $h" || F "still resolves: $h -> $a"
-done < /tmp/old-hosts.txt
-
-while read -r h; do
-  c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://$h/" 2>/dev/null)
-  [ "$c" = "000" ] && P "no response: $h" || F "still serving: $h ($c)"
-done < /tmp/old-hosts.txt
+# GATE 10   LOCAL: reads local files and local Git only. Run from the repo root.
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
 
 # ordering check: DNS must already be gone before you touch platform resources
 grep -q 'dns-records-deleted' security/attestations.yaml 2>/dev/null \
@@ -989,6 +1263,25 @@ for a in zero-active-api-keys zero-webhook-endpoints zero-authorized-oauth-apps 
          domain-renewal-or-deliberate-release mx-spf-dkim-dmarc-removed-last; do
   grep -q "^$a:" security/attestations.yaml 2>/dev/null && P "[ATTEST] $a" || F "[ATTEST] $a"
 done
+```
+
+```bash
+# GATE 10   OWNER-RUN: live DNS and HTTP checks of your old hosts. Needs curl, jq, dig; export DOMAIN
+. "${GATE_LIB:?point GATE_LIB at security-audit/scripts/gate-lib.sh}"
+
+if ct_hosts "${DOMAIN:-}"; then
+  for h in $HOSTS; do
+    if dns A "$h"; then [ -z "$ANSWER" ] && P "no resolution: $h" || F "still resolves: $h"
+    else N "resolution of $h (dig missing or no resolver answer)"; fi
+    # crt.sh just answered, so the network is up: a refused or unresolved host really is gone
+    c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://$h/" 2>/dev/null); rc=$?
+    case $c:$rc in
+      000:6|000:7|000:28) P "no response: $h" ;;
+      000:*) N "HTTP check of $h (curl exit $rc)" ;;
+      *) F "still serving: $h ($c)" ;;
+    esac
+  done
+else N "old-host DNS and HTTP checks (needs DOMAIN, curl, jq and an answer from crt.sh)"; fi
 ```
 
 The final artifact is a **dated note recording what data existed, that it was exported, and that processors were instructed to delete.** That note is the only thing that survives the shutdown, and it is what answers a subject-access or regulator question a year later.
@@ -1006,5 +1299,5 @@ The skill should run exactly one gate — the one for the stage the audit placed
 1. **Never report an inexpressible line as a failure.** In Lane B, the Gate 4 route-handler sweep, the `AUTH_SECRET` fail-open leg, the shared-state rate limiter and the entire Gate 8 signature-verification block are *architecturally impossible*, not neglected. Print them under a separate heading — "cannot run in this architecture; here is what stands in" — and attach the escalation trigger list. Emitting them as FAIL trains the user to ignore the whole report.
 2. **Never report a `NOTVULN-*` item as a finding.** Flag the missing control, not the visible key. If the anon key is in the bundle, the question the gate answers is what the anon curl returned, and only that.
 
-A project may be cleared to the next stage when its gate prints zero `FAIL` lines and every `[ATTEST]` line is within its freshness limit. Gate 9 is not a clearance — it is re-run at every subsequent audit regardless of stage, and a FAIL there sends a live project back into the fix plan no matter how many gates it passed on the way up.
+A project may be cleared to the next stage when its gate prints zero `FAIL` lines, every `NOT CHECKED` line has been re-run, closed by a person with the result recorded, or listed as impossible in this lane with its substitute, and every `[ATTEST]` line is within its freshness limit. Gate 9 is not a clearance — it is re-run at every subsequent audit regardless of stage, and a FAIL there sends a live project back into the fix plan no matter how many gates it passed on the way up.
 
