@@ -36,6 +36,16 @@ class SafetyDefaultsTest(unittest.TestCase):
         self.assertIn('fetch -q --depth 1 https://github.com/Leonxlnx/earshot.git "$SHA"', text)
         self.assertRegex(text, r"(?m)^SHA=[0-9a-f]{40}$")
 
+    def test_fast_anything_pin_agrees_and_warns_about_old_windows_releases(self):
+        docs = "RustForge/references/fast-anything/"
+        pin = re.search(r"Pinned source commit: `([0-9a-f]{40})` \(release v(3\.\d+)", read(docs + "PROVENANCE.md"))
+        self.assertGreaterEqual(float(pin[2]), 3.5)
+        workflow = (SKILLS.parents[1] / ".github/workflows/rustforge-fast-anything-validation.yml").read_text(encoding="utf-8")
+        self.assertIn("ref: " + pin[1], workflow)
+        runtime = read(docs + "runtime-and-installation.md")
+        self.assertIn("v3.2.0 and earlier", runtime)
+        self.assertIn(pin[1], runtime)
+
 
 if __name__ == "__main__":
     unittest.main()
