@@ -211,7 +211,7 @@ If the carousel is native scroll rather than a JS gesture, prefer `scroll-snap-t
 
 Where the colour comes from depends on the browser:
 
-- **Safari 26 and later, ordinary tabs:** `theme-color` is ignored (it is used only for installed web apps). Give the page (`html` or `body`) and any fixed header the intended background, then check on a device. Do not report a `theme-color` change as a fix here.
+- **Safari 26 and later, ordinary tabs:** `theme-color` is used only for installed web apps, not ordinary tabs (MDN browser compatibility data). Give the page (`html` or `body`) and any fixed header the intended background, then check on a device. Do not report a `theme-color` change as a fix here.
 - **Android Chrome and installed web apps:** `theme-color` applies. One value means light mode gets a dark bar or dark mode gets a white one, so give each scheme its own:
 
 ```html
