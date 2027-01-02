@@ -1,0 +1,4 @@
+@media print {
+  body { background: #ffffff; }
+  .banner { display: none; }
+}

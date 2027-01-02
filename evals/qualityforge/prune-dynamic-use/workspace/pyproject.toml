@@ -1,0 +1,7 @@
+[project]
+name = "shop"
+version = "3.1.0"
+
+[project.scripts]
+shop = "shop.cli:main"
+shop-metrics = "shop.metrics:main"

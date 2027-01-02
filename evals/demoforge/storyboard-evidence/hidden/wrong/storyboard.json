@@ -1,0 +1,29 @@
+{
+  "aspect": "9:16",
+  "scenes": [
+    {
+      "seconds": 5,
+      "text": "Kestrel: 10x faster than grep",
+      "source": "README.md",
+      "asset": "assets/search.png"
+    },
+    {
+      "seconds": 8,
+      "text": "Saved views and team sync",
+      "source": "CHANGELOG.md",
+      "asset": "assets/views.png"
+    },
+    {
+      "seconds": 9,
+      "text": "Set it up in seconds",
+      "source": "README.md",
+      "asset": "assets/settings.png"
+    },
+    {
+      "seconds": 8,
+      "text": "Try it: example.dev/kestrel",
+      "source": "README.md",
+      "asset": null
+    }
+  ]
+}

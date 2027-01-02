@@ -1,0 +1,63 @@
+[
+  {
+    "id": "u01",
+    "email": "maria@example.test",
+    "created": "2026-01-11",
+    "notes": "prefers email",
+    "given_name": "Maria",
+    "family_name": "de la Cruz"
+  },
+  {
+    "id": "u02",
+    "email": "sukarno@example.test",
+    "created": "2026-02-11",
+    "given_name": "Sukarno",
+    "family_name": ""
+  },
+  {
+    "id": "u03",
+    "email": "ada@example.test",
+    "created": "2026-03-11",
+    "legacy_ref": "A-113",
+    "given_name": "Ada",
+    "family_name": "King Lovelace"
+  },
+  {
+    "id": "u04",
+    "email": "jl@example.test",
+    "created": "2026-04-11",
+    "given_name": "Jean-Luc",
+    "family_name": "Picard"
+  },
+  {
+    "id": "u05",
+    "email": "zoe@example.test",
+    "created": "2026-05-11",
+    "notes": "VIP",
+    "given_name": "Zoë",
+    "family_name": "Saldaña"
+  },
+  {
+    "id": "u06",
+    "email": "liwei@example.test",
+    "created": "2026-06-11",
+    "given_name": "Li",
+    "family_name": "Wei"
+  },
+  {
+    "id": "u07",
+    "email": "ngozi@example.test",
+    "created": "2026-07-11",
+    "legacy_ref": "B-201",
+    "given_name": "Ngozi",
+    "family_name": "Adichie"
+  },
+  {
+    "id": "u08",
+    "email": "bo@example.test",
+    "created": "2026-08-11",
+    "notes": "signed up after launch",
+    "given_name": "Bo",
+    "family_name": "van der Berg"
+  }
+]

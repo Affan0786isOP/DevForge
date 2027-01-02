@@ -1,0 +1,5 @@
+# launch config
+User-agent: *
+Disallow: /drafts/
+Disallow: /cart
+Disallow: /assets/

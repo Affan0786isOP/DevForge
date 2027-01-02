@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account</title>
+  <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+  <main>
+    <h1>Create your account</h1>
+    <form id="signup" action="/signup" method="post">
+      <input id="full-name" name="name" type="text" placeholder="Full name">
+      <input id="email" name="email" type="text" placeholder="Email">
+      <input id="password" name="password" type="password" placeholder="Password (12+ characters)">
+      <button id="toggle-password" class="toggle">&#128065;</button>
+      <input id="confirm" name="confirm" type="password" placeholder="Confirm password" onpaste="return false">
+      <button id="create" type="submit">Create account</button>
+    </form>
+  </main>
+  <script src="js/signup.js"></script>
+</body>
+</html>

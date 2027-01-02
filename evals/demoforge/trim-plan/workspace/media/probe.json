@@ -1,0 +1,14 @@
+{
+  "duration": 60.0,
+  "fps": 30,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "keyframes": [
+    0.0,
+    10.0,
+    20.0,
+    30.0,
+    40.0,
+    50.0
+  ]
+}

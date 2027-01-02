@@ -1,0 +1,27 @@
+[
+  {
+    "id": "u01",
+    "name": "Maria de la Cruz",
+    "email": "maria@example.test"
+  },
+  {
+    "id": "u02",
+    "name": "Sukarno",
+    "email": "sukarno@example.test"
+  },
+  {
+    "id": "u03",
+    "name": "Ada King Lovelace",
+    "email": "ada@example.test"
+  },
+  {
+    "id": "u04",
+    "name": "Jean-Luc Picard",
+    "email": "jl@example.test"
+  },
+  {
+    "id": "u05",
+    "name": "Zoë Saldaña",
+    "email": "zoe@example.test"
+  }
+]

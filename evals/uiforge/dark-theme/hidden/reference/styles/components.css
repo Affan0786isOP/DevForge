@@ -1,0 +1,9 @@
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--link); }
+.logo { color: var(--link); font-weight: 700; }
+.card { background: var(--card); border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; }
+.card .meta { color: var(--muted); }
+.btn-primary { background: var(--blue); color: var(--on-blue); border: 0; padding: 10px 16px; }
+input { background: var(--field); color: var(--text); border: 1px solid #9ca3af; padding: 8px; }
+.banner { background: var(--warn); color: var(--text); padding: 12px; }
+.badge { background: var(--surface); color: var(--muted); padding: 2px 8px; }

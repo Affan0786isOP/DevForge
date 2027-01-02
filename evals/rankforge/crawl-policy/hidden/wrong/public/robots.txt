@@ -1,0 +1,9 @@
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: *
+Disallow: /drafts/
+Disallow: /cart
+
+Sitemap: https://www.example.com/sitemap.xml

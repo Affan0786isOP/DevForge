@@ -229,20 +229,21 @@ Invoke bundled scripts through their interpreter in the prose (`bash scripts/too
 ## The Iron Law (Same as TDD)
 
 ```
-NO SKILL WITHOUT A FAILING TEST FIRST
+NO BEHAVIOUR CHANGE WITHOUT AN OBSERVED FAILURE FIRST
 ```
 
-This applies to NEW skills AND EDITS to existing skills.
+A **behaviour change** is anything meant to make an agent act differently: a new skill, a new or reworded rule, workflow, gate, default or trigger description. It needs an observed failure (a real session or a baseline run without the change) recorded before you write it, and a run with the change afterwards. "It is only a small addition" is still a behaviour change.
 
-Write skill before testing? Delete it. Start over.
-Edit skill without testing? Same violation.
+These do **not** need a failing run. Verify them directly instead:
 
-**No exceptions:**
-- Not for "simple additions"
-- Not for "just adding a section"
-- Not for "documentation updates"
-- Don't keep untested changes as "reference"
-- Don't "adapt" while running tests
-- Delete means delete
+| Change | Check |
+|--------|-------|
+| Factual fix (version, API, advisory, command) | A primary source you opened, or the command run |
+| Safety fix (data loss, secrets, unauthorized action) | Show the unsafe path the old text allowed |
+| Documentation fix (typo, link, path, formatting) | Open the link or path; run the structural checks |
+
+If a "fact" or "docs" edit also changes what an agent is told to do, treat it as a behaviour change.
+
+Wrote the change before observing the failure? Get the baseline now from a copy without it, and do not claim an effect until both runs exist. Do not delete existing work to redo the order.
 
 **REQUIRED BACKGROUND:** The superpowers:test-driven-development skill explains why this matters. Same principles apply to documentation.
