@@ -147,12 +147,12 @@ Load this file when doing a UI review/audit pass, or when you need the full chec
 ### 7. Animation (MEDIUM)
 
 - `duration-timing` - Choose shared motion tokens by distance, complexity, platform, and user context; test that feedback remains responsive instead of treating one duration range as universal
-- `transform-performance` - Use transform/opacity only; avoid animating width/height/top/left
+- `transform-performance` - Prefer transform/opacity; avoid animating width/height/top/left. Blur, clip-path, mask and shadow are fine when they stay smooth on target devices
 - `loading-states` - Match feedback to the expected wait and platform/component guidance; avoid both flashing indicators for near-instant work and unexplained long waits
 - `excessive-motion` - Animate 1-2 key elements per view max
 - `easing` - Use deceleration when arriving, acceleration when leaving, and linear motion for genuinely constant-rate progress or rotation
 - `motion-meaning` - Every animation must express a cause-effect relationship, not just be decorative (Apple HIG)
-- `state-transition` - State changes (hover / active / expanded / collapsed / modal) should animate smoothly, not snap
+- `state-transition` - State changes (hover / active / expanded / collapsed / modal) must be visible; animate them where motion helps the user follow the change, and keep immediate feedback where it does not
 - `continuity` - Page/screen transitions should maintain spatial continuity (shared element, directional slide) (Apple HIG)
 - `parallax-subtle` - Use parallax sparingly; must respect reduced-motion and not cause disorientation (Apple HIG)
 - `spring-physics` - Prefer spring/physics-based curves over linear or cubic-bezier for natural feel (Apple HIG fluid animations)

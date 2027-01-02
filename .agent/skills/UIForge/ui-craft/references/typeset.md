@@ -45,7 +45,7 @@ Use the fewest roles and families that make the hierarchy unmistakable. Combine 
 
 - Keep body copy comfortably readable and zoomable. Use 1rem / 16px as the ordinary web body floor unless a dense role, platform convention, or user setting justifies otherwise.
 - Keep prose in the 45–75ch range. Tune line height inversely with measure: wider lines generally need more leading.
-- Compensate light text on dark surfaces on all three perceptual axes: slightly more line height, a touch more tracking, and one step more weight when the face needs it.
+- Light text on a dark surface renders differently from dark text on light. Test it at shipping size and adjust line height, tracking or weight from what you see; do not assume a direction.
 - Tune line height to the face, width, language, and contrast, not a universal ratio.
 - Keep repeated roles consistent across screens and states.
 - Use numeric, tabular, code, and label features when their content benefits.
