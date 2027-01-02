@@ -248,3 +248,32 @@ one just for this recipe. Inspect a module page or item using the same inline
 source and the [JavaScript recipes](javascript-applications.md). Preserve graph
 coverage, limitations and unknowns. Native CLI analysis still requires its
 selected engine, and all CLI operations retain the host's execution permissions.
+
+## Tool availability in a session
+
+In a target-free session, use `open_binary` to bind any archive/package or
+native target whose analysis tool operates on the active target. Do not call an
+unadvertised tool; inspect `binary_session` with `{}` and its
+`result.tool_availability` for availability reasons and remediation. Expand each
+group's `names` into entries, inheriting the inventory-level client requirements
+unless the group overrides them. The grouped name union is the complete tool
+inventory; use `tools/list` for canonical tool schemas. The default summary keeps
+each provider candidate's availability and target-support status, code and
+reason; `omitted_fields` lists what it leaves out. Request `{"detail": "complete"}`
+only when you need an unavailable candidate's remediation, provider
+diagnostics, candidate capability sets, or tool surface, effect and annotation
+flags; in those closed flag vocabularies, listed
+flags are true and omitted known flags are false. Provider candidate facts
+describe possible providers, while top-level session capabilities describe the
+current route and `analysis_provider_binding` names the selected provider. Do
+not treat those scopes as interchangeable.
+
+## Update or repair an installation
+
+When asked to update REA, identify which installation owns the active
+connection. Use the installed CLI's update command for a global npm or Bun
+installation, and the host's plugin update mechanism for a plugin-managed
+connection. For a setup-owned registration, confirm permission to acquire the
+intended package version from a trusted directory outside the target project.
+Show the read-only setup plan and obtain approval before applying it. Ask the
+operator to restart the client after the update.
