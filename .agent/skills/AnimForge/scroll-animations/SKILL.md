@@ -61,7 +61,7 @@ For all substantial scroll-linked changes, follow [verification](references/veri
 - For general component, gesture, or framework-specific motion implementation, consult `animation-engineering`.
 - For a frame-budget or rendering-pipeline problem, consult `animation-performance`.
 - For elaborate editorial choreography specifically requested by the user, optionally consult `awwwards-motion`.
-- For a motion diff, offer `/review-animations` and wait for explicit invocation.
+- For a motion diff, offer the animation review ("ask me to run the animation review") and wait for an explicit request.
 
 ## Non-goals
 

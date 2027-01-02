@@ -7,14 +7,6 @@ description: Find the animations an interface doesn't need and remove them — m
 
 Apply the shared [motion policy](../references/motion-policy.md) for frequency, timing, easing, property, and reduced-motion rules. This skill is subtractive by design and must not become an alternate implementation guide.
 
-## Initial Response
-
-If the user invokes this skill on its own without a request, reply only with:
-
-> I'm ready to remove the animations your interface doesn't need, my knowledge comes from Emil Kowalski's animation philosophy.
-
-Otherwise, start on the request and follow the DevForge orchestration rules below.
-
 A subtraction skill. It does ONE thing: put every existing animation on trial, then delete or reduce the ones that can't defend themselves. It is the counterpart to `find-animation-opportunities`. It does not add motion, and it does not fix easing, origin, or interruptibility on animations that stay (that's `improve-animations` and `review-animations`).
 
 ## Operating Posture

@@ -1,6 +1,6 @@
 # Plan Template
 
-Use the shared [motion policy](../references/motion-policy.md) for all common timing, easing, property, accessibility, and verification requirements. Do not restate its numeric rules in each plan; specify the chosen project token or cite the policy exception.
+Use the shared [motion policy](../references/motion-policy.md) for all common timing, easing, property, accessibility, and verification requirements. Write the values a plan uses (curve, duration, media query, any policy exception and its reason) into the plan itself, next to the chosen project token. A plan never points at a skill file: the executor may not have it.
 
 Every plan written by `improve-animations` follows this structure. The executor may be a less capable model with zero context and zero taste — the plan must contain everything, exactly. No references to "the audit above" or "the easing we discussed."
 
@@ -42,7 +42,7 @@ How this codebase already does it, with one exemplar the executor should
 imitate (token names, file placement, prop patterns):
 
 - Easing/duration tokens live in the project's existing token file. Reuse them; only add a token if the codebase has no suitable one and the change requires it.
-- Shared defaults and exceptions: `.agent/skills/AnimForge/references/motion-policy.md`
+- Shared values this plan uses, written out: <curve, duration, reduced-motion rule, and any exception with its reason>
 - <exemplar file:line that already does this correctly>
 
 ## Steps
@@ -75,6 +75,6 @@ List the regressions the executor must check, or say if no task-specific hazards
 ## Notes for the plan author
 
 - One plan per finding. If two findings share every file and the same fix pattern (e.g. the same easing token swap across components), they may merge into one plan.
-- Pull every shared value and exception from [motion-policy.md](../references/motion-policy.md), and every audit category from [AUDIT.md](AUDIT.md). Use existing project tokens where available.
+- Take every shared value and exception from [motion-policy.md](../references/motion-policy.md) and write it into the plan; take every audit category from [AUDIT.md](AUDIT.md). Use existing project tokens where available.
 - The feel check is not optional. Motion can be mechanically correct and still feel wrong; give the executor (or the human reviewing the executor's diff) concrete things to watch for in slow motion.
 - After writing plans, create or update `README.md` in the selected plan directory with: a table of plans (number, title, severity, status), the recommended execution order, and any dependencies between plans.

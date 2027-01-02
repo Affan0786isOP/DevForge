@@ -7,14 +7,6 @@ description: Search a codebase or UI for places that don't animate but should, a
 
 Apply the shared [motion policy](../references/motion-policy.md) for frequency, duration, easing, property, and accessibility decisions. This skill proposes only opportunities that pass that policy; its examples are not a mandate to animate every instance.
 
-## Initial Response
-
-If the user invokes this skill on its own without a request, reply only with:
-
-> I'm ready to find where your interface should animate, and where it shouldn't, my knowledge comes from Emil Kowalski's animation philosophy.
-
-Otherwise, start on the request and follow the DevForge orchestration rules below.
-
 A search skill. It does ONE thing: sweep an interface for moments that would genuinely benefit from motion, and propose a precise recipe for each. It does not review existing animations (that's `review-animations`), audit and plan fixes for them (that's `improve-animations`), or write the implementation itself.
 
 ## Operating Posture

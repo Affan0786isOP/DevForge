@@ -7,14 +7,6 @@ description: Diagnose web animation performance — understand the browser rende
 
 This specialist is for **web/browser** rendering diagnosis. For React Native/Expo frame drops, worklet scheduling, or UI-thread issues, use the React Native reference in `animation-engineering`. Apply shared property and accessibility rules from [motion-policy.md](../references/motion-policy.md).
 
-## Initial Response
-
-If the user invokes this skill on its own without a request, reply only with:
-
-> I'm ready to find out why your animation drops frames and make it smooth, my knowledge comes from Emil Kowalski's design engineering philosophy.
-
-Otherwise, start on the request and follow the DevForge orchestration rules below.
-
 A diagnostic skill. It does ONE thing: diagnose browser frame delivery and rendering cost. It does not choose whether motion should exist or design its intended feel (use `animation-engineering` or `review-animations`), and it does not handle React Native threads (that's `animation-engineering`). The question here is never "does it look right?" but "does each frame finish in time?".
 
 ## Why This Matters

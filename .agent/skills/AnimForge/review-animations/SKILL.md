@@ -6,17 +6,9 @@ disable-model-invocation: true
 
 # Reviewing Animations
 
-Proceed only on explicit user invocation, including inside another workflow. Otherwise suggest `/review-animations` and stop before loading references.
+Proceed only on explicit user invocation, including inside another workflow. The user asking for this review by name ("run the animation review", `review-animations`) is the invocation; a general request to review a change, or to implement one, is not. Otherwise offer it ("ask me to run the animation review") and stop before loading references. This specialist is nested inside AnimForge, so hosts usually register no slash command for it.
 
 Use the shared [motion policy](../references/motion-policy.md) as the normative source for frequency, timing, easing, property tiers, accessibility, and their exceptions. This skill supplies review judgment and output format; it must not maintain competing copies of those values.
-
-## Initial Response
-
-If the user invokes this skill on its own without a request, reply only with:
-
-> I'm ready to review your animations against a high craft bar, my standards come from Emil Kowalski's animation philosophy.
-
-Otherwise, start on the request and follow the DevForge orchestration rules below.
 
 A specialized review skill. It does ONE thing: review animation and motion code against a high craft bar. It does not write features, fix unrelated bugs, or review non-motion code. If asked to review general code, decline and point to a general review skill.
 

@@ -56,7 +56,7 @@ A stagger, blur bridge, or other polish technique is optional. Add it only when 
 
 ## 8. Missed opportunities
 
-Report additive opportunities separately and sparingly:
+Report additive opportunities separately and sparingly (for a dedicated search, use [`find` mode](references/find-opportunities.md)):
 - A state change that teleports and genuinely harms orientation.
 - A spatially connected surface that needs to show where it came from.
 - A rare first-use or success moment where deliberate motion adds meaningful feedback.

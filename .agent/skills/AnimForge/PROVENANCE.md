@@ -11,3 +11,8 @@ Reviewed 28 December 2026. Existing adaptations and their earlier pins remain re
 | [Jakub Antalik](https://github.com/Jakubantalik/transitions.dev/blob/cc33d357f8b58122b30d722fd08468a16ca30716/LICENSE) | [External lookup only](references/external-providers.md). Custom terms for skills and transitions, MIT for specified tooling. Neither bundled. |
 
 For refreshes, compare only the relevant source paths, check license scope again and preserve project-specific guidance. A public link alone grants no redistribution rights.
+
+## Local routing decisions
+
+- `awwwards-motion` is retained as optional: its choreography, implementation and anti-pattern references serve expressive landing pages and narrative sequences. It stays off the default path; ordinary product UI follows the shared motion policy.
+- The former `find-animation-opportunities` entrypoint is folded into `improve-animations` as the read-only [`find` mode](improve-animations/references/find-opportunities.md), with its gate, cap and rejected-candidates list.
