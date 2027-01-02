@@ -37,6 +37,11 @@ class DocumentationTests(unittest.TestCase):
         recipe = (MEDIA_USE / "references" / "operations.md").read_text(encoding="utf-8")
         self.assertRegex(recipe, r"(?m)^## Translate$")
 
+    def test_speed_ramps_are_not_called_unsupported(self):
+        # hyperframes 0.10.63 renders a `rate` automation lane.
+        stale = re.compile(r"speed ramps[^|.]*(?:\|\s*)?[Nn]ot supported")
+        self.assertEqual(matches(stale, [DEMOFORGE], {".md"}), [])
+
     def test_script_paths_use_a_placeholder(self):
         self.assertEqual(matches(ROOT_RELATIVE, [DEMOFORGE, MEDIA_USE], {".md"}), [])
 
