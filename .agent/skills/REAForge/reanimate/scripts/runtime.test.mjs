@@ -17,7 +17,7 @@ test("a seek between low-rate frames retains the frame already on screen", t => 
     const clip=spawnSync("ffmpeg",["-v","error","-f","lavfi","-i","testsrc2=size=64x64:rate=1:duration=3","-c:v","mpeg4","slow.mp4"],{cwd,encoding:"utf8"});
     assert.equal(clip.status,0,clip.stderr);
     const cli=join(dirname(fileURLToPath(import.meta.url)),"frames.ts");
-    const result=spawnSync(process.execPath,[cli,"--in","slow.mp4","--out",".reanimate/seek","--start","0.3","--end","2.3","--fps","10"],{cwd,encoding:"utf8"});
+    const result=spawnSync(process.execPath,[cli,"--in","slow.mp4","--out",".reanimate/seek","--start","0.96","--end","2.96","--fps","10"],{cwd,encoding:"utf8"});
     assert.equal(result.status,0,result.stderr);
     assert.equal(JSON.parse(result.stdout).count,20);
     const first=spawnSync("ffmpeg",["-v","error","-i","slow.mp4","-frames:v","1","first.png"],{cwd,encoding:"utf8"});

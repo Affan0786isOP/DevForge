@@ -29,7 +29,7 @@ In branch mode, compare the branch with the base, then read the full contents of
 2. Try to disprove each candidate.
 3. Decide.
 
-When subagents and delegation are available, give each stage a fresh context. Pass the scope and the candidate claims, and require each stage to read the code itself rather than trust earlier conclusions. Label the result independent.
+When subagents are available and the user or governing instructions authorize dispatch, give each stage a fresh context. Pass the scope and candidate claims. Require each stage to read the code and verify earlier conclusions. Label the result independent.
 
 Otherwise run the stages in one context and label the result a single-agent review, never independent. If the user requires independence and independent review is unavailable, ask in chat how to proceed.
 

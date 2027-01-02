@@ -113,6 +113,14 @@ class RunnerTests(unittest.TestCase):
     def records(self):
         return json.loads((Path(self.out) / "results.json").read_text(encoding="utf-8"))["runs"]
 
+    def test_resume_checks_the_saved_opposite_arm(self):
+        code, _, _ = self.batch(CLAUDE_OK, CLAUDE_OK)
+        self.assertEqual(code, 0)
+        with mock.patch.object(run, "tree_hash", return_value="changed-fixture"):
+            code, text, launched = self.batch(extra=("--arms", "on"))
+        self.assertEqual((code, launched), (2, []))
+        self.assertIn("Use a new --out", text)
+
     def test_usage_limit_is_not_a_score_and_resume_skips_finished_runs(self):
         code, _, launched = self.batch(CLAUDE_OK, CLAUDE_LIMIT, extra=("--repeats", "2"))
         self.assertEqual((code, len(launched)), (3, 2))  # nothing is started after the limit

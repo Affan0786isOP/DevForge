@@ -466,7 +466,15 @@ def main(argv: list[str] | None = None) -> int:
     for row in plan:
         row["fingerprint"] = fingerprint(row["agent"], folders[row["case"]], row["arm"], args)
     done = [row for row in plan if previous.get(key(row), {}).get("status") in SCORED]
-    stale = [row for row in done if previous[key(row)]["fingerprint"] != row["fingerprint"]]
+    # The summary pairs saved runs even when only one arm is requested.
+    # Validate both arms and all repeats for each selected model and case.
+    selected_groups = {(r["agent"], r["model"], r["case"]) for r in plan}
+    stale = [
+        row for row in previous.values()
+        if row["status"] in SCORED
+        and (row["agent"], row["model"], row["case"]) in selected_groups
+        and row.get("fingerprint") != fingerprint(row["agent"], folders[row["case"]], row["arm"], args)
+    ]
     pending = [row for row in plan if row not in done]
 
     print(f"{len(plan)} model runs: {len(selected)} cases x {len(arms)} arms x {max(len(models), 1)} models x "

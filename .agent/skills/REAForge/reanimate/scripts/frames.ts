@@ -32,7 +32,7 @@ try{
  source=sourceTiming(pts.split("\n").map(line=>parseFloat(line)-offset),start,end);
 }catch{/* Unreadable timing leaves timing unknown; frames are still usable for appearance. */}
 // Keep preroll until the fps filter samples time zero, including the frame spanning the seek.
-const out=outputDir(required(a,"out")),filters=[`fps=${fps}:start_time=0`];
+const out=outputDir(required(a,"out")),filters=[`fps=${fps}:start_time=0:round=up`];
 if(crop)filters.push(`crop=${crop.width}:${crop.height}:${crop.x}:${crop.y}:exact=1`);
 if(width!==w0)filters.push(`scale=${width}:${height}`);
 run("ffmpeg",["-hide_banner","-v","error","-nostdin","-n","-threads","1","-noaccurate_seek","-ss",String(start),...localArgs,"-i",input,"-t",String(end-start),"-map","0:v:0","-an","-sn","-dn","-vf",filters.join(","),"-threads","1","-frames:v",String(Math.min(FRAME_LIMIT,expected)),join(out,"%04d.png")]);
