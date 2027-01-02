@@ -831,8 +831,8 @@ def main():
     parser.add_argument("command", choices=["route", "search", "verify", "get", "plan"])
     parser.add_argument("query", nargs="?", default="")
     parser.add_argument("--limit", type=int, default=3)
-    parser.add_argument("--json", action="store_true")
-    parser.add_argument("--catalog", action="store_true")
+    parser.add_argument("--json", action="store_true", help="Accepted for compatibility: output is always JSON")
+    parser.add_argument("--catalog", action="store_true", help="Accepted for compatibility: verify always checks the catalog")
     parser.add_argument("--section")
     parser.add_argument("--state", type=json.loads, default={})
     parser.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="Advisory UTF-8 byte budget, never truncates safeguards")
@@ -845,8 +845,10 @@ def main():
 
         build()
         return result("verified")
-    if not args.query or not 1 <= args.limit <= 25:
+    if not args.query.strip() or not 1 <= args.limit <= 25:
         raise ValueError("Provide a query and a limit between 1 and 25")
+    if args.budget < 0:
+        raise ValueError("Provide a budget of 0 or more bytes")
     if args.command == "search":
         return search(args.query, args.limit)
     if args.command == "get":

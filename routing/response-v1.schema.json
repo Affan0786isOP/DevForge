@@ -1,5 +1,7 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "version",
     "status"
@@ -86,6 +88,22 @@
     },
     "next": {
       "type": "string"
+    },
+    "choices": {"type": "array", "items": {"type": "string"}},
+    "available": {"type": "array", "items": {"type": "string"}},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "mode", "summary"],
+        "properties": {
+          "id": {"type": "string"},
+          "mode": {"type": "string"},
+          "opt_in": {"type": "string"},
+          "summary": {"type": "string"}
+        }
+      }
     },
     "constraint": {"type": "string"},
     "constraints": {"type": "array", "items": {"type": "string"}},

@@ -4,7 +4,7 @@
 
 ## Read from GitHub
 
-Begin with [AutoForge](../.agent/skills/AutoForge/SKILL.md). Follow its [routing directory](../.agent/skills/AutoForge/ROUTING.md) to one relevant skill. The JSON indexes and local classifier are optional. Read all applicable instructions, including approval, interaction and verification gates. If the index is missing or stale, use the canonical AutoForge matrix and parent specialist tables. Report a missing mandatory source instead of guessing.
+Begin with [AutoForge](../.agent/skills/AutoForge/SKILL.md). Follow its [routing directory](../.agent/skills/AutoForge/ROUTING.md) to one relevant skill. The JSON indexes and offline keyword rules are optional. Read all applicable instructions, including approval, interaction and verification gates. If the index is missing or stale, use the canonical AutoForge matrix and parent specialist tables. Report a missing mandatory source instead of guessing.
 
 ## Local lookup
 
@@ -41,7 +41,7 @@ Known limits: a prohibition scoped to part of a request, such as "Don't use UIFo
 
 ## MCP server
 
-`scripts/devforge_mcp.py` offers the same lookup to MCP clients through four read-only tools: `route`, `get_skill`, `search` and `read_reference`. `route` returns the AutoForge matrix for the calling model to choose from, and labels the classifier's candidates as unreliable hints. It starts no tasks. If a task needs repeated routing, opt in with `route(request, known_matrix_revision="")`, then pass the returned `matrix_revision` only while retaining that exact matrix in the same task context. The current request is still evaluated for exclusions and advisory candidates, and a changed revision returns the full matrix. Omit the argument for the original complete response. Directly load an exact user-named specialist when applicable; get already includes mandatory owner safeguards, so a separate owner retrieval is redundant. To avoid reloading mandatory text during owner-to-specialist calls, opt in with `get_skill(name, reuse_state={})`. Pass the returned `state` as `reuse_state` only after reading and retaining its content; keep the current lane explicit. A subsequent get verifies source hashes and returns only unseen required sections. Start fresh with `{}` after any project/scope/lane change, lost context or stale revision; a changed owner or lane automatically reloads full instructions. Omit `reuse_state` for a complete result. Never use state from transcripts, another caller or a different task; reuse is not authority. Scripts bundled with a skill do not run through MCP. Use either installed skills or this server in one client, not both.
+`scripts/devforge_mcp.py` offers the same lookup to MCP clients through four read-only tools: `route`, `get_skill`, `search` and `read_reference`. `route` returns the AutoForge matrix for the calling model to choose from, and labels the offline keyword rules' candidates as unreliable hints. A hint's `conditions` name when a skill may be used at all, such as only when the user asks. Pass `include_hints=false` to choose from the matrix alone. It starts no tasks. If a task needs repeated routing, opt in with `route(request, known_matrix_revision="")`, then pass the returned `matrix_revision` only while retaining that exact matrix in the same task context. The current request is still evaluated for exclusions and advisory candidates, and a changed revision returns the full matrix. Omit the argument for the original complete response. Directly load an exact user-named specialist when applicable; get already includes mandatory owner safeguards, so a separate owner retrieval is redundant. To avoid reloading mandatory text during owner-to-specialist calls, opt in with `get_skill(name, reuse_state={})`. Pass the returned `state` as `reuse_state` only after reading and retaining its content; pass `lane` on every call: `software` when project code or configuration changes, otherwise `domain`. A call without `lane`, including one from a client that cached an older tool list, gets the software safeguards and a `lane_notice`. A reset (`{}` or `context_lost`) clears retained text, not your obligation to pass the right lane again. A subsequent get verifies source hashes and returns only unseen required sections. Start fresh with `{}` after any project/scope/lane change, lost context or stale revision; a changed owner or lane automatically reloads full instructions. Omit `reuse_state` for a complete result. Never use state from transcripts, another caller or a different task; reuse is not authority. Scripts bundled with a skill do not run through MCP. Use either installed skills or this server in one client, not both.
 
 Hosted, with no sign-in. Request text is sent to the server, so use the local version for private work:
 
@@ -52,7 +52,7 @@ claude mcp add --transport http devforge https://devforge.affan.co.in/mcp
 Local, from a checkout with Python 3.12 or newer:
 
 ```sh
-python -m pip install mcp==2.3.0 PyYAML==6.0.4
+python -m pip install mcp==2.4.1 PyYAML==6.0.4
 claude mcp add devforge -- python /absolute/path/to/DevForge/scripts/devforge_mcp.py
 ```
 
@@ -74,7 +74,39 @@ Opening `/mcp` in a browser shows `scripts/mcp.html`. It stays `noindex` unless 
 
 `server.json` holds the server's title, description and version, and is the listing for the [MCP Registry](https://registry.modelcontextprotocol.io). Keep its version equal to `pyproject.toml`. To publish it, sign in with `mcp-publisher login github`, then run `mcp-publisher publish` from the repository root. Redeploy first.
 
-The hosted copy has no rate limit. Requests over 8,000 characters are rejected. Run `python scripts/test_devforge_mcp.py` before redeploying; without the `mcp` package it skips the protocol tests.
+Run `python scripts/test_devforge_mcp.py` before redeploying; without the `mcp` package it skips the protocol tests.
+
+### Limits
+
+| Bound | Value |
+| --- | --- |
+| `route` request and `search` query | 8,000 characters each |
+| `search` results (`limit`) | 1 to 25 |
+| Hosted HTTP request body | 65,536 bytes (413 above it) |
+| One response, structured and text forms together | 160,000 bytes, not counting the echoed request id. A larger one is refused with a tool error, never cut |
+| One `read_reference` page | 64,000 bytes of file content, counted in both forms, and at most `max_lines` lines (2,000) |
+
+A page normally ends after a whole line. Continue with `next_line`, or with `offset=next_offset`, a character position that overrides `start_line`. A line longer than a page is cut inside the line: `next_line` is then the following line (or null), `note` says so, and only `next_offset` reaches the rest. Joining every page's `content` by `next_offset` gives the file's text, line endings included, without a byte-order mark. `search` matches skill IDs, aliases and one-line summaries in at most two skill families; it does not read section text. Unknown tool names are protocol errors (-32602); bad arguments, including strings or booleans for integers, are tool errors.
+
+### Origin and rate limit
+
+A request with an `Origin` header must come from `https://devforge.affan.co.in`, `http://localhost` or `http://127.0.0.1` (any port), or it gets 403. Clients that send no `Origin` are unaffected. To admit another browser client, add its origin to `ALLOWED_ORIGINS` in `scripts/devforge_mcp.py`.
+
+A self-hosted HTTP server can limit POSTs per client address in a SQLite file that every process on that host shares: set `DEVFORGE_RATE_DB` to the file and, optionally, `DEVFORGE_RATE_LIMIT` (requests a minute, default 120). Behind a reverse proxy every client has the proxy's address, so limit at the proxy instead. Serverless instances do not share a file, so leave both unset on Vercel.
+
+The hosted copy has no rate limit until the owner adds one at Vercel's firewall, on the project that serves the public domain:
+
+```sh
+vercel firewall rules add "Rate limit MCP" --project devforge \
+  --condition '{"type":"path","op":"eq","value":"/mcp"}' \
+  --condition '{"type":"method","op":"eq","value":"POST"}' \
+  --action rate_limit --rate-limit-window 60 --rate-limit-requests 120 \
+  --rate-limit-keys ip --rate-limit-action log --yes
+vercel firewall diff --project devforge
+vercel firewall publish --project devforge
+```
+
+It starts in `log` mode. Check the logged traffic, then change the rule's limit action to `rate_limit`. These commands follow the [Vercel CLI](https://vercel.com/docs/cli/firewall) and [WAF rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) documentation and have not been run here. Vercel counts per region, and a Hobby project has one rate limit rule. The rule does not cover requests sent straight to the `devforge-mcp` project's own domain; before adding a rule there, check that it sees the caller's address through the rewrite and not the proxy's.
 
 ## Release gates
 
