@@ -110,7 +110,9 @@ files as two real media layers and use the seek-safe GSAP timeline to reveal or
 crossfade between them. Use the realtime Bayer shader instead when the dither
 amount itself must animate continuously.
 
-## Transcription (default: Parakeet, better than whisper.cpp)
+## Transcription (Parakeet on Apple Silicon, whisper.cpp elsewhere)
+
+`parakeet-mlx` runs on Apple Silicon only. On Windows and Linux skip its install; transcription uses whisper.cpp.
 
 `transcribe.mjs` is the default local transcription path. It runs **NVIDIA
 Parakeet-TDT via parakeet-mlx**, which beats whisper.cpp on the Open ASR

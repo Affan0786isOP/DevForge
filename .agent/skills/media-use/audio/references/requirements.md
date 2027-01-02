@@ -4,7 +4,7 @@
 
 ## Credential & key priority
 
-Run `npx --no-install hyperframes auth status` to see what's configured and which engines a workflow will use (see the skill's **Preflight** section). Keys resolve in this order — **first match wins**:
+Run `npx --no-install hyperframes auth status` to see what's configured and which engines a workflow will use (see [provider setup](../../references/setup-providers.md)). Keys resolve in this order — **first match wins**:
 
 | Provider                             | Resolution order (first non-empty wins)                                                                                                                                    | Local deps when used                             |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |

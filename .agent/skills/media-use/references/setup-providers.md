@@ -31,7 +31,7 @@ see the ladder and override.
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | bgm/sfx   | heygen catalog free-usage path                                                                                                                                                |
 | image     | heygen search free-usage path; optional local mflux; codex `image_gen` upsell                                                                                                 |
-| voice     | heygen tts free-usage path; optional local **Kokoro** (free, on-device)                                                                                                       |
+| voice     | heygen tts (remote, paid past the free allowance); local **Kokoro** (free)                                                                                                       |
 | icon      | heygen asset search free-usage path                                                                                                                                           |
 | logo      | svgl, then simple-icons, then GitHub org avatar, then domain favicon (all free)                                                                                               |
 | grade/lut | local core-preset map, params/CDN look index, deterministic `buildCube` fallback                                                                                              |
@@ -40,8 +40,10 @@ see the ladder and override.
 Local Kokoro (voice), mflux (image), and LTX (video) run on-device (free,
 private, offline once cached). The `codex` CLI remains the ChatGPT-sub image
 upsell. Cost rule (X4): the agent confirms before an agent-initiated paid call;
-a user-requested one just runs — `heygen.video` is flagged paid (metered free
-allowance) so an agent-initiated `resolve --type video` confirms first.
+a user-requested one just runs. `heygen.tts` (voice) and `heygen.video` are
+flagged paid: each has a metered free allowance the client cannot check, and
+both send your text to HeyGen. `resolve` does not prompt, so confirm before an
+agent-initiated `--type voice` or `--type video`, or use local Kokoro for voice.
 
 To force a specific generator (e.g. a user says "make this image with codex"),
 pass `--provider codex`: it pins resolution to that provider and skips the
@@ -64,17 +66,20 @@ downloading.
 free-usage path for bgm/sfx/image/icon catalog search, TTS (voice), and avatar
 video, so those capabilities need `heygen` installed and authenticated. Local
 tools are OPT-IN alternatives where they exist; install one to unlock its free,
-private, on-device path instead of or ahead of HeyGen for that type. Only
+private, on-device path instead of or ahead of HeyGen for that type. The MLX
+tools (`mflux`, `parakeet-mlx`, `ltx-2-mlx`) are for Apple Silicon and their
+install lines are POSIX shell; on Windows use Kokoro, the whisper.cpp fallback
+and the remote image providers. Only
 `ffmpeg`/`ffprobe` are strictly required for the tool to run at all.
 
 | Tool               | Serves                                                                          | Install                                                                                                                                       |
 | ------------------ | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ffmpeg`/`ffprobe` | adopt probing, smart-grade signalstats, cut, duck bake, loudnorm                | system package (`brew install ffmpeg`)                                                                                                        |
 | `heygen`           | catalog (bgm/sfx/image/icon) + TTS (voice) + avatar video — the free-usage path | install through [verified HeyGen release instructions](https://developers.heygen.com/cli), then `heygen auth login --oauth` (needs >= v0.3.0) |
-| `mflux-generate`   | local image gen (FLUX), best-for-RAM                                            | `uv venv ~/.venvs/mflux && VIRTUAL_ENV=~/.venvs/mflux uv pip install mflux==0.9.6`                                                            |
+| `mflux-generate`   | local image gen (FLUX), best-for-RAM; Apple Silicon (MLX)                       | `uv venv ~/.venvs/mflux && VIRTUAL_ENV=~/.venvs/mflux uv pip install mflux==0.9.6`                                                            |
 | `codex`            | image gen upsell (ChatGPT sub)                                                  | Codex CLI, logged in via ChatGPT (owns its own auth)                                                                                          |
-| `parakeet-mlx`     | local transcription (default ASR, best)                                         | `uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx==0.8.2`                                                      |
-| `ltx-2-mlx`        | local video gen                                                                 | `git clone https://github.com/dgrauet/ltx-2-mlx --branch v0.19.4 --depth 1 && cd ltx-2-mlx && uv sync --all-extras`                                                      |
+| `parakeet-mlx`     | local transcription (default ASR on Apple Silicon only)                         | `uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx==0.8.2`                                                      |
+| `ltx-2-mlx`        | local video gen; macOS with Apple Silicon only                                  | `git clone https://github.com/dgrauet/ltx-2-mlx --branch v0.19.4 --depth 1 && cd ltx-2-mlx && uv sync --all-extras`                                                      |
 | `npx --no-install hyperframes`  | Kokoro TTS (voice), whisper.cpp (transcribe fallback), remove-background        | via the hyperframes CLI; whisper.cpp is built on first use (Homebrew on macOS, else git+cmake), models download from HuggingFace              |
 
 The RAM-graded local-model shortlist + exact per-tier install/invoke lives in
