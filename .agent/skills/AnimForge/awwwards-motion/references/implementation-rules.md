@@ -57,7 +57,7 @@ For any draggable, swipeable, or dismissable surface (drawers, sheets, toasts, c
 
 | Principle | Implementation |
 |---|---|
-| **Velocity-based dismissal** | Do not require dragging past a fixed distance threshold. Compute velocity: `Math.abs(dragDistance) / elapsedMs`. A quick flick may dismiss without a large displacement, but the threshold is interaction-specific; calibrate it for this component and test the feel rather than treating a single ratio as universal. |
+| **Release decision** | Decide from signed release velocity and direction, not distance over elapsed time: a flick back toward rest cancels even past the distance threshold. Follow [gesture handoffs](../../animation-engineering/references/gestures.md). |
 | **Momentum projection** | On release, project the resting position using exponential decay: `projectedEnd = current + (velocity / 1000) * decayRate / (1 - decayRate)` where `decayRate ≈ 0.998`. Snap to the nearest target from the projected point, not the release point. |
 | **Rubber-banding at boundaries** | When dragging past a natural edge (e.g., pulling a drawer above its max height), apply progressive resistance: `rubberband(overshoot, dimension, 0.55) = (overshoot * dimension * 0.55) / (dimension + 0.55 * abs(overshoot))`. Never hard-stop - the element should slow continuously like a physical object. |
 | **Pointer capture** | Call `element.setPointerCapture(e.pointerId)` on drag start. This ensures tracking continues even when the pointer leaves the element's bounds. |

@@ -19,7 +19,7 @@ Do not use a continuous scroll-linked system for a simple one-time reveal. Do no
 
 ## Choose the smallest suitable primitive
 
-1. **CSS scroll-driven animations** — Prefer for simple declarative scroll or view timelines when the project's target-browser matrix supports the required features. Use feature detection and provide a useful static state or fallback. Check actual browser support for the project's targets instead of assuming universal support.
+1. **CSS scroll-driven animations** — Prefer for simple declarative scroll or view timelines when the project's target-browser matrix supports the required features. Use feature detection and provide a useful static state or fallback. Check actual browser support for the project's targets instead of assuming universal support. Start from the [scrubbed CSS fade-in](references/patterns/reveals.md#css-only-scroll-linked-fade) or the [guarded platform example](../animation-engineering/references/platform-motion.md).
 2. **Intersection Observer** — Use for one-time or threshold-based entry/exit triggers. Keep the observer callback lightweight; do not run React state updates on every scroll frame. Content must remain visible and understandable if the observer never runs.
 3. **Existing motion library** — Use the project's installed library when it already provides scroll progress or viewport hooks. Derive animated values directly from the scroll source; avoid routing every frame through application state or triggering broad component re-renders.
 4. **GSAP ScrollTrigger or another specialist dependency** — Consider only for complex pinned timelines, coordinated multi-element choreography, or scrub behavior that the existing stack cannot express cleanly. Do not add a dependency for a simple fade, progress bar, or reveal. If GSAP is selected, use the [ScrollTrigger setup and teardown checks](references/gsap-scrolltrigger.md).
@@ -61,7 +61,7 @@ For all substantial scroll-linked changes, follow [verification](references/veri
 - For general component, gesture, or framework-specific motion implementation, consult `animation-engineering`.
 - For a frame-budget or rendering-pipeline problem, consult `animation-performance`.
 - For elaborate editorial choreography specifically requested by the user, optionally consult `awwwards-motion`.
-- For a motion diff, offer `/review-animations` and wait for explicit invocation.
+- For a motion diff, offer the animation review ("ask me to run the animation review") and wait for an explicit request.
 
 ## Non-goals
 

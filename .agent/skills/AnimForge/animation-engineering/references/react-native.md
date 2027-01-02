@@ -50,10 +50,10 @@ Walk down; stop at the first that fits.
 | A state-driven change with no gesture — press, toggle, color, a value flipping | **Reanimated CSS transition** (`transitionProperty` in the style) |
 | Loop, multi-stage, or plays on mount with no state change | **Reanimated CSS animation** (`animationName` keyframes) |
 | An element mounting or unmounting, or a list reflowing | **Layout animations** (`entering` / `exiting` / `itemLayoutAnimation`) |
-| Anything a finger touches, or anything derived from scroll | **`useSharedValue` + `Gesture` + `useAnimatedStyle`** |
+| Anything a finger touches, or anything derived from scroll | **`useSharedValue` + a gesture hook such as `usePanGesture` + `useAnimatedStyle`** |
 | Screen to screen | **Native stack options in Expo Router.** Never hand-roll this |
 | A bottom sheet that is its own screen | **`presentation: 'formSheet'`** — it's a real UISheetPresentationController, free and correct |
-| Tab bar | **`NativeTabs`** (from `expo-router/unstable-native-tabs`) — the platform's real tab bar, its behaviors and transitions included |
+| Tab bar | **`NativeTabs`** (from `expo-router/native-tabs` on SDK 58 and later; `expo-router/unstable-native-tabs` on SDK 54–57) — the platform's real tab bar, its behaviors and transitions included |
 | Context menu, press-and-hold preview | **`Link.Menu` / `Link.Preview`** (Expo Router, iOS-only) — native menus and peek, never rebuilt in JS |
 | Header that collapses into a large title | **`headerLargeTitleEnabled`** on the native stack (iOS-only; `headerLargeTitle` is deprecated) — not a scroll worklet |
 | Pull to refresh | **`RefreshControl`** — hand-roll only when it's a signature interaction (see the threshold recipe) |
@@ -98,6 +98,8 @@ For the Reanimated 4 examples here, the spring accepts Apple's two designer para
 | Sheet, drawer | `{ duration: 300, dampingRatio: 0.8, velocity }` |
 | Must not pass a hard edge | add `overshootClamping: true` |
 
+`duration` is the *perceptual* duration: Reanimated's actual settle takes 1.5 times as long, so `300` finishes at about 450 ms. When the motion must be fully done inside a 300 ms budget, pass `200`.
+
 **Bounce only when the gesture carried momentum.** Overshoot on a menu that faded in feels wrong; overshoot on a card you flicked feels right.
 
 **Easing and timing:** Use the shared roles and timing ranges in [motion-policy.md](../../references/motion-policy.md). Reanimated needs native easing functions; use the single native token mapping in [recipes-expo.md](recipes-expo.md), or the project's existing native motion tokens. Do not copy CSS token values into a second set of platform-specific tables. Preserve native navigation and system-owned transition durations rather than replacing platform motion to match web timing.
@@ -107,7 +109,7 @@ For the Reanimated 4 examples here, the spring accepts Apple's two designer para
 This is the mobile-specific craft, and it's where most React Native motion dies.
 
 - **Never `setState` from a gesture or scroll handler.** One React render per frame is the single biggest cause of jank in RN apps. Shared value → `useAnimatedStyle`, and React never re-renders at all.
-- **Never schedule back to the RN runtime inside `onUpdate` or a scroll handler.** `scheduleOnRN(fn, ...args)` from `react-native-worklets` — the Reanimated 4 replacement for the deprecated `runOnJS(fn)(...args)` — queues an RN-runtime call, and in `onUpdate` that's 60–120× per second. It belongs in `onEnd`, or in a `useAnimatedReaction` that fires when a value crosses a threshold.
+- **Never schedule back to the RN runtime inside `onUpdate` or a scroll handler.** `scheduleOnRN(fn, ...args)` from `react-native-worklets` — the Reanimated 4 replacement for the deprecated `runOnJS(fn)(...args)` — queues an RN-runtime call, and in `onUpdate` that's 60–120× per second. It belongs in `onDeactivate` (`onEnd` on v2), or in a `useAnimatedReaction` that fires when a value crosses a threshold.
 - **Never read a shared value during render** (`translateY.get()` in JSX). It's a snapshot that never updates and it silently desyncs. **Never write one during render either** — it fires mid-reconciliation, and a re-render you didn't cause replays the write. Touch shared values only in worklets, handlers, and effects.
 - **Use `.get()` / `.set()`, not `.value`.** Same API, but direct `.value` access is the form the React Compiler can't see through — the Reanimated docs call `get`/`set` the compiler-safe way. `set` also takes a functional update: `sv.set((v) => v + 1)`.
 - **Functions called from a worklet need `'worklet'`** as their first line, or they throw at runtime on device while working fine in the debugger.
@@ -184,10 +186,10 @@ For ready-to-build Expo/React Native implementations — press feedback, drag-to
 
 | Never | Instead |
 | --- | --- |
-| `PanResponder` | `Gesture.Pan()` from gesture-handler |
+| `PanResponder` | `usePanGesture` from gesture-handler (`Gesture.Pan()` on v2) |
 | `setState` in a gesture or scroll handler | shared value + `useAnimatedStyle` |
 | `runOnJS` (deprecated in Reanimated 4) | `scheduleOnRN` from `react-native-worklets` |
-| `scheduleOnRN` per frame | `onEnd`, or `useAnimatedReaction` at a threshold |
+| `scheduleOnRN` per frame | `onDeactivate`, or `useAnimatedReaction` at a threshold |
 | Reading or writing a shared value during render | `.get()` / `.set()` in worklets, handlers, effects |
 | Core `Animated` for anything a finger touches | Reanimated |
 | Animating `height` / `width` / `margin` / `flex` / `top` | `transform` + `opacity` (absolute, childless elements exempt) |

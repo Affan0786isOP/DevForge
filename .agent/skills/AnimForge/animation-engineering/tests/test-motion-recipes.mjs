@@ -199,3 +199,56 @@ test('hold to confirm fires only after a full hold, by pointer, touch and keyboa
     await browser.close();
   }
 });
+
+test('toast mount-flag fallback hides before mount, shows after, and drops travel for reduced motion', async () => {
+  const text = readFileSync(new URL('recipes-web.md', refs), 'utf8');
+  const css = [...text.matchAll(/^\x60{3}css\r?\n([\s\S]*?)^\x60{3}$/gm)].map(m => m[1])
+    .filter(block => block.includes('.toast')).join('\n');
+  const browser = await chromium.launch();
+  try {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const page = await browser.newPage({ reducedMotion });
+      await page.setContent('<style>:root{--ease-out:ease-out}' + css + '</style>'
+        + '<div class="toast" data-mounted="false">Saved</div>');
+      const read = () => page.locator('.toast').evaluate(el => {
+        const style = getComputedStyle(el);
+        return { opacity: style.opacity, transform: style.transform };
+      });
+      const before = await read();
+      assert.equal(before.opacity, '0');
+      assert.equal(before.transform === 'none', reducedMotion === 'reduce');
+      await page.locator('.toast').evaluate(async el => {
+        el.dataset.mounted = 'true';
+        await Promise.all(el.getAnimations().map(animation => animation.finished));
+      });
+      assert.equal((await read()).opacity, '1');
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
+test('CSS scroll-linked fade follows the scroll and stays visible for reduced motion', async () => {
+  const text = readFileSync(new URL('../../scroll-animations/references/patterns/reveals.md', import.meta.url), 'utf8');
+  const css = text.match(/^\x60{3}css\r?\n([\s\S]*?)^\x60{3}$/m)[1];
+  const browser = await chromium.launch();
+  try {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const page = await browser.newPage({ reducedMotion });
+      await page.setContent('<style>body{margin:0}section{height:200px}' + css + '</style>'
+        + '<div style="height:150vh"></div><section class="fade-in-view">Later</section><div style="height:100vh"></div>');
+      const section = page.locator('section');
+      const opacity = () => section.evaluate(el => getComputedStyle(el).opacity);
+      assert.equal(await opacity(), reducedMotion === 'reduce' ? '1' : '0');
+      await section.evaluate(async el => {
+        el.scrollIntoView({ block: 'center' });
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      assert.equal(await opacity(), '1');
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});

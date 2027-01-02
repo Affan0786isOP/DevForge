@@ -65,12 +65,12 @@ CSS `linear()` can approximate a sampled spring response with overshoot and sett
   );
   --awwwards-spring-bouncy-duration: 0.5s;
 
-  /* 4. MATERIAL 3 EMPHASIZED - Google's expressive motion standard
+  /* 4. MATERIAL 3 EMPHASIZED DECELERATE - for elements entering
      Source: Material Design 3 motion spec (legacy cubic-bezier fallback)
      Character: Fast start followed by a long, gentle deceleration.
-     This is the M3 "emphasized" transition for container transforms,
-     shared element transitions, and FAB expansions.
-     Use on: container morphs, expand/collapse, shared transitions. */
+     This is md.sys.motion.easing.emphasized.decelerate. The token keeps
+     its shorter local name.
+     Use on: entering containers, expansions, shared transitions. */
   --awwwards-m3-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1.0);
   --awwwards-m3-emphasized-duration: 0.5s;
 
@@ -107,16 +107,16 @@ For supported browsers, these named alternatives can be used when spring oversho
   --awwwards-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* 8. ENERGETIC SNAP - for hover responses, interactive feedback
-     Faster than the Awwwards entry curve, designed for immediate tactile response.
-     The curve front-loads 80% of the motion into the first 30% of
+     Close to the shared --ease-out, and a little slower off the mark than
+     --awwwards-ease-out. The curve front-loads 80% of the motion into the first 30% of
      the duration, creating a "snap" sensation. */
   --awwwards-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* 9. DRAMATIC IN-OUT - for hero reveals, cinematic entrances
-     Extremely slow start ("winding up"), explosive middle,
-     graceful deceleration. Use for the ONE theatrical moment
+     The same curve as the shared --ease-in-out: slow start, fast middle,
+     long deceleration. Here it carries the ONE theatrical moment
      per page - the hero heading reveal, a page transition wipe. */
-  --awwwards-ease-dramatic: cubic-bezier(0.77, 0, 0.175, 1);
+  --awwwards-ease-dramatic: var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1));
 
   /* 10. CUBIC SPRING APPROXIMATION - bouncy without linear()
       The y2 value exceeds 1.0, causing overshoot. This is the
@@ -194,7 +194,7 @@ const springs = {
   // Matches --awwwards-spring-bouncy: playful pop
   bouncy: { type: "spring", stiffness: 500, damping: 18, mass: 1 },
 
-  // Matches --awwwards-m3-spring: Material 3 emphasized
+  // Matches --awwwards-m3-spring: the editorial spring alternative
   emphasized: { type: "spring", stiffness: 300, damping: 22, mass: 1 },
 
   // For hover responses (no spring, just fast decel)
@@ -217,7 +217,7 @@ const springs = {
    these "power" easings are the closest GSAP equivalents. */
 
 // snappy: "power3.out" or CustomEase
-// smooth: "power2.inOut"
+// smooth: "power2.out"
 // bouncy: "back.out(1.7)"  - the 1.7 controls overshoot amount
 // dramatic: "expo.inOut"
 // snap: "power4.out"
