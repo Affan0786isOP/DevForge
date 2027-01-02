@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Sound
 
 Sound is half of how a film feels, and the viewer notices a silent one before any frame. Every judge of frames misses it, so plan it on purpose.

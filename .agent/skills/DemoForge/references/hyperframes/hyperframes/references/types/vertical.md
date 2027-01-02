@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Vertical and social clips (9:16)
 
 Made at 1080×1920 when the request or the platform says vertical; a landscape film is not squeezed into it but recomposed.

@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Diagnosing audio you cannot hear
 
 The symptom table in `SKILL.md` starts from "it sounds boomy". That presumes

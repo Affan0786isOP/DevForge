@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Design Picker
 
 Two-phase visual picker: mood boards first (pick a complete direction), then fine-tune individual categories.

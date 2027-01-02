@@ -3,6 +3,8 @@ name: hyperframes-waapi
 description: Web Animations API adapter patterns for HyperFrames. Use when authoring element.animate() motion, Animation currentTime seeking, document.getAnimations(), KeyframeEffect timing, fill modes, or native browser animations that must render deterministically in HyperFrames.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Web Animations API for HyperFrames
 
 HyperFrames can seek Web Animations API animations through its `waapi` runtime adapter. WAAPI is useful when you want native browser keyframes with JavaScript-created timing and no GSAP dependency.

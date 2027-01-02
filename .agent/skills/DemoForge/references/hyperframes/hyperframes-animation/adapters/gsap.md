@@ -3,6 +3,8 @@ name: hyperframes-gsap-adapter
 description: GSAP animation API reference for HyperFrames. Use when writing seekable GSAP timelines in HyperFrames compositions, including gsap.to(), from(), fromTo(), set(), timeline position parameters, labels, easing, stagger, finite repeats, and transform performance.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # HyperFrames GSAP
 
 GSAP usage scoped to HyperFrames' seek-driven render model. This skill is the GSAP reference _as constrained by HyperFrames_ — for the framework's broader composition contract see `hyperframes-core`.

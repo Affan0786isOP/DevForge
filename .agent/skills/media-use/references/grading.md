@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Color grading — grade blocks and LUTs
 
 Use `grade` when you need a canonical HyperFrames grading/effects payload for

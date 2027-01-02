@@ -3,6 +3,8 @@ name: hyperframes-css-animations
 description: CSS animation adapter patterns for HyperFrames. Use when authoring CSS keyframes, animation-delay based timing, animation-fill-mode, animation-play-state, or CSS-only motion that HyperFrames must seek deterministically during preview and rendering.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # CSS Animations for HyperFrames
 
 HyperFrames can seek CSS keyframe animations through its `css` runtime adapter. Use this for simple repeated motifs, background motion, shimmer, glow, masks, and non-sequenced decoration.

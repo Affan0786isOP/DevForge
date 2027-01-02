@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Audio engine — voiceover, music, SFX, captions, transcription
 
 For a full audio pass (TTS voiceover + background music + sound effects in one

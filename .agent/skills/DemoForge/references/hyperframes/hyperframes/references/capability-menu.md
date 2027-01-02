@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Capability menu — what HyperFrames can bring to a video
 
 > Historical HyperFrames reference, not part of DemoForge's production path: use [DemoForge Steps 1–4](../../../../SKILL.md). The workflow folders and scripts it names are not bundled, and it authorizes no skill installation or update.

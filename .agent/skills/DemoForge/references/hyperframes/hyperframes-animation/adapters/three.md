@@ -3,6 +3,8 @@ name: hyperframes-three
 description: Three.js and WebGL adapter patterns for HyperFrames. Use when creating deterministic Three.js scenes, WebGL canvas layers, AnimationMixer timelines, camera motion, shader-driven visuals, or canvas renders that respond to HyperFrames hf-seek events.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Three.js for HyperFrames
 
 HyperFrames supports Three.js through its `three` runtime adapter. The adapter does not own your scene. It publishes HyperFrames time and dispatches a seek event so your composition can render the exact frame.

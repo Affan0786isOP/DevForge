@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # User memory — preferences and recipes
 
 ## Preferences — remembered defaults

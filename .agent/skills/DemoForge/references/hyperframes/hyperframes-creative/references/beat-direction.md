@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Beat Direction
 
 How to plan and direct individual scenes (beats) in a multi-scene composition. Read before writing any multi-scene video.

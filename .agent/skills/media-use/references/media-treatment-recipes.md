@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Media treatment recipes
 
 These are optional tested seeds, not the complete capability surface. Read the

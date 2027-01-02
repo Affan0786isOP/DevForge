@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Composition format
 
 The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes@0.10.63 docs compositions`, `docs data-attributes`, `docs troubleshooting`.
