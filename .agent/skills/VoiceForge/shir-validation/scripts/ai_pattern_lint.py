@@ -43,11 +43,14 @@ SIGNIFICANCE_VERBS = (
 # verb) are deliberately excluded to keep false positives low.
 VOCABULARY = [
     r"delv(?:e|es|ed|ing)", r"tapestr(?:y|ies)", r"intricate(?:ly)?",
-    r"intricacies", r"pivotal", r"crucial(?:ly)?", r"underscor(?:e|es|ed|ing)",
+    r"intricacies", r"pivotal", r"crucial(?:ly)?",
+    # "underscore" and "harness" are also technical nouns: count verb use only.
+    r"underscor(?:ed|ing)", r"underscores?(?=\s+(?:the|a|an|how|why|that|this|its|their|our)\b)",
+    r"harness(?:ed|ing)", r"harness(?:es)?(?=\s+(?:the|its|their|our|your)\b)",
     r"foster(?:s|ed|ing)?", r"testament", r"boast(?:s|ed|ing)?",
     r"meticulous(?:ly)?", r"realm", r"showcas(?:e|es|ed|ing)",
     r"leverag(?:e|es|ed|ing)", r"robust(?:ly|ness)?", r"seamless(?:ly)?",
-    r"elevat(?:e|es|ing)", r"embark(?:s|ed|ing)?", r"harness(?:es|ed|ing)?",
+    r"elevat(?:e|es|ing)", r"embark(?:s|ed|ing)?",
     r"empower(?:s|ed|ing|ment)?", r"game[- ]chang(?:er|ing)",
     r"cutting[- ]edge", r"groundbreaking", r"transformative",
     r"holistic(?:ally)?", r"streamlin(?:e|es|ed|ing)", r"synerg(?:y|ies|istic)",
@@ -205,6 +208,21 @@ CURLY_QUOTES = "“”"
 STRAIGHT_QUOTE = '"'
 
 
+# The word lists and punctuation budgets are English. Other European languages
+# are recognised by their function words and left unscored.
+ENGLISH_WORDS = frozenset(
+    "the of and to is that it for was with are this not be have from but they you we".split())
+FOREIGN_WORDS = frozenset(
+    "el la los las que y del una por para con le les des et est une dans pour der die das "
+    "und ist nicht ein eine den von mit zu il che della non uma não com".split())
+
+
+def looks_english(text):
+    tokens = re.findall(r"[^\W\d_]+", text.lower())
+    foreign = sum(t in FOREIGN_WORDS for t in tokens)
+    return foreign <= max(2, sum(t in ENGLISH_WORDS for t in tokens))
+
+
 def visible_lines(text):
     """Yield (lineno, line) pairs, skipping fenced code blocks and inline code."""
     in_fence = False
@@ -318,21 +336,36 @@ def main(argv=None):
                     help="emit a JSON report")
     args = ap.parse_args(argv)
 
-    all_hits, total_words = [], 0
+    all_hits, total_words, unsupported = [], 0, []
+
+    def score(text, name):
+        nonlocal total_words
+        if not looks_english("\n".join(line for _, line in visible_lines(text))):
+            unsupported.append(name)
+            return
+        hits, words = lint_text(text, name=name)
+        all_hits.extend(hits)
+        total_words += words
+
     if args.files:
         for path in args.files:
             with open(path, encoding="utf-8") as fh:
-                hits, words = lint_text(fh.read(), name=path)
-            all_hits.extend(hits)
-            total_words += words
+                score(fh.read(), path)
     else:
         try:
             text = sys.stdin.buffer.read().decode("utf-8")
         except UnicodeDecodeError as exc:
             ap.error(f"stdin must be UTF-8: {exc}")
-        hits, words = lint_text(text)
-        all_hits.extend(hits)
-        total_words += words
+        score(text, "<stdin>")
+
+    if len(unsupported) == max(1, len(args.files)):
+        if args.as_json:
+            print(json.dumps({"pass": None, "unsupported": unsupported, "hits": []}, indent=2))
+        else:
+            print("NOT CHECKED: the linter supports English only.")
+        return 2
+    for name in unsupported:
+        print(f"{name}: not checked (the linter supports English only)", file=sys.stderr)
 
     density = (len(all_hits) / total_words * 1000) if total_words else 0.0
     passed = density < args.threshold
@@ -342,6 +375,7 @@ def main(argv=None):
             "words": total_words, "hits": all_hits,
             "hit_count": len(all_hits), "density_per_1000_words": round(density, 2),
             "threshold": args.threshold, "pass": passed,
+            "unsupported": unsupported,
         }, indent=2))
     else:
         for h in all_hits:

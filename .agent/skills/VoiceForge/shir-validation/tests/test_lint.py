@@ -315,3 +315,75 @@ def test_validator_wrapper_is_validation_only():
     assert "never generates or rewrites prose" in wrapper
     assert "TARGETED_REVISION" in wrapper
     assert not (ROOT / "commands" / "humanizer.md").exists()
+
+
+# --- check_preservation.py: literal changes it used to miss ------------------
+
+import check_preservation as preservation  # noqa: E402
+
+
+@pytest.mark.parametrize("before, after", [
+    ("Raised $12 million.", "Raised $12 billion."),
+    ("Use v2.4.1 now.", "Use v2.4.7 now."),
+    ("The file is 25 MB.", "The file is 25 GB."),
+    ("It took 10ms.", "It took 10s."),
+    ("Write to dana@example.com today.", "Write to dan@example.com today."),
+    ("See [the guide](docs/a.md).", "See [the guide](docs/b.md)."),
+    ("[ref]: ../docs/a.md\n", "[ref]: ../docs/b.md\n"),
+    ("Open C:/tmp/a.txt first.", "Open C:/tmp/c.txt first."),
+    ("Edit src/app/main.py.", "Edit src/app/man.py."),
+    ("Hi {name}.", "Hi {nom}."),
+    ("Hi %s.", "Hi %d."),
+    ("Hi [Name].", "Hi [Nom]."),
+    ("Il dit « oui ».", "Il dit « non »."),
+    ("Er sagte „ja“.", "Er sagte „nein“."),
+    ("他说「好」。", "他说「不」。"),
+])
+def test_preservation_reports_literal_change(before, after):
+    assert any(preservation.compare_preservation(before, after).values())
+
+
+@pytest.mark.parametrize("before, after", [
+    ("We saw 5 users and 3 files in 2020.", "In 2020, 5 active users shared 3 new files."),
+    ("It grew 20%.", "It grew 20 percent."),
+    ("A 25 MB file.", "A 25MB file."),
+    ("Wait 5 minutes.", "A 5-minute wait."),
+    ("Write to dana@example.com.", "Write to dana@example.com, please."),
+    ("Read docs/a.md. Then stop.", "Then stop, after reading docs/a.md."),
+    ("Choose and/or skip, e.g. [1] or [the guide](#setup).",
+     "Skip and/or choose, e.g. [1] or [our guide](#setup)."),
+])
+def test_preservation_ignores_rewording_around_literals(before, after):
+    assert preservation.compare_preservation(before, after) == {"added": {}, "removed": {}}
+
+
+# --- technical nouns and non-English input -----------------------------------
+
+@pytest.mark.parametrize("text, hits", [
+    ("Names with two leading underscores are mangled.", 0),
+    ("The test harness runs each case. Other harnesses differ.", 0),
+    ("This underscores the need for review.", 1),
+    ("We harness the power of caching.", 1),
+    ("The report underscored it while harnessing new data.", 2),
+])
+def test_underscore_and_harness_count_as_verbs_only(text, hits):
+    found, _ = lint.lint_text(text)
+    assert len(found) == hits
+
+
+@pytest.mark.parametrize("text", [
+    "—¿Qué es lo que dices? —dijo el caballero—. La verdad es que los molinos no son gigantes.",
+    "— Que voulez-vous ? — dit la dame. — Les enfants sont dans le jardin et la nuit tombe.",
+    "Er sagte — und das ist nicht neu — die Stadt und der Fluss sind ein Teil von uns.",
+])
+def test_non_english_input_is_not_scored(text, tmp_path, capsys):
+    path = tmp_path / "draft.txt"
+    path.write_text(text, encoding="utf-8")
+    assert lint.main([str(path), "--json"]) == 2
+    report = json.loads(capsys.readouterr().out)
+    assert report["pass"] is None and report["unsupported"] == [str(path)]
+
+
+def test_english_with_a_few_foreign_words_is_still_scored():
+    assert lint.looks_english("We met in Las Vegas at the Casa de la Musica.")
+    assert lint.looks_english("Added flags. Fixed paths. Removed cache.")

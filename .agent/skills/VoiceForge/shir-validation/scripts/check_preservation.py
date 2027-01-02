@@ -15,16 +15,48 @@ PROTECTED_SPAN = re.compile(
                .*? ^[ \t]* (?P=fence) [ \t]* (?=\r?$)
              | (?P<ticks> `+) (?!`) [^\r\n]*? (?P=ticks) (?!`))
     | (?P<quote> “[^”]+” | ‘[^’]*?’(?!\w) | "[^"\r\n]+"
-               | (?<!\w)'(?:[^'\r\n]|(?<=\w)'(?=\w))+'(?!\w))
+               | (?<!\w)'(?:[^'\r\n]|(?<=\w)'(?=\w))+'(?!\w)
+               | «[^«»]+» | „[^“”\n]+[“”] | ‚[^‘’\n]+[‘’] | 「[^」]+」 | 『[^』]+』 )
     | (?P<url> https?:// (?: [^\s<>"'“”‘’`()\[\]] | \([^()\s]*\) )+ )
-    | (?P<placeholder> \{\{[^{}\r\n]+\}\} | \$\{[^{}\r\n]+\}
-                     | \[\[[^\[\]\r\n]+\]\] | \[(?:Your|Insert)[ \t]+[^\]\r\n]+\])
+    # Relative Markdown targets: [text](target) and [id]: target
+    | (?P<link> (?<=\]\() (?!https?:) (?: [^()\s] | \([^()\s]*\) )+
+              | ^[ \t]{0,3} \[(?!\^)[^\]\r\n]+\]: [ \t]+ (?=\S*[./\#]) (?!https?:) \S+ )
+    | (?P<email> (?<![\w.+-]) [\w.+-]+ @ [\w-]+ (?:\.[\w-]+)+ )
+    | (?P<path> (?<![\w.]) [A-Za-z]:[\\/] [^\s"'<>|`]*
+              | (?<![\w./\\-]) (?:\.{1,2}|\x7e)? / [\w.-]+ (?:/[\w.-]+)*
+              | (?<![\w./\\-]) (?:[\w.-]+[\\/])+ [\w.-]* \.[A-Za-z]\w{0,7} )
+    | (?P<placeholder> \{\{[^{}\r\n]+\}\} | \$\{[^{}\r\n]+\} | \{[A-Za-z_][\w.]*\}
+                     | \[\[[^\[\]\r\n]+\]\] | \[(?:Your|Insert)[ \t]+[^\]\r\n]+\]
+                     | \[[A-Z]\w*(?:[ _]\w+){0,3}\] (?![(\[:])
+                     | %(?:\d+\$)? (?:\([A-Za-z_]\w*\))? [-+0\#]* \d* (?:\.\d+)? [sdif] (?![A-Za-z]) )
     | (?P<number> (?<![\w.]) [+\-−]? [₹$€£]?
-                 (?: \d+(?:[.,:]\d+)* | \.\d+ ) %? )
+                 (?: [vV]\d+(?:\.\d+)* (?:-(?:alpha|beta|rc)(?:\.?\d+)?)?
+                   | (?P<digits> \d+(?:[.,:]\d+)* | \.\d+ ) )
+                 (?: %
+                   | (?P<joint> [ \t\u00a0\u202f-] | \r?\n )?
+                     (?P<unit> (?i: per[ ]?cent | thousand | million | billion | trillion
+                                 | (?:second|minute|hour|day|week|month|year)s? )
+                             | [KMGTP]i?B | [kKMGT]b(?:ps)? | [kMGT]?Hz | [kMG]W
+                             | ns | µs | ms | s | min | h | mm | cm | km | m | mg | kg | g | lbs? | mi | ft
+                             | px | pt | rem | em | °[CF] | bn | k | K | M | B | W | V
+                             | am | pm | AM | PM )
+                     (?![\w]) )? )
     """,
     re.MULTILINE | re.DOTALL | re.VERBOSE,
 )
-SPAN_TYPES = ("code", "quote", "url", "placeholder", "number")
+SPAN_TYPES = ("code", "quote", "url", "link", "email", "path", "placeholder", "number")
+
+
+def number_key(match: re.Match[str]) -> str:
+    """One spelling per amount, so "25 MB", "25MB" and "25-MB" compare equal."""
+    span, unit = match.group(), match["unit"]
+    if not unit:
+        return span
+    head = span[: match.start("unit") - match.start() - len(match["joint"] or "")]
+    if len(unit) > 3:  # a written-out word; short symbols stay case-sensitive
+        unit = unit.lower().replace(" ", "")
+        unit = "%" if unit == "percent" else unit.removesuffix("s")
+    return head + unit
 
 
 def count_spans(text: str) -> dict[str, Counter[str]]:
@@ -32,7 +64,9 @@ def count_spans(text: str) -> dict[str, Counter[str]]:
     for match in PROTECTED_SPAN.finditer(text):
         kind = match.lastgroup
         span = match.group()
-        if kind == "url":
+        if kind == "number":
+            span = number_key(match)
+        elif kind in ("url", "path"):
             span = span.rstrip(".,;:!?")
         counts[kind][span] += 1
     return counts
