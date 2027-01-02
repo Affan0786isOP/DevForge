@@ -275,6 +275,21 @@ class GateTest(unittest.TestCase):
         manual = r"printed above|compare the two timings|embed ->"
         self.assertEqual([line for line in results["NOT CHECKED"] if not re.search(manual, line)], [])
 
+    def test_probe_live_does_not_call_a_partial_run_clean(self):
+        stub = self.root / "probe/bin/curl"
+        # The front page answers; every later request fails.
+        write(stub, '#!/bin/bash\ncase "$*" in *staging.example.test/) printf 200; exit 0 ;; *) printf 000; exit 7 ;; esac\n',
+              True)
+        done = subprocess.run(
+            [BASH, "-c", 'PATH="$(cd "$BIN" && pwd):$PATH" bash "$SCRIPT" --i-own-this "$SITE"'], capture_output=True,
+            encoding="utf-8", errors="replace", timeout=600,
+            env={**os.environ, "BIN": stub.parent.as_posix(), "SITE": ENV["SITE"],
+                 "SCRIPT": (SKILL / "scripts/probe-live.sh").as_posix()})
+        self.assertIn(done.returncode, (1, 4), done.stdout[-600:] + done.stderr[-300:])
+        self.assertIn("NOT CHECKED", done.stdout)
+        for claim in ("No findings", "clean run", "not vulnerable"):
+            self.assertNotIn(claim, done.stdout)
+
     def test_findings_and_errors_are_told_apart(self):
         history = [b for b in blocks() if "GATE 2 -> 3" in b]
         git = f'exec "{self.real["git"]}" "$@"'

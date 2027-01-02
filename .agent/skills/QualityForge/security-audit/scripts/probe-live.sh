@@ -43,7 +43,13 @@ BRIEF=0
 UA='never-get-hacked/probe-live (owner-authorised self-audit)'
 
 # Small helper so every curl in the script carries the same guardrails.
-cget() { curl -s --connect-timeout "$CONNECT_TIMEOUT" --max-time "$MAX_TIME" -A "$UA" "$@"; }
+cget() {
+  curl -s --connect-timeout "$CONNECT_TIMEOUT" --max-time "$MAX_TIME" -A "$UA" "$@"
+  local rc=$?
+  # 22: HTTP error status with -f. 23: the reader closed the pipe. Anything else got no answer.
+  case $rc in 0|22|23) ;; *) [ -z "${ERRORS_FILE:-}" ] || echo "$rc" >> "$ERRORS_FILE" ;; esac
+  return $rc
+}
 
 # ---------------------------------------------------------------------------
 # Colour / labelling (degrades to plain text when not a TTY).
@@ -60,7 +66,8 @@ LOGGED_TAG="${C_YELLOW}[LOGGED]${C_RESET}"
 # Findings accumulate here; printed in the summary at the end.
 FINDINGS_FILE="$(mktemp -t probe-live-findings.XXXXXX)"
 LOOT_DIR="$(mktemp -d -t probe-live-loot.XXXXXX)"
-cleanup() { rm -rf "$FINDINGS_FILE" "$LOOT_DIR" 2>/dev/null; }
+ERRORS_FILE="$FINDINGS_FILE.errors"
+cleanup() { rm -rf "$FINDINGS_FILE" "$ERRORS_FILE" "$LOOT_DIR" 2>/dev/null; }
 trap cleanup EXIT
 
 # add_finding <ID> <SEVERITY> <one-line description>
@@ -510,6 +517,8 @@ mw_probe() {
   if is_blocked "$control" && { [ "$p1" = "200" ] || [ "$p5" = "200" ]; }; then
     add_finding "AUTHZ-03" "CRITICAL" "CVE-2025-29927 middleware bypass on $path: control returned $control (blocked) but the x-middleware-subrequest header returned 200. Upgrade Next.js (12.3.5/13.5.9/14.2.25/15.2.3+), strip the header at the proxy, AND re-check auth() inside the route."
     echo "    ${C_RED}->${C_RESET} BYPASS: $control (blocked) became 200 with the header. [AUTHZ-03 / FRAME-03]"
+  elif [ "$control" = "000" ] || [ "$p1" = "000" ] || [ "$p5" = "000" ]; then
+    echo "    NOT CHECKED: $path did not answer every request."
   elif [ "$control" = "200" ]; then
     nar "    ${C_DIM}-- control already 200 (path is public); nothing to bypass, no finding.${C_RESET}"
   elif [ "$control" = "$p1" ] && [ "$control" = "$p5" ]; then
@@ -581,6 +590,10 @@ fi
 # SUMMARY
 # ===========================================================================
 section "${C_BOLD}==${C_RESET}" "Summary"
+FAILED=0
+[ -s "$ERRORS_FILE" ] && FAILED="$(wc -l < "$ERRORS_FILE" | tr -d ' ')"
+[ "$FAILED" = 0 ] || printf 'NOT CHECKED: %s request(s) got no HTTP response; this run does not cover them. Re-run it.\n\n' "$FAILED"
+
 if [ -s "$FINDINGS_FILE" ]; then
   N="$(wc -l < "$FINDINGS_FILE" | tr -d ' ')"
   printf '%s%s finding(s)%s from SAFE/LOGGED probes against %s:\n\n' "$C_RED" "$N" "$C_RESET" "$APP"
@@ -589,8 +602,15 @@ if [ -s "$FINDINGS_FILE" ]; then
     awk -F'\t' -v s="$sev" '$2==s' "$FINDINGS_FILE" | sort -u \
       | awk -F'\t' '{ printf "  [%s] %-10s %s\n", $2, $1, $3 }'
   done
-else
+elif [ "$FAILED" = 0 ]; then
   printf '%sNo findings%s from the SAFE/LOGGED probes.\n' "$C_GREEN" "$C_RESET"
+fi
+
+# An incomplete run gets no statement about what a clean run proves.
+if [ "$FAILED" != 0 ]; then
+  [ -s "$FINDINGS_FILE" ] && exit 1
+  printf 'Incomplete run: no finding in the requests that answered.\n'
+  exit 4
 fi
 
 if [ "$BRIEF" -eq 1 ]; then
