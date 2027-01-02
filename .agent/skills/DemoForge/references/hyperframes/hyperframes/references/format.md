@@ -98,6 +98,8 @@ The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes@
 ## Variables
 
 - Declare an array of `{id, type, label, default}`: the video's own on `index.html`'s `<html>`, a scene or block file's on that file's `<html>` (or root element), where they stay inside each mount. Types: `string` (`placeholder`, `maxLength`), `number` (`min`, `max`, `step`, `unit`), `color`, `boolean`, `enum` (`options: [{value, label}]`).
+- Declare, then bind: every id used by a `data-var-*` attribute or `var(--id)` must be in `data-composition-variables`. An undeclared id silently keeps its fallback (`unknown_variable_binding`).
+- `check` warns `timeline_track_too_dense` when one file holds more than three timed elements: move coherent scenes into files under `compositions/`. It is a maintainability warning, not a render fault.
 - Bind without script: `data-var-text="id"`, `data-var-src="id"` (keep a real fallback `src` on media with audio), `var(--id)` in CSS; for logic, `window.__hyperframes.getVariables()` once at init.
 - Values are an object keyed by id. A host's `data-variable-values` sets one mount; Studio's Variables panel and batch renders set only the root's variables, so to vary a block, change its host's values. Variables can't change the root's `data-duration`.
 
