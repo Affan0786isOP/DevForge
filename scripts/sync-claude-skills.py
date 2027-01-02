@@ -5,8 +5,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from check_package import (NOTICES_PATH, NOTICES_SOURCE, POLICY_PATH, POLICY_SOURCE,
-                           SKILLS_PREFIX, remap_links, verify_relative_links)
+from check_package import (BUNDLED, NOTICES_PATH, NOTICES_SOURCE, SKILLS_PREFIX,
+                           remap_links, verify_relative_links)
 from skill_metadata import SKILLS, inventory, read_frontmatter
 
 ROOT = SKILLS.parents[1]
@@ -37,11 +37,12 @@ def package(source, dest, rename=True):
             after = remap_links(before, origin, installed, packages, ROOT)
             if before != after:
                 page.write_bytes(after)
-    if "UIForge" in packages:
-        policy = dest / packages["UIForge"] / POLICY_PATH
-        policy.parent.mkdir(exist_ok=True)
-        with policy.open("xb") as output:
-            output.write((ROOT / POLICY_SOURCE).read_bytes())
+    for origin, (owner, bundled) in BUNDLED.items():
+        if owner in packages:
+            target = dest / packages[owner] / bundled
+            target.parent.mkdir(exist_ok=True)
+            with target.open("xb") as output:
+                output.write((ROOT / origin).read_bytes())
     notices = remap_links((ROOT / NOTICES_SOURCE).read_bytes(), NOTICES_SOURCE, NOTICES_PATH, packages, ROOT)
     (dest / NOTICES_PATH).write_bytes(notices)
     shutil.copyfile(ROOT / "LICENSE", dest / "LICENSE")

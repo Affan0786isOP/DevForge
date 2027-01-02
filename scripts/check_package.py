@@ -13,8 +13,24 @@ NOTICES_SOURCE = "docs/third-party-notices.md"
 NOTICES_PATH = "THIRD-PARTY-NOTICES.txt"
 POLICY_SOURCE = ".agent/rules/frontend-design-defaults.md"
 POLICY_PATH = "references/frontend-design-defaults.md"
+# Repository documents a skill tells the agent to follow. Each is copied into its owning package.
+BUNDLED = {
+    POLICY_SOURCE: ("UIForge", POLICY_PATH),
+    ".agent/rules/minimal-robust-engineering.md": ("RustForge", "references/minimal-robust-engineering.md"),
+    "docs/skill-design-guidelines.md": ("writing-skills", "references/skill-design-guidelines.md"),
+}
+# Verbatim upstream snapshots that name files their upstream repository never shipped to us.
+UPSTREAM_GAPS = {
+    ("blader-rewrite/UPSTREAM-AGENTS.md", "tests/edits.md"),
+    ("blader-rewrite/UPSTREAM-README.md", "assets/cfo-ai.svg"),
+    ("blader-rewrite/UPSTREAM-README.md", "assets/undo-send.svg"),
+}
 REPOSITORY = "https://github.com/Affan0786isOP/DevForge"
 LINK = re.compile(rb"\]\(([^\s)]+)(?=\s|\))")
+ANY_LINK = re.compile(rb"\]\((<[^>\n]*>|[^\s)]+)(?=\s|\))")
+# Fenced blocks and inline code hold examples, not links.
+FENCE = re.compile(rb"^[ \t>]*(?:(`{3,})[^`\n]*$|(~{3,}).*$)(?s:.*?)(?:^[ \t>]*(?:\1`*|\2~*)[ \t\r]*$|\Z)", re.M)
+CODE = re.compile(rb"(?<!`)(`+)(?!`)(?:(?!\n[ \t\r]*\n)(?s:.))+?(?<!`)\1(?!`)")
 NON_RELATIVE = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/|#|\?)")
 
 
@@ -30,7 +46,10 @@ def remap_links(data, origin, installed, mapping, root):
         path, suffix = re.fullmatch(r"([^?#]*)(.*)", url).groups()
         canonical = posixpath.normpath(posixpath.join(posixpath.dirname(origin), unquote(path)))
         folder, _, tail = canonical.removeprefix(SKILLS_PREFIX).partition("/")
-        if canonical.startswith(SKILLS_PREFIX):
+        owner, bundled = BUNDLED.get(canonical, ("", ""))
+        if owner in mapping:
+            url = quote(posixpath.relpath(f"{mapping[owner]}/{bundled}", installed_dir))
+        elif canonical.startswith(SKILLS_PREFIX):
             if folder not in mapping:
                 raise ValueError(f"{origin}: unknown skill in link {url}")
             target = posixpath.join(mapping[folder], tail) if tail else mapping[folder]
@@ -60,9 +79,13 @@ def verify_relative_links(dest):
     paths = {p.relative_to(dest).as_posix() for p in dest.rglob("*")}
     for page in [*dest.rglob("*.md"), dest / NOTICES_PATH]:
         rel = page.relative_to(dest).as_posix()
-        for match in LINK.finditer(page.read_bytes()):
-            url = match[1].decode()
-            if NON_RELATIVE.match(url) or (rel != NOTICES_PATH and not url.startswith("../")):
+        data = page.read_bytes()
+        # "../" links are checked wherever they appear; links at or below the page only outside code.
+        links = [url for url in LINK.findall(data) if url.startswith(b"../") or rel == NOTICES_PATH]
+        links += [url.strip(b"<>") for url in ANY_LINK.findall(CODE.sub(b"", FENCE.sub(b"", data)))
+                  if not url.startswith(b"../") and rel != NOTICES_PATH]
+        for url in (link.decode() for link in links):
+            if NON_RELATIVE.match(url) or any(rel.endswith("/" + doc) and url == gap for doc, gap in UPSTREAM_GAPS):
                 continue
             path = unquote(re.split("[?#]", url, maxsplit=1)[0])
             resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), path))
@@ -89,8 +112,9 @@ def check(source=SKILLS, dest=DEST, rename=True, *, root=ROOT):
     notices = remap_links((root / NOTICES_SOURCE).read_bytes(), NOTICES_SOURCE, NOTICES_PATH, mapping, root)
     verify_file(NOTICES_PATH, notices)
     verify_file("LICENSE", (root / "LICENSE").read_bytes())
-    if "UIForge" in mapping:
-        verify_file(f"{mapping['UIForge']}/{POLICY_PATH}", (root / POLICY_SOURCE).read_bytes())
+    for origin, (owner, bundled) in BUNDLED.items():
+        if owner in mapping:
+            verify_file(f"{mapping[owner]}/{bundled}", (root / origin).read_bytes())
     for folder, name in mapping.items():
         for src in (source / folder).rglob("*"):
             if not src.is_file() or set(src.parts) & {"__pycache__", ".pytest_cache", "node_modules"} or src.suffix == ".pyc":
