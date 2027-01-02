@@ -48,6 +48,8 @@ done
 export PATH=$(IFS=:; printf '%s' "${tool_path[*]}")
 [ -n "$PATH" ] || fail "PATH must contain trusted absolute tool directories."
 unset CDPATH RIPGREP_CONFIG_PATH GREP_OPTIONS
+# Every pattern is ASCII. Byte matching is several times faster and never skips a file as badly encoded.
+export LC_ALL=C
 SCRIPTDIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || fail "Cannot locate the scanner."
 ABSROOT=$(cd -- "$ROOT" && pwd -P) || fail "Cannot enter the selected directory."
 TMPBASE=$(cd -- "${TMPDIR:-/tmp}" && pwd -P) || fail "Cannot enter the temporary directory."
@@ -61,10 +63,10 @@ trap 'exit 2' INT TERM HUP
 cd -- "$TMPD" || fail "Cannot enter audit scratch."
 PYTHON=$(command -v python || command -v python3) || fail "Python 3 is required."
 mkdir -- source || fail "Cannot create source scratch."
-SKIPPED=$("$PYTHON" -I -S -B "$SCRIPTDIR/snapshot-source.py" "$ABSROOT" "$TMPD/source") \
+FILELIST="$TMPD/files"
+SKIPPED=$("$PYTHON" -I -S -B "$SCRIPTDIR/snapshot-source.py" "$ABSROOT" "$TMPD/source" "$FILELIST") \
   || fail "Cannot prepare the source snapshot."
 cd -- source || fail "Cannot enter the source snapshot."
-FILELIST="$TMPD/files"
 DISPLAY_ROOT=$(printf '%s' "$ABSROOT" | tr -d '[:cntrl:]')
 
 # ---------------------------------------------------------------------------
@@ -79,25 +81,9 @@ fi
 N_CRIT=0; N_HIGH=0; N_MED=0; N_NOTE=0
 
 # ---------------------------------------------------------------------------
-# file inventory  (prefer rg for the listing/matching, fall back to find + grep)
+# matcher  (the snapshot helper wrote the file list; prefer rg, fall back to grep)
 # ---------------------------------------------------------------------------
 
-build_filelist() {
-  # NUL-separated, paths relative to the repo root, prefixed ./
-  find . \
-    \( -name .git -o -name node_modules -o -name .next -o -name dist -o -name build \
-       -o -name out -o -name .venv -o -name venv -o -name __pycache__ -o -name .turbo \
-       -o -name .cache -o -name vendor -o -name coverage -o -name .svelte-kit \
-       -o -name .nuxt -o -name .output -o -name target -o -name Pods -o -name .terraform \) -prune \
-    -o -type f ! -size +2048k \
-       ! -name '*.png' ! -name '*.jpg' ! -name '*.jpeg' ! -name '*.gif' ! -name '*.webp' \
-       ! -name '*.ico' ! -name '*.svg' ! -name '*.pdf' ! -name '*.zip' ! -name '*.gz' \
-       ! -name '*.tgz' ! -name '*.mp4' ! -name '*.mov' ! -name '*.mp3' ! -name '*.wav' \
-       ! -name '*.woff' ! -name '*.woff2' ! -name '*.ttf' ! -name '*.otf' ! -name '*.eot' \
-       ! -name '*.jsonl' ! -name '*.min.js' ! -name '*.min.css' ! -name '*.map' \
-       -print0 2>/dev/null > "$FILELIST"
-}
-build_filelist
 NFILES=$(tr -dc '\0' < "$FILELIST" 2>/dev/null | wc -c | tr -d ' ')
 [ -n "$NFILES" ] || NFILES=0
 
@@ -299,8 +285,13 @@ section "INVENTORY" "stack, lane, and where the trust boundary is"
 
 PKG="package.json"
 HAS_NODE=0;  [ -f "$PKG" ] && HAS_NODE=1
-HAS_PY=0
-if [ -f requirements.txt ] || [ -f pyproject.toml ] || [ -f Pipfile ] || [ -f manage.py ]; then HAS_PY=1; fi
+# HAS_PY: there is Python to check. PY_APP: Python is a backend or project here, not only a helper script.
+HAS_PY=0; PY_APP=0
+if [ -f requirements.txt ] || [ -f pyproject.toml ] || [ -f Pipfile ] || [ -f manage.py ]; then HAS_PY=1; PY_APP=1; fi
+if tr '\0' '\n' < "$FILELIST" | grep -qE '\.py$'; then
+  HAS_PY=1
+  if [ "$HAS_NODE" = 0 ] || scanl '^[[:space:]]*(from|import)[[:space:]]+(flask|fastapi|django)' | grep -qE '\.py$'; then PY_APP=1; fi
+fi
 
 dep_present() { [ "$HAS_NODE" = 1 ] && grep -qE "\"$1\"[[:space:]]*:" "$PKG" 2>/dev/null; }
 
@@ -329,6 +320,7 @@ dep_present "socket.io"            && STACK="$STACK socket.io"
 if [ "$HAS_PY" = 1 ]; then
   grep -qiE '^[[:space:]]*(fastapi|django|flask)' requirements.txt pyproject.toml Pipfile 2>/dev/null && STACK="$STACK python"
   [ -f manage.py ] && STACK="$STACK django"
+  case "$STACK" in *python*) ;; *) [ "$PY_APP" = 1 ] && STACK="$STACK python" ;; esac
 fi
 [ -n "$STACK" ] || STACK=" (no package.json / requirements.txt found — static site or unknown)"
 printf '  stack        :%s\n' "$STACK"
@@ -339,13 +331,13 @@ for d in app/api pages/api src/app/api src/pages/api supabase/functions netlify/
          functions api server src/server convex worker workers .netlify/functions amplify/backend; do
   [ -d "$d" ] && SERVER_TIER="$SERVER_TIER $d"
 done
-if [ "$HAS_PY" = 1 ]; then SERVER_TIER="$SERVER_TIER (python backend)"; fi
+if [ "$PY_APP" = 1 ]; then SERVER_TIER="$SERVER_TIER (python backend)"; fi
 
 CLIENT_BAAS=$(scan '(supabase|createClient\(|firebase)' -i | in_app | grep -cE '\.(t|j)sx?:' 2>/dev/null)
 [ -n "$CLIENT_BAAS" ] || CLIENT_BAAS=0
 
 LANE="A"
-if [ "$HAS_PY" = 1 ] && [ "$HAS_NODE" = 0 ]; then
+if [ "$PY_APP" = 1 ] && [ "$HAS_NODE" = 0 ]; then
   LANE="C"
 elif [ -z "$SERVER_TIER" ] && [ "$CLIENT_BAAS" -gt 0 ]; then
   LANE="B"
@@ -366,6 +358,8 @@ case "$LANE" in
 esac
 
 printf '  git          : working tree only; Git index, ignore status and history not inspected\n'
+[ "$HAS_PY" = 1 ]   || printf '  skipped      : Python checks (no .py file or root Python manifest)\n'
+[ "$HAS_NODE" = 1 ] || printf '  skipped      : Node package checks (no package.json at the root)\n'
 
 # ===========================================================================
 # TIER 0 — the fifteen-minute triage (repo-observable subset)
@@ -1081,12 +1075,12 @@ H=$(scan 'dangerously-skip-permissions|--yolo|--trust-all-tools|bypassPermission
 finding HIGH "AGENT-05" "An unattended-permissions agent flag is committed to the repo" "$H" \
   "A documented one-off in a README is different from a CI job that runs it. The Nx s1ngularity payload invoked the victim's locally installed AI CLIs with exactly these flags (claude --dangerously-skip-permissions -p, gemini --yolo -p, q chat --trust-all-tools --no-interactive) to enumerate secrets."
 
-if [ "$HAS_PY" = 1 ]; then
+if [ "$PY_APP" = 1 ]; then
   H=$(grep -lE 'exclude-newer|uploaded-prior-to|--require-hashes' pyproject.toml requirements*.txt uv.toml pip.conf 2>/dev/null)
   if [ -z "$H" ]; then
     finding HIGH "PY-02" "No PyPI install cooldown or hash pinning — and there is no --ignore-scripts equivalent for pip" \
 "checked: pyproject.toml, requirements*.txt, uv.toml, pip.conf" \
-      "None. CPython's site module executes lines in a .pth file that start with 'import ', 'at every Python startup, regardless of whether a particular module is actually going to be used'. PyPI's own incident report: malicious litellm and telnyx releases 'ran on install, harvesting sensitive credentials'; litellm==1.82.8 shipped litellm_init.pth stealing env vars, AWS/GCP/Azure creds, SSH keys and kube configs — live 2h32m, over 119,000 downloads (GHSA-98x5-vq43-vc5p). Controls: [tool.uv] exclude-newer = \"P3D\" or pip 26.1's uploaded-prior-to; hashed lockfiles (uv lock / pip-compile --generate-hashes); pip install --require-hashes. pip-audit documents its own limit — it 'is not a static code analyzer' and 'cannot defend against malicious packages'."
+      "None. CPython's site module executes lines in a .pth file that start with 'import ', 'at every Python startup, regardless of whether a particular module is actually going to be used'. PyPI's own incident report: malicious litellm and telnyx releases 'ran on install, harvesting sensitive credentials'; litellm==1.82.8 shipped litellm_init.pth stealing env vars, AWS/GCP/Azure creds, SSH keys and kube configs — live 2h32m, over 119,000 downloads (GHSA-5mg7-485q-xm76; GHSA-98x5-vq43-vc5p is the downstream semantic-router advisory). Controls: [tool.uv] exclude-newer = \"P3D\" or pip 26.1's uploaded-prior-to; hashed lockfiles (uv lock / pip-compile --generate-hashes); pip install --require-hashes. pip-audit documents its own limit — it 'is not a static code analyzer' and 'cannot defend against malicious packages'."
   fi
 fi
 

@@ -55,4 +55,14 @@ if TMPDIR="$TARGET" bash "$HERE/audit-repo.sh" "$TARGET" >/dev/null 2>&1; then
   printf 'Audit accepted a scratch directory inside the target.\n' >&2
   exit 1
 fi
+# A Python service with no manifest, and one below a Node project, still get the Python checks.
+mkdir -p -- "$TEMP/python only" "$TEMP/mixed/services/api"
+printf 'from flask import Flask\napp = Flask(__name__)\napp.run(debug=True)\n' > "$TEMP/python only/app.py"
+cp -- "$TEMP/python only/app.py" "$TEMP/mixed/services/api/app.py"
+printf '{"dependencies":{"react":"1"}}\n' > "$TEMP/mixed/package.json"
+for target in "$TEMP/python only" "$TEMP/mixed"; do
+  bash "$HERE/audit-repo.sh" "$target" > "$TEMP/report"
+  grep -q 'PY-01' "$TEMP/report"
+  grep -q 'python backend' "$TEMP/report"
+done
 printf 'Audit scanner fixtures passed.\n'
