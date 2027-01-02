@@ -109,7 +109,7 @@ if [[ -f "$PID_FILE" ]]; then
   mark_stopped "stop-server.sh"
 
   # Match the transient layout from start-server.sh, never a project subtree.
-  if [[ "$SESSION_DIR" =~ ^/tmp/brainstorm-[0-9]+-[0-9]+$ ]]; then
+  if [[ "$SESSION_DIR" =~ ^/tmp/brainstorm-([0-9]+-[0-9]+|[A-Za-z0-9]{10})$ ]]; then
     rm -rf -- "$SESSION_DIR"
   fi
 
