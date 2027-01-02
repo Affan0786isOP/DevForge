@@ -102,5 +102,5 @@
 - Remove motion that loops for no reason, like `animate-pulse` or `animate-ping` on things that are not live, shimmer on headings, breathing glows, floating elements and parallax.
 - Remove `transition-all`, bouncy springs, `hover:scale` on cards and anything that moves more than a few pixels on hover.
 - Keep motion only when it explains a state or spatial change. Treat examples such as press feedback, menu entrances and number changes as patterns to evaluate, not defaults.
-- This pass is diagnostic only: flag unmotivated loops, blanket entrances, `transition: all`, hover-only feedback and layout-driven animation. Do not prescribe transition properties, timing values, easing curves or animation code; route approved motion intent and implementation through Motion Engineering.
+- This pass is diagnostic only: flag unmotivated loops, blanket entrances, `transition: all`, hover-only feedback and layout-driven animation. Do not prescribe transition properties, timing values, easing curves or animation code; route approved motion intent and implementation through AnimForge.
 - Keep content visible by default. JavaScript may enhance an entrance, but must not be required for the content to appear.

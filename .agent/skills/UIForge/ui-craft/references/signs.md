@@ -85,9 +85,9 @@ Go through every group and note each sign you find with where it lives. Each lin
 - `animate-pulse`, `animate-ping` or breathing glows on things that are not live → static
 - `transition-all` and `hover:scale` on cards and buttons → color or surface step on hover, a tiny scale down on press
 - Bouncy springs and overshoot on simple UI → one ease-out curve
-- Everything flying in on load from different directions → remove the decorative scatter. Keep the page static unless an entrance has a clear purpose; if one is needed, describe a single coherent sequence for Motion Engineering.
+- Everything flying in on load from different directions → remove the decorative scatter. Keep the page static unless an entrance has a clear purpose; if one is needed, describe a single coherent sequence for AnimForge.
 - Parallax, floating loops and elements that move on scroll → static layout
-- Animating width, height, top or left → flag for Motion Engineering review; prefer transform/opacity for continuous movement, and use a layout-aware technique only when the interaction requires it and performance is verified
+- Animating width, height, top or left → flag for AnimForge review; prefer transform/opacity for continuous movement, and use a layout-aware technique only when the interaction requires it and performance is verified
 
 ## Template look
 
