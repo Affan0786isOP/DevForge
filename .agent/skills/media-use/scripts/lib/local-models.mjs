@@ -31,17 +31,9 @@ const MODELS = {
       wordTimestamps: "native",
       install: "pip install kokoro==0.9.4",
       invoke: "python -m kokoro --text {text} --voice {voice} --out {out}",
-      notes: "CPU, faster-than-realtime, native per-word timestamps. Default floor.",
-    },
-    {
-      id: "fish-speech",
-      tier: "large",
-      sizeMB: 1100,
-      needs: { ramMB: 16000, gpu: true, vramMB: 12000 },
-      wordTimestamps: "whisperx", // needs forced alignment (run ASR over output)
-      install: "pip install fish-speech==0.1.0",
-      invoke: "fish-speech synth --text {text} --ref {ref} --out {out}",
-      notes: "Expressive zero-shot voice cloning; meeting pick. WhisperX for word timing.",
+      notes:
+        "CPU, faster-than-realtime, native per-word timestamps. No local voice cloning is offered: " +
+        "the fish-speech package on PyPI ships no command (0.1.0, checked 2027-01-02).",
     },
   ],
   asr: [
