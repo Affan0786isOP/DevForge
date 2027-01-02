@@ -60,4 +60,4 @@ AI answer engines reconcile facts across third-party profiles as heavily as (or 
 4. **Missing or broken `sameAs` reciprocity:** Site JSON-LD omits active high-authority profiles, or links to dead/redirecting handles.
 
 ### Reporting Format
-Emit a compact **Off-Site Entity Matrix** (`platform`, `url`, `links_to_site`, `name_match`, `facts_status`, `notes`) and a `fact_contradictions` list. Route required profile edits into `ACTION-PLAN.md` under surface **`Off-Site Accounts`** (separate from `Codebase/CMS` tasks) and draft exact bio/link replacements in `{domain}-audit/fixes/05-copy-and-offsite.md`.
+Emit a compact **Off-Site Entity Matrix** (`platform`, `url`, `links_to_site`, `name_match`, `facts_status`, `notes`) and a `fact_contradictions` list. List required profile edits in the issue register under surface **`Off-Site Accounts`** (separate from `Codebase/CMS` tasks) and draft exact bio/link replacements in `{domain}-audit/fixes/05-copy-and-offsite.md`.

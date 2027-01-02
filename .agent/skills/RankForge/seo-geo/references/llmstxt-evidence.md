@@ -1,23 +1,27 @@
-# `/llms.txt`: evidence-based reframe (June 2026)
+# `/llms.txt`: evidence, format and checks
 
 ## TL;DR
 
-`/llms.txt` is **not currently consumed by any major AI search system**, and
-**Google now states in its own docs that Google Search ignores it**. Generate
-one anyway as low-cost optionality for non-Google AI services, but never present
-it as a Google ranking or citation lever in any claude-seo report.
+`llms.txt` is a community proposal for giving LLMs a curated map of a site. No
+major AI search provider has confirmed consuming it, and **Google says in its own
+docs that Google Search ignores it**. Create one only for a system the user cares
+about, and never present it as a Google ranking or citation lever.
 
 ## Primary-source evidence
 
 | Source | Date | What they said |
 |---|---|---|
-| **Google AI optimization guide** (docs) | note added 2026-06-15; page updated 2026-07-10 | "You don't need to create new machine readable files, AI text files, markup, or Markdown to appear in Google Search (including its generative AI capabilities), as Google Search itself doesn't use them." Creating llms.txt for other systems "will neither harm nor help your site's visibility or rankings in Google Search, **as Google Search ignores them**." |
+| **Google AI optimization guide** (docs) | page updated 2026-12-02, quote checked 2027-01-02 | "You don't need to create new machine readable files, AI text files, markup, or Markdown to appear in Google Search (including its generative AI capabilities), as Google Search itself doesn't use them." Creating llms.txt for other systems "will neither harm nor help your site's visibility or rankings in Google Search, **as Google Search ignores them**." |
 | **John Mueller** (Google) | 2026 | Called the llms.txt discovery/differentiation use case "a dead end." |
 | **John Mueller** (Google), Reddit + Bluesky | 2025 | "No AI system currently uses llms.txt." Compared the file to deprecated meta keywords. |
 | **Gary Illyes** (Google), Search Central Live | July 2025 | Google has no plans to support llms.txt. |
 | **SE Ranking**, 300k-domain study | November 2025 | Among the 50 most AI-cited domains, **only one** had an `/llms.txt`. |
 | **OtterlyAI**, server-log audit | 2025 | **0.1%** of AI-bot traffic targets `/llms.txt` (84 of 62,100 requests). |
 | **Anthropic, Stripe, Cloudflare, NVIDIA**, published files | 2024–2025 | All publish `llms.txt`. **None** have stated their crawlers consume third-party `llms.txt` files. |
+
+The Google row was rechecked on 2027-01-02. The other rows are third-party or
+reported statements from 2025-2026 that were not rechecked; verify one before
+quoting it.
 
 ## Where it does matter
 
@@ -31,25 +35,35 @@ For a non-developer business site, the value is purely defensive: zero
 cost, possible future-optionality if a major AI provider eventually
 adopts it.
 
-## How claude-seo treats `llms.txt`
+## Format
 
-- `seo-geo` audits **report presence** of `/llms.txt` and `/llms-full.txt`.
-- The audit notes whether the file is well-formed (Mintlify-style markdown).
-- The audit explicitly does **not** assign citation-ranking weight to it.
-- If the user asks to generate one, claude-seo produces a minimal valid
-  example and a banner stating "Google Search ignores llms.txt (Google docs,
-  2026-06-15); no major LLM provider has confirmed consumption; ship for
-  non-Google optionality, not for citation".
+Location: `/llms.txt` at the root of the domain.
+
+```
+# Title of site
+> Brief description
+
+## Main sections
+- [Page title](url): Description
+- [Another page](url): Description
+
+## Optional: Key facts
+- Fact 1
+- Fact 2
+```
+
+## How to treat `llms.txt`
+
+- Report presence of `/llms.txt` and `/llms-full.txt`, and whether the file is
+  well-formed Markdown with an H1, a description and working links to key pages.
+- Give it **no** citation-ranking weight.
+- If the user asks to generate one, produce a minimal valid example and say:
+  "Google Search ignores llms.txt; no major LLM provider has confirmed
+  consumption; ship it for the non-Google system that reads it, not for citation."
+
+Lighthouse's Agentic Browsing category does score llms.txt (see `seo-agentic`);
+that is a lab check, not a Google Search signal.
 
 ## When this guidance changes
 
-Update this file (and the seo-geo audit copy) when:
-
-- Any major AI search system (Google AI Overviews, ChatGPT Search,
-  Perplexity, Bing Copilot) publishes documentation confirming
-  `llms.txt` consumption.
-- OtterlyAI or SE Ranking publish a follow-up study showing a measurable
-  inflection in `/llms.txt` request rate.
-- John Mueller / Gary Illyes / equivalent retract their 2025 statements.
-
-Last verified: 2026-09-23. Lighthouse's Agentic Browsing category does score llms.txt (see `seo-agentic`); that is a lab check, not a Google Search signal.
+Update this file when a major AI search system documents `llms.txt` consumption.

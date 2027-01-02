@@ -40,7 +40,7 @@ Use meaningful file names, accurate descriptive alt text, appropriate dimensions
 
 For Google Search AI features, Google's official guidance says foundational SEO best practices apply; there are no additional AI-specific technical requirements or special markup/files needed to appear in AI Overviews or AI Mode. Google does not use llms.txt as a Search visibility or ranking signal. Treat llms.txt, Markdown delivery, WebMCP, and other discovery conventions as optional interoperability experiments for explicitly identified non-Google consumers, not as Google SEO requirements.
 
-See [Google AI features guidance](https://developers.google.com/search/docs/appearance/ai-features) and [Google's AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). Verify these primary sources again before making current recommendations.
+See [Google's AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) (it absorbed the former AI features page on 2026-12-02; checked 2027-01-02). Verify it again before making current recommendations.
 
 GEO concerns discoverability and citation in generative search surfaces. Agentic readiness concerns whether software agents can discover, interpret, and safely interact with the site. Keep these scopes distinct. Do not promise AI citations, special treatment from crawlers, or benefits from optional machine-readable files without evidence.
 
