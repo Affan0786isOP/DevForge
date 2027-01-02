@@ -79,7 +79,7 @@ Extract the spatial skeleton.
 | Container max-width | e.g. `1280px`, `1440px` - measure by proportion against viewport edges |
 | Column system | e.g. `grid-cols-[1.15fr_1fr]`, `grid-cols-3`, `single column centered` |
 | Horizontal padding | e.g. `px-6 md:px-12 lg:px-20` - measure the gap between content edge and viewport edge |
-| Section heights | `min-h-[100dvh]` for full-viewport, `auto` for content-driven |
+| Section heights | `min-h-[100svh]` for static full-viewport heroes, `auto` for content-driven |
 | Section spacing | Vertical gap between sections, e.g. `py-24 lg:py-32` |
 | Alignment | Per-section: left / center / right / mixed |
 | Z-axis layering | Any overlaps? Elements stacked on top of others? |
@@ -163,7 +163,7 @@ Extract every distinct color. Not "it uses blue" - extract the hex.
 
 Screenshots compress colors. To get accurate values:
 - Sample from the **largest flat area** of the color, not from edges or JPEG artifacts
-- Cross-reference with common web values - if you measure `#0b0b0b`, it is almost certainly `#0a0a0a` (standard off-black). If you measure `#f4f3f1`, it is likely `#f5f4f2` (common warm cream)
+- Keep the measured hex (or read the source CSS/design tokens when available) instead of snapping values to "common" web colors
 - After extracting, verify WCAG AA contrast between text and background colors to confirm the values are reasonable
 
 ⚠ **Drift Warning:** The difference between `#FFFFFF` (pure white) and `#F5F0EB` (warm cream) completely changes the feel of a page. Do not default to `#FFFFFF` or `#000000` unless the reference genuinely shows pure values - most premium designs use off-white and off-black.
@@ -252,8 +252,8 @@ Even from a static image, extract clues about behavior.
 | Multi-column layout | Will collapse to single column below 768px |
 | Horizontal nav bar | Will need mobile menu below 768px |
 | Sticky-looking nav | `position: fixed; top: 0` with backdrop-blur likely |
-| Elements positioned as if "just landed" | Entry animation implied (fade-up with stagger) |
-| Buttons with visual depth | Lift on hover (`translateY(-1px)`, shadow increase) |
+| Elements positioned as if "just landed" | Note only; do not add entrance animations unless the user asks or a live/video reference shows them |
+| Buttons with visual depth | Keep static unless a live reference shows hover lift or shadow changes |
 | Cards with borders | Border color change or subtle background shift on hover |
 | Dot indicators near images | Carousel/slider component |
 | Active/selected tab styling | Tab component with state management |
@@ -353,9 +353,10 @@ Build the section containers with correct dimensions. No content yet - just the 
 
 /* Full-viewport section */
 .section--full {
-  min-height: 100dvh;
-  /* WHY dvh not vh: vh causes a layout jump on iOS Safari
-     when the address bar collapses. dvh accounts for this. */
+  min-height: 100svh;
+  /* WHY svh not vh or dvh: vh overflows behind mobile browser chrome, while
+     dvh resizes as the address bar expands and collapses and can cause layout
+     jumps on static heroes. Use svh for stable full-viewport heroes. */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -447,8 +448,7 @@ Build each component from the Layer 5 Extraction Sheet.
 ```css
 /* BLUEPRINT: Button - primary
    WHY: Padding, radius, and font-size are from the extraction.
-   The transition easing (0.16, 1, 0.3, 1) gives a snappy
-   deceleration that feels physical. */
+   Transition explicit properties only; add lift/shadow only if shown or asked. */
 
 .btn-primary {
   display: inline-flex;
@@ -467,15 +467,10 @@ Build each component from the Layer 5 Extraction Sheet.
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s ease-out;
 }
 .btn-primary:hover {
   background: var(--color-accent-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-}
-.btn-primary:active {
-  transform: translateY(0) scale(0.98);
 }
 .btn-primary:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -498,7 +493,7 @@ Build each component from the Layer 5 Extraction Sheet.
   border: 1px solid var(--color-border);
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
 }
 .btn-ghost:hover {
   border-color: var(--color-text);
@@ -627,49 +622,7 @@ If the reference is desktop-only, infer mobile behavior from the layout structur
 
 ### → Step 8: Interaction Pass
 
-Add hover states and entry animations. Static images cannot show interaction, but every interactive element needs feedback.
-
-```css
-/* BLUEPRINT: Staggered entry animation
-   WHY: Elements that fade+slide in feel intentional.
-   The blur-to-sharp adds perceived quality.
-   prefers-reduced-motion disables for accessibility. */
-
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-.animate-in {
-  animation: enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-in:nth-child(1) { animation-delay: 0.05s; }
-.animate-in:nth-child(2) { animation-delay: 0.15s; }
-.animate-in:nth-child(3) { animation-delay: 0.25s; }
-.animate-in:nth-child(4) { animation-delay: 0.35s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-in {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-/* Universal interactive transition */
-a, button, [role="button"], input, select, textarea {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-```
+Static screenshots do not specify motion. Keep interactive states minimal (visible `:focus-visible`, subtle `:hover` only where appropriate), never use `transition: all` (name explicit properties per `AnimForge/references/motion-policy.md`), and do not invent hover lifts, shadows, or staggered blur-in entrance animations unless the user asks or a live/video reference shows them. When motion is requested, wrap it with `@media (prefers-reduced-motion: reduce)`.
 
 ### ✓ Quality Gate: Build
 
@@ -687,7 +640,9 @@ Before moving to Phase 4, confirm:
 
 ## Phase 4: Visual Diff
 
-Compare your implementation against the reference image. This is the final verification. Walk through every category below. Mark each item PASS or FAIL. Any FAIL blocks delivery.
+Render the build and capture screenshots at the reference viewport using [screenshot-driven-ui](../../../screenshot-driven-ui/SKILL.md) (or the environment's browser/screenshot tool). Compare the captured image side-by-side or overlaid against the reference image, and record the screenshot path. If rendering or visual inspection is unavailable, mark the visual checks as **unverified** rather than PASS.
+
+Walk through every category below. Mark each item PASS or FAIL. Any FAIL blocks delivery.
 
 ### Layout Diff
 
@@ -767,7 +722,7 @@ Compare your implementation against the reference image. This is the final verif
 | No horizontal overflow at any viewport | |
 | Hover states on all interactive elements | |
 | Focus-visible states for keyboard navigation | |
-| `min-h-[100dvh]` used, not `h-screen` | |
+| `min-h-[100svh]` used for static full-viewport heroes, not `h-screen` | |
 | `prefers-reduced-motion` respected | |
 
 ---
@@ -786,7 +741,7 @@ Walk through the reference and tag each visual element:
 | **Linear/radial gradients** | ✅ Yes | Match direction, stops, and colors |
 | **Geometric shapes** (circles, rectangles, lines) | ✅ Yes | Use CSS shapes or simple SVG |
 | **Icons** (outlined/filled) | ✅ Yes | Use an icon library or inline SVG |
-| **Photographs** | ❌ No | Generate a mood-matched image or use `picsum.photos/seed/{keyword}/{w}/{h}` |
+| **Photographs** | ❌ No | Use supplied, licensed/stock, or generated imagery matching the subject; otherwise use a labelled placeholder |
 | **Hand-drawn illustrations** | ❌ No | Generate a matching illustration with the image-generation capability available in the active runtime tool |
 | **Organic brush strokes / paint textures** | ❌ No | Generate as an image asset - do NOT approximate with CSS gradients |
 | **Marble / fluid / organic textures** | ❌ No | Generate as an image asset or use a high-quality stock match |
@@ -795,9 +750,9 @@ Walk through the reference and tag each visual element:
 
 ### → When the reference contains photographs
 
-1. **First choice:** Use the image-generation capability available in the active runtime to create a photograph that matches the mood, color palette, subject, and composition of the reference
-2. **Second choice:** Use `picsum.photos/seed/{descriptive-keyword}/{w}/{h}` with a keyword that matches the content (e.g., `picsum.photos/seed/ocean-waves/800/600` for ocean imagery)
-3. **Never:** Use a CSS gradient, striped pattern, or solid color block as a stand-in for a photograph. This is the most visible form of drift
+1. **First choice:** Use a supplied or licensed photograph that matches the subject, mood, and composition, or generate one with the image-generation capability available in the active runtime
+2. **Second choice:** If neither is available, use an explicit labelled placeholder matching the exact aspect ratio and approximate tone, and note it in delivery (do not use random-photo seed URLs as subject matches)
+3. **Never:** Use a CSS gradient, striped pattern, or solid color block as an unlabelled stand-in for a photograph. This is the most visible form of drift
 
 ### → When the reference contains illustrations or brush strokes
 
@@ -883,7 +838,7 @@ If you spot shadcn/ui, Radix, Material, or another library:
 
 ## The Core Principle
 
-> The reference image is the specification. The code is a translation. You are a translator, not a designer. Match the image, not your preferences. If the reference contradicts your aesthetic instincts, the reference wins. The only technical override allowed is `min-h-[100dvh]` over `h-screen`, because `h-screen` is a browser bug, not a design choice.
+> The reference image is the specification. The code is a translation. You are a translator, not a designer. Match the image, not your preferences. If the reference contradicts your aesthetic instincts, the reference wins. The only technical override allowed is `min-h-[100svh]` over `h-screen` for static full-viewport heroes, because `h-screen` overflows mobile browser chrome while `dvh` resizes as chrome collapses.
 
 
 
