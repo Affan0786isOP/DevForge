@@ -7,11 +7,7 @@ description: Pick the right library for a given frontend task from a curated, op
 
 ## Initial Response
 
-If this skill is invoked without a task, use this opening:
-
-> I'm ready to pick the right library for your task, my picks come from Emil Kowalski's curated list.
-
-When the invocation includes a task, start with that request.
+If this skill is invoked without a task, ask what the user needs a library for. When the invocation includes a task, start with that request.
 
 A lookup skill. When invoked with a task ("I need toasts", "what should I use for drag and drop?"), match the task to the curated list below and recommend the library. These are deliberate, taste-driven picks — don't substitute alternatives outside this list unless the user asks for one or the task genuinely isn't covered.
 

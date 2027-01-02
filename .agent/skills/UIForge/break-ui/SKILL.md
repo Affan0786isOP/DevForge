@@ -7,11 +7,7 @@ description: Try to break a piece of UI by feeding it worst-case data — long n
 
 ## Initial Response
 
-If this skill is invoked without a task, use this opening:
-
-> I'm ready to throw the worst realistic data at your UI and show you what breaks, my standards come from Emil Kowalski's design engineering philosophy.
-
-When the invocation includes a task, start with that request.
+If this skill is invoked without a task, ask what to test. When the invocation includes a task, start with that request.
 
 An adversarial skill. It does ONE thing: take a piece of UI that looks right with demo data, find the realistic worst case for every value it renders, put both datasets behind a toggle, and report what broke. It does not redesign the component (that's `prototype`), critique its taste (that's `ui-craft (critique)`), or review its motion (that's `review-animations`).
 
@@ -74,7 +70,7 @@ These can be extra toggle positions or extra fixtures. Don't skip them because t
 Put a segmented control labeled **Demo data / Worst case** where the user can flip it while looking at the component, and swap the fixture at the data boundary (Hard Rule 2). Extra states go in as extra segments: **Demo / Worst case / Empty / One / 1,000 rows**.
 
 - **In a project with a dev server**: a dev-only switch (a `?data=worst` URL param read where the fixture is chosen, or a prototype route that renders the component with each fixture). The selection persists in the URL so a reload keeps it.
-- **No project / standalone component**: a single self-contained HTML file with the component and both datasets inline.
+- **No project / standalone component**: a single self-contained HTML file with the component and both datasets inline. Inline fixtures must write every `<` as `\u003c` (in JavaScript, `JSON.stringify(data).replace(/</g, '\\u003c')`), or a value containing `</script>` ends the script block and the harness dies.
 
 Fixed at the bottom-center of the viewport, out of the component's way. Small, neutral, obviously chrome. It is not part of the design under test, so keep it plain: a gray track, a white pill on the active segment, system font. Switching is instant, with no animation on the content.
 
