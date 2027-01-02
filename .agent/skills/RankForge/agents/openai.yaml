@@ -1,0 +1,4 @@
+interface:
+  display_name: "RankForge"
+  short_description: "Guided, evidence-led search visibility work"
+  default_prompt: "Use $rankforge to set a baseline and plan search improvements for this site."

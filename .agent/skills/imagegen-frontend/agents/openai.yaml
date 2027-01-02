@@ -1,0 +1,4 @@
+interface:
+  display_name: "Imagegen Frontend Web"
+  short_description: "Generate website design reference images"
+  default_prompt: "Use $imagegen-frontend-web to create design reference images for this site."

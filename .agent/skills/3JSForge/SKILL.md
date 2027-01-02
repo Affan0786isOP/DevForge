@@ -1,6 +1,6 @@
 ---
 name: 3jsforge
-description: Use when designing, implementing, debugging or optimizing native Three.js browser scenes, WebGL/WebGPU rendering, shaders and TSL, procedural geometry, asset loading, 3D animation, interaction or prepare and export glTF assets. Includes WebXR, scene labels and spatial audio.
+description: Use when designing, implementing, debugging or optimizing native Three.js browser scenes, WebGL/WebGPU rendering, shaders and TSL, procedural geometry, asset loading, 3D animation, interaction, and glTF preparation and export. Includes WebXR, scene labels and spatial audio.
 ---
 
 # 3JSForge

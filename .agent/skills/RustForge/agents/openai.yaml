@@ -1,0 +1,4 @@
+interface:
+  display_name: "RustForge"
+  short_description: "Write, review, test and port Rust code"
+  default_prompt: "Use $rustforge to review the Rust code in this project."

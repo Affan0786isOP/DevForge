@@ -1,0 +1,4 @@
+interface:
+  display_name: "Screenshot-Driven UI"
+  short_description: "Check UI changes in a real browser with screenshots"
+  default_prompt: "Use $screenshot-driven-ui to verify this UI change in the browser."

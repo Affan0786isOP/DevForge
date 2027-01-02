@@ -1,0 +1,4 @@
+interface:
+  display_name: "Media Use"
+  short_description: "Find, generate and save media assets with their source"
+  default_prompt: "Use $media-use to find a suitable asset for this project and record its source."

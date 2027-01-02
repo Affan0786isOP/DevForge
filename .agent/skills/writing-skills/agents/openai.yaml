@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing Skills"
+  short_description: "Create, edit and verify agent skills"
+  default_prompt: "Use $writing-skills to create or improve a skill and check that it works."

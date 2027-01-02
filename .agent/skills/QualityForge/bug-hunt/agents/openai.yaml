@@ -1,0 +1,7 @@
+interface:
+  display_name: "Bug Hunt"
+  short_description: "Find correctness, security and reliability defects"
+  default_prompt: "Use $bug-hunt to search this repository for defects and their root causes."
+
+policy:
+  allow_implicit_invocation: false

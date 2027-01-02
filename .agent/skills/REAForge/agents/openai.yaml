@@ -1,0 +1,4 @@
+interface:
+  display_name: "REAForge"
+  short_description: "Reverse engineer authorized binaries and runtime evidence"
+  default_prompt: "Use $reaforge to analyze a binary I am authorized to inspect."

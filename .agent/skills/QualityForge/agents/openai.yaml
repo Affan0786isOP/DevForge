@@ -1,0 +1,4 @@
+interface:
+  display_name: "QualityForge"
+  short_description: "Review code, hunt bugs, audit security and prune dead code"
+  default_prompt: "Use $qualityforge to review the changes in this branch."

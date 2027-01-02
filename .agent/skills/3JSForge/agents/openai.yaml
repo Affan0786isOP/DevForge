@@ -1,0 +1,4 @@
+interface:
+  display_name: "3JSForge"
+  short_description: "Build, debug and optimize native Three.js scenes"
+  default_prompt: "Use $3jsforge to build or fix a Three.js scene in this project."

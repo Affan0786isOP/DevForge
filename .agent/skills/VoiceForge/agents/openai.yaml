@@ -1,0 +1,4 @@
+interface:
+  display_name: "VoiceForge"
+  short_description: "Draft, edit, humanize and review prose for readers"
+  default_prompt: "Use $voiceforge to edit this draft and keep its facts and my voice."

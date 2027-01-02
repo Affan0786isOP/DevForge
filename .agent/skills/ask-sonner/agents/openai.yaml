@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ask Sonner"
+  short_description: "Set up and use the Sonner React toast library"
+  default_prompt: "Use $ask-sonner to add toast notifications to this app."

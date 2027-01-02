@@ -1,6 +1,6 @@
 ---
 name: voiceforge
-description: Draft new audience-facing prose, edit existing writing with Blader, or review it with Shir and optional Sloptrim diagnostics. Preserve facts, voice, and protected text.
+description: "Draft, edit, humanize or review prose for readers: make it sound less robotic or AI-written (de-AI it) while keeping facts, quotes, protected text and the author's voice."
 metadata:
   version: "1.0.0"
 ---
