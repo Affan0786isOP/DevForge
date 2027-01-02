@@ -1,1 +1,1 @@
-{"project-intelligence":{"mode":"helper","summary":"Complete codebase intelligence, architectural analysis, code health evaluation, and modification blast-radius assessment system. Use when exploring unfamiliar repositories, understanding mod"}}
+{"project-intelligence":{"mode":"helper","summary":"Explore an unfamiliar repository, trace call chains, check the blast radius before changing shared code, database schemas or public APIs, find technical-debt hotspots, or read and write Arch"}}
