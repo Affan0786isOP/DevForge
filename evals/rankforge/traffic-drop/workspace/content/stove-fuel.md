@@ -1,0 +1,3 @@
+# stove-fuel
+
+Short guide.

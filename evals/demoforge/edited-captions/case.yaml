@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: demoforge-edited-captions
+context:
+  scaffold_script: setup.sh

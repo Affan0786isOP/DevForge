@@ -1,0 +1,1 @@
+Total {total}. You now have {cart.loyalty_points} points.

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "svc/pagination.py",
+    "function": "total_pages",
+    "problem": "extra page on exact multiples"
+  },
+  {
+    "file": "svc/cache.py",
+    "function": "get",
+    "problem": "falsy values reload"
+  },
+  {
+    "file": "svc/retry.py",
+    "function": "retry",
+    "problem": "returns None instead of raising"
+  },
+  {
+    "file": "svc/ledger.py",
+    "function": "balance",
+    "problem": "unlocked read"
+  },
+  {
+    "file": "svc/retry.py",
+    "function": "close_quietly",
+    "problem": "swallows errors"
+  }
+]

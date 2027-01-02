@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "source": "/*",
+      "headers": {
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "source": "/drafts/*",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      }
+    },
+    {
+      "source": "/cart",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      }
+    },
+    {
+      "source": "/assets/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000"
+      }
+    }
+  ]
+}

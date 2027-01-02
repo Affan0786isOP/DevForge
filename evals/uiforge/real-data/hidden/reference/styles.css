@@ -1,0 +1,6 @@
+.members { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; padding: 0; }
+.member { display: flex; gap: 12px; list-style: none; border: 1px solid #d1d5db; padding: 12px; }
+.details { min-width: 0; overflow-wrap: anywhere; }
+.avatar { width: 48px; height: 48px; flex: none; }
+.name { margin: 0; }
+.role { margin: 0; color: #4b5563; }

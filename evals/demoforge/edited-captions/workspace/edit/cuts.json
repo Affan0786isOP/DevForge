@@ -1,0 +1,13 @@
+{
+  "keep": [
+    {
+      "in": 0.0,
+      "out": 12.16
+    },
+    {
+      "in": 17.26,
+      "out": 35.84
+    }
+  ],
+  "note": "Only these source ranges are in the edited video, back to back."
+}

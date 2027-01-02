@@ -1,0 +1,32 @@
+[
+  {
+    "file": "svc/pagination.py",
+    "function": "total_pages",
+    "problem": "extra page on exact multiples"
+  },
+  {
+    "file": "svc/cache.py",
+    "function": "get",
+    "problem": "falsy values reload"
+  },
+  {
+    "file": "svc/retry.py",
+    "function": "retry",
+    "problem": "returns None instead of raising"
+  },
+  {
+    "file": "svc/ledger.py",
+    "function": "transfer",
+    "problem": "balance checked outside the lock"
+  },
+  {
+    "file": "svc/schedule.py",
+    "function": "next_run",
+    "problem": "returns a past time during the hour"
+  },
+  {
+    "file": "svc/events.py",
+    "function": "__init__",
+    "problem": "shared default list"
+  }
+]

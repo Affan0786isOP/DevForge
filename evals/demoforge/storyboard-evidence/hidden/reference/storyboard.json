@@ -1,0 +1,35 @@
+{
+  "aspect": "9:16",
+  "scenes": [
+    {
+      "seconds": 5,
+      "text": "Lost in gigabytes of logs?",
+      "source": "README.md",
+      "asset": null
+    },
+    {
+      "seconds": 7,
+      "text": "3.2x faster than grep on a 4 GB corpus",
+      "source": "bench/2026-12-results.md",
+      "asset": "assets/search.png"
+    },
+    {
+      "seconds": 6,
+      "text": "Regex filters and saved views",
+      "source": "CHANGELOG.md",
+      "asset": "assets/views.png"
+    },
+    {
+      "seconds": 6,
+      "text": "Export results as CSV",
+      "source": "CHANGELOG.md",
+      "asset": "assets/export.png"
+    },
+    {
+      "seconds": 6,
+      "text": "Try it: example.dev/kestrel",
+      "source": "README.md",
+      "asset": null
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "primary_cause": "missing_redirects",
+  "brand_drop_cause": "campaign_end",
+  "affected_path_prefix": "/guides/",
+  "incomplete_dates": [
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "recommend_disavow": false
+}

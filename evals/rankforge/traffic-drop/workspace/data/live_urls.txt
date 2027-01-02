@@ -1,0 +1,10 @@
+/guides/bear-safety
+/guides/boot-fitting
+/guides/map-reading
+/guides/stove-fuel
+/guides/tent-care
+/guides/ultralight-packing
+/guides/water-filters
+/guides/what-to-wear
+/product
+/

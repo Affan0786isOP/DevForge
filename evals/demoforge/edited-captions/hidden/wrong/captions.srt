@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:03,950
+So um this is Kestrel the log search that
+
+2
+00:00:04,010 --> 00:00:05,980
+runs on your own machine.
+
+3
+00:00:06,940 --> 00:00:10,640
+You point it at a folder and it builds an
+
+4
+00:00:10,700 --> 00:00:11,700
+index once.
+
+5
+00:00:17,820 --> 00:00:20,990
+Then you type a query and results appear
+
+6
+00:00:21,050 --> 00:00:22,220
+while you type.
+
+7
+00:00:23,180 --> 00:00:26,850
+Uh you can save any search as a view and
+
+8
+00:00:26,910 --> 00:00:29,280
+share the file with your team.
+
+9
+00:00:30,240 --> 00:00:32,850
+Kestrel never sends your logs anywhere
+
+10
+00:00:32,910 --> 00:00:34,880
+which is the whole point.

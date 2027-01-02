@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/",
+    "title": "Home",
+    "updated": "2026-11-02"
+  },
+  {
+    "path": "/guides/tents",
+    "title": "Tents",
+    "updated": "2026-09-14"
+  },
+  {
+    "path": "/guides/boots",
+    "title": "Boots",
+    "updated": "2026-12-01"
+  },
+  {
+    "path": "/drafts/stoves",
+    "title": "Stoves",
+    "updated": "2026-12-20"
+  },
+  {
+    "path": "/cart",
+    "title": "Your cart",
+    "updated": "2026-05-05"
+  }
+]

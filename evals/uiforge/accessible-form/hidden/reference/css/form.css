@@ -1,0 +1,5 @@
+body { font: 16px/1.5 system-ui, sans-serif; color: #1f2937; }
+input { display: block; margin: 0 0 12px; padding: 8px; border: 1px solid #6b7280; }
+input:focus-visible { outline: 3px solid #1a56db; }
+.toggle { min-width: 24px; min-height: 32px; border: 1px solid #6b7280; }
+.error { color: #b91c1c; }
