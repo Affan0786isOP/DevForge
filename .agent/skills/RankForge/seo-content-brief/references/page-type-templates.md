@@ -9,17 +9,17 @@ Select the template that matches the page type. Adapt sections based on the spec
 
 | Section | Purpose | Format |
 |---------|---------|--------|
-| What is [service] | Define the service clearly | Definition box, 80-120 words |
+| What is [service] | Define the service clearly | Definition box |
 | Who needs it | Qualify the reader | Bullet list of scenarios |
 | How it works | Reduce friction, set expectations | Numbered steps |
 | Costs/pricing/fees | Address the #1 question | Table or range, not exact if variable |
 | Outcomes/results | Prove value | Stats, case study snippets, before/after |
 | Why choose [brand] | Differentiate | 3-5 bullet points with specifics |
-| FAQ | Capture PAA traffic | 5-8 questions, 40-60 words each, FS target |
+| FAQ | Capture PAA traffic | Real customer questions, answered directly |
 | CTA | Convert | Clear action, reduce risk (free consult, no obligation) |
 
 **Schema:** Service + LocalBusiness (if location-specific). Do not add FAQPage for Google visibility; no AI or ranking benefit is confirmed.
-**Primary keyword placement:** H1, first 100 words, one H2, URL slug, meta title
+**Primary keyword placement:** H1, opening, one H2, URL slug, meta title
 
 ## Blog Post
 
@@ -27,7 +27,7 @@ Select the template that matches the page type. Adapt sections based on the spec
 
 | Section | Purpose | Format |
 |---------|---------|--------|
-| Direct answer | Win Featured Snippet | Answer-first paragraph, 40-60 words, FS target |
+| Direct answer | Give the reader the answer | Answer-first paragraph, FS target |
 | Background/context | Set the scene | 1-2 paragraphs |
 | [3-5 H2 subtopics] | Cover depth from PAA/gaps | Mix of paragraphs, lists, tables |
 | Common mistakes | Add unique value | Numbered list with explanations |
@@ -35,7 +35,7 @@ Select the template that matches the page type. Adapt sections based on the spec
 | CTA to relevant service | Convert intent | Contextual link, not hard sell |
 
 **Schema:** Article. Do not add FAQPage for Google visibility; no AI or ranking benefit is confirmed.
-**Primary keyword placement:** H1, first 100 words, URL slug, meta title, one image alt text
+**Primary keyword placement:** H1, opening, URL slug, meta title
 
 ## Case Study
 
@@ -94,7 +94,7 @@ Select the template that matches the page type. Adapt sections based on the spec
 
 | Section | Purpose | Format |
 |---------|---------|--------|
-| 8-15 questions | Grouped by subtopic | Each answered in 40-60 words, FS target for each |
+| Questions | Grouped by subtopic | Each answered directly, at the length it needs |
 | CTA after last question | Convert | Contextual next step |
 
 **Schema:** WebPage. Google retired FAQ rich results for all sites on May 7, 2026, and no AI or ranking benefit is confirmed. Use QAPage only when users can submit answers to a single question. See the seo-schema skill for the canonical position.
@@ -117,6 +117,21 @@ Select the template that matches the page type. Adapt sections based on the spec
 
 **Schema:** Service + LocalBusiness (with address, phone, geo coordinates)
 **Primary keyword:** [Service] [City], in H1, title, URL, first paragraph, LocalBusiness schema
+
+## Comparison, Alternatives or Roundup Page
+
+**Goal:** Help a reader choose, with claims they can check.
+
+| Section | Purpose | Format |
+|---------|---------|--------|
+| Short verdict | Answer early | Summary with who each option suits |
+| Comparison table | Scannable facts | Feature and pricing matrix with "as of" date |
+| Per-option detail | Balanced view | Strengths, limits, best-for |
+| How we compared | Trust | Method, sources, affiliation disclosure |
+| CTA | Convert | After the table and the recommendation |
+
+**Schema:** WebPage, plus ItemList for an ordered roundup. No rating or review markup for third-party products.
+**Rules and examples:** [comparison-pages.md](comparison-pages.md)
 
 ## About Page
 
@@ -146,7 +161,7 @@ Select the template that matches the page type. Adapt sections based on the spec
 | Why us (differentiators) | Stand out | 3-5 unique selling points |
 | Social proof | Trust | Testimonials, client logos, review stars |
 | Location/service area | Local relevance | Map or area list |
-| FAQ (for GEO) | AI search visibility | 4-6 broad business questions |
+| FAQ | Answer common business questions | Broad questions visitors actually ask |
 | CTA | Convert | Repeat primary action |
 
 **Schema:** Organization + WebSite + Service

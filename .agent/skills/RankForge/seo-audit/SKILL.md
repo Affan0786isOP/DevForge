@@ -1,6 +1,6 @@
 ---
 name: seo-audit
-description: "Run a full-site SEO audit and return a scored, prioritized report. Use only for site-wide checks; use seo-page for one URL or seo-technical for a technical-only review."
+description: "Run a full-site SEO audit and return a prioritized, evidence-backed report. Use only for site-wide checks; use seo-page for one URL or seo-technical for a technical-only review."
 user-invocable: true
 argument-hint: "[url]"
 license: MIT
@@ -12,11 +12,11 @@ metadata:
 
 ## DevForge Runtime & Dependency Gate
 
-Read `.agent/skills/RankForge/references/dependency-catalog.md` before using any command, script, agent, integration, credential, or referenced file. The upstream Claude launcher is not shipped in DevForge. Verify each capability is actually available; otherwise use a safe native alternative or report the limitation. Never claim an unrun crawl, API call, PDF export, or saved artifact.
+Read the [dependency catalog](../references/dependency-catalog.md) before using any command, script, agent, integration, credential, or referenced file. The upstream Claude launcher is not shipped in DevForge. Verify each capability is actually available; otherwise use a safe native alternative or report the limitation. Never claim an unrun crawl, API call, PDF export, or saved artifact.
 
 ## DevForge Lifecycle Contract
 
-This specialist produces the site-wide baseline and issue register only. It does not own the master roadmap, programme phase, or progress state; return its evidence and findings to `/rankforge`, which creates the single prioritized roadmap. Use only the installed specialist routes in `.agent/skills/RankForge/references/routing-matrix.md`. Use an installed capability or supplied evidence and disclose which checks could not be measured.
+This specialist produces the site-wide baseline and issue register only. It does not own the master roadmap, programme phase, or progress state; return its evidence and findings to `/rankforge`, which creates the single prioritized roadmap. Use only the installed specialist routes in the [routing matrix](../references/routing-matrix.md). Use an installed capability or supplied evidence and disclose which checks could not be measured.
 
 # Full Website SEO Audit
 
@@ -26,38 +26,37 @@ Use the [audit deliverables](references/audit-deliverables.md) for the evidence 
 
 1. **Capture homepage evidence** using the [URL evidence policy](../references/operating-rules.md#url-evidence). Keep raw and rendered evidence separate and record unavailable captures.
 2. **Detect business type**: analyze homepage evidence under the RankForge discovery scope
-3. **Crawl site**: follow internal links up to 500 pages, respect robots.txt
+3. **Sample the site** by template: home, navigation targets, at least one page of each type, and a sample from the sitemap. Crawl further only with an actual crawler or a crawl export. Respect robots.txt and state the coverage
 4. **Load installed specialist skills** as needed; use separate subagents only when AutoForge authorizes delegation and the active runtime supports them:
    - `seo-technical` -- robots.txt, sitemaps, canonicals, Core Web Vitals, security headers
    - `seo-content` -- E-E-A-T, readability, thin content, AI citation readiness
    - `seo-schema` -- detection, validation, generation recommendations
    - `seo-sitemap` -- structure analysis, quality gates, missing pages
    - `seo-geo` -- AI crawler access, llms.txt, citability, brand mention signals
-   - `seo-agentic` -- Lighthouse Agentic Browsing fraction (X/N), accessibility tree for agents, AI agent access policy, Markdown and discovery files, WebMCP (always include in full audits; its findings feed AI Search Readiness)
+   - `seo-agentic` -- Lighthouse Agentic Browsing fraction (X/N), accessibility tree for agents, AI agent access policy, Markdown and discovery files, WebMCP (when agent access or agent-operated journeys matter; its findings feed AI Search Readiness)
    - `seo-google` for available first-party CrUX, Search Console and GA4 evidence.
    - `seo-backlinks` when the user supplies link data or authorizes a verified provider.
    - `seo-cluster` -- Semantic clustering analysis when content strategy signals such as a blog, pillar pages, or topic clusters justify it
-   - `seo-sxo` -- Search experience analysis: page-type mismatch, user stories, persona scoring (always include in full audits)
+   - `seo-sxo` -- Search experience analysis: page-type mismatch, user stories, personas (when intent or page-type fit is in question)
    - `seo-drift` when a comparable saved baseline is available.
-5. **Score** -- aggregate into SEO Health Score (0-100)
+5. **Summarize** -- give each category pass, warn, fail or not assessed, with counts
 6. **Persist audit artifacts** -- when authorized, write outputs under `{domain}-audit/`
 7. **Report** -- return the evidence-backed baseline and issue register. The /rankforge master owns the single prioritized roadmap; offer optional reports only when the required runtime is available.
 
-## Crawl Configuration
+## Fetch Limits
 
 ```
-Max pages: 500
 Respect robots.txt: Yes
 Follow redirects: Yes (max 3 hops)
 Timeout per page: 30 seconds
-Concurrent requests: 5
-Delay between requests: 1 second
+Between requests to one host: at least 1 second
+A crawler, when available: at most 5 concurrent requests and 500 pages
 ```
 
 ## Output Files
 
 - `{domain}-audit/FULL-AUDIT-REPORT.md`: Comprehensive findings
-- `{domain}-audit/ACTION-PLAN.md`: Prioritized recommendations (Critical > High > Medium > Low)
+- `{domain}-audit/ACTION-PLAN.md`: Prioritized recommendations (Critical > High > Medium > Low), **only when this specialist was called directly**. Inside `/rankforge`, return the issue register with priority and dependencies instead and let RankForge schedule it
 - `{domain}-audit/audit-data.json`: Structured audit envelope for report generation
 - `{domain}-audit/findings/*.md`: Per-category specialist findings (`technical.md`, `content.md`, `schema.md`, `performance.md`, `visual.md`, etc.)
 - `{domain}-audit/screenshots/`: Desktop + mobile captures (if Playwright available)
@@ -70,7 +69,6 @@ Write `{domain}-audit/audit-data.json` in this shape when workspace writes are a
 ```json
 {
   "summary": {
-    "health_score": 0,
     "business_type": "detected type",
     "top_findings": [],
     "quick_wins": []
@@ -78,7 +76,8 @@ Write `{domain}-audit/audit-data.json` in this shape when workspace writes are a
   "categories": [
     {
       "name": "Technical SEO",
-      "score": 0,
+      "status": "pass|warn|fail|not_assessed",
+      "counts": {"checked": 0, "failed": 0},
       "what_works": [],
       "findings": [
         {
@@ -105,22 +104,25 @@ Write `{domain}-audit/audit-data.json` in this shape when workspace writes are a
 }
 ```
 
-## Scoring Weights
+## Category Status
 
-| Category | Weight |
-|----------|--------|
-| Technical SEO | 22% |
-| Content Quality | 23% |
-| On-Page SEO | 20% |
-| Schema / Structured Data | 10% |
-| Performance (CWV) | 10% |
-| AI Search Readiness | 10% |
-| Images | 5% |
+Categories: Technical SEO, Content Quality, On-Page SEO, Schema / Structured
+Data, Performance (CWV), AI Search Readiness, Images.
+
+| Status | Meaning |
+|--------|---------|
+| fail | At least one Critical or High finding |
+| warn | Medium or Low findings only |
+| pass | Checked, no findings |
+| not_assessed | No evidence |
+
+Give counts of pages or items checked and failed. Do not compute a 0-100 health
+score or weight the categories: no source defines one.
 
 ## Report Structure
 
 ### Executive Summary
-- Overall SEO Health Score (0-100)
+- Status of each category with counts
 - Business type detected
 - Top 5 critical issues
 - Top 5 quick wins
@@ -135,7 +137,7 @@ Write `{domain}-audit/audit-data.json` in this shape when workspace writes are a
 - E-E-A-T assessment
 - Thin content pages
 - Duplicate content issues
-- Readability scores
+- Readability observations
 
 ### On-Page SEO
 - Title tag issues
@@ -159,7 +161,7 @@ Write `{domain}-audit/audit-data.json` in this shape when workspace writes are a
 - Format recommendations
 
 ### AI Search Readiness
-- Citability score
+- Citability observations
 - Structural improvements
 - Authority signals
 
@@ -178,19 +180,12 @@ If DataForSEO MCP tools are available, load the installed `seo-dataforseo` speci
 
 Use `seo-google` with an authorized integration or export for CrUX field data, indexation, search performance and organic traffic trends. Keep lab and field results separate.
 
-## Matomo Integration (Optional)
-
-
 ## Google Update Correlation
 
 Before attributing a traffic or ranking change to anything, list the confirmed
-Google updates in that window from the primary-source ledger:
-
-Use the dated [Google Search Status Dashboard](https://status.search.google.com/) and official Search Central announcements to corroborate update timing. Treat temporal overlap as correlation.
-
-Every entry cites a Google-owned URL. If `freshness.stale` is true, say the
-ledger may miss recent updates and check status.search.google.com before
-drawing conclusions. A date overlap is a hypothesis, never proof of cause.
+Google updates in that window from the [Google Search Status Dashboard](https://status.search.google.com/)
+and official Search Central announcements, and link each entry. Temporal overlap
+is a hypothesis, never proof of cause.
 
 ## Error Handling
 
@@ -199,8 +194,8 @@ drawing conclusions. A date overlap is a hypothesis, never proof of cause.
 | URL unreachable (DNS failure, connection refused) | Report the error clearly. Do not guess site content. Suggest the user verify the URL and try again. |
 | robots.txt blocks crawling | Report which paths are blocked. Analyze only accessible pages and note the limitation in the report. |
 | Rate limiting (429 responses) | Back off and reduce concurrent requests. Report partial results with a note on which sections could not be completed. |
-| Timeout on large sites (500+ pages) | Cap the crawl at the timeout limit. Report findings for pages crawled and estimate total site scope. |
-| Subagent hits its `maxTurns` budget on a large site | Findings are not lost: every audit subagent writes a partial `output_dir/findings/*.md` after its first analysis pass and overwrites it with the complete findings before finishing. Read whatever findings file exists and merge it into the report, noting it may be partial. |
+| Large site | Audit the template sample, report coverage and the total URL count from the sitemap. |
+| A delegated check stops early | Merge whatever findings it returned and mark that category partial. |
 
 ## Security
 

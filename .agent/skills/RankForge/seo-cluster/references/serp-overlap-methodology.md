@@ -12,7 +12,7 @@ content architecture rather than relying on keyword text similarity or stemming.
 ### Step 1: Collect SERP Data
 
 For each keyword in the candidate set, retrieve the top 10 organic results:
-- Use WebSearch or DataForSEO `serp_organic_live_advanced`
+- Use a named source of Google organic results: DataForSEO `serp_organic_live_advanced` or a dated export
 - Extract only organic result URLs (ignore ads, featured snippets, PAA, knowledge panels)
 - Keep URLs in organic ranking order and save them once per keyword.
 - Page one often shows fewer than 10 organic results because SERP features take
@@ -34,17 +34,21 @@ incomplete example demonstrates missing-data reporting:
 
 Use the first 10 supplied organic positions. Preserve missing results.
 
-URL comparison normalizes scheme/host case, IDNA host names, default ports,
-unreserved percent escapes, fragments, and known attribution parameters
-(`utm_*`, `gclid`, `dclid`, `fbclid`, `msclkid`, `mc_cid`, `mc_eid`, `_ga`). It
-preserves the scheme, path case, trailing slash, and all other query parameters.
-Do not merge those page identities without redirect or canonical evidence.
+`scripts/cluster.py` compares URLs after lowercasing scheme and host and dropping
+default ports, fragments and known attribution parameters (`utm_*`, `gclid`,
+`dclid`, `fbclid`, `msclkid`, `mc_cid`, `mc_eid`, `_ga`). It preserves the
+scheme, path case, trailing slash and all other query parameters. Do not merge
+those page identities without redirect or canonical evidence.
 
 ### Step 2: Pairwise Comparison
 
-Collect the result sets and calculate the overlap locally using the formula below.
+Run the script on the saved file; do not count overlaps by hand:
 
-Normalize and deduplicate each result set once. Intersect each pair and record the shared URLs, score, and coverage under `serp_matrix`, `pairs` and `coverage`.
+```shell
+python "<skill-dir>/scripts/cluster.py" overlap serp-results.json --out serp-overlap.json
+```
+
+It records shared URLs, scores and coverage under `serp_matrix`, `pairs` and `coverage`.
 
 Overlap is computed on the organic URLs actually present. A SERP is usable with
 at least 5 unique valid URLs among its first 10 and no fetch error (`usable` in
@@ -120,7 +124,7 @@ Store the overlap data as a symmetric matrix in `cluster-plan.json`:
 }
 ```
 
-The diagonal is 10 for a usable SERP and `null` for one that is not. Every pair
+The script writes this shape. The diagonal is 10 for a usable SERP and `null` for one that is not. Every pair
 involving an unusable SERP is also `null`, with details in `coverage`. A pair
 compared below depth 10 can carry one decimal (6.7).
 
@@ -134,16 +138,20 @@ compared below depth 10 can carry one decimal (6.7).
 4. **Never ignore SERP feature differences.** If keyword A triggers a local pack and
    keyword B triggers a featured snippet, they likely need different content types
    even with moderate URL overlap.
-5. **Never treat all domains equally.** Wikipedia and Reddit appear in many SERPs.
-   Consider filtering out ubiquitous domains (top 5 most common) before scoring, or
-   weighting domain-specific results higher.
+5. **Never change the formula to suit the result.** Wikipedia or Reddit can appear
+   in many SERPs; note that when reviewing a `needs_review` pair, but keep the
+   score as computed.
 
-## Data Source Priority
+## Data Sources
 
-1. **DataForSEO** (if available): Most reliable, consistent SERP data. Use
-   `serp_organic_live_advanced` with `location_code: 2840` (US) and `language_code: "en"`.
-2. **WebSearch** (fallback): Adequate for clustering but results may vary by session.
-   Run multiple searches for the same keyword and use the most common result set.
+1. **DataForSEO** (if available): `serp_organic_live_advanced` with the target
+   market's `location_code` and `language_code`, under the shared cost gate.
+2. **A dated export** from another tool that states it returns Google's organic
+   results for a named location, language and device.
+
+A general-purpose web search tool is often not Google and may not return ranked
+organic results, so it cannot produce overlap scores. With neither source above,
+cluster by intent, label the result **intent-only**, and leave scores out.
 
 ## Caching
 

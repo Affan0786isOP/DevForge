@@ -125,7 +125,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
             ".agent/skills/RankForge/seo-plan/assets/agency.md",
             ".agent/skills/RankForge/seo-plan/assets/generic.md",
             ".agent/skills/RankForge/seo-content-brief/references/excluded-domains.md",
-            ".agent/skills/RankForge/seo-content-brief/references/keyword-density.md",
+            ".agent/skills/RankForge/seo-content-brief/references/comparison-pages.md",
             ".agent/skills/RankForge/seo-content-brief/references/page-type-templates.md",
             ".agent/skills/RankForge/seo-dataforseo/references/cost-tiers.md",
             ".agent/skills/RankForge/seo-dataforseo/references/tool-catalog.md",
@@ -158,7 +158,6 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
     def test_inherited_numeric_seo_rules_are_not_hard_gates(self):
         quality = (SEO / "references" / "quality-gates.md").read_text(encoding="utf-8")
         brief = (SEO / "seo-content-brief" / "SKILL.md").read_text(encoding="utf-8")
-        keyword = (SEO / "seo-content-brief" / "references" / "keyword-density.md").read_text(encoding="utf-8")
         programmatic = (SEO / "seo-programmatic" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("not Google policy", quality)
         self.assertIn("**Optional editorial heuristics:**", brief)
@@ -166,8 +165,8 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         self.assertNotIn("10-15 broader semantic", brief)
         self.assertNotIn("60 chars max", brief)
         self.assertNotIn("150 chars max", brief)
-        self.assertIn("Suggested Placement (Not Mandatory)", keyword)
-        self.assertNotIn("MUST appear in all of these", keyword)
+        self.assertIn("Recommended topical signals (not mandatory exact-match placements)", brief)
+        self.assertNotIn("MUST appear in all of these", brief)
         self.assertIn("No universal percentage", programmatic)
 
         former_gates = {
@@ -231,10 +230,10 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
 
     def test_drift_round_trip_uses_documented_commands(self):
         docs = (SEO / "seo-drift" / "SKILL.md").read_text(encoding="utf-8")
-        script_refs = re.findall(r"(?m)^python\s+(\S+\.py)\s+(baseline|compare|history)\b", docs)
+        script_refs = re.findall(r'(?m)^python\s+"<skill-dir>/(scripts/\S+\.py)"\s+(baseline|compare|history)\b', docs)
         self.assertEqual(["baseline", "compare", "history"], [command for _, command in script_refs])
         self.assertEqual(1, len({script for script, _ in script_refs}))
-        script = ROOT / script_refs[0][0]
+        script = SEO / "seo-drift" / script_refs[0][0]
 
         with TemporaryDirectory() as directory:
             workspace = Path(directory)
@@ -258,7 +257,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
                     "status_code": 200,
                     "title": "Example Shop",
                     "schema": [{"@type": "Organization", "name": "Example Store"}],
-                    "cwv": {"lcp": 2000, "cls": 0.1},
+                    "cwv": {"lcp": 3000, "cls": 0.1},
                 },
             }
             for name, record in (("before.json", before), ("after.json", after)):

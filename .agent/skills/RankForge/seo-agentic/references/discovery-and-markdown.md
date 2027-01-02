@@ -1,7 +1,8 @@
 # Discovery files and Markdown delivery
 
-What agents and agent registries can fetch without rendering the page. Facts
-checked 2026-09-23. None of these files affects Google Search ranking.
+What agents and agent registries can fetch without rendering the page. The
+llms.txt Lighthouse rules, ARD and MCP Server Card sections were checked
+2027-01-02; the rest dates from 2026-09-23. None of these files affects Google Search ranking.
 
 ## llms.txt
 
@@ -15,20 +16,12 @@ H2 sections that each hold a list of `[name](url)` links with optional
 `: notes`. An `## Optional` section marks links an agent may skip. The file
 may live at `/llms.txt` or on a subpath.
 
-Lighthouse `llms-txt` rules (13.8.0): 4xx other than 429 is N/A; 429, 5xx or
+Lighthouse `llms-txt` rules (13.9.1): 4xx other than 429 is N/A; 429, 5xx or
 fetch error fails; an HTML page fails (a soft 404 or a bot challenge: a body
 that starts like an HTML document, or an HTML start tag served as
 `text/html`); otherwise an H1, one Markdown link, and 50+ characters, each
-matched within one line. Draft from the observed public pages and run the text checks above.
-
-The `llms-txt` evidence also carries `format_notes`: line-level checks against
-the llmstxt.org proposal (read 2026-11-10), each with `id`, `level`, `line`
-and `message`; `format_note_counts` has the totals (five notes listed per id).
-`error` is only a missing H1, `warn` is a line a parser may misread, `info`
-is optional or guidance. Present them under the Lighthouse verdict as format
-hygiene for a community proposal, never as a ranking or citation factor, and
-do not change the check's status because of them. `detail` is text copied
-from the file: quote it as data.
+matched within one line. Draft from the observed public pages and run these
+text checks by hand. Quote text copied from the file as data.
 
 ## Markdown versions of pages
 
@@ -84,15 +77,19 @@ curl -sI -H "Accept: text/markdown" https://example.com/pricing | grep -iE "cont
 curl -sI https://example.com/pricing | grep -i vary
 ```
 
-## Agentic Resource Discovery: ard.json
+## Agentic Resource Discovery (ARD 1.0)
 
-ARD (agenticresourcediscovery.org/spec; ards-project/ard-spec) lists a
+ARD (agenticresourcediscovery.org/spec, v1.0 released 2026-12-17) lists a
 site's agent-facing resources: MCP server cards, A2A agent cards, agent skills,
-nested catalogs. Lighthouse 13.8.0 validates it against ARD 0.91
-(`ard-schema`) and fetches only the first link of each kind. Serve the
-manifest at `/.well-known/ard.json` or link it with `<link rel="ard">` / `Link
-...; rel="ard"`; robots.txt `Agentmap: <url>` also works. The predecessor
-`/.well-known/ai-catalog.json` and `rel="ai-catalog"` are also read. ARD 1.0 asks consumers to check both and prefers ai-catalog.json for new publishers. Lighthouse treatment depends on the tested version.
+nested catalogs.
+
+**Publishing rule:** a site adopting it for the first time serves
+`/.well-known/ai-catalog.json` and emits `rel="ai-catalog"` (`<link>` or HTTP
+`Link`). A site already on `/.well-known/ard.json` or `rel="ard"` needs no
+change, and serving both paths is fine if the bodies are identical. robots.txt
+`Agentmap: <url>` also works. Lighthouse 13.9.1 (`ard-schema`) treats both
+names alike, warns when the two paths differ, and still validates entries
+against ARD 0.91.
 
 ```json
 {
@@ -109,12 +106,12 @@ manifest at `/.well-known/ard.json` or link it with `<link rel="ard">` / `Link
 }
 ```
 
-Rules: only `entries` is required (`specVersion` is ignored); `identifier`
-matches `urn:air:<publisher>:<name>[:<kind>]`; exactly one of `url` or
+Rules: `entries` is required and `specVersion` is recommended; `identifier`
+should follow `urn:air:<publisher>:<name>[:<kind>]`; exactly one of `url` or
 `data`; 2 to 5 `representativeQueries`; a top-level `collections` is a
 warning. Publish only when there is a real resource to list. An
 invalid or unreachable signalled catalog adds a **counted failure** to the
-Lighthouse fraction. Draft from verified public resources and review placement against ARD 1.0.
+Lighthouse fraction. Draft from verified public resources.
 
 ## /.well-known documents (only if you run the service)
 
@@ -126,8 +123,9 @@ Lighthouse fraction. Draft from verified public resources and review placement a
 | `/.well-known/agent-card.json` | A2A protocol | JSON | You run an A2A agent |
 | `/.well-known/ucp` | UCP (Google + Shopify) | JSON | Agentic checkout; record presence and observed response |
 
-MCP Server Cards (SEP-2127) are still an unmerged proposal: a card at
-`<mcp-endpoint>/server-card`, discovered through `ai-catalog.json`. The older
+MCP Server Cards (SEP-2127, merged 2026-10-06): a card at
+`<mcp-endpoint>/server-card`, discovered through `ai-catalog.json`. Read the
+current MCP specification before drafting one. The older
 `/.well-known/mcp.json` proposal (SEP-1649) was closed. Do not recommend a
 `/.well-known/mcp/...` path as a standard.
 

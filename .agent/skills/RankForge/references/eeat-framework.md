@@ -36,7 +36,7 @@ Topics requiring the **highest** E-E-A-T standards (E-E-A-T applies broadly, but
 
 ---
 
-## Experience (claude-seo internal scoring weight: 20%)
+## Experience (judgement weight: 20%)
 
 First-hand knowledge and personal involvement with the topic.
 
@@ -52,11 +52,11 @@ First-hand knowledge and personal involvement with the topic.
 - **Strong**: Multiple first-hand experience signals, original content
 - **Moderate**: Some personal experience evident
 - **Weak**: Generic information, no personal touch
-- **None**: Clearly AI-generated or scraped content
+- **None**: No first-hand evidence at all
 
 ---
 
-## Expertise (claude-seo internal scoring weight: 25%)
+## Expertise (judgement weight: 25%)
 
 Formal qualifications, training, and demonstrated knowledge.
 
@@ -76,7 +76,7 @@ Formal qualifications, training, and demonstrated knowledge.
 
 ---
 
-## Authoritativeness (claude-seo internal scoring weight: 25%)
+## Authoritativeness (judgement weight: 25%)
 
 Recognition by others as a go-to source.
 
@@ -97,7 +97,7 @@ Recognition by others as a go-to source.
 
 ---
 
-## Trustworthiness (claude-seo internal scoring weight: 30%)
+## Trustworthiness (judgement weight: 30%)
 
 The most important factor, overall reliability and transparency.
 

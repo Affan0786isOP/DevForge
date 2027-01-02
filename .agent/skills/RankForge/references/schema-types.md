@@ -25,8 +25,6 @@ Google's documentation explicitly recommends JSON-LD over Microdata and RDFa.
 | Article | Blog posts, news | headline, author, datePublished, dateModified, image, publisher |
 | BlogPosting | Blog content | Same as Article + blog-specific context |
 | NewsArticle | News content | Same as Article + news-specific context |
-| Review | Individual reviews | reviewRating, author, itemReviewed, reviewBody |
-| AggregateRating | Rating summaries | ratingValue, reviewCount, bestRating, worstRating |
 | BreadcrumbList | Navigation | itemListElement with position, name, item; breadcrumb rich results show on desktop only, not mobile (since 2025-01-22) |
 | WebSite | Site-level | name, url, potentialAction (SearchAction is machine-readable only; no Google sitelinks search box benefit) |
 | WebPage | Page-level | name, description, datePublished, dateModified |
@@ -42,6 +40,21 @@ Google's documentation explicitly recommends JSON-LD over Microdata and RDFa.
 | ProfilePage | Author/creator profiles | mainEntity (Person), name, url, description, sameAs |
 | QAPage | Genuine user Q&A pages (one question; users must be able to submit answers) | mainEntity (Question), acceptedAnswer, suggestedAnswer: **fully supported** (not deprecated); expanded comment-thread properties added 2026-03-24 |
 | Education Q&A (Quiz) | Educational quiz / flashcard rich result | Quiz with Question, `eduQuestionType=Flashcard`; carousel expanded to PT/ES/VI in 2026 |
+
+
+## Conditional: check eligibility first
+
+| Type | Use Case | Key Properties |
+|------|----------|----------------|
+| Review | Individual reviews | reviewRating, author, itemReviewed, reviewBody |
+| AggregateRating | Rating summaries | ratingValue, reviewCount, bestRating, worstRating |
+
+Limits from Google's [review snippet documentation](https://developers.google.com/search/docs/appearance/structured-data/review-snippet)
+(checked 2027-01-02):
+
+- Reviews that a business controls about itself, on `LocalBusiness` or
+  `Organization` markup, are not eligible for star ratings.
+- Do not aggregate reviews or ratings from other websites.
 
 ---
 

@@ -24,7 +24,7 @@ These changes typically cause measurable traffic loss within days.
 
 ### Rule 2: Canonical URL Changed
 - **Compare**: Baseline `canonical` vs current `canonical`
-- **Threshold**: Different non-null values (after normalization)
+- **Threshold**: Different non-null values after lowercasing the scheme and host and treating an empty path as `/`. Path and query differences count.
 - **Action**: Verify the new canonical is intentional. Incorrect canonicals redirect ranking signals to wrong page.
 - **Cross-ref**: `/rankforge technical <url>`
 
@@ -35,8 +35,8 @@ These changes typically cause measurable traffic loss within days.
 - **Cross-ref**: `/rankforge technical <url>`
 
 ### Rule 4: Noindex Directive Added
-- **Compare**: Baseline `meta_robots` did not contain "noindex", current does
-- **Threshold**: The exact directive token `noindex` now appears (case-insensitive)
+- **Compare**: Baseline `meta_robots` did not block indexing, current does
+- **Threshold**: The token `noindex` or `none` now appears (case-insensitive, comma-joined values split)
 - **Action**: If unintentional, remove immediately. Page will be dropped from index within days.
 - **Cross-ref**: `/rankforge technical <url>`
 
@@ -58,10 +58,10 @@ These changes typically cause measurable traffic loss within days.
 - **Action**: Restore title tag immediately. Google will auto-generate one, often poorly.
 - **Cross-ref**: `/rankforge page <url>`
 
-### Rule 8: HTTP Status Code Changed to Error
-- **Compare**: Baseline `status_code` was 2xx, current is 4xx or 5xx
-- **Threshold**: Status code class changed from success to client/server error
-- **Action**: Investigate server error or missing page. Rankings will drop within days.
+### Rule 8: HTTP Success Became a Redirect or an Error
+- **Compare**: Baseline `status_code` was 2xx, current is 3xx, 4xx or 5xx
+- **Threshold**: The first response left the success class (304 Not Modified does not count). The finding carries `final_url` when the current observation records it.
+- **Action**: Confirm a redirect is intended and reaches the equivalent page; investigate a server error or missing page.
 - **Cross-ref**: `/rankforge technical <url>`
 
 ---
@@ -82,9 +82,9 @@ These changes may impact rankings or CTR but are sometimes intentional.
 - **Action**: Verify new description includes call-to-action and target keywords. Monitor CTR.
 - **Cross-ref**: `/rankforge page <url>`
 
-### Rule 11: Core Web Vitals Metric Regressed >20%
+### Rule 11: Core Web Vitals Metric Regressed
 - **Compare**: Each CWV metric p75 value (LCP, INP, CLS) baseline vs current
-- **Threshold**: Current value is >20% higher than a positive baseline. A zero baseline has no relative percentage, so report the absolute change separately and skip the relative rule for that metric.
+- **Threshold**: The value moved into a worse band (good, needs improvement, poor), or it is above the "good" limit and rose more than 20%. Changes that stay "good" are ignored. Limits: LCP 2500/4000 ms, INP 200/500 ms, CLS 0.1/0.25 (see `../../references/cwv-thresholds.md`). A zero baseline has no relative percentage: the absolute change is listed separately, and only a band change raises a finding.
 - **Action**: Investigate performance regression. Check recent code changes or third-party scripts.
 - **Cross-ref**: `/rankforge technical <url>`
 

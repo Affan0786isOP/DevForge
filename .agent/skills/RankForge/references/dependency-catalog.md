@@ -1,16 +1,6 @@
 # DevForge SEO Dependency Catalog
 
-Checked against DevForge main at 12b4e9d on 2026-11-17. The repository originally contained 22 SEO skill folders: the seo master plus 21 specialist entry points. This migration restores 53 referenced support files/templates across the core SEO workflow, Google API guidance, and adds local lifecycle references and structural checks.
-
-## Available locally
-
-- The master `/rankforge` orchestrator and four lifecycle/routing/operating references.
-- Shared SEO references for quality gates, Core Web Vitals, schema, E-E-A-T, thinking methodology, and backlink quality.
-- Industry templates for SaaS, local services, e-commerce, publishers, agencies, and general businesses.
-- Specialist references for technical SEO, GEO, agentic readiness, SXO, clusters, content briefs, backlink research, DataForSEO costs/tools, SEO drift, Google API setup/usage, and Google report templates.
-- All 21 existing specialist SKILL.md entry points.
-
-The restored upstream reference files are documented in docs/third-party-notices.md. Do not assume that any file not listed here was imported.
+Bundled upstream material and its licences are listed in docs/third-party-notices.md. Do not assume that a file which is not in this skill folder was imported.
 
 ## Not shipped in DevForge
 
@@ -22,7 +12,7 @@ The restored upstream reference files are documented in docs/third-party-notices
 - Runtime agents named seo-performance, seo-visual, seo-local, seo-maps, seo-matomo, seo-ecommerce, seo-hreflang, seo-posthog, and seo-shopify.
 - Automatic persistent SEO drift storage or an always-on analytics connection.
 
-The bundled specialists use host capabilities, supplied evidence, or named local files. The offline drift utility is shipped under `seo-drift/scripts/`.
+The bundled specialists use host capabilities, supplied evidence, or named local files. The offline drift and cluster-overlap utilities are shipped under `seo-drift/scripts/` and `seo-cluster/scripts/`.
 
 ## Runtime gate
 

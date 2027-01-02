@@ -2,11 +2,14 @@
 
 ## Toxic Link Indicators (30 Patterns)
 
-### Definite Spam (auto-flag)
-1. Link from domain with 10,000+ outbound links per page
+These are review prompts from practice, not Google criteria and not proof. One
+match is not a reason to act; record what was observed.
+
+### Strong signals (flag for review)
+1. Link farm pages: very large lists of unrelated outbound links
 2. Link from domain with no indexed pages in Google
-3. Link from domain registered <30 days ago with 100+ outbound links
-4. Exact-match anchor text from 5+ unrelated domains
+3. Link from a newly registered domain that already links out heavily
+4. The same exact-match anchor from several unrelated domains
 5. Links from doorway pages (thin content, keyword-stuffed)
 6. Links from hacked sites (pharma/casino injections)
 7. Links from known link networks (check against known PBN lists)
@@ -15,12 +18,12 @@
 10. Links from domains with manual Google penalties
 
 ### Likely Spam (manual review)
-11. Links from domains with >90% outbound link ratio
-12. Foreign-language domains linking to English content (and vice versa)
+11. Links from domains that mostly link out and receive little
+12. Links in a language the audience does not use, with no evident reason (language alone is not spam)
 13. Links from expired/auctioned domains repurposed for link building
-14. Links from pages with >50 outbound links
+14. Links from pages that are mostly unrelated outbound links
 15. Links from sites with no real traffic (parked domains)
-16. Reciprocal link patterns across 10+ domains
+16. Systematic reciprocal link patterns across many domains
 17. Links from Web 2.0 properties with thin content
 18. Links from article directories (EzineArticles, ArticleBase)
 19. Links from low-quality guest post networks
@@ -38,46 +41,36 @@
 29. Links from comment sections without editorial context
 30. Links from nofollow-only domains (limited SEO value)
 
-## Anchor Text Ratio Benchmarks by Industry
-
-| Industry | Branded | URL | Generic | Exact Match | Partial Match |
-|----------|---------|-----|---------|-------------|---------------|
-| SaaS | 40-55% | 15-20% | 10-15% | 3-8% | 10-15% |
-| E-commerce | 35-45% | 15-25% | 10-15% | 5-10% | 10-20% |
-| Local Service | 45-60% | 10-15% | 15-20% | 5-10% | 5-10% |
-| Publisher/Blog | 30-40% | 20-30% | 10-15% | 3-8% | 10-20% |
-| Agency | 40-50% | 15-20% | 10-15% | 5-10% | 10-15% |
-
 ## Link Velocity Red Flags
+
+Compare with the site's own history.
 
 | Pattern | Signal | Action |
 |---------|--------|--------|
-| 10x normal new links in 1 week | Possible negative SEO | Investigate source, prepare disavow |
-| 50%+ links lost in 1 month | Penalty or site issues | Check GSC for manual actions |
-| Zero new links for 3+ months | Content not attracting links | Review content strategy |
-| All new links from same TLD | Coordinated link building | Diversify sources |
-| Spike from single country | Link network activity | Review geographic sources |
+| Sudden jump in new links far above normal | Campaign, news coverage or spam | Inspect the sources before concluding anything |
+| Large sudden loss of links | Removed pages, site changes or provider recrawl | Verify a sample, check Search Console for manual actions |
+| Long period with no new links | Content may not be attracting links | Review content strategy |
+| New links concentrated in one TLD or country unrelated to the market | Possible coordinated or network links | Review those sources |
 
 ## Disavow Recommendations
 
-**When to disavow:**
-- Domain has received a manual penalty from Google
-- Clear evidence of negative SEO attack
-- Toxic link ratio exceeds 10% of total profile
-- Specific domains identified as PBN or link farms
+Google ([Disavow links to your site](https://support.google.com/webmasters/answer/2648487),
+checked 2027-01-02): it can usually work out which links to trust, so "most sites
+will not need to use this tool", and "You should disavow backlinks only if":
 
-**When NOT to disavow:**
-- Low-quality links that Google likely ignores anyway
-- Nofollow links (already devalued by Google)
-- Links from legitimate but low-authority sites
-- Small number of spam links (<2% of profile)
+1. there is a considerable number of spammy, artificial or low-quality links
+   pointing to the site, **and**
+2. the links have caused a manual action, or likely will cause one.
+
+Both must hold. A provider's spam score or a share of "toxic" links is not a
+trigger. Google also says to try to have the links removed first, and warns that
+using the tool incorrectly can harm Search performance. Disavowing needs the
+user's explicit approval.
 
 **Disavow file format:**
 ```
-# Toxic domains identified by Claude SEO backlink analysis
+# Links disavowed after manual review
 # Date: YYYY-MM-DD
-# Total domains disavowed: X
-domain:spamsite1.com
-domain:linkfarm2.net
-domain:pbn-network3.xyz
+domain:spamsite1.example
+domain:linkfarm2.example
 ```

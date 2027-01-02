@@ -7,7 +7,7 @@ Utility endpoint prices (locations, filters, model lists, and categories) are un
 
 | Category | v3 path | 2.8.10 tool name | Price | Notes |
 |----------|---------|------------------|-------|-------|
-| **SERP** | `/v3/serp/google/organic/live/advanced`, `.../regular` | `serp_organic_live_*` | $0.002 per started page of 10 results | Depth 10 goes from $0.002 to $0.004 on 2026-12-21 |
+| **SERP** | `/v3/serp/google/organic/live/advanced`, `.../regular` | `serp_organic_live_*` | $0.002 per started page of 10 results | Since 2026-12-21 one extra page by default: depth 10 is $0.004 |
 | **SERP Images** | `/v3/serp/google/images/live/advanced` | (no tool on 2.8.10) | $0.002 per 100 results | No `live/regular` endpoint in v3 |
 | **YouTube** | `/v3/serp/youtube/organic/live/advanced`, `.../video_comments/...` | `serp_youtube_*` | $0.002 per 20 results | `video_info`, `video_subtitles`: $0.006 per task |
 | **Keywords** | `/v3/keywords_data/google_ads/search_volume/live` | `kw_data_google_ads_search_volume` | $0.09 per task | Up to 1,000 keywords per task |
@@ -32,10 +32,10 @@ Utility endpoint prices (locations, filters, model lists, and categories) are un
 | **Domain** | `/v3/domain_analytics/whois/overview/live` | `domain_analytics_whois_overview` | $0.12 + $0.0012 per item | |
 | **Domain** | `/v3/domain_analytics/technologies/domain_technologies/live` | `domain_analytics_technologies_domain_technologies` | $0.012 per task | |
 
-From 2026-12-21 UTC, Google Organic alone enables `resolve_poisoned_results` by default.
+Since 2026-12-21 UTC, Google Organic alone enables `resolve_poisoned_results` by default.
 Every task costs one extra page of 10 results, even for clean results. Live depth 100
-goes from $0.020 to $0.022. At depth 10, Standard normal goes from $0.0006 to
-$0.0012 and Standard high from $0.0012 to $0.0024. Send `"resolve_poisoned_results": false`
+costs $0.022 (was $0.020). At depth 10, Standard normal is $0.0012 (was $0.0006)
+and Standard high $0.0024 (was $0.0012). Send `"resolve_poisoned_results": false`
 to keep the old price. DataForSEO recommends leaving it on for rank tracking because
 poisoned results can show other sites.
 

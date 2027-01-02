@@ -18,8 +18,8 @@ business / stakeholder. Pressure-test against:
 - **Operator capacity.** Is this realistic for the team that has to ship
   it? (Common failure: recommending 30 new location pages to a 2-person
   agency.)
-- **Hard-earned intuition.** When the data is ambiguous, trust pattern
-  recognition from past sites in the same vertical.
+- **Ambiguity.** When the data is ambiguous, say so and name what would
+  settle it.
 
 **Discipline:** if you can't articulate the human cost of a
 recommendation, you haven't fully validated it.
@@ -70,7 +70,7 @@ The audit is a snapshot, not a verdict. Build the feedback loop:
   Reddit / YouTube).
 - Schedule a re-audit cadence appropriate to the site's velocity
   (weekly for a high-churn ecommerce; quarterly for a B2B SaaS).
-- Surface what claude-seo itself **could not measure** (offline
+- Surface what the audit **could not measure** (offline
   conversion, brand lift, customer interviews) so the human closes
   those loops.
 

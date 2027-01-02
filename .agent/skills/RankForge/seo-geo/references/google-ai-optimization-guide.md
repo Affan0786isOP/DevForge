@@ -1,10 +1,10 @@
-# Google AI Optimization Guide: primary-source synthesis (September 2026)
+# Google AI Optimization Guide: primary-source synthesis
 
 Google published a dedicated **AI optimization guide** under Search Central
 docs (under the new "Generative AI fundamentals" section; announced via the
-Search Central blog 2026-05-15, doc last updated 2026-07-10). Its position is
+Search Central blog 2026-05-15, doc last updated 2026-12-02, checked 2027-01-02). Its position is
 the most-cited primary source for how AI Overviews and AI Mode interact with
-Search ranking. Every claude-seo audit that touches GEO should treat this doc
+Search ranking. Every audit that touches GEO should treat this doc
 as the canonical reference and reject community claims that contradict it.
 
 **Primary source:**
@@ -16,8 +16,8 @@ https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 > rankings; third-party tools have **no access to Google's internal ranking
 > data**; Google does not endorse vendors; evaluate AEO/GEO claims against
 > official guidance; Search Console is the authoritative first-party source.
-> claude-seo's scores are heuristics, not Google-internal signals; state this
-> honestly in reports. Source:
+> Any score an audit produces is a heuristic, not a Google-internal signal;
+> state this in reports. Source:
 > https://developers.google.com/search/docs/fundamentals/third-party-seo
 
 ## TL;DR
@@ -44,6 +44,13 @@ the options are include, exclude or inherit; rolled out to all sites worldwide 2
 https://support.google.com/webmasters/answer/16908024). The setting is not a
 ranking signal and not a training control. There is no separate "AI index". Everything that follows is SEO fundamentals applied through this
 lens.
+
+## Measure with first-party data
+
+The guide says to monitor visibility with the Search Console **Generative AI
+performance report** and Insights report. It links the preview and inclusion
+controls to
+https://developers.google.com/search/docs/fundamentals/gen-ai-controls.
 
 ## The myth-busting section (most important)
 
@@ -127,20 +134,20 @@ Search; ucp.dev lists 2026-08-25 as the latest date-based release, while
 Google's merchant guide documents 2026-04-08). UCP audit criteria:
 the [discovery reference](../../seo-agentic/references/discovery-and-markdown.md).
 
-## How claude-seo treats this guide
+## How to apply this guide
 
 1. `seo-geo` audits cite this URL as the authoritative source whenever the
    user asks about AEO/GEO frameworks.
 2. The myth-busting list above gates community-sourced AI-SEO recommendations:
    if a recommendation contradicts Google's stated position, flag it.
-3. Where a third-party claim and Google contradict, claude-seo defers to
-   Google and notes the contradiction explicitly.
+3. Where a third-party claim and Google contradict, defer to Google and note the
+   contradiction explicitly.
 4. Commerce feed owners and `seo-images` review the two operational requirements
    above for sites using AI to generate product content.
 
 ## Last verified
 
-2026-06-21. Re-check the source doc each quarter. Update this file whenever:
+2027-01-02 for the AI optimization guide; the linked helpful-content, AI-content and Merchant Center points were not rechecked then. Re-check the source doc each quarter. Update this file whenever:
 
 - Google publishes new myth-busting / clarification.
 - Any of the linked policy docs revise eligibility or enforcement language.

@@ -1,33 +1,25 @@
 # Agent access policy: robots.txt, Content-Signal, WAF, Web Bot Auth
 
-Facts checked 2026-09-23 against vendor documentation unless marked
-secondary. robots.txt is a **preference signal, not access control**: several
+Crawler, Google and Anthropic facts checked 2027-01-02 against vendor
+documentation; other facts date from 2026-09-23 unless marked secondary. robots.txt is a **preference signal, not access control**: several
 user-triggered agents do not treat it as binding, and TollBit's State of the
 Bots reports (secondary) found a meaningful share of AI fetchers reaching
 disallowed URLs. Protect private paths with authentication.
 
 ## User-agent tokens by purpose
 
-Check the bot that governs the claim you are making. Crawler roles and the
-citability rules live in `seo-geo`; this table adds what matters for agents.
+Check the bot that governs the claim you are making. The crawler table
+(tokens, purpose, robots.txt behaviour, IP range files to verify a claimed
+bot) is kept once, in [`seo-geo`](../../seo-geo/SKILL.md#ai-crawler-detection).
+What matters most for agents:
 
-| Token | Vendor | Purpose | robots.txt (vendor docs) | Verify by |
-|---|---|---|---|---|
-| GPTBot | OpenAI | model training | honoured | openai.com/gptbot.json |
-| OAI-SearchBot | OpenAI | ChatGPT search index | honoured | openai.com/searchbot.json |
-| ChatGPT-User | OpenAI | user-initiated fetches and actions | "may not apply" | openai.com/chatgpt-user.json; Web Bot Auth |
-| OAI-AdsBot | OpenAI | ad landing-page checks | see vendor docs | openai.com/adsbot.json |
-| ClaudeBot | Anthropic | model training | honoured (incl. Crawl-delay) | claude.com/crawling/bots.json |
-| Claude-SearchBot | Anthropic | Claude search-result citability | honoured | claude.com/crawling/bots.json |
-| Claude-User | Anthropic | user-initiated fetches | honoured | claude.com/crawling/bots.json |
-| PerplexityBot | Perplexity | search index | honoured | perplexity.com/perplexitybot.json |
-| Perplexity-User | Perplexity | user-initiated fetches | generally ignored | perplexity.com/perplexity-user.json |
-| Google-Agent | Google | user-triggered agent fetches | generally ignored | developers.google.com/static/crawling/ipranges/user-triggered-agents.json |
-| Google-Extended | Google | Gemini training/grounding (and Search gen-AI model training) control token, no crawler; never Search inclusion | honoured | n/a |
-
-Anthropic's help center previously said IP ranges were not published; as of
-2026-08 they are at `claude.com/crawling/bots.json`. Do not IP-block
-Anthropic's crawlers: a blocked crawler cannot read robots.txt at all.
+- **User-triggered fetchers** may not obey robots.txt: Google's and Perplexity-User
+  generally ignore it, OpenAI says it "may not apply" to ChatGPT-User, and
+  Claude-User honours it. Protect private paths with authentication.
+- **Do not IP-block Anthropic's crawlers:** a blocked crawler cannot read
+  robots.txt at all. Their ranges are at `claude.com/crawling/bots.json`.
+- Verify an agent by its published IP ranges or Web Bot Auth signature, not by
+  the user-agent string.
 
 ## RFC 9309 group selection (the most common mistake)
 
@@ -67,7 +59,9 @@ Syntax: `Content-Signal: search=yes, ai-input=yes, ai-train=no`.
 Status: Cloudflare's CC0 Content Signals Policy (launched 2025-09-24). The
 IETF individual draft `draft-romm-aipref-contentsignals` expired 2026-04-04;
 the IETF AIPREF working group vocabulary (`draft-ietf-aipref-vocab`) has not
-reached consensus. We found no Google statement about Content-Signal; Google's
+reached consensus. We found no Google statement about Content-Signal itself (Google
+has announced support for a different signal, `__usage_ai-training`; see
+`vendor-matrix.md`); Google's
 robots.txt spec lists only the fields it supports, and this is not one. Present
 it as a stated preference with no confirmed effect.
 
@@ -117,7 +111,7 @@ How agents prove identity: HTTP Message Signatures (RFC 9421), Ed25519 keys,
 a key directory at `/.well-known/http-message-signatures-directory`
 (`application/http-message-signatures-directory+json`), and `tag="web-bot-auth"`.
 
-- Current draft: `draft-ietf-webbotauth-httpsig-protocol-00` (2026-09-01),
+- Current draft: `draft-ietf-webbotauth-httpsig-protocol-01` (2026-10-29),
   replacing the earlier Meunier individual drafts.
 - `Signature-Agent` is now a **dictionary keyed by signature label**, e.g.
   `Signature-Agent: sig1="https://signer.example"`. The bare-string form is
