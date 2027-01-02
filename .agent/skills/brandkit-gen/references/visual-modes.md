@@ -108,8 +108,6 @@ Use for: project management, collaboration, analytics, B2B platforms, workflow t
 - **Logo logic:** grid, block, check, path, stack, module, structured monogram
 - **Palette example:** `#f8fafc` base / `#f1f5f9` surface / `#0f172a` text / `#4f46e5` accent
 - **Mood:** professional, clear, trustworthy, approachable
-(Omitted for brevity - same as input)
-...
 
 #### Mode 10: Gaming / Betting / Competition
 
@@ -126,7 +124,7 @@ Use for: esports, betting platforms, competitive apps, game studios, reward syst
 
 Use for: AI products with humanist positioning, knowledge platforms, research tools, education, cultural institutions, brands that want to signal intellectual depth.
 
-This mode draws directly from studio reference work (Polished Snow, Nexus) where classical art, Renaissance painting, and botanical illustration carry the brand's conceptual weight. The imagery IS the argument - it says "we are built on centuries of human thought."
+Classical art, historical illustration, and botanical imagery carry the brand's conceptual weight — the imagery IS the argument for depth and continuity.
 
 - **Canvas:** warm cream `#faf5ef` to ivory `#fdfbf7`
 - **Accents:** muted gold `#b8a472`, deep navy `#1a2744`, warm stone `#8c7b6b`
@@ -142,7 +140,7 @@ This mode draws directly from studio reference work (Polished Snow, Nexus) where
 
 Use for: creative agencies, design studios, branding firms, creative SaaS products, marketing platforms, brands that sell craft.
 
-This mode draws from studio reference work (Lumora) where vibrant gradient-noise textures become the entire visual world. No photography. No stock imagery. The brand IS the material.
+Vibrant gradient-noise textures become the entire visual world — no photography or stock imagery needed. The brand IS the material.
 
 - **Canvas:** the brand's primary saturated color IS the canvas (e.g., electric orange `#ff4d00`, deep pink `#e91e8c`, vivid purple `#6f2dbd`). Panels sit ON the saturation
 - **Accents:** complementary to the primary saturation - navy `#1a1a4e` on orange, white `#fafafa` on pink, warm terracotta on purple
@@ -158,7 +156,7 @@ This mode draws from studio reference work (Lumora) where vibrant gradient-noise
 
 Use for: design tools, creative feedback platforms, thoughtful consumer products, calm SaaS, meditation apps, gentle AI products.
 
-This mode draws from studio reference work (Thesis) where soft organic gradient blobs and gentle color washes create atmosphere without noise. Restraint is confidence.
+Soft organic gradient blobs and gentle color washes create atmosphere without noise. Restraint is confidence.
 
 - **Canvas:** white `#fafafa` to pale lavender `#f0ecf5` to soft blue `#edf2fb`
 - **Accents:** one strong brand color - electric blue `#3366ff`, soft coral `#f08080`, or warm periwinkle `#6366f1` - used for logo, CTAs, and one tagline panel background
@@ -174,7 +172,7 @@ This mode draws from studio reference work (Thesis) where soft organic gradient 
 
 Use for: creative platforms, consumer creative tools, design OS products, gaming-adjacent brands, merch-heavy brands, products that live in physical space as much as on screen.
 
-This mode draws from studio reference work (NORI) where the brand system covers EVERY conceivable touchpoint. The board is not 9 panels - it is 18-21. The brand exists in the world: on hoodies, in app docks, on membership cards, on packaging.
+This mode covers broad physical and digital touchpoints — typically 18–21 panels spanning hoodies, app docks, membership cards, and packaging.
 
 - **Canvas:** true black `#000000` to deep charcoal `#0a0a0a`
 - **Accents:** 3-4 neon colors, ALL named with hex codes: Electric Purple `#7A5CFF`, Neon Lime `#CCFF00`, Coral Burst `#FF6A4D`, Sky Blue `#4SD6FF`, Soft Cream `#F5F3EE`
@@ -335,7 +333,7 @@ The image inside must be art-directed to the brand palette. Random stock imagery
 
 Regardless of which method you pick, the final logo must satisfy ALL of these. If any fails, the mark is not ready.
 
-1. **3-primitive maximum**: The entire mark must be constructible from ≤3 geometric primitives (circles, rectangles, triangles, lines, arcs). If you need more shapes, it is too complex. Reference calibration: Polished Snow = 4 squares. Thesis = 1 triangle + 1 rectangle. Nexus = 1 rounded cross + 1 circle. These are real studio logos. Match their simplicity.
+1. **3-primitive maximum**: The entire mark must be constructible from ≤3 geometric primitives (circles, rectangles, triangles, lines, arcs). If you need more shapes, it is too complex. Examples: one triangle + one rectangle, or one rounded cross + one circle.
 2. **Favicon test**: Must be recognizable and distinct at 16×16 pixels. If detail disappears at favicon scale, cut it until it doesn't.
 3. **One-sentence geometry**: You must be able to describe the mark as: "It's a [shape] [operation] a [shape]." Example: "It's two overlapping rounded squares with the intersection removed." If the sentence needs an "and" or comma splice, the mark is too complex.
 4. **Inversion test**: Must work identically in black-on-white AND white-on-black. No color-dependent forms.

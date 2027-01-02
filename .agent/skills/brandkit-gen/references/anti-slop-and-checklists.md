@@ -23,9 +23,9 @@ These are the patterns AI image generation defaults to when generating brand boa
 ### Palette slop
 - Default AI purple-blue gradient glow (unless strategy demands it)
 - Random rainbow colors with no system
-- More than 3 distinct hues across the entire board
+- More than 3 distinct hues without strategic/brief justification (default restraint; an approved palette or mode wins)
 - Neon accents with no restraint
-- Pure black (#000000) or pure white (#FFFFFF) as base colors
+- Pure black (#000000) or pure white (#FFFFFF) as default base colors when off-black/off-white is not overridden by the brief or mode
 
 ### Typography slop
 - Tiny illegible paragraphs or fake body copy filling panels
@@ -357,51 +357,43 @@ Adapt from the brief:
 
 ---
 
-## Pre-Flight Checklist (25 Points)
+## Split Checklist (28 Points: Pre-Render Prompt + Post-Render Image)
 
-Run this BEFORE rendering the final board. Walk every item. Any failure means correcting the prompt and re-rendering.
+Run **Pre-Render** items before generating (or before delivering prompt blueprints). Run **Post-Render** items on the generated board image; if no image was generated, mark Post-Render items unverified.
 
-### Logo Quality (6 checks)
-- [ ] 1. Is the logo describable in one sentence of geometry? ("It's a [shape] [operation] a [shape]")
-- [ ] 2. Does the logo use ≤3 geometric primitives?
-- [ ] 3. Would the logo be recognizable at 16×16 pixels (favicon test)?
-- [ ] 4. Does the logo work in both black-on-white and white-on-black (inversion test)?
-- [ ] 5. Is the logo free of ALL items in the Logo Anti-Patterns list?
-- [ ] 6. Can the construction be shown as ≤3 guide shapes?
+### Pre-Render Prompt Checks (14 checks)
+- [ ] 1. Logo describable in one sentence of geometry (skip if Asset mode preserves user mark)
+- [ ] 2. Logo uses ≤3 geometric primitives (new marks only)
+- [ ] 3. Construction can be shown as ≤3 guide shapes
+- [ ] 4. Frozen logo description copied verbatim into every panel assignment where the mark appears
+- [ ] 5. Every panel serves a DIFFERENT function (no duplicate roles)
+- [ ] 6. Visual rhythm alternates quiet and loud panels across ≥3 composition anchors
+- [ ] 7. At least one panel is image-dominant, one type-dominant, and one shows the mark genuinely small (favicon/app icon/avatar)
+- [ ] 8. At least one physical touchpoint planned (card, box, badge, merch, seal)
+- [ ] 9. Accent color assigned across ≥3 panels; palette matches the brief/approved colors (defaults: ≤3 hues, off-black/off-white unless overridden)
+- [ ] 10. Color system panel specifies hex values or color names; typography panel includes ≥2 weights
+- [ ] 11. Image-world conceptually ties to the brand thesis/metaphor
+- [ ] 12. Tagline passes the transplant test (would sound wrong on a competitor)
+- [ ] 13. Prompt bans generic slop (unjustified purple-blue AI glow, floating 3D objects, stock clichés, lorem ipsum, paragraphs of body copy)
+- [ ] 14. *(Reference / Inspiration mode only)* Prompt includes an explicit negative constraint stating what the logo must NOT look like and uses a different construction method
 
-### Board Composition (6 checks)
-- [ ] 7. Does every panel serve a DIFFERENT function? (no two panels doing the same job)
-- [ ] 8. Is there visual rhythm - quiet panels alternating with loud panels?
-- [ ] 9. Is at least one panel image-dominant (80%+ image)?
-- [ ] 10. Is at least one panel type-dominant (tagline/specimen)?
-- [ ] 11. Is there at least one panel showing the logo genuinely SMALL (favicon, app icon, social avatar)?
-- [ ] 12. Are at least 3 different composition anchors used across panels?
+### Post-Render Image Checks (14 checks — skip only when delivering prompts without rendering)
+- [ ] 15. Mark is identical across every panel (no morphing, added/dropped shapes, or shifted proportions)
+- [ ] 16. **Favicon downscale test:** mark downsampled to 16×16 pixels and inspected directly (mark unverified if downscaling is unavailable)
+- [ ] 17. Mark reads clearly in both black-on-white and white-on-black
+- [ ] 18. Mark avoids all Logo Anti-Patterns (metallic 3D, brain/neuron, sparkle clutter, hairlines, clipart)
+- [ ] 19. No rogue colors outside the brief/approved palette
+- [ ] 20. Grid gutters are consistent and panel edges align cleanly
+- [ ] 21. Website mockup (if present) shows a real hero section with content, not empty browser chrome
+- [ ] 22. Social profile mockup (if present) shows avatar, handle, bio, and stats
+- [ ] 23. No legible gibberish, lorem ipsum, or crowded body paragraphs
+- [ ] 24. No unjustified purple-blue AI glow, floating 3D blobs, or stock-template visuals
+- [ ] 25. Typography family and weight hierarchy stay consistent across panels
+- [ ] 26. Physical mockups look tangible with readable mark placement
+- [ ] 27. *(Reference / Inspiration mode only)* Geometry-difference audit confirms different primary shapes and construction method from the reference
+- [ ] 28. *(Delivery note)* Explicitly state that originality checks compare only against the supplied reference and **no trademark or prior-art search was performed**
 
-### Brand System Coherence (5 checks)
-- [ ] 13. Does the accent color repeat across ≥3 panels?
-- [ ] 14. Is the image-world conceptually connected to the brand thesis / core metaphor?
-- [ ] 15. Is the color system shown as a designed object with hex values or color names (not random unlabeled swatches)?
-- [ ] 16. Is there a typography specimen with at least 2 weights shown?
-- [ ] 17. Does the tagline pass the transplant test? (Would it sound wrong on a competitor's board?)
-
-### Anti-Slop (5 checks)
-- [ ] 18. Is the board free of purple-blue AI gradient glow (unless strategy justifies it)?
-- [ ] 19. Is the board free of floating 3D objects in empty space?
-- [ ] 20. Is the board free of generic stock imagery or cliché AI visuals?
-- [ ] 21. Is the board free of lorem ipsum, gibberish text, or paragraphs of fake copy?
-- [ ] 22. Is the board free of overcomplicated logo marks with >3 elements?
-
-### Physical Reality (3 checks)
-- [ ] 23. Is there at least one physical touchpoint (card, box, badge, merch, seal)?
-- [ ] 24. If a website mockup exists, does it show an actual hero section with content (not just browser chrome with dots)?
-- [ ] 25. If a social media mockup exists, does it have avatar, handle, bio, and stats (not just a logo in a circle)?
-
-### Reference Cloning (3 checks - only when user provided reference images)
-- [ ] 26. Does the logo use a DIFFERENT geometric construction than the reference logo? (Run the geometry-difference test)
-- [ ] 27. Does the logo use a DIFFERENT logo method than the reference? (e.g., if reference used Construction Geometry, you used Negative Space)
-- [ ] 28. Did the prompt explicitly include a negative constraint stating what the logo must NOT look like?
-
-**If any checkbox fails, the board is not ready. Fix and re-check before generating.**
+**Fix any failing pre-render check before generating, and repair or regenerate any failing post-render panel before delivering.**
 
 ---
 
@@ -461,7 +453,7 @@ Interpretation:
 - **Visual Mode:** Mode 11 - Warm Editorial / Humanist
 - **Layout:** 3 × 3 Full Identity System
 - **Canvas:** Textured paper, warm cream `#faf5ef`
-- **Logo Method:** Construction Geometry - a simple rounded cross inside a circle (reference: Nexus), symbolizing the intersection of knowledge domains
+- **Logo Method:** Construction Geometry - a simple rounded cross inside a circle, symbolizing the intersection of knowledge domains
 - **Logo Constraints:** 2 primitives (cross + circle). One-sentence: "It's a rounded cross centered in a circle." Favicon-safe: yes.
 - **Typography:** Editorial serif (for tagline emphasis) + clean geometric sans (for headings and labels)
 - **Palette:** `#faf5ef` base / `#f0e8da` surface / `#1a1a1a` text / `#b8a472` muted gold accent / `#1a2744` deep navy secondary
@@ -526,55 +518,7 @@ Interpretation:
 
 ## Response Behavior
 
-When the user asks for a brand-kit image, follow this execution flow:
-
-**Phase 0: Visual Reference Acquisition**
-1. Ask the user for a reference/inspiration image (if not already provided)
-2. If reference provided: analyze for 8 DNA strands (surface, layout, cards, color, type, illustration, logo presentation, signature moves)
-3. Generate the REFERENCE INSTRUCTION block (EXTRACT half + BLOCK half)
-4. If reference is low-res (<512px), warn but proceed
-
-**Phase 1-2: Strategy & Architecture**
-5. Read the brief carefully - extract every signal
-6. Write the Brand Strategy Brief (3-5 lines, committed direction)
-7. Narrow the symbol pool to 2-3 candidates
-8. Pick ONE visual mode from the 14 options
-9. Pick ONE option from every remaining Phase 2 category (layout, canvas, logo method, typography, color discipline, tagline energy)
-10. Walk the Logo Reduction Ladder - describe the mark's construction
-11. Verify logo passes ALL Hard Constraints (§ Logo Hard Constraints) - 3-primitive cap, favicon test, one-sentence geometry, inversion test
-
-**Phase 3-4: Composition & Prompt**
-12. Assign panel roles using the Argument Structure
-13. Assign composition anchors and energy levels to each panel
-14. Plan 3-5 premium details
-15. Build the complete Prompt Blueprint - fill in every field
-16. If Phase 0 produced a REFERENCE INSTRUCTION block, prepend it to the prompt
-17. Include the WHAT THIS IS NOT section with 4+ anti-patterns
-18. Run the Anti-Slop check against your prompt
-19. Run the 25-Point Pre-Flight Checklist - all must pass before generating
-
-**Phase 5: Generate & Audit**
-20. Generate the board image
-21. Run the Visual Diff (Phase 5) - every check must pass
-22. If any check fails, identify the failure, correct the prompt, and regenerate
-
-**Phase 6: Panel Surgery (if needed)**
-23. If 1-2 specific panels fail while the rest pass, diagnose the failure type
-24. Generate replacement panels as standalone cards using the Single-Panel Prompt Template
-25. Guide the user to composite in Figma (import board → overlay replacement → export)
-
-**Phase 7: Logo Originality Gate (if reference was used)**
-26. Run the geometry-difference audit: describe both marks, run vocabulary overlap test
-27. Run the visual similarity check: symmetry, shape count, negative space
-28. If clone detected: choose a different logo method and shape vocabulary, regenerate
-29. If 2 attempts still clone: recommend the Nuclear Option (user designs logo externally, switch to Asset mode)
-
-**Deliver**
-30. Deliver the final board with a 2-3 line summary of the identity direction
-
-Do not ask unnecessary follow-up questions if a strong interpretation is possible.
-Do not generate without completing Phases 0-4 first.
-Do not skip the Pre-Flight Checklist, the Visual Diff, or the Logo Originality Gate (when applicable).
+Follow the 8-step workflow in [SKILL.md](../SKILL.md) (loading only the chosen mode and needed reference sections on demand). Do not skip the split checklist, the Visual Diff, or the Logo Originality Gate (when a reference was used).
 
 ---
 
