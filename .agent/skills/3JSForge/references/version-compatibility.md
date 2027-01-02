@@ -12,6 +12,17 @@ Read the project's lockfile before copying imports and choose the renderer the p
 | WebGPU output dithering | Check the installed renderer before setting it | Set `renderer.dithering` on r188+ |
 | WebGPU timing | Check the installed renderer's timestamp API and hardware support | On r188+, use `GPUTimer` and handle unavailable timing |
 
+## Visual changes on upgrade to r188
+
+These change how an existing scene looks, or stop part of it working, without a thrown error. Compare screenshots before and after.
+
+| Change in r188 | What to do |
+|---|---|
+| `AmbientLight` and `HemisphereLight` now add specular reflections to Standard and Physical materials; metals without an environment map are no longer black | With an environment map plus one of these as fill, consider lowering the fill's `intensity` |
+| Multi-bounce ambient occlusion weakens AO on bright and metallic surfaces, whatever the AO source | Raise `GTAONode` `scale` or `SSAONode` `intensity`, or re-bake the `aoMap`; keep `aoMapIntensity` within 0–1 |
+| Environment irradiance is combined differently, so rough materials under an environment map may shift slightly | Re-check rough materials |
+| `LightProbe`, `LightProbeGenerator` and `LightProbeHelper` are deprecated: a probe no longer lights anything | Use `Scene.environment`, or a `LightProbeGrid` (`LightProbeGridWebGL` with `WebGLRenderer`) sized to cover the lit area |
+
 For MikkTSpace, use the module and geometry utility from the same release, await `MikkTSpace.ready`, and account for conversion to non-indexed geometry.
 
 ## Post-processing

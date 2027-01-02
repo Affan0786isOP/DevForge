@@ -57,7 +57,7 @@ renderPipeline.outputNode = fxaa(renderOutput(dofNode));
 renderPipeline.needsUpdate = true;
 ```
 
-`ao()` takes depth and view-space normals from a separate pre-pass, and `builtinAOContext` hands its red channel to the materials, which apply it to indirect light only. Bright and metallic materials account for light bouncing inside occluded areas, so AO darkens them less; raise `aoPass.scale.value` when it looks too weak. `ssao()` from `SSAONode.js` takes the same arguments and trades accuracy for a lower cost (its strength is `intensity.value`):
+`ao()` takes depth and view-space normals from a separate pre-pass, and `builtinAOContext` hands its red channel to the materials, which apply it to indirect light only. Bright and metallic materials account for light bouncing inside occluded areas, so AO darkens them less; raise `aoPass.scale.value` when it looks too weak. Against grain (costly on phones), make `const smoothAO = denoise(aoPass.getTextureNode(), { depth, normal, camera })` (from `DenoiseNode.js`, with the two pre-pass textures) and use `smoothAO.getTextureNode()` in place of `aoPass.getTextureNode()`. `ssao()` from `SSAONode.js` takes the same arguments and trades accuracy for a lower cost (its strength is `intensity.value`):
 
 ```javascript
 import * as THREE from "three/webgpu";
@@ -71,6 +71,7 @@ prePass.transparent = false; // only opaque objects occlude
 prePass.setMRT(mrt({ output: normalView }));
 
 const aoPass = ao(prePass.getTextureNode("depth"), prePass.getTextureNode(), camera);
+aoPass.radius.value = 0.5; aoPass.scale.value = 1.5; // the defaults, 0.25 world units and 1, are faint on metre-sized objects
 
 // Apply the AO to a normal scene pass
 const scenePass = pass(scene, camera);

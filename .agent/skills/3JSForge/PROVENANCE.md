@@ -22,3 +22,5 @@ Source: [CloudAI-X/threejs-skills](https://github.com/cloudai-x/threejs-skills/t
 | `skills/threejs-webxr/SKILL.md` | `7cb7ca8eeda68b8b9998a0a2bf37e948be44665f` | `interaction/references/webxr.md` |
 
 Excluded from the native integration are `skills/threejs-react-three-fiber/SKILL.md`, asset-pipeline React/gltfjsx guidance, their cross-links and `skills/threejs-physics/SKILL.md` (Rapier runtime). DevForge vendors the examples and their license. Runtime packages and tools are supplied by the consuming project.
+
+Later selective additions from upstream commit [`9dd1234`](https://github.com/CloudAI-X/threejs-skills/compare/208aaaf9...9dd1234): round WebGPU points, and the ambient-occlusion radius, scale and denoise notes. The rest of that range, which halves the upstream skills, was not imported; the blob SHAs above remain the import baseline.
