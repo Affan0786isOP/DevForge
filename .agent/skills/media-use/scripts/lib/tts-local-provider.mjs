@@ -1,7 +1,8 @@
 // Modified by DevForge from heygen-com/hyperframes.
 import { execFileSync } from "node:child_process";
 import "./windows-exe-search.mjs";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, statSync, mkdtempSync } from "node:fs";
+import { removeScratchDir } from "./freeze.mjs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { resolveSpawnCommand } from "../../audio/scripts/lib/tts.mjs";
@@ -42,7 +43,27 @@ export async function localTtsGenerate(
   env = process.env,
   pathExists = existsSync,
 ) {
-  const outPath = join(tmpdir(), `media-use-kokoro-${process.pid}-${Date.now()}.wav`);
+  // Private to this run (mode 0700 on POSIX). A returned result owns it: the
+  // caller removes `cleanupDir` once the file is frozen.
+  const workDir = mkdtempSync(join(tmpdir(), "media-use-"));
+  let result = null;
+  try {
+    result = synthesize(
+      join(workDir, "voice.wav"),
+      intent,
+      ctx,
+      platform,
+      execFn,
+      env,
+      pathExists,
+    );
+  } finally {
+    if (!result) removeScratchDir(workDir);
+  }
+  return result && { ...result, cleanupDir: workDir };
+}
+
+function synthesize(outPath, intent, ctx, platform, execFn, env, pathExists) {
   const argv = ["tts", intent, "--output", outPath];
   if (ctx?.voice) argv.push("--voice", ctx.voice);
   if (ctx?.lang && ctx.lang !== "en") argv.push("--lang", ctx.lang);

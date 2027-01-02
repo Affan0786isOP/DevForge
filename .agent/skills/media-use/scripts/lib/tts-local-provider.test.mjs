@@ -1,4 +1,14 @@
-import { mkdirSync, mkdtempSync, rmSync, truncateSync, writeFileSync } from "node:fs";
+// Modified by DevForge from heygen-com/hyperframes.
+import { spawnSync } from "node:child_process";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  truncateSync,
+  writeFileSync,
+} from "node:fs";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 // Modified by DevForge from heygen-com/hyperframes.
@@ -81,14 +91,14 @@ test("non-win32: spawns plain npx unchanged", async () => {
   assert.ok(captured[0].args.includes("--lang"));
 });
 
-// A sterile project, PATH and model cache. The fake runner records every spawn.
-function localOnlyRun({ installed, cached }) {
+// A sterile project, PATH and model cache.
+function sterileProject({ installed, cached, cli = "" }) {
   const root = mkdtempSync(join(tmpdir(), "mu-offline-"));
   const pkg = join(root, "node_modules", "hyperframes");
   if (installed) {
     mkdirSync(join(pkg, "bin"), { recursive: true });
     writeFileSync(join(pkg, "package.json"), '{"bin":{"hyperframes":"bin/cli.mjs"}}');
-    writeFileSync(join(pkg, "bin", "cli.mjs"), "");
+    writeFileSync(join(pkg, "bin", "cli.mjs"), cli);
   }
   const env = { PATH: "", HYPERFRAMES_CACHE_DIR: join(root, "cache") };
   if (cached) {
@@ -102,6 +112,12 @@ function localOnlyRun({ installed, cached }) {
       truncateSync(file, bytes); // sparse where the filesystem supports it
     }
   }
+  return { root, pkg, env };
+}
+
+// The fake runner records every spawn.
+function localOnlyRun(state) {
+  const { root, pkg, env } = sterileProject(state);
   const calls = [];
   const run = localTtsGenerate(
     "hello",
@@ -135,3 +151,44 @@ test("local-only runs the installed CLI with node, without npx", async () => {
   assert.deepEqual(calls[0].args.slice(0, 3), [cli, "tts", "hello"]);
   assert.equal(calls[0].opts.env.HYPERFRAMES_NO_UPDATE_CHECK, "1");
 });
+
+// The CLI writes the wav; `fail` makes it leave a partial file and exit non-zero.
+const fakeCli = (fail) =>
+  `import { writeFileSync } from "node:fs";
+writeFileSync(process.argv[process.argv.indexOf("--output") + 1], "RIFFdata");
+process.exit(${fail ? 1 : 0});`;
+
+for (const fail of [false, true]) {
+  test(`resolve leaves no scratch files after ${fail ? "a failed" : "a successful"} local voice run`, () => {
+    const { root, env } = sterileProject({ installed: true, cached: true, cli: fakeCli(fail) });
+    const scratch = join(root, "scratch");
+    mkdirSync(scratch);
+    const run = spawnSync(
+      process.execPath,
+      [
+        fileURLToPath(new URL("../resolve.mjs", import.meta.url)),
+        ...["--type", "voice", "--intent", "hello", "--project", root, "--local-only", "--json"],
+      ],
+      {
+        encoding: "utf8",
+        env: {
+          ...env,
+          SystemRoot: process.env.SystemRoot,
+          HOME: join(root, "home"),
+          USERPROFILE: join(root, "home"),
+          TMPDIR: scratch,
+          TMP: scratch,
+          TEMP: scratch,
+          DO_NOT_TRACK: "1",
+        },
+      },
+    );
+    try {
+      assert.equal(run.status, fail ? 1 : 0, run.stdout + run.stderr);
+      if (!fail) assert.equal(readdirSync(join(root, ".media", "audio", "voice")).length, 1);
+      assert.deepEqual(readdirSync(scratch), []);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+}

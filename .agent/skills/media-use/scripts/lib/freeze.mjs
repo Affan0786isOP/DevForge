@@ -1,6 +1,6 @@
 // Modified by DevForge from heygen-com/hyperframes.
 import { fetchMedia, isPublicMediaUrl } from "./media-fetch.mjs";
-import { writeFileSync, copyFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, copyFileSync, mkdirSync, rmSync } from "node:fs";
 import { dirname } from "node:path";
 
 // ponytail: bound the download so a hostile/runaway URL can't fill the disk.
@@ -36,6 +36,16 @@ export async function freezeUrl(url, destPath) {
   mkdirSync(dirname(destPath), { recursive: true });
   writeFileSync(destPath, Buffer.concat(chunks, total));
   return total;
+}
+
+/** Best effort: failing to remove a private temp folder must not hide the real result. */
+export function removeScratchDir(dir) {
+  if (!dir) return;
+  try {
+    rmSync(dir, { recursive: true, force: true });
+  } catch {
+    // left for the OS temp cleanup
+  }
 }
 
 export function freezeLocalFile(srcPath, destPath) {

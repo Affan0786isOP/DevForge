@@ -1,9 +1,10 @@
 // Modified by DevForge from heygen-com/hyperframes.
 import { execFileSync } from "node:child_process";
 import "./windows-exe-search.mjs";
-import { existsSync, unlinkSync } from "node:fs";
+import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { removeScratchDir } from "./freeze.mjs";
 import { describeDownload, probeSpecs } from "./specs.mjs";
 import { buildArgv, selectModelLadder } from "./local-models.mjs";
 
@@ -35,23 +36,10 @@ export async function mfluxImageGenerate(
   ctx,
   execFn = execFileSync,
   pathExists = existsSync,
-  unlinkFn = unlinkSync,
 ) {
   const specs = ctx?.specs || probeSpecs();
   const ladder = selectModelLadder("imagegen", specs, { preferTier: ctx?.preferTier });
   if (!ladder.length) return null; // no local model fits -> codex upsell/fallback
-
-  // Each attempt mints its own timestamped output path, so a partial artifact
-  // from a failed tier is orphaned rather than overwritten - and a lower tier
-  // then succeeding hides it. Discard it before demoting. Best-effort: a
-  // partial we cannot remove must never mask the real failure.
-  const discardPartial = (path) => {
-    try {
-      if (pathExists(path)) unlinkFn(path);
-    } catch {
-      // nothing actionable: the generate failure below is the real story
-    }
-  };
 
   // Best tier first, demoting past any tier that cannot run here (runner off
   // PATH, a snapshot that won't download, an OOM) rather than failing local
@@ -71,13 +59,11 @@ export async function mfluxImageGenerate(
       continue;
     }
 
-    const outPath = join(tmpdir(), `media-use-mflux-${process.pid}-${Date.now()}.png`);
     const vars = {
       prompt: intent,
       w: ctx?.width || 512,
       h: ctx?.height || 512,
       seed: ctx?.seed ?? 42,
-      out: outPath,
     };
     if (model.repo && model.invoke.includes("{model_path}")) {
       let snap = null;
@@ -94,6 +80,10 @@ export async function mfluxImageGenerate(
       vars.model_path = snap;
     }
 
+    // One private folder per attempt, so a failed tier's partial file goes with it.
+    const workDir = mkdtempSync(join(tmpdir(), "media-use-"));
+    const outPath = join(workDir, "image.png");
+    vars.out = outPath;
     const argv = buildArgv(model.invoke, vars);
     argv.shift(); // drop the bin (already validated)
     try {
@@ -103,13 +93,14 @@ export async function mfluxImageGenerate(
         stdio: ["ignore", "pipe", "pipe"],
       });
     } catch (err) {
-      discardPartial(outPath);
+      removeScratchDir(workDir);
       console.error(
         `media-use: local image gen (${model.id}) failed: ${err.stderr?.toString().trim().slice(-200) || err.message}`,
       );
       continue;
     }
     if (!pathExists(outPath)) {
+      removeScratchDir(workDir);
       console.error(
         `media-use: local image gen (${model.id}) exited cleanly but wrote no output file`,
       );
@@ -117,6 +108,7 @@ export async function mfluxImageGenerate(
     }
     return {
       localPath: outPath,
+      cleanupDir: workDir,
       ext: ".png",
       source: "generated",
       metadata: {

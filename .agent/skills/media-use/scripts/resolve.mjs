@@ -23,7 +23,7 @@ import {
   providerNamesFor,
   providerTierFor,
 } from "./lib/registry.mjs";
-import { freezeUrl, freezeLocalFile, isDirectMediaUrl } from "./lib/freeze.mjs";
+import { freezeUrl, freezeLocalFile, removeScratchDir, isDirectMediaUrl } from "./lib/freeze.mjs";
 import { findExistingAsset } from "./lib/adopt.mjs";
 import { track } from "./lib/telemetry.mjs";
 import { recordMiss } from "./lib/misses.mjs";
@@ -514,7 +514,7 @@ async function run() {
       }
       return reservation;
     },
-  );
+  ).finally(() => removeScratchDir(searchResult.cleanupDir));
 
   const record = {
     id,
