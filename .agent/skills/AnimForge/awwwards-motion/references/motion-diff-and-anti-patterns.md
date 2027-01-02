@@ -80,7 +80,7 @@ A static element is not a failure. Add motion only when the brief and user exper
 |---|---|
 | Scroll reveal uses IntersectionObserver, not scroll event listener | |
 | Scroll-linked animations use `scrub` (not triggered by scroll events) | |
-| Touch devices have `smoothTouch: false` if using Lenis | |
+| Touch devices leave `syncTouch` off (the default) if using Lenis | |
 | No scroll-jacking (overriding native scroll behavior) without clear justification | |
 | Parallax is disabled on mobile (too janky on underpowered devices) | |
 | Custom cursor is disabled on mobile/touch | |
