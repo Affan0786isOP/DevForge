@@ -22,7 +22,7 @@ CLAUDE_LIMIT = json.dumps({"type": "result", "subtype": "success", "is_error": T
                            "result": "You've hit your limit · resets 3pm"})
 CODEX_LIMIT = json.dumps({"type": "turn.failed", "error": {"message": "You've hit your usage limit. Try later."}})
 CODEX_OK = "\n".join(json.dumps(event) for event in (
-    {"type": "item.completed", "item": {"type": "command_execution", "command": "cat x/SKILL.md"}},
+    {"type": "item.completed", "item": {"type": "command_execution", "command": "cat x/SKILL.md", "exit_code": 0}},
     {"type": "item.completed", "item": {"type": "agent_message", "text": "done"}},
     {"type": "turn.completed", "usage": {"input_tokens": 9, "cached_input_tokens": 2, "output_tokens": 4}}))
 
@@ -152,6 +152,10 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(status(run.parse_claude, "", 1, "Claude AI usage limit reached"), "NOT RUN")
         self.assertEqual(status(run.parse_claude, worked, None), "timeout")
         self.assertEqual(status(run.parse_claude, "", None), "ERROR")  # a silent hang is not a score
+        rejected = json.dumps({"type": "item.completed", "item": {"type": "command_execution", "status": "failed"}})
+        self.assertEqual(status(run.parse_codex, rejected + "\n" + CODEX_OK.splitlines()[-1], 0), "ERROR")
+        failed_edit = json.dumps({"type": "item.completed", "item": {"type": "file_change", "status": "failed"}})
+        self.assertEqual(status(run.parse_codex, failed_edit + "\n" + CODEX_OK, 0), "ERROR")
         throttled = worked + "\n" + json.dumps({"type": "system", "subtype": "api_retry", "error_status": 429})
         self.assertEqual(status(run.parse_claude, throttled, None), "NOT RUN")
         self.assertEqual(status(run.parse_claude, "", 1, "not signed in"), "ERROR")

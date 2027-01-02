@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -54,6 +55,18 @@ def prompt_text(case: Path) -> str:
     return text.strip() + "\n"
 
 
+def codex_home() -> Path:
+    return Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+
+
+def windows_sandbox() -> str:
+    """--ignore-user-config also drops this setting, and Codex then blocks every command on Windows."""
+    try:
+        return tomllib.loads((codex_home() / "config.toml").read_text(encoding="utf-8"))["windows"]["sandbox"]
+    except (OSError, KeyError, ValueError):
+        return "unelevated"
+
+
 def command(agent: str, exe: str, model: str, work: Path, skills: Path | None, budget: float) -> list[str]:
     """Headless command line with this machine's own skills, plugins and MCP servers switched off."""
     if agent == "claude":
@@ -65,11 +78,12 @@ def command(agent: str, exe: str, model: str, work: Path, skills: Path | None, b
         if skills:
             argv += ["--add-dir", str(skills)]
         return argv
+    sandbox = ["-c", f"windows.sandbox={windows_sandbox()}"] if os.name == "nt" else []
     return [exe, "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
             "--ignore-rules", "-s", "workspace-write", "-C", str(work), "-m", model,
             "-c", "skills.include_instructions=false", "-c", "project_doc_max_bytes=0",
-            "-c", "web_search=disabled", "--disable", "plugins", "--disable", "apps",
-            "--disable", "hooks", "-"]
+            "--web-search", "disabled", "--disable", "plugins", "--disable", "apps",
+            "--disable", "hooks", *sandbox, "-"]
 
 
 def events(text: str):
@@ -115,10 +129,19 @@ def parse_claude(stdout: str) -> dict:
 def parse_codex(stdout: str) -> dict:
     seen = {"tool_calls": 0, "skill_read": False, "final": "", "ok": False, "tokens": {}, "cost_usd": None}
     tools = ("command_execution", "file_change", "mcp_tool_call", "web_search")
+    tried, worked = set(), set()
     for event in events(stdout):
         kind = event.get("type")
         item = event.get("item") or {}
         if kind == "item.completed":
+            if item.get("type") == "command_execution":
+                tried.add("command")
+                if item.get("exit_code") is not None:  # a rejected command never gets one
+                    worked.add("command")
+            elif item.get("type") == "file_change":
+                tried.add("edit")
+                if item.get("status") == "completed":
+                    worked.add("edit")
             if item.get("type") in tools:
                 seen["tool_calls"] += 1
                 seen["skill_read"] |= "SKILL.md" in json.dumps(item)
@@ -132,6 +155,9 @@ def parse_codex(stdout: str) -> dict:
                               "output": usage.get("output_tokens", 0)}
         elif kind in ("turn.failed", "error"):
             seen["error"] = json.dumps(event)[:300]
+    # the sandbox stopped the agent: every edit failed, or nothing it ran or edited ever worked
+    if ("edit" in tried and "edit" not in worked) or (tried and not worked):
+        seen["blocked"], seen["error"] = True, "the sandbox blocked the agent's commands or edits"
     return seen
 
 
@@ -143,6 +169,8 @@ def child_env() -> dict[str, str]:
 
 def outcome(seen: dict, stderr: str, code: int | None) -> str:
     """ok, timeout, ERROR or NOT RUN. A usage or rate limit is never an outcome of the task."""
+    if seen.get("blocked"):
+        return "ERROR"
     if seen["ok"] and code == 0:
         return "NOT RUN" if LIMIT_REPLY.match(seen["final"]) else "ok"
     if seen.get("throttled") or LIMIT.search(f"{seen.get('error') or ''} {stderr[-2000:]}"):
@@ -235,6 +263,7 @@ def one_run(case: Path, agent: str, model: str, arm: str, args, exe: str, transc
             if key in seen:
                 record[key] = seen[key]
         record["status"] = outcome(seen, stderr, code)
+        record["changed_files"] = tree_hash.__wrapped__(work) != tree_hash(case / "workspace")
         if record["status"] in SCORED:
             record.update(score(case, work, seen["final"]))
         else:
@@ -280,6 +309,9 @@ def summary(runs: list[dict]) -> str:
         notes.append(f"{unread} skill-on runs never opened a SKILL.md: check their transcripts.")
     if any(row.get("global_instructions") for row in runs):
         notes.append("codex runs include the global AGENTS.md of the machine: not a clean baseline.")
+    unchanged = sum(row["score"] is not None and row.get("changed_files") is False for row in runs)
+    if unchanged:
+        notes.append(f"{unchanged} scored runs changed no file: check that the agent was able to write.")
     if leaked:
         notes.append(f"{leaked} skill-off runs touched a SKILL.md: check their transcripts for leakage.")
     return "\n".join(lines + [""] + notes) + "\n"
@@ -296,7 +328,7 @@ def tree_hash(folder: Path) -> str:
 
 def codex_instructions() -> str:
     """Codex always adds the global AGENTS.md of CODEX_HOME to the prompt; no flag turns it off."""
-    home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+    home = codex_home()
     for name in ("AGENTS.override.md", "AGENTS.md"):
         path = home / name
         if path.is_file() and path.read_text(encoding="utf-8", errors="replace").strip():
@@ -306,7 +338,8 @@ def codex_instructions() -> str:
 
 def fingerprint(agent: str, case: Path, arm: str, args) -> str:
     """Changes when anything that shapes a run changes: the case, the skills or the limits."""
-    parts = [tree_hash(case), tree_hash(ROOT / ".agent") if arm == "on" else "", str(args.timeout), str(args.budget_usd),
+    flags = command(agent, agent, "model", Path("work"), None, args.budget_usd)
+    parts = [tree_hash(case), tree_hash(ROOT / ".agent") if arm == "on" else "", str(args.timeout), *flags,
              codex_instructions() if agent == "codex" else ""]
     return hashlib.sha256("|".join(parts).encode()).hexdigest()[:16]
 
