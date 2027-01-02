@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Dynamic Caption Techniques
 
 You are here because SKILL.md told you to read this file before writing animation code. Pick your technique combination from the table below based on the energy level you detected from the transcript, then implement using standard GSAP patterns.
@@ -68,8 +70,10 @@ Keep audio reactivity subtle — 3-6% scale variation and soft glow. Heavy pulsi
 
 To generate the audio data file:
 
+In this command the extractor ships with DemoForge's `hyperframes-creative` module; `<demoforge-dir>` is the DemoForge skill directory.
+
 ```bash
-python3 skills/hyperframes-creative/scripts/extract-audio-data.py audio.mp3 --fps 30 --bands 8 -o audio-data.json
+python <demoforge-dir>/references/hyperframes/hyperframes-creative/scripts/extract-audio-data.py audio.mp3 --fps 30 --bands 8 -o audio-data.json
 ```
 
 ## Combining Techniques
@@ -84,4 +88,4 @@ Caption motion uses standard HyperFrames runtime APIs. Use the canonical sources
 
 - **GSAP timeline + tween syntax** — `hyperframes-animation/adapters/gsap.md` (eases, position parameter, performance)
 - **`window.__hyperframes.fitTextFontSize` / `pretext`** — `hyperframes-core/references/determinism-rules.md` → Layout Contract (overflow prevention, per-frame text measurement)
-- **Audio data extraction** — generate via `python3 skills/hyperframes-creative/scripts/extract-audio-data.py audio.mp3 --fps 30 --bands 8 -o audio-data.json`, then load inline as shown in "Audio-Reactive Captions" above
+- **Audio data extraction** — generate via `python <demoforge-dir>/references/hyperframes/hyperframes-creative/scripts/extract-audio-data.py audio.mp3 --fps 30 --bands 8 -o audio-data.json`, then load inline as shown in "Audio-Reactive Captions" above

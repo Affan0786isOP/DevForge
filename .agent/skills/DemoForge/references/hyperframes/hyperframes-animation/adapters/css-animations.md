@@ -3,6 +3,8 @@ name: hyperframes-css-animations
 description: CSS animation adapter patterns for HyperFrames. Use when authoring CSS keyframes, animation-delay based timing, animation-fill-mode, animation-play-state, or CSS-only motion that HyperFrames must seek deterministically during preview and rendering.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # CSS Animations for HyperFrames
 
 HyperFrames can seek CSS keyframe animations through its `css` runtime adapter. Use this for simple repeated motifs, background motion, shimmer, glow, masks, and non-sequenced decoration.
@@ -112,7 +114,7 @@ Use CSS custom properties to avoid duplicating keyframes:
 
 The render engine needs to know the composition's total length. GSAP timelines report this automatically; CSS-only compositions have no timeline object, so the runtime infers duration from the longest running animation's computed end time (`animation-delay` + `animation-duration` × finite `animation-iteration-count`, per element with `data-start` added as an offset). `data-duration` on the root element is optional whenever every CSS animation on the page is finite — you don't need to add it just because the composition is CSS-driven.
 
-`animation-iteration-count: infinite` (or any unresolved/unbounded animation) has no finite end time, so it cannot be auto-inferred. If the composition's only animation is infinite, you **must** add `data-duration="<seconds>"` to the root `[data-composition-id]` element with your intended total length — `npx hyperframes lint` errors on this case (`root_composition_missing_duration_source`) precisely because there is nothing for the runtime to infer.
+`animation-iteration-count: infinite` (or any unresolved/unbounded animation) has no finite end time, so it cannot be auto-inferred. If the composition's only animation is infinite, you **must** add `data-duration="<seconds>"` to the root `[data-composition-id]` element with your intended total length — `npx hyperframes@0.10.63 lint` errors on this case (`root_composition_missing_duration_source`) precisely because there is nothing for the runtime to infer.
 
 ```html
 <div
@@ -131,8 +133,8 @@ The render engine needs to know the composition's total length. GSAP timelines r
 After editing CSS animation compositions:
 
 ```bash
-npx hyperframes lint
-npx hyperframes check
+npx hyperframes@0.10.63 lint
+npx hyperframes@0.10.63 check
 ```
 
 ## Credits And References

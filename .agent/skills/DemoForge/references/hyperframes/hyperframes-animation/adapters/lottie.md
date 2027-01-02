@@ -3,6 +3,8 @@ name: hyperframes-lottie
 description: Lottie and dotLottie adapter patterns for HyperFrames. Use when embedding lottie-web JSON animations, .lottie files, @lottiefiles/dotlottie-web players, registering instances on window.__hfLottie, or making After Effects exports deterministic in HyperFrames.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Lottie for HyperFrames
 
 HyperFrames can seek both `lottie-web` and dotLottie players through its `lottie` runtime adapter. Lottie is a strong fit because the animation timeline is already encoded in the asset; HyperFrames only needs a player object it can seek.
@@ -104,8 +106,8 @@ The render engine needs the composition's total length. GSAP timelines report du
 After editing a Lottie composition:
 
 ```bash
-npx hyperframes lint
-npx hyperframes check
+npx hyperframes@0.10.63 lint
+npx hyperframes@0.10.63 check
 ```
 
 ## Credits And References

@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Color grading — grade blocks and LUTs
 
 Use `grade` when you need a canonical HyperFrames grading/effects payload for
@@ -155,6 +157,6 @@ validates generated or downloaded cubes as it freezes them under
 `.media/luts/`.
 
 ```bash
-node skills/media-use/scripts/resolve.mjs --type lut --intent "teal orange blockbuster" --project . --json
-node skills/media-use/scripts/lib/cube-validate.mjs .media/luts/lut_001.cube
+node <SKILL_DIR>/scripts/resolve.mjs --type lut --intent "teal orange blockbuster" --project . --json
+node <SKILL_DIR>/scripts/lib/cube-validate.mjs .media/luts/lut_001.cube
 ```

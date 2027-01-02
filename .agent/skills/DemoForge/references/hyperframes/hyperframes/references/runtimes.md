@@ -1,6 +1,8 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Animation runtimes
 
-HyperFrames seeks each frame on its own, so motion must be a function of time, never of the previous frame. Full GSAP reference: `npx hyperframes docs gsap`.
+HyperFrames seeks each frame on its own, so motion must be a function of time, never of the previous frame. Full GSAP reference: `npx hyperframes@0.10.63 docs gsap`.
 
 ## GSAP facts that bite
 
@@ -71,4 +73,4 @@ the player, so rendering loads the SDK, WASM and animation from project files.
 </script>
 ```
 
-No `requestAnimationFrame` loop or timer as the clock.
+No `requestAnimationFrame` loop or timer as the clock. Never give `waitUntil` a promise that needs a timer (`setTimeout`, a sleep helper, a delay after `seeked`): in a render, timers run on film time and the next frame waits for the promise, so the render stalls.

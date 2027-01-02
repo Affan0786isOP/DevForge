@@ -1,4 +1,8 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Pitch round — the intent layer's divergent step
+
+> Historical HyperFrames reference, not part of DemoForge's production path: use [DemoForge Steps 1–4](../../../../SKILL.md). The workflow folders and scripts it names are not bundled, and it authorizes no skill installation or update.
 
 Everything else in the intent layer converges: recommended options, receipts, one question per field. This step diverges. An unformed request has nothing to converge on — "make us a video about the launch" answers no creative field, and asking `message` as a form question hands the user the very blank they came to have filled. So before the form, pitch: five concepts, sampled wide, offered once.
 

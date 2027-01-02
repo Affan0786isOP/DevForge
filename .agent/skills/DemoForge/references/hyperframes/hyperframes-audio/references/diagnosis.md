@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Diagnosing audio you cannot hear
 
 The symptom table in `SKILL.md` starts from "it sounds boomy". That presumes
@@ -154,8 +156,8 @@ When both clips are local authored `<audio>` elements with stable ids, use the
 CLI instead of transcribing that arithmetic by hand:
 
 ```bash
-npx hyperframes normalize-audio --reference target-audio --target user-audio
-npx hyperframes normalize-audio --reference target-audio --target user-audio --write
+npx hyperframes@0.10.63 normalize-audio --reference target-audio --target user-audio
+npx hyperframes@0.10.63 normalize-audio --reference target-audio --target user-audio --write
 ```
 
 The first command is a dry run. The second writes only the target's

@@ -1,4 +1,8 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Frame worker — core contract (shared by the narrative video workflows)
+
+> Historical HyperFrames reference, not part of DemoForge's production path: use [DemoForge Steps 1–4](../../../../SKILL.md). The workflow folders and scripts it names are not bundled, and it authorizes no skill installation or update.
 
 The workflow-agnostic half of every frame worker's role. Each workflow's packet builder (`scripts/frame-packets.mjs`) prepends this file to that workflow's `sub-agents/frame-worker.md` (the **delta**) to form `.hyperframes/frame-packets/_role.md` — a worker reads the two as one role. Editing guidance: a rule that applies to any frame worker belongs here, once; a workflow-specific rule belongs in that workflow's delta. (`music-to-video` has its own composition model and does not use this contract.)
 

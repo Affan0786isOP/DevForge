@@ -22,7 +22,7 @@ For motion patterns, scene blueprints, transitions, and CSS marker effects, use 
 
 1. If a project has a design spec, **read it first** and treat its frontmatter tokens as brand truth (colors, fonts, spacing, tone, constraints). Which file to read (precedence `frame.md` → `design.md` → `DESIGN.md`) and how to parse it (frontmatter = normative, prose = context) are defined once in [`references/design-spec.md`](references/design-spec.md) — resolve and load per that doc.
 2. If no design spec exists and the user asks for visual direction, choose a route:
-   - Ready-made frame-preset (optional) → `frame-presets/` (adopt a `FRAME.md` as `frame.md`; see `references/design-spec.md`)
+   - Ready-made frame-preset (optional) → `../hyperframes/assets/frame-presets/` (adopt a `FRAME.md` as `frame.md`; see `references/design-spec.md`)
    - Named style or mood → `references/visual-styles.md`
    - Fast defaults → `references/house-style.md`
    - Interactive selection → `references/design-picker.md`
@@ -33,7 +33,7 @@ For motion patterns, scene blueprints, transitions, and CSS marker effects, use 
 
 | Topic                                                                                                   | Read                                           |
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Adopt a ready-made frame-preset as `frame.md` (optional)                                                | `frame-presets/` · `references/design-spec.md` |
+| Adopt a ready-made frame-preset as `frame.md` (optional)                                                | `../hyperframes/assets/frame-presets/` · `references/design-spec.md` |
 | Default palettes, motion, typography, lazy defaults to question                                         | `references/house-style.md`                    |
 | Named style presets, mood-to-style routing                                                              | `references/visual-styles.md`                  |
 | Palette-specific color tokens                                                                           | `palettes/*.md`                                |
@@ -57,10 +57,10 @@ For motion patterns, scene blueprints, transitions, and CSS marker effects, use 
 
 `contrast-report.mjs` resolves helper packages from the current project first, then can bootstrap the bundled HyperFrames package version. Set `HYPERFRAMES_SKILL_PKG_VERSION=<version>` only when running the skill outside the bundled CLI/skill install and you need to pin that bootstrap version explicitly.
 
-Run from the repo root with explicit paths, for example:
+`<skill-dir>` is the DemoForge directory (the one with the top-level `SKILL.md`). Run from the project folder with explicit paths, for example:
 
 ```bash
-python skills/hyperframes-creative/scripts/extract-audio-data.py <audio-file>
+python <skill-dir>/references/hyperframes/hyperframes-creative/scripts/extract-audio-data.py <audio-file>
 ```
 
 Animation analysis (`animation-map.mjs`) lives in `hyperframes-animation/scripts/`.

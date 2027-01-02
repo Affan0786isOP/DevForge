@@ -1,26 +1,30 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Skill installation and freshness
+
+> Historical HyperFrames reference, not part of DemoForge's production path: use [DemoForge Steps 1–4](../../../../SKILL.md). The workflow folders and scripts it names are not bundled, and it authorizes no skill installation or update.
 
 Read this reference when installing or updating skills, diagnosing unexpected workflow behavior, or running HyperFrames setup in CI.
 
 HyperFrames installs the core set eagerly and workflow skills lazily.
 
 - **Core set:** `/hyperframes`, the `hyperframes-*` domain skills, and `/media-use`.
-- **Workflow skills:** installed when routing selects them through `npx hyperframes skills update <workflow-name>`.
+- **Workflow skills:** installed when routing selects them through `npx hyperframes@0.10.63 skills update <workflow-name>`.
 
 ## What `init` does
 
-`npx hyperframes init` checks GitHub and refreshes the core set plus other skills already installed. It does not install workflows that have never been used. A current install is a no-op. Offline or rate-limited checks degrade gracefully and do not fail project scaffolding.
+`npx hyperframes@0.10.63 init` checks GitHub and refreshes the core set plus other skills already installed. It does not install workflows that have never been used. A current install is a no-op. Offline or rate-limited checks degrade gracefully and do not fail project scaffolding.
 
 The `--skip-skills` CLI flag is temporarily ignored. CI and tests may opt out with `HYPERFRAMES_SKIP_SKILLS=1`.
 
 ## Diagnose and update
 
 ```bash
-npx hyperframes skills check
-npx hyperframes skills check --json
-npx hyperframes skills update
-npx hyperframes skills update <workflow-name>
-npx hyperframes skills
+npx hyperframes@0.10.63 skills check
+npx hyperframes@0.10.63 skills check --json
+npx hyperframes@0.10.63 skills update
+npx hyperframes@0.10.63 skills update <workflow-name>
+npx hyperframes@0.10.63 skills
 ```
 
 - `skills check` exits non-zero when an installed skill is stale or the core set is incomplete. Workflows available on demand but not installed are not failures.

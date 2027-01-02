@@ -28,9 +28,15 @@ Returns one line: `resolved <id> → <path> (<type>, <metadata>)`. All search no
 | `image` | photos, backgrounds (HeyGen asset search, 75k+ vectors)                             |
 | `icon`  | icons, symbols (transparent)                                                        |
 | `logo`  | official brand marks (svgl → simple-icons → GitHub avatar → favicon; never redrawn) |
-| `voice` | TTS voiceover (HeyGen free-usage path; optional local Kokoro)                       |
+| `voice` | TTS voiceover (HeyGen: remote, can cost money; local Kokoro)                        |
 | `grade` | measured correction candidate; broad polish/stylization follows Media Treatments    |
 | `lut`   | user-provided or explicitly chosen reusable validated `.cube` file                  |
+| `video` | generated avatar video (HeyGen, paid; optional local LTX)                           |
+| `brand` | brand colours and fonts read from the project's design spec                         |
+
+**Cost and privacy.** HeyGen voice and video are flagged paid: the text is sent to HeyGen and use past any free allowance is billed. `resolve` does not ask, so you do: confirm before an agent-initiated call, or use local Kokoro for voice. A call the user asked for just runs.
+
+**Licences.** When the user needs to find, clear or deliver an asset someone else made (photo, footage, music, font, 3D model, map, archive item), read [sourcing and licences](references/sourcing-and-licences.md) first. `resolve` records no licence.
 
 Before resolving fresh, list reusable candidates with `--candidates` and judge fit yourself — reuse rules, all flags, ingest (`--from`), and adopt are in `references/resolve.md`.
 
@@ -69,6 +75,8 @@ preview/render shader path.
 
 ## Be proactive — run a media opportunity pass
 
+Skip this pass inside a DemoForge run: DemoForge decides the media itself, and its HyperFrames contract (grades and blur prepared as local source assets) overrides the treatment guidance above.
+
 The human usually can't tell which media would lift the piece. You can. When you build or review a composition, do **one** grounded scan and then **ask once** — don't silently add, and don't nag per asset.
 
 Surface an opportunity only when a concrete signal is present:
@@ -90,6 +98,7 @@ Rules that keep this a help, not nagware: **grounded, not generic** (no signal �
 
 | Task                                                                      | Read                             |
 | ------------------------------------------------------------------------- | -------------------------------- |
+| licences, attribution, where to source photos, fonts, 3D, maps, archives  | `references/sourcing-and-licences.md` |
 | resolve / reuse / adopt / ingest, flags, cascade, inventory               | `references/resolve.md`          |
 | color grading, LUTs, smart grade (`--for`), grade-compare                 | `references/grading.md`          |
 | voiceover / TTS, music, SFX, captions, transcription (audio engine)       | `references/audio.md`            |

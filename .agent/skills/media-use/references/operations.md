@@ -71,6 +71,13 @@ a **side-by-side** (local vs HeyGen) is the honest way to let them choose.
 After any op: `resolve --from out.ext --type <type>` to register the derived
 asset (it records provenance and auto-promotes to the global cache).
 
+## Translate
+
+Pick by what the viewer needs:
+
+- **Translated subtitles (local, free):** transcribe in the spoken language (not a `.en` model, which silently translates), translate the cue text and keep the timings, then burn or mux the SRT with DemoForge's `caption.py --srt`.
+- **Translated speech (dubbing):** `heygen video-translate create --output-languages es --mode precision --wait`. It uploads the video to HeyGen and can cost money, so confirm first and check the people in it agreed to be dubbed. `heygen video-translate languages list` lists languages; `--request-schema` on `create` shows how to pass the source video ([CLI examples](https://github.com/heygen-com/heygen-cli/blob/main/codegen/examples/video-translate.yaml)).
+
 > ponytail: media-use doesn't re-wrap ffmpeg/heygen here, that's deliberate
 > (OP1). The value it adds is the ledger + global reuse on the _output_, via
 > `--from`. Add a thin `process` verb only if agents repeatedly fumble these
@@ -110,7 +117,9 @@ files as two real media layers and use the seek-safe GSAP timeline to reveal or
 crossfade between them. Use the realtime Bayer shader instead when the dither
 amount itself must animate continuously.
 
-## Transcription (default: Parakeet, better than whisper.cpp)
+## Transcription (Parakeet on Apple Silicon, whisper.cpp elsewhere)
+
+`parakeet-mlx` runs on Apple Silicon only. On Windows and Linux skip its install; transcription uses whisper.cpp.
 
 `transcribe.mjs` is the default local transcription path. It runs **NVIDIA
 Parakeet-TDT via parakeet-mlx**, which beats whisper.cpp on the Open ASR
@@ -125,7 +134,7 @@ engine directly.
 node <SKILL_DIR>/scripts/transcribe.mjs --input talk.mp4 --out talk.transcribe.json
 
 # equivalently, the hyperframes CLI has Parakeet built in (auto-detects it, whisper fallback):
-npx hyperframes transcribe talk.mp4 --engine parakeet   # or --engine auto (default)
+npx --no-install hyperframes transcribe talk.mp4 --engine parakeet   # or --engine auto (default)
 ```
 
 VERIFIED on 24GB: accurate, ~3s (cached) for 8s audio. Parakeet covers English +

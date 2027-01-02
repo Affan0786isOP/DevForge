@@ -15,6 +15,8 @@ description: >
 
 <!-- Modified by DevForge from heygen-com/hyperframes. -->
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # HyperFrames Audio
 
 A mix is a set of relationships, not a stack of processors. Two tracks that each
@@ -36,9 +38,10 @@ generation, and preprocessing.
 
 Constant `data-playback-rate` (`0.1..10`) is render-safe for picture and
 pitch-preserved sound when matching audio/video elements use the same timing,
-source offset, and rate. Source speed ramps are not supported because there is
-no rate envelope; preprocess a derived synchronized asset. HyperFrames does not
-provide automatic waveform sync or drift correction.
+source offset, and rate. For a speed ramp, put a `rate` lane in
+`data-automation` on the media (it overrides the constant rate) and give matching
+audio and video the same lane; see [speed changes](../hyperframes/references/motion.md).
+HyperFrames does not provide automatic waveform sync or drift correction.
 For copyable cut/crossfade/retime recipes, use `/hyperframes-core` → `../hyperframes-core/references/creator-editing-recipes.md`.
 
 Three attributes carry everything, on the audio/video element itself — or, for

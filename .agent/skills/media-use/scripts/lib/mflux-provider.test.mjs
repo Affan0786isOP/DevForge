@@ -1,5 +1,9 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, statSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { removeScratchDir } from "./freeze.mjs";
 import { mfluxImageGenerate } from "./mflux-provider.mjs";
 
 // 40GB clears the 32GB klein tier and the 8GB schnell tier below it; the 64GB
@@ -19,6 +23,8 @@ function stubExec({ failGenerateFor = [], failWhichFor = [] } = {}) {
       return "";
     }
     if (bin === "hf") return `Fetching 6 files...\n${SNAPSHOT}\n`;
+    // Every generate leaves a file behind, as a partial or a finished image.
+    writeFileSync(argv[argv.indexOf("--output") + 1], "png");
     if (failGenerateFor.some((id) => argv.join(" ").includes(id))) {
       const err = new Error("exit 1");
       err.stderr = "mlx.core.metal: out of memory";
@@ -123,52 +129,34 @@ const outputOf = (argv) => argv[argv.indexOf("--output") + 1];
 const attemptedOutputs = (calls) =>
   calls.filter(([bin]) => bin !== "which" && bin !== "hf").map(([, argv]) => outputOf(argv));
 
-test("a failed attempt's partial output is discarded before demoting", async (t) => {
+const generate = (exec) =>
+  mfluxImageGenerate("a red bicycle", { specs: bothTiersSpecs }, exec, () => true);
+
+test("a failed attempt's scratch folder is removed before demoting", async (t) => {
   t.mock.method(console, "error", () => {});
-  const unlinked = [];
   const { calls, exec } = stubExec({ failGenerateFor: ["flux2-klein-4b"] });
 
-  const result = await mfluxImageGenerate(
-    "a red bicycle",
-    { specs: bothTiersSpecs },
-    exec,
-    () => true,
-    (path) => unlinked.push(path),
-  );
+  const result = await generate(exec);
 
   assert.ok(result, "the schnell tier still produced an image");
-  assert.deepEqual(unlinked, [attemptedOutputs(calls)[0]], "the failed klein partial is removed");
+  const [klein, schnell] = attemptedOutputs(calls);
+  assert.equal(existsSync(dirname(klein)), false, "the failed klein partial is removed");
+  assert.equal(result.localPath, schnell);
+  assert.equal(result.cleanupDir, dirname(schnell));
+  assert.equal(existsSync(schnell), true, "the returned artifact must survive");
+  if (process.platform !== "win32") {
+    assert.equal(statSync(result.cleanupDir).mode & 0o777, 0o700);
+  }
+  removeScratchDir(result.cleanupDir);
 });
 
-test("every tier failing discards every partial, one per attempt", async (t) => {
+test("every tier failing leaves no scratch folder behind", async (t) => {
   t.mock.method(console, "error", () => {});
-  const unlinked = [];
   const { calls, exec } = stubExec({ failGenerateFor: ["flux2-klein-4b", "schnell"] });
 
-  const result = await mfluxImageGenerate(
-    "a red bicycle",
-    { specs: bothTiersSpecs },
-    exec,
-    () => true,
-    (path) => unlinked.push(path),
-  );
+  assert.equal(await generate(exec), null);
 
-  assert.equal(result, null);
-  assert.deepEqual(unlinked, attemptedOutputs(calls), "nothing is left behind");
-});
-
-test("a successful generation is never discarded", async () => {
-  const unlinked = [];
-  const { exec } = stubExec();
-
-  const result = await mfluxImageGenerate(
-    "a red bicycle",
-    { specs: bothTiersSpecs },
-    exec,
-    () => true,
-    (path) => unlinked.push(path),
-  );
-
-  assert.ok(result);
-  assert.deepEqual(unlinked, [], "the returned artifact must survive");
+  const outputs = attemptedOutputs(calls);
+  assert.equal(outputs.length, 2);
+  for (const output of outputs) assert.equal(existsSync(dirname(output)), false);
 });

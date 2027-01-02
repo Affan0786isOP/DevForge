@@ -37,7 +37,7 @@ fades use `/hyperframes-audio`.
 | Directional wipe cut or iris/reveal cut | Animate a mask/clip boundary across overlapping visual clips; `/hyperframes-animation` owns the handoff choreography.                                                                                                       |
 | Split-screen handoff                    | Keep both visual clips placed by core, then keyframe their inner crop/mask wrappers and divider geometry.                                                                                                                   |
 | Constant source retime                  | The [composition format](../hyperframes/references/format.md) defines normalized `data-playback-rate` (`0.1..10`) for render-safe picture and pitch-preserved sound. It is constant for the whole media element.                                                          |
-| Source speed ramps                      | Not supported: there is no time-varying playback-rate envelope. Preprocess a derived media asset, then place it through core.                                                                                               |
+| Source speed ramps                      | A `rate` lane in `data-automation` on the media (`t` in clip seconds, `v` 0.1–10); it overrides `data-playback-rate`. See [speed changes](../hyperframes/references/motion.md).                                          |
 | Freeze / hold                           | A visual pose, final source frame, or finished sub-composition can hold. Arbitrary mid-source freeze is not supported; preprocess a still/derived segment, place it as its own clip, then resume with another source range. |
 
 When editing picture and sound together, load `/hyperframes-core`, this skill for
@@ -211,15 +211,15 @@ Keyframe camera position, camera target, object transform, material opacity, sha
 ## CLI Proof
 
 ```bash
-npx hyperframes lint
-npx hyperframes check
-npx hyperframes keyframes .
-npx hyperframes keyframes . --json
-npx hyperframes keyframes . --runtime all
-npx hyperframes keyframes . --selector "<selector>" --shot "<file>" --samples <n>
-npx hyperframes keyframes . --selector "<selector>" --shot "<file>" --layout strip --from <t0> --to <t1>
-npx hyperframes keyframes . --shot "<file>" --ghost --angle <angle>
-npx hyperframes snapshot . --at <times>
+npx hyperframes@0.10.63 lint
+npx hyperframes@0.10.63 check
+npx hyperframes@0.10.63 keyframes .
+npx hyperframes@0.10.63 keyframes . --json
+npx hyperframes@0.10.63 keyframes . --runtime all
+npx hyperframes@0.10.63 keyframes . --selector "<selector>" --shot "<file>" --samples <n>
+npx hyperframes@0.10.63 keyframes . --selector "<selector>" --shot "<file>" --layout strip --from <t0> --to <t1>
+npx hyperframes@0.10.63 keyframes . --shot "<file>" --ghost --angle <angle>
+npx hyperframes@0.10.63 snapshot . --at <times>
 ```
 
 Choose `<selector>` for the real animated subject. Choose `<times>` for first frame, proof poses, final-minus-hold, and exact final. Choose `<angle>` only when depth must be proven.

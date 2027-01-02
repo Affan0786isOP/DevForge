@@ -3,6 +3,8 @@ name: hyperframes-animejs
 description: Anime.js adapter patterns for HyperFrames. Use when writing Anime.js animations or timelines inside HyperFrames compositions, registering animations on window.__hfAnime, making Anime.js seek-driven and deterministic, or translating Anime.js examples into render-safe HyperFrames HTML.
 ---
 
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Anime.js for HyperFrames
 
 HyperFrames can seek Anime.js instances through its `animejs` runtime adapter. The composition owns the animation objects; HyperFrames owns the clock.
@@ -119,8 +121,8 @@ Use GSAP for complex scene sequencing unless the user specifically asks for Anim
 After editing a composition that uses Anime.js:
 
 ```bash
-npx hyperframes lint
-npx hyperframes validate
+npx hyperframes@0.10.63 lint
+npx hyperframes@0.10.63 validate
 ```
 
 ## Credits And References

@@ -1,6 +1,8 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Composition format
 
-The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes docs compositions`, `docs data-attributes`, `docs troubleshooting`.
+The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes@0.10.63 docs compositions`, `docs data-attributes`, `docs troubleshooting`.
 
 ## Shape of a project
 
@@ -98,6 +100,8 @@ The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes 
 ## Variables
 
 - Declare an array of `{id, type, label, default}`: the video's own on `index.html`'s `<html>`, a scene or block file's on that file's `<html>` (or root element), where they stay inside each mount. Types: `string` (`placeholder`, `maxLength`), `number` (`min`, `max`, `step`, `unit`), `color`, `boolean`, `enum` (`options: [{value, label}]`).
+- Declare, then bind: every id used by a `data-var-*` attribute or `var(--id)` must be in `data-composition-variables`. An undeclared id silently keeps its fallback (`unknown_variable_binding`).
+- `check` warns `timeline_track_too_dense` when one file holds more than three timed elements: move coherent scenes into files under `compositions/`. It is a maintainability warning, not a render fault.
 - Bind without script: `data-var-text="id"`, `data-var-src="id"` (keep a real fallback `src` on media with audio), `var(--id)` in CSS; for logic, `window.__hyperframes.getVariables()` once at init.
 - Values are an object keyed by id. A host's `data-variable-values` sets one mount; Studio's Variables panel and batch renders set only the root's variables, so to vary a block, change its host's values. Variables can't change the root's `data-duration`.
 
@@ -117,7 +121,7 @@ The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes 
 - A fill on the composition root is dropped when the video has shader transitions or HDR media; put it on a full-bleed child.
 - `data-start="intro + 0.5"` starts after `intro` ends (spaces required). A typo, a missing id or a cycle silently resolves to 0, so snapshot what you time this way.
 - A clip nested inside another timed element counts its `data-start` from the composition, not from that element, and shows only while that element shows. `timeline` lists it under its parent and warns `never visible` when the windows miss (`lint`: `nested_clip_never_visible`).
-- `npx hyperframes timeline --json` lists every clip by kind with `absStart`, `absEnd`, `file`, `src`, `playbackRate`, `nested`, `host` and `durationSource`: read it instead of opening every file. It reads one level of nesting (a deeper scene shows `children=unread`); `laneError` means a `data-automation` or `data-fx-chain` that doesn't parse.
+- `npx hyperframes@0.10.63 timeline --json` lists every clip by kind with `absStart`, `absEnd`, `file`, `src`, `playbackRate`, `nested`, `host` and `durationSource`: read it instead of opening every file. It reads one level of nesting (a deeper scene shows `children=unread`); `laneError` means a `data-automation` or `data-fx-chain` that doesn't parse.
 
 ## Adding media
 

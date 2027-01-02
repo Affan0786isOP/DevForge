@@ -2,39 +2,11 @@
 
 # Text To Speech
 
-`npx hyperframes tts` synthesizes locally with Kokoro. It does not accept a
+`npx --no-install hyperframes tts` synthesizes locally with Kokoro. It does not accept a
 `--provider` or `--words` flag. For HeyGen audio plus word timestamps, use the
 bundled `heygen-tts.mjs` script below.
 
-> **Run the Preflight first — no credential is not a green light to silently use the local voice.** Before generating a voiceover, complete the sign-in **Preflight** (see `../SKILL.md` → Preflight): run `npx hyperframes auth status`, recommend signing in, and **STOP for the user's choice** (sign in for HeyGen voices, or continue offline with local Kokoro). This applies to a one-off "generate a voiceover" request just as much as inside a full workflow.
-
-## Narrating a HyperFrames docs video
-
-Anything that will sit on hyperframes.heygen.com uses one narrator, so the site
-does not sound like two products.
-
-|                |                                                |
-| -------------- | ---------------------------------------------- |
-| Voice          | **River** — "Relaxed, Neutral, Informative"    |
-| Provider       | ElevenLabs                                     |
-| `voice_id`     | `SAz9YHcvj6GT2YYXdXww`                         |
-| Model          | `eleven_multilingual_v2`                       |
-| Pace           | 145–155 words per minute, with room to breathe |
-| Music under it | about −31 LUFS, never masking the voice        |
-
-```bash
-curl -s -X POST "https://api.elevenlabs.io/v1/text-to-speech/SAz9YHcvj6GT2YYXdXww" \
-  -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" \
-  -d '{"text":"...","model_id":"eleven_multilingual_v2"}' -o take.mp3
-```
-
-This is the voice every user-journey film on the docs site already uses. Falling
-back to local Kokoro because a key was not to hand produces a film that sounds
-wrong beside the others — three docs videos were built that way and had to be
-re-voiced. If you cannot reach ElevenLabs, say so and stop rather than
-substituting a different voice.
-
-Use another voice only for a documented reason, and write the reason down.
+> **No credential is not a green light to silently use the local voice.** Before generating, run `npx --no-install hyperframes auth status` ([provider setup](../../references/setup-providers.md)). Without a credential, recommend signing in and **STOP for the user's choice** (sign in for HeyGen voices, or continue offline with local Kokoro). This applies to a one-off request just as much as inside a full workflow.
 
 ## Available routes
 
@@ -46,7 +18,7 @@ Use another voice only for a documented reason, and write the reason down.
 
 ```bash
 # Local Kokoro CLI
-npx hyperframes tts "Welcome to HyperFrames" -o narration.wav
+npx --no-install hyperframes tts "Welcome to HyperFrames" -o narration.wav
 ```
 
 ## Self-contained HeyGen (no CLI) — `scripts/heygen-tts.mjs`
@@ -64,18 +36,20 @@ walks up ≤5 dirs; only provider keys are read from it) → `~/.heygen/credenti
 `X-HeyGen-Source: cli`. OAuth CLI users can consume the web-plan free allowance
 (10 min/month) before paid usage; API keys follow normal API billing. If the
 only credential is an expired OAuth token it stops with a hint to run
-`npx hyperframes auth refresh`.
+`npx --no-install hyperframes auth refresh`.
+
+`<SKILL_DIR>` is the media-use skill directory.
 
 ```bash
-# Only needed if you haven't run `npx hyperframes auth login`:
+# Only needed if you haven't run `npx --no-install hyperframes auth login`:
 export HEYGEN_API_KEY=...   # or put it in a project .env
 
 # Synthesize + capture word timestamps in one call (skips a Whisper pass)
-node skills/media-use/audio/scripts/heygen-tts.mjs \
+node <SKILL_DIR>/audio/scripts/heygen-tts.mjs \
   "Welcome to HyperFrames." -o narration.wav --words narration.words.json
 
-node skills/media-use/audio/scripts/heygen-tts.mjs ./script.txt -o narration.wav
-node skills/media-use/audio/scripts/heygen-tts.mjs --list   # public starfish voices
+node <SKILL_DIR>/audio/scripts/heygen-tts.mjs ./script.txt -o narration.wav
+node <SKILL_DIR>/audio/scripts/heygen-tts.mjs --list   # public starfish voices
 ```
 
 - **Voice:** `--voice <id>` must be a **starfish** voice_id (`--list`, or `GET /v3/voices?engine=starfish`). v2-catalog ids are rejected with HTTP 400. Omit `--voice` (English) and it defaults to **Marcia** (`05f19352e8f74b0392a8f411eba40de1`, a fixed default so the choice is deterministic). Non-English with no `--voice` falls back to the first matching catalog voice.
@@ -112,7 +86,7 @@ Default `af_heart`. Curated picks:
 | Documentation     | `bf_emma`, `bm_george` |
 | Casual / social   | `af_heart`, `af_sky`   |
 
-Run `npx hyperframes tts --list` for the bundled set.
+Run `npx --no-install hyperframes tts --list` for the bundled set.
 
 ## Multilingual (Kokoro voice prefix → language)
 
@@ -131,8 +105,8 @@ The first letter of a Kokoro voice ID picks the phonemizer language; `--lang` ov
 | `z`    | Mandarin             |
 
 ```bash
-npx hyperframes tts "La reunión empieza a las nueve" --voice ef_dora
-npx hyperframes tts "Today is a nice day" --voice af_heart
+npx --no-install hyperframes tts "La reunión empieza a las nueve" --voice ef_dora
+npx --no-install hyperframes tts "Today is a nice day" --voice af_heart
 ```
 
 Valid `--lang` codes (only needed to override the voice's auto-detected language): `en-us`, `en-gb`, `es`, `fr-fr`, `hi`, `it`, `pt-br`, `ja`, `zh`.
@@ -164,4 +138,4 @@ When `--words <path>` is passed to a HeyGen call, the file is written in the sam
 ]
 ```
 
-For ElevenLabs / Kokoro, run `npx hyperframes transcribe narration.wav --model small.en` to get the same shape.
+For ElevenLabs / Kokoro, run `npx --no-install hyperframes transcribe narration.wav --model small.en` to get the same shape.
