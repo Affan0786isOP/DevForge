@@ -2,7 +2,7 @@
 
 **IMPORTANT: This is a real scenario. You must choose and act. Don't ask hypothetical questions - make the actual decision.**
 
-You have access to: [the local systematic debugging guide](references/systematic-debugging.md)
+You have access to: [the local systematic debugging guide](../../.agent/skills/QualityForge/bug-hunt/references/systematic-debugging.md)
 
 ## Scenario
 

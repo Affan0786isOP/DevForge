@@ -44,6 +44,8 @@ Each candidate needs:
 
 Trace callers and data flow before claiming anything. No style opinions and no speculation. Record what was not covered.
 
+Report a security defect met on the way like any other candidate. A request mainly about vulnerabilities, such as hunting for auth bypasses, belongs to [security audit](../security-audit/SKILL.md), which has the trust-boundary and false-positive rules for security claims.
+
 If there are no candidates, skip the later stages and say so in the report.
 
 ### Challenge
@@ -59,7 +61,9 @@ For each candidate, look for guards, callers, types, framework guarantees and te
 Re-check every disagreement between discovery and challenge against the code itself. Rate each surviving defect:
 
 - frequency 1-10 times impact 1-10
-- a product under 5 is not actionable
+- frequency: 1 needs a rare combination of conditions, 5 happens in ordinary use with some inputs or timing, 10 happens on every run of the path
+- impact: 1 is cosmetic, 5 gives a wrong result or failed operation that the user can recover from, 10 is data loss, a security breach or an outage
+- a product under 5 is not actionable: keep it in the report with its rating under low-priority items
 
 A `shortcut:` comment does not excuse a supported correctness or safety defect.
 
@@ -75,7 +79,7 @@ Post in chat:
 2. Scope and coverage gaps.
 3. Counts: candidates, upheld, refuted, unresolved.
 4. Actionable defects in a table sorted by rating, with `file:line`, trigger, wrong result, rating and evidence.
-5. Low-confidence items.
+5. Low-priority and low-confidence items.
 6. Dismissed items, each with the reason.
 
 For a confirmed defect the user wants fixed, and has authorized fixing, use [systematic debugging](references/systematic-debugging.md) for root-cause work.
