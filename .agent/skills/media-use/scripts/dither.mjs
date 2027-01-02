@@ -1,6 +1,9 @@
 #!/usr/bin/env node
+// Modified by DevForge from heygen-com/hyperframes.
 
 import { execFileSync, spawn } from "node:child_process";
+import "./lib/windows-exe-search.mjs";
+import { assertLiteralMediaPath, literalInputArgs } from "./lib/literal-media-input.mjs";
 import { once } from "node:events";
 import { existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { dirname, extname, resolve } from "node:path";
@@ -72,6 +75,7 @@ async function run() {
   if (!args.input || !args.out) throw new Error("--input and --out are required");
   const inputPath = resolve(args.input);
   const outPath = resolve(args.out);
+  assertLiteralMediaPath(outPath);
   if (!existsSync(inputPath)) throw new Error(`input file not found: ${inputPath}`);
   if (inputPath === outPath) throw new Error("--out must differ from --input");
 
@@ -120,7 +124,7 @@ async function run() {
 function probe(filePath) {
   const raw = execFileSync(
     "ffprobe",
-    ["-v", "error", "-print_format", "json", "-show_streams", "-show_format", "--", filePath],
+    ["-v", "error", "-print_format", "json", "-show_streams", "-show_format", ...literalInputArgs(filePath), "--", filePath],
     { encoding: "utf8", timeout: 10_000 },
   );
   const parsed = JSON.parse(raw);
@@ -145,6 +149,7 @@ function processImage(inputPath, outPath, metadata, options) {
       "-loglevel",
       "error",
       "-nostdin",
+      ...literalInputArgs(inputPath),
       "-i",
       inputPath,
       "-frames:v",
@@ -202,6 +207,7 @@ async function processVideo(inputPath, outPath, metadata, options) {
     "-loglevel",
     "error",
     "-nostdin",
+    ...literalInputArgs(inputPath),
     "-i",
     inputPath,
     "-map",
@@ -227,6 +233,7 @@ async function processVideo(inputPath, outPath, metadata, options) {
     metadata.fps,
     "-i",
     "-",
+    ...literalInputArgs(inputPath),
     "-i",
     inputPath,
     "-map",

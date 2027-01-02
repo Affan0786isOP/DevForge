@@ -18,8 +18,14 @@ engine already).
 ## Cut / trim: keep a slice
 
 ```bash
-ffmpeg -i in.mp4 -ss 00:00:12 -to 00:00:20 -c copy out.mp4   # 0:12–0:20, no re-encode
+# 0:12–0:20. Re-encodes, so the cut starts and ends where asked.
+ffmpeg -abort_on empty_output+empty_output_stream -ss 00:00:12 -to 00:00:20 -i in.mp4 -c:v libx264 -crf 18 -c:a aac out.mp4
 ```
+
+`-abort_on` makes an empty result (for example, times past the end) a failure
+instead of exit 0. Do not swap in `-c copy` to skip the re-encode unless the cut
+starts on a keyframe: stream copy can only start there, so it silently drops
+footage and can produce a file with no video.
 
 In-composition trimming usually needs **no new file**: a clip plays a sub-window
 via `data-media-start` + `data-duration` (see hyperframes-core). Only cut a
@@ -45,8 +51,8 @@ ffmpeg -f concat -safe 0 -i list.txt -c copy out.mp4
 ## Silence-cut / highlight: trim dead air, grab the best moment
 
 ```bash
-auto-editor in.mp4 --edit audio:threshold=4% -o tight.mp4   # pip install auto-editor
-scenedetect -i in.mp4 detect-adaptive list-scenes           # pip install scenedetect
+auto-editor in.mp4 --edit audio:threshold=4% -o tight.mp4   # pip install auto-editor==31.14.0
+scenedetect -i in.mp4 detect-adaptive list-scenes           # pip install scenedetect==0.7.4
 ```
 
 ## Transforms with a quality choice (process)
@@ -115,7 +121,7 @@ Parakeet's sub-word tokens), feeding transcript-cut, captions, and the audio
 engine directly.
 
 ```bash
-# install once: uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx
+# install once: uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx==0.8.2
 node <SKILL_DIR>/scripts/transcribe.mjs --input talk.mp4 --out talk.transcribe.json
 
 # equivalently, the hyperframes CLI has Parakeet built in (auto-detects it, whisper fallback):
