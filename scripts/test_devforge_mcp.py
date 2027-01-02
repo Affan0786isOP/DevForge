@@ -432,6 +432,24 @@ class Protocol(unittest.TestCase):
 
         self.assertEqual(asyncio.run(over_stdio()), -32602)
 
+    def test_current_protocol_path_is_guarded_too(self):
+        from starlette.testclient import TestClient
+
+        version = "2026-07-28"
+        meta = {"io.modelcontextprotocol/protocolVersion": version, "io.modelcontextprotocol/clientCapabilities": {},
+                "io.modelcontextprotocol/clientInfo": {"name": "t", "version": "1"}}
+
+        def call(client, name, arguments, **headers):
+            return self.post(client, "tools/call", {"name": name, "arguments": arguments, "_meta": meta},
+                             **{"MCP-Protocol-Version": version, "Mcp-Method": "tools/call", "Mcp-Name": name}, **headers)
+
+        with TestClient(m.http_app(), base_url="https://example.com") as client:
+            good = call(client, "search", {"query": "color-expert"})
+            self.assertEqual(good.json()["result"]["resultType"], "complete", good.text)
+            self.assertEqual(call(client, "no_such_tool", {}).json()["error"]["code"], -32602)
+            self.assertTrue(call(client, "search", {"query": "x", "limit": "5"}).json()["result"]["isError"])
+            self.assertEqual(call(client, "search", {"query": "x"}, Origin="https://unrelated.example").status_code, 403)
+
     def test_wire_responses_stay_under_the_cap(self):
         from starlette.testclient import TestClient
 
