@@ -127,7 +127,10 @@ unscaled SVG space.
 `app.js` reads the zoom level as `outerWidth / innerWidth`. Never size the
 shell from the viewport alone: zoom shrinks the viewport by the same factor, so
 the two cancel and text stops growing. A docked side panel also reads as zoom.
-A browser that scales `outerWidth` with zoom keeps the old, non-enlarging fit.
+Firefox (Gecko) multiplies `outerWidth` by page zoom and embedded frames have no
+`outerWidth` of their own, so neither can detect zoom. Those fall back to plain
+responsive flow without desktop scaling (`data-no-zoom-detect`), keeping desktop
+type ceilings below 768 px so text still enlarges at every step.
 
 Layout breakpoints are container queries on the shell, so they follow design
 pixels, not the viewport. Use `cqw`, not `vw`, inside them, and `@media` only

@@ -442,5 +442,58 @@ with sync_playwright() as pw:
             r.top >= -1 && r.bottom <= innerHeight + 1 && el.scrollWidth <= el.clientWidth
         }"""), width
         z.close()
+    # Firefox multiplies outerWidth by page zoom, so zoom cannot be detected.
+    # It must use plain responsive flow and still enlarge text at every step.
+    firefox_text = ["h1", ".hero > p:not(.instruction)", "#line", "#how p",
+                    ".find h2", "#setup h2", "#questions h2", ".head h3",
+                    "header .brand", ".tagline"]
+    firefox_ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0"
+    for width, height in [(1280, 800), (1366, 768), (1920, 1080), (2560, 1440)]:
+        fc = browser.new_context(viewport=None, reduced_motion="reduce", user_agent=firefox_ua)
+        fc.add_init_script("Object.defineProperty(window,'outerWidth',{get:()=>innerWidth,configurable:true})")
+        z = fc.new_page()
+        z.set_default_timeout(5000)
+        z.on("pageerror", lambda error: errors.append(str(error)))
+        window = fc.new_cdp_session(z)
+        previous = start = None
+        for zoom in [1, 1.1, 1.25, 1.5, 1.75, 2]:
+            at = ("firefox", width, zoom)
+            window.send("Emulation.setDeviceMetricsOverride", {
+                "width": round(width / zoom), "height": round(height / zoom),
+                "screenWidth": width, "screenHeight": height,
+                "deviceScaleFactor": zoom, "mobile": False})
+            if not previous:
+                window.send("Browser.setWindowBounds", {
+                    "windowId": window.send("Browser.getWindowForTarget")["windowId"],
+                    "bounds": {"width": width, "height": height}})
+                z.goto(url)
+            else:
+                z.reload()
+            z.evaluate("document.fonts.ready")
+            assert z.evaluate("""() => {
+              const shell = document.querySelector('.page-shell')
+              return !shell.hasAttribute('data-baseline') &&
+                shell.hasAttribute('data-no-zoom-detect') &&
+                !shell.style.zoom && getComputedStyle(shell).zoom === '1'
+            }"""), at
+            now = z.evaluate(sizes, firefox_text)
+            if previous:
+                assert all(b > 1.02 * a for a, b in zip(previous, now)), (at, previous, now)
+            previous, start = now, start or now
+            assert z.evaluate("document.documentElement.scrollWidth <= innerWidth"), at
+        assert all(b >= 1.8 * a for a, b in zip(start, now)), ("firefox", width, start, now)
+        if width in (1280, 1366):
+            z.locator("#menu").click()
+            z.locator('#links a[href="#how"]').click()
+            expect(z.locator("#links")).not_to_be_visible()
+            z.locator("input[type=search]").fill("security audit")
+            z.locator('[data-skill="security-audit"]').press("Enter")
+            expect(z.locator("#panel")).to_be_visible()
+            assert z.locator("#panel").evaluate("""el => {
+              const r = el.getBoundingClientRect()
+              return r.left >= -1 && r.right <= innerWidth + 1 &&
+                r.top >= -1 && r.bottom <= innerHeight + 1 && el.scrollWidth <= el.clientWidth
+            }"""), ("firefox", width)
+        fc.close()
     assert not errors, errors
     print("Catalogue browser checks passed")

@@ -14,17 +14,24 @@ function measureHeader() {
   if (shell.hasAttribute('data-baseline'))
     shell.style.setProperty('--header-height', header.getBoundingClientRect().height / baselineScale + 'px')
 }
+// Firefox multiplies outerWidth by page zoom and frames have no outerWidth of
+// their own, so neither can detect browser zoom. Use plain responsive flow
+// there so native zoom still enlarges text at every step.
+function canDetectZoom() {
+  return window === top && !/\bGecko\/\d/.test(navigator.userAgent)
+}
 // Browser zoom shrinks innerWidth but leaves outerWidth alone, so their ratio
-// is the zoom level. Window borders keep it just above 1 at 100%. A frame has
-// no outerWidth of its own.
+// is the zoom level. Window borders keep it just above 1 at 100%.
 // shortcut: a docked side panel reads as zoom, revisit if browsers expose it
 function zoomLevel() {
-  const ratio = window === top ? outerWidth / innerWidth : 1
+  const ratio = outerWidth / innerWidth
   return ratio > 1.05 ? ratio : 1
 }
 function updateBaseline() {
-  const zoom = zoomLevel()
+  const detectable = canDetectZoom()
+  const zoom = detectable ? zoomLevel() : 1
   const desktop =
+    detectable &&
     innerWidth * zoom >= 768 &&
     !shell.hasAttribute('data-disable-scaling') &&
     CSS.supports('zoom', '1.1')
@@ -34,6 +41,7 @@ function updateBaseline() {
   baselineScale = !desktop ? 1 : innerWidth < 768 ? Math.max(1, Math.min(fit, innerWidth / 400)) : fit
   shell.toggleAttribute('data-baseline', desktop)
   shell.toggleAttribute('data-zoomed', desktop && zoom > 1)
+  shell.toggleAttribute('data-no-zoom-detect', !detectable)
   shell.style.zoom = desktop && baselineScale !== 1 ? String(baselineScale) : ''
   if (desktop) {
     shell.style.setProperty('--stage-height', innerHeight / baselineScale + 'px')
