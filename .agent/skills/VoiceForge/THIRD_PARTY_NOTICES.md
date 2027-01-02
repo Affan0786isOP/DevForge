@@ -17,4 +17,4 @@ The original `LICENSE.txt` and `NOTICE` are included with the Sloptrim detector.
 
 ## DevForge's legacy Humanizer
 
-The pre-existing DevForge Humanizer package is a historical derivative of Siqi Chen's Blader Humanizer and remains under its included MIT license. Its local 4.1.0 version label identifies the 32-pattern derivative. Its recovered source files are kept in `.agent/skills/VoiceForge/legacy-humanizer/`.
+The pre-existing DevForge Humanizer package (formerly `.agent/skills/VoiceForge/legacy-humanizer/`, local version label 4.1.0, 32-pattern derivative) was retired after migrating its unique rules into the Blader wrapper; attribution to Siqi Chen's Blader Humanizer remains under `blader-rewrite/LICENSE` (MIT).

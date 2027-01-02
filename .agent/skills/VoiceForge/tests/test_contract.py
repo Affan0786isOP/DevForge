@@ -39,24 +39,35 @@ class HumanizationContractTests(unittest.TestCase):
             with self.subTest(override=override):
                 self.assertIn(override, wrapper)
 
-    def test_all_four_catalogue_counts_are_pinned(self):
-        legacy = (ROOT / "legacy-humanizer/references/patterns.md").read_text(encoding="utf-8")
+    def test_catalogue_counts_and_migrated_legacy_rules_are_pinned(self):
         blader = (ROOT / "blader-rewrite/UPSTREAM-SKILL.md").read_text(encoding="utf-8")
+        wrapper = (ROOT / "blader-rewrite/SKILL.md").read_text(encoding="utf-8")
         shir = (ROOT / "shir-validation/references/patterns.md").read_text(encoding="utf-8")
         sloptrim = (ROOT / "sloptrim-validation/references/patterns.md").read_text(encoding="utf-8")
-        self.assertEqual(len(re.findall(r"^### \d+\.", legacy, re.M)), 32)
         self.assertEqual(len(re.findall(r"^### \d+\.", blader, re.M)), 26)
         self.assertEqual(len(re.findall(r"^### P\d+\.", shir, re.M)), 39)
         self.assertEqual(len(re.findall(r"^### \d+\.", sloptrim, re.M)), 71)
+        # VOICE-08: unique rules from the retired 32-pattern legacy-humanizer package
+        # remain enforced in Blader's Local additions.
+        for migrated in (
+            "does not establish",
+            "Superficial balance",
+            "False ranges",
+            "Leaked tool residue",
+            "Unfilled template slots",
+            "very small table",
+        ):
+            with self.subTest(migrated=migrated):
+                self.assertIn(migrated, wrapper)
 
-    def test_legacy_entrypoint_points_to_voiceforge(self):
-        entry = ROOT / "legacy-humanizer/SKILL.md"
-        text = entry.read_text(encoding="utf-8")
-        self.assertIn("name: humanizer", text)
-        self.assertIn("license: MIT", text)
-        self.assertIn("[VoiceForge](../SKILL.md)", text)
-        self.assertTrue((entry.parent / "../SKILL.md").is_file())
-        self.assertNotIn("Zero Em Dashes", text)
+    def test_humanizer_alias_routes_to_voiceforge(self):
+        policy = json.loads((ROOT.parents[2] / "routing/policy.json").read_text(encoding="utf-8"))
+        self.assertFalse((ROOT / "legacy-humanizer").exists())
+        self.assertNotIn("humanizer", policy)
+        self.assertIn("humanizer", policy["voiceforge"].get("aliases", []))
+        router = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("humanizer", router)
+        self.assertNotIn("Zero Em Dashes", router)
 
     def run_preservation_check(self, before, after):
         with tempfile.TemporaryDirectory() as temp:

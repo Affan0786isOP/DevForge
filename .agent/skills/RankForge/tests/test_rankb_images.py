@@ -11,7 +11,6 @@ SEO = Path(__file__).resolve().parents[1]
 DOCS = [
     SEO / "seo-images" / "SKILL.md",
     SEO / "seo-images" / "references" / "image-generation.md",
-    SEO / "seo-image-gen" / "SKILL.md",
 ]
 LABEL = "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
 

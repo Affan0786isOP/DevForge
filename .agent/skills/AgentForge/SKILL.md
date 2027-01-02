@@ -25,7 +25,7 @@ Activate only after AutoForge has selected real subagent dispatch for independen
 | Prepare self-contained task instructions and define outputs | `references/handoff-contracts.md` |
 | Coordinate progress, recover failures, reconcile results, verify and integrate | `references/coordination-and-verification.md` |
 | Execute an approved implementation plan through implementer/reviewer cycles | `subagent-driven-development/SKILL.md` |
-| Dispatch independent investigations or changes concurrently | `dispatching-parallel-agents/SKILL.md` |
+| Dispatch independent investigations or changes concurrently | `references/orchestration-patterns.md` (parallel fan-out / fan-in) |
 
 Load only the selected specialist and references required for the current decision.
 
