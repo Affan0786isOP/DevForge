@@ -6,18 +6,13 @@ Use when reviewing existing UI — yours or someone else's — or self-checking 
 
 Read this before you start flagging things.
 
-When 326 candidate tells were rated by three judges working from deliberately different lenses
-(base-rate, forensic, gestalt), only **32 — 9.8% — were unanimously high-signal.** 17.5% were
-unanimously noise. Pairwise agreement was 64–72%.
+Reviewers looking through different lenses (base-rate, forensic, gestalt) frequently disagree on
+individual candidate tells. Any confident list of tells, including the ones in this skill, is a
+small set of strong signals wrapped in many judgment calls.
 
-Three judges who all accept the phenomenon is real agree on about one item in ten. **The remaining
-two-thirds is contested.** Any confident list of tells, including the ones in this skill, is a
-minority of firm items wrapped in a majority of plausible assertion.
-
-The gestalt judge returned less than half as many high ratings as the other two. That is the
-syndrome model showing up in data: asked "does this convict on its own?", most individual elements
-don't. A rounded card doesn't. Inter doesn't. A blurred sticky header doesn't. What convicts is
-fourteen of them arriving together, none of them chosen.
+From a holistic view, most individual elements do not convict on their own. A rounded card doesn't.
+Inter doesn't. A blurred sticky header doesn't. What convicts is many of them arriving together,
+none of them chosen.
 
 **So: report co-occurrence, not items.** "Fourteen properties on this page are framework defaults"
 is a finding. "This uses Inter" is not.

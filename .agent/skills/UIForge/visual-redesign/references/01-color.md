@@ -109,7 +109,7 @@ Dark mode is not an inversion, and it is not `#0a0a0a` with white text.
   every layer above the ground has to be lighter, and you've spent your floor.
 - **Shadows barely work on dark grounds.** Elevation reads through surface lightness instead. This
   is the main structural difference from light mode, and it's why a naive inversion looks flat.
-- **Reduce text weight slightly.** Light-on-dark blooms optically; the same weight reads heavier.
+- **Recheck text weight.** Follow the dark-surface type rule in [UI Craft typeset](../../ui-craft/references/typeset.md).
 - **Desaturate accents.** A hue at full chroma on a dark ground vibrates. Pull chroma down and
   raise lightness.
 - Set `color-scheme: dark` on the root so form controls, scrollbars, and the caret follow.

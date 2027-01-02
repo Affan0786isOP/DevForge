@@ -26,7 +26,7 @@ Evaluate what part of the landing page is being built or redesigned, and consult
 ## Core Universal Invariants
 - **No AI Slop / Generic Grids:** Avoid defaulting to a standard 3-card equal-height grid with centered icon + bold heading + paragraph. Choose asymmetry when it clarifies hierarchy; equal or repeated layouts remain valid when they make genuinely parallel content easier to compare.
 - **Coherent Color System:** Start with one product-appropriate accent and a coherent neutral ramp; define enough tonal values for accessible text, surfaces and borders. Semantic status colors may be added when the interface needs them. Do not treat this as a limit on the number of tonal values, and do not add unrelated hues or gradients for decoration.
-- **Viewport Typography:** Hero headings use viewport-relative units (clamp(...)) to ensure monumental scale without overflowing.
+- **Fluid Typography:** Hero headings may use `clamp()` with a `rem` term in the middle value and a maximum of at most 2.5 times the minimum; check 200% zoom. Never size text in viewport units alone.
 - **Content Precedence:** Use verified product content and real evidence where available. For prototypes, use clearly labelled illustrative placeholders. Never fabricate customer logos, testimonials, metrics, performance claims or endorsements.
 
 

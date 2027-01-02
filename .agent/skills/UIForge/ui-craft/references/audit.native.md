@@ -76,7 +76,7 @@ Score against the loaded platform reference(s), including their slop tests. **Ch
 | 5 | Adaptivity | ? | |
 | **Total** | | **??/20** | **[Rating band]** |
 
-**Rating bands**: 18-20 Excellent (minor polish), 14-17 Good (address weak dimensions), 10-13 Acceptable (significant work needed), 6-9 Poor (major overhaul), 0-5 Critical (fundamental issues)
+**Rating bands**: 18-20 Excellent (minor polish), 14-17 Good (address weak dimensions), 10-13 Acceptable (significant work needed), 6-9 Poor (major overhaul), 0-5 Critical (fundamental issues). A P0 or P1 issue caps the word at Acceptable; the score stays.
 
 ### Platform Conformance Verdict
 **Start here.** Pass/fail: does this read as a native app or a ported website? List specific violations. Be brutally honest.

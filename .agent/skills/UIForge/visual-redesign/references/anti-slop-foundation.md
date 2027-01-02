@@ -1,9 +1,5 @@
 # Anti-Slop Foundation & Design Conditioning
 
-## Anti-Slop Foundation & Design Conditioning
-
-# Anti-Slop (AJONAI)
-
 ## The one idea
 
 A tell is not ugliness, and not popularity. **A tell is a choice whose frequency is invariant to
@@ -36,10 +32,9 @@ process below as durable.
 
 ## Non-negotiable: decide before generating
 
-The only intervention with evidence behind it is front-loading constraints into the **first**
-generation. Correcting afterwards measurably underperforms starting from a stronger instruction,
-and generic output is the *mode* of the distribution rather than an unlucky draw — so retrying,
-regenerating, and raising temperature do not escape it. Only changing the conditioning moves it.
+Front-load constraints into the **first** generation rather than trying to polish away inherited
+defaults afterwards. Retrying or raising temperature tends to stay near the same generic output;
+changing the brief and constraints moves it.
 
 **Before writing any markup, write the decision sheet.** Use the complete eight-field template in [`00-decision-sheet.md`](00-decision-sheet.md) as the single source of truth. Do not maintain a second, abbreviated template here.
 
@@ -51,9 +46,8 @@ Read `00-decision-sheet.md` for how to fill each line, with worked examples.
 
 ## Weight interaction states above appearance
 
-The counterintuitive finding, and the one that most separates this skill from others: when a large
-pool of candidate tells was adversarially audited, **motion and interaction states had the highest
-survival rate; hero composition and iconography had the lowest.**
+In practice, missing interaction states are often a clearer sign of an unfinished or generated page
+than hero composition or iconography.
 
 A screenshot of a generated page is usually fine. The giveaway is that it is **inert**. Missing
 `:active`, no `:focus-visible`, no disabled styling, no loading, empty, or error state, untouched
@@ -114,8 +108,8 @@ Other anti-slop rulesets contain real defects. Do not reproduce them:
   that scores them as positives misfires on hand-built amateur sites, which are exactly the pages
   most likely to be falsely accused.
 - **Don't claim a single element proves authorship.** Individual properties are weak evidence;
-  co-occurrence is strong. When three independent judges rated a large pool of candidate tells,
-  under 10% were unanimously high-signal. Say "this reads as inherited," never "this is AI."
+  co-occurrence is strong. Independent reviewers often disagree on isolated tells, so say "this
+  reads as inherited," never "this is AI."
 
 ## Working rules
 

@@ -1,11 +1,6 @@
----
-name: awwwards-sections
-description: Below-the-fold landing page sections pipeline. Companion to `hero.md`. Covers feature showcases, social proof, pricing, process/how-it-works, case studies, stats/metrics, CTA banners, FAQs, footers, and visual breaks. Includes diagnostics for generic equal-card grids, repeated icon-heading-paragraph patterns, unrelated stock imagery and ungrounded AI-purple gradients; these are warning signs, not bans when the brief justifies them. Each section has named optional architectures, CSS examples, page-level sequencing guidance and a final composition diff.
----
-
 # Awwwards-Tier Landing Page Sections
 
-> This skill covers EVERYTHING BELOW THE HERO. It does not govern hero sections (use `hero.md` for that) or animations/micro-interactions (route through the AnimForge composite at `.agent/skills/AnimForge/SKILL.md`). It fires when the user asks for a full landing page, additional sections, feature blocks, pricing, testimonials, footers, or any below-the-fold content.
+> Everything below the hero: not hero sections (use `hero.md`) or animations and micro-interactions (route through the AnimForge composite at `.agent/skills/AnimForge/SKILL.md`).
 
 > **Pairing rule:** When building a full landing page, run `hero.md` for the hero, then this skill for every section below it. If motion is requested, let AnimForge select the appropriate specialist and layer its guidance on top.
 
@@ -13,26 +8,7 @@ description: Below-the-fold landing page sections pipeline. Companion to `hero.m
 
 ## The Pipeline
 
-```
-┌──────────────────────────────────────────────────────────────────────────┐
-│                                                                          │
-│   BRIEF IN ──→ Phase 1: Page Read ──→ Phase 2: Section Sequence         │
-│                  (extract page goals,    (pick sections, order them,     │
-│                   audience, conversion    assign architectures)          │
-│                   intent)                                                │
-│                                                                          │
-│                              ──→ Phase 3: Build Section by Section       │
-│                                   (typography, layout, content,          │
-│                                    transitions between sections)         │
-│                                                                          │
-│                              ──→ Phase 4: Page Composition Diff          │
-│                                   (rhythm, variety, conversion flow,     │
-│                                    anti-slop audit)                      │
-│                                                                          │
-│   Each phase has a ✓ Quality Gate. Failing a gate blocks the next.       │
-│                                                                          │
-└──────────────────────────────────────────────────────────────────────────┘
-```
+Page read (goal, audience, objections), section sequence (pick and order), build section by section (type, layout, content, transitions), then a full-page composition diff (rhythm, conversion flow, generic patterns). Check each phase's quality gate before the next.
 
 ---
 
@@ -146,20 +122,11 @@ Use this only when the content has genuinely different levels of importance or d
 
 An asymmetric grid where the primary feature gets 2x the space. NOT a uniform grid - one cell dominates, others support.
 
-```
-[section container: py-24 lg:py-32, max-w-7xl mx-auto px-6]
-  [section eyebrow: small mono label, muted]
-  [section heading: text-4xl lg:text-5xl, max-w-3xl, mb-16]
-  [bento grid: grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6]
-    [primary cell: col-span-2, row-span-2, rounded-2xl, p-8-12, bg-subtle]
-      [feature visual: product screenshot or illustration, 60% of cell]
-      [feature text: heading + 1-2 line description below]
-    [secondary cell: rounded-2xl, p-6-8, bg-subtle]
-      [icon or small visual]
-      [heading + description]
-    [secondary cell: ...]
-    [accent cell: different bg tone or bordered, same structure]
-```
+Layout intent:
+
+- A section heading, then an asymmetric grid.
+- One primary cell, about twice the area of the others, mostly the real product visual with a heading and a line or two.
+- Smaller cells carry one feature each. Vary the content (visual, figure, quote) instead of repeating icon plus text.
 
 ```css
 /* BLUEPRINT: Bento grid
@@ -199,16 +166,11 @@ An asymmetric grid where the primary feature gets 2x the space. NOT a uniform gr
 
 Each feature gets its own full-width row with alternating layout direction. Left-right, right-left, left-right. Each row is a mini-split with a large visual on one side and text on the other.
 
-```
-[section container: py-24 lg:py-32, space-y-24 lg:space-y-32]
-  [feature row 1: grid grid-cols-1 lg:grid-cols-2 gap-12 items-center]
-    [text side: heading + description + optional bullet points]
-    [visual side: product screenshot, rounded-2xl, theme elevation token (light/dark behavior from the active theme)]
-  [feature row 2: grid grid-cols-1 lg:grid-cols-2 gap-12 items-center]
-    [visual side: product screenshot] ← ORDER REVERSED
-    [text side: heading + description]
-  [feature row 3: repeat pattern]
-```
+Layout intent:
+
+- One row per feature: text beside a large visual.
+- Swap the visual's side on alternate rows at wide widths; keep the text first in the DOM.
+- Leave clearly more space between rows than inside a row.
 
 ⚠ **Drift Warning:** The alternation MUST be visual, not just CSS order. On desktop, the image physically sits on the opposite side. Use `lg:order-1` / `lg:order-2` to control visual placement independent of DOM order (DOM order should be text-first for accessibility).
 
@@ -220,15 +182,11 @@ Each feature gets its own full-width row with alternating layout direction. Left
 
 One massive visual (product screenshot, video embed, interactive demo) centered with minimal text above. The visual IS the section.
 
-```
-[section container: py-24 lg:py-32, max-w-6xl mx-auto px-6, text-center]
-  [eyebrow: mono label]
-  [heading: text-3xl lg:text-4xl, max-w-2xl mx-auto, mb-4]
-  [subtext: text-lg, muted, max-w-xl mx-auto, mb-12]
-  [visual: rounded-2xl overflow-hidden, border border-white/10]
-    [product screenshot or video, full-width within container]
-  [optional floating detail cards: absolute positioned, showing UI details]
-```
+Layout intent:
+
+- A short heading and one supporting sentence.
+- One large visual (screenshot, video or working demo) as the focus.
+- Detail callouts only when they point at something real in the visual.
 
 ---
 
@@ -244,12 +202,10 @@ Answers "who else trusts this?" - the single most powerful conversion element af
 
 A single horizontal row of verified client logos, muted to grayscale, on a slightly different background tone. A large “Trusted by” heading is usually unnecessary; use a label only when it adds context.
 
-```
-[section: py-12 lg:py-16, border-y border-white/5 (dark) or border-black/5 (light)]
-  [optional small label: "Trusted by teams at" - text-xs, muted, uppercase, tracking-wide, mb-6, text-center]
-  [logo row: flex items-center justify-center gap-12 lg:gap-16, flex-wrap]
-    [each logo: h-6 lg:h-8, opacity-40, grayscale; optional hover feedback is capability-gated in CSS]
-```
+Layout intent:
+
+- One quiet row of verified logos that wraps on narrow screens.
+- A label only when it adds context.
 
 ```css
 /* BLUEPRINT: Logo strip
@@ -274,22 +230,11 @@ A single horizontal row of verified client logos, muted to grayscale, on a sligh
 
 Use 2-3 large testimonial cards in an asymmetric layout only when verified testimonials exist and one quote has a clear reason to lead (relevance, specificity or evidence). If the quotes are equally important, choose a balanced layout instead. Use the real name, title and approved portrait only when supplied or verifiable; never fabricate a person, quote, customer relationship or endorsement. For prototypes, label illustrative examples as sample content.
 
-```
-[section container: py-24 lg:py-32, max-w-7xl mx-auto px-6]
-  [section heading: left-aligned or centered, mb-16]
-  [testimonial grid: grid grid-cols-1 lg:grid-cols-3 gap-6]
-    [featured card: lg:col-span-2, bg-subtle, rounded-2xl, p-8-10]
-      [large quote: text-xl lg:text-2xl, font-medium, leading-relaxed, mb-6]
-      [author row: flex items-center gap-4]
-        [avatar: w-12 h-12 rounded-full]
-        [name + title: text-sm]
-    [secondary card: bg-subtle, rounded-2xl, p-8]
-      [quote: text-base, mb-6]
-      [author row]
-    [secondary card: bg-subtle, rounded-2xl, p-8]
-      [quote: text-base, mb-6]
-      [author row]
-```
+Layout intent:
+
+- A heading, then one dominant quote beside two supporting quotes.
+- Each quote carries its verified author and role; a portrait only when approved.
+- One column on narrow screens, dominant quote first.
 
 ⚠ **Drift Warning:** This cascade is intentionally asymmetric: one quote must be visually dominant. If no quote deserves that emphasis, do not force a cascade—use a balanced layout for parallel testimonials. Avoid identical centered cards when they obscure meaningful differences; do not invent differences just to vary sizes.
 
@@ -301,16 +246,10 @@ Use 2-3 large testimonial cards in an asymmetric layout only when verified testi
 
 3-4 large numbers in a horizontal strip, each with a tiny label below. Numbers are the largest text on the page outside the hero heading. Let the numbers breathe.
 
-```
-[section: py-16 lg:py-24, border-y border-white/5]
-  [metrics row: grid grid-cols-2 lg:grid-cols-4 gap-8, max-w-5xl mx-auto, text-center]
-    [metric]
-      [number: text-4xl lg:text-5xl, font-semibold, tracking-tight]
-      [label: text-sm, muted, mt-2]
-    [metric]
-      [number] [label]
-    ...
-```
+Layout intent:
+
+- Three or four figures in a row, two per row on narrow screens.
+- Each figure has a label saying what it counts, and over what period when that matters.
 
 ```css
 /* BLUEPRINT: Metric counter
@@ -319,7 +258,7 @@ Use 2-3 large testimonial cards in an asymmetric layout only when verified testi
    as typography. */
 .metric-number {
   font-variant-numeric: tabular-nums;
-  font-size: clamp(2rem, 4vw, 4rem);
+  font-size: clamp(2rem, 1.25rem + 2vw, 4rem);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -339,18 +278,11 @@ Answers "how does this actually work?" - reduces perceived complexity.
 
 Vertically stacked steps with large step numbers, connected by a subtle vertical line. Each step has a heading and 1-2 line description. Optionally, a visual on the side that changes per step.
 
-```
-[section container: py-24 lg:py-32, max-w-5xl mx-auto px-6]
-  [section heading + subtext, centered, mb-16]
-  [steps: relative, space-y-16]
-    [vertical line: absolute left-6 top-0 bottom-0 w-px bg-white/10 (dark)]
-    [step: flex gap-8 items-start]
-      [number circle: w-12 h-12 rounded-full border-2, flex items-center justify-center, relative z-10, bg-background]
-        [number: text-lg font-semibold]
-      [content]
-        [heading: text-xl font-medium, mb-2]
-        [description: text-base muted, max-w-lg]
-```
+Layout intent:
+
+- A heading and one line of context.
+- An ordered list (`<ol>`) of steps, each with a visible number, a heading and one or two lines.
+- A connecting line is optional.
 
 ---
 
@@ -360,16 +292,10 @@ Vertically stacked steps with large step numbers, connected by a subtle vertical
 
 3 steps laid out horizontally with connecting arrows or lines between them. Each step has an icon or small visual, a heading, and a short description.
 
-```
-[section: py-24 lg:py-32]
-  [heading, centered, mb-16]
-  [flow: grid grid-cols-1 md:grid-cols-3 gap-0, max-w-5xl mx-auto]
-    [step: px-8, relative]
-      [icon or visual: w-12 h-12, mb-4]
-      [heading: text-lg font-medium, mb-2]
-      [description: text-sm muted]
-      [connector arrow: hidden on mobile, absolute right-0 top-1/4] ← between steps only
-```
+Layout intent:
+
+- A heading, then three steps side by side in reading order, stacked on narrow screens.
+- Connectors only where they help, hidden when stacked.
 
 ⚠ **Drift Warning:** This is the highest-risk architecture for AI slop - three identical boxes with icons is the default bad output. Save it ONLY for genuinely simple 3-step flows. If you have more than 3 steps, or complex steps, use Architecture A instead.
 
@@ -387,16 +313,10 @@ Answers "what results does this actually get?" - proof with depth.
 
 Large image cards in a 2-column asymmetric grid. One card is taller, creating visual tension. Each card shows a project image with the client name and a one-line result overlaid or below.
 
-```
-[section: py-24 lg:py-32, max-w-7xl mx-auto px-6]
-  [heading + subtext, mb-16]
-  [gallery: grid grid-cols-1 lg:grid-cols-2 gap-6]
-    [card: group, rounded-2xl, overflow-hidden, aspect-[4/3] or aspect-[3/4] - VARY]
-      [image: w-full h-full object-cover; keep static by default, with optional non-motion feedback only when useful]
-      [overlay: absolute bottom-0 inset-x-0, p-6, bg-gradient-to-t from-black/60 to-transparent]
-        [client name: text-lg font-semibold, text-white]
-        [result line: text-sm text-white/70]
-```
+Layout intent:
+
+- A heading, then project images in two columns with varied aspect ratios.
+- Client name and a one-line verified result below or overlaid; overlaid text needs a scrim that keeps it readable.
 
 ---
 
@@ -406,18 +326,11 @@ Large image cards in a 2-column asymmetric grid. One card is taller, creating vi
 
 Full-width section dedicated to a single client story. Large hero image for the case study, followed by a 2-column layout with the challenge on one side and the results (with metrics) on the other.
 
-```
-[section: py-24 lg:py-32]
-  [case study image: full-width, max-h-[60vh], object-cover, rounded-2xl mx-6]
-  [content: grid grid-cols-1 lg:grid-cols-2 gap-12, max-w-6xl mx-auto, px-6, mt-12]
-    [left: challenge]
-      [label: "THE CHALLENGE", mono, muted, mb-4]
-      [text: leading-relaxed]
-    [right: results]
-      [label: "THE RESULTS", mono, muted, mb-4]
-      [metrics: 2-3 large numbers with labels]
-      [text: brief summary]
-```
+Layout intent:
+
+- One wide image from the project.
+- Challenge and results side by side, stacked on narrow screens, each under a plain heading.
+- Two or three verified figures with labels, then a short summary.
 
 ---
 
@@ -433,21 +346,11 @@ Answers "what does it cost?" - must feel transparent, not overwhelming.
 
 2-3 pricing cards side by side. If one plan is genuinely recommended, distinguish it with a restrained treatment (different surface, border or "Popular" label). Keep tiers aligned to support comparison; do not force unequal heights when the content is parallel.
 
-```
-[section: py-24 lg:py-32, max-w-5xl mx-auto px-6]
-  [heading + subtext, centered, mb-4]
-  [optional billing toggle: monthly/annual, centered, mb-12]
-  [pricing grid: grid grid-cols-1 md:grid-cols-3 gap-6 items-start]
-    [plan card: rounded-2xl, border, p-8]
-      [plan name: text-lg font-medium, mb-2]
-      [plan description: text-sm muted, mb-6]
-      [price: text-4xl font-semibold + period label, mb-8]
-      [feature list: space-y-3, text-sm]
-        [feature: flex items-center gap-3, check icon + text]
-      [CTA button: w-full, mt-8]
-    [popular plan: same structure but - bg-accent/5, border-accent/20, ring-1 ring-accent/10]
-      [badge: "Most popular" - absolute or inline, small pill]
-```
+Layout intent:
+
+- A heading, an optional billing-period control, then two or three plans aligned for comparison.
+- Each plan gives name, audience, price with period, features and one action, in the same order.
+- Mark a plan as recommended only when that is true and approved, with text as well as a surface change.
 
 ⚠ **Drift Warning:** Pricing cards with 15+ features listed in tiny text are unreadable. Max 6-8 features per card. Lead with the differentiating features, not the ones shared across all plans.
 
@@ -459,14 +362,10 @@ Answers "what does it cost?" - must feel transparent, not overwhelming.
 
 A full comparison matrix below simplified plan cards. The cards show price + CTA only. The table below shows detailed feature comparisons with checkmarks.
 
-```
-[plan summary: grid grid-cols-3, each card minimal - name + price + CTA]
-[comparison table: mt-12, w-full]
-  [table head: plan names as columns]
-  [table body: feature categories as groups]
-    [category heading: font-semibold, bg-subtle, full-width]
-    [feature rows: text-sm, check/x/dash per plan]
-```
+Layout intent:
+
+- Brief plan summaries (name, price, action), then one comparison table.
+- A real `<table>` with plan column headers and feature row headers, grouped by category; values never shown by colour or icon alone.
 
 ---
 
@@ -482,35 +381,16 @@ Kills remaining objections. The last defense before the final CTA.
 
 Single-column accordion. Questions are left-aligned; answers expand in the document flow when opened. The chevron or plus icon clearly communicates the open/closed state. Animation is optional and, when requested, is implemented through AnimForge.
 
-```
-[section: py-24 lg:py-32, max-w-3xl mx-auto px-6]
-  [heading, centered or left, mb-12]
-  [accordion: divide-y divide-white/10]
-    [item: py-5]
-      [trigger: flex justify-between items-center, cursor-pointer, w-full]
-        [question: text-base font-medium, text-left]
-        [icon: w-5 h-5, text-muted; update its orientation for the open state]
-      [answer panel: overflow-hidden; open and closed states]
-        [answer text: text-sm muted, pt-4, leading-relaxed, max-w-2xl]
+Use native `<details>`/`<summary>`. It gives keyboard operation, the expanded state and hidden closed content without script.
+
+```html
+<details>
+  <summary>Question text</summary>
+  <p>Answer text.</p>
+</details>
 ```
 
-```css
-/* BLUEPRINT: Accordion states
-   This snippet defines open/closed layout only. If animated expansion
-   is useful, route implementation through AnimForge.
-   grid-template-rows is layout-driven, not compositor-only. */
-.faq-answer {
-  display: grid;
-  grid-template-rows: 0fr;
-
-}
-.faq-answer[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-.faq-answer > div {
-  overflow: hidden;
-}
-```
+If a custom accordion is required, use a `button` with `aria-expanded` and `aria-controls`, and give the closed panel `hidden`, `inert` or `visibility: hidden` so its links leave the tab order and the accessibility tree. Collapsing height with `overflow: hidden` alone does not do that. Animation is optional and routes through AnimForge.
 
 ---
 
@@ -526,13 +406,9 @@ The last conversion prompt. Use it when it helps visitors take the page's intend
 
 A full-width band with a contrasting background (if the page is dark, consider a slightly lighter dark or a subtle gradient). Large heading, short subtext, single prominent CTA button.
 
-```
-[section: py-20 lg:py-28, text-center]
-  [optional subtle background: bg-gradient or slightly shifted tone]
-  [heading: text-3xl lg:text-5xl, font-semibold, tracking-tight, mb-4]
-  [subtext: text-lg muted, max-w-xl mx-auto, mb-8]
-  [CTA button: large pill, px-10 py-4, font-medium]
-```
+Layout intent:
+
+- One heading, one supporting line and one primary action, set apart from the section above by tone or space.
 
 ⚠ **Drift Warning:** Avoid bundling unrelated buttons, forms, social links and long copy into one banner. Lead with one clear heading and primary action; add a secondary action only when it serves a distinct, useful next step.
 
@@ -544,14 +420,10 @@ A full-width band with a contrasting background (if the page is dark, consider a
 
 Two-column split: compelling visual (product shot, illustration, or abstract) on one side, heading + CTA on the other. The visual reinforces the value prop one last time.
 
-```
-[section: py-24 lg:py-32, grid grid-cols-1 lg:grid-cols-2 gap-12 items-center, max-w-6xl mx-auto px-6]
-  [visual side: rounded-2xl, overflow-hidden]
-  [text side]
-    [heading: text-3xl lg:text-4xl, font-semibold, mb-4]
-    [subtext: muted, mb-8]
-    [CTA button]
-```
+Layout intent:
+
+- A product visual beside the heading, one line and the primary action.
+- Stacked on narrow screens, with the text first in the DOM.
 
 ---
 
@@ -567,15 +439,9 @@ Not an afterthought. The footer is the last thing a visitor sees if they scroll 
 
 A single row: logo on the left, essential links in the center, social icons on the right. No multi-column mega-footer.
 
-```
-[footer: border-t border-white/10, py-8 lg:py-12, px-6]
-  [inner: max-w-7xl mx-auto, flex flex-col lg:flex-row items-center justify-between gap-6]
-    [logo: h-6 or text-lg font-semibold]
-    [links: flex gap-6, text-sm, muted; optional hover color feedback is capability-gated]
-    [right: flex items-center gap-4]
-      [social icons: w-5 h-5 each, muted; optional hover color feedback is capability-gated]
-  [copyright: text-center lg:text-left, text-xs, muted, mt-8 lg:mt-0]
-```
+Layout intent:
+
+- One row that stacks on narrow screens: logo, essential links, social links with accessible names, then legal text.
 
 ---
 
@@ -585,24 +451,11 @@ A single row: logo on the left, essential links in the center, social icons on t
 
 Multi-column grid with link categories. Logo + tagline on the far left, 3-4 link columns, newsletter signup on the far right.
 
-```
-[footer: border-t border-white/10, py-16 lg:py-20, px-6]
-  [inner: max-w-7xl mx-auto, grid grid-cols-2 lg:grid-cols-5 gap-8]
-    [brand col: lg:col-span-1]
-      [logo]
-      [tagline: text-sm muted, mt-3, max-w-xs]
-    [link col: space-y-3]
-      [column heading: text-sm font-semibold, mb-4]
-      [link: text-sm muted; optional hover color feedback is capability-gated]
-      ...
-    [link col] [link col]
-    [newsletter col: lg:col-span-1]
-      [heading: text-sm font-semibold, mb-4]
-      [email input + submit button: flex]
-  [bottom bar: mt-12 pt-8 border-t border-white/5, flex justify-between, text-xs muted]
-    [copyright]
-    [legal links: privacy, terms]
-```
+Layout intent:
+
+- A brand column and grouped link columns with headings.
+- A newsletter form only when there is a real newsletter, with a labelled email field.
+- A bottom row with copyright and legal links.
 
 ---
 
@@ -616,10 +469,11 @@ Prevents "wall of same" - a breathing moment in the page.
 
 A single full-width atmospheric image with no text overlay. Serves as a palette cleanser between content-heavy sections.
 
-```
-[section: py-0, -mx-6 or full-bleed via 100vw trick]
-  [image: w-full, h-[40vh] lg:h-[60vh], object-cover]
-```
+Layout intent:
+
+- One full-width image, tall enough to read as a pause but less than a screen.
+- Give it alt text, or mark it decorative.
+- Avoid `100vw` full-bleed tricks; they cause horizontal scroll where scrollbars take space.
 
 ---
 
@@ -627,11 +481,9 @@ A single full-width atmospheric image with no text overlay. Serves as a palette 
 
 One massive number or statement centered in a generous vertical space. Nothing else.
 
-```
-[section: py-24 lg:py-40, text-center]
-  [stat: text-6xl lg:text-8xl, font-semibold, tracking-tight]
-  [label: text-sm muted, mt-4]
-```
+Layout intent:
+
+- One verified figure or statement with a short label and space around it.
 
 ---
 
@@ -639,11 +491,9 @@ One massive number or statement centered in a generous vertical space. Nothing e
 
 Use a continuously scrolling strip only when movement communicates a live or time-based sequence, or when the content genuinely benefits from ticker behavior. Do not use it as decorative filler or for ordinary static logos and tags; a static strip is the better default. The structure below is static only. If a continuous loop is justified, route implementation, pause behavior and reduced-motion handling through AnimForge.
 
-```
-[section: py-6, overflow-hidden, border-y border-white/5]
-  [ticker track: flex gap-8; AnimForge supplies any approved loop]
-    [items in their natural reading order; duplicate only if AnimForge needs it for a verified seamless loop]
-```
+Layout intent:
+
+- A single static row in natural reading order. AnimForge supplies any approved loop.
 
 ```css
 /* Static ticker presentation only. If continuous movement is justified,
@@ -698,7 +548,7 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 |---|---|
 | Persuasion sequence order is maintained (WHAT → PROOF → HOW → RESULTS → PRICE → OBJECTIONS → CTA) | |
 | CTA placement is reviewed for unnecessary repetition; a CTA recurs only where it supports a visitor decision, not to satisfy a fixed quota | |
-| The final CTA section exists and is NOT the footer | |
+| Where the page has a next step, a final prompt for it exists outside the footer | |
 | The distance between CTA opportunities is reviewed for friction; section count is a prompt, not a hard limit | |
 
 ### Anti-Slop Diff
@@ -709,7 +559,7 @@ After all sections are built, audit the FULL PAGE as a composition. This catches
 | No generic stock photography; use product screenshots, approved/licensed imagery, purposeful illustrations, clearly labelled placeholders or no image | |
 | Purple/blue gradients are grounded in the subject or approved brand rather than inherited as a generic default | |
 | Decorative mesh blobs have a clear subject-specific role and are not filler; an approved brand treatment may remain | |
-| Nested card surfaces clarify real hierarchy rather than adding containers without a grouping purpose | |
+| No cards nested inside cards; inner grouping uses spacing, dividers or a tone change | |
 | No section overloads the visitor with competing actions; the appropriate number depends on the section's purpose | |
 | Repeated feature-card structure is intentional; consistent dimensions are valid when they improve comparison | |
 
@@ -734,19 +584,13 @@ How sections connect to each other is as important as the sections themselves. R
 | Pattern | When to use |
 |---|---|
 | **Subtle tone shift** | Use when a tonal change clarifies a new section; continuous backgrounds are equally valid |
-| **Border separator** | `border-t border-white/5` between sections. Clean, editorial |
+| **Border separator** | A hairline divider between sections. Clean, editorial |
 | **Gradient bleed** | Section A's background gradient bleeds into Section B's top edge. Creates flow |
 | **Hard contrast** | Dark section → light section or vice versa. Use only when the change of register benefits from it; there is no page-wide quota |
 
 ### → Spacing Rhythm
 
-| Section type | Vertical padding |
-|---|---|
-| Content-heavy (features, pricing, FAQ) | `py-24 lg:py-32` |
-| Visual break (image, stat, marquee) | `py-8 lg:py-16` or `py-0` |
-| Proof strip (logos) | `py-12 lg:py-16` |
-| CTA banner | `py-20 lg:py-28` |
-| Footer | `py-12 lg:py-20` |
+Take one section-spacing step from the project's scale. Content-heavy sections get that step or more; proof strips and visual breaks get less. Keep it equal where sections belong together.
 
 ---
 

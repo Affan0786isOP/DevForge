@@ -71,7 +71,8 @@ Every element has an anchor point from which transforms execute. The default is 
   clip-path: inset(0 100% 0 0);
   transition: clip-path 200ms var(--ease-out);
 }
-.button:active .overlay {
+/* data-holding is set by script; a CSS state alone must never trigger an action */
+.button[data-holding] .overlay {
   clip-path: inset(0 0 0 0);
   transition: clip-path 2s linear;
 }
@@ -81,9 +82,9 @@ Every element has an anchor point from which transforms execute. The default is 
 
 Duplicate the tab list. Style the copy as "active" (different background, different text color). Clip the copy so only the active tab is visible. Animate the clip on tab change. This creates a seamless color transition that timing individual color transitions can never achieve.
 
-### Hold-to-delete pattern
+### Hold-to-confirm pattern
 
-Use `clip-path: inset(0 100% 0 0)` on a colored overlay. On `:active`, transition to `inset(0 0 0 0)` over 2s with linear timing. On release, snap back promptly using the project's response token. Add `scale(0.97)` on the button for press feedback.
+Do not build this from `:active` and a CSS transition: the action then fires on an ordinary click, and the hold proves nothing. Use the timer-backed, keyboard-operable [hold-to-confirm recipe](../../../AnimForge/animation-engineering/references/recipes-web.md#hold-to-confirm); its `clip-path: inset()` overlay is only the progress display.
 
 ### Image reveals on scroll
 

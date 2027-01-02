@@ -54,3 +54,26 @@ test('missing and empty inputs report an input error, including in a mixed scan'
   assert.equal(mixed.report.files, 1);
   assert.equal(mixed.report.errors.length, 1);
 });
+
+test('round-stat skips CSS files and <style> blocks but still flags HTML text', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'visual-redesign-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const css = join(dir, 'filter.css');
+  const html = join(dir, 'page.html');
+  writeFileSync(css, 'img { filter: grayscale(100%); width: 100%; }\n');
+  writeFileSync(
+    html,
+    '<!doctype html><html lang="en"><head><style>\nimg { filter: grayscale(100%); }\n</style></head><body><style>.a{width:100%}</style><span>100%</span></body></html>\n',
+  );
+
+  const runCss = spawnSync(process.execPath, [checker, css, '--strict', '--only=assets', '--json'], { encoding: 'utf8' });
+  assert.equal(runCss.status, 0);
+  assert.deepEqual(JSON.parse(runCss.stdout), { files: 1, findings: [] });
+
+  const runHtml = spawnSync(process.execPath, [checker, html, '--strict', '--only=assets', '--json'], { encoding: 'utf8' });
+  const htmlReport = JSON.parse(runHtml.stdout);
+  assert.equal(runHtml.status, 1);
+  assert.equal(htmlReport.findings.length, 1);
+  assert.equal(htmlReport.findings[0].rule, 'round-stat');
+  assert.equal(htmlReport.findings[0].detail, '100%');
+});

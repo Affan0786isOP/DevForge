@@ -30,6 +30,25 @@ Follow `.agent/rules/frontend-design-defaults.md` and existing project constrain
 | [`website-polish`](website-polish/SKILL.md) | Site-wide finishing checklist: error surfaces, scrolling, browser integration, utilities, print and sharing | Feature selection and verification; delegates specialist work |
 | [`web-design-guidelines`](web-design-guidelines/SKILL.md) | Auditing frontend source files against Vercel Web Interface Guidelines | Read-only unless fixes are explicitly requested |
 
+## Choosing the primary specialist
+
+Name one primary specialist. Others only support it.
+
+- A new marketing or landing page: `landing-page-design`.
+- A visual overhaul of an existing interface that keeps its behaviour: `visual-redesign`.
+- A scoped critique, polish, audit or AI-slop removal: `ui-craft`.
+
+## When specialists disagree
+
+Follow this order:
+
+1. The user's request and the project's own design system, brand and behaviour.
+2. Accessibility (WCAG 2.2 AA) and truthful content. When a requested or existing value fails it, say so and offer a passing one.
+3. The primary specialist.
+4. Supporting specialists.
+
+Never combine numeric defaults (sizes, scales, palettes, timings) from two specialists. `ui-ux-pro-max` results are candidates to judge, not a design direction.
+
 ## Explicit Exclusions
 
 - **Motion & animation implementation:** Route to `AnimForge` (`.agent/skills/AnimForge/SKILL.md`).

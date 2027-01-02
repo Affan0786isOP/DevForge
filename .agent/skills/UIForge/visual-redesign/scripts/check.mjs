@@ -100,13 +100,13 @@ rule('invalid-class','meta','warn','This utility is not in the checker\'s known 
 rule('no-active-state','states','advisory','The source scan sees hover styling but no :active rule anywhere in this file. It cannot tell whether feedback is inherited or defined in another stylesheet, nor whether every control is covered.','Inspect the corresponding controls in the rendered interface; add :active feedback where a press has no visible response.');
 rule('outline-none','states','advisory','The source scan sees an outline removal but no :focus-visible rule in this file. A shared focus style may live elsewhere, so verify the resolved cascade before treating this as a defect.','Ensure the rendered control has a clearly visible keyboard focus indicator with sufficient contrast.');
 rule('transition-all','motion','warn','transition-all animates properties you did not choose, including layout properties.','List the properties explicitly.');
-rule('layout-animation','motion','advisory','This property can trigger layout during animation; grid-template-rows is also layout-driven, not a compositor shortcut. A required size transition may still be valid.','Ask Motion Engineering to verify the technique and performance. Prefer transform and opacity for continuous movement.');
+rule('layout-animation','motion','advisory','This property can trigger layout during animation; grid-template-rows is also layout-driven, not a compositor shortcut. A required size transition may still be valid.','Ask AnimForge to verify the technique and performance. Prefer transform and opacity for continuous movement.');
 rule('div-onclick','states','advisory','A div is not natively interactive. A role, tabindex and keyboard handler may exist elsewhere, but a semantic control is usually safer.','Prefer <button> for actions and <a> for navigation; if a custom role is necessary, verify keyboard and focus behavior.');
 rule('redundant-aria','states','advisory','ARIA that duplicates a native role is a no-op — it signals accessibility without adding any.','Remove it; the native element already carries the role.');
 // motion
 rule('decorative-motion','motion','advisory','Motion applied because a page should feel alive rather than because something changed.','Give each animation a named purpose, or delete it.');
-rule('material-default-ease','motion','advisory','cubic-bezier(0.4, 0, 0.2, 1) is a common framework default and may be inherited rather than chosen for this product.','Have Motion Engineering review it in context; reuse the established motion system rather than creating a competing curve in the design plan.');
-rule('ease-in-ui','motion','advisory','ease-in can make entering or feedback motion feel slow, but may be appropriate for an exit or a specific motion system.','Have Motion Engineering review the transition direction and purpose rather than banning the curve by name.');
+rule('material-default-ease','motion','advisory','cubic-bezier(0.4, 0, 0.2, 1) is a common framework default and may be inherited rather than chosen for this product.','Have AnimForge review it in context; reuse the established motion system rather than creating a competing curve in the design plan.');
+rule('ease-in-ui','motion','advisory','ease-in can make entering or feedback motion feel slow, but may be appropriate for an exit or a specific motion system.','Have AnimForge review the transition direction and purpose rather than banning the curve by name.');
 // assets
 rule('placeholder-image','assets','error','A placeholder host. These are the most identifiable artifacts in generated work — shadcn.png in particular is one person\'s face on thousands of unrelated products.','Real screenshot, real photography, generated asset, or an honest empty state.');
 rule('placeholder-identity','assets','warn','Placeholder contact data presented as real. 555 is the reserved fictional exchange.','Real details, or omit the block.');
@@ -208,6 +208,7 @@ function scanFile(path, root) {
   }
 
   /* ---- per-line ---- */
+  let inStyleBlock = false;
   lines.forEach((line, i) => {
     const L = line.toLowerCase();
 
@@ -324,8 +325,21 @@ function scanFile(path, root) {
     if (/@(example|company|yourcompany|domain)\.com\b/i.test(L)) F(i, 'placeholder-identity', line.match(/[\w.]+@[\w.]+/)?.[0] || 'placeholder email');
     if (/123\s+main\s+st/i.test(L)) F(i, 'placeholder-identity', '123 Main St');
     for (const b of INVENTED_BRANDS) if (new RegExp(`["'>\\s]${b}\\b`, 'i').test(line)) F(i, 'invented-brand', b);
-    const ROUND = /(?:^|[\s>"'(])(99\.9+%|100%|24\/7|10,?000\+|1,?000\+|500\+|100\+|1M\+|5x|10x)(?=[\s<"').,!]|$)/;
-    { const m = line.match(ROUND); if (m) F(i, 'round-stat', m[1]); }
+    let statText = isStyle ? '' : line;
+    if (!isStyle) {
+      if (inStyleBlock) {
+        const end = statText.search(/<\/style>/i);
+        if (end === -1) statText = '';
+        else { statText = statText.slice(end + 8); inStyleBlock = false; }
+      }
+      statText = statText.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+      const open = statText.search(/<style\b[^>]*>/i);
+      if (open !== -1) { statText = statText.slice(0, open); inStyleBlock = true; }
+    }
+    if (statText) {
+      const ROUND = /(?:^|[\s>"'(])(99\.9+%|100%|24\/7|10,?000\+|1,?000\+|500\+|100\+|1M\+|5x|10x)(?=[\s<"').,!]|$)/;
+      const m = statText.match(ROUND); if (m) F(i, 'round-stat', m[1]);
+    }
 
     // meta
     for (const m of line.matchAll(/(?:©|&copy;|copyright)\s*(\d{4})/gi)) {

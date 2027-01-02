@@ -198,6 +198,8 @@ Assessment A scores against [critique-rubric.md](critique-rubric.md).
 
 When heuristics were scored `n/a`, read the band from the percentage (for example 24/32 is 75%, which is Good).
 
+A P0 or P1 finding caps the rating word at Acceptable; the score stays.
+
 #### Issue Severity (P0–P3)
 
 - **P0 (Blocking):** Prevents task completion entirely; fix immediately.

@@ -1,4 +1,4 @@
-# /impeccable hooks
+# UI Craft hooks
 
 Manage the **design detector hook** for the current project.
 
@@ -43,7 +43,7 @@ First argument is the action (default: `status`). Disclose the execution environ
    .agent/skills/UIForge/ui-craft/scripts/impeccable hooks <action> [args...]
    ```
 
-2. On `off`, add one line: "Done. New edits will not trigger the design hook in this project until you run `/impeccable hooks on`."
+2. On `off`, add one line: "Done. New edits will not trigger the design hook in this project until you ask UI Craft to turn hooks on."
 3. On `on`, report what was installed or repaired. If no skill folders were found or settings were skipped, surface that without claiming the hook will run; otherwise note that the harness must reload settings and satisfy trust requirements. On Hermes Agent, `on` cannot install or enable the plugin: if `impeccable context` printed `MANUAL_DETECTOR_REQUIRED`, tell the user to run `npx impeccable install` and `hermes plugins enable impeccable-design-hook`. On Pi: `npx impeccable install`, then `/reload`.
 4. On `ignore-value`, `ignore-file`, or `ignore-rule`, print the output (default is shared `.impeccable/config.json`; pass `--local` only when asked for a private exception).
 5. On `status`, print the output without commentary unless asked a follow-up.
@@ -94,4 +94,4 @@ Example whole-file exception, for a file that is out of scope entirely:
 ## Failure modes
 
 - Malformed `.impeccable/config.json` or `config.local.json` files are ignored gracefully and flagged by `impeccable hooks status`.
-- For project-wide disable requests, lead with `/impeccable hooks off` (`IMPECCABLE_HOOK_DISABLED=1` overrides a single shell).
+- For project-wide disable requests, lead with the `hooks off` subcommand (`IMPECCABLE_HOOK_DISABLED=1` overrides a single shell).
