@@ -1,6 +1,9 @@
 #!/usr/bin/env node
+// Modified by DevForge from heygen-com/hyperframes.
 
 import { execFileSync } from "node:child_process";
+import "./lib/windows-exe-search.mjs";
+import { assertLiteralMediaPath, literalInputArgs } from "./lib/literal-media-input.mjs";
 import { mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, resolve } from "node:path";
@@ -85,6 +88,7 @@ function run() {
 
   const inputPath = resolve(args.input);
   const outPath = resolve(args.out);
+  assertLiteralMediaPath(outPath);
   mkdirSync(dirname(outPath), { recursive: true });
   const tmpDir = mkdtempSync(join(tmpdir(), "media-use-cut-"));
   const keptSeconds = sumDurations(segments);
@@ -162,8 +166,12 @@ function cutSegment(inputPath, segment, outPath, copy) {
   const argv = [
     "-y",
     "-nostdin",
+    // An empty segment is a failure, not a successful cut.
+    "-abort_on",
+    "empty_output+empty_output_stream",
     "-ss",
     fmt(segment.start),
+    ...literalInputArgs(inputPath),
     "-i",
     inputPath,
     "-to",
@@ -209,6 +217,7 @@ function probeDuration(filePath) {
       "format=duration",
       "-of",
       "default=noprint_wrappers=1:nokey=1",
+      ...literalInputArgs(filePath),
       "--",
       filePath,
     ],

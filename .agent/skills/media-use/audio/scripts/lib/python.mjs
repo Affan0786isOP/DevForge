@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 // python.mjs — resolve which Python 3 executable to spawn, per platform.
 //
 // The audio engine (tts.mjs, bgm.mjs) shells out to `python3` for ElevenLabs
@@ -13,6 +14,7 @@
 // select Python 3 — hence candidates are argv PREFIXES, not bare names.
 
 import { spawnSync } from "node:child_process";
+import "../../../scripts/lib/windows-exe-search.mjs";
 
 function defaultProbe(cmd, args) {
   try {

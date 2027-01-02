@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by DevForge from heygen-com/hyperframes.
 // Phase 4c pre-assemble helper — wait for detached BGM, then write status.
 //
 // audio.mjs may launch Lyria / MusicGen in a detached process so voice work can
@@ -15,6 +16,7 @@
 
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { projectPath } from "./lib/project-path.mjs";
 
 const argv = process.argv.slice(2);
 const flag = (name, def) => {
@@ -87,8 +89,8 @@ if (!existsSync(audioMetaPath)) die(`audio_meta.json missing at ${audioMetaPath}
 
 const audioMeta = JSON.parse(readFileSync(audioMetaPath, "utf8"));
 const bgmPath = audioMeta.bgm?.path || "";
-const bgmAbsPath = bgmPath ? join(hyperframesDir, bgmPath) : "";
-const logPath = audioMeta.bgm_log || "";
+const bgmAbsPath = projectPath(hyperframesDir, bgmPath);
+const logPath = projectPath(hyperframesDir, audioMeta.bgm_log);
 const pid = audioMeta.bgm_pid || null;
 
 const base = {

@@ -1,4 +1,6 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { execFileSync } from "node:child_process";
+import "./windows-exe-search.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

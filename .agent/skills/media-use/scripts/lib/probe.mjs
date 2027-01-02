@@ -1,4 +1,7 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { execFileSync } from "node:child_process";
+import "./windows-exe-search.mjs";
+import { literalInputArgs } from "./literal-media-input.mjs";
 import { extname } from "node:path";
 
 const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".ico"]);
@@ -12,7 +15,7 @@ export function probe(filePath) {
     // can't break out of the quoting — filePath is passed as a literal argv entry.
     const raw = execFileSync(
       "ffprobe",
-      ["-v", "quiet", "-print_format", "json", "-show_format", "-show_streams", "--", filePath],
+      ["-v", "quiet", "-print_format", "json", "-show_format", "-show_streams", ...literalInputArgs(filePath), "--", filePath],
       { encoding: "utf8", timeout: 5000 },
     );
     const info = JSON.parse(raw);

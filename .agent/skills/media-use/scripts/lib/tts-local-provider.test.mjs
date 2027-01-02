@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync, rmSync, truncateSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 // Modified by DevForge from heygen-com/hyperframes.
 import { normalize } from "node:path";
 import { test } from "node:test";
@@ -37,7 +40,12 @@ test("win32: routes the hyperframes tts call through node + npx-cli, never bare 
   assert.equal(captured.length, 1);
   assert.equal(captured[0].cmd, envWithNpxCli.npm_node_execpath);
   assert.equal(captured[0].args[0], npxCliPath);
-  assert.deepEqual(captured[0].args.slice(1, 4), ["hyperframes", "tts", "hello there"]);
+  assert.deepEqual(captured[0].args.slice(1, 5), [
+    "--no-install",
+    "hyperframes",
+    "tts",
+    "hello there",
+  ]);
   assert.ok(captured[0].args.includes("--voice"));
   // execFileSync options survive the rerouting (pipes are what let the caller
   // read the "kokoro-onnx not installed" hint back out).
@@ -69,6 +77,61 @@ test("non-win32: spawns plain npx unchanged", async () => {
 
   assert.equal(captured.length, 1);
   assert.equal(captured[0].cmd, "npx");
-  assert.deepEqual(captured[0].args.slice(0, 3), ["hyperframes", "tts", "hola"]);
+  assert.deepEqual(captured[0].args.slice(0, 4), ["--no-install", "hyperframes", "tts", "hola"]);
   assert.ok(captured[0].args.includes("--lang"));
+});
+
+// A sterile project, PATH and model cache. The fake runner records every spawn.
+function localOnlyRun({ installed, cached }) {
+  const root = mkdtempSync(join(tmpdir(), "mu-offline-"));
+  const pkg = join(root, "node_modules", "hyperframes");
+  if (installed) {
+    mkdirSync(join(pkg, "bin"), { recursive: true });
+    writeFileSync(join(pkg, "package.json"), '{"bin":{"hyperframes":"bin/cli.mjs"}}');
+    writeFileSync(join(pkg, "bin", "cli.mjs"), "");
+  }
+  const env = { PATH: "", HYPERFRAMES_CACHE_DIR: join(root, "cache") };
+  if (cached) {
+    for (const [dir, name, bytes] of [
+      ["models", "kokoro-v1.0.onnx", 325532387],
+      ["voices", "voices-v1.0.bin", 28214398],
+    ]) {
+      mkdirSync(join(root, "cache", "tts", dir), { recursive: true });
+      const file = join(root, "cache", "tts", dir, name);
+      writeFileSync(file, "");
+      truncateSync(file, bytes); // sparse where the filesystem supports it
+    }
+  }
+  const calls = [];
+  const run = localTtsGenerate(
+    "hello",
+    { localOnly: true, projectDir: root },
+    process.platform,
+    (cmd, args, opts) => calls.push({ cmd, args, opts }),
+    env,
+  );
+  return run.then((result) => {
+    rmSync(root, { recursive: true, force: true });
+    return { result, calls, cli: join(pkg, "bin", "cli.mjs") };
+  });
+}
+
+test("local-only without an installed CLI or cached model spawns nothing", async (t) => {
+  t.mock.method(console, "error", () => {});
+  for (const state of [
+    { installed: false, cached: true },
+    { installed: true, cached: false },
+  ]) {
+    const { result, calls } = await localOnlyRun(state);
+    assert.equal(result, null);
+    assert.deepEqual(calls, []);
+  }
+});
+
+test("local-only runs the installed CLI with node, without npx", async () => {
+  const { calls, cli } = await localOnlyRun({ installed: true, cached: true });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].cmd, process.execPath);
+  assert.deepEqual(calls[0].args.slice(0, 3), [cli, "tts", "hello"]);
+  assert.equal(calls[0].opts.env.HYPERFRAMES_NO_UPDATE_CHECK, "1");
 });

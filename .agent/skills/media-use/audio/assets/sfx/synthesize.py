@@ -7,10 +7,18 @@ recorded samples, model weights, or network services.
 from array import array
 import json
 from math import exp, pi, sin
+import os
 from pathlib import Path
 from random import Random
 import subprocess
 import sys
+
+# Windows looks in the current folder before PATH; do not run a planted ffmpeg.exe.
+if sys.platform == "win32":
+    os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
+    os.environ["PATH"] = os.pathsep.join(
+        d for d in os.environ.get("PATH", "").split(os.pathsep) if os.path.isabs(d.strip('"'))
+    )
 
 RATE = 44100
 ROOT = Path(__file__).resolve().parent

@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import {
@@ -217,4 +218,23 @@ test("an invoke that names an owner/repo model agrees with the entry id", () => 
     }
   }
   assert.ok(checked > 0, "no entry pins an owner/repo model - guard would be vacuous");
+});
+
+test("offers no install or command for the unpublished seedvr2 package", () => {
+  const top = { availableRamMB: 64000, gpu: { present: true, vramMB: 24000 } };
+  for (const model of selectModelLadder("upscale", top)) {
+    assert.doesNotMatch(`${model.install} ${model.invoke}`, /seedvr2/);
+  }
+  assert.equal(selectModel("upscale", top).model.id, "real-esrgan");
+});
+
+test("every pip install command pins an exact version", () => {
+  for (const capability of CAPABILITIES) {
+    for (const { install, id } of listModels(capability)) {
+      const pip = install.match(/pip install ([^&#]+)/)?.[1];
+      for (const pkg of pip?.trim().split(/\s+/).filter((a) => !a.startsWith("-")) ?? []) {
+        assert.match(pkg, /==\d/, `${id}: ${pkg}`);
+      }
+    }
+  }
 });

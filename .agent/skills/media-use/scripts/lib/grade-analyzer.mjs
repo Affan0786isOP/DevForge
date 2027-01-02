@@ -1,6 +1,9 @@
+// Modified by DevForge from heygen-com/hyperframes.
 // Vendored plain-JS copy of packages/core/src/mediaGradeAnalyzer.ts.
 // packages/core/src/mediaGradeAnalyzer.vendoredParity.test.ts guards behavior drift.
 import { execFileSync } from "node:child_process";
+import "./windows-exe-search.mjs";
+import { literalInputArgs } from "./literal-media-input.mjs";
 import { basename, extname } from "node:path";
 
 const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff"]);
@@ -44,6 +47,7 @@ function probeMedia(mediaPath, ffprobePath) {
         "stream=color_space,color_transfer,color_primaries,pix_fmt,duration:format=duration",
         "-of",
         "json",
+        ...literalInputArgs(mediaPath),
         "--",
         mediaPath,
       ],
@@ -238,6 +242,7 @@ export function analyzeMediaGrade(
         "-nostdin",
         "-v",
         "error",
+        ...literalInputArgs(mediaPath),
         "-i",
         mediaPath,
         "-vf",

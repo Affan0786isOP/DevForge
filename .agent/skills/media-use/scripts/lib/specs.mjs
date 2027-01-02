@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 // Machine-capability probe for the spec-gated local-model fallback.
 //
 // Local models are USER-INSTALLED and local-use-only — media-use recommends,
@@ -12,6 +13,7 @@ import os from "node:os";
 import { statfsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { execSync } from "node:child_process";
+import "./windows-exe-search.mjs";
 
 function defaultExec(cmd) {
   return execSync(cmd, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 4000 });

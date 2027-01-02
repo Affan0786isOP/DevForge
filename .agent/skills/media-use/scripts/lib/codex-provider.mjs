@@ -1,5 +1,7 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, readdirSync, statSync, unlinkSync } from "node:fs";
+import "./windows-exe-search.mjs";
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -9,8 +11,9 @@ import { join } from "node:path";
 //
 // Retrieval mirrors illo-skill rather than trusting the model to save a file:
 // `--enable image_generation` makes the built-in tool drop the rendered artifact
-// into $CODEX_HOME/generated_images/, and we fetch the freshest file that
-// postdates this run. The save-to-path instruction is only a best-effort
+// into $CODEX_HOME/generated_images/<thread id>/. We take only this run's thread,
+// named by `codex exec --json`, never "the newest file". The save-to-path
+// instruction is only a best-effort
 // verify-first.
 //
 // The flag was called `imagegenext` until Codex CLI ~0.145, which renamed it to
@@ -19,31 +22,33 @@ import { join } from "node:path";
 // the old one so older CLIs keep working.
 
 const TIMEOUT_MS = 600000; // codex exec round-trips the sub; first-run tool spin-up is slow
-const MTIME_SKEW_MS = 2000; // tolerate mtime granularity / clock skew (illo uses 2s)
 
 function codexGeneratedDir() {
   // Codex relocates CODEX_HOME on some hosts, so resolve it at run time.
   return join(process.env.CODEX_HOME || join(homedir(), ".codex"), "generated_images");
 }
 
-// Newest artifact that postdates `sinceMs` (minus skew), so a stale prior render
-// or a concurrent session's file can't be mistaken for this run's output.
-function freshestGeneratedImage(sinceMs) {
-  const dir = codexGeneratedDir();
-  if (!existsSync(dir)) return null;
-  const floor = sinceMs - MTIME_SKEW_MS;
-  let best = null;
-  for (const name of readdirSync(dir)) {
-    let st;
+// The image this run made, found by identity and never by time: `codex exec
+// --json` reports its thread id, and Codex saves that thread's images under
+// generated_images/<thread id>/. Another session's output is in another folder.
+export function threadImage(jsonl) {
+  let id;
+  for (const line of String(jsonl).split("\n")) {
     try {
-      st = statSync(join(dir, name));
+      const event = JSON.parse(line);
+      if (event.type === "thread.started") id = event.thread_id;
     } catch {
-      continue;
+      /* not an event line */
     }
-    if (!st.isFile() || st.mtimeMs < floor) continue;
-    if (!best || st.mtimeMs > best.mtimeMs) best = { path: join(dir, name), mtimeMs: st.mtimeMs };
   }
-  return best?.path ?? null;
+  if (!/^[\w-]+$/.test(id ?? "")) return null;
+  const dir = join(codexGeneratedDir(), id);
+  if (!existsSync(dir)) return null;
+  const images = readdirSync(dir)
+    .map((name) => join(dir, name))
+    .filter((path) => statSync(path).isFile() && statSync(path).size > 0)
+    .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+  return images[0] ?? null;
 }
 
 // Short `codex` subcommand → combined stdout+stderr, or null if it can't run.
@@ -107,25 +112,23 @@ export async function codexImageGenerate(intent) {
     console.error(`media-use: codex image upsell unavailable: ${reason}`);
     return null;
   }
-  const outPath = join(tmpdir(), `media-use-codex-${process.pid}-${Date.now()}.png`);
+  // Private to this run: concurrent runs cannot see or overwrite each other.
+  const workDir = mkdtempSync(join(tmpdir(), "media-use-codex-"));
+  const outPath = join(workDir, "image.png");
   const prompt =
     `${intent}\n\n` +
     `Use your built-in image generation tool to render this, then save the image ` +
     `to ${outPath} (overwrite if it exists). Do not ask for confirmation. ` +
     `If you have no built-in image tool, do nothing (no PIL/matplotlib/SVG substitute).`;
+  let events;
   try {
-    unlinkSync(outPath); // clear any prior file so verify-first can't accept a stale render
-  } catch {
-    /* no prior file */
-  }
-  const started = Date.now();
-  try {
-    execFileSync(
+    events = execFileSync(
       "codex",
       [
         "exec",
+        "--json",
         "--cd",
-        tmpdir(),
+        workDir,
         "-s",
         "workspace-write",
         "--skip-git-repo-check",
@@ -133,7 +136,13 @@ export async function codexImageGenerate(intent) {
         flag,
         "-",
       ],
-      { input: prompt, encoding: "utf8", timeout: TIMEOUT_MS, stdio: ["pipe", "pipe", "pipe"] },
+      {
+        input: prompt,
+        encoding: "utf8",
+        timeout: TIMEOUT_MS,
+        maxBuffer: 64 * 1024 * 1024,
+        stdio: ["pipe", "pipe", "pipe"],
+      },
     );
   } catch (err) {
     console.error(
@@ -141,9 +150,9 @@ export async function codexImageGenerate(intent) {
     );
     return null;
   }
-  // Verify-first (save-to-path may have worked), else fetch the image-tool artifact.
+  // Verify-first (save-to-path may have worked), else fetch this thread's artifact.
   const produced =
-    existsSync(outPath) && statSync(outPath).size > 0 ? outPath : freshestGeneratedImage(started);
+    existsSync(outPath) && statSync(outPath).size > 0 ? outPath : threadImage(events);
   if (!produced) return null;
   if (produced !== outPath) {
     try {

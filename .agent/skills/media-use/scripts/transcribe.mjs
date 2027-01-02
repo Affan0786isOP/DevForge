@@ -1,6 +1,8 @@
 #!/usr/bin/env node
+// Modified by DevForge from heygen-com/hyperframes.
 
 import { execFileSync } from "node:child_process";
+import "./lib/windows-exe-search.mjs";
 import {
   existsSync,
   readFileSync,
@@ -49,7 +51,7 @@ Usage:
 
 Parakeet (default) beats whisper.cpp on accuracy + speed for English/European
 languages; whisper.cpp (99 languages) is the fallback. Install Parakeet once:
-  uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx`);
+  uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx==0.8.2`);
   process.exit(0);
 }
 
@@ -132,7 +134,7 @@ function runWhisper() {
     // node + npx-cli.js (and throws actionably when it can't), same
     // mechanism as the audio engine's TTS spawns.
     const resolved = resolveNpxInvocation(
-      ["hyperframes", "transcribe", inputPath, "--dir", workDir],
+      ["--no-install", "hyperframes", "transcribe", inputPath, "--dir", workDir],
       { stdio: ["ignore", "pipe", "pipe"], timeout: 1_800_000 },
     );
     execFileSync(resolved.cmd, resolved.args, resolved.opts);
@@ -165,7 +167,7 @@ try {
   if (engine === "parakeet") {
     if (!parakeetBin) {
       throw new Error(
-        "parakeet-mlx not found (checked $HYPERFRAMES_PARAKEET, ~/.venvs/parakeet, and PATH). Install: uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx (or use --engine whisper)",
+        "parakeet-mlx not found (checked $HYPERFRAMES_PARAKEET, ~/.venvs/parakeet, and PATH). Install: uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx==0.8.2 (or use --engine whisper)",
       );
     }
     runParakeet(parakeetBin);

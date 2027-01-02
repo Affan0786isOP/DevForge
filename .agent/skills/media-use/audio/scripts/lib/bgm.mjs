@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 // bgm.mjs — background music for the media audio engine. Two routes, gated the
 // same way as TTS/SFX:
 //
@@ -12,6 +13,7 @@
 // Missing/failed BGM never blocks a render.
 
 import { spawn, spawnSync } from "node:child_process";
+import "../../../scripts/lib/windows-exe-search.mjs";
 import { existsSync, mkdirSync, openSync, closeSync } from "node:fs";
 import { join } from "node:path";
 import { downloadTo, searchSounds } from "./heygen.mjs";
@@ -27,24 +29,21 @@ export const BGM_BED_VOLUME = 0.12;
 export const BGM_SILENT_VOLUME = 0.9;
 export const bgmDefaultVolume = (hasVoice) => (hasVoice ? BGM_BED_VOLUME : BGM_SILENT_VOLUME);
 
-const BGM_PY_DEPS = ["transformers", "torch", "soundfile", "numpy"];
+// Never installed by this code: the person runs the pinned command themselves.
+// Versions checked on PyPI and OSV on 2027-01-02; they need Python 3.11+.
+const BGM_PY_DEPS = [
+  "transformers==5.27.1",
+  "torch==2.16.0",
+  "soundfile==0.14.0",
+  "numpy==2.4.6",
+];
 const BGM_PY_PROBE =
   "import transformers, soundfile, torch, numpy; from transformers import MusicgenForConditionalGeneration";
-const LYRIA_PY_DEPS = ["google-genai", "python-dotenv"];
+const LYRIA_PY_DEPS = ["google-genai==3.12.0"];
 const LYRIA_PY_PROBE = "import google.genai";
 
 function pyOk(probe) {
   const { cmd, args } = pythonInvocation(["-c", probe]);
-  return spawnSync(cmd, args, { stdio: "ignore" }).status === 0;
-}
-// `python -m pip`, not a bare `pip` binary: a Homebrew/system Python often
-// exposes only `python3`/`pip3` on PATH, so a plain `pip` spawn silently
-// no-ops (ENOENT) and the documented "auto-installed on demand" path never
-// actually installs. `-m pip` also guarantees the packages land in the SAME
-// interpreter pyOk() probes — a bare `pip`/`pip3` could resolve to a
-// different Python installation than `python3` if more than one is on PATH.
-function pipInstall(deps) {
-  const { cmd, args } = pythonInvocation(["-m", "pip", "install", "-q", ...deps]);
   return spawnSync(cmd, args, { stdio: "ignore" }).status === 0;
 }
 
@@ -127,12 +126,20 @@ export function generateBgmDetached({
 
   const lyriaConfigured = !!lyriaKey() && !!lyriaRecipe && existsSync(lyriaRecipe);
 
-  // Make a backend runnable: prefer Lyria when configured (install google-genai
-  // on demand), else ensure local MusicGen deps. Installs are synchronous here —
-  // generation itself is detached, so the engine still returns promptly.
-  if (lyriaConfigured && !pyOk(LYRIA_PY_PROBE)) pipInstall(LYRIA_PY_DEPS);
   const useLyria = lyriaConfigured && pyOk(LYRIA_PY_PROBE);
-  if (!useLyria && !pyOk(BGM_PY_PROBE)) pipInstall(BGM_PY_DEPS);
+  if (!useLyria && !pyOk(BGM_PY_PROBE)) {
+    const { cmd, args } = pythonInvocation(["-m", "pip", "install"]);
+    const how = (deps) => [cmd, ...args, ...deps].join(" ");
+    return {
+      disabled: true,
+      reason:
+        `${lyriaConfigured ? "Lyria is configured but google-genai is missing" : "no Lyria key/recipe"}, ` +
+        `and local MusicGen packages are missing. Nothing was installed. To enable, activate a ` +
+        `virtual environment, then run: ` +
+        `${lyriaConfigured ? `${how(LYRIA_PY_DEPS)} (Lyria, sends the prompt to Google) or ` : ""}` +
+        `${how(BGM_PY_DEPS)} (MusicGen, on-device)`,
+    };
+  }
 
   const fd = openSync(log, "w");
   if (useLyria) {
@@ -158,32 +165,22 @@ export function generateBgmDetached({
     };
   }
 
-  if (pyOk(BGM_PY_PROBE)) {
-    const seedS = Math.min(Math.max(seedSeconds, 10), 30);
-    const loops = targetS > seedS ? Math.ceil(targetS / seedS) : 1;
-    const script = musicgenScript({ prompt, abs, targetS, seedS });
-    const { cmd, args } = pythonInvocation(["-c", script]);
-    const proc = spawn(cmd, args, { detached: true, stdio: ["ignore", fd, fd] });
-    proc.unref();
-    closeSync(fd);
-    return {
-      ...baseMeta,
-      mode: targetS > seedS ? "detached-seed-loop" : "detached-seed-trim",
-      provider: "musicgen",
-      pid: proc.pid,
-      log,
-      target_duration_s: r3(targetS),
-      seed_duration_s: seedS,
-      loop_count: loops,
-    };
-  }
-
+  const seedS = Math.min(Math.max(seedSeconds, 10), 30);
+  const loops = targetS > seedS ? Math.ceil(targetS / seedS) : 1;
+  const script = musicgenScript({ prompt, abs, targetS, seedS });
+  const { cmd, args } = pythonInvocation(["-c", script]);
+  const proc = spawn(cmd, args, { detached: true, stdio: ["ignore", fd, fd] });
+  proc.unref();
   closeSync(fd);
   return {
-    disabled: true,
-    reason: lyriaConfigured
-      ? `Lyria configured but google-genai uninstallable, and local MusicGen unavailable (pip install ${BGM_PY_DEPS.join(" ")})`
-      : `no Lyria key/recipe and local MusicGen deps unavailable (pip install ${BGM_PY_DEPS.join(" ")})`,
+    ...baseMeta,
+    mode: targetS > seedS ? "detached-seed-loop" : "detached-seed-trim",
+    provider: "musicgen",
+    pid: proc.pid,
+    log,
+    target_duration_s: r3(targetS),
+    seed_duration_s: seedS,
+    loop_count: loops,
   };
 }
 

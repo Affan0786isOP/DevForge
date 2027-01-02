@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Text To Speech
 
 `npx hyperframes tts` synthesizes locally with Kokoro. It does not accept a
@@ -56,7 +58,7 @@ no CLI provider plumbing:
 
 The script resolves a HeyGen credential the same way the CLI does — first source
 wins: `$HEYGEN_API_KEY` → `$HYPERFRAMES_API_KEY` → a project `.env` (auto-loaded,
-walks up ≤5 dirs) → `~/.heygen/credentials` (shared with heygen-cli;
+walks up ≤5 dirs; only provider keys are read from it) → `~/.heygen/credentials` (shared with heygen-cli;
 `$HEYGEN_CONFIG_DIR` overrides the dir). An OAuth login is sent as
 `Authorization: Bearer`; an API key as `X-Api-Key`; both include
 `X-HeyGen-Source: cli`. OAuth CLI users can consume the web-plan free allowance

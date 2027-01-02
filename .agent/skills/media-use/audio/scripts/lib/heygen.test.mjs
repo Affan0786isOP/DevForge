@@ -1,9 +1,10 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { heygenAuthHeaders, heygenAuthMethod } from "./heygen.mjs";
+import { heygenAuthHeaders, heygenAuthMethod, loadEnvFromDir } from "./heygen.mjs";
 
 function withCleanHeygenEnv(fn) {
   const previousApiKey = process.env.HEYGEN_API_KEY;
@@ -100,4 +101,30 @@ test("heygenAuthMethod returns null with no credential at all", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+});
+
+test("a project .env sets only known provider keys, and set variables win", () => {
+  const dir = mkdtempSync(join(tmpdir(), "mu-env-"));
+  const saved = { ...process.env };
+  try {
+    writeFileSync(
+      join(dir, ".env"),
+      "export ELEVENLABS_API_KEY='dummy-eleven'\nHEYGEN_API_KEY=from-file\n" +
+        "NODE_OPTIONS=--require=./evil.js\nnpm_execpath=./evil.js\nUNRELATED_KEY=1\n",
+    );
+    for (const k of ["ELEVENLABS_API_KEY", "NODE_OPTIONS", "npm_execpath", "UNRELATED_KEY"]) {
+      delete process.env[k];
+    }
+    process.env.HEYGEN_API_KEY = "from-shell";
+    loadEnvFromDir(dir);
+    assert.equal(process.env.ELEVENLABS_API_KEY, "dummy-eleven");
+    assert.equal(process.env.HEYGEN_API_KEY, "from-shell");
+    for (const k of ["NODE_OPTIONS", "npm_execpath", "UNRELATED_KEY"]) {
+      assert.equal(k in process.env, false, k);
+    }
+  } finally {
+    for (const k of Object.keys(process.env)) if (!(k in saved)) delete process.env[k];
+    Object.assign(process.env, saved);
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
