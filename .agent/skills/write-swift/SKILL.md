@@ -1,18 +1,36 @@
 ---
 name: write-swift
-description: How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing.
+description: Use when writing, reviewing or migrating Swift, or fixing concurrency errors, data races, hangs, retain cycles or performance. Covers value types, Swift 6 concurrency (@concurrent, actors, default isolation), some/any, API design, ARC, Swift Testing, macros and new language features.
 ---
 
 # Write Swift
 
 Modern Swift engineering standards, Swift 6 concurrency safety, and platform idioms.
 
+## Check the toolchain first
+
+Before giving concurrency advice or using a newer API, read these from the project instead of assuming them:
+
+1. Compiler: `swift --version`, or the selected Xcode toolchain.
+2. Language mode and `swift-tools-version`.
+3. Per target: default actor isolation and upcoming features (`NonisolatedNonsendingByDefault`, Approachable Concurrency).
+4. SDK and minimum deployment target. A feature can compile while its runtime support needs a newer OS.
+
+| Feature | First compiler |
+|---|---|
+| `@concurrent`, `nonisolated(nonsending)`, default isolation, `InlineArray`, `Span` | 6.2 |
+| `weak let`, `::` module selectors | 6.3 |
+| Task cancellation shields, noncopyable `Continuation`, `~Sendable`, `@diagnose`, `anyAppleOS`, `borrow`/`mutate` accessors, `UniqueArray`, `Ref` | 6.4 |
+| `mapKeyedValues` | 6.5, unreleased on 2027-01-02 |
+
+Keep the project's settings and supported compiler. Type-check samples there before relying on them.
+
 ## When to Use & Routing
 
 Load specialized reference files based on the task:
 
 1. **Quick Reference & Syntax Index**
-   - Compact reference table for value types, concurrency, actors, `some`/`any`, ARC, and macros.
+   - Compact reference table for value types, concurrency, `some`/`any` and testing, with links to the macro, ARC and syntax sections.
    - **Reference File:** Read [quick-reference.md](references/quick-reference.md).
 
 2. **Data Modeling, Enums & Error Visibility**
@@ -29,7 +47,7 @@ Load specialized reference files based on the task:
 
 5. **Performance, Swift Testing & Swift 6 Migration**
    - ARC optimization, Swift Testing (`@Test`, `#expect`), and safe migration to Swift 6 complete concurrency checking.
-   - **Reference File:** Read [performance-testing-and-migration.md](references/performance-testing-and-migration.md).
+   - **Reference File:** Read [performance-testing-and-migration.md](references/performance-testing-and-migration.md). Jump to [profiling](references/performance-testing-and-migration.md#9-performance--measure-then-choose), [testing](references/performance-testing-and-migration.md#11-testing--swift-testing-by-default) or [migration](references/performance-testing-and-migration.md#16-migrating-an-existing-codebase-to-swift-6). Instruments, `os.Logger` and Xcode settings apply to Apple tooling only.
 
 ## Core Universal Invariants
 1. **Value Types First:** Model state with structs and enums. Classes are reserved strictly for shared mutable state or identity-backed resources.

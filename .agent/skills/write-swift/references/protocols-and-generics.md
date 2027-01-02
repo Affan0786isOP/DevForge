@@ -16,8 +16,26 @@ The workflow: **write concrete types → notice repeated code across them → fa
 
 - **Write `some P` by default. Change to `any P` when you need to store arbitrary types.** Same discipline as `let` before `var`.
 - `some P` — one fixed underlying type per scope. You keep every type relationship, including associated types, and the compiler can specialize.
-- `any P` — type-erased box, dynamic type varies at runtime. Needed for heterogeneous collections, for optionality of the underlying type, and to hide the abstraction entirely. You pay for it: associated-type relationships are erased to their upper bounds, and calls are opaque to the optimizer.
-- **You cannot call a method that takes an associated type on an `any P`.** Erasure works in producing position (the result is erased to its upper bound) but not consuming position. The fix is to pass the existential into a function taking `some P` — the compiler unboxes it, and inside that scope the type is fixed again.
+- `any P` — type-erased box, dynamic type varies at runtime. Needed when the concrete type varies at run time, such as heterogeneous collections, or to hide the abstraction entirely. You pay for it: associated-type relationships are erased to their upper bounds, and calls are opaque to the optimizer.
+- **An unconstrained `any P` cannot be handed its associated type.** Erasure works in producing position (the result is erased to its upper bound) but not consuming position. If the caller knows the type, constrain the existential (`any Consumer<Int>` accepts an `Int`, given a primary associated type). Otherwise pass the existential to a function taking `some P`, which opens one box; opening cannot relate the associated types of two independently boxed values.
+```swift
+protocol Consumer<Item> {
+  associatedtype Item
+  func consume(_ item: Item)
+}
+struct Printer: Consumer { func consume(_ item: Int) { print(item) } }
+
+func makeMaybe() -> (some Consumer<Int>)? { Printer() }   // optional, still one concrete type
+var current: (any Consumer<Int>)?                         // conformer can change over time
+current?.consume(1)                                       // Int is known, so this compiles
+
+func mix(_ a: any Consumer, _ b: any Consumer) {
+  // a.consume(1)                                         // error: Item is unknown
+}
+```
+
+Optional opaque and existential types are written `(some P)?` and `(any P)?`. Swift 6.4 also accepts `some P?` and `any P?`.
+
 - **Constrained existentials and opaque types** — `some Collection<Element>`, `any Collection<any Animal>` — let you hide `LazyFilterSequence<[Animal]>` while still exposing the element type. Declare primary associated types on your own protocols (`protocol Container<Item>`) for the type callers actually supply, not for implementation details like `Iterator`.
 - **Same-type requirements in `where` clauses** are how you pin down relationships across protocols (`where Self.CropType.FeedType == Self`). Without them, "grow then harvest" doesn't typecheck, and wrong conformances compile.
 
