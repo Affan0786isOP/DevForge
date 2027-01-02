@@ -1,12 +1,24 @@
-// Windows looks in the current folder before PATH, so a project holding a
-// planted ffmpeg.exe would get it run. Import this (side effect only) in every
-// module that starts a program. Child processes inherit both settings.
-// POSIX never searches the current folder, so nothing changes there.
+// A project folder must not supply the programs or Python modules we run.
+// Import this (side effect only) in every module that starts a program. Child
+// processes inherit the settings.
+//
+// Windows looks in the current folder before PATH, so a planted ffmpeg.exe would
+// run. `python -c` and `-m` import from the current folder on every platform, so
+// a planted torch.py would run. PYTHONSAFEPATH stops that on Python 3.11+; older
+// Python ignores it (pythonInvocation covers our own -c calls there).
 
-import { win32 } from "node:path";
+import { posix, win32 } from "node:path";
 
 export function protectProgramSearch(env = process.env, platform = process.platform) {
-  if (platform !== "win32") return;
+  env.PYTHONSAFEPATH = "1";
+  // "." or an empty entry (a trailing separator) is the current folder again.
+  const windows = platform === "win32";
+  if (env.PYTHONPATH !== undefined) {
+    env.PYTHONPATH = env.PYTHONPATH.split(windows ? ";" : ":")
+      .filter((dir) => (windows ? win32 : posix).isAbsolute(dir))
+      .join(windows ? ";" : ":");
+  }
+  if (!windows) return;
   env.NoDefaultCurrentDirectoryInExePath = "1";
   // A relative PATH entry (".", "bin") points back into the project folder.
   for (const key of Object.keys(env).filter((k) => k.toUpperCase() === "PATH")) {

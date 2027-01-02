@@ -56,8 +56,14 @@ export function pythonCommand() {
  * prefix args) ahead of the caller's own arguments.
  */
 export function pythonInvocation(extraArgs, prefix = pythonCommand()) {
-  return { cmd: prefix[0], args: [...prefix.slice(1), ...extraArgs] };
+  const args = [...extraArgs];
+  // Python older than 3.11 ignores PYTHONSAFEPATH, so inline code drops the
+  // current folder itself before it imports anything.
+  if (args[0] === "-c") args[1] = WITHOUT_CURRENT_FOLDER + args[1];
+  return { cmd: prefix[0], args: [...prefix.slice(1), ...args] };
 }
+
+const WITHOUT_CURRENT_FOLDER = "import sys\nif sys.path and sys.path[0] == '': del sys.path[0]\n";
 
 /** Test-only: clear the cached resolution so a test can re-probe. */
 export function _resetPythonCommandCacheForTests() {

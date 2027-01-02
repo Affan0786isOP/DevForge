@@ -55,9 +55,11 @@ test("Apple Silicon unified memory counts as VRAM", () => {
 });
 
 test("selectModel picks the large tier on a strong machine", () => {
-  const r = selectModel("tts", strongGpu);
+  const r = selectModel("videogen", strongGpu);
   assert.equal(r.tier, "large");
   assert.ok(r.model.id);
+  // Voice has one local rung, whatever the machine.
+  assert.equal(selectModel("tts", strongGpu).model.id, "kokoro");
 });
 
 test("selectModel falls back to medium on a CPU-only machine", () => {
@@ -236,5 +238,12 @@ test("every pip install command pins an exact version", () => {
         assert.match(pkg, /==\d/, `${id}: ${pkg}`);
       }
     }
+  }
+});
+
+test("offers no fish-speech install: the published package has no command", () => {
+  const top = { availableRamMB: 64000, gpu: { present: true, vramMB: 24000 } };
+  for (const model of selectModelLadder("tts", top)) {
+    assert.doesNotMatch(`${model.install} ${model.invoke}`, /fish-speech/);
   }
 });

@@ -59,40 +59,37 @@ test("a failing run degrades to an install recommendation, never throws", () => 
 });
 
 test("a tier whose tool is missing demotes to the next tier that fits", () => {
-  // 64GB + GPU fits BOTH tts tiers, so the ladder has two rungs: fish-speech
-  // (its own binary) above Kokoro (`python -m kokoro`). fish-speech absent must
-  // not cost the user Kokoro.
+  // A GPU machine fits both asr rungs: parakeet-mlx above whisperx.
   const strongGpu = { ramMB: 64000, gpu: { present: true, vramMB: 24000 } };
   let ran = "";
-  const r = runLocalModel("tts", {
+  const r = runLocalModel("asr", {
     specs: strongGpu,
     which: (bin) => {
-      if (bin === "fish-speech") throw new Error("not found");
+      if (bin === "parakeet-mlx") throw new Error("not found");
     },
     exec: (bin, args) => {
       ran = [bin, ...args].join(" ");
     },
-    vars: { text: "hello", voice: "af_heart", out: "/tmp/v.wav" },
+    vars: { audio: "a.wav", out: "t.json" },
   });
 
-  assert.equal(r.model, "kokoro", "demoted past the missing fish-speech binary");
-  assert.equal(r.tier, "medium");
-  assert.match(ran, /kokoro/);
+  assert.equal(r.model, "whisperx", "demoted past the missing parakeet binary");
+  assert.match(ran, /^whisperx a\.wav/);
 });
 
 test("every fitting tier failing reports the last tier's install command", () => {
   const strongGpu = { ramMB: 64000, gpu: { present: true, vramMB: 24000 } };
-  const r = runLocalModel("tts", {
+  const r = runLocalModel("asr", {
     specs: strongGpu,
     which: ok,
     exec: () => {
       throw new Error("boom");
     },
-    vars: { text: "hi", out: "/tmp/v.wav" },
+    vars: { audio: "a.wav", out: "t.json" },
   });
 
   assert.equal(r.recommend, "install");
-  assert.equal(r.model, "kokoro", "the smallest fitting tier is the actionable one");
+  assert.equal(r.model, "whisperx", "the smallest fitting tier is the actionable one");
 });
 
 test("the install recommendation states the download size", () => {

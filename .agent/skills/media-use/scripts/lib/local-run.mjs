@@ -67,7 +67,7 @@ export function runLocalModel(capability, opts = {}) {
 
   // Best tier first, demoting past any tier that cannot run here: a missing
   // tool or a failed run at the top tier must not hide a lower tier that works
-  // (fish-speech absent should still get you Kokoro). The last tier's failure is
+  // (parakeet absent should still get you whisperx). The last tier's failure is
   // what gets reported, since by then nothing local ran.
   let lastFailure = null;
   for (const model of ladder) {

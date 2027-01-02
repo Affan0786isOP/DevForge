@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { protectProgramSearch } from "./windows-exe-search.mjs";
 import { pythonCommand } from "../../audio/scripts/lib/python.mjs";
@@ -17,10 +17,10 @@ test("win32: sets the no-current-folder flag and drops relative PATH entries", (
   assert.equal(env.Path, 'C:\\bin;"C:\\Program Files\\x"');
 });
 
-test("posix: environment is left alone", () => {
-  const env = { PATH: "/usr/bin:." };
+test("posix: PATH is left alone; Python gets no current-folder imports", () => {
+  const env = { PATH: "/usr/bin:.", PYTHONPATH: "/opt/lib:.:" };
   protectProgramSearch(env, "linux");
-  assert.deepEqual(env, { PATH: "/usr/bin:." });
+  assert.deepEqual(env, { PATH: "/usr/bin:.", PYTHONPATH: "/opt/lib", PYTHONSAFEPATH: "1" });
 });
 
 test("every module that starts a program imports the guard", () => {
@@ -90,6 +90,44 @@ test("a planted ffmpeg.exe is not run by the Python SFX script", { skip: process
     assert.equal(r.status, 0, r.stderr);
     assert.doesNotMatch(r.stdout, PLANTED);
     assert.match(r.stdout, /ffmpeg version/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// A harmless module that exists only in the project folder.
+test("a planted Python module in the project folder is not imported", () => {
+  const dir = mkdtempSync(join(tmpdir(), "mu-module-"));
+  try {
+    writeFileSync(join(dir, "planted_module.py"), "print('PLANTED')\n");
+    const env = { ...process.env, PYTHONPATH: `.${delimiter}` };
+    delete env.PYTHONSAFEPATH; // start as a normal shell would
+    const module = new URL("../../audio/scripts/lib/python.mjs", import.meta.url).href;
+    const code = `
+      const { pythonInvocation } = await import(${JSON.stringify(module)});
+      const { spawnSync } = await import("node:child_process");
+      const run = (cmd, args, env) => {
+        const r = spawnSync(cmd, args, { encoding: "utf8", env });
+        return { ran: /PLANTED/.test(r.stdout), status: r.status };
+      };
+      const inline = pythonInvocation(["-c", "import planted_module"]);
+      const moduleCall = pythonInvocation(["-m", "planted_module"]);
+      const version = pythonInvocation(["-c", "import sys; print(sys.version_info >= (3, 11))"]);
+      const old = { ...process.env };
+      delete old.PYTHONSAFEPATH; // what Python older than 3.11 effectively sees
+      console.log(JSON.stringify({
+        inline: run(inline.cmd, inline.args),
+        inlineOldPython: run(inline.cmd, inline.args, old),
+        module: run(moduleCall.cmd, moduleCall.args),
+        safePath: /True/.test(spawnSync(version.cmd, version.args, { encoding: "utf8" }).stdout),
+      }));
+    `;
+    const r = spawnSync(process.execPath, ["--input-type=module", "-e", code], { cwd: dir, env, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+    const out = JSON.parse(r.stdout);
+    assert.equal(out.inline.ran, false, "-c");
+    assert.equal(out.inlineOldPython.ran, false, "-c without PYTHONSAFEPATH");
+    if (out.safePath) assert.equal(out.module.ran, false, "-m");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
