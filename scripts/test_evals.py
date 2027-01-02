@@ -105,6 +105,8 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual((code, len(launched)), (0, 3), text)
         self.assertEqual({r["status"] for r in self.records()}, {"ok"})
         self.assertEqual(self.records()[0], first[0])
+        kept = Path(self.out) / "files" / "claude-small-autoforge-migrate-live-data-off-1"
+        self.assertTrue((kept / "data" / "users.json").is_file())
 
         code, text, launched = self.batch(extra=("--repeats", "2", "--timeout", "60"))
         self.assertEqual((code, launched), (2, []))  # never mix results from different settings

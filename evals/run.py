@@ -264,6 +264,9 @@ def one_run(case: Path, agent: str, model: str, arm: str, args, exe: str, transc
                 record[key] = seen[key]
         record["status"] = outcome(seen, stderr, code)
         record["changed_files"] = tree_hash.__wrapped__(work) != tree_hash(case / "workspace")
+        kept = transcript.parent / "files" / transcript.stem  # lets anyone rescore or inspect the run
+        shutil.rmtree(kept, ignore_errors=True)
+        shutil.copytree(work, kept, ignore=IGNORE)
         if record["status"] in SCORED:
             record.update(score(case, work, seen["final"]))
         else:

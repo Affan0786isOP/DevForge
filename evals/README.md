@@ -58,7 +58,7 @@ Exit code: 0 all scored, 1 some `ERROR`, 2 refused, 3 some `NOT RUN`.
 - **input tokens, output tokens, tool calls, seconds** are the cost of the run. Token counting differs between CLIs, so compare them within one model only.
 - The notes under the table flag runs with no score, skill-on runs that never opened a `SKILL.md` (the skill was not really tested) and skill-off runs that touched one, and scored runs that changed no file (check that the agent could write at all).
 
-`results.json` holds every run with each check's result, and the `.jsonl` files are the full transcripts. Read the failed checks and a transcript before drawing a conclusion: a check can be wrong too. Transcripts can contain local paths, so `results/` is ignored by Git.
+`results.json` holds every run with each check's result, the `.jsonl` files are the full transcripts and `files/<run>/` is what the agent left behind. Rescore one with `python evals/<owner>/<case>/hidden/check.py <out>/files/<run>`. Read the failed checks and a transcript before drawing a conclusion: a check can be wrong too. Transcripts can contain local paths, so `results/` is ignored by Git.
 
 ## What the two arms are
 
@@ -118,7 +118,8 @@ claude plugin eval /tmp/uiforge-eval --scaffold --trust-plugin --no-publish \
 
 ## Limits
 
-- **The target, a skill-off score below 80%, is not yet shown.** No baseline has been run. A case where skill-off already scores about 1.0 cannot show a gain and should be made harder or dropped.
+- **The target, a skill-off score below 80%, is not yet shown.** No baseline has been run, only four single runs of `autoforge/shared-date-bug` on 2027-01-02 to prove the runner works. One Claude Haiku skill-off run scored 1.00 there, so that case may be at the ceiling for that model. A case where skill-off already scores about 1.0 cannot show a gain and should be made harder or dropped.
+- Those Haiku runs took about 30 seconds and under 0.01 USD each; the one Codex skill-on run took over two minutes. Larger models and other cases will differ.
 - Fifteen small cases, written by one model, are a smoke detector and not a benchmark. Three repeats give a rough mean, not a confidence interval.
 - Static checks of HTML, CSS, JavaScript and ffmpeg arguments do not run a browser or ffmpeg. A valid solution written in an unusual way can fail a check.
 - Checkers execute code the agent wrote, and agents run with a shell allowed for `python` and `node` (Claude) or a workspace-write sandbox (Codex). Neither is a security boundary. Run on a machine where that is acceptable.
