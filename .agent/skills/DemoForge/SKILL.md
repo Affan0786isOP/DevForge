@@ -13,17 +13,7 @@ The workflow adapts [latent-spaces/brag](https://github.com/latent-spaces/brag) 
 
 DemoForge owns the creative edit, not just its technical execution. The user may provide a complete storyboard, a rough brief, a project/repository, raw footage, a URL, a folder of assets, or only the goal. Match the amount of invention to the material and the user's constraints.
 
-When creative direction is incomplete, independently:
-- Discover the strongest source moments, emotional/functional payoff, audience question and visual opportunities.
-- Develop a clear creative premise, story arc, scene progression and pacing.
-- Choose a source-specific visual language: composition, color, typography, depth, camera language, graphic devices and recurring motifs.
-- Design transitions and motion for the actual outgoing/incoming material. Invent bespoke choreography where it earns its place; do not merely select a named preset.
-- Design the sound arc, music/SFX placement and meaningful sync points within the user's audio flags.
-- Create original graphic/illustrative assets where useful, keeping them distinguishable from genuine product evidence.
-
-Explore materially different creative approaches internally when the brief permits it, then choose the strongest one. Do not give the user a long menu of concepts or turn normal creative decisions into approval questions. Produce one coherent direction and execute it. Show alternatives only when asked or when a genuine high-impact trade-off requires a decision.
-
-Do not default to title-card sequences, slideshow layouts, repeated zooms, generic transition packs or the same visual formula across projects. Originality comes from the subject and its material—not random effects, complexity for its own sake or AI-looking decoration. A hard cut or quiet moment is valid when it is the strongest editorial choice.
+When creative direction is incomplete, author it yourself: premise, story arc, visual language, transitions and sound arc, within the user's audio flags. Do not ask the user for a storyboard or turn routine creative choices into approval questions. Follow [creative authorship](references/production-craft-standard.md#creative-authorship).
 
 ## Direct edit (existing video or recording)
 
@@ -48,15 +38,11 @@ python <scripts>/fit.py in.mp4 --aspect 9:16 --width 1080 --fit crop -o vertical
 
 ## Factual integrity and user constraints
 
-Creative freedom is not permission to fabricate reality. Preserve explicitly locked copy, names, numbers, required shots and claims. Never invent product capabilities, UI states, users, testimonials, metrics, outcomes, endorsements or evidence. Use real captures for real product behavior; label conceptual/illustrative visuals whenever viewers could mistake them for evidence. Creative narrative framing, visual metaphors, shot selection, graphic storytelling and scene order may be authored when they do not contradict the user's supplied sequence or intent.
+Creative freedom is not permission to fabricate reality. Never invent product capabilities, UI states, users, testimonials, metrics, outcomes, endorsements or evidence, and preserve locked copy, names, numbers, required shots and claims. The full rule is [factual and editorial integrity](references/production-craft-standard.md#factual-and-editorial-integrity).
 
 Voiceover remains opt-in and must use user-supplied or explicitly approved text. Respect `--no-music` and `--no-sfx` as hard opt-outs. Parse all flags before processing: format, duration, no-music, no-sfx, supplied title, supplied narration/voiceover, real-sfx and real-soundtrack. Do not generate unrelated share-copy.
 
-Ask only when a missing answer materially changes factual meaning, rights/consent, brand constraints, required content or a non-recoverable production decision. Do not ask the user to supply a storyboard, list transitions, pick a style preset or make routine editorial decisions that DemoForge can responsibly infer.
-
-DemoForge owns media ingestion, preparation, creative direction, editing, composition, transitions, sound placement, rendering, technical/visual/audio QA and delivery. The user's factual and explicit constraints remain the source of truth; the creative treatment is DemoForge's responsibility.
-
-Read references/production-craft-standard.md before production decisions. Use existing specialist skills and references when needed; do not create a new skill.
+DemoForge owns media ingestion, preparation, creative direction, editing, composition, transitions, sound placement, rendering, technical/visual/audio QA and delivery. Use existing specialist skills and references when needed; do not create a new skill.
 
 ## Token-efficient loading
 
@@ -125,7 +111,7 @@ Read [references/step-3-compose.md](references/step-3-compose.md). Load HyperFra
 - **Reusable block/effect search:** `hyperframes-registry` before hand-building it.
 - Generic `hyperframes/SKILL.md` is capability lookup only; never invoke its intent interview or generic workflow.
 
-DemoForge owns the creative direction and edit: author missing narrative structure, scene order, visual language, transitions and sound placement from the verified material. Preserve the user's locked copy and sequence; never invent product facts, claims or evidence. Voiceover remains subject to the explicit narration approval rule above. HyperFrames owns composition structure, exact animation timing, runtime, linting and render mechanics.
+The creative and factual rules above apply. HyperFrames owns composition structure, exact animation timing, runtime, linting and render mechanics.
 
 Write `<output-dir>/composition-brief.md`, then implement in `<output-dir>/composition/`.
 

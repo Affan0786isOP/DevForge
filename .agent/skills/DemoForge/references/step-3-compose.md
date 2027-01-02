@@ -1,6 +1,6 @@
 # Step 3: Direct, design and compose with HyperFrames
 
-This step turns DemoForge's creative treatment into an actual edit. Do not reduce it to placing supplied assets into a safe template. Read `production-craft-standard.md` and make the creative direction visible in every scene, transition, motion choice and sound cue.
+This step turns DemoForge's creative treatment into an actual edit. Do not reduce it to placing supplied assets into a safe template. Read [production-craft-standard.md](production-craft-standard.md) and make the creative direction visible in every scene, transition, motion choice and sound cue.
 
 ## Creative treatment and composition brief
 
@@ -17,37 +17,13 @@ Write `output-dir/composition-brief.md` before implementing the HyperFrames comp
 
 ## Design the edit, not a transition list
 
-For each scene boundary, study the actual last settled image of the outgoing scene and the first meaningful image of the incoming scene. Find a visual, spatial, directional, semantic, rhythmic or sonic relationship that can carry the viewer across. Then invent the implementation.
-
-Possible building blocks include masks, camera travel, perspective shifts, 2.5D/3D layers, depth reveals, object and typography morphs, shape matches, UI-to-environment transformations, continuous scrolls, graphic bridges, kinetic type, composited footage, action cuts, split/recompose, parallax and sound-led transitions. This is inspiration, not a catalogue or required set. Combine techniques when the material calls for it; use an uncompromised cut when that is stronger.
-
-Do not repeat the same transition merely because it is convenient. Reuse a motion motif only when it creates intentional continuity or a recognizable visual grammar. Avoid generic wipes, card slides, repeated zooms and stock transition packs as defaults. Every flourish must be motivated by the content and survive full-speed playback.
+For each scene boundary, design from the last settled image of the outgoing scene and the first meaningful image of the incoming one: [transitions](production-craft-standard.md#transitions) and [continuity](production-craft-standard.md#continuity).
 
 ## HyperFrames implementation
 
 Load modules as listed in [SKILL.md Step 3](../SKILL.md#step-3--compose). Keep HyperFrames as the only composition and final-render system.
 
-Implementation principles:
-- Make the composition express the treatment's premise; do not let a default scaffold dictate the idea.
-- Use source footage and genuine UI when the edit makes factual claims. Create original graphic, typographic, illustrative or spatial elements when they add meaning; clearly distinguish illustrative material from real product evidence.
-- Compose for hierarchy, depth, scale, movement and rhythm—not a stack of equal cards. Vary shot scale and visual density intentionally.
-- Make transitions bespoke to their neighboring shots, with clean anticipation, handoff and settle. Check both settled scenes and the in-between motion.
-- Make motion intentional, deterministic, absolute-time/frame-driven and arbitrary-seek safe. Do not trade reliability for novelty; redesign a fragile idea rather than shipping a broken effect.
-- Keep local assets, fonts and fallbacks verified. Preserve original media and exact locked copy.
-- Honor `--no-music` and `--no-sfx` as hard opt-outs. Voiceover remains opt-in.
-
-## Production craft gates
-
-Apply [production-craft-standard.md](production-craft-standard.md) during implementation, not only during final review:
-
-- **Editorial craft:** the sequence has a reason to exist, a clear progression and a satisfying payoff; no invented factual claims or unsupported evidence.
-- **Originality:** visual choices are specific to the subject and not interchangeable with a generic AI slideshow or a stock promo template.
-- **Transitions and continuity:** every boundary is designed from adjacent material; preserve screen direction, spatial anchors, source identity and pacing. Avoid repetitive preset effects.
-- **Motion:** make animation absolute-time/frame-driven, deterministic and seek-safe. Preserve establish/action/settle and test transition boundaries and midpoints at arbitrary seeks.
-- **Typography:** use project fonts when available, otherwise a licensed local fallback. Preserve locked copy verbatim; maintain hierarchy, contrast, safe margins, clean wrapping and sufficient reading time.
-- **Visual evidence:** never fake product states, features, metrics, claims or outcomes. Label conceptual visuals where confusion is possible.
-- **Audio:** treat opt-outs as hard boundaries. Balance enabled music/effects/voice, sync effects to visual events and review the final mix.
-- **Reliability:** preserve originals, use verified local assets and avoid runtime network dependencies. HyperFrames remains the sole composition and final renderer.
+Make the composition express the treatment's premise; do not let a default scaffold dictate the idea. Apply the [production craft standard](production-craft-standard.md) (motion, typography, evidence, audio, reliability) during implementation, not only during final review.
 
 Gate: `npx hyperframes@0.10.63 check --snapshots` passes with zero errors. Inspect overview PNGs and relevant finding crops; command success alone is not visual approval. Fix findings and rerun.
 
@@ -172,8 +148,6 @@ Translate the plan into HyperFrames-native composition:
 - Build depth with deliberate foreground, subject, and background layers; use spatial hierarchy and negative space to direct attention.
 - Use camera language as seek-safe transforms on the appropriate visual wrapper; never animate the timed clip container itself.
 - Give each scene a clear visual action and focal point. Motion should reveal, connect, transform, or emphasize information—not decorate every element.
-- Use restrained, coherent choreography: establish → act → settle. Preserve adequate settled reading time for all text.
-- Keep all motion deterministic and arbitrary-frame seekable under the `hyperframes-core` contract. No wall-clock animation, timers, unseeded randomness, or render-time network dependencies.
 - Prefer existing HyperFrames primitives and runtimes. Do not import BangMotion's standalone player, preview/export scripts, custom render loop, or a second rendering engine.
 
 Visual QA supplement: after the normal HyperFrames check and snapshot review, use [story-and-visual-qa.md](visual-direction/story-and-visual-qa.md) to assess composition, motion purpose, rhythm, continuity, and anti-slideshow quality. This supplements—not replaces—`npx hyperframes@0.10.63 check --snapshots` and exported-MP4 review.
@@ -199,20 +173,10 @@ Before moving to delivery, verify:
 - [ ] `<output-dir>/composition-brief.md` exists.
 - [ ] The brief clearly identifies the exact product moments to show.
 - [ ] The composition uses the current Hyperframes workflow, not a hardcoded `/DemoForge` template.
-- [ ] Every transition is motivated and seek-safe; screen direction, spatial anchors and pacing stay coherent.
-- [ ] All typography uses stable local fonts, exact approved copy, readable hierarchy, safe margins and settled reading time.
-- [ ] Genuine product evidence is not fabricated or confused with illustration.
-- [ ] `--no-music` and `--no-sfx` remove their layers completely; voiceover is never enabled without explicit user intent.
-- [ ] Original media remains untouched and every used local asset is verified.
-- [ ] Music and SFX follow the [audio.md](audio.md) defaults and the supplied brief; disabled audio stays disabled.
 - [ ] Audio-reactive treatment is used only when it serves the supplied edit; otherwise document that it was unnecessary.
 - [ ] Beat alignment is used only when it improves the supplied edit and preserves readability.
 - [ ] Sequential events have deliberate timing; they are not forced onto beats when it harms the cut.
 - [ ] The composition shows at least one real UI, copy, or visual element from the project.
 - [ ] Duration matches the supplied edit or user's target.
 - [ ] Hyperframes check passes, or any blocker is documented for the user.
-
-
-## Editor-grade transition and motion gate
-
-Inspect every scene boundary as a connected edit. Use a motivated match, spatial handoff, action cut, transform, camera continuation, graphic bridge or audio bridge when it serves the supplied material. Avoid default crossfades and unrelated preset transitions. Vary shot scale and visual rhythm, but keep a coherent motion language. Every transition must seek/render correctly at arbitrary timestamps and must not leave stale state, blank frames, or clipped elements. Load existing AnimForge/UIForge specialists and 3JSForge for actual native Three.js scenes only when needed; search the existing skill catalog before considering a missing capability.
+- [ ] The [release gate](production-craft-standard.md#release-gate) passes, including audio defaults and opt-outs ([audio.md](audio.md)).
