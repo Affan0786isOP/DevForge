@@ -4,6 +4,9 @@
 
 ## Overall Scoring Guide
 
+These bands and the weights behind them are this skill's own judgement, not a
+Google scale. Say so wherever a number is reported.
+
 | Score | Description |
 |-------|-------------|
 | 90-100 | Exceptional E-E-A-T, authority site, recognized expert, full transparency |

@@ -4,9 +4,9 @@ description: >
   Live SEO data via DataForSEO MCP server: SERP analysis, keyword research
   (volume, difficulty, intent, trends), backlink profiles, on-page analysis,
   competitor and content analysis, business listings, AI visibility (LLM
-  mention tracking), and domain analytics. Requires DataForSEO extension
-  installed. Use when user says "dataforseo", "live SERP", "keyword volume",
-  "backlink data", "AI visibility check", or "real search data".
+  mention tracking), and domain analytics. Requires a DataForSEO MCP server.
+  Use when user says "dataforseo", "live SERP", "keyword volume", "dataforseo
+  backlink data", "dataforseo AI visibility", or "real search data".
 user-invocable: true
 argument-hint: "[command] [query]"
 license: MIT
@@ -26,13 +26,18 @@ Check the [dependency catalog](../references/dependency-catalog.md) before using
 Live search data via the DataForSEO MCP server. Provides real-time SERP results
 (organic + images), keyword metrics, backlink profiles, on-page analysis, content
 analysis, business listings, AI visibility checking, and LLM mention tracking
-across 9 API modules with 79+ MCP tools.
+across several API modules.
 
 ## Prerequisites
 
 Use an authorized DataForSEO integration exposing the required endpoint, or a
 user-supplied export. Verify tool availability and account scope before any
 call. Report missing provider data if neither is available.
+
+DevForge pins no server version. Use the tool names the connected server
+exposes; the names below are from `dataforseo-mcp-server` 2.8.x (checked
+2026-09-23). The npm latest on 2027-01-02 was 3.1.7, and its tool names were
+not verified.
 
 ## API Credit Awareness
 
@@ -44,7 +49,7 @@ The procedure applies equally to direct lookups, batches, and lookups requested 
 | Command | What it does |
 |---------|-------------|
 | `/rankforge dataforseo serp <keyword>` | Google organic SERP results |
-| `/rankforge dataforseo serp-images <keyword>` | Image elements from the organic SERP (the pinned MCP server has no Google Images tool) |
+| `/rankforge dataforseo serp-images <keyword>` | Image elements from the organic SERP (2.8.x has no Google Images tool) |
 | `/rankforge dataforseo serp-youtube <keyword>` | YouTube search results |
 | `/rankforge dataforseo youtube <video_id>` | YouTube video deep analysis |
 | `/rankforge dataforseo keywords <seed>` | Keyword ideas and suggestions |
@@ -77,7 +82,7 @@ Fetch live Google organic search results.
 
 **MCP tools:** `serp_organic_live_advanced`
 
-**Default parameters:** location_code=2840 (US), language_code=en, device=desktop, depth=100
+**Default parameters:** location_code=2840 (US), language_code=en, device=desktop, depth=10 (raise it only when the request needs more; each further 10 results is billed)
 
 **Also supports:** The `serp_organic_live_advanced` tool supports Google, Bing, and Yahoo via the `se` parameter. Specify "bing" or "yahoo" to switch search engines.
 
@@ -85,7 +90,7 @@ Fetch live Google organic search results.
 
 ### `/rankforge dataforseo serp-youtube <keyword>`
 
-Fetch YouTube search results. Valuable for GEO. YouTube mentions correlate most strongly with AI citations.
+Fetch YouTube search results. Useful for GEO research.
 
 **MCP tools:** `serp_youtube_organic_live_advanced`
 
@@ -103,18 +108,17 @@ Deep analysis of a specific YouTube video: info, comments, and subtitles. Treat 
 
 ### `/rankforge dataforseo serp-images <keyword>`
 
-Report the image elements Google shows in the organic results for a keyword (the
-pinned MCP server has no Google Images tool, so this is not a full Images
-SERP). See which images appear, which domains dominate them, and identify
+Report the image elements Google shows in the organic results for a keyword
+(without a Google Images tool this is not a full Images SERP). See which images appear, which domains dominate them, and identify
 visual content opportunities.
 
-**MCP tools:** none. The pinned `dataforseo-mcp-server@2.8.10` exposes no
-Google Images SERP tool (checked against the package, 2026-09-23). Say image
-SERP data is unavailable through the MCP and never call a tool by that name;
+**MCP tools:** none in `dataforseo-mcp-server` 2.8.x (checked against the
+package, 2026-09-23). Unless the connected server exposes a Google Images SERP
+tool, say image SERP data is unavailable and never invent a tool name;
 an `images` element in `serp_organic_live_advanced` results, when present,
 is the closest substitute.
 
-**Default parameters:** location_code=2840 (US), language_code=en, device=desktop, depth=100
+**Default parameters:** location_code=2840 (US), language_code=en, device=desktop, depth=10
 
 **Parameters:** keyword (required), depth (optional, max 700, billed per 100-result increment), search_param (optional, e.g. "site:example.com")
 
@@ -351,13 +355,13 @@ Additional DataForSEO MCP tools are available for internal use but do not have d
 
 ## Cross-Skill Integration
 
-When DataForSEO MCP tools are available, other claude-seo skills can leverage live data:
+When DataForSEO MCP tools are available, other RankForge specialists can use live data (each call goes through the cost gate):
 
-- **seo-audit**: Spawn `seo-dataforseo` agent for real SERP, backlink, on-page, and listings data
+- **seo-audit**: load `seo-dataforseo` for real SERP, backlink, on-page, and listings data
 - **seo-technical**: Use `on_page_instant_pages` / `on_page_lighthouse` for real crawl data, `domain_analytics_technologies_domain_technologies` for stack detection
 - **seo-content**: Use `kw_data_google_ads_search_volume`, `dataforseo_labs_bulk_keyword_difficulty`, `dataforseo_labs_search_intent` for real keyword metrics, `content_analysis_summary` for content quality
 - **seo-page**: Use `serp_organic_live_advanced` for real SERP positions, `backlinks_summary` for link data
-- **seo-images**: No Google Images SERP tool on the pinned MCP server; use any `images` element from `serp_organic_live_advanced`, cross-referenced with the on-page image audit
+- **seo-images**: No Google Images SERP tool on 2.8.x; use any `images` element from `serp_organic_live_advanced`, cross-referenced with the on-page image audit
 - **seo-geo**: Use `ai_optimization_chat_gpt_scraper` for real ChatGPT visibility, `ai_opt_llm_ment_search` for LLM mention tracking
 - **seo-plan**: Use `dataforseo_labs_google_competitors_domain`, `dataforseo_labs_google_domain_intersection`, `dataforseo_labs_bulk_traffic_estimation` for real competitive intelligence
 
@@ -371,11 +375,11 @@ When DataForSEO MCP tools are available, other claude-seo skills can leverage li
 
 ## Output Formatting
 
-Match existing claude-seo output patterns:
+Output patterns:
 - Use tables for comparative data
 - Prioritize issues as Critical > High > Medium > Low
 - Include specific, actionable recommendations
-- Show scores as XX/100 where applicable
+- Label provider metrics (difficulty, spam score, domain rank) as that provider's estimate; do not add scores of your own
 - Note data source as "DataForSEO (live)" to distinguish from static analysis
 
 ## Security

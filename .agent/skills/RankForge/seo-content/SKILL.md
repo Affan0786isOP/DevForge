@@ -2,9 +2,8 @@
 name: seo-content
 description: >
   Evaluate page content for usefulness, E-E-A-T, readability, thinness, and AI
-  citation readiness, plus last-mile draft cleanup (AI-typical phrasing and
-  invisible Unicode watermark characters). Use for content-only analysis, not
-  full-page technical checks.
+  citation readiness. Use for content-only analysis, not full-page technical
+  checks.
 user-invocable: true
 argument-hint: "[url]"
 license: MIT
@@ -15,7 +14,7 @@ metadata:
 ---
 ## DevForge Runtime & Dependency Gate
 
-Read `.agent/skills/RankForge/references/dependency-catalog.md` before using any command, script, agent, integration, credential, or referenced file. The upstream Claude launcher and Python scripts are not shipped in DevForge. Verify each capability is actually available; otherwise use a safe native alternative or report the limitation. Never claim a check or measurement that was not run.
+Read the [dependency catalog](../references/dependency-catalog.md) before using any command, script, agent, integration, credential, or referenced file. The upstream Claude launcher and Python scripts are not shipped in DevForge. Verify each capability is actually available; otherwise use a safe native alternative or report the limitation. Never claim a check or measurement that was not run.
 
 
 # Content Quality & E-E-A-T Analysis
@@ -73,15 +72,14 @@ Read `../references/eeat-framework.md` for full criteria and `../references/eeat
 Judge whether the page meets the reader's intent and covers the facts, tasks, and decisions they need. Use word count only to describe the retrieved content.
 
 ### Readability
-- Flesch Reading Ease: target 60-70 for general audience
+- Flesch Reading Ease: describes difficulty; match it to the audience
 
 > **Note:** Flesch Reading Ease is a useful proxy for content accessibility but is NOT a direct Google ranking factor. John Mueller has confirmed Google does not use basic readability scores for ranking. Yoast deprioritized Flesch scores in v19.3. Use readability analysis as a content quality indicator, not as an SEO metric to optimize directly.
 - Grade level: match target audience
-- Sentence length: average 15-20 words
-- Paragraph length: 2-4 sentences
+- Sentences and paragraphs: short enough for that audience to follow
 
 ### Keyword Optimization
-- Primary keyword in title, H1, first 100 words
+- The primary topic appears naturally where it helps the reader (title and H1 usually); no position is required
 - Natural use of the topic, entities, and close variations (no target percentage; Google publishes none and treats unnatural repetition as keyword stuffing)
 - Semantic variations present
 - No keyword stuffing
@@ -99,14 +97,13 @@ Judge whether the page meets the reader's intent and covers the facts, tasks, an
 - Charts/graphs for statistics
 
 ### Internal Linking
-- 3-5 relevant internal links per 1000 words
+- Relevant internal links where a reader would want them; no quota
 - Descriptive anchor text
 - Links to related content
 - No orphan pages
 
 ### External Linking
 - Cite authoritative sources
-- Open in new tab for user experience
 - Reasonable count (not excessive)
 
 ## AI Content Assessment (QRG: generative-AI guidance added January 2025; current version September 11, 2025)
@@ -128,9 +125,9 @@ Google's raters assess low-quality, scaled, copied, or AI-generated main content
 
 > **Helpful Content System (March 2024):** The Helpful Content System was merged into Google's core ranking algorithm during the March 2024 core update. It no longer operates as a standalone classifier. Helpfulness signals are now weighted within every core update. The same principles apply (people-first content, demonstrating E-E-A-T, satisfying user intent), but enforcement is continuous rather than through separate HCU updates. Google now also documents **continuous, smaller unannounced core updates** between major ones (changelog 2025-12-09).
 
-> **Gen-AI optimization is SEO (Google docs, published 2026-05-15, last updated 2026-07-10):** the official "optimizing for generative AI features" guide states you do **not** need new AI files, markup, Markdown, content chunking, or AI-specific rewrites; chasing inauthentic "mentions" is unhelpful. AEO/GEO is rebranded SEO rooted in core ranking/quality.
+> **Gen-AI optimization is SEO (Google docs, published 2026-05-15, last updated 2026-12-02, checked 2027-01-02):** the official "optimizing for generative AI features" guide states you do **not** need new AI files, markup, Markdown, content chunking, or AI-specific rewrites; chasing inauthentic "mentions" is unhelpful. AEO/GEO is rebranded SEO rooted in core ranking/quality.
 
-> **Honest scoping (Google docs, 2026-06-05):** per "Using third-party SEO tools, services, and advice," no tool guarantees rankings and third-party tools have no access to Google's internal ranking data. claude-seo's scores are **heuristics**, not Google-internal signals, so say so in reports, and validate GEO/AEO findings against Google's official guidance (Search Console is the first-party source).
+> **Honest scoping (Google docs, 2026-06-05):** per "Using third-party SEO tools, services, and advice," no tool guarantees rankings and third-party tools have no access to Google's internal ranking data. any score here is a **judgement**, not a Google-internal signal, so say so in reports, and validate GEO/AEO findings against Google's official guidance (Search Console is the first-party source).
 
 ## Draft Cleanup
 
@@ -147,54 +144,29 @@ concealment. Record the selector, source, observed state and limitation.
 Source alone can reveal inline or attribute-based concealment but cannot confirm
 all CSS and rendering behavior.
 
-## AI Citation Readiness (GEO signals)
+## AI Search Visibility
 
-Optimize for AI search engines (ChatGPT, Perplexity, Google AI Overviews):
-
-- Clear, quotable statements with statistics/facts
-- Structured data (especially for data points)
-- Strong heading hierarchy (H1->H2->H3 flow)
-- Answer-first formatting for key questions
-- Tables and lists for comparative data
-- Clear attribution and source citations
-
-### AI Search Visibility & GEO (2025-2026)
-
-**Google AI Mode** is Google's conversational AI search surface. Google upgrades the AI Mode model often (Gemini 3.5 Flash became the default on 2026-05-19, and newer Flash models have shipped since, per blog.google); never tie advice to a model version. Treat third-party AI Mode usage, citation, and link-share figures as methodology-dependent unless primary-sourced, and optimize for both AI Mode and AI Overviews (see the `seo-geo` skill).
-
-**Key optimization strategies for AI citation:**
-- **Structured answers:** Clear question-answer formats, definition patterns, and step-by-step instructions that AI systems can extract and cite
-- **First-party data:** Original research, statistics, case studies, and unique datasets are highly cited by AI systems
-- **Schema markup:** Article and other relevant structured content. FAQPage no longer produces Google FAQ rich results; use QAPage only for genuine Q&A pages where users can submit answers
-- **Topical authority:** AI systems preferentially cite sources that demonstrate deep expertise. Build content clusters, not isolated pages
-- **Entity clarity:** Ensure brand, authors, and key concepts are clearly defined with structured data (Organization, Person schema)
-- **Multi-platform tracking:** Monitor visibility across Google AI Overviews, AI Mode, ChatGPT, Perplexity, and Bing Copilot, not just traditional rankings. Treat AI citation as a standalone KPI alongside organic rankings and traffic.
-
-**Generative Engine Optimization (GEO):**
-Per Google's AI optimization guide, "optimizing for generative AI search is optimizing for the search experience, and thus still SEO": AI Overviews and AI Mode are grounded in the same ranking and quality systems as classic Search. The optimization signals that matter (quotability, attribution, heading hierarchy, freshness) are SEO fundamentals applied to AI-search surfaces, not a separate discipline. Cross-reference the `seo-geo` skill for detailed workflows; both surfaces share the primary-source synthesis in `../seo-geo/references/google-ai-optimization-guide.md`.
+Content quality here is the foundation for AI Overviews, AI Mode and other
+answer engines; Google says no AI-specific rewriting is needed. For crawler
+access, citability checks, visibility reports and platform differences, use
+[seo-geo](../seo-geo/SKILL.md).
 
 ## Content Freshness
 
 - Publication date visible
 - Last updated date if content has been revised
-- Flag content older than 12 months without update for fast-changing topics
+- Flag facts that have gone out of date, whatever the page's age
 
 ## Google Update Correlation (content and spam updates)
 
 Before attributing a traffic or ranking change to anything, list the confirmed
-Google updates in that window from the primary-source ledger:
-
-Consult the [Google Search Status Dashboard](https://status.search.google.com/) and official Search Central announcements for dates.
-
-`--limit 0` lists every match; without it only the 10 newest are returned and
-`truncated` is true, so an older core update in the window can go unseen.
-Every entry cites a Google-owned URL. If `freshness.stale` is true, say the
-ledger may miss recent updates and check status.search.google.com before
-drawing conclusions. A date overlap is a hypothesis, never proof of cause.
+Google updates in that window from the [Google Search Status Dashboard](https://status.search.google.com/)
+and official Search Central announcements, and link each entry. A date overlap
+is a hypothesis, never proof of cause.
 
 ## Output
 
-### Content Quality Score: XX/100
+### Content Quality Score: XX/100 (judgement, optional)
 
 ### E-E-A-T Breakdown
 | Factor | Score | Key Signals |
@@ -211,14 +183,12 @@ drawing conclusions. A date overlap is a hypothesis, never proof of cause.
 > treat the split as our internal model. Do not use an equal 25/25/25/25 split
 > (it contradicts Google's "trust is most important").
 
-### AI Citation Readiness: XX/100
-
 ### Issues Found
 ### Recommendations
 
 ## DataForSEO Integration (Optional)
 
-If DataForSEO MCP tools are available, use `kw_data_google_ads_search_volume` for real keyword volume data, `dataforseo_labs_bulk_keyword_difficulty` for difficulty scores, `dataforseo_labs_search_intent` for intent classification, and `content_analysis_summary` for content quality analysis.
+If DataForSEO MCP tools are available, follow the [seo-dataforseo](../seo-dataforseo/SKILL.md) cost gate and use `kw_data_google_ads_search_volume` for real keyword volume data, `dataforseo_labs_bulk_keyword_difficulty` for difficulty scores, `dataforseo_labs_search_intent` for intent classification, and `content_analysis_summary` for content quality analysis.
 
 ## Error Handling
 
@@ -227,11 +197,6 @@ If DataForSEO MCP tools are available, use `kw_data_google_ads_search_volume` fo
 | URL unreachable (DNS failure, connection refused) | Report the error clearly. Do not guess page content. Suggest the user verify the URL and try again. |
 | Content behind paywall (402/403, login wall) | Report that the content is not publicly accessible. Analyze only the visible portion (meta tags, headers) and note the limitation. |
 | Thin content (fewer than 100 words retrievable) | Report the findings as-is rather than guessing. Flag the page as potentially JavaScript-rendered or gated, and suggest the user provide the full text directly. |
-
-## FLOW Framework Integration
-
-Use the [bundled FLOW summary](../seo-flow/SKILL.md) to frame improvement or
-conversion goals. The content review above supplies the actionable process.
 
 ## Security
 
