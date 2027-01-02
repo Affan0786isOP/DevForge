@@ -140,7 +140,7 @@ Edit `description` in the `SKILL.md`, run `python scripts/build_routing.py --wri
 
 ## Rebuild and check
 
-You need Python 3.12 with `PyYAML==6.0.4`, Node 22 or newer, and Python Playwright with Chromium.
+You need Python 3.12 with `PyYAML==6.0.5`, Node 22 or newer, and Python Playwright with Chromium.
 
 From the repository root:
 

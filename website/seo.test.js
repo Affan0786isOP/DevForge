@@ -63,7 +63,7 @@ function common(dist, html, image) {
   const readmeOpening = readme.match(/^# DevForge\r?\n\r?\n([^\r\n]+)/)[1]
   assert.ok(readmeOpening.startsWith(intro))
   assert.ok(hero.startsWith(intro))
-  const imageAlt = `DevForge: ${count} skills for coding agents`
+  const imageAlt = 'DevForge: skills for coding agents'
   assert.ok(html.includes(`<meta property="og:image:alt" content="${imageAlt}">`))
   assert.ok(html.includes(`<meta name="twitter:image:alt" content="${imageAlt}">`))
   assert.ok(html.includes('<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">'))

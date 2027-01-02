@@ -303,7 +303,7 @@ pre:focus-visible{outline:3px solid #ff8919;outline-offset:3px}
 @media (width<768px){body{font-size:17px}.top,.two,.asks li{grid-template-columns:1fr}.top{padding:24px 0 40px;gap:28px}.top .scene{width:min(100%,300px)}.all{columns:1}.two{gap:40px}}
 `
 
-export function guide(name, { base, canonical, repo, file, skills, author, robots, share, total }) {
+export function guide(name, { base, canonical, repo, file, skills, author, robots, share }) {
   const it = guides[name]
   const url = canonical + 'skills/' + it.slug
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
@@ -341,7 +341,7 @@ ${robots}
 <meta property="og:title" content="${it.h1}"><meta property="og:description" content="${escape(it.meta)}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${escape(share)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DevForge: ${total} skills for coding agents"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="DevForge: skills for coding agents"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>
 <link rel="icon" type="image/png" sizes="96x96" href="${base}favicon.png">
 <link rel="preload" href="${base}fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
