@@ -5,6 +5,13 @@
 3. Capture forward and reverse views at every decision. Inspect signs against roofs, foliage and lamp heads. Try moving the sign into negative space before deleting useful foreground depth.
 4. For a style change, inspect sky, ground, distant silhouettes and street furniture together. Vary prop families in clusters with purposeful clearings. Keep collision and navigation cues stable across random seeds.
 
+## Streaming and lighting choices
+
+- A crossing or switch that breaks when only partly loaded: set its model's [streaming mode](https://create.roblox.com/docs/workspace/streaming) to `Atomic`. Put route cues near the player so they survive when distant scenery is missing. `Persistent` is for the rare object that must always exist on the client, not a blanket fix for broad scenery.
+- A route that reads only at high quality: compare `Lighting.LightingStyle` (`Soft` or `Realistic`) at low quality, and set `PrioritizeLightingQuality` to keep shading (`true`) or view distance (`false`) as quality drops. See [lighting](https://create.roblox.com/docs/environment/lighting).
+
+Retest the streamed crossing and its recovery route at low graphics and in a phone view.
+
 Record camera, screen size, obstruction, proposed change and matched recapture. A grid can be intentional. Preserve it when it communicates the mechanic.
 
 Adapted by DevForge. See [sources and licenses](../PROVENANCE.md#composition).

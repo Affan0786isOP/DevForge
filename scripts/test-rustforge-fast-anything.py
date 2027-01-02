@@ -15,7 +15,8 @@ import tempfile
 
 PYTHON_PORT = {
     "native/squares.rs": """\
-#[no_mangle]
+// SAFETY: nothing else linked into this library exports `squares`.
+#[unsafe(no_mangle)]
 pub extern "C" fn squares(n: i64) -> i64 {
     (0..n).map(|i| i * i).sum()
 }
@@ -26,7 +27,7 @@ import subprocess
 import sys
 
 library = "native/squares" + (".dll" if sys.platform == "win32" else ".so")
-subprocess.run(["rustc", "-O", "--crate-type=cdylib", "native/squares.rs", "-o", library], check=True)
+subprocess.run(["rustc", "--edition=2024", "-O", "--crate-type=cdylib", "native/squares.rs", "-o", library], check=True)
 ''',
     "kernel.py": """\
 import ctypes
@@ -58,7 +59,7 @@ def sum_squares(n):
 # Passes the fixture's own small assertions; only the replayed calls expose it.
 PYTHON_WRONG = {
     "native/squares.rs": """\
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn squares(n: i64) -> i64 {
     (0..n).map(|i| i * i).sum::<i64>() + i64::from(n > 100)
 }
@@ -75,25 +76,30 @@ PYTHON_PROBE = [
 TYPESCRIPT_RUST = """\
 use std::collections::HashSet;
 
-#[no_mangle]
+// SAFETY (all three exports): this module is the only definition of each symbol.
+#[unsafe(no_mangle)]
 pub extern "C" fn alloc(len: usize) -> *mut f64 {
-    let mut buffer = Vec::<f64>::with_capacity(len);
-    let pointer = buffer.as_mut_ptr();
-    std::mem::forget(buffer);
-    pointer
+    Box::into_raw(vec![0.0_f64; len].into_boxed_slice()) as *mut f64
 }
 
-/// The pointer must come from `alloc(len)`.
-#[no_mangle]
+/// # Safety
+/// `pointer` must come from `alloc(len)` with this `len`, be released once,
+/// and have no live reference into it.
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn release(pointer: *mut f64, len: usize) {
-    drop(Vec::from_raw_parts(pointer, 0, len));
+    // SAFETY: the caller returns the exact boxed slice that `alloc` leaked.
+    drop(unsafe { Box::from_raw(std::ptr::slice_from_raw_parts_mut(pointer, len)) });
 }
 
 /// Keeps first occurrences in place (the SameValueZero equality of `includes`).
-/// The pointer must come from `alloc(len)` and hold `len` values.
-#[no_mangle]
+///
+/// # Safety
+/// `pointer` must come from `alloc(len)` with this `len`, not yet released,
+/// and nothing else may read or write it during the call.
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn unique(pointer: *mut f64, len: usize) -> usize {
-    let values = std::slice::from_raw_parts_mut(pointer, len);
+    // SAFETY: the caller guarantees `len` initialized values with exclusive access.
+    let values = unsafe { std::slice::from_raw_parts_mut(pointer, len) };
     let mut seen = HashSet::with_capacity(len);
     let mut kept = 0;
     for index in 0..len {
@@ -121,7 +127,7 @@ import { execFileSync } from "node:child_process";
 
 execFileSync(
   "rustc",
-  ["--target", "wasm32-unknown-unknown", "--crate-type=cdylib", "-O", "native/unique.rs", "-o", "native/unique.wasm"],
+  ["--edition=2024", "--target", "wasm32-unknown-unknown", "--crate-type=cdylib", "-O", "native/unique.rs", "-o", "native/unique.wasm"],
   { stdio: "inherit" },
 );
 """,

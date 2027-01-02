@@ -27,7 +27,17 @@ Return expected versus observed behavior and unresolved risks. Keep publishing a
 
 ## Focused checks
 
-When connecting to Studio, if `list_roblox_studios` is available, match the requested place and retain its `studio_id`. Resolve ambiguity before editing. An empty list calls for checking the open place and MCP setting. A missing tool calls for an offline verification plan. Reconfirm the target after reconnecting. Use Studio's built-in skill lookup when available for version-specific behavior.
+When connecting to Studio, if `list_roblox_studios` is available, match the requested place and retain its `studio_id`. Resolve ambiguity before editing. An empty list calls for checking the open place and MCP setting. A missing tool calls for an offline verification plan. Reconfirm the target after reconnecting.
+
+Before debugging, simulating a device or relying on version-specific behavior, load the matching guidance with the host's `skill` tool, or read the page with `http_get`, when those are exposed. The [Studio MCP tool list](https://create.roblox.com/docs/studio/mcp) names the tools. Use only the ones this host actually offers, and a Server Authority or analytics skill only if it is listed. Finding a tool does not authorize changing the place.
+
+| Need | Route |
+|---|---|
+| Play state, logs, visuals | `get_studio_state`, `start_stop_play`, `get_console_output`, `screen_capture` |
+| Two or more clients | Studio's [Server & Clients, device and network simulation](https://create.roblox.com/docs/studio/testing-modes) |
+| No Studio or no such tool | Rojo or static checks, then written manual Play steps |
+
+Compare evidence from the same build, and stop Play when finished.
 
 - For Luau and multiplayer changes follow the [runtime and replication checks](../references/runtime.md).
 - For saving, loading and migrations follow the [persistence checks](../references/persistence.md).

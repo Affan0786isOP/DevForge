@@ -22,4 +22,4 @@ Report the shot or action tested, failure paths exercised and what remains unver
 
 ## Focused checks
 
-For a reveal or a flat interaction, use the [shot and feedback audit](../references/direction.md). Check camera geometry and input feedback separately.
+For a reveal or a flat interaction, use the [shot and feedback audit](../references/direction.md). Check camera geometry and input feedback separately. Before writing camera, marker or audio code, use the [Roblox anchors](../references/direction.md#roblox-anchors).

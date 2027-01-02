@@ -24,4 +24,14 @@ Keep design review read-only. An approved mockup alone grants no permission to e
 
 Find the source of the target `ScreenGui` in `StarterGui` or the code that creates it. Decide whether it should survive respawn, then verify that behavior in Play. Compare the actual `PlayerGui` with the approved screen on phone and desktop. Can players see the first complete card and its main action before scrolling, and reach the close control? Record missing assets, visual differences, unwired actions and untested sizes.
 
+| Need | Roblox property or event |
+|---|---|
+| Buttons clear of notches and the top bar | `ScreenGui.ScreenInsets`, normally `CoreUISafeInsets`; use wider insets only for non-interactive backgrounds |
+| One activation path for touch, mouse and gamepad | `GuiButton.Activated` |
+| Prompts that follow a hybrid device | `UserInputService.PreferredInput` and its change signal |
+| Controller focus after close | Restore `GuiService.SelectedObject` to a control that still exists |
+| State across respawn | `ScreenGui.ResetOnSpawn` |
+
+For a new cross-platform gameplay action, use the [Input Action System](https://create.roblox.com/docs/input/input-action-system) (`InputContext`, `InputAction`, `InputBinding`). Keep an existing input framework in charge of what it already owns. See [ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui) for the inset modes.
+
 Adapted by DevForge. See [sources and licenses](../PROVENANCE.md#panels).
