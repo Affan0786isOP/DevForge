@@ -33,13 +33,19 @@ def vocabulary(items, policy):
             words(text + " " + (metadata["description"] + " ") * 4)
         )
     freq = Counter(t for corpus in counts.values() for t in corpus)
+    idf = {term: log(len(counts) / n) for term, n in freq.items()}
     result = defaultdict(dict)
     for owner, corpus in counts.items():
+        # Normalize each family's TF-IDF vector so large families do not win
+        # just by repeating words. The binary query supplies a second IDF
+        # factor. Its norm is constant across owners and can be omitted.
+        norm = sum((log(1 + n) * idf[t]) ** 2 for t, n in corpus.items()) ** 0.5
+        if not norm:
+            continue
         for term, count in sorted(corpus.items(), key=lambda p: (-p[1], p[0])):
             if count < 2 or freq[term] > 7:
                 continue
-            share = count / sum(c[term] for c in counts.values())
-            weight = round(share * log(1 + count) * log(len(counts) / freq[term]), 1)
-            if weight >= 2:
+            weight = round(log(1 + count) * idf[term] ** 2 / norm, 6)
+            if weight:
                 result[term][owner] = weight
     return result
