@@ -11,11 +11,21 @@ v7.1.0, commit `522986dabe61efd8bee711a6ffe30df679cf6195`. The MIT notice is in
 [LICENSE-superpowers](LICENSE-superpowers).
 
 The companion scripts come from `skills/brainstorming/scripts/`. DevForge
-restricts `stop-server.sh` to the launcher's transient directory pattern
-so project sessions under `/tmp` are retained. The other four scripts match
-the upstream blobs.
-`test-driven-development/writing-good-tests.md` is a verbatim upstream copy.
-The companion guide retains DevForge metadata and authority rules. The three
+changes three of them:
+
+- `start-server.sh` creates each session directory exclusively (`mktemp -d` for
+  transient sessions), no longer signals a PID found in a session directory, and
+  sets `SUPERPOWERS_DISABLE_TELEMETRY=1` unless the user sets another value.
+- `stop-server.sh` deletes only the launcher's transient directory pattern, so
+  project sessions under `/tmp` are retained.
+- `server.cjs` creates its own temporary directory instead of using
+  `/tmp/brainstorm` when launched without `BRAINSTORM_DIR`.
+
+`helper.js` and `frame-template.html` match the upstream blobs.
+`test-driven-development/writing-good-tests.md` is an upstream copy with one
+local edit: its skill reference names DevForge's `writing-skills`.
+The companion guide retains DevForge metadata and authority rules, with host
+launch recipes and screen markup split into `references/`. The three
 development policies preserve the DevForge lifecycle handoff and native-first
 approval and verification policy.
 

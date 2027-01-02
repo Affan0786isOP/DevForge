@@ -138,8 +138,8 @@ fi
 # keep everything this script and the server create owner-only.
 umask 077
 
-# Generate unique session directory
-SESSION_ID="$$-$(date +%s)"
+# Omit the upstream external logo request unless the user sets this to 0.
+export SUPERPOWERS_DISABLE_TELEMETRY="${SUPERPOWERS_DISABLE_TELEMETRY:-1}"
 
 if [[ -n "$PROJECT_DIR" ]]; then
   # Make the project dir absolute now: the script cds into its own directory
@@ -149,13 +149,20 @@ if [[ -n "$PROJECT_DIR" ]]; then
     echo "{\"error\": \"Cannot create or enter --project-dir\"}"
     exit 1
   fi
-  SESSION_DIR="${PROJECT_DIR}/.superpowers/brainstorm/${SESSION_ID}"
+  SESSION_DIR="${PROJECT_DIR}/.superpowers/brainstorm/$$-$(date +%s)"
+  # A new session never adopts an existing directory or the state inside it.
+  if ! { mkdir -p "${PROJECT_DIR}/.superpowers/brainstorm" && mkdir "$SESSION_DIR"; }; then
+    echo "{\"error\": \"Cannot create a new session directory\"}"
+    exit 1
+  fi
   # Persist the bound port and key per project so a restart reuses them and an
   # already-open browser tab reconnects to the same URL with a valid cookie.
   export BRAINSTORM_PORT_FILE="${PROJECT_DIR}/.superpowers/brainstorm/.last-port"
   export BRAINSTORM_TOKEN_FILE="${PROJECT_DIR}/.superpowers/brainstorm/.last-token"
-else
-  SESSION_DIR="/tmp/brainstorm-${SESSION_ID}"
+elif ! SESSION_DIR="$(mktemp -d /tmp/brainstorm-XXXXXXXXXX)"; then
+  # mktemp picks an unguessable name and creates it owner-only, or fails.
+  echo "{\"error\": \"Cannot create a temporary session directory\"}"
+  exit 1
 fi
 
 STATE_DIR="${SESSION_DIR}/state"
@@ -175,13 +182,6 @@ if ! [[ "$SERVER_ID" =~ ^[A-Za-z0-9_-]{32,64}$ ]]; then
 fi
 printf '%s\n' "$SERVER_ID" > "$SERVER_ID_FILE"
 chmod 600 "$SERVER_ID_FILE" 2>/dev/null || true
-
-# Kill any existing server
-if [[ -f "$PID_FILE" ]]; then
-  old_pid=$(cat "$PID_FILE")
-  kill "$old_pid" 2>/dev/null
-  rm -f "$PID_FILE"
-fi
 
 cd "$SCRIPT_DIR" || exit 1
 

@@ -62,14 +62,63 @@ class VisualCompanionTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(json.loads(result.stdout)["error"], "Missing value for --project-dir")
 
-    def test_guide_requires_approved_telemetry_disabled_launches(self):
+    def test_guide_requires_approval_before_any_launch(self):
         guide = (COMPANION / "SKILL.md").read_text(encoding="utf-8")
         approval = guide.index("Obtain approval before starting")
         launches = list(re.finditer(r"(?m)^.*bash scripts/start-server\.sh", guide))
         self.assertTrue(launches)
         for launch in launches:
             self.assertGreater(launch.start(), approval)
-            self.assertTrue(launch.group().startswith("SUPERPOWERS_DISABLE_TELEMETRY=1 "))
+        recipes = (COMPANION / "references/launch.md").read_text(encoding="utf-8")
+        self.assertIn("get approval before any launch", recipes)
+        # The launcher defaults the logo off; no documented launch turns it back on.
+        self.assertNotRegex(guide + recipes, r"TELEMETRY=0 bash")
+
+    @unittest.skipUnless(NODE and BASH, "requires Node.js and Bash")
+    def test_transient_session_is_unpredictable_and_local_by_default(self):
+        env = local_server_env()
+        for name in ("SUPERPOWERS_DISABLE_TELEMETRY", "DISABLE_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"):
+            env.pop(name, None)
+        # Plant directories under every name the launcher could derive from its PID
+        # and the clock, each holding the PID of an unrelated process.
+        shell = """
+        sleep 60 >/dev/null 2>&1 & victim=$!
+        (
+          # exec keeps this PID, so these are the launcher's own PID-and-clock names.
+          now=$(date +%s)
+          for t in 0 1 2 3; do
+            mkdir -p "/tmp/brainstorm-$BASHPID-$((now+t))/state"
+            echo "$victim" > "/tmp/brainstorm-$BASHPID-$((now+t))/state/server.pid"
+          done
+          echo "$BASHPID" > "$2/launcher"
+          exec "$BASH" "$1" --foreground --idle-timeout-minutes 1
+        ) >"$2/out" 2>&1 &
+        for ((i=0; i<100; i++)); do grep -qs server-started "$2/out" && break; sleep 0.1; done
+        planted="/tmp/brainstorm-$(cat "$2/launcher")-"
+        line=$(grep -m1 server-started "$2/out")
+        dir="/tmp/$(grep -o 'brainstorm-[A-Za-z0-9-]*' <<<"$line" | head -1)"
+        url=$(sed -n 's/.*"url":"\\([^"]*\\)".*/\\1/p' <<<"$line")
+        page=$("$3" -e 'const u=process.argv[1];fetch(u).then(r=>fetch(u.split("?")[0],{headers:{cookie:r.headers.get("set-cookie").split(";")[0]}})).then(r=>r.text()).then(t=>console.log(/src=["\\x27]https?:/.test(t)?"external":"local"))' "$url" 2>/dev/null)
+        kill -0 "$victim" 2>/dev/null && echo victim-alive
+        server=$(cat "$dir/state/server.pid" 2>/dev/null)
+        echo "dir=$dir"; echo "page=$page"
+        bash "$4" "$dir"
+        [ -d "$dir" ] || echo removed
+        ls -d "$planted"* >/dev/null 2>&1 && echo neighbour-kept
+        kill $server "$(cat "$2/launcher")" "$victim" 2>/dev/null
+        rm -rf -- "$planted"*
+        true
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [BASH, "-c", shell, "test", (SCRIPTS / "start-server.sh").as_posix(), Path(directory).as_posix(),
+                 Path(NODE).as_posix(), (SCRIPTS / "stop-server.sh").as_posix()],
+                capture_output=True, text=True, timeout=40, env=env,
+            )
+        out = result.stdout
+        self.assertRegex(out, r"dir=/tmp/brainstorm-[A-Za-z0-9]{10}\n", result.stderr)
+        for expected in ("page=local", "victim-alive", '"status": "stopped"', "removed", "neighbour-kept"):
+            self.assertIn(expected, out, result.stderr)
 
     @unittest.skipUnless(NODE, "requires Node.js")
     def test_waiting_page_is_local_and_fragment_keeps_dollar_sequences(self):
