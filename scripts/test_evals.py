@@ -2,7 +2,9 @@
 import contextlib
 import io
 import json
+import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -25,6 +27,21 @@ CODEX_OK = "\n".join(json.dumps(event) for event in (
     {"type": "item.completed", "item": {"type": "command_execution", "command": "cat x/SKILL.md", "exit_code": 0}},
     {"type": "item.completed", "item": {"type": "agent_message", "text": "done"}},
     {"type": "turn.completed", "usage": {"input_tokens": 9, "cached_input_tokens": 2, "output_tokens": 4}}))
+
+
+def deny(path: Path, rights: str, mode: int) -> None:
+    """Take this user's access away, as a folder made by a sandbox account does."""
+    if os.name == "nt":
+        subprocess.run(["icacls", str(path), "/deny", f"*S-1-1-0:({rights})"], check=True, capture_output=True)
+    else:
+        path.chmod(mode)
+
+
+def allow(path: Path) -> None:
+    if os.name == "nt":
+        subprocess.run(["icacls", str(path), "/remove:d", "*S-1-1-0"], capture_output=True)
+    else:
+        path.chmod(0o700)
 
 
 def answers(case: Path) -> dict:
@@ -79,12 +96,14 @@ class RunnerTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.out = str(Path(self.tmp.name) / "results")
 
-    def batch(self, *streams: str, extra: tuple = (), which: str | None = sys.executable):
+    def batch(self, *streams: str, extra: tuple = (), which: str | None = sys.executable, agent=None):
         """Run two cases, skill-off, with a fake CLI that answers with `streams` in order."""
         launched = []
 
         def fake(argv, prompt, cwd, timeout):
             launched.append(argv)
+            if agent:
+                agent(len(launched), cwd)
             return streams[len(launched) - 1], "", 0
 
         with mock.patch.object(run, "run_tree", fake), mock.patch.object(run.shutil, "which", lambda name: which):
@@ -111,6 +130,53 @@ class RunnerTests(unittest.TestCase):
         code, text, launched = self.batch(extra=("--repeats", "2", "--timeout", "60"))
         self.assertEqual((code, launched), (2, []))  # never mix results from different settings
         self.assertIn("Use a new --out", text)
+
+    @unittest.skipIf(os.name != "nt" and os.geteuid() == 0, "root ignores permissions")
+    def test_undeletable_folder_does_not_lose_the_run_or_stop_the_batch(self):
+        locked = []
+
+        def agent(number, work):
+            (work / "__pycache__").mkdir()
+            (work / "__pycache__" / "a.pyc").write_bytes(b"x")
+            deny(work / "__pycache__", "RD,WA,DC", 0)
+            locked.append(work / "__pycache__")
+
+        def release():
+            for path in locked:
+                allow(path)
+                shutil.rmtree(path.parents[1], ignore_errors=True)
+
+        self.addCleanup(release)
+        code, text, launched = self.batch(CLAUDE_OK, CLAUDE_OK, agent=agent)
+        self.assertEqual((code, len(launched)), (0, 2), text)
+        self.assertEqual([r["status"] for r in self.records()], ["ok", "ok"])
+        self.assertEqual(text.count("left behind"), 2, text)
+
+    @unittest.skipIf(os.name != "nt" and os.geteuid() == 0, "root ignores permissions")
+    def test_unreadable_agent_files_are_an_error_not_a_low_score(self):
+        locked = []
+
+        def agent(number, work):
+            if number == 1:
+                (work / "report.json").write_text("{}", encoding="utf-8")
+                deny(work / "report.json", "RD", 0)
+                locked.append(work / "report.json")
+
+        self.addCleanup(lambda: [allow(path) for path in locked if path.exists()])
+        code, text, launched = self.batch(CLAUDE_OK, CLAUDE_OK, agent=agent)
+        self.assertEqual((code, len(launched)), (1, 2), text)
+        self.assertEqual([(r["status"], r["score"] is None) for r in self.records()], [("ERROR", True), ("ok", False)])
+        self.assertIn("cannot read", self.records()[0]["error"])
+
+    def test_a_run_that_raises_is_an_error_and_the_batch_goes_on(self):
+        def agent(number, work):
+            if number == 1:
+                raise OSError("disk went away")
+
+        code, text, launched = self.batch(CLAUDE_OK, CLAUDE_OK, agent=agent)
+        self.assertEqual((code, len(launched)), (1, 2), text)
+        self.assertEqual([r["status"] for r in self.records()], ["ERROR", "ok"])
+        self.assertIn("disk went away", self.records()[0]["error"])
 
     def test_missing_cli_is_not_run(self):
         code, text, launched = self.batch(which=None)
