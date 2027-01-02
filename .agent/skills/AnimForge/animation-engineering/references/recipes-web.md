@@ -141,11 +141,19 @@ Add drag and it becomes a gesture problem — see **Drag to dismiss** below.
 ```
 
 - Keep the toast response within the shared UI timing budget. Match easing to the project's tokens and let the exit be quicker than the entrance when that improves responsiveness.
-- If `@starting-style` isn't available, fall back to the mount flag:
+- `@starting-style` needs Chrome 117, Safari 17.5 or Firefox 129. If the project supports older browsers, add a mount flag, which starts the same transition:
 
 ```jsx
+const [mounted, setMounted] = useState(false);
 useEffect(() => { setMounted(true); }, []);
-// <div data-mounted={mounted}>
+// <div className="toast" data-mounted={mounted}>
+```
+
+```css
+.toast[data-mounted='false'] {
+  opacity: 0;
+  transform: translateY(100%);
+}
 ```
 
 When toasts stack and the list reflows, the opacity change has to work against the height change. There's no formula for that pair — adjust until it feels right, then check it again the next day.
@@ -352,6 +360,7 @@ For the movement-based transition recipes above, include a reduced-motion overri
   .toast {
     @starting-style { transform: none; }
   }
+  .toast[data-mounted='false'] { transform: none; }
 
   .drawer[data-closed] { visibility: hidden; }
   .content, .tabs-active-copy { transition: none; }

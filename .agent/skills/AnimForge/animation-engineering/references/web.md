@@ -116,6 +116,8 @@ const reduce = useReducedMotion();
 const closedX = reduce ? 0 : '-100%';
 ```
 
+For app-wide coverage in Motion, wrap the tree once in `<MotionConfig reducedMotion="user">`: it turns off transform and layout animations for users who ask for reduced motion, while opacity and color still animate. Keep `useReducedMotion` for anything it does not cover, such as autoplay or parallax.
+
 Reduced motion means **fewer and gentler** animations, not zero — keep transitions that aid comprehension, remove movement and position changes.
 
 ## Recipes
@@ -126,7 +128,7 @@ For ready-to-build web implementations of common cases — button press, dropdow
 
 ## Never Ship
 
-Self-check before you finish. Each of these is an automatic block in `review-animations`:
+Self-check before you finish. The `review-animations` reviewer checks these:
 
 | Never | Instead |
 | --- | --- |

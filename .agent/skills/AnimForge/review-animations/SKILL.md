@@ -50,7 +50,7 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 8. **Accessibility.** `prefers-reduced-motion` is honored (gentler, not zero — keep opacity/color, drop movement). Hover animations are gated behind `@media (hover: hover) and (pointer: fine)`. Check keyboard navigation, focus continuity, touch alternatives and content visibility without animation or JavaScript.
 
-9. **Asymmetric enter/exit.** Deliberate actions (a press, a hold, a destructive confirm) animate slower; system responses snap. Symmetric timing on a press-and-release or hold interaction is a finding.
+9. **Asymmetric enter/exit.** Deliberate actions (a press, a hold, a destructive confirm) animate slower; system responses snap. Symmetric timing on a hold-to-confirm or destructive confirm is a finding. A short press state (100–160ms, same both ways) is not.
 
 10. **Cohesion.** Motion matches the component's personality and the rest of the product — playful can be bouncier, a dashboard stays crisp. Flag a crossfade only when the overlap materially harms clarity; blur is an optional technique, not the default fix. When unsure whether motion feels right, the strongest move is often to delete it.
 
@@ -71,7 +71,7 @@ Flag these on sight, hard:
 - Updating a CSS variable on a parent to drive a child transform (style recalc storm)
 - Missing `prefers-reduced-motion` handling on movement
 - Ungated `:hover` motion
-- Symmetric enter/exit timing on a press-and-release or hold interaction
+- Symmetric enter/exit timing on a hold-to-confirm or destructive confirm interaction
 - A requested group entrance that loses hierarchy because everything appears together; a stagger is optional and must serve that hierarchy
 
 ## Remedial Preference Hierarchy

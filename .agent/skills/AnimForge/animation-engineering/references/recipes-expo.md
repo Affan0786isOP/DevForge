@@ -35,7 +35,7 @@ import Animated, {
   withSpring, withTiming, cancelAnimation, interpolate, Extrapolation, Easing,
   FadeInDown, FadeOutDown, LinearTransition,
 } from 'react-native-reanimated';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { usePanGesture, GestureDetector } from 'react-native-gesture-handler';
 import { scheduleOnRN } from 'react-native-worklets';
 import * as Haptics from 'expo-haptics';
 
@@ -48,21 +48,19 @@ Three conventions, explained once here instead of in every recipe:
 
 - **Shared values are read and written with `.get()` / `.set()`**, the form the Reanimated docs recommend for React Compiler support. `.value` still works, but the compiler can't see through it.
 - **`scheduleOnRN(fn, ...args)` replaces the deprecated `runOnJS(fn)(...args)`** for calling back to the React Native runtime from a worklet.
-- **Gestures are wrapped in `useMemo`.** Rebuilding a gesture on every render can reattach the recognizer and drop a drag that's mid-flight.
+- **Each gesture is a hook taking one config object** (Gesture Handler v3, which Expo SDK 58 installs). The hook keeps the gesture's identity between renders, so no `useMemo` is needed.
 
-**Gesture Handler v3:** Expo installs v2, and the recipes use its `Gesture.Pan()` builder. If the project is already on v3, the builder is legacy — each gesture is a hook taking one config object, with `onStart` → `onActivate`, `onEnd` → `onDeactivate`, and the `success` flag replaced by `event.canceled` (inverted). The hook manages its own identity, so drop the `useMemo`:
+**On Gesture Handler v2** (SDK 57 and earlier, or a project that pins it): use the `Gesture.Pan()` builder, wrapped in `useMemo` so a re-render does not reattach the recognizer mid-drag. `onActivate` is `onStart`, `onDeactivate` is `onEnd`, and `event.canceled` is the inverse of the `success` argument:
 
 ```jsx
-const pan = usePanGesture({
-  activeOffsetY: [-10, 10],
-  onActivate: () => {
-    cancelAnimation(translateY);
-    context.set(translateY.get());
-  },
-  onUpdate: (e) => { translateY.set(context.get() + e.translationY); },
-  onDeactivate: (e) => { /* settle with withSpring as below */ },
-});
+const pan = useMemo(() => Gesture.Pan()
+  .activeOffsetY([-10, 10])
+  .onStart(() => { cancelAnimation(translateY); context.set(translateY.get()); })
+  .onUpdate((e) => { translateY.set(context.get() + e.translationY); })
+  .onEnd((e, success) => { /* settle with withSpring as below */ }), []);
 ```
+
+`<GestureDetector gesture={pan}>` is the same in both.
 
 ---
 
@@ -96,24 +94,26 @@ import { useState } from 'react';
 import Animated, { cubicBezier, useReducedMotion } from 'react-native-reanimated';
 import { Pressable, StyleSheet } from 'react-native';
 
-function PressableScale({ onPress, children }) {
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+function PressableScale({ children, style, onPressIn, onPressOut, ...props }) {
   const reduced = useReducedMotion();
   const [pressed, setPressed] = useState(false);
   return (
-    <Pressable
-      onPress={onPress}
-      onPressIn={() => setPressed(true)}
-      onPressOut={() => setPressed(false)}
-      hitSlop={12}
+    <AnimatedPressable
       pressRetentionOffset={16}
+      {...props}
+      onPressIn={(e) => { setPressed(true); onPressIn?.(e); }}
+      onPressOut={(e) => { setPressed(false); onPressOut?.(e); }}
+      style={[style, styles.press, pressed && (reduced ? styles.dimmed : styles.pressed)]}
     >
-      <Animated.View style={[styles.box, pressed && (reduced ? styles.dimmed : styles.pressed)]}>{children}</Animated.View>
-    </Pressable>
+      {children}
+    </AnimatedPressable>
   );
 }
 
 const styles = StyleSheet.create({
-  box: {
+  press: {
     transform: [{ scale: 1 }],
     transitionProperty: ['transform', 'opacity'],
     transitionDuration: '120ms',
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-`setState` is fine here — it fires twice per press, not per frame. `hitSlop` brings a small icon up to the 44pt target without growing it; `pressRetentionOffset` stops a slight finger drift from cancelling.
+The caller's `style`, `onPress` and accessibility props pass through, and the animated element is the pressable itself, so layout and touch area stay what the caller set. Keep the caller's own `transform` on a wrapper, since the press transform replaces it. `setState` is fine here: it fires twice per press, not per frame. Pass `hitSlop` only when the target is smaller than 44pt, to reach 44pt without growing it; `pressRetentionOffset` stops a slight finger drift from cancelling.
 
 ---
 
@@ -136,20 +136,20 @@ Before writing this: if the sheet is its own destination, use `presentation: 'fo
 const translateY = useSharedValue(0);
 const context = useSharedValue(0);
 
-const pan = useMemo(() => Gesture.Pan()
-  .activeOffsetY([-10, 10])   // let a horizontal swipe win; require intent before committing
-  .onStart(() => {
+const pan = usePanGesture({
+  activeOffsetY: [-10, 10],   // let a horizontal swipe win; require intent before committing
+  onActivate: () => {
     cancelAnimation(translateY);
     context.set(translateY.get());   // start from the current on-screen value, not from 0
-  })
-  .onUpdate((e) => {
+  },
+  onUpdate: (e) => {
     const next = context.get() + e.translationY;
     // downward is free; upward past the top resists
     translateY.set(next >= 0 ? next : rubberband(next, HEIGHT));
-  })
-  .onEnd((e) => {
+  },
+  onDeactivate: (e) => {
     const projected = translateY.get() + project(e.velocityY);
-    if (projected > HEIGHT * 0.4) {
+    if (!e.canceled && projected > HEIGHT * 0.4) {
       translateY.set(withSpring(HEIGHT, {
         duration: 300, dampingRatio: 1, velocity: e.velocityY, overshootClamping: true,
       }, (finished) => { if (finished) scheduleOnRN(onClose); }));
@@ -157,14 +157,15 @@ const pan = useMemo(() => Gesture.Pan()
       translateY.set(withSpring(0, { duration: 300, dampingRatio: 0.8, velocity: e.velocityY }));
       scheduleOnRN(Haptics.impactAsync, Haptics.ImpactFeedbackStyle.Light);   // it snapped home
     }
-  }), [onClose]);
+  },
+});
 
 const sheetStyle = useAnimatedStyle(() => ({ transform: [{ translateY: translateY.get() }] }));
 ```
 
 The four details that separate this from a bad drag:
 
-- **`onStart` cancels the in-flight animation and captures the current value.** Without it, grabbing a sheet mid-animation teleports it — the animation must continue from where the eye last saw it.
+- **`onActivate` cancels the in-flight animation and captures the current value.** Without it, grabbing a sheet mid-animation teleports it — the animation must continue from where the eye last saw it.
 - **Use the projected endpoint, not distance alone.** The threshold compares current position plus release-velocity projection, so a short fast flick can dismiss while a slow drag may need more travel.
 - **Velocity is handed to the spring**, so there's no seam between the finger releasing and the animation continuing. This is the single detail that most separates "fluid" from "fine".
 - **`overshootClamping` on dismissal** — otherwise the sheet springs past the bottom of the screen and flashes a gap.
@@ -187,23 +188,24 @@ Before writing this: gesture-handler ships [`ReanimatedSwipeable`](https://docs.
 const x = useSharedValue(0);
 const context = useSharedValue(0);
 
-const pan = useMemo(() => Gesture.Pan()
-  .activeOffsetX([-10, 10])   // must declare the axis, or it fights the vertical scroll
-  .onStart(() => {
+const pan = usePanGesture({
+  activeOffsetX: [-10, 10],   // must declare the axis, or it fights the vertical scroll
+  onActivate: () => {
     cancelAnimation(x);
     context.set(x.get()); // continue from the visible position
-  })
-  .onUpdate((e) => { x.set(Math.min(0, context.get() + e.translationX)); })
-  .onEnd((e) => {
+  },
+  onUpdate: (e) => { x.set(Math.min(0, context.get() + e.translationX)); },
+  onDeactivate: (e) => {
     const projected = x.get() + project(e.velocityX);
-    if (projected < -SWIPE_THRESHOLD) {
+    if (!e.canceled && projected < -SWIPE_THRESHOLD) {   // an interrupted gesture never deletes
       x.set(withTiming(-WIDTH, { duration: 200, easing: EASE_OUT }, (f) => {
         if (f) scheduleOnRN(onDelete, id);
       }));
     } else {
       x.set(withSpring(0, { duration: 300, dampingRatio: 1, velocity: e.velocityX }));
     }
-  }), [onDelete, id]);
+  },
+});
 ```
 
 Closing the gap the deleted row left is the list's job, not the row's:
@@ -245,14 +247,14 @@ const titleStyle = useAnimatedStyle(() => ({
 // or in useMemo — an inline chain in JSX rebuilds the builder on every render.
 // A per-index delay can't live at module scope, so the row memoizes its own:
 function Row({ item, index }) {
-  const entering = useMemo(() => FadeInDown.duration(250).delay(index * 40), [index]);
+  const entering = useMemo(() => FadeInDown.duration(250).delay(Math.min(index, 8) * 40), [index]);
   return <Animated.View entering={entering}>{/* ... */}</Animated.View>;
 }
 
 {items.map((item, i) => <Row key={item.id} item={item} index={i} />)}
 ```
 
-When a stagger is justified, use a restrained, small group cadence that matches the content hierarchy. The interval is a choreography choice, not a global threshold; do not delay access to content.
+The delay is capped so a long list does not leave row 50 waiting two seconds. When a stagger is justified, use a restrained, small group cadence that matches the content hierarchy. The interval is a choreography choice, not a global threshold; do not delay access to content.
 
 **Never put `entering` on a row inside `FlatList`, `FlashList`, or any virtualized list.** Rows are recycled, so the animation re-fires every time one scrolls back into view — the list appears to flicker while the user scrolls. Animate the list container once on mount, or use `itemLayoutAnimation` for reflow only.
 
