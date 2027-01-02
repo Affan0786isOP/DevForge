@@ -199,23 +199,117 @@ For a small, occasional group, [budget the full sequence](choreography.md) and u
 
 For destructive actions where a plain click is too easy to fire by accident.
 
+```html
+<button type="button" class="button hold" aria-describedby="hold-hint">
+  Delete project
+  <span class="overlay" aria-hidden="true">Delete project</span>
+</button>
+<p id="hold-hint">Press and hold for 2 seconds to delete.</p>
+```
+
 ```css
-.overlay {
+.hold {
+  position: relative;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.hold .overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #b42318;
+  color: #fff;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 200ms var(--ease-out); /* release: snappy */
 }
 
-.button:active .overlay {
+/* Set by the same code that starts and clears the timer */
+.hold[data-holding] .overlay {
   clip-path: inset(0 0 0 0);
   transition: clip-path 2s linear;             /* press: slow and deliberate */
 }
 
-.button:active {
+.hold[data-holding] {
   transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No wipe or scale: the same 2s progress shows as a fade */
+  .hold .overlay { clip-path: none; opacity: 0; transition: opacity 200ms; }
+  .hold[data-holding] .overlay { opacity: 1; transition: opacity 2s linear; }
+  .hold[data-holding] { transform: none; }
 }
 ```
 
+```js
+function holdToConfirm(button, question, action, ms = 2000) {
+  const overlay = button.querySelector('.overlay');
+  const isKey = (event) => event.key === 'Enter' || event.key === ' ';
+  let timer;
+  let source; // 'pointer' or the key that started this hold
+
+  const cancel = () => {
+    clearTimeout(timer);
+    source = undefined;
+    delete button.dataset.holding;
+  };
+  const start = (from) => {
+    if (source || button.disabled) return;
+    source = from;
+    overlay.style.transition = 'none'; // every hold starts from empty
+    overlay.getBoundingClientRect();
+    overlay.style.transition = '';
+    button.dataset.holding = '';
+    timer = setTimeout(() => { cancel(); action(); }, ms);
+  };
+
+  button.addEventListener('pointerdown', (event) => {
+    if (event.isPrimary && event.button === 0) start('pointer');
+  });
+  button.addEventListener('pointermove', (event) => {
+    // Touch stays captured by the button, so check for sliding off by position
+    const box = button.getBoundingClientRect();
+    const outside = event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom;
+    if (source === 'pointer' && outside) cancel();
+  });
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) {
+    button.addEventListener(type, () => { if (source === 'pointer') cancel(); });
+  }
+
+  button.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') return cancel();
+    if (!isKey(event)) return;
+    event.preventDefault(); // no native click from Enter or Space
+    if (!event.repeat) start(event.key); // auto-repeat must not start a second hold
+  });
+  button.addEventListener('keyup', (event) => {
+    if (!isKey(event)) return;
+    event.preventDefault();
+    if (source === event.key) cancel();
+  });
+
+  // Some assistive technology can only send a click (detail 0): ask instead
+  button.addEventListener('click', (event) => {
+    if (event.detail === 0 && !button.disabled && window.confirm(question)) action();
+  });
+  button.addEventListener('contextmenu', (event) => event.preventDefault());
+  button.addEventListener('blur', cancel);
+  window.addEventListener('blur', cancel);
+}
+
+holdToConfirm(document.querySelector('.hold'), 'Delete this project?', deleteProject);
+```
+
 `linear` is correct here — the fill is a progress indicator, and progress shouldn't ease.
+
+**The timer fires the action, never `click`, `:active` or `transitionend`.** A click or Enter must not delete anything, and a reversed CSS transition finishes early. Keep no other click or submit handler on the button.
+
+Not everyone can hold a press. Offer the same action on a route with an ordinary confirm dialog, and check the button with the screen readers you support.
 
 ---
 

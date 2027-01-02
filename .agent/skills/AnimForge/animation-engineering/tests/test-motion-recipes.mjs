@@ -91,3 +91,111 @@ test('platform motion preserves the resting view with and without native support
     await browser.close();
   }
 });
+
+test('hold to confirm fires only after a full hold, by pointer, touch and keyboard', async () => {
+  const section = 'Hold to confirm';
+  const markup = snippet('recipes-web.md', 'html', section);
+  const css = snippet('recipes-web.md', 'css', section);
+  const script = snippet('recipes-web.md', 'js', section);
+  const browser = await chromium.launch();
+  try {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const context = await browser.newContext({ reducedMotion, hasTouch: true });
+      const page = await context.newPage();
+      await page.clock.install();
+      await page.setContent('<style>:root{--ease-out:ease-out}' + css + '</style>' + markup
+        + '<button id="other">Other</button><script>window.fired = 0; window.asked = 0;'
+        + 'window.confirm = () => { window.asked++; return false; };'
+        + 'function deleteProject() { window.fired++; }\n' + script + '</script>');
+      const button = page.getByRole('button', { name: 'Delete project', exact: true });
+      const fired = () => page.evaluate(() => window.fired);
+      const holding = () => button.evaluate(el => 'holding' in el.dataset);
+      const wait = ms => page.clock.runFor(ms);
+      const box = await button.boundingBox();
+      const centre = [box.x + box.width / 2, box.y + box.height / 2];
+      assert.equal(await button.getAttribute('aria-describedby'), 'hold-hint');
+
+      await button.click();
+      await button.tap();
+      await button.press('Enter');
+      await button.press('Space');
+      await wait(3000);
+      assert.equal(await fired(), 0, 'click, tap, quick Enter and Space');
+      assert.equal(await page.evaluate(() => window.asked), 0, 'no dialog for ordinary input');
+
+      // Early release, then a fresh hold that needs the full time again
+      await page.mouse.move(...centre);
+      await page.mouse.down();
+      await wait(1900);
+      await page.mouse.up();
+      await wait(500);
+      assert.equal(await fired(), 0, 'released early');
+      await page.mouse.down();
+      await wait(1900);
+      assert.equal(await fired(), 0, 'second hold is not shortened');
+      await wait(200);
+      assert.equal(await fired(), 1, 'full pointer hold');
+      await wait(4000);
+      assert.equal(await fired(), 1, 'once per pointer hold');
+      await page.mouse.up();
+
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width + 40, centre[1]);
+      await wait(2500);
+      await page.mouse.up();
+      assert.equal(await fired(), 1, 'slid off');
+
+      for (const key of ['Enter', ' ']) {
+        const before = await fired();
+        await button.focus();
+        await page.keyboard.down(key);
+        await wait(1000);
+        await page.keyboard.up(key);
+        await wait(2500);
+        assert.equal(await fired(), before, 'early key release ' + key);
+        await page.keyboard.down(key);
+        await wait(2100);
+        await page.keyboard.down(key); // auto-repeat
+        await wait(4000);
+        await page.keyboard.up(key);
+        assert.equal(await fired(), before + 1, 'once per key hold ' + key);
+      }
+
+      await button.focus();
+      await page.keyboard.down('Enter');
+      await page.locator('#other').focus();
+      await wait(2500);
+      await page.keyboard.up('Enter');
+      assert.equal(await fired(), 3, 'focus loss cancels');
+
+      const touch = await context.newCDPSession(page);
+      const point = { x: centre[0], y: centre[1] };
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+      await wait(2100);
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      assert.equal(await fired(), 4, 'full touch hold');
+
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: box.x + box.width + 40, y: point.y }] });
+      await wait(2500);
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      assert.equal(await fired(), 4, 'touch slid off');
+
+      await button.focus();
+      await page.keyboard.down('Enter');
+      assert.equal(await holding(), true);
+      const overlay = await page.locator('.overlay').evaluate(el => getComputedStyle(el).transitionProperty);
+      assert.equal(overlay, reducedMotion === 'reduce' ? 'opacity' : 'clip-path');
+      await page.keyboard.press('Escape');
+      assert.equal(await holding(), false);
+      await page.keyboard.up('Enter');
+
+      await button.evaluate(el => el.click()); // assistive technology that only sends click
+      assert.equal(await page.evaluate(() => window.asked), 1);
+      assert.equal(await fired(), 4, 'a declined dialog does nothing');
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});

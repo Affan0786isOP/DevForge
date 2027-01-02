@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: EL4CTEO/fast-anything
-          ref: 632f1fbcca5edff8f648c0db286e7555765ccf95
+          ref: 14d771da5b56ac737a2d9a798f3069d9a1c118f2
           path: fast-anything-upstream
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5

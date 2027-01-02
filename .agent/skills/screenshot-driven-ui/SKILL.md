@@ -150,7 +150,7 @@ When inspecting screenshots, check the following details.
 | Claiming "looks great" without viewing image | Relying on code syntax alone | Inspect the screenshot in the available image viewer before reporting results |
 | Testing only 1920×1080 | Missing laptop and mobile constraints | Run Playwright across the 5 viewports in the matrix |
 | First-visit modals blocking hero | Fresh local storage in browser context | Use `addInitScript` to pre-seed dismissed flags in test script |
-| Server unreachable in Windows sandbox | Cross-process local network isolation | Probe in same command or run verify script with bypass sandbox |
+| Server unreachable in Windows sandbox | Cross-process local network isolation | Start, probe and stop the server in the same command. If it is still unreachable, ask for the permission the environment requires through its normal approval flow, or report the check as not run |
 
 
 **Direct invocation** — route through `AutoForge` once for approval and verification. In an active workflow, do not re-enter AutoForge. Use `AgentForge` only for authorized, supported delegation.

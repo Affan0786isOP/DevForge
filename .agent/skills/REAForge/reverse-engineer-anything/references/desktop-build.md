@@ -32,16 +32,20 @@ start without asking:
 1. The app and the task, if either is unclear: what changes, in which
    document.
 2. Whether they have a starting file of their own; otherwise you make one.
-3. Whether they want the tasks measured after the witness: with which
-   model, within which budget, and whether to harden a task until it lands
-   in the band.
+3. Whether they want the tasks measured after the witness. Measuring makes
+   paid model calls that send the task and screenshots of the build to the
+   configured model endpoint: ask with which model, within which budget, and
+   whether to harden a task until it lands in the band.
 4. If so, whether they want to review the tasks before those solves.
 
 When you cannot ask, as in a headless `claude -p` run, do not stop: take
 these defaults for whatever the request leaves open, say which you took in
 your first message and in the report, and go on. Install from the Ubuntu
-archive, make a synthetic seed, skip the review, and measure each task
-within $4 in all, with the model the request names, without hardening.
+archive, make a synthetic seed, skip the review, and do not measure. A model
+named in the request is not a request to measure. Without an explicit request,
+make no paid model run: no `measure_build_task`, no screen judge and no
+`agent-env run --agent`. Building, exporting and witnessing file checks call
+no model.
 
 ## When you are blocked
 
@@ -672,6 +676,12 @@ on a screenshot three times, and the check passes when most answers are yes.
   moved or a cursor blinking can change.
 - The prompt asks to leave the result showing, since the judge sees only
   the screen when the agent stops.
+- A screen judge is a paid model call that sends a screenshot to the model
+  endpoint. Write one only after the requester agrees to that endpoint, model
+  and cost, in the request itself or in answer to you. Without that, as in a
+  headless run whose request does not ask for it, do not write or witness a
+  screen judge: choose a change the app saves in a file, or report that the
+  task cannot be checked without a model.
 - A task with screen judges holds only screen judges and no readers. The
   export refuses one when a file shows the change, and checks none of its
   questions: the witness does, running the bundle's own judge with the
@@ -787,7 +797,10 @@ Stop after three witnesses of a task and report what still fails.
 
 ## Measure
 
-Only if the requester asked for it, or by the headless default above. If
+Only if the requester asked for it. Before the first solve you need their
+model, their total budget and their agreement that the task and screenshots go
+to the configured endpoint, from the request itself or in answer to you. If
+one is missing and you cannot ask, do not measure: report what is needed. If
 they wanted to review the tasks first, show them each prompt and checks and
 wait for their approval. Then `measure_build_task` each task with `bundle`,
 `task`, `model` and `budget_usd`, its share of the budget. It runs the task

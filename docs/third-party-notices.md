@@ -582,7 +582,7 @@ SOFTWARE.
 
 ## RustForge — fast-anything (MIT option)
 
-Adapted workflow and documentation from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) at release v3.2.0, commit `632f1fbcca5edff8f648c0db286e7555765ccf95`. Upstream is dual-licensed MIT OR Apache-2.0; DevForge elects MIT for this adaptation. Runtime binaries and sources are not vendored. The complete notice is also retained at `.agent/skills/RustForge/references/fast-anything/LICENSE-MIT`.
+Adapted workflow and documentation from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) at release v3.5.0, commit `14d771da5b56ac737a2d9a798f3069d9a1c118f2`. Upstream is dual-licensed MIT OR Apache-2.0; DevForge elects MIT for this adaptation. Runtime binaries and sources are not vendored. The complete notice is also retained at `.agent/skills/RustForge/references/fast-anything/LICENSE-MIT`.
 
 MIT License
 

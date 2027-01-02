@@ -11,7 +11,7 @@ This branch reconstructs selected changes from upstream pins and the pre-sync ba
 | DemoForge | HyperFrames 0.10.63 contract and selected modules, retained older references subject to that contract. See the bundled HyperFrames upstream record. Local production approval remains required. |
 | VoiceForge | Blader v5.0.2 and Sloptrim v0.9.8 with local verification and compatibility policy |
 | RankForge | Selected claude-seo f599db7b changes. Page, schema and technical retain partial 2.5.0 provenance. No upstream launcher or hooks. Local offline drift tools. |
-| RustForge | fast-anything 3.2.0 at 632f1fbc. Optional external worker. |
+| RustForge | fast-anything 3.5.0 at 14d771da. Optional external worker. |
 | 3JSForge and REAForge | Three.js r188 guidance, defensive REA documentation updates. No external runtime bundled. |
 | Reanimate (REAForge) | Optional motion-evidence specialist adapted from MIT-licensed `3f7a55a2986a84ca2173e86ee9127eefe31d046d`; [provenance](../.agent/skills/REAForge/reanimate/PROVENANCE.md) records scope and tooling limits. Existing REA entrypoints preserved; original motion implementation remains with AnimForge or 3JSForge. |
 | Standalone | Emil Kowalski 82d613b2 Sonner and Swift adaptations. VibeCurb c324ba76 brief and strategy sections. Selective Gravitas updates. Native session handoff replaces Token Optimizer. |

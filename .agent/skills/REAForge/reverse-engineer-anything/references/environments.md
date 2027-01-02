@@ -36,45 +36,46 @@ application's exported environment, read
 
 ## Record a session an environment can learn writes from
 
-One `capture_browser_scenario` records the whole session. Start from this
-shape, with the application's own locators, paths and headers:
+One `capture_browser_scenario` records the whole session. By default record
+reads only, with `response_body` as the one network option: `request_body` and
+`header_values` stay off, so no request body and no header value is kept.
+These options apply to the whole recording; they cannot be limited to a path.
+
+Keep sign-in out of the recording: seed an already signed-in session from a
+secret reference with the scenario's `storage` (`cookies`, `local_storage` or
+`session_storage`), as below. The user signs in to the disposable instance and
+puts the session value in the environment variable. Nothing of the sign-in is
+then captured.
+
+**Writes are opt-in.** Serving a write needs the request body the application
+sent. Only when the user asks for writable tools, tell them that every request
+body the page sends during the recording is kept, get their yes, then add
+`"request_body": true` and the write steps. Turn `header_values` on only if the
+user asks for header values to be recorded.
+
+Start from this read-only shape, with the application's own locators and paths:
 
 ```json
 {
   "browser": { "mode": "launch", "executable_path": "/usr/bin/chromium" },
-  "start_url": { "url": "http://127.0.0.1:3000/login" },
-  "secrets": [
-    { "secret_id": "admin_password", "environment_variable": "APP_PASSWORD" }
-  ],
+  "start_url": { "url": "http://127.0.0.1:3000/" },
+  "secrets": [{ "secret_id": "session", "environment_variable": "APP_SESSION" }],
+  "storage": {
+    "cookies": [
+      {
+        "name": "session",
+        "value": { "source": "secret", "secret_id": "session" },
+        "destination": { "url": "http://127.0.0.1:3000/" },
+        "http_only": true,
+        "secure": false,
+        "same_site": "Lax"
+      }
+    ]
+  },
   "capture": {
-    "network": {
-      "request_body": true,
-      "response_body": true,
-      "header_values": true
-    }
+    "network": { "response_body": true }
   },
   "actions": [
-    {
-      "step_id": "user",
-      "action": "fill",
-      "timeout_ms": 15000,
-      "locator": { "kind": "css", "selector": "input[name=username]" },
-      "value": { "source": "literal", "value": "admin" }
-    },
-    {
-      "step_id": "password",
-      "action": "fill",
-      "timeout_ms": 15000,
-      "locator": { "kind": "css", "selector": "input[name=password]" },
-      "value": { "source": "secret", "secret_id": "admin_password" }
-    },
-    {
-      "step_id": "sign-in",
-      "action": "press",
-      "timeout_ms": 15000,
-      "locator": { "kind": "css", "selector": "input[name=password]" },
-      "key": "Enter"
-    },
     {
       "step_id": "signed-in",
       "action": "wait_for",
@@ -91,39 +92,90 @@ shape, with the application's own locators, paths and headers:
       "expected_status": [200]
     },
     {
-      "step_id": "new-folder-1",
-      "action": "click",
-      "timeout_ms": 15000,
-      "locator": { "kind": "role", "role": "button", "name": "New folder" }
-    },
-    {
-      "step_id": "folder-title-1",
-      "action": "fill",
-      "timeout_ms": 15000,
-      "locator": { "kind": "css", "selector": "input[name=title]" },
-      "value": { "source": "literal", "value": "Scratch folder 1" }
-    },
-    {
-      "step_id": "create-folder-1",
-      "action": "click",
-      "timeout_ms": 15000,
-      "locator": { "kind": "role", "role": "button", "name": "Create" },
-      "save_response": {
-        "method": "POST",
-        "path": "/api/folders",
-        "save": [{ "name": "folder_1", "json_pointer": "/id" }]
-      }
-    },
-    {
-      "step_id": "read-folder-1",
+      "step_id": "folders-2",
       "action": "request",
       "timeout_ms": 15000,
       "method": "GET",
-      "path": "/api/folders/{saved:folder_1}",
+      "path": "/api/folders",
       "expected_status": [200]
     }
   ]
 }
+```
+
+Only when a session cannot be seeded, sign in through the UI: start at the
+login page, drop `storage`, declare `APP_USER` and `APP_PASSWORD` as the
+`admin_user` and `admin_password` secrets, and put these steps first:
+
+```json
+[
+  {
+    "step_id": "user",
+    "action": "fill",
+    "timeout_ms": 15000,
+    "locator": { "kind": "css", "selector": "input[name=username]" },
+    "value": { "source": "secret", "secret_id": "admin_user" }
+  },
+  {
+    "step_id": "password",
+    "action": "fill",
+    "timeout_ms": 15000,
+    "locator": { "kind": "css", "selector": "input[name=password]" },
+    "value": { "source": "secret", "secret_id": "admin_password" }
+  },
+  {
+    "step_id": "sign-in",
+    "action": "press",
+    "timeout_ms": 15000,
+    "locator": { "kind": "css", "selector": "input[name=password]" },
+    "key": "Enter"
+  }
+]
+```
+
+The sign-in response body is then recorded. When it returns tokens as JSON, mark
+each `secret: true` with `save_response` on the submit step. That masks the
+saved values, not the rest of the response, so tell the user and check it
+before export.
+
+For writable tools the user agreed to, add `"request_body": true` beside
+`response_body`, and write steps such as these after the reads:
+
+```json
+[
+  {
+    "step_id": "new-folder-1",
+    "action": "click",
+    "timeout_ms": 15000,
+    "locator": { "kind": "role", "role": "button", "name": "New folder" }
+  },
+  {
+    "step_id": "folder-title-1",
+    "action": "fill",
+    "timeout_ms": 15000,
+    "locator": { "kind": "css", "selector": "input[name=title]" },
+    "value": { "source": "literal", "value": "Scratch folder 1" }
+  },
+  {
+    "step_id": "create-folder-1",
+    "action": "click",
+    "timeout_ms": 15000,
+    "locator": { "kind": "role", "role": "button", "name": "Create" },
+    "save_response": {
+      "method": "POST",
+      "path": "/api/folders",
+      "save": [{ "name": "folder_1", "json_pointer": "/id" }]
+    }
+  },
+  {
+    "step_id": "read-folder-1",
+    "action": "request",
+    "timeout_ms": 15000,
+    "method": "GET",
+    "path": "/api/folders/{saved:folder_1}",
+    "expected_status": [200]
+  }
+]
 ```
 
 Give each step that accepts `timeout_ms` a deadline. Without one, a step waits
@@ -132,14 +184,16 @@ matches hangs the capture and the client with it. The `wait_for_timeout` pause
 instead uses `duration_ms` and does not accept `timeout_ms`. Match `wait_for`
 locators to exactly one element.
 
-1. Sign in through the UI: `fill` the user and password fields (the password
-   as a secret reference), submit, then `wait_for` an element only a signed-in
-   user sees.
+1. Start signed in, from a seeded session or by signing in through the UI with
+   secret references; then `wait_for` an element only a signed-in user sees.
 2. Read with `request` steps: each collection the environment needs, twice
    before any write, so fields that change on their own show up; then each
    object a list shows by id, up to ten per collection. An object known only
    from a list that leaves out fields its own read shows cannot be read by id
    or updated in the environment.
+
+Steps 3 to 6 apply only after the user opted into writes.
+
 3. Write the way the application's UI does: fill its forms and click its
    buttons, so each request carries the fields the UI sends, including ones
    the server would otherwise derive. Give the click or key press that submits
@@ -266,6 +320,10 @@ When coverage reports that limitation, record again with the current version
 before concluding that the timestamp change cannot be served.
 
 ## Export and hand off
+
+Before export, look through the recorded bodies on this machine. If they hold
+sign-in data, personal data or anything else the task does not need, do not
+export them: narrow the steps and record again.
 
 `export_environment_bundle` with `source: {kind: "retained-evidence",
 evidence_id}` (or `{kind: "evidence-file", path}`), an absolute
