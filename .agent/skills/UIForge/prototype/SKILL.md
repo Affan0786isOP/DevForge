@@ -9,11 +9,7 @@ For an explicit request to preview the **existing states** of one component, use
 
 ## Initial Response
 
-If this skill is invoked without a task, use this opening:
-
-> I'm ready to build several genuinely different versions of a UI piece for you to flip through, my craft bar comes from Emil Kowalski's design engineering philosophy.
-
-When the invocation includes a task, start with that request.
+If this skill is invoked without a task, ask what to prototype. When the invocation includes a task, start with that request.
 
 A divergence skill. It does ONE thing: take a described piece of UI ("a toast", "the pricing card", "a hold-to-delete button"), build several genuinely different versions of it, and put them behind a visual picker so the user can flip through them live and choose a winner. It does not review existing UI (that's `review-animations`), plan fixes for it (that's `improve-animations`), or choose dependencies (that's `pick-ui-library`).
 

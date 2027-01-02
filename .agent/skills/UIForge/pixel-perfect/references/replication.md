@@ -111,34 +111,30 @@ This is the most critical extraction. Wrong typography is the #1 reason a replic
 | CTA text | | | | | | | |
 | Footer links | | | | | | | |
 
-**Font identification - what to look for:**
+**Font identification - what to compare:**
 
-Fonts reveal themselves through specific characters. Study these before guessing:
+A screenshot alone rarely proves a font. Narrow to candidates, then render them and compare. Do not name a font from memory of its letter shapes.
 
-| Check this character | What it tells you |
+| Compare this | Look at |
 |---|---|
-| Lowercase `a` | Single-story (Geist, Helvetica) vs double-story (Outfit, Satoshi, DM Sans) |
-| Lowercase `g` | Open-tail (most sans-serifs) vs closed-tail (Futura, some geometric) |
-| Lowercase `t` | Curved crossbar (humanist: Manrope, Jakarta) vs straight (geometric: Outfit, Satoshi) |
-| Capital `R` | Straight leg (Geist, Helvetica) vs curved leg (Outfit, Satoshi) |
-| Capital `Q` | Tail style varies dramatically between fonts - strong identifier |
-| Lowercase `e` | High crossbar (geometric) vs centered (humanist) |
-| Numbers `1, 4, 6, 9` | Highly distinctive shapes across fonts |
+| Lowercase `a` and `g` | One storey or two |
+| Lowercase `t` and `e` | Crossbar height, terminal angle |
+| Capital `R` and `Q` | Leg and tail shape |
+| Numbers `1, 4, 6, 9` | Often distinctive |
+| Overall | x-height, width, roundness of `o`, stroke contrast |
 
-**Common web font quick-reference:**
+Candidate families by style, as a starting point only:
 
-| Visual character | Strong candidates |
+| Style | Candidates |
 |---|---|
-| Geometric, double-story `a`, round counters | Outfit, Satoshi, DM Sans, Plus Jakarta Sans |
-| Grotesque, single-story `a`, flat terminals | Geist, Suisse Intl, Helvetica Neue |
-| Humanist, open counters, calligraphic stress | Manrope, Plus Jakarta Sans, Nunito Sans |
+| Sans serif | Outfit, Satoshi, DM Sans, Plus Jakarta Sans, Geist, Suisse Intl, Helvetica Neue, Manrope, Nunito Sans |
 | Condensed, tall x-height | Barlow Condensed, Oswald, Archivo Narrow |
 | Modern serif, high contrast, sharp serifs | Playfair Display, Bodoni Moda |
 | Transitional serif, moderate contrast | Lora, Merriweather, Source Serif Pro |
 | Display sans, wide, heavy | Cabinet Grotesk, Clash Display, Monument Extended |
 | Monospace | JetBrains Mono, Fira Code, IBM Plex Mono, Geist Mono, Space Mono |
 
-If you cannot confidently identify the font, state your top 2-3 candidates with the distinguishing character that makes you lean one way. Example: *"The double-story 'a' and round 'o' suggest Outfit, but the slightly squared terminals could indicate Satoshi. Defaulting to Outfit - swap by changing `--font-display` if incorrect."*
+Verify: check the project's own CSS, font files or the live page first. Otherwise render the reference's exact words in the top 2-3 candidates at the same size and weight, and compare the characters above side by side. If you cannot render, state the candidates as unconfirmed, say which one you used and where to change it.
 
 ⚠ **Drift Warning:** Never assume a heading is `font-weight: 700` because "headings are bold." Many premium designs use `500` or `600` for headings with a heavier font face. Look at stem thickness relative to the counter space.
 

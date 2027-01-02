@@ -1,834 +1,165 @@
 # Dark Mode Design Reference
 
-Atmospheric theming, WCAG accessibility, and cross-platform dark mode patterns. Adapt palettes and surface tokens to the project's existing design system and [color-expert](../../color-expert/SKILL.md) contrast checks.
+Palette, tokens, elevation and contrast for custom web themes. The project's design system comes first: keep approved colours and token names, and use this file for what the project has not decided. Measure pairs with [color-expert](../../color-expert/SKILL.md). Setup, switching and flash prevention are in [implementation.md](implementation.md).
 
 ## Contents
 
-- [The Science of Dark Mode](#the-science-of-dark-mode)
-- [The Three-Tier Token Architecture](#the-three-tier-token-architecture)
-- [Elevation in Dark Mode: The Critical Difference](#elevation-in-dark-mode-the-critical-difference)
-- [CSS Implementation Patterns](#css-implementation-patterns)
-- [Worked Example: Weather/Sky/Ocean Atmospheric UI](#worked-example-weatherskyocean-atmospheric-ui)
-- [Anti-Patterns to Avoid](#anti-patterns-to-avoid)
-- [Testing Checklist](#testing-checklist)
-- [Industry References](#industry-references)
-- [Companion References](#companion-references)
+- [Start from context](#start-from-context)
+- [Contrast targets](#contrast-targets)
+- [Tokens](#tokens)
+- [Elevation](#elevation)
+- [Native and Apple platforms](#native-and-apple-platforms)
+- [Anti-patterns](#anti-patterns)
+- [Testing checklist](#testing-checklist)
+- [References](#references)
 
----
+## Start from context
 
-## The Science of Dark Mode
+Dark mode is not better in every condition. It reduces glare in dim rooms and can save power on OLED screens, while light themes usually read better in bright surroundings and for some people with astigmatism. Follow the system preference and let the user override it.
 
-### Why Dark Mode Exists
+Theming that changes with the time of day, weather or location is opt-in. Add it only when the product asks for it, and never let it override a saved light or dark choice.
 
-| Factor | Light Mode | Dark Mode | Winner |
-|--------|------------|-----------|--------|
-| **OLED Battery** | 100% baseline | 39-47% savings at max brightness | Dark |
-| **Low Light Comfort** | Eye strain, fatigue | Reduced glare | Dark |
-| **Bright Environment** | Better readability | Washed out | Light |
-| **Astigmatism Users** | Easier to read | Halation effect | Light |
-| **Focus/Immersion** | Standard | Content pops forward | Dark |
-| **Sleep Hygiene** | Blue light exposure | Reduced blue light | Dark |
+## Contrast targets
 
-**Key Insight:** Dark mode isn't universally better—it's contextually better. The best systems respect user preference AND adapt to environment.
+| Element | Minimum | Notes |
+|---|---|---|
+| Body text, including muted and placeholder text | 4.5:1 | WCAG 2.2 AA; AAA is 7:1 |
+| Large text (24px, or 18.66px bold, and up) | 3:1 | AAA is 4.5:1 |
+| Focus indicators, control boundaries, meaningful icons | 3:1 | Against the adjacent colours |
+| Disabled controls | none required | 2.5:1 is a useful design target; keep them weaker than muted text |
+| Decorative dividers | none required | Use the control border token when the line identifies a control |
 
-### Contrast Requirements (WCAG 2.1)
+Very high contrast can feel harsh on dark surfaces. Off-white text on an off-black surface is a comfort choice, not a WCAG rule, and it must not push any pair under its minimum. Thin or small type often looks weaker on dark than on light: check real weights and sizes, and prefer one weight step up over lowering contrast.
 
-| Element Type | Minimum Ratio | Target Ratio | Notes |
-|--------------|---------------|--------------|-------|
-| Body text | 4.5:1 | 7:1+ | AAA preferred for readability |
-| Large text (≥24px) | 3:1 | 4.5:1+ | Headlines, hero text |
-| UI components | 3:1 | 4.5:1+ | Borders, icons, focus rings |
-| Disabled elements | None required | 2.5:1 | UX consideration |
-| Decorative | None required | - | Pure aesthetic elements |
+## Tokens
 
-**Dark Mode Gotcha:** Very high contrast can feel harsh in some contexts. A primary-text ratio around **12:1 to 16:1** is an optional comfort target for this example, not a WCAG requirement or universal ceiling; meet the applicable contrast minimum and preserve user choice.
+Three tiers: primitives hold raw values, semantic tokens name a purpose and carry both themes, component tokens consume semantic ones. Components never reference primitives.
 
----
-
-## The Three-Tier Token Architecture
-
-### Foundation: Primitives → Semantic → Component
+`light-dark()` picks a value from the element's `color-scheme`. Declaring both schemes on `:root` follows the system; a manual theme must narrow `color-scheme`, otherwise `light-dark()` and native controls keep following the system.
 
 ```css
-/* ══════════════════════════════════════════════════════════════════
-   TIER 1: PRIMITIVES - Raw color values, never used directly
-   ══════════════════════════════════════════════════════════════════ */
+/* Tier 1: primitives */
 :root {
-  /* Neutrals */
-  --color-gray-50: #f8fafc;
-  --color-gray-100: #f1f5f9;
-  --color-gray-200: #e2e8f0;
-  --color-gray-300: #cbd5e1;
-  --color-gray-400: #94a3b8;
-  --color-gray-500: #64748b;
-  --color-gray-600: #475569;
-  --color-gray-700: #334155;
-  --color-gray-800: #1e293b;
-  --color-gray-900: #0f172a;
-  --color-gray-950: #020617;
-
-  /* Brand Colors */
-  --color-ocean-300: #7dd3fc;
-  --color-ocean-400: #38bdf8;
-  --color-ocean-500: #0ea5e9;
-  --color-ocean-600: #0284c7;
-  --color-ocean-700: #0369a1;
-
-  /* Atmospheric Colors (for weather theming) */
-  --color-twilight-deep: #0c1222;
-  --color-twilight-mid: #151b2e;
-  --color-twilight-surface: #1a1f3a;
-  --color-dawn-warm: #fef3c7;
-  --color-sunset-orange: #fb923c;
-  --color-storm-gray: #374151;
+  --white: #ffffff;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-450: #8291a7;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-850: #172033;
+  --slate-900: #0f172a;
+  --sky-100: #e0f2fe;
+  --sky-300: #7dd3fc;
+  --sky-400: #38bdf8;
+  --sky-600: #0284c7;
+  --sky-700: #0369a1;
+  --sky-800: #075985;
+  --sky-950: #0c3a5b;
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   TIER 2: SEMANTIC - Purpose-driven, theme-aware
-   ══════════════════════════════════════════════════════════════════ */
+/* Theme switch: the only place a theme class is needed for tokens */
+:root { color-scheme: light dark; }
+:root.light { color-scheme: light; }
+:root.dark { color-scheme: dark; }
 
-/* Light Mode (Default) */
-:root, :root.theme-light {
-  /* Text */
-  --color-text-primary: var(--color-gray-900);      /* 15.3:1 on white */
-  --color-text-secondary: var(--color-gray-600);    /* 7.0:1 on white */
-  --color-text-muted: var(--color-gray-500);        /* 4.6:1 on white */
-  --color-text-inverse: var(--color-gray-50);
-
-  /* Backgrounds */
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: var(--color-gray-50);
-  --color-bg-elevated: #ffffff;
-  --color-bg-overlay: rgba(0, 0, 0, 0.5);
-
-  /* Surfaces (elevation system) */
-  --color-surface-base: #ffffff;
-  --color-surface-raised: #ffffff;
-  --color-surface-overlay: #ffffff;
-
-  /* Borders */
-  --color-border-default: var(--color-gray-200);
-  --color-border-muted: var(--color-gray-100);
-  --color-border-emphasis: var(--color-gray-300);
-
-  /* Interactive */
-  --color-interactive-primary: var(--color-ocean-600);
-  --color-interactive-hover: var(--color-ocean-700);
-  --color-interactive-focus: var(--color-ocean-500);
-
-  /* Elevation (shadows work in light mode) */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
-}
-
-/* Dark Mode */
-:root.theme-dark {
-  /* Text - slightly off-white to reduce strain */
-  --color-text-primary: var(--color-gray-50);       /* 15.3:1 on dark */
-  --color-text-secondary: var(--color-gray-300);    /* 9.3:1 on dark */
-  --color-text-muted: var(--color-gray-400);        /* 5.5:1 on dark */
-  --color-text-inverse: var(--color-gray-900);
-
-  /* Backgrounds - NOT pure black (#000) */
-  --color-bg-primary: var(--color-twilight-deep);   /* #0c1222 */
-  --color-bg-secondary: var(--color-twilight-mid);  /* #151b2e */
-  --color-bg-elevated: var(--color-twilight-surface); /* #1a1f3a */
-  --color-bg-overlay: rgba(0, 0, 0, 0.7);
-
-  /* Surfaces - LIGHTER for elevation (key dark mode principle) */
-  --color-surface-base: var(--color-twilight-deep);
-  --color-surface-raised: var(--color-twilight-mid);
-  --color-surface-overlay: var(--color-twilight-surface);
-
-  /* Borders - more visible in dark mode */
-  --color-border-default: rgba(255, 255, 255, 0.1);
-  --color-border-muted: rgba(255, 255, 255, 0.05);
-  --color-border-emphasis: rgba(255, 255, 255, 0.2);
-
-  /* Interactive - brighter for visibility */
-  --color-interactive-primary: var(--color-ocean-400);
-  --color-interactive-hover: var(--color-ocean-300);
-  --color-interactive-focus: var(--color-ocean-500);
-
-  /* Structural elevation in dark mode comes from lighter surfaces, not shadows */
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
-  --shadow-xl: none;
-
-  /* Optional glow tokens are for genuine light-emitting elements, not elevation */
-  --glow-sm: 0 0 8px rgba(56, 189, 248, 0.2);
-  --glow-md: 0 0 16px rgba(56, 189, 248, 0.3);
-  --glow-lg: 0 0 32px rgba(56, 189, 248, 0.4);
-}
-
-/* ══════════════════════════════════════════════════════════════════
-   TIER 3: COMPONENT - Specific usage, consuming semantic tokens
-   ══════════════════════════════════════════════════════════════════ */
+/* Tier 2: semantic, light value first */
 :root {
-  /* Buttons */
-  --button-bg: var(--color-interactive-primary);
-  --button-text: var(--color-text-inverse);
-  --button-border: transparent;
-  --button-shadow: var(--shadow-sm);
+  --surface-page: light-dark(var(--slate-50), var(--slate-900));
+  --surface-raised: light-dark(var(--white), var(--slate-850));
+  --surface-overlay: light-dark(var(--white), var(--slate-800));
 
-  /* Cards */
-  --card-bg: var(--color-surface-raised);
-  --card-border: var(--color-border-default);
-  --card-shadow: var(--shadow-md);
+  --text: light-dark(var(--slate-900), var(--slate-100));
+  --text-secondary: light-dark(var(--slate-600), var(--slate-300));
+  --text-muted: light-dark(var(--slate-500), var(--slate-400));
+  --text-disabled: light-dark(var(--slate-450), var(--slate-500));
 
-  /* Inputs */
-  --input-bg: var(--color-bg-primary);
-  --input-border: var(--color-border-default);
-  --input-focus-ring: var(--color-interactive-focus);
-}
-```
+  --border-subtle: light-dark(var(--slate-200), var(--slate-700));
+  --border-control: light-dark(var(--slate-500), var(--slate-500));
 
----
-
-## Elevation in Dark Mode: The Critical Difference
-
-### Why Shadows Fail in Dark Mode
-
-In light mode, shadows create depth by simulating light from above. In dark mode:
-- Shadows become invisible against dark backgrounds
-- Pure black shadows look like "holes"
-- The illusion breaks completely
-
-### Material Design 3 Solution: Tonal Elevation
-
-Instead of shadows, use **lighter surface colors** for elevated elements:
-
-```css
-/* Light Mode: Shadows create elevation */
-.card-light {
-  background: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --accent: light-dark(var(--sky-700), var(--sky-400));
+  --accent-hover: light-dark(var(--sky-800), var(--sky-300));
+  --on-accent: light-dark(var(--white), var(--slate-900));
+  --accent-subtle: light-dark(var(--sky-100), var(--sky-950));
+  --on-accent-subtle: light-dark(var(--sky-800), var(--sky-100));
+  --focus: light-dark(var(--sky-600), var(--sky-400));
 }
 
-/* Dark Mode: Surface color creates elevation */
-.card-dark {
-  background: #1e1e1e;  /* Elevated from #121212 base */
-  box-shadow: none;      /* Or very subtle */
-}
-```
-
-### Elevation Scale (Material Design 3)
-
-| Level | Light Mode | Dark Mode Surface | Overlay % |
-|-------|------------|-------------------|-----------|
-| 0 (base) | #ffffff | #121212 | 0% |
-| 1 | shadow-sm | #1e1e1e | 5% white |
-| 2 | shadow-md | #232323 | 7% white |
-| 3 | shadow-lg | #282828 | 8% white |
-| 4 | shadow-xl | #2d2d2d | 9% white |
-| 5 | shadow-2xl | #323232 | 11% white |
-
-### Implementation Pattern
-
-```css
-:root.theme-dark {
-  /* Calculate overlay colors */
-  --elevation-1: color-mix(in srgb, white 5%, var(--color-bg-primary));
-  --elevation-2: color-mix(in srgb, white 7%, var(--color-bg-primary));
-  --elevation-3: color-mix(in srgb, white 8%, var(--color-bg-primary));
-  --elevation-4: color-mix(in srgb, white 9%, var(--color-bg-primary));
-  --elevation-5: color-mix(in srgb, white 11%, var(--color-bg-primary));
-}
-
+/* Tier 3: component */
 .card {
-  background: var(--elevation-2);
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border-subtle);
 }
-
-.modal {
-  background: var(--elevation-4);
+.button { background: var(--accent); color: var(--on-accent); }
+.button:hover { background: var(--accent-hover); }
+.input {
+  background: var(--surface-page);
+  color: var(--text);
+  border: 1px solid var(--border-control);
 }
-
-.dropdown {
-  background: var(--elevation-3);
-}
+.input::placeholder { color: var(--text-muted); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 ```
 
----
+The pairs these tokens are built for: every text token on all three surfaces, `--on-accent` on `--accent` and `--accent-hover`, `--accent` as link text on all three surfaces, `--on-accent-subtle` on `--accent-subtle`, and `--border-control` and `--focus` against all three surfaces. The focus ring keeps its 2px offset so it sits on a surface, not on the accent fill. After changing any value, measure those pairs again in both themes.
 
-## CSS Implementation Patterns
+`light-dark()` needs Safari 17.5, Chrome 123 or Firefox 120. For older targets, declare the light values on `:root` and the dark values twice: under `:root.dark`, and under `@media (prefers-color-scheme: dark) { :root:not(.light) { ... } }`.
 
-### Modern Approach: `prefers-color-scheme` + `light-dark()`
+## Elevation
 
-```css
-/* 1. Set color-scheme for native element styling */
-:root {
-  color-scheme: light dark;
-}
+Shadows are hard to see on dark surfaces. Show depth mainly by making higher surfaces lighter, and keep a shadow or border where overlapping layers still blend together.
 
-/* 2. Use light-dark() for inline theming (2024+ browsers) */
-.card {
-  background: light-dark(#ffffff, #1e1e1e);
-  color: light-dark(#1f2937, #f3f4f6);
-  border: 1px solid light-dark(#e5e7eb, rgba(255,255,255,0.1));
-}
+| Level | Light | Dark | Used for |
+|---|---|---|---|
+| Page | `--surface-page` | `--surface-page` | Background |
+| Raised | `--surface-raised` plus a shadow | `--surface-raised` | Cards, bars |
+| Overlay | `--surface-overlay` plus a larger shadow | `--surface-overlay` | Menus, dialogs, popovers |
 
-/* 3. Respect system preference */
-@media (prefers-color-scheme: dark) {
-  :root:not(.theme-light) {
-    /* Dark mode tokens */
-  }
-}
+Material Design 3 expresses this with named tonal surface roles (`surfaceContainerLowest` to `surfaceContainerHighest`). The white-overlay percentages often quoted for dark surfaces belong to Material 2; Material Components has replaced them with those roles. In a Material project use its roles.
 
-@media (prefers-color-scheme: light) {
-  :root:not(.theme-dark) {
-    /* Light mode tokens */
-  }
-}
-```
+## Native and Apple platforms
 
-### Theme Switching with JavaScript
+The tokens above are for custom web themes. Native apps should start from system colours, which already change with appearance, contrast settings and elevation. iOS uses dimmer base and brighter elevated background sets, so do not replace its system backgrounds just to avoid black. See [implementation.md](implementation.md#react-native-and-electron) for reading the system theme.
 
-This is a standalone fallback example for projects without an existing theme provider or initializer. Do not copy its `localStorage` key or event listener into an app that already owns theme persistence; integrate with that source of truth instead.
+## Anti-patterns
 
-```typescript
-// Theme manager with persistence
-type Theme = 'light' | 'dark' | 'system';
+| Anti-pattern | Instead |
+|---|---|
+| Pure black surfaces in a custom web theme without an OLED reason | Off-black base, lighter raised surfaces |
+| Pure white body text on near black | Off-white text |
+| Reusing light-theme accents unchanged | Measure each accent on its dark surface and adjust only what fails or glares |
+| Inverting the light palette | Design the dark roles |
+| Depth from shadow alone | Lighter surfaces, then shadow or border if needed |
+| Forcing one theme | System default plus an override |
+| Theme applied after first paint | Inline head script or the framework's initializer |
+| `color-scheme` left at `light dark` under a manual theme | Set `light` or `dark` with the theme class |
 
-function setTheme(theme: Theme) {
-  const root = document.documentElement;
+## Testing checklist
 
-  // Remove existing theme classes
-  root.classList.remove('theme-light', 'theme-dark');
+Visual:
+- Text, muted text and placeholders reach 4.5:1 on every surface they use, in both themes
+- Focus rings and control borders reach 3:1
+- Hover, active, selected and disabled states are distinguishable
+- Images, charts, code blocks and logos remain legible
+- Native controls, scrollbars and date pickers match the theme
 
-  if (theme === 'system') {
-    // Let CSS media queries handle it
-    localStorage.removeItem('theme');
-    return;
-  }
+Functional:
+- System preference is respected on first load
+- A saved choice survives reload and overrides the system, in both directions (dark on a light system, light on a dark system)
+- No flash of the wrong theme on a hard reload
+- Switching back to system follows a later system change
 
-  // Apply explicit theme
-  root.classList.add(`theme-${theme}`);
-  localStorage.setItem('theme', theme);
-}
+Real devices, when the result matters: an OLED screen for smearing while scrolling, low brightness at night, bright surroundings, and a colour vision simulation.
 
-function getSystemTheme(): 'light' | 'dark' {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light';
-}
+## References
 
-// Initialize on page load (before render to prevent flash)
-function initTheme() {
-  const saved = localStorage.getItem('theme') as Theme | null;
-  if (saved && saved !== 'system') {
-    document.documentElement.classList.add(`theme-${saved}`);
-  }
-}
-
-// Listen for system changes
-window.matchMedia('(prefers-color-scheme: dark)')
-  .addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) {
-      // Only react if user hasn't set explicit preference
-      // CSS will handle via media queries
-    }
-  });
-```
-
-### Preventing Flash of Wrong Theme (FOWT)
-
-```html
-<!-- In <head>, before any CSS -->
-<script>
-  (function() {
-    const theme = localStorage.getItem('theme');
-    if (theme === 'dark') {
-      document.documentElement.classList.add('theme-dark');
-    } else if (theme === 'light') {
-      document.documentElement.classList.add('theme-light');
-    }
-  })();
-</script>
-```
-
----
-
-## Worked Example: Weather/Sky/Ocean Atmospheric UI
-
-This is the flagship example—a complete token system for a weather-inspired UI that adapts to time of day and atmospheric conditions.
-
-### Design Philosophy
-
-The ocean and sky share a visual language:
-- **Dawn/Dusk**: Warm gradients, soft transitions
-- **Midday**: Bright, high contrast, clear
-- **Night**: Deep blues, subtle glows, stars
-- **Storm**: Dramatic grays, electric highlights
-- **Underwater**: Teal depths, bioluminescent accents
-
-### Complete Token System
-
-```css
-/* ══════════════════════════════════════════════════════════════════
-   OCEAN MODERN: ATMOSPHERIC UI TOKEN SYSTEM
-   A weather/sky/ocean-inspired design system with time-of-day awareness
-   ══════════════════════════════════════════════════════════════════ */
-
-:root {
-  /* ────────────────────────────────────────────────────────────────
-     PRIMITIVES: Atmospheric Color Palette
-     ──────────────────────────────────────────────────────────────── */
-
-  /* Ocean Depths */
-  --ocean-surface: #38bdf8;      /* Sunlit surface */
-  --ocean-shallow: #0ea5e9;      /* Clear shallows */
-  --ocean-mid: #0284c7;          /* Mid-depth */
-  --ocean-deep: #0369a1;         /* Deep water */
-  --ocean-abyss: #075985;        /* Abyssal zone */
-  --ocean-trench: #0c4a6e;       /* Hadal zone */
-
-  /* Sky States */
-  --sky-dawn: #fef3c7;           /* Golden hour */
-  --sky-morning: #bae6fd;        /* Clear morning */
-  --sky-midday: #7dd3fc;         /* Bright day */
-  --sky-golden: #fcd34d;         /* Golden hour */
-  --sky-sunset: #fb923c;         /* Sunset orange */
-  --sky-dusk: #a78bfa;           /* Purple dusk */
-  --sky-twilight: #6366f1;       /* Civil twilight */
-  --sky-night: #1e1b4b;          /* Night sky */
-
-  /* Atmospheric Effects */
-  --atmosphere-haze: rgba(186, 230, 253, 0.3);
-  --atmosphere-fog: rgba(241, 245, 249, 0.6);
-  --atmosphere-mist: rgba(148, 163, 184, 0.4);
-
-  /* Storm System */
-  --storm-light: #9ca3af;
-  --storm-mid: #6b7280;
-  --storm-dark: #4b5563;
-  --storm-thunder: #374151;
-  --storm-lightning: #fbbf24;
-
-  /* Bioluminescence (dark mode accents) */
-  --bio-cyan: #22d3ee;
-  --bio-teal: #2dd4bf;
-  --bio-blue: #60a5fa;
-  --bio-purple: #a78bfa;
-  --bio-glow: rgba(34, 211, 238, 0.4);
-
-  /* Sand & Beach */
-  --sand-light: #fef3c7;
-  --sand-warm: #fde68a;
-  --sand-golden: #fcd34d;
-  --sand-wet: #d4a574;
-
-  /* Coral & Life */
-  --coral-pink: #fb7185;
-  --coral-orange: #fb923c;
-  --kelp-green: #22c55e;
-  --algae-teal: #14b8a6;
-}
-
-/* ════════════════════════════════════════════════════════════════════
-   SEMANTIC: Time-of-Day Themes
-   ════════════════════════════════════════════════════════════════════ */
-
-/* DAWN THEME (5am - 8am) - Warm, hopeful, transitional */
-:root.atmosphere-dawn {
-  --color-text-primary: #1e293b;
-  --color-text-secondary: #475569;
-  --color-bg-primary: var(--sky-dawn);
-  --color-bg-secondary: #fef9e7;
-  --color-accent: var(--sky-golden);
-  --gradient-sky: linear-gradient(
-    180deg,
-    var(--sky-night) 0%,
-    var(--sky-dusk) 20%,
-    var(--sky-sunset) 40%,
-    var(--sky-golden) 70%,
-    var(--sky-dawn) 100%
-  );
-  --gradient-ocean: linear-gradient(
-    180deg,
-    var(--ocean-deep) 0%,
-    var(--ocean-mid) 50%,
-    var(--ocean-surface) 100%
-  );
-}
-
-/* DAYLIGHT THEME (8am - 5pm) - Bright, clear, energetic */
-:root.atmosphere-day, :root.theme-light {
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f8fafc;
-  --color-bg-elevated: #ffffff;
-  --color-accent: var(--ocean-shallow);
-  --color-accent-hover: var(--ocean-mid);
-  --gradient-sky: linear-gradient(
-    180deg,
-    var(--sky-midday) 0%,
-    var(--sky-morning) 50%,
-    #ffffff 100%
-  );
-  --gradient-ocean: linear-gradient(
-    180deg,
-    var(--ocean-abyss) 0%,
-    var(--ocean-deep) 30%,
-    var(--ocean-mid) 60%,
-    var(--ocean-shallow) 100%
-  );
-  /* Daylight uses shadows for elevation */
-  --elevation-method: shadow;
-}
-
-/* GOLDEN HOUR THEME (5pm - 7pm) - Warm, dramatic, nostalgic */
-:root.atmosphere-golden {
-  --color-text-primary: #1c1917;
-  --color-text-secondary: #44403c;
-  --color-bg-primary: #fffbeb;
-  --color-bg-secondary: #fef3c7;
-  --color-accent: var(--sky-sunset);
-  --gradient-sky: linear-gradient(
-    180deg,
-    var(--sky-midday) 0%,
-    var(--sky-golden) 40%,
-    var(--sky-sunset) 70%,
-    var(--coral-pink) 100%
-  );
-  --gradient-ocean: linear-gradient(
-    180deg,
-    var(--ocean-deep) 0%,
-    #0891b2 50%,
-    #fcd34d 100%
-  );
-}
-
-/* TWILIGHT THEME (7pm - 9pm) - Transitional, mysterious */
-:root.atmosphere-twilight {
-  --color-text-primary: #e2e8f0;
-  --color-text-secondary: #94a3b8;
-  --color-bg-primary: #0f172a;
-  --color-bg-secondary: #1e293b;
-  --color-bg-elevated: #334155;
-  --color-accent: var(--sky-twilight);
-  --gradient-sky: linear-gradient(
-    180deg,
-    var(--sky-night) 0%,
-    var(--sky-twilight) 30%,
-    var(--sky-dusk) 60%,
-    var(--sky-sunset) 100%
-  );
-  --gradient-ocean: linear-gradient(
-    180deg,
-    var(--ocean-trench) 0%,
-    var(--ocean-abyss) 50%,
-    var(--ocean-deep) 100%
-  );
-}
-
-/* NIGHT THEME (9pm - 5am) - Deep, calm, bioluminescent */
-:root.atmosphere-night, :root.theme-dark {
-  --color-text-primary: #f1f5f9;        /* 15.3:1 ✓ AAA */
-  --color-text-secondary: #cbd5e1;      /* 9.3:1 ✓ AAA */
-  --color-text-muted: #94a3b8;          /* 5.5:1 ✓ AA */
-  --color-bg-primary: #0c1222;          /* Deep twilight navy */
-  --color-bg-secondary: #151b2e;
-  --color-bg-elevated: #1a1f3a;
-  --color-accent: var(--bio-cyan);
-  --color-accent-hover: var(--bio-teal);
-  --gradient-sky: linear-gradient(
-    180deg,
-    #020617 0%,
-    var(--sky-night) 50%,
-    #1e1b4b 100%
-  );
-  --gradient-ocean: linear-gradient(
-    180deg,
-    #020617 0%,
-    var(--ocean-trench) 50%,
-    var(--ocean-abyss) 100%
-  );
-  /* Night uses lighter surfaces for elevation */
-  --elevation-method: surface;
-
-  /* Bioluminescent glow effects */
-  --glow-accent: 0 0 20px var(--bio-glow);
-  --glow-subtle: 0 0 10px rgba(34, 211, 238, 0.2);
-
-  /* Surface elevation scale */
-  --surface-base: #0c1222;
-  --surface-1: #111827;
-  --surface-2: #1f2937;
-  --surface-3: #374151;
-  --surface-4: #4b5563;
-}
-
-/* STORM THEME - Dramatic, intense, electric */
-:root.atmosphere-storm {
-  --color-text-primary: #f3f4f6;
-  --color-text-secondary: #d1d5db;
-  --color-bg-primary: var(--storm-thunder);
-  --color-bg-secondary: var(--storm-dark);
-  --color-bg-elevated: var(--storm-mid);
-  --color-accent: var(--storm-lightning);
-  --gradient-sky: linear-gradient(
-    180deg,
-    var(--storm-thunder) 0%,
-    var(--storm-dark) 30%,
-    var(--storm-mid) 60%,
-    var(--storm-light) 100%
-  );
-  --gradient-ocean: linear-gradient(
-    180deg,
-    #1f2937 0%,
-    #374151 40%,
-    #6b7280 80%,
-    #9ca3af 100%
-  );
-  /* Lightning flash animation */
-  --flash-color: rgba(251, 191, 36, 0.3); /* Accent token only; any flash animation belongs to AnimForge. */
-}
-
-/* ════════════════════════════════════════════════════════════════════
-   COMPONENT: Atmospheric UI Elements
-   ════════════════════════════════════════════════════════════════════ */
-
-/* Optional translucent surface treatment. Use only when transparency expresses the product's environment and text contrast remains robust; not a default card style. */
-.glass-card {
-  background: var(--glass-bg, rgba(255, 255, 255, 0.1));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.2));
-  border-radius: 16px;
-}
-
-:root.theme-light .glass-card,
-:root.atmosphere-day .glass-card,
-:root.atmosphere-dawn .glass-card {
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(0, 0, 0, 0.1);
-  /* Only when floating over a busy image: border defines the translucent edge; shadow separates it from the background. Otherwise choose one elevation method. */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-:root.theme-dark .glass-card,
-:root.atmosphere-night .glass-card,
-:root.atmosphere-twilight .glass-card {
-  --glass-bg: rgba(15, 23, 42, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  box-shadow: none; /* Surface tint and border define elevation; do not use glow as a card shadow. */
-}
-
-/* Static environmental layer. If weather/live-data motion is needed, hand off the intent to AnimForge. */
-.wave-layer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 200%;
-  height: var(--wave-height, 100px);
-  background: var(--wave-color);
-  opacity: var(--wave-opacity, 0.6);
-}
-
-/* Static cloud pattern by default. Delegate any requested drift to AnimForge. */
-.cloud-layer {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-image: var(--cloud-pattern);
-  opacity: var(--cloud-opacity, 0.5);
-}
-```
-
-### Time-Based Theme Switching
-
-This is an optional, explicit product mode—not the default theme policy. Run it only when the user has chosen automatic time-based atmosphere. If the preference is `system`, `light` or `dark`, let the existing theme provider own the base theme and do not run this timer. In projects with an existing provider, integrate the atmosphere state with it rather than creating a second theme controller.
-
-```typescript
-type ThemePreference = 'system' | 'light' | 'dark' | 'auto-atmosphere';
-type Atmosphere = 'dawn' | 'day' | 'golden' | 'twilight' | 'night' | 'storm';
-
-function getAtmosphereFromTime(hour: number): Atmosphere {
-  if (hour >= 5 && hour < 8) return 'dawn';
-  if (hour >= 8 && hour < 17) return 'day';
-  if (hour >= 17 && hour < 19) return 'golden';
-  if (hour >= 19 && hour < 21) return 'twilight';
-  return 'night';
-}
-
-function setAtmosphere(atmosphere: Atmosphere) {
-  const root = document.documentElement;
-
-  // Remove all atmosphere classes
-  root.classList.remove(
-    'atmosphere-dawn', 'atmosphere-day', 'atmosphere-golden',
-    'atmosphere-twilight', 'atmosphere-night', 'atmosphere-storm',
-    'theme-light', 'theme-dark'
-  );
-
-  // Add new atmosphere
-  root.classList.add(`atmosphere-${atmosphere}`);
-
-  // Also set base theme for compatibility
-  const isDark = ['twilight', 'night', 'storm'].includes(atmosphere);
-  root.classList.add(isDark ? 'theme-dark' : 'theme-light');
-}
-
-// Call only from the existing theme owner when the user has selected auto-atmosphere.
-// Recreate/clean up this subscription when the saved preference changes.
-function initAtmosphericUI(preference: ThemePreference) {
-  if (preference !== 'auto-atmosphere') return;
-  const updateAtmosphere = () => {
-    const hour = new Date().getHours();
-    setAtmosphere(getAtmosphereFromTime(hour));
-  };
-
-  updateAtmosphere();
-  // Update every 15 minutes; return cleanup so preference changes do not leave a stale timer.
-  const intervalId = window.setInterval(updateAtmosphere, 15 * 60 * 1000);
-  return () => window.clearInterval(intervalId);
-}
-```
-
-### Weather API Integration
-
-```typescript
-interface WeatherCondition {
-  main: 'Clear' | 'Clouds' | 'Rain' | 'Thunderstorm' | 'Snow' | 'Mist';
-  description: string;
-}
-
-function getAtmosphereFromWeather(
-  weather: WeatherCondition,
-  hour: number
-): Atmosphere {
-  // Storm conditions override time
-  if (weather.main === 'Thunderstorm') return 'storm';
-
-  // Heavy overcast dims everything
-  if (weather.main === 'Clouds' && weather.description.includes('overcast')) {
-    return hour >= 19 || hour < 6 ? 'night' : 'twilight';
-  }
-
-  // Default to time-based
-  return getAtmosphereFromTime(hour);
-}
-```
-
----
-
-## Anti-Patterns to Avoid
-
-### 1. Pure Black Background (#000000)
-
-**Problem:** Causes eye strain, harsh contrast, OLED "smearing" on scroll
-**Solution:** Use near-black like #0c1222, #121212, or #1a1a2e
-
-### 2. Pure White Text (#FFFFFF) on Dark
-
-**Problem:** Too harsh, causes halation for astigmatism users
-**Solution:** Use off-white like #f1f5f9, #e2e8f0
-
-### 3. Same Colors for Both Themes
-
-**Problem:** Teal that looks great on white becomes invisible on dark
-**Solution:** Use brighter variants in dark mode (ocean-400 instead of ocean-600)
-
-### 4. Shadows in Dark Mode
-
-**Problem:** Shadows disappear against dark backgrounds
-**Solution:** Use lighter surface colors for elevation instead
-
-### 5. Inverted Light Mode Colors
-
-**Problem:** Simply inverting creates jarring, unnatural results
-**Solution:** Design dark mode as its own coherent system
-
-### 6. Ignoring System Preference
-
-**Problem:** Forcing dark mode ignores user's system-wide preference
-**Solution:** Default to `prefers-color-scheme`, allow override
-
-### 7. Flash of Wrong Theme
-
-**Problem:** Page loads light, then flashes to dark
-**Solution:** Inline script in `<head>` before CSS loads
-
----
-
-## Testing Checklist
-
-### Visual Testing
-
-- [ ] Primary text readable on all backgrounds (4.5:1+)
-- [ ] Secondary text readable (4.5:1+)
-- [ ] Muted text acceptable (3:1+ for large, 4.5:1+ for normal)
-- [ ] Interactive elements distinguishable
-- [ ] Focus states clearly visible
-- [ ] Disabled states identifiable (but not required contrast)
-- [ ] Elevation hierarchy clear without shadows
-- [ ] No harsh white/black combinations
-
-### Functional Testing
-
-- [ ] Theme toggle works correctly
-- [ ] System preference respected on first load
-- [ ] Theme persists across page reloads
-- [ ] No flash of wrong theme
-- [ ] Images adapt appropriately
-- [ ] Code blocks readable
-- [ ] Charts/graphs remain legible
-- [ ] Form elements properly styled
-
-### Device Testing
-
-- [ ] OLED screens (check for smearing on scroll)
-- [ ] LCD screens (check for backlight bleed visibility)
-- [ ] High brightness outdoor use
-- [ ] Low brightness night use
-- [ ] Color blindness simulation
-
----
-
-## Industry References
-
-### Material Design 3
-- Base dark surface: #121212
-- Tonal elevation with white overlay (5-11%)
-- Primary colors at 80% lightness for dark mode
-- 15.8:1 target contrast for elevated surfaces
-
-### Apple Human Interface Guidelines
-- Respect system appearance setting
-- Semantic colors that adapt automatically
-- Increased vibrancy in dark mode
-- Base system background: dynamic (not static black)
-
-### Figma
-- Background: #2c2c2c (base), #383838 (elevated)
-- Text: #ffffff (primary), #b3b3b3 (secondary)
-- Accent: #0d99ff (brand blue, brightened for dark)
-
-### Discord
-- Background: #36393f (main), #2f3136 (sidebar)
-- Text: #dcddde (primary), #72767d (muted)
-- Accent: #5865f2 (blurple, same in both modes)
-
-### Slack
-- Background: #1a1d21 (base), #222529 (elevated)
-- Uses colored sidebars in dark mode
-- Maintains brand identity while adapting
-
----
-
-## Companion References
-
-| Reference | Handoff Point |
-| --- | --- |
-| [`color-expert`](../../color-expert/SKILL.md) | Generating paired palettes and verifying measured contrast ratios |
-| [`implementation.md`](implementation.md) | Theme provider setup, Tailwind/CSS token maps, and SSR flash prevention |
-| [`UIForge`](../../SKILL.md) | Overall visual direction and routing to the smallest specialist skill |
-
----
-
-*Remember: Dark mode isn't the absence of light—it's the careful orchestration of luminance to guide attention, reduce strain, and create atmosphere.*
+- [color-expert](../../color-expert/SKILL.md): paired palettes and measured contrast
+- [implementation.md](implementation.md): setup, switching, flash prevention, bug registry
+- [UIForge](../../SKILL.md): overall visual direction and specialist routing
+- [Apple Human Interface Guidelines: Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)
+- [Material Components: dark theme](https://github.com/material-components/material-components-android/blob/master/docs/theming/Dark.md)

@@ -97,7 +97,10 @@ def preview(docs):
 
 
 def read(path):
-    doc = json.loads(Path(path).read_text(encoding='utf8'))
+    # Windows PowerShell 5.1 `>` writes UTF-16 with a byte-order mark; other writers add a UTF-8 one.
+    raw = Path(path).read_bytes()
+    encoding = 'utf-16' if raw.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig'
+    doc = json.loads(raw.decode(encoding))
     list(checks(doc))
     for key in [*doc['palette'], *doc['themes']['light'], *doc['themes']['dark']]:
         if not re.fullmatch('[a-z][a-z0-9-]*',key):

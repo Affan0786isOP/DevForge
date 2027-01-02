@@ -1,116 +1,182 @@
----
-name: dual-strategy-dark-mode
-description: Universal guide and bug registry for implementing, auditing, and fixing dark mode in applications using dual styling strategies (e.g. Tailwind CSS utility classes vs CSS custom property tokens across web/mobile). Covers proven token patterns, common traps, and multi-surface parity.
----
+# Dark Mode Implementation and Bug Registry
 
-# Dual-Strategy Dark Mode — Universal Implementation Guide & Bug Registry
+Wiring themes into an application and fixing the ways they break. Colour values and tokens are in [design.md](design.md).
 
-## Overview
+## Contents
 
-Choose the strategy that matches the existing project architecture. The code blocks below are alternative patterns, not instructions to introduce both into one component. Prefer an existing theme provider, initializer and persistence key over creating parallel infrastructure.
+- [Choose one strategy](#choose-one-strategy)
+- [Semantic roles](#semantic-roles)
+- [Tailwind](#tailwind)
+- [No flash on load](#no-flash-on-load)
+- [Framework provider or server rendering](#framework-provider-or-server-rendering)
+- [Browser chrome colour](#browser-chrome-colour)
+- [React Native and Electron](#react-native-and-electron)
+- [Bug registry](#bug-registry)
+- [Audit checklist](#audit-checklist)
 
-When building cross-platform or dual-surface applications (such as a desktop web app and a mobile PWA, or a hybrid React + React Native / CSS token architecture), dark mode often spans two distinct styling paradigms:
+## Choose one strategy
 
-1. **Utility-Class Strategy (e.g., Tailwind CSS `dark:` classes):** Direct utility classes toggled via an ancestor `.dark` class or media query.
-2. **Design-Token Strategy (e.g., CSS Custom Properties / `var(--...)`):** Semantic variables declared at root or container scopes that dynamically adapt when theme attributes switch.
+Match the existing project. Keep one theme initializer, one stored preference and one source of truth.
 
-> [!IMPORTANT]
-> **Strict Isolation Invariant:** Never mix the two strategies inside the same component layer. If a surface relies on semantic CSS custom properties, avoid sprinkling hardcoded utility overrides (`dark:bg-[...]`), as this breaks the theme cascade and theme token inheritance.
+1. **Utility classes** (for example Tailwind `dark:`), driven by a class or attribute on the root element.
+2. **Design tokens** (CSS custom properties), whose values change with the theme.
 
----
+Do not mix them in the same component layer: a `dark:bg-[...]` override on a token-driven surface breaks the cascade that the tokens rely on.
 
-## Universal Token Architecture
+## Semantic roles
 
-### 1. Semantic Token Mapping (Light vs Dark)
+| Role | Token in [design.md](design.md#tokens) |
+|---|---|
+| Page background | `--surface-page` |
+| Card or bar | `--surface-raised` |
+| Menu, dialog, popover | `--surface-overlay` |
+| Primary, secondary and muted text | `--text`, `--text-secondary`, `--text-muted` |
+| Disabled text | `--text-disabled` |
+| Divider, control outline | `--border-subtle`, `--border-control` |
+| Action fill and its label | `--accent`, `--on-accent` |
+| Selected background and its text | `--accent-subtle`, `--on-accent-subtle` |
+| Focus ring | `--focus` |
 
-| Semantic Role | Typical Light-Mode Value | Typical Dark-Mode Value |
-|---|---|---|
-| Primary Surface | `#FFFFFF` / `bg-white` | Deep Slate / `#12161B` / `#0F172A` |
-| Secondary / Card Surface | Light Gray / `#F8FAFC` | Elevated Dark / `#181D23` / `#1E293B` |
-| Page Background | Off-White / Soft Tint | Pure/Near Dark / `#0B0D10` |
-| Nav / Elevated Surface | Translucent White (`white/90`) | Translucent Dark (`dark/90`) |
-| Subtle Divider / Border | `border-slate-200` | `border-slate-800` |
-| Primary Typography | High-contrast Black/Navy | Crisp White / `text-[#F5F7FA]` |
-| Secondary / Muted Text | Medium Gray (`text-slate-500`) | Muted Silver (`text-slate-400`) |
-| Accent / Highlight | Vivid Primary (`#0066FF`) | High-Luminance Cyan/Accent (`#22C7D6`) |
-| Accent Border / Selected | Light Accent Border | Dark Accent Border |
-| Accent Background Tint | Soft Tint (`bg-sky-50`) | Low-opacity Accent (`bg-accent/10`) |
+## Tailwind
 
-### 2. CSS Custom Property Token Pattern
+By default `dark:` follows `prefers-color-scheme`, so a manual toggle that only adds a class does nothing. Point the variant at the class.
+
+Tailwind v4, in the CSS entry file:
 
 ```css
-:root {
-  --surface-1: #FFFFFF;
-  --surface-2: #F8FAFC;
-  --text-primary: #090D1A;
-  --text-secondary: #64748B;
-  --border-subtle: #E2E8F0;
-  --accent: #0066FF;
-}
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+```
 
-[data-theme="dark"],
-.dark {
-  --surface-1: #12161B;
-  --surface-2: #181D23;
-  --text-primary: #F5F7FA;
-  --text-secondary: #94A3B8;
-  --border-subtle: #1E293B;
-  --accent: #22C7D6;
+Tailwind v3.4.1 or later, in `tailwind.config.js` (older v3 uses `'class'`):
+
+```js
+module.exports = { darkMode: 'selector' };
+```
+
+For a data attribute in v4 use `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));` and set `color-scheme` from the same attribute.
+
+Either way the root also needs `color-scheme` per theme (the token CSS in [design.md](design.md#tokens) does this), or form controls and scrollbars keep the system look. Token-driven Tailwind v4 projects can skip most `dark:` utilities by mapping tokens once:
+
+```css
+@theme inline {
+  --color-surface: var(--surface-page);
+  --color-ink: var(--text);
 }
 ```
 
----
+## No flash on load
 
-## Universal Bug Registry — Common Pitfalls & Solutions
+Use this only when the project has no theme provider or initializer. It goes inline in `<head>`, before stylesheets, without `defer`, `async` or `type="module"`. It stores `light` or `dark`; no stored value means follow the system.
 
-### Bug 1: Layout Shift / Jitter on Theme Toggle
-- **Symptom:** Page height, navigation bar, or layout jumps by several pixels when toggling themes.
-- **Root Cause:** Conditional layout or dimensional classes based on theme (e.g. `isDark ? 'h-16' : 'h-14'`).
-- **Fix:** Keep structural/dimensional classes identical between modes. Never branch `padding`, `margin`, or `height` on theme state.
+```html
+<meta name="color-scheme" content="light dark">
+<script>
+(() => {
+  const KEY = 'theme';
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  // Storage throws when the browser blocks it; the toggle must still work.
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  let choice = read();
+  const apply = () => {
+    const dark = choice === 'dark' || (choice !== 'light' && system.matches);
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+  };
+  window.setTheme = (next) => { // 'light', 'dark' or 'system'
+    choice = next === 'system' ? null : next;
+    try {
+      if (choice) localStorage.setItem(KEY, choice);
+      else localStorage.removeItem(KEY);
+    } catch {}
+    apply();
+  };
+  system.addEventListener('change', apply);
+  addEventListener('storage', (event) => {
+    if (event.key === KEY || event.key === null) { choice = read(); apply(); }
+  });
+  apply();
+})();
+</script>
+```
 
-### Bug 2: Hardcoded SVG Stroke & Fill Colors
-- **Symptom:** Vector graphics, icons, or decorative wave crests display harsh light-colored borders in dark mode.
-- **Root Cause:** SVG inline attributes like `stroke="#FFFFFF"`, `fill="#000"`, or `<stop stop-color="...">` bypass CSS inheritance.
-- **Fix:** Keep SVG colors in the component's chosen theme strategy. With semantic tokens, use `currentColor` or CSS custom properties inside SVG paths. If the project already uses a theme hook for SVG attributes, preserve that established pattern; do not introduce a second theme mechanism or hard-coded colors into a token-driven component.
+The toggle calls `setTheme(...)` and shows the stored choice (including "system"), not only the resolved theme. A strict Content Security Policy needs a nonce or hash for the inline script. Without JavaScript the tokens still follow the system; `dark:` utilities do not, because no class is set.
 
-### Bug 3: Animation Libraries Overriding Theme Colors
-- **Symptom:** Animated elements (e.g. Framer Motion, GSAP, React Spring) revert to light-mode colors during or after animation.
-- **Root Cause:** Inline animation values like `animate={{ color: '#090D1A' }}` create direct inline CSS styles that take precedence over stylesheet dark classes.
-- **Fix:** Keep animated color values theme-aware: prefer `currentColor` or semantic CSS custom properties such as `var(--accent)` rather than hard-coded RGB/HEX values. This reference diagnoses the theme-token issue; route animation API changes and implementation through AnimForge.
+## Framework provider or server rendering
 
-### Bug 4: Modals & Portals Rendering in Default Light Surface
-- **Symptom:** Modal dialogues, popovers, or tooltips rendered in a portal container appear bright white in dark mode.
-- **Root Cause:** Portals often mount directly to `document.body` outside the DOM subtree that has the `.dark` class, or modal components lack explicit `dark:` background classes.
-- **Fix:** Ensure the selected theme strategy reaches the portal. With the utility-class strategy, place the `.dark` class on the document root (`document.documentElement` or `document.body`) and use the following utility-class example. With the token strategy, ensure the portal inherits the root tokens and style it through those tokens instead; do not add a second theme mechanism:
-  ```tsx
-  className="bg-white dark:bg-[#12161B] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800"
+- Prefer the initializer the project already has. With `next-themes`, set `attribute="class"` for the class variant above (its default is `data-theme`) and put `suppressHydrationWarning` on `<html>`. Do not add a second script or storage key.
+- If the server knows the choice (cookie or account setting), render the class on `<html>` in the response.
+- During server rendering the browser preference is unknown. Render theme-dependent markup from CSS, or wait until mounted before showing a toggle's state.
+
+## Browser chrome colour
+
+`theme-color` with one `media` variant per scheme covers Android Chrome and installed web apps. Safari 26 and later ignore it for ordinary tabs, so give the page and any fixed header the right background and check on a device. Details: [mobile-native](../../mobile-native/references/fixes.md#11-browser-chrome-colour-does-not-match).
+
+## React Native and Electron
+
+- **React Native:** read the system theme with the `useColorScheme()` hook so views re-render when it changes. An in-app override uses `Appearance.setColorScheme()`. Handle a missing value as light, and define colours per scheme in one theme object. Prefer platform system colours for standard surfaces.
+- **Electron:** set `nativeTheme.themeSource` to `system`, `light` or `dark` in the main process. It drives native menus and dialogs and makes `prefers-color-scheme` match in renderers, so web tokens that follow the system update without a second mechanism. Persist the choice yourself.
+
+## Bug registry
+
+### Bug 1: Layout shift on theme toggle
+- **Symptom:** The page, navigation bar or layout jumps by a few pixels when the theme changes.
+- **Cause:** Size or spacing depends on the theme.
+- **Fix:** Keep dimensions, padding and margins identical in both themes.
+
+### Bug 2: Hard-coded SVG stroke and fill
+- **Symptom:** Icons or decorative shapes show light borders in dark mode.
+- **Cause:** Literal colours in SVG attributes bypass the theme.
+- **Fix:** Use `currentColor` or a token. Keep an existing theme hook if the project already uses one for SVG; do not add a second mechanism.
+
+### Bug 3: Animation overrides theme colours
+- **Symptom:** Animated elements return to light-theme colours during or after animation.
+- **Cause:** The animation library writes a literal colour as an inline style.
+- **Fix:** Animate to `currentColor` or a token such as `var(--accent)`. Route animation API changes through AnimForge.
+
+### Bug 4: Modal or portal renders light
+- **Symptom:** Dialogs, popovers or tooltips are bright in dark mode.
+- **Cause:** The portal mounts outside the element carrying the theme class, or the component has no dark styles.
+- **Fix:** Put the theme class on `document.documentElement` so every portal inherits it. With tokens, style the portal from tokens. With utilities, give it its own `dark:` classes.
+
+### Bug 5: Selected state is unreadable
+- **Symptom:** Selected tabs, cards or rows disappear in dark mode.
+- **Cause:** The selected style was designed only against a light background.
+- **Fix:** Use a paired background and text for selection, plus a non-colour cue:
+  ```css
+  [aria-selected="true"] {
+    background: var(--accent-subtle);
+    color: var(--on-accent-subtle);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
   ```
 
-### Bug 5: Active / Selected State Contrast Failure
-- **Symptom:** Selected tabs, cards, or list items become unreadable or invisible in dark mode.
-- **Root Cause:** Active state styling only accounts for light backgrounds (e.g. light blue background with dark blue text, unreadable against dark gray surfaces).
-- **Fix:** Define distinct dark active styles with high-contrast foregrounds:
-  ```tsx
-  className={`... ${selected ? 'border-[#0066FF] dark:border-accent bg-sky-50 dark:bg-accent/15' : 'border-transparent'}`}
-  ```
+### Bug 6: Surfaces diverge across web, mobile or desktop
+- **Symptom:** One client is correct and another has unreadable text or mismatched colours.
+- **Cause:** Separate token sets with no cross-client check.
+- **Fix:** Share the token source where possible and verify the matching views on every client.
 
-### Bug 6: Mobile / Web Multi-Surface Divergence
-- **Symptom:** The desktop app supports dark mode correctly, but the mobile PWA or companion client has unreadable text or mismatched colors.
-- **Root Cause:** Independent codebases using divergent token schemes without cross-platform verification.
-- **Fix:** Enforce multi-surface verification loops. When auditing or updating dark styles on one surface, verify corresponding views on companion surfaces.
+### Bug 7: Toggle changes nothing
+- **Symptom:** The class changes on `<html>` but `dark:` styles follow the system setting.
+- **Cause:** Tailwind's `dark:` variant still uses the media query.
+- **Fix:** Add the [Tailwind](#tailwind) selector configuration.
 
----
+### Bug 8: Inputs and scrollbars stay light (or dark)
+- **Symptom:** A manual theme changes the page but not native controls, or `light-dark()` values ignore the toggle.
+- **Cause:** `color-scheme` is still `light dark`.
+- **Fix:** Set `color-scheme: dark` or `light` with the theme class.
 
-## Universal Dark Mode Audit Checklist
+## Audit checklist
 
-When reviewing any component or view for dark-mode readiness:
-
-- [ ] **Surface Container:** Root container has proper dark surface color (`dark:bg-...` or `var(--surface-1)`).
-- [ ] **Typography Hierarchy:** Both primary headers and secondary/muted text have dark-mode definitions (`dark:text-white`, `dark:text-slate-400`).
-- [ ] **Dividers & Borders:** All borders, card outlines, and horizontal rules adapt (`dark:border-slate-800` or `var(--border-subtle)`).
-- [ ] **SVG & Canvas:** Vector strokes, fills, and gradient stops respond to theme state or use `currentColor`.
-- [ ] **Animation Properties:** No animation library sets hardcoded inline RGB/HEX color strings without theme-awareness.
-- [ ] **Modals, Drawers & Tooltips:** Portals, overlays, and dropdowns inherit dark theme tokens.
-- [ ] **Form Controls:** Inputs, selects, radio buttons, and checkboxes have dark backgrounds and readable placeholders.
-- [ ] **Layout Stability:** No theme toggle introduces layout shifts, scroll jumps, or reflow.
-- [ ] **Multi-Surface Parity:** If the repository serves multiple platforms, verify that dark theme changes are mirrored consistently across all client surfaces.
+- [ ] Root and page surfaces use a theme token or a `dark:` class
+- [ ] All text levels, including muted and placeholder, are defined and readable
+- [ ] Borders, outlines and dividers adapt
+- [ ] SVG, canvas and charts respond to the theme
+- [ ] No animation writes a literal colour
+- [ ] Portals, drawers and tooltips inherit the theme
+- [ ] Form controls are themed and `color-scheme` matches
+- [ ] Manual theme works against the opposite system setting
+- [ ] Hard reload shows no flash
+- [ ] Toggling causes no layout shift
+- [ ] Other clients in the repository match

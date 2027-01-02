@@ -63,7 +63,35 @@ class TestColor(unittest.TestCase):
         self.assertEqual(simulate('#ff0000','protan'),'#6d5f00')
         self.assertEqual(len(json.loads(cli('simulate-cvd','#ffffff'))['#ffffff']),3)
         self.assertTrue(all(collisions({'a':'#111111','b':'#111111'}).values()))
-        self.assertTrue(audit(generate('#111111'))['warnings']['light']['charts']['normal'])
+        doc = generate('#111111')
+        for theme in doc['themes'].values():
+            theme['chart-2'] = theme['chart-1']
+        self.assertTrue(audit(doc)['warnings']['light']['charts']['normal'])
+
+    def test_disabled_and_chart_separation(self):
+        # Seeds spread across the sRGB cube, plus the reported #265bc2.
+        seeds = ['#265bc2'] + [f'#{n*41*65793 % 0x1000000:06x}' for n in range(60)]
+        for seed in seeds:
+            for style in ('familiar','distinctive','experimental'):
+                doc = generate(seed,style)
+                self.assertTrue(all(row['passed'] for row in checks(doc)),(seed,style))
+                warnings = audit(doc)['warnings']
+                for mode, theme in doc['themes'].items():
+                    colour = {role: doc['palette'][ref] for role, ref in theme.items()}
+                    self.assertNotEqual(colour['disabled'],colour['muted'],(seed,style,mode))
+                    self.assertLess(contrast(colour['disabled'],colour['surface']),
+                                    contrast(colour['muted'],colour['surface']),(seed,style,mode))
+                    self.assertFalse(warnings[mode]['charts']['normal'],(seed,style,mode))
+
+    def test_byte_order_marks(self):
+        text = cli('generate-palette','#265bc2')
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/'tokens.json'
+            for encoding in ('utf-8-sig','utf-16'):
+                p.write_text(text,encoding=encoding)
+                cli('validate-palette',p)
+                cli('validate-contrast',p)
+                self.assertEqual(json.loads(cli('export-tokens',p,'--format','json')),json.loads(text))
 
     def test_svg(self):
         docs = [generate('#3468ef',d) for d in ('familiar','distinctive','experimental')]

@@ -7,11 +7,7 @@ description: Guide to Sonner, the React toast library — install and wire up th
 
 ## Initial Response
 
-If the user runs this skill on its own, with no request attached, reply only with:
-
-> I'm ready to help you set up, style, and troubleshoot Sonner, my knowledge comes from its author, Emil Kowalski.
-
-Otherwise, start on the request.
+If the user runs this skill on its own, with no request attached, ask what they need help with in Sonner. Otherwise, start on the request.
 
 A guide skill for [Sonner](https://sonner.emilkowal.ski), the toast library. When a task involves Sonner — wiring it up, rendering toasts, styling them, or fixing them — answer from this file first. Full prop tables for `<Toaster />` and `toast()` live in [API.md](API.md); read it when you need an exact prop name, type, or default.
 

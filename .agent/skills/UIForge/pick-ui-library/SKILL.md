@@ -7,11 +7,7 @@ description: Pick the right library for a given frontend task from a curated, op
 
 ## Initial Response
 
-If this skill is invoked without a task, use this opening:
-
-> I'm ready to pick the right library for your task, my picks come from Emil Kowalski's curated list.
-
-When the invocation includes a task, start with that request.
+If this skill is invoked without a task, ask what the user needs a library for. When the invocation includes a task, start with that request.
 
 A lookup skill. When invoked with a task ("I need toasts", "what should I use for drag and drop?"), match the task to the curated list below and recommend the library. These are deliberate, taste-driven picks — don't substitute alternatives outside this list unless the user asks for one or the task genuinely isn't covered.
 
@@ -24,16 +20,25 @@ A lookup skill. When invoked with a task ("I need toasts", "what should I use fo
 
 ## The list
 
+These picks assume React. In a Vue, Svelte, Solid or plain JavaScript project, say the list is for React, then use only entries that work without it (clsx, cva, shiki, Satori, Cobe, torph for Vue and Svelte) and otherwise recommend from that ecosystem outside the list.
+
 ### UI components & primitives
 
 | Task | Library |
 | --- | --- |
-| Unstyled, accessible UI components (dialogs, popovers, menus, selects…) | [base-ui](https://base-ui.com) |
+| Unstyled, accessible UI components (dialogs, popovers, menus, selects…) | [base-ui](https://base-ui.com): install `@base-ui/react` (`@base-ui-components/react` is deprecated) |
 | Command menus (⌘K palettes) | [cmdk](https://cmdk.paco.me) |
 | Drawers / bottom sheets | [Base UI Drawer](https://base-ui.com/react/components/drawer) |
 | Toasts / notifications | [Sonner](https://sonner.emilkowal.ski) |
 | One-time password / verification code inputs | [input-otp](https://input-otp.rodz.dev) |
 | Customizable GUIs / control panels | [Leva](https://github.com/pmndrs/leva) — [dialkit](https://joshpuckett.me/dialkit) is an alternative |
+
+### Numbers and text
+
+| Task | Library |
+| --- | --- |
+| Animated numbers (counters, prices, stats) | [NumberFlow](https://number-flow.barvian.me): `@number-flow/react` |
+| Animated text changes (labels, status text) | [torph](https://torph.dev): `torph`, with React, Vue and Svelte entry points |
 
 ### Visual assets and rendering
 
@@ -43,13 +48,13 @@ A lookup skill. When invoked with a task ("I need toasts", "what should I use fo
 | Dynamic OG images (HTML/CSS → SVG/PNG) | [Satori](https://github.com/vercel/satori) |
 | Syntax highlighting | [shiki](https://shiki.style) |
 
-Animation libraries, animated-number components, animated text and motion implementation are outside this skill's scope. Route those decisions to Motion Engineering, which owns animation-specialist selection. This prevents a UI-library lookup from competing with the Motion Engineering router.
+Animation libraries and motion implementation are outside this skill's scope. Route those decisions to Motion Engineering, which owns animation-specialist selection. The two picks above are ready-made components; how they move still follows the project's motion rules.
 
 ### Charts
 
 | Task | Library |
 | --- | --- |
-| Real-time / streaming charts | [Liveline](https://github.com/benjitaylor/liveline) |
+| Real-time / streaming charts | [Liveline](https://github.com/benjitaylor/liveline): an early release (0.0.x), so say so and check it covers the need |
 | General charts (static or interactive dashboards) | [recharts](https://recharts.org) |
 
 The split: if data points arrive live and the chart scrolls with time, use Liveline. Everything else is recharts.
@@ -58,8 +63,11 @@ The split: if data points arrive live and the chart scrolls with time, use Livel
 
 | Task | Library |
 | --- | --- |
-| Drag and drop | [dnd kit](https://dndkit.com) |
+| Drag and drop | [dnd kit](https://dndkit.com): two lines exist, see below |
+| Data tables (sorting, filtering, pagination, columns) | [TanStack Table](https://tanstack.com/table): `@tanstack/react-table`, headless |
 | Virtualization (long lists, large tables) | [Virtuoso](https://virtuoso.dev) |
+
+dnd kit: `@dnd-kit/core` (with `@dnd-kit/sortable`) is the established line, last released in December 2024. `@dnd-kit/react` is its successor, covered by the current docs and still pre-1.0. Keep whichever the project has; for new work, name the trade-off.
 
 ### State & styling
 
@@ -67,7 +75,7 @@ The split: if data points arrive live and the chart scrolls with time, use Livel
 | --- | --- |
 | State management | [zustand](https://zustand.docs.pmnd.rs) |
 | Constructing `className` strings conditionally | [clsx](https://github.com/lukeed/clsx) |
-| Type-safe, variant-driven styling for Tailwind | [cva](https://cva.style) |
+| Type-safe, variant-driven styling for Tailwind | [cva](https://cva.style): install `class-variance-authority`. The npm package named `cva` has only an empty placeholder as `latest`; its 1.0 is `cva@beta` |
 | Theme switching / dark mode (no flash on load) | [next-themes](https://github.com/pacocoursey/next-themes) |
 
 The styling split: clsx for ad-hoc conditional classes; cva when a component has real variants (size, intent, state) that deserve a typed API. They compose — cva uses clsx-style inputs internally.
