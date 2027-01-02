@@ -14,7 +14,7 @@ python scripts/detect.py source.md
 python scripts/detect.py candidate.md
 ```
 
-The detector emits JSON with pattern counts, samples, text metrics, and an `ai_tell_score` band. When the result could affect an edit and a source exists, compare pattern counts and examples against the source scan. Consider only new or worsened hits outside protected spans. Unchanged scores and intentional wording need no correction. The report is a heuristic and cannot establish authorship.
+The detector emits JSON with pattern counts, samples, text metrics, and an `ai_tell_score` band. When the result could affect an edit and a source exists, compare pattern counts and examples against the source scan. Consider only new or worsened hits outside protected spans. Unchanged scores and intentional wording need no correction. The report is a heuristic and cannot establish authorship. Form feeds, the page breaks in RFC-style plain text, count as invisible characters and can raise the score to 45; remove them from a temporary copy before scanning such a file.
 
 ## Boundaries
 
