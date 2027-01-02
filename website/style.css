@@ -1814,53 +1814,54 @@ dialog::backdrop {
   #questions > div {
     grid-template-columns: 1fr;
   }
-  /* Phones get smaller type. Browser zoom into this layout keeps desktop
-     sizes, or text would shrink on the way. */
-  :where(.page-shell:not([data-zoomed])) h2,
-  :where(.page-shell:not([data-zoomed])) .find h2,
-  :where(.page-shell:not([data-zoomed])) #setup h2 {
+  /* Phones get smaller type. Browser zoom into this layout — and browsers
+     where zoom cannot be detected — keep desktop sizes so text never shrinks
+     when crossing 768px. */
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) h2,
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) .find h2,
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) #setup h2 {
     font-size: clamp(38px, 12cqw, 60px);
   }
-  :where(.page-shell:not([data-zoomed])) header .brand {
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) header .brand {
     font-size: 24px;
   }
-  :where(.page-shell:not([data-zoomed])) h1 {
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) h1 {
     font-size: clamp(56px, 18.5cqw, 100px);
   }
-  :where(.page-shell:not([data-zoomed])) .hero > p:not(.instruction) {
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) .hero > p:not(.instruction) {
     font-size: 16px;
   }
-  :where(.page-shell:not([data-zoomed])) #how p {
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) #how p {
     font-size: 16px;
   }
-  :where(.page-shell:not([data-zoomed])) .find > p {
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) .find > p {
     font-size: 16px;
   }
-  :where(.page-shell:not([data-zoomed])) .head h3 {
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) .head h3 {
     font-size: clamp(60px, 21cqw, 120px);
   }
-  :where(.page-shell:not([data-zoomed])) .tagline {
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) .tagline {
     font-size: 20px;
   }
-  :where(.page-shell:not([data-zoomed])) #questions h2 {
+  :where(.page-shell:not([data-zoomed], [data-no-zoom-detect])) #questions h2 {
     font-size: 44px;
   }
-  :where(.page-shell[data-zoomed]) h1 {
+  :where(.page-shell:is([data-zoomed], [data-no-zoom-detect])) h1 {
     font-size: clamp(56px, 18.5cqw, 128px);
   }
-  :where(.page-shell[data-zoomed]) h2 {
+  :where(.page-shell:is([data-zoomed], [data-no-zoom-detect])) h2 {
     font-size: clamp(38px, 12cqw, 60px);
   }
-  :where(.page-shell[data-zoomed]) .find h2 {
+  :where(.page-shell:is([data-zoomed], [data-no-zoom-detect])) .find h2 {
     font-size: clamp(38px, 12cqw, 76px);
   }
-  :where(.page-shell[data-zoomed]) #setup h2 {
+  :where(.page-shell:is([data-zoomed], [data-no-zoom-detect])) #setup h2 {
     font-size: clamp(38px, 12cqw, 68px);
   }
-  :where(.page-shell[data-zoomed]) #questions h2 {
+  :where(.page-shell:is([data-zoomed], [data-no-zoom-detect])) #questions h2 {
     font-size: clamp(38px, 12cqw, 68px);
   }
-  :where(.page-shell[data-zoomed]) .head h3 {
+  :where(.page-shell:is([data-zoomed], [data-no-zoom-detect])) .head h3 {
     font-size: clamp(60px, 21cqw, 132px);
   }
 }
