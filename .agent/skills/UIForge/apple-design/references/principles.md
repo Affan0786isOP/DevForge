@@ -151,7 +151,7 @@ Smoothness is about *what's in the frames*, not just the frame rate.
 
 ## 12. Materials & depth — translucency conveys hierarchy
 
-Apple uses translucent materials as a floating functional layer that brings structure without stealing focus. On the web, approximate with a small `backdrop-filter` surface only when it improves hierarchy; follow the shared blur guidance and profile target devices.
+Apple uses translucent materials as a floating functional layer that brings structure without stealing focus. Its current system material for that layer is **Liquid Glass**: controls and navigation (tab bars, sidebars, toolbars) float above content, which scrolls beneath them. The [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/materials) say to keep it out of the content layer, use it sparingly on custom controls, prefer the *regular* variant where text must stay legible, and reserve the *clear* variant for controls over photos or video. It is not a general frosted-glass card style. In native apps use the system components, which adopt it and respect accessibility settings; CSS blur is only an approximation. On the web, approximate with a small `backdrop-filter` surface only when it improves hierarchy; follow the shared blur guidance and profile target devices.
 
 - **Consider translucent nav/toolbars/sheets** (`backdrop-filter` + a semi-transparent background) when they clarify hierarchy. Keep the effect bounded, avoid large animated blur regions, and provide a solid-color fallback.
 - **Material weight encodes hierarchy:** darker/heavier materials separate structural regions (sidebars); lighter materials draw attention to interactive elements (buttons). **Never stack a light translucent surface on another** — legibility collapses.
@@ -174,7 +174,7 @@ Apple uses translucent materials as a floating functional layer that brings stru
 Three rules for combining senses (from *Designing Audio-Haptic Experiences*):
 
 1. **Causality** — it must be obvious what caused the feedback. Trigger it on the actual causal event (the toggle flipping, the item snapping home), and match its character to the action's physicality.
-2. **Harmony** — the visual, the sound, and the haptic must fire on the **same frame**. Latency between them destroys the illusion. Don't let a CSS transition lag the audio/haptic (Vibration API).
+2. **Harmony** — the visual, the sound, and the haptic must fire on the **same frame**. Latency between them destroys the illusion. Don't let a CSS transition lag the audio/haptic. On the web, haptics mean the Vibration API, which Safari on iPhone and iPad does not support and Firefox removed in version 129: treat it as an extra for Android Chromium browsers and never as the only feedback.
 3. **Utility** — add feedback only where it earns its place. Reserve haptics/sound for meaningful moments (success, error, commit, snap). Over-feedback trains users to ignore all of it.
 
 ## 14. Reduced motion & accessibility
@@ -191,10 +191,14 @@ Also: avoid full-viewport moving backgrounds, slow looping oscillations (near 0.
 @media (prefers-reduced-motion: reduce) {
   .sheet { transition: opacity 200ms ease; transform: none !important; }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .toolbar { background: white; backdrop-filter: none; }
+/* After the light and dark rules, so these win. Set the surface and its text
+   together, or dark mode ends up with light text on white. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .toolbar { background: Canvas; color: CanvasText; backdrop-filter: none; }
 }
 ```
+
+`Canvas` and `CanvasText` follow the element's `color-scheme`, so a manual theme must set it. An app with its own theme tokens can use its solid surface and text tokens instead. Check both settings, in light and in dark. Safari does not support `prefers-reduced-transparency`, so the default surface must already be legible.
 
 ## 15. Typography — optical sizing, tracking, leading
 
