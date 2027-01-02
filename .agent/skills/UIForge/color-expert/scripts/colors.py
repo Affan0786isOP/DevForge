@@ -86,6 +86,7 @@ LIGHT = (.98,.95,.89,.81,.72,.63,.54,.45,.37,.28,.18)
 WEIGHT = (.12,.25,.45,.65,.88,1,.95,.82,.68,.5,.32)
 STATES = ('primary','hover','active','secondary','accent','success','warning','error','info')
 SURFACES = ('background','surface','raised')
+DISABLED_MINIMUM = 2.5  # design target, not a WCAG requirement
 
 
 def generate(seed, direction='distinctive'):
@@ -121,9 +122,17 @@ def generate(seed, direction='distinctive'):
             valid = [k for k in valid if all(math.dist(lab(palette[k]), lab(palette[other])) > .05
                                              for other in exclude)]
             return min(valid, key=lambda k: abs(lab(palette[k])[0]-target))
-        for role, target, minimum in [('text',.18,7), ('muted',.46,4.5),
-                                      ('border',.56,3), ('disabled',.49,4.5)]:
+        for role, target, minimum in [('text',.18,7), ('muted',.46,4.5), ('border',.56,3)]:
             roles[role] = accessible('neutral', 1-target if dark else target, minimum)
+        # WCAG exempts inactive controls: keep them legible but visibly weaker than muted.
+        angle, amount = families['neutral']
+        step = .01 if dark else -.01
+        light = .40 if dark else .90
+        while min(contrast(gamut(light, amount, angle), palette[roles[s]])
+                  for s in SURFACES) < DISABLED_MINIMUM + .1:
+            light += step
+        palette[f'disabled-{mode}'] = gamut(light, amount, angle)
+        roles['disabled'] = f'disabled-{mode}'
         roles['focus'] = accessible('accent', .81 if dark else .37, 3)
         for state in STATES:
             family = 'primary' if state in ('hover','active') else state
@@ -136,8 +145,10 @@ def generate(seed, direction='distinctive'):
                                      contrast(palette[k], palette[fill]))
         roles.update(selected=roles['primary'], **{'on-selected':roles['on-primary'],
                      'disabled-surface':roles['surface'], 'secondary-text':roles['muted']})
-        for i, family in enumerate(('primary','secondary','accent','info','warning'),1):
-            roles[f'chart-{i}'] = accessible(family,.78 if dark else .45,3)
+        # Own hues 72 degrees apart with staggered lightness: action and status colours collide.
+        for i, light in enumerate((.74,.86,.70,.82,.78) if dark else (.48,.60,.38,.55,.43), 1):
+            palette[f'series-{mode}-{i}'] = gamut(light, .15, hue+math.radians(72*(i-1)))
+            roles[f'chart-{i}'] = f'series-{mode}-{i}'
         themes[mode] = roles
     return {'palette':palette, 'themes':themes, 'direction':direction}
 
@@ -152,11 +163,13 @@ def checks(doc, aaa=False):
             rgb(palette[ref])
         text = 7 if aaa else 4.5
         pairs = [('on-'+role, role, text) for role in (*STATES,'selected')]
-        pairs.append(('disabled','disabled-surface',text))
+        pairs.append(('disabled','disabled-surface',DISABLED_MINIMUM))
         for surface in SURFACES:
             for role in ('text','secondary-text','muted','disabled','border','focus',
                          *STATES,'selected',*(f'chart-{i}' for i in range(1,6))):
-                minimum = text if role in ('text','secondary-text','muted','disabled') else 3
+                minimum = text if role in ('text','secondary-text','muted') else 3
+                if role == 'disabled':
+                    minimum = DISABLED_MINIMUM
                 pairs.append((role,surface,minimum))
         for fg, bg, minimum in pairs:
             value = contrast(palette[roles[fg]], palette[roles[bg]])
