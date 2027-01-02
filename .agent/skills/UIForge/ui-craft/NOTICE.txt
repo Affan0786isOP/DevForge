@@ -79,3 +79,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Later upstream fixes ported into this copy (Impeccable, Apache-2.0)
 - scripts/impeccable.cmd: "read the download server's reply as text only", pbakaus/impeccable pull request #2380, commit 814eac1833422d0d17069e36d81cffcf32acd73e, ported 2 January 2027.
+- scripts/impeccable and scripts/impeccable.cmd: Windows on ARM falls back to a bundled x64 engine, commit 88070aa2890a526756e6b8c12c2b4a040a95079a.
+- references/audit.md, audit.native.md and critique.md: no Good rating while a P0 or P1 stands, commit 0547d2f5e.
