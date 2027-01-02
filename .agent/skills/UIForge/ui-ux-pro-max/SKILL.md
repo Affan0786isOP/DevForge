@@ -50,7 +50,7 @@ If `python` is not found, try `python3`, then `py -3`. Requires Python 3.x, no e
 
 Choose the smallest search mode that fits the request:
 
-1. **New project/page or system-wide visual direction** → use `--design-system`.
+1. **Candidates for a new or system-wide visual direction** → use `--design-system -f markdown`.
 2. **Targeted concern or component bug** → use one explicit `--domain`.
 3. **Implementation question in a known stack** → use `--stack`. For a component bug, search its `--domain` first and use `--stack` for implementation details.
 

@@ -16,12 +16,12 @@ Extract from the user request:
 - **Style keywords**: visual tone or layout terms from `data/styles.csv`, searchable with `--domain style`. Examples include minimal, dark mode, brutalism, bento, and playful.
 - **Stack**: detect from the project — check `package.json` deps (react/next/vue/svelte/nuxt/@angular), `pubspec.yaml` (Flutter), `*.xcodeproj`/`Package.swift` (SwiftUI), `composer.json` (Laravel), or React Native markers (`app.json` + `react-native` dep). If nothing is detectable and stack guidance matters, ask the user. **Never assume a stack** — a hardcoded default silently misroutes every recommendation.
 
-### Step 2: Generate Design System (REQUIRED for new pages/projects)
+### Step 2: Generate Design System (optional input)
 
-Use `--design-system` when the task needs a coherent product-wide visual direction:
+Use `--design-system` when the primary specialist's direction step would benefit from product-wide candidates. The output does not override the brief or the existing design system; check `Matched category` first. Agents should add `-f markdown`, which is much shorter than the default boxed text:
 
 ```bash
-python ".agent/skills/UIForge/ui-ux-pro-max/scripts/search.py" "<product_type> <industry> <keywords>" --design-system [-p "Project Name"]
+python ".agent/skills/UIForge/ui-ux-pro-max/scripts/search.py" "<product_type> <industry> <keywords>" --design-system -f markdown [-p "Project Name"]
 ```
 
 This aggregates product/style/color/landing/typography matches, applies reasoning rules from `ui-reasoning.csv`, and returns pattern, style, colors, typography, effects, and anti-patterns to avoid.

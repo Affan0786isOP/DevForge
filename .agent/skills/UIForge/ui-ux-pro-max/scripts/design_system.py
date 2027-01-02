@@ -226,6 +226,42 @@ _APP_SHELL_PATTERN = {
 }
 
 
+# Application intent that should not receive a marketing page structure. This only
+# changes the page pattern; dense styling still follows _query_wants_app_shell.
+_DATA_APP_QUERY_MARKERS = ("dashboard", "queue", "settings", "inventory", "portal")
+_TASK_APP_QUERY_MARKERS = ("app", "wizard")
+
+_APP_FLOW_PATTERN = {
+    "Pattern Name": "App Flow (Task screens, no marketing sections)",
+    "Section Order": "App Navigation > Primary Task Screen > Supporting Detail Views > Settings / Account",
+    "Primary CTA Placement": "Primary task action in context (no marketing hero or trial CTA)",
+    "Color Strategy": "Calm neutral surfaces, one action colour, semantic status colours",
+    "Conversion Optimization": (
+        "Application task flow — optimize for completing the task, clear states and "
+        "error recovery rather than marketing conversion."
+    ),
+}
+
+
+def _app_pattern_for(query: str, density=None) -> Optional[dict]:
+    """Return an application pattern when the query asks for an app, not a marketing page."""
+    if _query_wants_app_shell(query, density=density):
+        return _APP_SHELL_PATTERN
+    if _matches_phrase(query, _LANDING_QUERY_MARKERS + ("website",)):
+        return None
+    if _matches_phrase(query, _DATA_APP_QUERY_MARKERS):
+        return _APP_SHELL_PATTERN
+    if _matches_phrase(query, _TASK_APP_QUERY_MARKERS):
+        return _APP_FLOW_PATTERN
+    return None
+
+
+def _category_line(design_system: dict) -> str:
+    category = design_system.get("category") or "General"
+    note = " (General = no match; treat the recommendations as generic)" if category == "General" else ""
+    return f"Matched category: {category}{note}"
+
+
 def _matches_phrase(text: str, markers: tuple) -> bool:
     if not text:
         return False
@@ -526,6 +562,24 @@ def _button_outline_text_color(colors: dict) -> str:
     return colors.get("foreground") or primary
 
 
+class DataFileError(Exception):
+    """A data file the design system depends on is missing or unreadable."""
+
+
+def _read_csv_rows(filepath: Path) -> list:
+    """Read every row of a required CSV, raising DataFileError on failure."""
+    if not filepath.is_file():
+        raise DataFileError(f"Required data file not found: {filepath}")
+    try:
+        with open(filepath, 'r', encoding='utf-8', newline='') as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, UnicodeDecodeError, csv.Error) as exc:
+        raise DataFileError(f"Unable to read required data file: {filepath}") from exc
+    if not rows:
+        raise DataFileError(f"Required data file is empty: {filepath}")
+    return rows
+
+
 # ============ DESIGN SYSTEM GENERATOR ============
 class DesignSystemGenerator:
     """Generates design system recommendations from aggregated searches."""
@@ -538,44 +592,28 @@ class DesignSystemGenerator:
 
     def _load_reasoning(self) -> list:
         """Load reasoning rules from CSV."""
-        filepath = DATA_DIR / REASONING_FILE
-        if not filepath.exists():
-            return []
-        with open(filepath, 'r', encoding='utf-8') as f:
-            return list(csv.DictReader(f))
+        return _read_csv_rows(DATA_DIR / REASONING_FILE)
 
     def _load_styles(self) -> list:
-        filepath = DATA_DIR / "styles.csv"
-        if not filepath.exists():
-            return []
-        with open(filepath, 'r', encoding='utf-8') as f:
-            return list(csv.DictReader(f))
+        return _read_csv_rows(DATA_DIR / "styles.csv")
 
     @staticmethod
     def _typography_row(pairing_name: str) -> dict:
         """Return the typography.csv row with this Font Pairing Name ({} if absent)."""
-        filepath = DATA_DIR / "typography.csv"
-        if not filepath.exists():
-            return {}
-        with open(filepath, 'r', encoding='utf-8') as f:
-            for row in csv.DictReader(f):
-                if row.get("Font Pairing Name", "").strip().casefold() == pairing_name.casefold():
-                    return row
+        for row in _read_csv_rows(DATA_DIR / "typography.csv"):
+            if row.get("Font Pairing Name", "").strip().casefold() == pairing_name.casefold():
+                return row
         return {}
 
     def _load_landing_patterns(self) -> dict:
-        filepath = DATA_DIR / "landing.csv"
-        if not filepath.exists():
-            return {}
-        with open(filepath, 'r', encoding='utf-8') as f:
-            lookup = {}
-            for row in csv.DictReader(f):
-                identities = [row.get("Pattern ID", ""), row.get("Pattern Name", "")]
-                identities.extend(row.get("Aliases", "").split("|"))
-                for identity in identities:
-                    if identity.strip():
-                        lookup[identity.strip().casefold()] = row
-            return lookup
+        lookup = {}
+        for row in _read_csv_rows(DATA_DIR / "landing.csv"):
+            identities = [row.get("Pattern ID", ""), row.get("Pattern Name", "")]
+            identities.extend(row.get("Aliases", "").split("|"))
+            for identity in identities:
+                if identity.strip():
+                    lookup[identity.strip().casefold()] = row
+        return lookup
 
     @staticmethod
     def _build_style_lookup(styles: list) -> dict:
@@ -636,6 +674,9 @@ class DesignSystemGenerator:
                     domain, config["max_results"])
             else:
                 results[domain] = search(query, domain, config["max_results"])
+        for result in results.values():
+            if result.get("error"):
+                raise DataFileError(result["error"])
         return results
 
     def _find_reasoning_rule(self, category: str) -> dict:
@@ -757,6 +798,8 @@ class DesignSystemGenerator:
 
         # Step 1: First search product to get category
         product_result = search(search_query, "product", 1)
+        if product_result.get("error"):
+            raise DataFileError(product_result["error"])
         product_results = product_result.get("results", [])
         category = "General"
         if product_results:
@@ -832,9 +875,10 @@ class DesignSystemGenerator:
         )
         pattern_derivation = None
         resolved_pattern = best_landing
-        if dense_app_mode and _pattern_is_landing(best_landing, reasoning.get("pattern", "")):
-            resolved_pattern = _APP_SHELL_PATTERN
-            pattern_derivation = "app_shell"
+        app_pattern = _app_pattern_for(query, density=density_value)
+        if app_pattern and _pattern_is_landing(best_landing, reasoning.get("pattern", "")):
+            resolved_pattern = app_pattern
+            pattern_derivation = "app_shell" if app_pattern is _APP_SHELL_PATTERN else "app_flow"
         dial_conflicts = _collect_dial_conflicts(density_info, best_style)
 
         # MOTION_INTENSITY dial: pull a matching GSAP skeleton from motion.csv
@@ -843,6 +887,8 @@ class DesignSystemGenerator:
         motion_snippet = {}
         if motion_info:
             motion_result = search(f"{query} {motion_info['tier']}", "gsap", 5)
+            if motion_result.get("error"):
+                raise DataFileError(motion_result["error"])
             motion_matches = motion_result.get("results", [])
             tiered = [m for m in motion_matches if m.get("Intensity Tier") == motion_info["tier"]]
             if tiered:
@@ -1086,6 +1132,8 @@ def format_ascii_box(design_system: dict) -> str:
     lines.append("╚" + "═" * w + "╝")
     lines.append("┌" + "─" * w + "┐")
 
+    add_wrapped(_category_line(design_system), "│  ")
+
     # Design Dials section (only if at least one dial was set)
     if any(dials.get(k) is not None for k in ("variance", "motion", "density")):
         lines.append(section_header("DESIGN DIALS", BOX_WIDTH))
@@ -1198,6 +1246,8 @@ def format_markdown(design_system: dict) -> str:
 
     lines = []
     lines.append(f"## Design System: {project}")
+    lines.append("")
+    lines.append(f"**{_category_line(design_system)}**")
     lines.append("")
 
     # Design Dials section (only if at least one dial was set)
