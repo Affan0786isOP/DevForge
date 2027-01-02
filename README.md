@@ -30,7 +30,18 @@ The hosted server receives the request text you send. For private work or other 
 
 ## Project installation
 
-From a trusted DevForge checkout, run `python -m pip install PyYAML==6.0.4` in a virtual environment. Choose one command below. Replace `../my-project` with the destination project. The installer creates a new skills directory and refuses to overwrite an existing one. Codex and Gemini share a destination, so install once for both.
+Get a checkout and a virtual environment:
+
+```sh
+git clone https://github.com/Affan0786isOP/DevForge.git
+cd DevForge
+git checkout <commit>          # optional: stay on one known revision
+python -m venv .venv
+. .venv/bin/activate           # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install PyYAML==6.0.5
+```
+
+Choose one command below. Replace `../my-project` with the destination project. The installer creates a new skills directory and refuses to overwrite an existing one. Codex and Gemini share a destination, so install once for both.
 
 | Host | Command | Project directory |
 |---|---|---|
@@ -39,7 +50,18 @@ From a trusted DevForge checkout, run `python -m pip install PyYAML==6.0.4` in a
 | Gemini CLI | `python scripts/sync-claude-skills.py --host gemini --project ../my-project` | `.agents/skills` |
 | Antigravity local legacy layout | `python scripts/sync-claude-skills.py --host antigravity --project ../my-project` | `.agent/skills` |
 
-Reopen the project and check the host's skill list for AutoForge. If discovery differs, check the host version and project trust settings or use GitHub navigation. Package checks verify files and links. Availability of tools, nested specialists and automatic activation depends on the host. For updates, generate into a separate empty project and review differences before replacing managed files.
+Reopen the project, accept the host's trust prompt if it shows one, and check discovery and routing once:
+
+| Host | List skills | Then enter |
+|---|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) | `/skills` | `/autoforge Which skill fixes mobile overscroll? Do not edit files.` |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `/skills` | `$autoforge Which skill fixes mobile overscroll? Do not edit files.` |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) | `/skills list` | `Use the autoforge skill. Which skill fixes mobile overscroll? Do not edit files.` |
+| Antigravity | Ask it to list its skills | The Gemini CLI sentence |
+
+AutoForge should be in the list, and the reply should name a mobile web skill. If discovery differs, check the host version and project trust settings or use GitHub navigation. Package checks verify files and links. Availability of tools, nested specialists and automatic activation depends on the host. For updates, generate into a separate empty project and review differences before replacing managed files.
+
+There are no tagged releases yet. To stay on a known version, check out its commit before installing and note the hash. [CHANGELOG.md](CHANGELOG.md) summarizes changes.
 
 **Reuse and distribution.** DevForge's own material is under the [MIT License](LICENSE). Third-party material, including media assets, keeps its own terms, including Apache-2.0, BSD-3-Clause, CC BY 4.0, CC0 and AGPL-3.0-only, and MIT does not replace them. Review [third-party conditions](docs/third-party-notices.md) before copying or publishing. See [contribution and validation instructions](CONTRIBUTING.md).
 
