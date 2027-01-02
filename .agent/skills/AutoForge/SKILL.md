@@ -74,7 +74,7 @@ If hidden complexity appears, stop and upgrade the classification. Never silentl
 
 ## Delegation boundary
 
-AutoForge decides delegation from task shape, dependencies and host capabilities. Invoke `AgentForge` **only after deciding that one or more subagents will actually be dispatched**, never hypothetically or for single-agent work. Complexity alone does not require subagents. Dispatch also needs authorization from the user or the host's instructions; task shape alone does not grant it. AgentForge then owns coordination and acceptance of delegated work; AutoForge retains lifecycle and approval gates.
+AutoForge decides delegation from task shape, dependencies and host capabilities. Invoke `AgentForge` **only after deciding that one or more subagents will actually be dispatched**, never hypothetically or for single-agent work. Complexity alone does not require subagents. Dispatch also needs authorization from the user or the host's instructions; task shape alone does not grant it.
 
 ## ADHD-aware interaction defaults (always active)
 

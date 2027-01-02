@@ -2,7 +2,7 @@
 
 Orient once before project-dependent classification, design, planning or
 changes. This applies to software-project work including spikes and bounded
-fixes; Trivial changes use the short path in [AutoForge](../SKILL.md#software-development-lifecycle). Scale the pass to risk and scope. Do not run this procedure for pure writing,
+fixes. Scale the pass to risk and scope. Do not run this procedure for pure writing,
 media, video, SEO, or skill-authoring tasks in their non-development workflows.
 
 ## Project precontext
@@ -49,12 +49,11 @@ The [visual companion](../visual-companion/SKILL.md) remains available for genui
 
 1. **Understand and classify.** After project precontext, identify the requested outcome, constraints, success criteria, and task size. Use the agent's native reasoning and discovery capabilities; do not invoke a separate generic brainstorming workflow.
    - **Trivial:** the [short path](../SKILL.md#software-development-lifecycle).
-   - **Spike:** answer the feasibility question with the smallest safe probe. Keep experimental code disposable unless a separate implementation is approved.
-   - **Bounded:** work within an understood existing flow. Clarify material uncertainty and settle consequential behavior or scope decisions.
-   - **Architectural:** settle the design, then write a specification and an actionable implementation plan.
-   - **Verification / integration:** treat technical correctness, readiness for review, integration, and cleanup as distinct decisions.
-2. **Respect approval boundaries.** Trivial work needs no design ceremony. Approvals follow the [authority rule](../SKILL.md#universal-authority-and-safety-boundaries): an approval covers the decisions actually presented, and is not asked for again.
-3. **Plan proportionately.** Prefer the environment's native planning capability. Architectural work needs a written specification, then an actionable implementation plan; the authority rule decides whether either needs a new approval. Track bounded multi-step work in the native tracker when available or keep a short checklist. Save a plan only when required for execution, review, or as a durable project artifact.
+   - **Spike:** the smallest safe probe; keep experiments disposable unless implementation is approved.
+   - **Bounded:** an understood existing flow; settle consequential behavior or scope decisions.
+   - **Architectural:** settle the design, then write a specification and an implementation plan.
+2. **Respect approval boundaries** under the [authority rule](../SKILL.md#universal-authority-and-safety-boundaries): an approval covers the decisions actually presented.
+3. **Plan proportionately.** Prefer the environment's native planning capability. Track bounded multi-step work in the native tracker when available or keep a short checklist. Save a plan only when required for execution, review, or as a durable project artifact.
 4. **Isolate when useful.** Use a native worktree/workspace feature when isolation is warranted and available. Otherwise use the compact [using-git-worktrees policy](../using-git-worktrees/SKILL.md). Never create isolation by default for every task. Do not commit on the default branch without the user's consent, which may already have been given. Branch first.
 5. **Implement with appropriate tests.** Production behavior changes and bug fixes follow the DevForge test-first policy. Use native test runners and tooling. Load [test-driven-development](../test-driven-development/SKILL.md) for the detailed policy when needed; don't duplicate generic testing tutorials in AutoForge.
 6. **Verify with evidence.** Run fresh, relevant checks after the final material change. Scale checks to risk and impact. Inspect the diff and acceptance criteria; read the [change-review checklist](change-review.md) for substantial, security-sensitive, cross-cutting, or pre-merge changes.
