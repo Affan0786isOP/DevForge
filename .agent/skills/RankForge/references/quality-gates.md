@@ -4,7 +4,7 @@
 
 ## Optional Content Planning References
 
-| Page Type | Illustrative Scope | Similarity Review | Notes |
+| Page Type | Illustrative Scope | Unique content (heuristic) | Notes |
 |-----------|-----------|-----------------|-------|
 | Homepage | 500 | 100% | Must clearly communicate value proposition |
 | Service / Feature Page | 800 | 100% | Detailed explanation of offering |

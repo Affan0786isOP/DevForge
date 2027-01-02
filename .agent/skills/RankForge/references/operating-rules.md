@@ -22,6 +22,16 @@ Use priority labels consistently:
 - P2 — useful improvement after higher-value work.
 - P3 — optional or speculative backlog item.
 
+Specialists that use other words map onto this scale: Critical / High / Medium /
+Low (audit reports) and P0 / P1 / P2 / P3 (here and in seo-agentic) are the same
+four levels in order; seo-drift's critical / warning / info are severities of a
+detected change, roughly P0 / P1 to P2 / P3.
+
+Order actions as a dependency graph: do first what unblocks the most, say which
+items must be sequenced, and say which can run in parallel. Give every
+recommendation a check that would show it failed, and do not re-recommend
+something the user already tried without success.
+
 Prioritise by business impact, search impact, evidence confidence, effort, and dependency order. Do not disguise an unverified opportunity as a critical issue. Do not use arbitrary numeric precision to make a weak estimate look objective.
 
 ## User approval

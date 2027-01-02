@@ -109,9 +109,6 @@ Examples that frequently produce the highest-value recommendations:
 - `seo-schema` missing Product schema × observed UCP discovery status
   → both close the same agent-era buying gap; bundle as one
   recommendation.
-- `seo-geo` low AI-citation rate × `seo-backlinks` brand-mention
-  underweight → mentions matter 3× more than backlinks for AI
-  citations; reframe link-building budget into PR / Reddit / YouTube.
 - `seo-technical` SPA detection × `seo-content` missing main-content
   → JS-blocked content is the upstream cause of the content finding.
 
@@ -149,7 +146,7 @@ surfaced?).
 
 ## When to escalate to the user
 
-These principles are claude-seo's; they are not the user's. Surface them
+These principles are this skill's defaults; they are not the user's. Surface them
 for the user when:
 
 - A recommendation requires accepting an assumption you'd rather not own

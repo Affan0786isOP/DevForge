@@ -16,7 +16,7 @@
 - Core Web Vitals are a **tiebreaker** ranking signal: they matter most when content quality is similar between competitors.
 - **Thresholds unchanged since original definitions**: ignore claims of "tightened thresholds" from SEO blogs.
 - **Anti-hallucination guard**: There is **no "Visual Stability Index" (VSI)**, **no "Core Web Vitals 2.0"**, no "Engagement Reliability" metric, and no LCP-lowered-to-2.0s change. These appear only in third-party SEO blogs and are directly contradicted by web.dev/articles/vitals and the CrUX release notes. The three stable metrics (LCP, INP, CLS) are the entire CWV set as of 2026. Do **not** ingest VSI/CWV-2.0 as real.
-- As of the **October 2026 CrUX dataset** (18,070,207 origins, published 2026-11-11): **56.3%** of origins pass all three CWV (68.8% LCP, 81.6% CLS, 85.2% INP; 60.3% projected when experimental soft navigations are included). This number is perishable; re-read https://developer.chrome.com/docs/crux/release-notes before quoting it.
+- As of the **November 2026 CrUX dataset** (17,965,345 origins, published 2026-12-08, checked 2027-01-02): **57.5%** of origins pass all three CWV (70.1% LCP, 82.0% CLS, 85.2% INP), so LCP is the metric most origins fail. This number is perishable; re-read https://developer.chrome.com/docs/crux/release-notes before quoting it.
 
 ## LCP Subparts (January 2025 CrUX release, published February 11, 2025)
 
@@ -103,8 +103,8 @@ Record the actual multiplier, latency, bandwidth and cache policy. Compare cold 
 
 ## Optimization Priority
 
-1. **LCP**: Most impactful for perceived performance
-2. **CLS**: Most common issue affecting user experience
+1. **LCP**: Most impactful for perceived performance, and the metric most origins fail
+2. **CLS**: Visual stability
 3. **INP**: Matters most for interactive applications
 
 ## Tools
