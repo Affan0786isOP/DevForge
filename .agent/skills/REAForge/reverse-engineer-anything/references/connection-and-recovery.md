@@ -4,8 +4,8 @@ Read this guide only for an observed connection, command, approval or provider
 blocker. Keep the user's target and question in view. Explain what prevented the
 operation and the next useful step; after repair, continue the investigation.
 
-Commands below use an installed `rea`. If none is available, use the package
-invocation in `SKILL.md` when acquiring REA is authorized. Follow the connected
+Commands below use an installed `rea`. If none is available and acquiring REA is
+authorized, use the [one-off package run](#one-off-run-without-an-installed-cli). Follow the connected
 server's schemas and the installed CLI's help rather than assuming repository
 main and an older release expose the same arguments. Tool-name prefixes belong
 to the client: find the canonical REA operation in its actual tool listing and
@@ -236,15 +236,64 @@ For a user-supplied JavaScript tree or ASAR, select output files in the authoriz
 workspace and save complete Evidence before reading a view:
 
 ```bash
-rea analyze-javascript-application /absolute/path/to/app --json > app-evidence.json
+rea analyze-javascript-application /absolute/path/to/app --detail complete --json > app-evidence.json
 jq -c '{source: {kind: "inline", evidence: .}, view: {kind: "summary"}}' app-evidence.json > app-view.json
 rea inspect-analysis-view app-view.json
 ```
 
-These commands do not register MCP or install an analysis engine. CLI JavaScript
-JSON is complete and can be very large; redirect it rather than loading it into
-context. Use an existing JSON processor if `jq` is absent, without installing
+These commands do not register MCP or install an analysis engine. Without
+`--detail complete`, a result over the agent result budget (32,768 bytes by
+default) is a summary whose `delivery.next` names the complete Evidence file
+retained in the user's REA cache. Complete JSON can be very large; redirect it
+rather than loading it into context. Use an existing JSON processor if `jq` is absent, without installing
 one just for this recipe. Inspect a module page or item using the same inline
 source and the [JavaScript recipes](javascript-applications.md). Preserve graph
 coverage, limitations and unknowns. Native CLI analysis still requires its
 selected engine, and all CLI operations retain the host's execution permissions.
+
+### One-off run without an installed CLI
+
+Use this only when there is no MCP server and no `rea` command, and the user has
+approved downloading this package version from the npm registry. It needs a
+supported Node.js (`^22.23.4`, `^24.22.1` or `>=26.12.1` for 7.0.0); REA exits on
+an older one. Run from a trusted directory outside the target project, with an
+absolute target path:
+
+```bash
+npm exec --yes --package=rea-agents@7.0.0 -- rea analyze-javascript-application /absolute/path/to/app --json
+```
+
+The package is `rea-agents` and its command is `rea`. `--yes` only answers npm's
+install prompt, so give it after approval, not instead of it. The first run
+downloads the package and its dependencies into the npm cache and can take
+minutes; allow for that in the command timeout. Keep the pinned version unless
+the user approves another one. It matches this skill's upstream snapshot.
+
+## Tool availability in a session
+
+In a target-free session, use `open_binary` to bind any archive/package or
+native target whose analysis tool operates on the active target. Do not call an
+unadvertised tool; inspect `binary_session` with `{}` and its
+`result.tool_availability` for availability reasons and remediation. Expand each
+group's `names` into entries, inheriting the inventory-level client requirements
+unless the group overrides them. The grouped name union is the complete tool
+inventory; use `tools/list` for canonical tool schemas. The default summary keeps
+each provider candidate's availability and target-support status, code and
+reason; `omitted_fields` lists what it leaves out. Request `{"detail": "complete"}`
+only when you need an unavailable candidate's remediation, provider
+diagnostics, candidate capability sets, or tool surface, effect and annotation
+flags; in those closed flag vocabularies, listed
+flags are true and omitted known flags are false. Provider candidate facts
+describe possible providers, while top-level session capabilities describe the
+current route and `analysis_provider_binding` names the selected provider. Do
+not treat those scopes as interchangeable.
+
+## Update or repair an installation
+
+When asked to update REA, identify which installation owns the active
+connection. Use the installed CLI's update command for a global npm or Bun
+installation, and the host's plugin update mechanism for a plugin-managed
+connection. For a setup-owned registration, confirm permission to acquire the
+intended package version from a trusted directory outside the target project.
+Show the read-only setup plan and obtain approval before applying it. Ask the
+operator to restart the client after the update.

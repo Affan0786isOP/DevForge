@@ -28,6 +28,17 @@ test("synthetic media extraction, strict comparison, contact sheet and deliberat
   script("sheet",["compare","--ref",".reanimate/a","--clone",".reanimate/b","--diff",".reanimate/equal/diff","--out",".reanimate/sheets","--every","4"]);
   assert.ok(existsSync(join(cwd,".reanimate/sheets/sheet-01.png")));
   assert.ok(existsSync(join(cwd,".reanimate/sheets/sheets.json")));
+  // A 5 fps source and a variable-rate source keep their own cadence when resampled to 25 fps.
+  exec("ffmpeg",["-v","error","-nostdin","-f","lavfi","-i","testsrc2=size=128x96:rate=5","-t","0.8","-c:v","mpeg4","-threads","1","slow.mp4"]);
+  exec("ffmpeg",["-v","error","-nostdin","-f","lavfi","-i","testsrc2=size=128x96:rate=25","-t","0.8","-vf","select='lt(n,5)+gte(n,15)'","-fps_mode","vfr","-c:v","mpeg4","-threads","1","vfr.mp4"]);
+  for(const [input,interval] of [["slow",200],["vfr",440]]){
+   for(const copy of ["1","2"])script("frames",["--in",input+".mp4","--out",".reanimate/"+input+copy,"--fps","25","--end","0.8"]);
+   const meta=JSON.parse(readFileSync(join(cwd,".reanimate/"+input+"1/frames.json"),"utf8"));
+   assert.equal(meta.sourceIntervalMs,interval);assert.ok(meta.sourceTimestampsMs.length>1);
+   script("compare",["--ref",".reanimate/"+input+"1","--clone",".reanimate/"+input+"2","--out",".reanimate/"+input+"-report"],2);
+   const coarse=JSON.parse(readFileSync(join(cwd,".reanimate/"+input+"-report/report.json"),"utf8"));
+   assert.equal(coarse.timingResolutionMs,interval);assert.equal(coarse.timingKnown,false);assert.deepEqual(coarse.pass,{pixels:true,timing:false});
+  }
   unlinkSync(join(cwd,".reanimate/b/0002.png"));
   script("compare",["--ref",".reanimate/a","--clone",".reanimate/b","--out",".reanimate/incomplete"],1);
   assert.ok(!existsSync(join(cwd,".reanimate/incomplete/report.json")));
