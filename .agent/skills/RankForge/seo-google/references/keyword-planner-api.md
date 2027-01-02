@@ -7,7 +7,7 @@ Gold-standard source for keyword search volume. DataForSEO gets its volume data 
 1. **Google Ads Manager Account** -- create at ads.google.com (free to create)
 2. **Developer Token** -- apply at Google Ads API Center (requires Basic access approval)
 3. **OAuth 2.0 credentials** -- reuse existing OAuth client from seo-google config
-4. **For exact volumes**: Run a minimal campaign (~$5-10/day). Without spend, volumes are bucketed ranges ("1K-10K")
+4. **Volume granularity**: Accounts without active ad spend receive bucketed search-volume ranges (e.g. `"1K-10K"`). Do not recommend spending on ads solely to unlock exact ranges without explicit business justification and approval.
 
 ## Key Methods
 
@@ -33,7 +33,7 @@ Predict clicks, impressions, and cost for keywords.
 
 ## Configuration
 
-Add to `google-api.json` in the config directory (default `~/.config/claude-seo/`, or `CLAUDE_SEO_PROFILE_DIR` when the project sets it):
+Store credentials in the host's secret store (never in a repository). The required Google Ads fields are:
 
 ```json
 {

@@ -11,10 +11,12 @@
 | CrUX API | 150 QPM (shared) | Unlimited | Free | API Key | Per project |
 | CrUX History API | 150 QPM (shared with CrUX) | Unlimited | Free | API Key | Per project |
 | Indexing API | 380 RPM total, 180 read/min | 200 publish/day | Free | Service Account | Per project |
-| GA4 Data API | 10 concurrent | ~25K tokens/day | Free | Service Account | Per property/project |
+| GA4 Data API | 10 concurrent | 200K core tokens/day (40K/hr; 14K/project/hr) | Free | Service Account | Per property |
 | Knowledge Graph | -- | 100,000 QPD | Free | API Key | Per project |
-| Custom Search | -- | 10,000 QPD max | 100 free, $5/1K | API Key | Per project |
+| YouTube Data API v3 | -- | 100 `search.list`/day + 10K units/day other | Free | API Key | Per project |
 | Web Risk | 6,000 QPM | 100K/month | Free tier | API Key | Per project |
+
+Quotas can change; verify against each API's official docs (for example [GA4 quotas](https://developers.google.com/analytics/devguides/reporting/data/v1/quotas) and [YouTube quota cost](https://developers.google.com/youtube/v3/determine_quota_cost), checked 2027-01-02).
 
 **Key distinction:** "Per site" quotas are scoped to a specific GSC property. "Per project" quotas are shared across all properties in a GCP project. "Per user" quotas are per authenticated user (service account).
 
@@ -55,8 +57,7 @@ GA4 uses a token system rather than simple request counts:
 - Simple 1-dimension, 1-metric report: ~1-5 tokens
 - Complex multi-dimension, multi-metric: ~10-100 tokens
 - Set `returnPropertyQuota: true` to monitor consumption
-- Daily limit: 25,000 tokens per property per project
-- Hourly limit: 5,000 tokens per property per project
+- Daily limit: 200,000 core tokens per standard property (40,000/hour; 14,000 per project per property per hour; checked 2027-01-02)
 - Concurrent: max 10 simultaneous requests
 
 ## CrUX Shared Quota
@@ -69,7 +70,7 @@ The CrUX API and CrUX History API share the same 150 QPM quota per project. Plan
 - PSI, CrUX, CrUX History (API key, unlimited free)
 - GSC (service account, 30M QPD)
 - Indexing API (service account, 200 publish/day)
-- GA4 Data API (service account, 25K tokens/day)
+- GA4 Data API (service account, 200K core tokens/day standard)
 - Knowledge Graph (API key, 100K QPD)
 
-Only Custom Search and Web Risk have paid tiers at high volumes.
+Only Web Risk (and high-volume Cloud NLP) have paid tiers beyond free allowances.

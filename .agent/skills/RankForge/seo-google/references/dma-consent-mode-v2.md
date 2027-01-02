@@ -10,11 +10,13 @@ GA4 + Ads in EU. The operational effect for SEO audits:
   measurement of this). Treat year-over-year CTR comparisons across that
   boundary with care.
 - GA4 organic-traffic reports for EU users show systematic
-  under-reporting when consent-mode v2 is configured as "denied for
-  ad_storage" (a common EEA setup defaults every consent type to denied
-  until the user consents).
-  Conversion modelling fills the gap, but the raw counts are lower
-  than pre-2024.
+  under-reporting when consent-mode v2 defaults **`analytics_storage`** to
+  denied (a common EEA setup defaults every consent type to denied until the
+  user consents). Note the distinction: `ad_storage` governs advertising
+  storage, while **`analytics_storage`** governs GA4 analytics storage (per
+  [Google Consent Mode docs](https://developers.google.com/tag-platform/security/guides/consent),
+  checked 2027-01-02). Conversion modelling fills part of the gap, but raw
+  counts are lower.
 
 ## What the seo-google skill should do
 
@@ -23,8 +25,9 @@ GA4 + Ads in EU. The operational effect for SEO audits:
    apples-to-apples (DMA + consent-mode v2 took effect)."
 2. **When pulling GA4 organic traffic**, surface the consent-mode
    configuration if it is visible. If default consent denies
-   ad_storage or analytics_storage for EEA users, note "EU traffic
-   counts are conservative; conversion-modelled uplift may apply."
+   `analytics_storage` for EEA users, note "EU GA4 traffic counts are
+   conservative; modelled adjustments may apply." (Do not blame `ad_storage`
+   alone for GA4 session drops.)
 3. **Do not lecture the user on cookie consent UX**: that's a legal
    team / engineering concern outside SEO scope. Just attach the
    diagnostic note.

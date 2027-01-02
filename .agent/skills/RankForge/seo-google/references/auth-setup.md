@@ -14,7 +14,7 @@ Three credential types serve different APIs:
 
 1. Go to [console.cloud.google.com](https://console.cloud.google.com)
 2. Click **Select a project** > **New Project**
-3. Name it (e.g., "Claude SEO") and note the project ID
+3. Name it (e.g., "SEO Reporting") and note the project ID
 4. Select the project after creation
 
 ## Step 2: Enable APIs
@@ -29,34 +29,40 @@ Navigate to **APIs & Services > Library** and enable:
 | Web Search Indexing API | Indexing API v3 |
 | Google Analytics Data API | GA4 organic traffic |
 | Knowledge Graph Search API | Entity verification (optional) |
+| YouTube Data API v3 | YouTube video/channel metadata (optional) |
+| Cloud Natural Language API | NLP entity/sentiment diagnostics (optional; billing required) |
+| Web Risk API | URL safety checks (optional; billing required for high volume) |
 
 ## Step 3: Create an API Key
 
 1. **APIs & Services > Credentials > Create Credentials > API key**
 2. Click **Restrict key**:
-   - Under **API restrictions**, select: PageSpeed Insights API, Chrome UX Report API, Knowledge Graph Search API
-3. Copy the generated API key and store it securely
+   - Under **API restrictions**, select every API you enabled above that uses this key (PSI, CrUX, Knowledge Graph, and optionally YouTube Data API v3, Cloud Natural Language API, Web Risk API). Missing an API here causes `403` errors when that reference reuses the key.
+3. Copy the generated API key and store it in your host's secret store (never in a repository)
 
 ## Step 4: Create a Service Account
 
 1. **IAM & Admin > Service Accounts > Create Service Account**
-2. Name: `claude-seo` (or similar)
+2. Name: `seo-readonly` (create a **separate** service account with **Owner** only if you explicitly approve Indexing API submissions)
 3. Skip optional permissions steps
 4. Click on the created service account > **Keys > Add Key > Create new key > JSON**
-5. Download the JSON file and store it securely (e.g., `~/.config/claude-seo/service_account.json`)
+5. Prefer workload identity / short-lived tokens or the host's secret store. If a local JSON key file is unavoidable, store it **outside** any repository, never commit it, restrict file permissions (`chmod 600` on POSIX, user-only ACL on Windows), and rotate keys periodically.
 
 The JSON file has `"type": "service_account"`, a `project_id`, a `private_key` and a
 `client_email`. The `client_email` field is what you add to GSC and GA4.
 
 ## Step 5: Grant Search Console Access
 
+Per [Search Console user permissions](https://support.google.com/webmasters/answer/7687615)
+(checked 2027-01-02):
+
 1. Go to [Google Search Console](https://search.google.com/search-console)
 2. Select your property
 3. **Settings > Users and permissions > Add user**
 4. Paste the service account `client_email`
-5. Set permission level:
-   - **Full** for read-only (Search Analytics, URL Inspection, Sitemaps)
-   - **Owner** if you also need the Indexing API
+5. Set the least-privilege permission level:
+   - **Restricted** for read-only reporting (view-only; note Full users can take some operational actions such as submitting sitemaps — only upgrade to Full if an endpoint refuses Restricted)
+   - **Owner** only on a separate service account when you explicitly approve Indexing API submissions
 
 ## Step 6: Grant GA4 Access
 

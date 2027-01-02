@@ -126,14 +126,16 @@ Also supports `orGroup` and `notExpression`.
 
 Up to 4 date ranges per request (for period-over-period comparison).
 
-## Token-Based Quotas
+## Token-Based Quotas (Standard vs 360)
 
-| Quota | Limit | Scope |
-|-------|-------|-------|
-| Daily tokens | 25,000 | Per property per project |
-| Hourly tokens | 5,000 | Per property per project |
-| Concurrent requests | 10 | Per property per project |
-| Hourly tokens (project-wide) | 1,250 | Per project per property per hour |
+Current limits — check [GA4 Data API quotas](https://developers.google.com/analytics/devguides/reporting/data/v1/quotas) (checked 2027-01-02; subject to change):
+
+| Quota | Standard Property | Scope |
+|-------|-------------------|-------|
+| Core tokens per day | 200,000 | Per property |
+| Core tokens per hour | 40,000 | Per property |
+| Core tokens per project per hour | 14,000 | Per project per property |
+| Concurrent requests | 10 | Per property |
 
 Set `returnPropertyQuota: true` to monitor consumption. Simple reports cost ~1-10 tokens; complex ones up to ~100.
 
