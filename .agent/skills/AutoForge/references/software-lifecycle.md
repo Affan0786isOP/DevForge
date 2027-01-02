@@ -2,7 +2,7 @@
 
 Orient once before project-dependent classification, design, planning or
 changes. This applies to software-project work including spikes and bounded
-fixes. Scale the pass to risk and scope. Do not run this procedure for pure writing,
+fixes; Trivial changes use the short path in [AutoForge](../SKILL.md#software-development-lifecycle). Scale the pass to risk and scope. Do not run this procedure for pure writing,
 media, video, SEO, or skill-authoring tasks in their non-development workflows.
 
 ## Project precontext
@@ -49,9 +49,14 @@ The [visual companion](../visual-companion/SKILL.md) remains available for genui
 ### Operating contract
 
 1. **Understand and classify.** After project precontext, identify the requested outcome, constraints, success criteria, and task size. Use the agent's native reasoning and discovery capabilities; do not invoke a separate generic brainstorming workflow.
-2. **Respect approval boundaries.** Trivial work needs no design ceremony. A spike, bounded change, or architectural change follows the relevant approval requirements in the [task-size policy](../SKILL.md#task-size-policy). An approval applies only to the stage actually presented.
-3. **Plan proportionately.** Prefer the environment's native planning capability. Architectural work requires an approved written specification followed by an actionable, approved implementation plan. Track bounded multi-step work in the native tracker when available or keep a short checklist. Save a plan only when required for execution, review, or as a durable project artifact.
-4. **Isolate when useful.** Use a native worktree/workspace feature when isolation is warranted and available. Otherwise use the compact [using-git-worktrees policy](../using-git-worktrees/SKILL.md). Never create isolation by default for every task. Do not commit on the default branch without the user's consent. Branch first.
+   - **Trivial:** the [short path](../SKILL.md#software-development-lifecycle).
+   - **Spike:** answer the feasibility question with the smallest safe probe. Keep experimental code disposable unless a separate implementation is approved.
+   - **Bounded:** work within an understood existing flow. Clarify material uncertainty and settle consequential behavior or scope decisions.
+   - **Architectural:** settle the design, then write a specification and an actionable implementation plan.
+   - **Verification / integration:** treat technical correctness, readiness for review, integration, and cleanup as distinct decisions.
+2. **Respect approval boundaries.** Trivial work needs no design ceremony. Approvals follow the [authority rule](../SKILL.md#universal-authority-and-safety-boundaries): an approval covers the decisions actually presented, and is not asked for again.
+3. **Plan proportionately.** Prefer the environment's native planning capability. Architectural work needs a written specification, then an actionable implementation plan; the authority rule decides whether either needs a new approval. Track bounded multi-step work in the native tracker when available or keep a short checklist. Save a plan only when required for execution, review, or as a durable project artifact.
+4. **Isolate when useful.** Use a native worktree/workspace feature when isolation is warranted and available. Otherwise use the compact [using-git-worktrees policy](../using-git-worktrees/SKILL.md). Never create isolation by default for every task. Do not commit on the default branch without the user's consent, which may already have been given. Branch first.
 5. **Implement with appropriate tests.** Production behavior changes and bug fixes follow the DevForge test-first policy. Use native test runners and tooling. Load [test-driven-development](../test-driven-development/SKILL.md) for the detailed policy when needed; don't duplicate generic testing tutorials in AutoForge.
 6. **Verify with evidence.** Run fresh, relevant checks after the final material change. Scale checks to risk and impact. Inspect the diff and acceptance criteria; read the [change-review checklist](change-review.md) for substantial, security-sensitive, cross-cutting, or pre-merge changes.
 7. **Finish safely.** Use [finishing-a-development-branch](../finishing-a-development-branch/SKILL.md) when branch integration is actually in scope. Confirm the target and authorization before merging, pushing, deleting, or cleaning up.
@@ -61,3 +66,5 @@ The [visual companion](../visual-companion/SKILL.md) remains available for genui
 Use bounded native parallelism for independent checks within available capacity. Prefer the existing runner. Serialize dependencies and commands that compete for writable files, locks, caches, ports or services. Running commands concurrently grants no delegation authority.
 
 For long jobs use completion notifications or bounded waits. Check existing work before retrying. Verify each exit status and investigate warnings. Summarize relevant output and retain failure evidence.
+
+Stop only processes this task started, identified by process handle or ID. A matching port, name or working directory never establishes ownership. Leave unrelated jobs running and ask before interrupting the user's work.

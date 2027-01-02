@@ -92,6 +92,30 @@ class UniversalRoutingContractTests(unittest.TestCase):
             self.lifecycle,
         )
 
+    def test_one_line_fix_loads_only_the_entrypoint(self):
+        # read_text normalises to LF; this is the whole load for a Trivial change.
+        self.assertLessEqual(len(self.autoforge), 13000)
+        short = self.autoforge.split("**Short path.**", 1)[1].split("\n\n", 1)[0]
+        for term in ("do not load the lifecycle or testing references", "see it fail",
+                     "Do not commit to the default branch without consent", "is not Trivial"):
+            self.assertIn(term, short)
+
+    def test_one_approval_rule_is_stated_once_and_keeps_hard_stops(self):
+        documents = [path.read_text(encoding="utf-8") for path in AUTOFORGE_PATH.parent.rglob("*.md")]
+        self.assertEqual(sum(text.count("**One approval per decision.**") for text in documents), 1)
+        rule = next(line for line in self.autoforge.splitlines() if "One approval per decision" in line)
+        for term in ("carries forward", "do not ask for it again",
+                     "Destructive, public, paid and new-access actions still stop"):
+            self.assertIn(term, rule)
+        self.assertNotIn("An approval applies only to the stage actually presented", self.lifecycle)
+
+    def test_named_skill_opens_directly_and_bug_routes_have_a_tie_break(self):
+        self.assertIn("A named skill is already routed.", self.autoforge)
+        self.assertIn(
+            "A bug with a known cause is a fix (lifecycle); an unknown cause is debugging (QualityForge).",
+            self.autoforge,
+        )
+
     def test_routing_matrix_rows_and_directory_fallback(self):
         matrix = self.autoforge.split("## Universal routing matrix", 1)[1].split("\n## ", 1)[0]
         rows = [line.strip("|") for line in matrix.splitlines() if line.startswith("|")]
