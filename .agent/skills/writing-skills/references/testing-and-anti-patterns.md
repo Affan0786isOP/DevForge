@@ -62,7 +62,7 @@ Different skill types need different test approaches:
 | "Academic review is enough" | Reading ≠ using. Test application scenarios. |
 | "No time to test" | Deploying untested skill wastes more time fixing it later. |
 
-**All of these mean: Test before deploying. No exceptions.**
+**All of these mean: test a new skill or behaviour change before deploying it.** Factual, safety and documentation fixes are verified directly instead; see "The Iron Law" in [skill-discovery-optimization.md](skill-discovery-optimization.md).
 
 ## Match the Form to the Failure
 
@@ -221,7 +221,7 @@ helper1, helper2, step3, pattern4
 
 ## STOP: Before Moving to Next Skill
 
-**After writing ANY skill, you MUST STOP and complete the deployment process.**
+**After writing a new skill or changing a skill's behaviour, you MUST STOP and complete the deployment process.** Factual, safety and documentation fixes need only their direct check and the quality checks below.
 
 **Do NOT:**
 - Create multiple skills in batch without testing each
@@ -270,7 +270,7 @@ Deploying untested skills = deploying untested code. It's a violation of quality
 - [ ] Supporting files only for tools or heavy reference
 
 **Deployment:**
-- [ ] Commit skill to git and push to your fork (if configured)
+- [ ] Commit, push or open a PR only when the user has authorized it
 - [ ] Consider contributing back via PR (if broadly useful)
 
 ## Discovery Workflow
