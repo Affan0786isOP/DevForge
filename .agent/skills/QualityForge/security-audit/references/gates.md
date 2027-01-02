@@ -29,7 +29,7 @@ Reporting convention used throughout: every check prints one line.
 - `FAIL <name>` — the check ran and found the problem.
 - `NOT CHECKED <name>` — it did not happen: a tool or input is missing, a tool errored, a server did not answer, or the output needs a person to read it. It is never a pass.
 
-A gate passes only with zero `FAIL` and zero `NOT CHECKED` lines. A line a person must read is closed when they have read it and recorded the result. Lines marked **[ATTEST]** cannot be read from an API — the mechanism is a dated line in `security/attestations.yaml` that the check verifies exists and is fresh; a stale attestation is a FAIL exactly like a failing command.
+A gate passes only with zero `FAIL` and zero `NOT CHECKED` lines, apart from lines the project's lane cannot express (listed separately with what stands in for them). A line a person must read is closed when they have read it and recorded the result. Lines marked **[ATTEST]** cannot be read from an API — the mechanism is a dated line in `security/attestations.yaml` that the check verifies exists and is fresh; a stale attestation is a FAIL exactly like a failing command.
 
 ### Lane map
 
@@ -1299,5 +1299,5 @@ The skill should run exactly one gate — the one for the stage the audit placed
 1. **Never report an inexpressible line as a failure.** In Lane B, the Gate 4 route-handler sweep, the `AUTH_SECRET` fail-open leg, the shared-state rate limiter and the entire Gate 8 signature-verification block are *architecturally impossible*, not neglected. Print them under a separate heading — "cannot run in this architecture; here is what stands in" — and attach the escalation trigger list. Emitting them as FAIL trains the user to ignore the whole report.
 2. **Never report a `NOTVULN-*` item as a finding.** Flag the missing control, not the visible key. If the anon key is in the bundle, the question the gate answers is what the anon curl returned, and only that.
 
-A project may be cleared to the next stage when its gate prints zero `FAIL` lines, every `NOT CHECKED` line has been re-run or closed by a person with the result recorded, and every `[ATTEST]` line is within its freshness limit. Gate 9 is not a clearance — it is re-run at every subsequent audit regardless of stage, and a FAIL there sends a live project back into the fix plan no matter how many gates it passed on the way up.
+A project may be cleared to the next stage when its gate prints zero `FAIL` lines, every `NOT CHECKED` line has been re-run, closed by a person with the result recorded, or listed as impossible in this lane with its substitute, and every `[ATTEST]` line is within its freshness limit. Gate 9 is not a clearance — it is re-run at every subsequent audit regardless of stage, and a FAIL there sends a live project back into the fix plan no matter how many gates it passed on the way up.
 
