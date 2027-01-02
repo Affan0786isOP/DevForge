@@ -23,7 +23,7 @@ Do NOT spawn when:
 ### Verifier
 
 Spawn when:
-- Risk is medium or high (Tier 1+ by classification)
+- Risk is medium or high
 - Implementation confidence is low after completion
 - Acceptance criteria are complex or interdependent
 
