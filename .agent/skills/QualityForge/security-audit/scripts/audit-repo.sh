@@ -1035,7 +1035,7 @@ if [ -d .github/workflows ]; then
     "Interpolation inside an 'env:' block and then referencing \$VAR in the script is the SAFE form and will also appear here — check which one this is. A PR title, branch name or issue body interpolated into a run: step is code execution."
   H=$(scan_under .github/workflows 'uses: *[^ ]+@v?[0-9]')
   finding HIGH "SUPPLY-03" "Action pinned to a mutable tag instead of a 40-character commit SHA" "$H" \
-    "Pinning to a tag is what almost every repo does and what the docs show, so this fires everywhere — report it as hardening, not as a live compromise. tj-actions/changed-files (CVE-2025-30066, CVSS 8.6, CISA KEV) proved the mechanism: an attacker re-pointed existing tags at a malicious commit that scanned Runner Worker memory for secrets and printed them into world-readable logs. 23,000+ repos affected, and 'uses: action@v44' became malicious with ZERO change on the consumer side. Fix: npx -y pinact@latest run."
+    "Pinning to a tag is what almost every repo does and what the docs show, so this fires everywhere — report it as hardening, not as a live compromise. tj-actions/changed-files (CVE-2025-30066, CVSS 8.6, CISA KEV) proved the mechanism: an attacker re-pointed existing tags at a malicious commit that scanned Runner Worker memory for secrets and printed them into world-readable logs. 23,000+ repos affected, and 'uses: action@v44' became malicious with ZERO change on the consumer side. Fix: pin each to a SHA, by hand or with pinact v5.0.2 (a Go tool, not on npm: go install github.com/suzuki-shunsuke/pinact/v5/cmd/pinact@v5.0.2, or its checksum-verified release binary), then pinact run."
   NOPERM=""
   for wf in .github/workflows/*.yml .github/workflows/*.yaml; do
     [ -f "$wf" ] || continue

@@ -152,7 +152,7 @@ process.exit(failures === 0 ? 0 : 1)
 Run it:
 
 ```bash
-npm i -D tsx
+npm install --save-dev --save-exact tsx@4.23.16
 BASE_URL=https://staging.example.com \
 COOKIE_A='sb-access-token=...; sb-refresh-token=...' \
 COOKIE_B='sb-access-token=...; sb-refresh-token=...' \

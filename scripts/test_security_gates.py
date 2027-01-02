@@ -304,6 +304,11 @@ class GateTest(unittest.TestCase):
                 self.assertTrue(any(check in line for line in results[expected]), (name, check, results))
             self.assertFalse(any("gitleaks" in line or "verified-live" in line for line in results["PASS"]), name)
 
+    def test_no_command_runs_pinact_from_npm(self):
+        hits = [p.name for p in SKILL.parent.rglob("*") if p.suffix in (".md", ".sh")
+                and re.search(r"npx[^\n`]*pinact", p.read_text(encoding="utf-8"))]
+        self.assertEqual(hits, [], "pinact is not published on npm")
+
 
 if __name__ == "__main__":
     unittest.main()
