@@ -101,3 +101,14 @@ test("loopback capture releases every fetched response and stops fetching past i
  assert.equal(fetched<10,true);
  assert.equal(net.stats.blocked,aborted);
 });
+
+test("readiness is judged per command, without a shell",()=>{
+ const cli=join(dirname(fileURLToPath(import.meta.url)),"check.ts");
+ const run=(...args)=>spawnSync(process.execPath,[cli,...args],{encoding:"utf8",env:{...process.env,PATH:"",Path:""}});
+ const ready=run("easing");
+ assert.equal(ready.status,0,ready.stderr);assert.match(ready.stdout,/easing\.ts: ready/);
+ const missing=run("frames");
+ assert.equal(missing.status,1);assert.match(missing.stdout,/frames\.ts: missing ffmpeg, ffprobe/);
+ assert.doesNotMatch(missing.stdout,/pngjs|playwright/);
+ assert.match(run("nonsense").stderr,/Unknown command/);
+});
