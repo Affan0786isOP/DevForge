@@ -41,13 +41,11 @@ reads only, with `response_body` as the one network option: `request_body` and
 `header_values` stay off, so no request body and no header value is kept.
 These options apply to the whole recording; they cannot be limited to a path.
 
-Keep sign-in out of the recording where you can: seed the session from a secret
-reference with the scenario's `storage` (`cookies`, `local_storage` or
-`session_storage`), and leave out the sign-in steps. When the application can
-only sign in through its UI, declare both user and password as secrets, and
-mark every token a JSON sign-in response returns as `secret: true` with
-`save_response` on the submit step. That masks the saved values, not the rest
-of the response.
+Keep sign-in out of the recording: seed an already signed-in session from a
+secret reference with the scenario's `storage` (`cookies`, `local_storage` or
+`session_storage`), as below. The user signs in to the disposable instance and
+puts the session value in the environment variable. Nothing of the sign-in is
+then captured.
 
 **Writes are opt-in.** Serving a write needs the request body the application
 sent. Only when the user asks for writable tools, tell them that every request
@@ -60,36 +58,24 @@ Start from this read-only shape, with the application's own locators and paths:
 ```json
 {
   "browser": { "mode": "launch", "executable_path": "/usr/bin/chromium" },
-  "start_url": { "url": "http://127.0.0.1:3000/login" },
-  "secrets": [
-    { "secret_id": "admin_user", "environment_variable": "APP_USER" },
-    { "secret_id": "admin_password", "environment_variable": "APP_PASSWORD" }
-  ],
+  "start_url": { "url": "http://127.0.0.1:3000/" },
+  "secrets": [{ "secret_id": "session", "environment_variable": "APP_SESSION" }],
+  "storage": {
+    "cookies": [
+      {
+        "name": "session",
+        "value": { "source": "secret", "secret_id": "session" },
+        "destination": { "url": "http://127.0.0.1:3000/" },
+        "http_only": true,
+        "secure": false,
+        "same_site": "Lax"
+      }
+    ]
+  },
   "capture": {
     "network": { "response_body": true }
   },
   "actions": [
-    {
-      "step_id": "user",
-      "action": "fill",
-      "timeout_ms": 15000,
-      "locator": { "kind": "css", "selector": "input[name=username]" },
-      "value": { "source": "secret", "secret_id": "admin_user" }
-    },
-    {
-      "step_id": "password",
-      "action": "fill",
-      "timeout_ms": 15000,
-      "locator": { "kind": "css", "selector": "input[name=password]" },
-      "value": { "source": "secret", "secret_id": "admin_password" }
-    },
-    {
-      "step_id": "sign-in",
-      "action": "press",
-      "timeout_ms": 15000,
-      "locator": { "kind": "css", "selector": "input[name=password]" },
-      "key": "Enter"
-    },
     {
       "step_id": "signed-in",
       "action": "wait_for",
@@ -117,43 +103,78 @@ Start from this read-only shape, with the application's own locators and paths:
 }
 ```
 
+Only when a session cannot be seeded, sign in through the UI: start at the
+login page, drop `storage`, declare `APP_USER` and `APP_PASSWORD` as the
+`admin_user` and `admin_password` secrets, and put these steps first:
+
+```json
+[
+  {
+    "step_id": "user",
+    "action": "fill",
+    "timeout_ms": 15000,
+    "locator": { "kind": "css", "selector": "input[name=username]" },
+    "value": { "source": "secret", "secret_id": "admin_user" }
+  },
+  {
+    "step_id": "password",
+    "action": "fill",
+    "timeout_ms": 15000,
+    "locator": { "kind": "css", "selector": "input[name=password]" },
+    "value": { "source": "secret", "secret_id": "admin_password" }
+  },
+  {
+    "step_id": "sign-in",
+    "action": "press",
+    "timeout_ms": 15000,
+    "locator": { "kind": "css", "selector": "input[name=password]" },
+    "key": "Enter"
+  }
+]
+```
+
+The sign-in response body is then recorded. When it returns tokens as JSON, mark
+each `secret: true` with `save_response` on the submit step. That masks the
+saved values, not the rest of the response, so tell the user and check it
+before export.
+
 For writable tools the user agreed to, add `"request_body": true` beside
 `response_body`, and write steps such as these after the reads:
 
 ```json
 [
-    {
-      "step_id": "new-folder-1",
-      "action": "click",
-      "timeout_ms": 15000,
-      "locator": { "kind": "role", "role": "button", "name": "New folder" }
-    },
-    {
-      "step_id": "folder-title-1",
-      "action": "fill",
-      "timeout_ms": 15000,
-      "locator": { "kind": "css", "selector": "input[name=title]" },
-      "value": { "source": "literal", "value": "Scratch folder 1" }
-    },
-    {
-      "step_id": "create-folder-1",
-      "action": "click",
-      "timeout_ms": 15000,
-      "locator": { "kind": "role", "role": "button", "name": "Create" },
-      "save_response": {
-        "method": "POST",
-        "path": "/api/folders",
-        "save": [{ "name": "folder_1", "json_pointer": "/id" }]
-      }
-    },
-    {
-      "step_id": "read-folder-1",
-      "action": "request",
-      "timeout_ms": 15000,
-      "method": "GET",
-      "path": "/api/folders/{saved:folder_1}",
-      "expected_status": [200]
+  {
+    "step_id": "new-folder-1",
+    "action": "click",
+    "timeout_ms": 15000,
+    "locator": { "kind": "role", "role": "button", "name": "New folder" }
+  },
+  {
+    "step_id": "folder-title-1",
+    "action": "fill",
+    "timeout_ms": 15000,
+    "locator": { "kind": "css", "selector": "input[name=title]" },
+    "value": { "source": "literal", "value": "Scratch folder 1" }
+  },
+  {
+    "step_id": "create-folder-1",
+    "action": "click",
+    "timeout_ms": 15000,
+    "locator": { "kind": "role", "role": "button", "name": "Create" },
+    "save_response": {
+      "method": "POST",
+      "path": "/api/folders",
+      "save": [{ "name": "folder_1", "json_pointer": "/id" }]
     }
+  },
+  {
+    "step_id": "read-folder-1",
+    "action": "request",
+    "timeout_ms": 15000,
+    "method": "GET",
+    "path": "/api/folders/{saved:folder_1}",
+    "expected_status": [200]
+  }
 ]
 ```
 

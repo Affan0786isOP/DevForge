@@ -18,9 +18,12 @@ class SafetyDefaultsTest(unittest.TestCase):
 
     def test_default_capture_records_no_request_bodies_or_header_values(self):
         blocks = [json.loads(b) for b in re.findall(r"(?ms)^```json\n(.*?)^```", read(REA + "environments.md"))]
-        selections = [b["capture"]["network"] for b in blocks if isinstance(b, dict) and "capture" in b]
-        self.assertTrue(selections)
-        for network in selections:
+        scenarios = [b for b in blocks if isinstance(b, dict) and "capture" in b]
+        self.assertTrue(scenarios)
+        for scenario in scenarios:
+            # The default shape seeds the session, so no sign-in is recorded
+            self.assertNotIn("fill", [step["action"] for step in scenario["actions"]])
+            network = scenario["capture"]["network"]
             self.assertFalse(network.get("request_body"))
             self.assertFalse(network.get("header_values"))
 
