@@ -12,6 +12,8 @@ For an existing clone, use `git show COMMIT:PATH` with the pin above. With authe
 
 Interpret upstream slash references such as `/unsafe-rust` as lookups in this map. Use the current project's `docs/agents/rust.md` when available. Otherwise inspect workspace and member `Cargo.toml` files for edition, `rust-version` and lints, then verify other posture details in project configuration and CI. Use setup specialists only on explicit request for the corresponding setup. If upstream is unavailable, use the relevant section of the [offline Rust reference](offline-rust.md).
 
+Before relying on `unsafe-rust` or `rust-ffi`, read the [known errors in the pinned text](offline-rust.md#pinned-upstream-errata). Before running a specialist's lint or test command, check the [project posture](offline-rust.md#project-posture-before-linting).
+
 ## Rust craft
 
 | Decision | Skill | Path |
