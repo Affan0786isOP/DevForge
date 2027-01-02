@@ -19,9 +19,12 @@ Exact props, types, and defaults. Options passed to `toast()` override the same 
 | `dir` | `'ltr' \| 'rtl' \| 'auto'` | document direction | Text directionality. |
 | `hotkey` | `string[]` | `['altKey', 'KeyT']` | Keyboard shortcut that focuses the toaster area. |
 | `invert` | `boolean` | `false` | Dark toasts in light mode and vice versa. |
+| `duration` | `number` | `4000` | Default milliseconds before auto-close for all toasts. |
+| `className` | `string` | – | Class applied to the Toaster list element. |
+| `style` | `object` | – | Inline styles applied to the Toaster list element. |
 | `toastOptions` | `object` | – | Default options applied to every toast (any `toast()` option below). |
 | `gap` | `number` | `14` | Gap between toasts when expanded. |
-| `icons` | `object` | – | Replace default icons: `{ success, info, warning, error, loading }`; `null` removes one. |
+| `icons` | `object` | – | Replace default icons: `{ success, info, warning, error, loading, close }`; `null` removes one. |
 | `containerAriaLabel` | `string` | `'Notifications'` | ARIA label for the toast container. |
 
 ## `toast()` options
@@ -45,7 +48,7 @@ Exact props, types, and defaults. Options passed to `toast()` override the same 
 | `testId` | `string` | – | Rendered as `data-testid` for e2e tests. |
 | `toasterId` | `string` | – | Id of the toaster to render this toast in. |
 | `style` | `object` | – | Inline styles for the toast. |
-| `classNames` | `object` | – | Classes per part: `{ toast, title, description, actionButton, cancelButton, closeButton }`. Needs `!important` unless `unstyled`. |
+| `classNames` | `object` | – | Classes per part: `{ toast, title, description, loader, closeButton, cancelButton, actionButton, success, error, info, warning, loading, default, content, icon }`. Needs `!important` unless `unstyled`. |
 | `unstyled` | `boolean` | `false` | Removes all default styles. |
 | `onDismiss` | `(toast) => void` | – | Fires when the close button is clicked, the toast is swiped away, or `toast.dismiss()` closes it. |
 | `onAutoClose` | `(toast) => void` | – | Fires when the toast closes automatically after `duration`. |
@@ -55,9 +58,10 @@ Exact props, types, and defaults. Options passed to `toast()` override the same 
 | Function | Purpose |
 | --- | --- |
 | `toast(message, opts?)` | Render a toast; returns its id. |
+| `toast.message(message, opts?)` | Plain toast without an icon (takes a title/JSX and optional `description`); returns its id. |
 | `toast.success / .error / .info / .warning(message, opts?)` | Typed toast with matching icon. |
 | `toast.loading(message, opts?)` | Toast with a spinner; update it by id. |
-| `toast.promise(promise, { loading, success, error })` | Loading toast that resolves with the promise; `success`/`error` accept strings, JSX, functions of the result, or objects of toast options. |
+| `toast.promise(promise, { loading, success, error })` | Loading toast that resolves with the promise; `success`/`error` accept strings, JSX, functions of the result, or objects of toast options. Returns the toast id with an `.unwrap()` method returning the original promise. |
 | `toast.custom((t) => jsx, opts?)` | Headless toast — your JSX, Sonner's behavior. |
 | `toast.dismiss(id?)` | Dismiss one toast, or all when called without an id. |
 | `toast.getToasts()` | All active toasts, usable outside React. `toast.getHistory()` includes dismissed ones. |

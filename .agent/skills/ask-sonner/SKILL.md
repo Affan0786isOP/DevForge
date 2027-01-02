@@ -1,6 +1,6 @@
 ---
 name: ask-sonner
-description: Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts, styling, theming and icons, positioning and multiple toasters. Use when working with Sonner or troubleshooting it — toasts that don't appear, appear twice, lose their styles, ignore Tailwind classes, sit behind a modal, or don't follow dark mode.
+description: "Use when working with or troubleshooting Sonner (React toasts): Toaster setup, toast()/promise/loading calls, updating/dismissing, styling, theming, icons, multiple toasters, or toasts missing, duplicated, unstyled, behind a modal, or ignoring Tailwind/dark mode."
 ---
 
 # Working With Sonner
@@ -74,7 +74,7 @@ Climb only as far as the change requires. Exception: if you'd mark more than a f
 | Tailwind/CSS classes have no effect | Default styles override them. Mark them `!important`, or use `unstyled` / headless (see the ladder above). |
 | Toasts render completely unstyled (common in Astro, view transitions) | Sonner's injected stylesheet was lost — import it explicitly in a layout: `import 'sonner/dist/styles.css'`. |
 | Unstyled inside Shadow DOM | Styles land in `document.head`, not the shadow root. Copy the style tag whose text includes `[data-sonner-toaster]` into the shadow root. |
-| Toast behind a modal/overlay, or clipped | An ancestor creates a stacking context (`transform`, `filter`) or clips it (`overflow`), or the overlay out-z-indexes the toaster. Move `<Toaster />` to the document root, outside any dialog/portal container. |
+| Toast behind a modal/overlay, or clipped | An ancestor creates a stacking context (`transform`, `filter`) or clips it (`overflow`), or the overlay out-z-indexes the toaster. Move `<Toaster />` to the document root, outside any container. If the overlay is a native `<dialog>` opened with `showModal()` (which lives in the browser top layer above any z-index), render a dedicated `<Toaster id="dialog" />` inside the dialog and target it with `toasterId: 'dialog'`, or switch to a non-modal/portal dialog. |
 | Dark mode ignored | `theme` defaults to `'light'` — set `theme="system"` or pass the resolved theme (see Theme above). |
 | Success/error look gray, not green/red | That's the default. Add `richColors` to the Toaster. |
 | Toast never closes | `duration: Infinity`, or a `toast.promise` whose promise never settles — the loading toast waits forever. |

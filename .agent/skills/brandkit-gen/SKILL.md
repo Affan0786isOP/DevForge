@@ -1,40 +1,31 @@
 ---
 name: brandkit-gen
 description: >-
-  Generate premium brand kits, logo concepts, visual identity systems, brand boards, and brand-guidelines presentations. Use when the user requests identity-studio-quality brand imagery or identity-system visuals. Follow the eight-phase workflow: acquire visual references; set brand strategy and identity architecture; compose panels; engineer prompts; review visual output; repair individual panels; and check logo originality. Extract broad texture, layout, and visual direction from references without cloning existing names, logos, symbols, or palettes. Choose from 14 visual modes and six board layouts, including large multi-panel systems. Enforce logo geometry, favicon legibility, mockup quality, and the 25-point pre-flight checklist. Image generation only; does not write code.
+  Generate brand kits, logo concepts, visual identity systems, brand boards, and brand guidelines. Use for identity-studio-quality imagery or prompt blueprints (14 visual modes, multi-panel layouts, originality checks, single-panel repair). Imagery/prompts only; does not write code.
 ---
 
 # Brand-Kit Image Generation
 
 Studio-grade identity system and visual brand board generation pipeline.
 
-## When to Use & Phase Routing
+## Workflow (Load References Only for the Active Phase)
 
-For a new brief, read [Foundations and strategy](references/foundations-and-strategy.md) before choosing a visual direction. Preserve consent and privacy limits throughout.
+0. **Reference acquisition** — If supplied, analyze reference DNA and set mode (**Inspiration** vs **Asset** to preserve the user's own mark). Read [foundations-and-strategy.md](references/foundations-and-strategy.md).
+1. **Brand strategy** — Write a 3–5 line Brand Strategy Brief (category, audience, core metaphor, emotional promise).
+2. **Identity architecture** — Choose ONE visual mode, layout, canvas treatment, logo method, typography, and tagline energy. Read only the chosen mode and needed sections from [visual-modes.md](references/visual-modes.md). Run the logo reduction ladder if generating a new mark.
+3. **Composition & prompt blueprint** — Assign panel roles, anchors, rhythm, and frozen logo description using [composition-and-mockups.md](references/composition-and-mockups.md). Include explicit anti-patterns (`WHAT THIS IS NOT`).
+4. **Pre-render prompt check** — Run the prompt-side checks in [anti-slop-and-checklists.md](references/anti-slop-and-checklists.md) (28-point split checklist) before generating.
+5. **Generate or deliver prompts** — If an image-generation tool is available, generate the board and run the post-render image checks. **If no image generator is available, output the complete structured prompt blueprint(s) and state that no image was generated.**
+6. **Panel surgery (if 1–2 panels fail)** — Regenerate weak panels standalone using [surgery-and-originality.md](references/surgery-and-originality.md).
+7. **Originality & favicon verification** —
+   - **Favicon check:** downsample the rendered/exported mark to `16×16` pixels and inspect it directly when tools allow; otherwise report it as unverified.
+   - **Originality check (Inspiration mode with reference):** run the geometry-difference audit in [surgery-and-originality.md](references/surgery-and-originality.md). State explicitly in delivery that this compares only against the supplied reference and **no trademark or prior-art search was performed**.
+8. **Deliver** — Share the final board (or prompt blueprints) with a 2–3 line direction summary and any unverified checks.
 
-Identify the current design phase and load specialized references on demand:
-
-1. **Visual Modes & Identity Architecture (Phase 2)**
-   - 14 distinct visual modes (Dark Developer, Luxury Editorial, Calm Tech, Bold Neon), logo concept methods, canvas treatments, and palette structures.
-   - **Reference File:** Read [visual-modes.md](references/visual-modes.md).
-
-2. **Panel Composition, Layouts & Mockup Blueprints (Phases 3 & 4)**
-   - 3x3 Full System boards, 2x3 compressed layouts, Mega Systems (18-21 panels), device mockups, and prompt engineering templates.
-   - **Reference File:** Read [composition-and-mockups.md](references/composition-and-mockups.md).
-
-3. **Panel Surgery & Logo Originality Gates (Phases 6 & 7)**
-   - Single-panel repairs, Figma compositing, and geometry-divergence audits to prevent reference image cloning.
-   - **Reference File:** Read [surgery-and-originality.md](references/surgery-and-originality.md).
-
-4. **Anti-Slop Protocols, 25-Point Checklist & Examples**
-   - Quality control across typography, layouts, palettes, and physical reality.
-   - **Reference File:** Read [anti-slop-and-checklists.md](references/anti-slop-and-checklists.md).
-
-## Core Universal Invariants
-1. **Never Clone Reference Images:** Extract atmosphere, typography, and palette DNA; never replicate client logos or symbols.
-2. **Anti-Slop Restraint:** Strict 3-color discipline maximum. No floating 3D glass or generic purple gradients.
-3. **Favicon Legibility:** The core mark must remain completely legible down to 16x16 pixels.
-
+## Defaults (User Brief & Approved Palette Always Win)
+1. **Never Clone Reference Images:** In Inspiration mode, extract atmosphere, layout rhythm, and palette DNA; never copy reference names, logos, or symbols. In Asset mode, preserve the user's own mark verbatim.
+2. **Palette Discipline (Default):** Start with up to 3 hues and off-black/off-white bases to curb clutter. Override freely whenever the user's brief, approved palette, or chosen mode (e.g., Mode 14) specifies pure `#000000`/`#FFFFFF` or additional colors.
+3. **Favicon Legibility:** Keep newly designed marks simple enough to remain distinct when downscaled to 16×16 pixels.
 
 ## Optional creative direction
 

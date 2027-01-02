@@ -223,27 +223,6 @@ WHAT THIS IS NOT:
     NOT a generic startup pitch deck slide."]
 ```
 
-### → The Jaw-Dropper Executive Prompt (2026 Sleek Format)
-
-For modern 2026 image generation models that thrive on dense, high-signal, executive-level instructions without verbose boilerplate, use this sleek, jaw-dropping prompt template:
-
-```
-Create a premium 3×3 visual identity board for [BRAND NAME].
-
-Brand strategy:
-- category: [CATEGORY]
-- audience: [AUDIENCE]
-- personality: [TRAITS]
-- emotional promise: [PROMISE]
-- core metaphor: [METAPHOR]
-- logo idea: [SYMBOL LOGIC + FROZEN GEOMETRY SENTENCE]
-
-Board format: 3×3, 4:3 aspect ratio
-Visual mode: [minimal editorial / digital modernist / pixel modernist / institutional trust / product utility / cultural experimental]
-
-Include: logo cover, construction rationale, wordmark system, brand essence, color system, typography, application, imagery direction, system detail.
-```
-
 ### ✓ Quality Gate: Prompt
 
 Before generating, confirm:
@@ -296,8 +275,8 @@ After generating the board, audit it against the strategy and architecture picks
 | Accent color appears in at least 3 panels (not just one) | |
 | No rogue colors appear that were not in the palette specification | |
 | No AI-default purple-blue gradient glow (unless strategy justifies it) | |
-| Dark boards use off-black (#0a0a0a range), not pure black (#000000) | |
-| Light boards use warm off-white, not pure white (#FFFFFF) | |
+| Dark boards default to off-black (#0a0a0a range), unless the brief/mode calls for pure black (#000000) | |
+| Light boards default to warm off-white, unless the brief/mode calls for pure white (#FFFFFF) | |
 
 ### Typography Diff
 

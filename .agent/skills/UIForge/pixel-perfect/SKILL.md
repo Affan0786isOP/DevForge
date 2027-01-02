@@ -1,6 +1,6 @@
 ---
 name: pixel-perfect
-description: "Recreate a UI from supplied screenshots or visual references with high visual fidelity. Use when matching layout, typography, spacing, color, assets and responsive behavior is the primary goal."
+description: "Recreate a UI from supplied screenshots or visual references with high fidelity. Use only when exact replication or pixel-perfect matching is explicitly asked for, not for general screenshots or inspiration."
 ---
 
 ## Pixel-perfect Replication

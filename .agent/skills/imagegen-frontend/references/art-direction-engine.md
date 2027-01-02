@@ -26,7 +26,9 @@ The picks must be internally consistent - a "Quiet Premium Neutral" theme with "
 | 3 | Full-bleed cinematic imagery with proper contrast control | Atmospheric, editorial, immersive |
 | 4 | Quiet textured paper / material / tactile surface feel | Warm, craft-oriented, luxury print |
 
-### → Typography Character (pick 1)
+### → Typography Character (use brand/project fonts first; else pick 1 default)
+
+If the user or existing brand specifies typefaces, those win. Otherwise pick one direction below:
 
 | # | Type | Energy |
 |---|---|---|
@@ -122,7 +124,9 @@ Pick the CTA style that fits each section. Not a default pill every time. Across
 | **Oversized headline + tiny CTA hint** | Statement sections, confidence plays |
 | **CTA as caption under a strong visual** | Image-led sections, galleries |
 
-### → Signature Components (pick exactly 4)
+### → Signature Components (optional: 0–4, only where the brief warrants them)
+
+Plain docs, utility, and focused single-section briefs need zero signature components. Add only what serves the content:
 
 | Component | Character |
 |---|---|
@@ -139,9 +143,9 @@ Pick the CTA style that fits each section. Not a default pill every time. Across
 | Oversized Metrics Strip | Authority, data-driven |
 | Layered Image Crop Frames | Depth, editorial, cinematic |
 
-### → Motion-Implied Language (pick exactly 2)
+### → Motion-Implied Language (optional: 0–2, skip for static or docs pages)
 
-These are NOT code instructions. They are visual-direction cues that the generated image should visually imply through composition, blur, positioning, and element arrangement.
+These are NOT code instructions. When motion fits the brief, they are visual-direction cues that the generated image should visually imply through composition, blur, positioning, and element arrangement.
 
 | Motion Language | What it implies visually |
 |---|---|
@@ -182,15 +186,13 @@ Avoid gimmick-for-gimmick. The moment must aid scan order or brand recall.
 ### ✓ Quality Gate: Art Direction
 
 Before moving to Phase 3, confirm:
-- ONE option selected from each category (no blending, no hedging)
+- ONE option selected from each core category (no blending, no hedging); existing brand fonts override typography presets
 - Picks are internally consistent (theme + typography + hero make sense together)
-- At least 3 different composition anchors assigned across sections
-- Background modes vary across sections (not all the same)
-- CTA style varies at least once across sections
-- Exactly 4 signature components selected
-- Exactly 2 motion languages selected
-- Exactly 1 narrative spine selected
-- Exactly 1 second-read moment selected
+- For multi-section pages, at least 3 different composition anchors and varied background modes are used (not all the same)
+- CTA style varies where appropriate across multi-section pages
+- Signature components (0–4) and motion language (0–2) are used only where the brief warrants them
+- Narrative spine (1) matches the page
+- Second-read moment (0–1) aids scan order or recall without gimmickry
 - No left-text / right-image used as the default hero composition
 
 ---
