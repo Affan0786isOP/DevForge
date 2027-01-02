@@ -104,8 +104,8 @@ The render engine needs the composition's total length. GSAP timelines report du
 After editing a Lottie composition:
 
 ```bash
-npx hyperframes lint
-npx hyperframes check
+npx hyperframes@0.10.63 lint
+npx hyperframes@0.10.63 check
 ```
 
 ## Credits And References

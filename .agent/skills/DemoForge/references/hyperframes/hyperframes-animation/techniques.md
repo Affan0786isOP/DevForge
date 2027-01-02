@@ -236,7 +236,7 @@ Terminal typing effect using `tl.call()` to update text content character by cha
   <span class="cursor" style="width:11px;height:22px;background:#333;display:inline-block;"></span>
 </div>
 <script>
-  var CMD = "npx hyperframes init";
+  var CMD = "npx hyperframes@0.10.63 init";
   var typed = document.getElementById("typed-text");
 
   // Cursor blinks
@@ -382,8 +382,10 @@ for (var f = 0; f < AUDIO_DATA.totalFrames; f++) {
 
 Per-frame sampling is required — a single tween will not react. Use the extract script:
 
+`<skill-dir>` is the DemoForge directory (the one with the top-level `SKILL.md`).
+
 ```bash
-python3 skills/hyperframes-creative/scripts/extract-audio-data.py narration.wav --fps 30 --bands 16 -o audio-data.json
+python <skill-dir>/references/hyperframes/hyperframes-creative/scripts/extract-audio-data.py narration.wav --fps 30 --bands 16 -o audio-data.json
 ```
 
 Keep text/logo intensity subtle (≤5% scale, ≤30% glow) — audio-reactive motion on tiny elements reads as jitter. Bigger backgrounds can push to 10–30%.

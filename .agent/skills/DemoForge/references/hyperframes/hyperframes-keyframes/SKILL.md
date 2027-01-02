@@ -211,15 +211,15 @@ Keyframe camera position, camera target, object transform, material opacity, sha
 ## CLI Proof
 
 ```bash
-npx hyperframes lint
-npx hyperframes check
-npx hyperframes keyframes .
-npx hyperframes keyframes . --json
-npx hyperframes keyframes . --runtime all
-npx hyperframes keyframes . --selector "<selector>" --shot "<file>" --samples <n>
-npx hyperframes keyframes . --selector "<selector>" --shot "<file>" --layout strip --from <t0> --to <t1>
-npx hyperframes keyframes . --shot "<file>" --ghost --angle <angle>
-npx hyperframes snapshot . --at <times>
+npx hyperframes@0.10.63 lint
+npx hyperframes@0.10.63 check
+npx hyperframes@0.10.63 keyframes .
+npx hyperframes@0.10.63 keyframes . --json
+npx hyperframes@0.10.63 keyframes . --runtime all
+npx hyperframes@0.10.63 keyframes . --selector "<selector>" --shot "<file>" --samples <n>
+npx hyperframes@0.10.63 keyframes . --selector "<selector>" --shot "<file>" --layout strip --from <t0> --to <t1>
+npx hyperframes@0.10.63 keyframes . --shot "<file>" --ghost --angle <angle>
+npx hyperframes@0.10.63 snapshot . --at <times>
 ```
 
 Choose `<selector>` for the real animated subject. Choose `<times>` for first frame, proof poses, final-minus-hold, and exact final. Choose `<angle>` only when depth must be proven.

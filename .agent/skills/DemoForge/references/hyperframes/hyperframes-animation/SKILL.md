@@ -70,8 +70,10 @@ Animation-craft additions on top of core's contract:
 
 ## Scripts
 
+`<skill-dir>` is the DemoForge directory (the one with the top-level `SKILL.md`).
+
 ```bash
-node skills/hyperframes-animation/scripts/animation-map.mjs <composition-dir> \
+node <skill-dir>/references/hyperframes/hyperframes-animation/scripts/animation-map.mjs <composition-dir> \
   --out <composition-dir>/.hyperframes/anim-map
 ```
 
@@ -83,7 +85,7 @@ Reads every GSAP timeline registered on `window.__timelines`, enumerates tweens,
 
 - `hyperframes-core` — composition structure, data attributes, sub-compositions, deterministic render contract
 - `hyperframes-creative` — palettes, typography, narration, beat planning (non-animation creative direction)
-- `hyperframes-cli` — `npx hyperframes lint / check / snapshot / preview / render`
+- `hyperframes-cli` — `npx hyperframes@0.10.63 lint / check / snapshot / preview / render`
 
 
 If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

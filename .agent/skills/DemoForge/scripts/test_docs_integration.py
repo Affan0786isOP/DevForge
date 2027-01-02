@@ -1,0 +1,39 @@
+"""Checks that DemoForge and media-use instructions stay runnable as written."""
+import re
+import unittest
+from pathlib import Path
+
+SKILLS = Path(__file__).resolve().parents[2]
+DEMOFORGE = SKILLS / "DemoForge"
+MEDIA_USE = SKILLS / "media-use"
+
+# A bare `npx hyperframes` fetches whatever release npm serves today.
+UNPINNED = re.compile(r"npx hyperframes(?![@\w-])")
+# No DevForge or user project has a root `skills/<name>/scripts` folder.
+ROOT_RELATIVE = re.compile(r"(?<![\w>./-])skills/[\w-]+/(?:audio/)?scripts/")
+
+
+def matches(pattern, roots, suffixes):
+    return [
+        f"{path.relative_to(SKILLS).as_posix()}:{number}"
+        for root in roots
+        for path in sorted(root.rglob("*"))
+        if path.suffix in suffixes and path != Path(__file__).resolve()
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+        if pattern.search(line)
+    ]
+
+
+class DocumentationTests(unittest.TestCase):
+    def test_demoforge_hyperframes_commands_are_pinned(self):
+        self.assertEqual(matches(UNPINNED, [DEMOFORGE], {".md", ".py"}), [])
+
+    def test_media_use_commands_never_fetch_an_unpinned_release(self):
+        self.assertEqual(matches(UNPINNED, [MEDIA_USE], {".md"}), [])
+
+    def test_script_paths_use_a_placeholder(self):
+        self.assertEqual(matches(ROOT_RELATIVE, [DEMOFORGE, MEDIA_USE], {".md"}), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
