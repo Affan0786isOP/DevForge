@@ -28,9 +28,11 @@ sitemaps and bounded gzip files within the agreed scope, applying the URL eviden
 policy to redirects and cross-host targets. Record any omitted or unreadable child.
 
 ### Validation Checks
-- Valid XML format
+- Valid XML format: **UTF-8 encoding**, XML entity escaping (`&amp;`, `&apos;`, `&quot;`, `&gt;`, `&lt;`), and **absolute, fully qualified URLs** in `<loc>` (checked against Google's [build-sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), 2027-01-02)
 - Per-file limit: **≤50,000 URLs AND ≤50MB uncompressed** (whichever is hit first)
-- All URLs return HTTP 200
+- Sitemap location/scope: a sitemap applies only to descendants of the directory it lives in unless submitted via Search Console or declared in `robots.txt` for a verified property
+- No nested sitemap index files: a `<sitemapindex>` cannot reference another `<sitemapindex>`
+- HTTP 200 status: **sample N URLs per child sitemap** (e.g. 20 URLs per child) and state coverage (e.g. "20 of 4,500 checked"); full-list status checks require a crawler or export
 - `<lastmod>` accurate: must be a valid **W3C Datetime** and reflect the **last
   significant content change** (main content, structured data, links, not
   copyright/boilerplate edits). Google only honours `<lastmod>` when consistently
@@ -89,18 +91,10 @@ Google documents three subtypes with their own rules, validate per-subtype:
 6. Split at whichever comes first: 50,000 URLs or 50MB uncompressed, with sitemap index
 7. Generate STRUCTURE.md documentation
 
-### Safe Programmatic Pages (OK at scale)
-✅ Integration pages (with real setup docs)
-✅ Template/tool pages (with downloadable content)
-✅ Glossary pages (clear, useful definitions)
-✅ Product pages (unique specs, reviews)
-✅ User profile pages (user-generated content)
+### Programmatic Page Quality
 
-### Penalty Risk (avoid at scale)
-❌ Location pages with only city name swapped
-❌ "Best [tool] for [industry]" without industry-specific value
-❌ "[Competitor] alternative" without real comparison data
-❌ AI-generated pages without human review and unique value
+For safe vs penalty-risk programmatic page patterns, use the canonical list in
+[`seo-programmatic`](../seo-programmatic/SKILL.md).
 
 ## Sitemap Format
 
@@ -133,8 +127,7 @@ Google documents three subtypes with their own rules, validate per-subtype:
 ## Error Handling
 
 - **URL unreachable**: Report the HTTP status code and suggest checking if the site is live
-- **No sitemap found**: Complete the declared and conventional sitemap checks and report "not found" only
-  when its `found` list is empty after declared and common candidates are checked
+- **No sitemap found**: Complete checks of `robots.txt` `Sitemap:` declarations and conventional paths (`/sitemap.xml`, `/sitemap_index.xml`), and report "not found" only after both return no valid sitemap.
 - **Invalid XML format**: Report specific parsing errors with line numbers
 - **Rate limiting detected**: Back off and report partial results with a note about retry timing
 

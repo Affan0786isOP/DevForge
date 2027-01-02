@@ -1,5 +1,7 @@
-<!-- Updated: 2026-02-07 -->
+<!-- Reviewed: 2027-01-02 (heuristics only; no Google minimum word counts) -->
 # E-commerce SEO Strategy Template
+
+> Any structural examples or cadence ideas below are planning heuristics, not Google requirements or ranking guarantees. Adapt to search intent and user value.
 
 ## Industry Characteristics
 
@@ -77,22 +79,18 @@
   },
   "offers": {
     "@type": "Offer",
-    "price": "99.99",
-    "priceCurrency": "USD",
+    "price": "[PRICE]",
+    "priceCurrency": "[ISO-4217]",
     "availability": "https://schema.org/InStock",
     "url": "https://example.com/product"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.5",
-    "reviewCount": "42"
   }
 }
 ```
+> Omit `aggregateRating` unless backed by verified, eligible user reviews on the page (never copy fabricated ratings; see `seo-schema`).
 
 ## Content Requirements
 
-### Product Pages (min 400 words)
+### Product Pages
 - Unique product descriptions (not manufacturer copy)
 - Feature highlights
 - Use cases / who it's for
@@ -101,7 +99,7 @@
 - Care instructions
 - Customer reviews
 
-### Category Pages (min 400 words)
+### Category Pages
 - Category introduction
 - Buying guide excerpt
 - Featured products

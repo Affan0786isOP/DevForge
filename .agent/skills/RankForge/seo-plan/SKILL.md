@@ -23,7 +23,7 @@ Check the [dependency catalog](../references/dependency-catalog.md) before using
 
 ## DevForge Lifecycle Contract
 
-This specialist owns strategy and the detailed roadmap only. It must consume the verified baseline from `seo-audit` or the /rankforge programme before making site-specific recommendations. When no baseline exists, label the plan preliminary and identify what needs verification. Do not duplicate the /rankforge lifecycle, mark execution complete, implement website changes, or promise KPI growth. The /rankforge skill is the sole owner of programme sequencing, phase status, approval, and progress. KPI targets must be grounded in the baseline and treated as planning hypotheses, not forecasts or promises. Domain Authority and similar scores are third-party metrics, not Google ranking scores. Timelines in the templates are placeholders; adjust them to dependencies and available resources.
+This specialist owns strategy inputs (site architecture, content strategy, competitor gaps, and KPI hypotheses) only. It must consume the verified baseline from `seo-audit` or the /rankforge programme before making site-specific recommendations. When no baseline exists, label the plan preliminary and identify what needs verification. Do not maintain a second roadmap or phase scheme, mark execution complete, implement website changes, or promise KPI growth. The /rankforge skill is the sole owner of programme sequencing, the master roadmap, lifecycle phase status (`../references/lifecycle.md`, Phases 0–7), approval, and progress. KPI targets must be grounded in the baseline and treated as planning hypotheses, not forecasts or promises. Third-party authority scores may be recorded only when supplied by a named provider — never estimate them.
 
 ## Process
 
@@ -38,7 +38,7 @@ This specialist owns strategy and the detailed roadmap only. It must consume the
 - Analyze their content strategy, schema usage, technical setup
 - Identify keyword gaps and content opportunities
 - Assess their E-E-A-T signals
-- Estimate their domain authority
+- Record third-party authority metrics only when supplied by a named provider (never estimate)
 
 ### 3. Architecture Design
 - Load industry template from `assets/` directory
@@ -61,31 +61,18 @@ This specialist owns strategy and the detailed roadmap only. It must consume the
 - AI search readiness requirements
 - Mobile-first considerations
 
-### 6. Implementation Roadmap (4 phases)
+### 6. Mapping Inputs to the RankForge Lifecycle
 
-#### Phase 1: Foundation (weeks 1-4)
-- Technical setup and infrastructure
-- Core pages (home, about, contact, main services)
-- Essential schema implementation
-- Analytics and tracking setup
+Do not create a separate week-based phase scheme. Tag recommended work items
+with the existing [RankForge lifecycle](../references/lifecycle.md) phase
+numbers so the parent `/rankforge` programme owns sequencing and scheduling:
 
-#### Phase 2: Expansion (weeks 5-12)
-- Content creation for primary pages
-- Blog launch with initial posts
-- Internal linking structure
-- Local SEO setup (if applicable)
-
-#### Phase 3: Scale (weeks 13-24)
-- Advanced content development
-- Link building and outreach
-- GEO optimization
-- Performance optimization
-
-#### Phase 4: Authority (months 7-12)
-- Thought leadership content
-- PR and media mentions
-- Advanced schema implementation
-- Continuous optimization
+- **Phase 2 (Strategy):** approved architecture, templates, content gaps, and priorities
+- **Phase 3 (Technical fixes):** infrastructure, indexing, rendering, and essential schema prerequisites
+- **Phase 4 (Content & entities):** core pages, content calendar, internal linking, and author/entity evidence
+- **Phase 5 (Authority & distribution):** outreach, PR, and distribution inputs (only where warranted)
+- **Phase 6 (Measurement):** analytics/GSC tracking checks and KPI hypotheses
+- **Phase 7 (Iteration):** ongoing review cadence based on observed data
 
 ## Industry Templates
 
@@ -100,30 +87,30 @@ Load from `assets/` directory:
 ## Output
 
 ### Deliverables
-- `SEO-STRATEGY.md`: Complete strategic plan
+- `SEO-STRATEGY.md`: Strategic inputs (architecture, priorities, lifecycle phase tags)
 - `COMPETITOR-ANALYSIS.md`: Competitive insights
-- `CONTENT-CALENDAR.md`: Content roadmap
-- `IMPLEMENTATION-ROADMAP.md`: Phased action plan
+- `CONTENT-CALENDAR.md`: Content plan
 - `SITE-STRUCTURE.md`: URL hierarchy and architecture
 
-### KPI Targets
-| Metric | Baseline | 3 Month | 6 Month | 12 Month |
-|--------|----------|---------|---------|----------|
-| Organic Traffic | ... | ... | ... | ... |
-| Keyword Rankings | ... | ... | ... | ... |
-| Domain Authority | ... | ... | ... | ... |
-| Indexed Pages | ... | ... | ... | ... |
-| Core Web Vitals | ... | ... | ... | ... |
+(The master roadmap belongs to `/rankforge`, not `seo-plan`.)
+
+### KPI Targets (planning hypotheses grounded in baseline)
+| Metric | Baseline | Review Horizon Target | Notes |
+|--------|----------|----------------------|-------|
+| Organic Traffic | ... | ... | First-party GA4/GSC |
+| Keyword Rankings | ... | ... | Named tracker/GSC |
+| Indexed Pages | ... | ... | GSC Page Indexing |
+| Core Web Vitals | ... | ... | CrUX field p75 |
 
 ### Success Criteria
-- Clear, measurable goals per phase
+- Clear, measurable goals per lifecycle phase
 - Resource requirements defined
 - Dependencies identified
 - Risk mitigation strategies
 
 ## DataForSEO Integration (Optional)
 
-If DataForSEO MCP tools are available, use `dataforseo_labs_google_competitors_domain` and `dataforseo_labs_google_domain_intersection` for real competitive intelligence, `dataforseo_labs_bulk_traffic_estimation` for traffic estimates, `kw_data_google_ads_search_volume` and `dataforseo_labs_bulk_keyword_difficulty` for keyword research, and `business_data_business_listings_search` for local business data.
+Before any paid DataForSEO call, check [`../seo-dataforseo/references/cost-tiers.md`](../seo-dataforseo/references/cost-tiers.md), estimate cost, and confirm with the user. If authorized DataForSEO MCP tools are available, use `dataforseo_labs_google_competitors_domain` and `dataforseo_labs_google_domain_intersection` for real competitive intelligence, `dataforseo_labs_bulk_traffic_estimation` for traffic estimates, `kw_data_google_ads_search_volume` and `dataforseo_labs_bulk_keyword_difficulty` for keyword research, and `business_data_business_listings_search` for local business data.
 
 ## Error Handling
 

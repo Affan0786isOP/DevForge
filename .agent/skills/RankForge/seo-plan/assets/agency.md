@@ -1,5 +1,7 @@
-<!-- Updated: 2026-02-07 -->
+<!-- Reviewed: 2027-01-02 (heuristics only; no Google minimum word counts) -->
 # Agency/Consultancy SEO Strategy Template
+
+> Planning heuristics only — not Google requirements or ranking guarantees. Adapt page depth to the client's questions and proof available.
 
 ## Industry Characteristics
 
@@ -130,7 +132,7 @@
 
 ## Content Strategy
 
-### Service Pages (min 800 words)
+### Service Pages
 - Clear value proposition
 - Methodology overview
 - Deliverables list
@@ -138,14 +140,14 @@
 - Team members who deliver this service
 - CTA to schedule consultation
 
-### Industry Pages (min 800 words)
+### Industry Pages
 - Industry-specific challenges
 - How you solve them differently
 - Relevant case studies
 - Industry credentials/experience
 - Client logos (with permission)
 
-### Case Studies (min 1,000 words)
+### Case Studies
 - Executive summary
 - Client background
 - Challenge details

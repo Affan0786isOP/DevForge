@@ -40,15 +40,15 @@ Missing from SERP expectations:
 <section class="hero">
   H1: [value proposition matching target keyword]
   Subhead: [supporting benefit] | CTA: [primary action]
-  Trust line: "Trusted by [X] companies including [logos]"
+  Trust line: [only verified proof — real named clients or metrics with permission]
 </section>
-<section class="social-proof"> 3-5 logo badges + key metric </section>
-<section class="features"> 3 blocks: icon + H3 + 2-line desc (address PAA) </section>
+<section class="social-proof"> Verified logos/proof (only real, permitted items) </section>
+<section class="features"> 3 blocks: icon + H3 + 2-line desc (address observed questions) </section>
 <section class="how-it-works"> 3-step process with numbered icons </section>
-<section class="testimonial"> Quote + photo + name + title + company </section>
+<section class="testimonial"> Real quote + name + title + company (verified, with permission) </section>
 <section class="pricing"> 2-3 tiers, recommended highlighted, annual toggle </section>
-<section class="faq"> FAQ content from 5-7 PAA questions </section>
-<section class="final-cta"> Repeat hero CTA with urgency </section>
+<section class="faq"> Optional user-facing FAQ from observed questions (note: FAQPage rich results retired May 2026) </section>
+<section class="final-cta"> Repeat hero CTA (no manufactured urgency) </section>
 ```
 
 ### 2. Blog Post
@@ -78,9 +78,9 @@ Missing from SERP expectations:
 </section>
 <section class="key-features"> 4-6 bullets: feature + benefit </section>
 <section class="specifications"> Table: specs, dimensions, compatibility </section>
-<section class="reviews"> aggregateRating + 5 reviews, filterable </section>
+<section class="reviews"> Verified user reviews only (no fabricated ratings; see seo-schema eligibility rules) </section>
 <section class="comparison"> "Why choose this" table (if SERP shows intent) </section>
-<section class="faq"> Product PAA questions </section>
+<section class="faq"> Optional user-facing FAQ from observed buyer questions </section>
 <section class="related"> 4 complementary products </section>
 ```
 
@@ -162,7 +162,7 @@ When filling SOLL placeholders, always be specific:
 | Bad (vague) | Good (concrete) |
 |-------------|-----------------|
 | "Add a CTA" | "Add 'Start Free Trial' button below hero, green #2d6a4f, links to /signup" |
-| "Include social proof" | "Add 3 logos (G2, Capterra, TrustRadius) + '4.8/5 from 2,300 reviews'" |
-| "Add FAQ section" | "Add 5 FAQs from PAA: 'Is X safe?', 'How much does X cost?', ..." |
+| "Include social proof" | "Add verified client logos (with permission) and real review count/source" |
+| "Add FAQ section" | "Add concise user-facing FAQ answering observed buyer questions (no FAQPage rich result benefit)" |
 | "Improve trust" | "Add SSL badge + 'SOC 2 certified' banner + customer count" |
 | "More content" | "Add 400-word section under H2 'How [Feature] Works' with diagram" |

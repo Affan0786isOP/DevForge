@@ -1,5 +1,7 @@
-<!-- Updated: 2026-02-07 -->
+<!-- Reviewed: 2027-01-02 (heuristics only; third-party stats noted for re-check) -->
 # Local Service Business SEO Strategy Template
+
+> Planning heuristics only — not Google requirements or guaranteed ranking factors. Re-verify third-party report claims before quoting them to stakeholders.
 
 ## Industry Characteristics
 
@@ -76,13 +78,21 @@ Do not target a fixed word count or text-similarity percentage. Review whether e
   "name": "Business Name",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "123 Main St",
-    "addressLocality": "City",
-    "addressRegion": "State",
-    "postalCode": "12345"
+    "streetAddress": "[Street Address]",
+    "addressLocality": "[City]",
+    "addressRegion": "[Region/State]",
+    "postalCode": "[Postal Code]",
+    "addressCountry": "[ISO Country Code]"
   },
-  "telephone": "+1-555-555-5555",
-  "openingHours": "Mo-Fr 08:00-18:00",
+  "telephone": "[Phone]",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    }
+  ],
   "geo": {
     "@type": "GeoCoordinates",
     "latitude": "40.7128",
@@ -121,7 +131,7 @@ To optimize for AI local visibility:
 - Ensure presence on expert-curated "best of" lists (ranked #1 AI visibility factor in Whitespark 2026 report)
 - Maintain consistent NAP (Name, Address, Phone) across all platforms
 - Build genuine review volume and quality
-- Use LocalBusiness schema with complete properties (geo, openingHours, priceRange, areaServed)
+- Use LocalBusiness schema with complete properties (`geo`, `openingHoursSpecification`, `priceRange`, `areaServed`)
 
 ## Content Priorities
 
@@ -155,7 +165,7 @@ To optimize for AI local visibility:
 ## Generative Engine Optimization (GEO) for Local
 
 - [ ] Include clear, quotable service descriptions and pricing ranges
-- [ ] Use LocalBusiness schema with complete geo, openingHours, and areaServed
+- [ ] Use LocalBusiness schema with complete `geo`, `openingHoursSpecification`, and `areaServed`
 - [ ] Build presence on curated "best of" and local directory lists
 - [ ] Maintain consistent NAP across all platforms (Google, Yelp, Apple Maps)
 - [ ] Include original photos of work, team, and location

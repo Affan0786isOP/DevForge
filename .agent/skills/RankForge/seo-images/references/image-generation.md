@@ -28,11 +28,13 @@ resize to the target.
 2. Write the prompt: subject, setting, framing, lighting, style, safe cropping.
 3. Confirm settings, model and expected cost before calling a paid tool,
    especially for batches (default 3 variations). Quote prices only from the
-   installed tool's current information. Use the tool's default or draft
+   installed tool's current information, log each generation in its ledger when
+   it has one, and use its usage summary for spend questions. Use the default or draft
    model for quick drafts and social previews, and a higher-quality or
    text-capable model for heroes, product images and infographics with text.
-4. Crop or resize to the target. A 16:9 render is not 1200x630: crop it, or
-   declare its real dimensions.
+4. Crop or resize to the target. A 16:9 render is not 1200x630: crop it, for
+   example `magick input.png -resize "1200x630^" -gravity center -extent 1200x630 og.png`,
+   or declare its real dimensions.
 5. Inspect the result and its actual dimensions before recommending publication.
 6. For factual product photography, use authorised product assets and do not
    invent product details.

@@ -54,26 +54,26 @@ well-optimized it is.
 
 Read `references/page-type-taxonomy.md` for classification rules.
 
-1. Search Google for the target keyword (WebSearch)
-2. For each of the top 10 organic results, record:
-   - URL and domain authority tier (brand / niche authority / unknown)
-   - Page type (classify using taxonomy)
-   - Content format (long-form, listicle, how-to, comparison, tool, video)
-   - Word count estimate (from snippet length and page structure)
-   - Schema types present (from currently supported SERP features; exclude FAQ/HowTo)
-   - Media signals (video carousel, image pack, thumbnail presence)
-3. Record SERP features present:
-   - Featured snippet (paragraph / list / table / video)
-   - People Also Ask (extract all visible questions)
-   - Ads (top and bottom -- count and analyze ad copy themes)
-   - Related searches (extract all)
-   - Knowledge panel / local pack / shopping results
-   - AI Overview presence and source types
-4. Calculate SERP consensus:
-   - Dominant page type (>60% = strong consensus, 40-60% = mixed, <40% = fragmented)
-   - Content depth expectations (average word count tier)
-   - Schema expectation (most common structured data types)
-   - Media expectations (video required? images critical?)
+**SERP source requirement:** Recording organic positions, ads/ad copy, People Also
+Ask (PAA), related searches, featured snippets, AI Overview, and rich-result
+schema requires a **real SERP source**: DataForSEO (after cost confirmation per
+`../seo-dataforseo/references/cost-tiers.md`), a user-supplied screenshot or
+export, or an authorized browser view of the live SERP.
+
+- **With a real SERP source:**
+  1. For each of the top 10 organic results, record:
+     - URL (and third-party authority metric only if supplied by a named provider; never estimate)
+     - Page type (classify using taxonomy)
+     - Content format (long-form, listicle, how-to, comparison, tool, video)
+     - Observed content scope (headings/structure from fetched pages, not guessed from snippets)
+     - Schema types observed (currently supported SERP features; exclude retired FAQ/HowTo)
+     - Media signals (video carousel, image pack, thumbnail presence)
+  2. Record observed SERP features: featured snippet format, PAA questions, ads and themes, related searches, knowledge panel / local pack / shopping results, AI Overview presence and cited source types.
+  3. Summarize SERP consensus: dominant page type, content expectations, schema expectations, and media expectations.
+- **With WebSearch only (no real SERP source):**
+  1. Fetch the returned result pages and classify their page types using the taxonomy.
+  2. Explicitly mark **rankings, ads/ad copy, People Also Ask, related searches, featured snippets, and AI Overview** as **"not observed"**.
+  3. Do **not** invent or infer those missing SERP features. Skip Steps 4 and 6 (or mark them unavailable unless the user supplies SERP/audience evidence).
 
 ### Step 3: Page-Type Mismatch Detection
 
@@ -98,6 +98,10 @@ This is the core SXO insight. Compare target page type against SERP consensus.
 
 ### Step 4: User Story Derivation
 
+Requires observed SERP signals (PAA, ads, related searches, snippets, or AI
+Overview) or user-supplied research. If only WebSearch was available, mark this
+step **not observed / skipped** instead of guessing signals.
+
 Read `references/user-story-framework.md` for the full framework.
 
 From SERP signals, derive user stories:
@@ -120,35 +124,29 @@ Generate 3-5 user stories covering the primary intent angles.
 
 ### Step 5: Gap Analysis
 
-Compare the target page against SERP expectations across 7 dimensions:
+Compare the target page against observed SERP expectations across 7 dimensions.
+Report **Aligned / Partial / Mismatch / Not observed** with concrete evidence
+(do not invent uncalibrated 0-100 composite totals):
 
-| Dimension | What to Compare | Score |
-|-----------|----------------|-------|
-| Page Type | Target type vs SERP dominant type | 0-15 |
-| Content Depth | Word count, heading depth, topic coverage | 0-15 |
-| UX Signals | CTA clarity, above-fold content, mobile layout | 0-15 |
-| Schema Markup | Present vs expected structured data types | 0-15 |
-| Media Richness | Images, video, interactive elements vs SERP norm | 0-15 |
-| Authority Signals | E-E-A-T markers, social proof, credentials | 0-15 |
-| Freshness | Last updated, date signals, content recency | 0-10 |
+| Dimension | What to Compare | Status | Evidence |
+|-----------|----------------|--------|----------|
+| Page Type | Target type vs observed dominant type | Aligned / Partial / Mismatch / Not observed | ... |
+| Content Depth | Observed heading/topic coverage vs comparable pages | Aligned / Partial / Mismatch / Not observed | ... |
+| UX Signals | CTA clarity, above-fold content, mobile layout | Aligned / Partial / Mismatch / Not observed | ... |
+| Schema Markup | Observed valid markup vs supported types for page type | Aligned / Partial / Mismatch / Not observed | ... |
+| Media Richness | Images, video, interactive elements vs comparable pages | Aligned / Partial / Mismatch / Not observed | ... |
+| Authority Signals | Verified E-E-A-T markers, real proof, credentials | Aligned / Partial / Mismatch / Not observed | ... |
+| Freshness | Last updated, date signals, content recency | Aligned / Partial / Mismatch / Not observed | ... |
 
-**Total: 0-100 SXO Gap Score** (lower = larger gap, higher = better alignment)
+### Step 6: Persona-Based Review
 
-### Step 6: Persona-Based Scoring
+Requires observed SERP signals or user-supplied audience data; mark **not
+observed** on WebSearch-only runs. Read `references/persona-scoring.md` for
+the qualitative review format.
 
-Read `references/persona-scoring.md` for methodology.
-
-1. Derive 4-7 personas from SERP intent signals:
-   - Cluster PAA questions by theme
-   - Segment ad copy by target audience
-   - Map related searches to journey stages
-2. For each persona, score the target page on 4 dimensions (25 pts each):
-   - **Relevance**: Does the page address this persona's need?
-   - **Clarity**: Can this persona find their answer within 10 seconds?
-   - **Trust**: Are there adequate trust signals for this persona?
-   - **Action**: Is there a clear next step for this persona?
-3. Output persona cards with scores and specific improvement recommendations
-4. Sort recommendations by weakest persona first (biggest opportunity)
+1. Derive 4-7 personas grounded in observed signal clusters (PAA, ad copy, related searches, or supplied research).
+2. For each persona, assess **Relevance**, **Clarity**, **Trust**, and **Action** as **Strong / Partial / Gap / Not observed** with page evidence.
+3. Prioritize recommendations by the weakest persona and clearest mismatch first.
 
 ### Step 7: Wireframe Generation (Optional)
 
@@ -170,19 +168,18 @@ Read `references/wireframe-templates.md` for templates.
 
 If DataForSEO MCP tools are available:
 
-1. **Before any API call**, run cost estimate and confirm with user
-2. Use `serp_organic_live_advanced` for precise SERP data (positions, features, snippets)
+1. **Before any API call**, check `../seo-dataforseo/references/cost-tiers.md`, estimate cost, and confirm with the user
+2. Use `serp_organic_live_advanced` for real SERP data (positions, features, snippets)
 3. Use `kw_data_google_ads_search_volume` for search volume and competition metrics
-4. Fall back to WebSearch if DataForSEO unavailable -- note reduced precision in output
+4. Without DataForSEO, a user export, or an authorized browser view, use WebSearch only for page-type discovery and mark rankings/PAA/ads/snippets/AI Overview **not observed**
 
-## SXO Score vs SEO Health Score
+## SXO Alignment vs Technical Compliance
 
-The SXO score is **separate** from the main SEO Health Score.
+SXO alignment is **separate** from technical SEO findings (`seo-audit` / `seo-technical`):
 
-- SEO Health Score = technical compliance (crawlability, speed, schema, etc.)
-- SXO Gap Score = alignment between page and SERP expectations
-- A page can score 95 SEO + 30 SXO = technically perfect but strategically misaligned
-- Both scores should be reported together when both are available
+- Technical compliance checks crawlability, indexing, speed, and valid markup.
+- SXO alignment checks whether the page type, structure, and evidence match what searchers expect.
+- A page can pass technical checks and still mismatch search intent. Report both separately.
 
 ## Cross-Skill References
 
@@ -215,14 +212,14 @@ The SXO score is **separate** from the main SEO Health Score.
 - Verdict: [ALIGNED | MISMATCH (severity)]
 - Impact: [explanation]
 
-### 3. User Stories (derived from SERP signals)
-[3-5 user stories with source signals]
+### 3. User Stories (derived from observed SERP signals, or marked not observed)
+[3-5 user stories citing observed signals, or "Not observed (WebSearch only)"]
 
-### 4. Gap Analysis (SXO Score: XX/100)
-[7-dimension breakdown table]
+### 4. Gap Analysis (Verdict: ALIGNED | PARTIAL | MISMATCH)
+[7-dimension qualitative table with evidence]
 
-### 5. Persona Scores
-[4-7 persona cards with 4-dimension scores]
+### 5. Persona Review
+[4-7 persona cards with Strong / Partial / Gap / Not observed assessments, or "Not observed"]
 
 ### 6. Priority Actions
 [Ranked list: fix mismatch first, then weakest persona gaps]
@@ -237,20 +234,22 @@ The SXO score is **separate** from the main SEO Health Score.
 |-------|--------|
 | URL fetch fails | Report error, suggest checking URL accessibility |
 | No keyword provided or detected | Ask user to provide target keyword |
+| WebSearch only (no real SERP source) | Fetch result pages, classify page types, and mark rankings/PAA/ads/snippets/AI Overview as **not observed**. Skip dependent steps. |
 | WebSearch returns <5 results | Proceed with available data, note limited sample |
 | SERP has no organic results (all ads) | Note highly commercial SERP, analyze ad copy only |
 | Target page is JavaScript-rendered | Note limitation, use available HTML content |
-| DataForSEO cost exceeds threshold | Fall back to WebSearch, notify user |
+| DataForSEO cost exceeds approved budget | Skip paid call, notify user, and mark unmeasured SERP features **not observed** |
 
 ## Quality Checklist
 
 Before delivering results, verify:
 - [ ] Target URL was inspected using an available safe fetch or browser method, with rendering limitations recorded
 - [ ] Page type classification uses taxonomy from references
-- [ ] At least 5 SERP results were analyzed
-- [ ] User stories cite specific SERP signals as evidence
-- [ ] Persona scores include concrete improvement suggestions
-- [ ] SXO score is clearly labeled as separate from SEO Health Score
+- [ ] At least 5 SERP results were analyzed (or limited sample noted)
+- [ ] Unobserved SERP features (on WebSearch-only runs) are marked **not observed**, never invented
+- [ ] User stories (when run) cite specific observed SERP signals as evidence
+- [ ] Persona assessments include concrete improvement suggestions without unrubricked composite scores
+- [ ] SXO alignment is reported separately from technical SEO compliance
 - [ ] Limitations section is present and honest
 - [ ] Cross-skill recommendations are included where relevant
 

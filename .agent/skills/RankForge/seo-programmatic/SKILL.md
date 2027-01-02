@@ -32,7 +32,7 @@ Evaluate the data powering programmatic pages:
 - **Database queries**: Record count, field completeness, update frequency
 - Data quality checks:
   - Each record must have enough unique attributes to generate distinct content
-  - Flag duplicate or near-duplicate records (>80% field overlap)
+  - Flag duplicate or near-duplicate records that share nearly all meaningful attributes
   - Verify data freshness; stale data produces stale pages
 
 ## Template Engine Planning
@@ -60,7 +60,7 @@ Design templates that produce unique, valuable pages:
 - Lowercase, hyphenated slugs derived from data
 - Logical hierarchy reflecting site architecture
 - No duplicate slugs; enforce uniqueness at generation time
-- Keep URLs under 100 characters
+- Keep URLs concise and readable (no redundant segments or boilerplate tokens)
 - No query parameters for primary content URLs
 - Consistent trailing slash usage (match existing site pattern)
 
@@ -77,20 +77,17 @@ Design templates that produce unique, valuable pages:
 
 ### Quality Gates
 
-| Metric | Threshold | Action |
-|--------|-----------|--------|
-| Page-set size | No universal count | Match review effort to scale, risk, and quality-review capacity |
-| Business justification | No universal count | Pause expansion where distinct user purpose and value are unclear |
-| Page differentiation | No universal percentage | Review whether pages provide genuinely distinct information and usefulness |
-| Content depth | No universal minimum | Review whether the page fully serves its specific task |
+No universal percentage, word count, or page-count threshold triggers a Google
+policy violation. Review programmatic sets against:
+- **Page-set size:** match review effort to scale, risk, and quality-review capacity.
+- **Business justification:** pause expansion where distinct user purpose and value are unclear.
+- **Page differentiation:** verify each page provides genuinely distinct information and usefulness.
+- **Content depth:** confirm each page fully serves its specific task.
 
-### Scaled Content Abuse: Enforcement Context (2025-2026)
+### Scaled Content Abuse Context
 
-Google's Scaled Content Abuse policy (introduced March 2024) saw major enforcement escalation in 2025:
-
-- **June 2025:** Third-party reports described a wave of manual actions against sites publishing AI-generated content at scale (no Google announcement)
-- **August 2025:** Third-party/SEO-community reporting described stronger SpamBrain detection for AI-generated link schemes and content farms
-- **Result:** Google reported 45% reduction in low-quality, unoriginal content in search results post-March 2024 enforcement
+Google's Scaled Content Abuse policy (introduced March 2024) targets producing
+pages at scale primarily to manipulate rankings rather than help users.
 
 **Enhanced quality gates for programmatic pages:**
 - **Content differentiation:** every page must offer a distinct, useful reason to exist. Text-overlap percentages can help identify near-duplicates but are not Google policy thresholds.
@@ -142,26 +139,32 @@ Measure against all other pages in the programmatic set. Shared headers, footers
 
 ## Index Bloat Prevention
 
-- **Noindex low-value pages**: Pages that don't meet quality gates
-- **Pagination**: Reserve noindex/canonical consolidation for true duplicates or low-value filtered views
-- **Faceted navigation**: Reserve noindex/canonical to base category for true duplicates or low-value filtered views
-- **Crawl budget**: For sites with >10k programmatic pages, monitor crawl stats in Search Console
-- **Thin page consolidation**: Merge records with insufficient data into aggregated pages
-- **Regular audits**: Monthly review of indexed page count vs intended count
+Separate **crawl control** from **index control** (per Google's
+[crawl budget](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)
+and [faceted navigation](https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation)
+guides, checked 2027-01-02):
+
+- **Faceted navigation (crawl control):** Do **not** rely on `noindex` to save crawl budget — Googlebot must crawl a URL to read `noindex`. To stop crawling huge or infinite filter spaces, use `robots.txt` `Disallow` rules or non-crawlable URL fragments. If faceted URLs are already indexed, allow crawling while `noindex` drops them, then optionally block via `robots.txt`. Treat `rel="canonical"` as a weaker consolidation hint for duplicate or low-value variants.
+- **Noindex low-value pages (index control):** Use `noindex` (meta or `X-Robots-Tag`) on pages that must stay out of search results, and do not block those URLs in `robots.txt` while Google needs to read the directive.
+- **Pagination:** Keep crawlable links and self-referencing canonicals for distinct pages; reserve `noindex` or consolidation for true duplicates or low-value filtered views.
+- **Crawl budget:** Active crawl budget management is mainly relevant for very large sites (1M+ unique pages changing weekly) or medium-to-large sites (10k+ changing daily), or when Search Console shows many *Discovered – currently not indexed* URLs.
+- **Thin page consolidation:** Merge records with insufficient data into aggregated pages.
+- **Regular audits:** Periodically review indexed page count vs intended count.
 
 ## Output
 
-### Programmatic SEO Score: XX/100
-
 ### Assessment Summary
-| Category | Status | Score |
-|----------|--------|-------|
-| Data Quality | ✅/⚠️/❌ | XX/100 |
-| Template Uniqueness | ✅/⚠️/❌ | XX/100 |
-| URL Structure | ✅/⚠️/❌ | XX/100 |
-| Internal Linking | ✅/⚠️/❌ | XX/100 |
-| Thin Content Risk | ✅/⚠️/❌ | XX/100 |
-| Index Management | ✅/⚠️/❌ | XX/100 |
+Report pass / warn / fail / not_assessed per category with finding counts and
+specific evidence (no unrubricked composite 0-100 scores):
+
+| Category | Status | Evidence / Counts |
+|----------|--------|-------------------|
+| Data Quality | pass/warn/fail/not_assessed | ... |
+| Template Uniqueness | pass/warn/fail/not_assessed | ... |
+| URL Structure | pass/warn/fail/not_assessed | ... |
+| Internal Linking | pass/warn/fail/not_assessed | ... |
+| Thin Content Risk | pass/warn/fail/not_assessed | ... |
+| Index Management | pass/warn/fail/not_assessed | ... |
 
 ### Critical Issues (fix immediately)
 ### High Priority (fix within 1 week)

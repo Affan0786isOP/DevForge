@@ -13,9 +13,12 @@ YouTube mentions may correlate with AI visibility in some GEO research, but this
 
 ## Daily Quota
 
-Default: **10,000 units/day** (free). This allows:
-- ~100 searches per day, OR
-- ~10,000 video/channel lookups per day
+Per [YouTube Data API quota cost docs](https://developers.google.com/youtube/v3/determine_quota_cost)
+(checked 2027-01-02), projects that enable the API receive separate default
+buckets:
+- **100 `search.list` calls per day** (dedicated bucket; each paginated page costs 1 call)
+- **100 `videos.insert` calls per day** (dedicated bucket)
+- **10,000 units per day** combined for all other endpoints (e.g. `videos.list`, `channels.list`, `commentThreads.list`)
 
 ## Data Available
 

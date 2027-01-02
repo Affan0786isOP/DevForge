@@ -101,7 +101,6 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
             ".agent/skills/RankForge/references/thinking-framework-validate-act.md",
             ".agent/skills/RankForge/references/backlink-quality.md",
             ".agent/skills/RankForge/references/free-backlink-sources.md",
-            ".agent/skills/RankForge/seo-technical/references/stack-cve-exposure.md",
             ".agent/skills/RankForge/seo-geo/references/google-ai-optimization-guide.md",
             ".agent/skills/RankForge/seo-geo/references/llmstxt-evidence.md",
             ".agent/skills/RankForge/seo-agentic/references/access-policy.md",

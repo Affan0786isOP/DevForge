@@ -42,34 +42,6 @@ Verify brand/entity presence in Google's Knowledge Graph.
 
 ---
 
-## Custom Search JSON API
-
-Programmatic Google search results (limited).
-
-**Endpoint:** `GET https://customsearch.googleapis.com/customsearch/v1`
-
-| Param | Description |
-|-------|-------------|
-| `key` | API key (required) |
-| `cx` | Programmable Search Engine ID (required) |
-| `q` | Search query |
-| `num` | Results per page (1-10) |
-| `start` | Start index (max 91) |
-| `dateRestrict` | Date restriction (e.g., `d30` for 30 days) |
-| `gl` | Country (e.g., `us`) |
-| `lr` | Language restriction |
-| `searchType` | `image` for image search |
-| `siteSearch` | Restrict to a domain |
-
-**Limitations:**
-- Max 100 total results per query (10 pages x 10 results)
-- **CLOSED to new customers as of 2025.** Existing customers must migrate by January 2027.
-- 100 queries/day free, $5 per 1,000 up to 10,000/day
-
-**For SERP data, prefer DataForSEO** (`/rankforge dataforseo serp`) which has no such limitations.
-
----
-
 ## Web Risk API
 
 Check if URLs are flagged as unsafe by Google Safe Browsing.

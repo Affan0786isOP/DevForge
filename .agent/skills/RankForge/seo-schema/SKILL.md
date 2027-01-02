@@ -53,22 +53,40 @@ Some markets treat a provider republishing reviews about itself as regulated adv
 
 Separately, everywhere: Google makes self-controlled reviews on LocalBusiness or Organization pages ineligible for star features and requires ratings sourced directly from users ([review snippet guidelines](https://developers.google.com/search/docs/appearance/structured-data/review-snippet)).
 
-## Schema Type Status (checked October 2026)
+## Schema Type Status (checked 2027-01-02)
 
-Read `../references/schema-types.md` for the full list. Key rules:
+Read [`../references/schema-types.md`](../references/schema-types.md) for the full
+table mirroring Google's
+[Structured Data Search Gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery)
+(page updated 2026-10-16, checked 2027-01-02). Key buckets:
 
-### ACTIVE (recommend freely):
-Organization, LocalBusiness, SoftwareApplication, WebApplication, Product (with Certification markup as of April 2025), ProductGroup, Offer, Service, Article, BlogPosting, NewsArticle, Review, AggregateRating, BreadcrumbList, WebSite, WebPage, Person, ProfilePage, ContactPage, VideoObject, ImageObject, Event, JobPosting, Course, DiscussionForumPosting
+### Has a Google Search rich result (recommend when eligible):
+- **Content & discovery:** `Article` (`BlogPosting`, `NewsArticle`), `BreadcrumbList` (desktop only since 2025-01-22), `Carousel` (`ItemList` with `Course`, `Movie`, `Recipe`, `Restaurant`), aggregator carousels (beta), `Course` list (≥3 courses + `ItemList`), `DiscussionForumPosting`, `Education Q&A` (`Quiz` / `eduQuestionType=Flashcard`), `Event` (general-public, physical location since 2025-06-05), `ImageObject` (image license metadata), `MathSolver`, `Movie` carousel, `QAPage` (single question where users submit answers), `Recipe`, `Speakable` (beta), `VideoObject` (`BroadcastEvent`, `Clip`, `SeekToAction`)
+- **Commerce & work:** `Book` actions (`ReadAction` / `BorrowAction`), `EmployerAggregateRating`, `JobPosting`, `LocalBusiness`, `LoyaltyProgram`, `Product` (including Certification, `hasAdultConsideration`, `ProductGroup` variants, `Offer`), `MerchantReturnPolicy`, `OfferShippingDetails`, `SoftwareApplication` / `WebApplication`, `Subscription` / paywalled content (`isAccessibleForFree`), `VacationRental`
+- **Identity & reviews:** `Organization`, `ProfilePage`, `Review` / `AggregateRating` (**conditional**: no self-controlled reviews on `LocalBusiness` or `Organization`; never aggregate ratings from other websites)
 
-### VIDEO & SPECIALIZED (recommend freely):
-BroadcastEvent, Clip, SeekToAction, SoftwareSourceCode
+### Valid Schema.org, no Google Search rich result:
+- `Service`, `Person` (outside `ProfilePage`), `ContactPage`, `WebPage`, `SoftwareSourceCode`, `WebSite` (Sitelinks Search Box retired 2024-11-21)
+
+### Non-Search Google consumers only (keep when eligible):
+- `Dataset` (Google Dataset Search)
+- `ClaimReview` (Fact Check Explorer; Search rich result retired 2025)
 
 Generate JSON-LD from the type requirements and visible, verified page data. Do not rely on an unbundled `schema/templates.json` file or fabricate properties to fill a template.
 
 > **JSON-LD and JavaScript rendering:** Google supports structured data generated with JavaScript, but its "Generate structured data with JavaScript" guide (last updated 2025-12-10) warns that dynamically generated Product markup can make Shopping crawls less frequent and less reliable for fast-changing price and availability. For time-sensitive markup (especially Product, Offer), include JSON-LD in the initial server-rendered HTML.
 
-### NO RICH RESULTS, KEEP IF USEFUL:
-- **FAQPage**: Google retired FAQ rich results for ALL sites on May 7, 2026 (supersedes the Aug 2023 gov/health restriction). No Google SERP rich-result benefit; flag existing FAQPage at Info (not Critical) rather than removal. Use **QAPage** only for a single-question page where users can submit answers.
+### Markup That No Longer Earns a Google Search Feature (Drop vs Keep)
+
+Do **not** add new markup solely for a retired Google Search feature. For
+existing markup that no longer earns a Google Search rich result, **default to
+dropping it** to reduce maintenance and false expectations — keep it only when a
+specific consumer still uses it:
+
+- **`FAQPage`** (Google retired FAQ rich results for all sites on May 7, 2026): no Google SERP benefit; flag as Info (not Critical). **Drop it** unless the site explicitly wants machine-readable markup for visible FAQ content for a non-Google consumer or internal tooling (do not claim AI-citation lift). Use `QAPage` only for a single-question page where users can submit answers.
+- **`WebSite` with `SearchAction`** (Sitelinks Search Box retired November 21, 2024): **drop** the `potentialAction` block unless another named tool consumes it; keeping plain `WebSite` (`name`, `url`) for basic site identity is optional.
+- **`HowTo`** (retired September 2023): no Google rich-result benefit; **drop** unless an explicit non-Google consumer needs it.
+- **`ClaimReview` / `Dataset`**: Search rich results do not apply, **but keep** valid markup when published for Fact Check Explorer (`ClaimReview`) or Google Dataset Search (`Dataset`).
 
 ### DEPRECATED (never recommend):
 - **HowTo**: Rich results removed September 2023
@@ -136,12 +154,19 @@ When generating schema for a page:
     "@type": "PostalAddress",
     "streetAddress": "[Street]",
     "addressLocality": "[City]",
-    "addressRegion": "[State]",
-    "postalCode": "[ZIP]",
-    "addressCountry": "US"
+    "addressRegion": "[State/Region]",
+    "postalCode": "[Postal Code]",
+    "addressCountry": "[ISO Country Code]"
   },
   "telephone": "[Phone]",
-  "openingHours": "Mo-Fr 09:00-17:00",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    }
+  ],
   "geo": {
     "@type": "GeoCoordinates",
     "latitude": "[Lat]",
@@ -196,7 +221,7 @@ When generating schema for a page:
 | URL unreachable | Report connection error with status code. Suggest verifying URL and checking if the page requires authentication. |
 | No schema markup found | Report that no JSON-LD, Microdata, or RDFa was detected. Recommend appropriate schema types based on page content analysis. |
 | Invalid JSON-LD syntax | Parse and report specific syntax errors (missing brackets, trailing commas, unquoted keys). Provide corrected JSON-LD output. |
-| Deprecated schema type detected | Flag the type with its Google Search retirement date and separate retired Search rich results from invalid markup. Recommend a current replacement where applicable; keep valid markup that still has a supported consumer (for example, `ClaimReview` for Fact Check Explorer or `Dataset` for Dataset Search). Do not advise removal just because Google Search retired the rich result; advise removal only when the markup is invalid or no longer serves any supported consumer or purpose. |
+| Deprecated schema type detected | Flag the type with its Google Search retirement date and separate retired Search rich results from invalid markup. Recommend dropping markup that no longer earns a Google feature unless a specific consumer still uses it (for example, `ClaimReview` for Fact Check Explorer or `Dataset` for Dataset Search), and explain clearly why to keep or remove it. |
 
 ## Security
 

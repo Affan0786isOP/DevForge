@@ -8,7 +8,10 @@
 
 Send the API key in the `X-Goog-Api-Key` header, not in the URL.
 
-Same request format as CrUX API. Returns up to **25 weekly collection periods**.
+Same request format as CrUX API. By default returns **25 weekly collection
+periods**; pass optional `collectionPeriodCount` (up to **40**) to fetch more
+history (per [CrUX History API docs](https://developer.chrome.com/docs/crux/history-api),
+checked 2027-01-02).
 
 ### Response Differences from CrUX API
 

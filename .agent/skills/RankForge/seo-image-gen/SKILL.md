@@ -26,34 +26,36 @@ unavailable. An SEO audit may recommend an asset but does not generate it.
 
 | Command | What it does |
 |---------|-------------|
-| `/rankforge image-gen og <description>` | Generate OG/social preview image (1200x630 feel) |
+| `/rankforge image-gen og <description>` | Generate OG/social preview image (1200x630) |
 | `/rankforge image-gen hero <description>` | Blog hero image (widescreen, dramatic) |
 | `/rankforge image-gen product <description>` | Product photography (clean, white BG) |
 | `/rankforge image-gen infographic <description>` | Infographic visual (vertical, data-heavy) |
-| `/rankforge image-gen custom <description>` | Custom image with full Creative Director pipeline |
+| `/rankforge image-gen custom <description>` | Custom image from the user's brief |
 | `/rankforge image-gen batch <description> [N]` | Generate N variations (default: 3) |
 
 ## SEO Image Use Cases
 
-Each use case maps to pre-configured banana parameters:
+Sizes are starting points; use what the generator supports, then crop or resize.
 
-| Use Case | Aspect Ratio | Resolution | Domain Mode | Notes |
-|----------|-------------|------------|-------------|-------|
-| **OG/Social Preview** | `16:9` | `1K` | Product or UI/Web | Clean, professional, text-friendly |
-| **Blog Hero** | `16:9` | `2K` | Cinema or Editorial | Dramatic, atmospheric, editorial quality |
-| **Schema Image** | `4:3` | `1K` | Product | Clean, descriptive, schema ImageObject |
-| **Social Square** | `1:1` | `1K` | UI/Web | Platform-optimized square |
-| **Product Photo** | `4:3` | `2K` | Product | White background, studio lighting |
-| **Infographic** | `2:3` | `4K` | Infographic | Data-heavy, vertical layout |
-| **Favicon/Icon** | `1:1` | `512` | Logo | Minimal, scalable, recognizable |
-| **Pinterest Pin** | `2:3` | `2K` | Editorial | Tall vertical card |
+| Use Case | Aspect Ratio | Resolution | Notes |
+|----------|-------------|------------|-------|
+| **OG/Social Preview** | 1.91:1 (crop to 1200x630) | 1200x630 | Clean, professional, text-friendly |
+| **Blog Hero** | `16:9` | `2K` | Dramatic, atmospheric, editorial quality |
+| **Schema Image** | `4:3` | `1K` | Clean, descriptive, schema ImageObject |
+| **Social Square** | `1:1` | `1K` | Platform-optimized square |
+| **Product Photo** | `4:3` | `2K` | White background, studio lighting |
+| **Infographic** | `2:3` | `4K` | Data-heavy, vertical layout |
+| **Favicon/Icon** | `1:1` | `512` | Minimal, scalable, recognizable |
+| **Pinterest Pin** | `2:3` | `2K` | Tall vertical card |
 
 ## Generation Pipeline
 
 1. Choose the image use case and confirm any supplied brand or product details.
 2. Specify subject, setting, framing, lighting, style, and safe cropping in the prompt.
 3. Confirm settings and any cost before calling an authorized generation tool.
-4. Inspect the resulting image and actual file dimensions before recommending publication.
+4. Crop or resize to the target. A 16:9 render is not 1200x630: crop it, for
+   example `magick input.png -resize "1200x630^" -gravity center -extent 1200x630 og.png`,
+   then inspect the image and its actual dimensions before recommending publication.
 5. For factual product photography, use authorized product assets and avoid inventing product details.
 
 ## Post-Generation SEO Checklist
@@ -89,8 +91,8 @@ After every successful generation, guide the user on:
 
 Image generation costs money. Be transparent:
 - Show estimated cost before generating (especially for batch)
-- Log every generation in the installed Banana MCP/tool ledger when available
-- Use the installed Banana MCP/tool usage summary if user asks about usage
+- Log every generation in the installed tool's ledger when it has one
+- Use the installed tool's usage summary if the user asks about usage
 
 Approximate costs:
 - Verify current pricing in the installed MCP/tool configuration before quoting

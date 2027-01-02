@@ -67,12 +67,8 @@
 - The **multimodal** search type (Lens, Circle to Search, image uploads; rolling out since 2026-09-24) is a Search Console UI filter with export. No API `type` value for it has been verified; do not pass one.
 - Country codes are **ISO 3166-1 alpha-3** (e.g., `USA`, `GBR`, `DEU`).
 - Pagination: increment `startRow` by `rowLimit` until fewer rows returned.
-- `rowLimit` is per API request. The claude-seo `--limit` option is a total
-  result cap and requests are paged internally at up to 25,000 rows.
-- For accurate site totals, omit `query` and `page` dimensions. Query rows can
-  omit anonymized low-volume traffic and must not be summed as site totals.
-- Only present totals as authoritative when the script returns
-  `"totals_complete": true`.
+- `rowLimit` is per API request (1–25,000). Page by incrementing `startRow` by `rowLimit` until fewer rows than `rowLimit` are returned.
+- For accurate site totals, send a separate request that omits `query` and `page` dimensions. Query rows can omit anonymized low-volume traffic and must not be summed as site totals.
 
 ### Rate Limits
 - 1,200 QPM per user
