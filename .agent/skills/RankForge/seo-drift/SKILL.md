@@ -34,12 +34,12 @@ Compare dated observations of the same page before and after a release, or track
 
 1. Collect the supplied response status, headers, HTML and optional measurement export. For a live capture use the [URL evidence policy](../references/operating-rules.md#url-evidence); offline work uses supplied files only. Record the exact requested URL and a consistent capture scope, such as `served desktop` or `rendered mobile`. Record the UTC capture time and evidence source for each observation. Preserve the query string and trailing slash because they can select different pages.
 2. From the evidence, write a JSON object with `url`, `scope`, `observed_at`, `source` and `fields`. Use the field names below. An omitted field is unobserved. A recorded empty value means you checked the field and found it absent. An error response or challenge can establish the HTTP status but cannot establish removal of content or metadata behind the block.
-3. Choose an authorized directory for each site and capture scope. Give captures unique UTC timestamps within that archive. The examples use `drift-records`. Run from the DevForge root and substitute the actual observation file names and archive path. Baseline saves a new snapshot, compare saves the current snapshot and report together, and history reads the archive. Commands print the saved record and refuse to overwrite an existing one.
+3. Choose an authorized directory for each site and capture scope. Give captures unique UTC timestamps within that archive. The examples use `drift-records`. Run from the user's project, so the archive stays with that project. Replace `<skill-dir>` with the folder that holds this `SKILL.md`, and substitute the actual observation file names and archive path. Baseline saves a new snapshot, compare saves the current snapshot and report together, and history reads the archive. Commands print the saved record and refuse to overwrite an existing one.
 
 ```shell
-python .agent/skills/RankForge/seo-drift/scripts/drift.py baseline before.json --archive drift-records
-python .agent/skills/RankForge/seo-drift/scripts/drift.py compare after.json --baseline drift-records/snapshot-2026-12-22T100000Z.json --archive drift-records
-python .agent/skills/RankForge/seo-drift/scripts/drift.py history https://example.com/ --scope "served desktop" --archive drift-records
+python "<skill-dir>/scripts/drift.py" baseline before.json --archive drift-records
+python "<skill-dir>/scripts/drift.py" compare after.json --baseline drift-records/snapshot-2026-12-22T100000Z.json --archive drift-records
+python "<skill-dir>/scripts/drift.py" history https://example.com/ --scope "served desktop" --archive drift-records
 ```
 
 Without permission to write files, keep both observations in the conversation and apply the [comparison rules](references/comparison-rules.md) manually. Report the dates, evidence sources, rule IDs, before and after values, and skipped rules. A history exists only as far back as evidence actually retained. A comparison never changes which baseline was chosen.
@@ -69,7 +69,8 @@ Without permission to write files, keep both observations in the conversation an
 ### Field notes
 
 - Record absent observed scalars as `null`, such as a checked page with no canonical. Use an empty array or object for checked collections with no entries. Leave all unknown fields out.
-- `meta_robots` is a list of directive tokens for the audited crawler. Record the crawler and whether headers are included in the scope. Resolve relative canonicals against the response URL and use a consistent URL representation on both sides.
+- `status_code` is the status of the first response to the requested URL, not the status after following redirects. For a redirect, record the end of the chain as `final_url`.
+- `meta_robots` is a list of directive tokens for the audited crawler. `none` counts as `noindex`, and comma-joined values are split. Record the crawler and whether headers are included in the scope. Resolve relative canonicals against the response URL and use a consistent URL representation on both sides. Only scheme case, host case and an empty path are normalised.
 - `schema` is the parsed list of JSON-LD blocks in document order. Retain copied evidence separately. If parsing fails, omit the field and record why. `html_hash` is optional and must use matching body boundaries and the same digest method on both sides.
 - Optional `cwv` uses p75 `lcp` and `inp` in milliseconds and unitless `cls`. Only compare the same measurement origin, device, aggregation scope and provider. Optional `lighthouse_score` runs from 0 to 100. Keep Lighthouse settings consistent and record them in the scope.
 - Report critical and warning findings with their evidence and an appropriate installed specialist, such as `seo-technical` for an unexpected HTTP error or canonical change. The severity describes the rule's triage order. Measured search effects require separate evidence.

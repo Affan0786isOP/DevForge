@@ -231,10 +231,10 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
 
     def test_drift_round_trip_uses_documented_commands(self):
         docs = (SEO / "seo-drift" / "SKILL.md").read_text(encoding="utf-8")
-        script_refs = re.findall(r"(?m)^python\s+(\S+\.py)\s+(baseline|compare|history)\b", docs)
+        script_refs = re.findall(r'(?m)^python\s+"<skill-dir>/(scripts/\S+\.py)"\s+(baseline|compare|history)\b', docs)
         self.assertEqual(["baseline", "compare", "history"], [command for _, command in script_refs])
         self.assertEqual(1, len({script for script, _ in script_refs}))
-        script = ROOT / script_refs[0][0]
+        script = SEO / "seo-drift" / script_refs[0][0]
 
         with TemporaryDirectory() as directory:
             workspace = Path(directory)
@@ -258,7 +258,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
                     "status_code": 200,
                     "title": "Example Shop",
                     "schema": [{"@type": "Organization", "name": "Example Store"}],
-                    "cwv": {"lcp": 2000, "cls": 0.1},
+                    "cwv": {"lcp": 3000, "cls": 0.1},
                 },
             }
             for name, record in (("before.json", before), ("after.json", after)):
