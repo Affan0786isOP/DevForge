@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by DevForge from heygen-com/hyperframes.
 
 /**
  * media-use eval — compare baseline (no media-use) vs. with media-use
@@ -16,6 +17,7 @@ import {
 } from "node:fs";
 import { join, basename, resolve, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
+import "./lib/windows-exe-search.mjs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
