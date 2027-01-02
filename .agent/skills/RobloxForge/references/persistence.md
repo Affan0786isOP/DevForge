@@ -20,7 +20,7 @@ Exercise periodic saves, PlayerRemoving and BindToClose. Simulate a failed load 
 Check the current [data store limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits) before sizing a design. Values read on 2027-01-02:
 
 - Server and experience request budgets are separate from per-key limits. `UpdateAsync` consumes both read and write budget.
-- One key holds at most 4,194,304 of data. Across all servers, its throughput limit is 25 MB per minute read and 4 MB per minute written.
+- One key holds at most 4,194,304 bytes (4 MB) of JSON-encoded data. Across all servers, its throughput limit is 25 MB per minute read and 4 MB per minute written.
 - Each throttle queue holds 30 requests; further requests fail and are dropped.
 
 Measure the serialized profile, including stored receipt IDs, as it grows. Never drop an ID that a retried receipt could still need. Coalesce saves and retry with bounded backoff and jitter instead of immediately.
