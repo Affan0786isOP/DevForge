@@ -3,6 +3,48 @@ from unittest.mock import patch
 import devforge as d
 from evaluate_routing import data, score, public_score, benchmark, BASE
 
+TYPES = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}
+KEYWORDS = {"$schema", "$ref", "type", "required", "properties", "additionalProperties", "items",
+            "enum", "const", "minimum", "if", "else"}
+
+
+def violations(value, rule, root, path="$"):
+    """Validate the draft 2020-12 keywords the response schema uses, without a third-party package."""
+    unsupported = set(rule) - KEYWORDS
+    assert not unsupported, f"teach violations() about {unsupported}"
+    if "$ref" in rule:
+        assert rule["$ref"] == "#"
+        return violations(value, root, root, path)
+    found = []
+    kind = rule.get("type")
+    if kind and (not isinstance(value, TYPES[kind]) or (kind == "integer" and isinstance(value, bool))):
+        return [f"{path}: not {kind}"]
+    if "enum" in rule and value not in rule["enum"]:
+        found.append(f"{path}: not in enum")
+    if "const" in rule and (type(value) is not type(rule["const"]) or value != rule["const"]):
+        found.append(f"{path}: not {rule['const']!r}")
+    if "minimum" in rule and value < rule["minimum"]:
+        found.append(f"{path}: below minimum")
+    if isinstance(value, dict):
+        properties = rule.get("properties", {})
+        found += [f"{path}: missing {key}" for key in rule.get("required", []) if key not in value]
+        if rule.get("additionalProperties") is False:
+            found += [f"{path}: unexpected {key}" for key in value if key not in properties]
+        for key in properties.keys() & value.keys():
+            found += violations(value[key], properties[key], root, f"{path}.{key}")
+        if "if" in rule and violations(value, rule["if"], root, path):
+            found += violations(value, rule.get("else", {}), root, path)
+    if isinstance(value, list) and "items" in rule:
+        for i, item in enumerate(value):
+            found += violations(item, rule["items"], root, f"{path}[{i}]")
+    return found
+
+
+def cli(*args):
+    run = subprocess.run([sys.executable, "-I", "-S", str(d.ROOT / "scripts/devforge.py"), *args],
+                         capture_output=True, text=True, encoding="utf-8")
+    return run.returncode, json.loads(run.stdout)
+
 
 class Release(unittest.TestCase):
     def test_public_metrics_keep_abstentions_and_exclusions(self):
@@ -92,6 +134,55 @@ runpy.run_path(sys.argv[0],run_name='__main__')
         self.assertIn("autoforge:software-lifecycle-reference", [x["key"] for x in retrieved["content"]])
         with self.assertRaises(ValueError):
             d.retrieve("uiforge", None, 32768, dict(retrieved["state"], seen=5))
+
+    def test_cli_output_matches_the_schema(self):
+        schema = d.read(d.ROOT / "routing/response-v1.schema.json")
+        self.assertIn("2020-12", schema["$schema"])
+        cases = [
+            (("route", "$rustforge"), "match"),
+            (("route", "Audit technical SEO"), "candidates"),
+            (("route", "Do not use uiforge"), "constraint"),
+            (("route", "$rustforge $uiforge"), "ambiguous"),
+            (("route", "$bug-hunt"), "explicit_only"),
+            (("route", "$agentforge"), "blocked"),
+            (("search", "color-expert"), "match"),
+            (("search", "zxqv"), "unavailable"),
+            (("get", "uiforge", "--state", '{"lane": "software"}'), "match"),
+            (("get", "uiforge", "--section", "no-such-section"), "unavailable"),
+            (("plan", "$seo-technical; then $rustforge"), "match"),
+            (("plan", "Design a dashboard; do not redesign and implement $rustforge"), "ambiguous"),
+            (("route", "x", "--limit", "0"), "blocked"),
+        ]
+        outputs = {}
+        for args, status in cases:
+            with self.subTest(args=args):
+                code, output = cli(*args)
+                self.assertEqual((output["status"], code), (status, 2 if args[-1] == "0" else 0))
+                self.assertEqual(violations(output, schema, schema), [])
+                outputs[args[0], status] = output
+        # The check must be able to fail: break a required nested field in real output.
+        nested = outputs["plan", "match"]
+        nested["units"][1]["required"] = [1]
+        self.assertEqual(violations(nested, schema, schema), ["$.units[1].required[0]: not string"])
+        results = outputs["search", "match"]
+        del results["results"][0]["summary"]
+        self.assertEqual(violations(results, schema, schema), ["$.results[0]: missing summary"])
+
+    def test_cli_rejects_blank_queries_and_negative_budgets(self):
+        for args, reason in (
+            (("search", "   "), "Provide a query"),
+            (("route", "\t\n"), "Provide a query"),
+            (("plan", ""), "Provide a query"),
+            (("get", "uiforge", "--budget", "-1"), "budget"),
+            (("get", "uiforge", "--state", "[]"), "expected object"),
+        ):
+            with self.subTest(args=args):
+                code, output = cli(*args)
+                self.assertEqual((code, output["status"]), (2, "blocked"))
+                self.assertIn(reason, output["reason"])
+        self.assertEqual(cli("get", "uiforge", "--budget", "0")[1]["status"], "match")
+        # The compatibility flags stay accepted and change nothing.
+        self.assertEqual(cli("route", "$rustforge", "--json", "--catalog"), cli("route", "$rustforge"))
 
     def test_frozen_scores(self):
         d.C = d.read(d.INDEX / "catalog.json")
