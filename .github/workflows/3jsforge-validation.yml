@@ -2,6 +2,7 @@ name: 3JSForge browser smoke
 
 on:
   push:
+    branches: [main]
     paths:
       - ".agent/skills/3JSForge/**"
       - "scripts/test-3jsforge-browser.mjs"
@@ -17,7 +18,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Pull requests supersede their own runs; any other run has its own group, so main is never cancelled.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -26,6 +28,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
