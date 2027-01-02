@@ -47,7 +47,7 @@ bash scripts/audit-repo.sh [path]     # bounded, local working-tree scan
 bash scripts/audit-bundle.sh [dir]    # inspect a trusted, locally available bundle
 ```
 
-Then the part no scanner can do. **Static analysis structurally cannot find broken access control** — it requires knowing the intended policy. Since broken access control is the #1 real-world failure class, every scanner above is blind to the thing most likely to sink this app. Load `references/authz-verification.md` and run the differential test: two users, two tenants, replay every request as owner / other-tenant / anonymous, diff the responses.
+Then the part no scanner can do. **Static analysis structurally cannot find broken access control** — it requires knowing the intended policy. Since broken access control is the #1 real-world failure class, every scanner above is blind to the thing most likely to sink this app. Load `references/authz-verification.md` and run the differential test: two users, two tenants, replay every request as owner / other-tenant / anonymous, diff the responses. The owner runs it, against staging.
 
 Use the [local-only execution boundary](../SKILL.md#universal-execution-safety). For a live deployment, request owner-provided control evidence and identify any question that still requires validation.
 
@@ -129,4 +129,4 @@ Then route by stage:
 5. **Never invent** a CVE, version, statistic, or advisory. The research behind this skill caught fabricated CVE quotes and an invented report edition during fact-checking. If unsure, say so — an unsourced specific is worse than a general statement.
 6. **Preserve evidence before remediating** a suspected live breach. Vercel Hobby keeps runtime logs for one hour.
 7. **State what you did not check.** Every time.
-8. **Authorization is verified by testing, not by reading.** Two accounts, replayed requests, diffed responses.
+8. **Authorization is verified by testing, not by reading.** Two accounts, replayed requests, diffed responses — run by the owner against staging; until then it is not checked.

@@ -54,12 +54,12 @@ None of these substitutes for another. §6 exists because a green data layer plu
 
 ## 2. `authz-diff.ts` — the standalone differential harness
 
-Runs with `npx tsx authz-diff.ts`. No framework, no Burp, no account. **🔴 STAGING ONLY — the DELETE cases mutate data. Seed fresh fixtures per run and never point it at production.**
+**Owner-run.** Install the runner in the project (`npm install --save-dev --save-exact tsx@4.23.16`), then run `npx --no -- tsx authz-diff.ts`. No framework, no Burp, no account. **🔴 STAGING ONLY — the DELETE cases mutate data. Seed fresh fixtures per run and never point it at production.**
 
 Get the two cookies once from a real login in two browser profiles (DevTools → Network → any request → copy the `Cookie` request header). Keep them out of git.
 
 ```ts
-// authz-diff.ts — run: npx tsx authz-diff.ts  (needs Node 20+)
+// authz-diff.ts — run: npx --no -- tsx authz-diff.ts  (needs Node 20+)
 // Proves cross-tenant isolation over HTTP. Exit code 1 on any leak.
 
 type Identity = { name: string; headers: Record<string, string> }
@@ -157,10 +157,10 @@ BASE_URL=https://staging.example.com \
 COOKIE_A='sb-access-token=...; sb-refresh-token=...' \
 COOKIE_B='sb-access-token=...; sb-refresh-token=...' \
 VICTIM_POST_ID=8f3c... \
-npx tsx authz-diff.ts
+npx --no -- tsx authz-diff.ts
 
 # Second pass: confirm the anonymous lane actually fires.
-COOKIE_B= npx tsx authz-diff.ts
+COOKIE_B= npx --no -- tsx authz-diff.ts
 ```
 
 Add `"authz:diff": "tsx authz-diff.ts"` to `package.json` and run it against a preview deployment before every production promotion.
@@ -1032,7 +1032,7 @@ The mechanic: you give Autorize a *low-privileged* user's credentials, then brow
 | `AUTHZ-03` middleware- / layout- / UI-only guard | A deny row that calls the API **directly**, bypassing the UI entirely | `tests/authz.spec.ts` (uses `APIRequestContext`, never a page click) |
 | `AUTHZ-04` unguarded Server Action | The action name appears in route-coverage as covered, plus a deny assertion invoking it as another tenant | `node scripts/route-coverage.mjs` + matrix row |
 | `AUTHZ-05` mass assignment / BOPLA | The "DENY privilege field via legitimate update" test: PATCH with `role`/`credits` in the body, then re-read and assert the fields did **not** change | `npx playwright test` |
-| `AUTHZ-06` cross-tenant read/write generally | `authz-diff.ts` run log showing `ok` for every case as other-tenant **and** anonymous, with at least one owner baseline < 400 | `npx tsx authz-diff.ts` exit 0 |
+| `AUTHZ-06` cross-tenant read/write generally | `authz-diff.ts` run log showing `ok` for every case as other-tenant **and** anonymous, with at least one owner baseline < 400 | `npx --no -- tsx authz-diff.ts` exit 0 |
 | `AUTHZ-08` service-role route bypassing RLS | The **third** test in `rls-through-http.spec.ts` — mallory's real JWT against your real route returning 401/403/404 — present for every route touching a tenant-scoped table | `vitest run tests/rls-through-http.spec.ts` |
 | `AUTHZ-09` fail-open auth | A CI run against a deliberately misconfigured env (`AUTH_SECRET` unset) asserting non-200 on a protected route | the `fail-open` workflow job |
 | `AUTHZ-11` route that missed the guard | route-coverage exit 0 with a non-trivial `surface:` count | `node scripts/route-coverage.mjs` |
