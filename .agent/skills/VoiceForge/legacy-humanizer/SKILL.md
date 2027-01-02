@@ -10,6 +10,6 @@ metadata:
 
 Continue with [VoiceForge](../SKILL.md) for writing, editing, or reviewing prose.
 
-The [32-pattern catalogue](references/patterns.md), [examples](references/examples.md), and [MIT license](LICENSE) are retained with this historical package.
+The [32-pattern catalogue](references/patterns.md), [examples](references/examples.md), and [MIT license](LICENSE) are retained with this historical package, for reference only. The [canonical rules](../references/canonical-rules.md) outrank them, including on em dashes.
 
 If called directly, route through `AutoForge` once. In an active workflow, do not re-enter AutoForge.

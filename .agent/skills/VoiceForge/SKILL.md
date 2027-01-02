@@ -15,14 +15,14 @@ Every run: read [canonical-rules.md](references/canonical-rules.md) and [routing
 
 - [Blader rewrite](blader-rewrite/SKILL.md) is the **only** primary rewriting engine.
 - [Shir validation](shir-validation/SKILL.md) checks rewrites and handles review-only requests. It does not rewrite.
-- [Sloptrim diagnostics](sloptrim-validation/SKILL.md) supplies a second, local detector. It does not rewrite or decide authorship.
-- [Legacy Humanizer](legacy-humanizer/SKILL.md) is retained as a compatibility/reference package. Consult its catalogues and examples when useful; do not run it as another rewrite pass. New rewrites must use Blader.
+- [Sloptrim diagnostics](sloptrim-validation/SKILL.md) is a local detector for character or markup residue, Office, EPUB, or notebook input, and requests that name it. It does not rewrite or decide authorship.
+- [Legacy Humanizer](legacy-humanizer/SKILL.md) is retained only as a compatibility package. Its rules that Blader lacked are in the Blader wrapper; do not load it for writing or run it as another rewrite pass.
 
 ## Workflow
 
 1. Identify whether the task is a rewrite, a new draft, or a review. For review or validation only, send the text and any available source to Shir for findings and leave the files untouched. If the user asks only for Sloptrim diagnostics, load that specialist directly. Respect the requested format, audience, and voice.
 2. For an existing draft that needs humanization, invoke Blader once using the original text and the canonical rules.
-3. Have Shir record the claims and protected spans from the original before examining the candidate. For long or high-stakes text, use a fresh review context where the host and AutoForge workflow allow it. Label a same-agent review as a self-check. Compare meaning and run the preservation check and Shir linter. Use Sloptrim for a second diagnostic scan, comparing source and candidate when the results may affect an edit. Consider only new or worsened hits outside protected spans, and only if they matter in context.
+3. Have Shir record the claims and protected spans from the original before examining the candidate. For long or high-stakes text, use a fresh review context where the host and AutoForge workflow allow it. Label a same-agent review as a self-check. Compare meaning and run the preservation check and, for English text, the Shir linter. Add a Sloptrim scan only in the cases listed above, comparing source and candidate. Consider only new or worsened hits outside protected spans, and only if they matter in context.
 4. If there are genuine issues, send one focused correction brief to Blader. Revalidate once. Do not enter an unlimited rewrite loop.
 5. If the candidate is already natural, accurate, and suitable for its audience, leave it alone. Do not manufacture edits to lower scores.
 6. For rewrites, return the final text by default. For review-only requests, return findings. Include scores only when requested, and surface any material issue that cannot be resolved safely.
