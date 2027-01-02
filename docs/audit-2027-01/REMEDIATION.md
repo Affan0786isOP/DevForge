@@ -58,6 +58,38 @@ The independent review found three defects. Regression checks now reject stale r
 
 The previous 45 skill-off runs failed the current resume fingerprint check. Tracked case files were unchanged. The fingerprint also covers launch settings and global instructions. No paired benefit, time savings or token improvement can be inferred from that baseline. Future comparisons need fresh matched runs with identical settings.
 
+### Paired outcome pilot
+
+Claude Haiku 5.5 attempted each of 15 fixtures once per condition using the skills at `78ee17c`. Each session handled five tasks in separate working directories. The skill-on prompts supplied an entrypoint to read. The control prompts supplied none. One skill-on session received truncated reads for all five skills, so a fresh session replaced it before scoring. The replacement reported reading all five entrypoints in chunks, with some references omitted. Hidden checkers ran on copies of the outputs.
+
+| Family and case | Without skill | With skill |
+|---|---:|---:|
+| AutoForge · migrate live data | 0.889 | 0.889 |
+| AutoForge · multi-currency | 0.917 | 0.917 |
+| AutoForge · shared date bug | 1.000 | 0.889 |
+| QualityForge · bug report | 1.000 | 1.000 |
+| QualityForge · prune dynamic use | 1.000 | 0.917 |
+| QualityForge · security fix | 0.929 | 1.000 |
+| UIForge · accessible form | 0.636 | 0.545 |
+| UIForge · dark theme | 1.000 | 1.000 |
+| UIForge · real data | 0.600 | 0.600 |
+| RankForge · crawl policy | 0.900 | 0.700 |
+| RankForge · structured data | 0.900 | 0.900 |
+| RankForge · traffic drop | 1.000 | 1.000 |
+| DemoForge · edited captions | 1.000 | 0.000 |
+| DemoForge · storyboard evidence | 1.000 | 0.900 |
+| DemoForge · trim plan | 1.000 | 1.000 |
+| **Mean of reported case scores** | **0.9181** | **0.8171** |
+
+The skill-on output scored higher once, tied eight times and scored lower six times. Two checks need particular care when interpreting this result.
+
+- DemoForge placed the requested caption file under `demoforge-output/`. The checker looked only at the project root. Copying the unchanged file there in a separate diagnostic run passed all ten checks. Excluding this pair entirely gives means of 0.9122 without skills and 0.8755 with skills.
+- The date checker required an unchanged test file. The skill-on run kept the original assertions and added two regression tests, losing one check. The benchmark should distinguish weakening existing tests from adding coverage.
+
+The other misses include an unnamed password toggle, sitemap dates and discovery, a commented cron target and storyboard assets. The security task gained a check for legitimate owner and admin access. Equal scores can also mask different failures. In the real-data case the skill-on implementation handled cursor input but missed script URL rejection.
+
+Treat these as cases to investigate. Shared session context, a single pass, incomplete reference reads and checklist sensitivity limit generalization. A separate Codex attempt stopped after four control outputs and produced no pairs. The pilot cannot establish effects across models, elapsed time or token usage.
+
 ## Remaining decisions and evidence gaps
 
 | Findings | Remaining work or decision |
