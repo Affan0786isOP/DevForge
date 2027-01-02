@@ -44,15 +44,24 @@ the design's music `stretch` to `none` or select a compatible FFmpeg build.
 Earshot declares Python >=3.10 and core dependencies including scientific audio packages. The `listen` extra adds CPU PyTorch and Transformers, and `images` adds the image-report tooling. The vendored real-sound scripts also require pyloudnorm. This is a substantial optional install, not a
 dependency of DevForge itself.
 
-Clone the exact release outside the project repository and create its venv:
+Fetch the release commit, not the tag (a tag can be moved), outside the project
+repository, then create its venv. The commands stop at the first failure:
 
 ```bash
-mkdir -p "$HOME/.cache/devforge"
-git clone --depth 1 --branch v1.0.0 https://github.com/Leonxlnx/earshot.git "$HOME/.cache/devforge/earshot"
-uv sync --project "$HOME/.cache/devforge/earshot" --python 3.12 --extra listen --extra images
-uv pip install --python "$HOME/.cache/devforge/earshot/.venv/bin/python" pyloudnorm
-"$HOME/.cache/devforge/earshot/.venv/bin/python" -m earshot doctor
+EARSHOT="$HOME/.cache/devforge/earshot"
+SHA=7a7f7c5c70d4a763a1eca4b3666af7c77e313f97
+git init -q "$EARSHOT" &&
+git -C "$EARSHOT" fetch -q --depth 1 https://github.com/Leonxlnx/earshot.git "$SHA" &&
+git -C "$EARSHOT" checkout -q --detach "$SHA" &&
+test -z "$(git -C "$EARSHOT" status --porcelain --untracked-files=no)" &&
+uv sync --project "$EARSHOT" --python 3.12 --extra listen --extra images &&
+uv pip install --python "$EARSHOT/.venv/bin/python" pyloudnorm==0.2.0 &&
+"$EARSHOT/.venv/bin/python" -m earshot doctor
 ```
+
+On Windows, the venv interpreter is `.venv/Scripts/python.exe` in place of
+`.venv/bin/python`. The commit pins Earshot's own code. It ships no lockfile, so
+`uv` resolves its dependencies when you install them.
 
 Set `{{PY}}` in the upstream real-sound instructions to:
 
