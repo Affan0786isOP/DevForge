@@ -1,9 +1,6 @@
 # The decision sheet
 
-Fill this before writing markup. It exists because the only intervention with measured support is
-front-loading constraints into the first generation — correcting afterwards underperforms starting
-from a stronger instruction, and the generic result is the *mode* of the distribution, so
-regenerating and raising temperature do not escape it.
+Fill this before writing markup. Front-loading constraints into the first generation works better than trying to correct inherited defaults afterwards; retrying or raising temperature tends to reproduce the same generic patterns.
 
 Each line below names an axis a brief typically leaves open. An open axis requires a deliberate, product-specific decision; do not inherit a generic style preset or a value merely because it appears in another reference.
 

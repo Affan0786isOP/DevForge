@@ -10,7 +10,7 @@
 - Select typographic roles first. One family may serve display and text; multiple families need a reason.
 - Choose one primary radius and a coherent nesting rule. Do not import a radius ladder by habit.
 - Choose one elevation model for each surface: tonal separation, border or shadow. Layer them only when the result has a clear visual purpose.
-- Describe the motion intent and trigger only. Motion Engineering owns timing, easing, spring behavior and implementation; do not define a second curve or duration system here.
+- Describe the motion intent and trigger only. AnimForge owns timing, easing, spring behavior and implementation; do not define a second curve or duration system here.
 
 ## Example token shape
 

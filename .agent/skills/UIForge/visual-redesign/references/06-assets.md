@@ -54,7 +54,7 @@ The placeholder services are the most identifiable artifacts in generated work:
 | Service | What it produces |
 |---|---|
 | `placehold.co` | A grey rectangle printing its own pixel dimensions |
-| `source.unsplash.com/random` | A different photo every load — three unrelated crops in a testimonial row |
+| `source.unsplash.com/random` | Unreliable legacy endpoint (returned HTTP 503 when checked 2 Jan 2027), producing broken images instead of photos |
 | `i.pravatar.cc`, `api.dicebear.com` | Avatar rows with identical framing that read as a stock strip |
 | `github.com/shadcn.png` | One recognisable person's face on thousands of unrelated products |
 
