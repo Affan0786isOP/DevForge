@@ -7,7 +7,7 @@ import { fetchMedia } from "../../../scripts/lib/media-fetch.mjs";
 //        Direct v3 REST (NOT `hyperframes tts`, which in the published build is
 //        Kokoro-only and silently ignores a HeyGen key). Returns word_timestamps
 //        in the same call, so no separate transcribe pass.
-//   2. ElevenLabs         — $ELEVENLABS_API_KEY + `pip install elevenlabs`. No
+//   2. ElevenLabs         — $ELEVENLABS_API_KEY + `pip install elevenlabs==2.86.0`. No
 //        word timings → caller chains transcribeWav().
 //   3. Kokoro-82M (local) — always available, via the published `hyperframes tts`
 //        CLI. No word timings → caller chains transcribeWav().
@@ -16,6 +16,7 @@ import { fetchMedia } from "../../../scripts/lib/media-fetch.mjs";
 // by the CLI — see the note above.
 
 import { spawn, spawnSync } from "node:child_process";
+import "../../../scripts/lib/windows-exe-search.mjs";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -278,10 +279,14 @@ export async function synthesizeOne({
   }
   // kokoro — via the published CLI; --output is relative to the project dir.
   const wavRel = relTo(hyperframesDir, wavAbs);
-  const args = ["hyperframes", "tts", writeTmpText(text), "--voice", voiceId, "--output", wavRel];
+  const args = ["--no-install", "hyperframes", "tts", writeTmpText(text), "--voice", voiceId, "--output", wavRel];
   if (lang !== "en") args.push("--lang", lang);
   const r = await spawnP("npx", args, { cwd: hyperframesDir });
-  return synthResult(r, wavAbs, "kokoro (npx hyperframes tts)");
+  return synthResult(
+    r,
+    wavAbs,
+    "kokoro (npx hyperframes tts; HyperFrames is not downloaded for you: npm i -D hyperframes@0.10.63)",
+  );
 }
 
 // Shape a spawn result into { ok, words, error }, naming why on failure so the
@@ -350,7 +355,7 @@ export async function synthesizeHeygen({ text, voiceId, lang, speed, wavAbs }, d
 export async function transcribeWav({ wavRel, lang = "en", hyperframesDir }) {
   const model = lang === "en" ? "small.en" : "small";
   const td = mkdtempSync(join(tmpdir(), "hf-trans-"));
-  const args = ["hyperframes", "transcribe", wavRel, "--model", model, "--dir", td];
+  const args = ["--no-install", "hyperframes", "transcribe", wavRel, "--model", model, "--dir", td];
   if (lang !== "en") args.push("--language", lang);
   const r = await spawnP("npx", args, { cwd: hyperframesDir });
   let words = null;
@@ -362,6 +367,8 @@ export async function transcribeWav({ wavRel, lang = "en", hyperframesDir }) {
         if (Array.isArray(arr) && arr.length) words = arr;
       } catch {}
     }
+  } else {
+    console.error("[media-use] hyperframes transcribe failed; HyperFrames is not downloaded for you: npm i -D hyperframes@0.10.63");
   }
   rmSync(td, { recursive: true, force: true });
   return words;

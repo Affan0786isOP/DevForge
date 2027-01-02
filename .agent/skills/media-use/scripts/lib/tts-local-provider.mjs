@@ -1,8 +1,11 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { execFileSync } from "node:child_process";
+import "./windows-exe-search.mjs";
 import { existsSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { resolveSpawnCommand } from "../../audio/scripts/lib/tts.mjs";
+import { installedHyperframes, kokoroModelCached } from "./installed-hyperframes.mjs";
 
 // Local voiceover via the packaged Kokoro-82M TTS (the `hyperframes tts` CLI),
 // the free/private default now that HeyGen TTS costs wallet credits. Kokoro runs
@@ -40,20 +43,37 @@ export async function localTtsGenerate(
   pathExists = existsSync,
 ) {
   const outPath = join(tmpdir(), `media-use-kokoro-${process.pid}-${Date.now()}.wav`);
-  const argv = ["hyperframes", "tts", intent, "--output", outPath];
+  const argv = ["tts", intent, "--output", outPath];
   if (ctx?.voice) argv.push("--voice", ctx.voice);
   if (ctx?.lang && ctx.lang !== "en") argv.push("--lang", ctx.lang);
-  // On Windows a bare "npx" is npx.cmd, which execFileSync cannot exec
-  // (spawnSync npx ENOENT) — resolveSpawnCommand reroutes it through
-  // node + npx-cli.js, same as the audio engine's TTS spawns.
-  const resolved = resolveSpawnCommand(
-    "npx",
-    argv,
-    { encoding: "utf8", timeout: 300000, stdio: ["ignore", "pipe", "pipe"] },
-    platform,
-    env,
-    pathExists,
-  );
+  const opts = { encoding: "utf8", timeout: 300000, stdio: ["ignore", "pipe", "pipe"] };
+  let resolved;
+  if (ctx?.localOnly) {
+    // No npx and no download: only what is already on this machine.
+    const cli = installedHyperframes(ctx.projectDir || process.cwd(), env);
+    if (!cli || !kokoroModelCached(env)) {
+      console.error(
+        "media-use: local voice unavailable under --local-only: " +
+          (cli
+            ? "the Kokoro model is not cached yet. Run one voice resolve without --local-only."
+            : "hyperframes is not installed. Install it yourself: npm i -D hyperframes@0.10.63"),
+      );
+      return null;
+    }
+    const offline = { HYPERFRAMES_NO_UPDATE_CHECK: "1", HYPERFRAMES_NO_AUTO_INSTALL: "1" };
+    resolved = {
+      cmd: process.execPath,
+      args: [cli, ...argv],
+      opts: { ...opts, env: { ...env, ...offline } },
+    };
+  } else {
+    // --no-install: never download the CLI without the person agreeing.
+    // On Windows a bare "npx" is npx.cmd, which execFileSync cannot exec
+    // (spawnSync npx ENOENT) — resolveSpawnCommand reroutes it through
+    // node + npx-cli.js, same as the audio engine's TTS spawns.
+    const npxArgv = ["--no-install", "hyperframes", ...argv];
+    resolved = resolveSpawnCommand("npx", npxArgv, opts, platform, env, pathExists);
+  }
   if (!resolved) {
     // npx-on-win32 with no resolvable npx-cli.js — same terminal condition
     // spawnP warns about. Fall through to the next provider rather than crash.
@@ -72,8 +92,10 @@ export async function localTtsGenerate(
     // through to the PAID HeyGen TTS upsell when free local voice was one pip away.
     const out = `${err.stdout?.toString() ?? ""}${err.stderr?.toString() ?? ""}`.trim();
     const hint = /not installed|pip install kokoro/i.test(out)
-      ? "install for free on-device voice: pip install kokoro-onnx soundfile (or set HYPERFRAMES_PYTHON to a venv that has it)"
-      : out.slice(-200) || err.message;
+      ? "install for free on-device voice: pip install kokoro-onnx==0.7.0 soundfile==0.14.0 (or set HYPERFRAMES_PYTHON to a venv that has it)"
+      : /canceled due to missing packages/i.test(out)
+        ? "hyperframes is not installed. Install it yourself: npm i -D hyperframes@0.10.63"
+        : out.slice(-200) || err.message;
     console.error(`media-use: local voice not enabled (kokoro). ${hint}`);
     return null;
   }

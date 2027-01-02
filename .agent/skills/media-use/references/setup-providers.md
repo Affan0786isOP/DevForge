@@ -1,3 +1,5 @@
+<!-- Modified by DevForge from heygen-com/hyperframes. -->
+
 # Setup and providers — install, auth, RAM ladders, forcing a provider
 
 ## Setup — install heygen first (free-usage path)
@@ -50,6 +52,12 @@ provider recipes.
 leaving the project + global cache and any installed local provider. For
 HeyGen-only types, that means no fresh resolve.
 
+HyperFrames is never downloaded for you (`npx --no-install`); if it is missing,
+install it yourself with `npm i -D hyperframes@0.10.63`. Under `--local-only`
+local voice needs both an installed CLI and an already cached Kokoro model, and
+local models are run with `HF_HUB_OFFLINE=1`, so missing weights fail instead of
+downloading.
+
 ## CLI tools used (what to run, and how to enable each)
 
 `resolve` auto-cascades; each provider shells one CLI. HeyGen is the
@@ -65,8 +73,8 @@ private, on-device path instead of or ahead of HeyGen for that type. Only
 | `heygen`           | catalog (bgm/sfx/image/icon) + TTS (voice) + avatar video — the free-usage path | install through [verified HeyGen release instructions](https://developers.heygen.com/cli), then `heygen auth login --oauth` (needs >= v0.3.0) |
 | `mflux-generate`   | local image gen (FLUX), best-for-RAM                                            | `uv venv ~/.venvs/mflux && VIRTUAL_ENV=~/.venvs/mflux uv pip install mflux==0.9.6`                                                            |
 | `codex`            | image gen upsell (ChatGPT sub)                                                  | Codex CLI, logged in via ChatGPT (owns its own auth)                                                                                          |
-| `parakeet-mlx`     | local transcription (default ASR, best)                                         | `uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx`                                                      |
-| `ltx-2-mlx`        | local video gen                                                                 | `git clone https://github.com/dgrauet/ltx-2-mlx && cd ltx-2-mlx && uv sync --all-extras`                                                      |
+| `parakeet-mlx`     | local transcription (default ASR, best)                                         | `uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx==0.8.2`                                                      |
+| `ltx-2-mlx`        | local video gen                                                                 | `git clone https://github.com/dgrauet/ltx-2-mlx --branch v0.19.4 --depth 1 && cd ltx-2-mlx && uv sync --all-extras`                                                      |
 | `npx hyperframes`  | Kokoro TTS (voice), whisper.cpp (transcribe fallback), remove-background        | via the hyperframes CLI; whisper.cpp is built on first use (Homebrew on macOS, else git+cmake), models download from HuggingFace              |
 
 The RAM-graded local-model shortlist + exact per-tier install/invoke lives in

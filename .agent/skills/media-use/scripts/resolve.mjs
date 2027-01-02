@@ -2,6 +2,7 @@
 // Modified by DevForge: suppress telemetry and remote inputs in offline mode.
 
 import { spawnSync } from "node:child_process";
+import "./lib/windows-exe-search.mjs";
 import { existsSync, statSync, writeFileSync, renameSync, rmSync } from "node:fs";
 import { resolve, join, extname, basename } from "node:path";
 import { parseArgs } from "node:util";
@@ -135,7 +136,11 @@ Options:
 
 // This single-invocation CLI also calls helpers that send their own telemetry.
 // Set the inherited opt-out before any dispatch, including early CLI branches.
-if (args["local-only"]) process.env.HYPERFRAMES_NO_TELEMETRY = "1";
+if (args["local-only"]) {
+  process.env.HYPERFRAMES_NO_TELEMETRY = "1";
+  // Local model runners (mflux, LTX) would otherwise fetch missing weights.
+  process.env.HF_HUB_OFFLINE = "1";
+}
 
 const projectDir = resolve(args.project);
 const type = args.type;
