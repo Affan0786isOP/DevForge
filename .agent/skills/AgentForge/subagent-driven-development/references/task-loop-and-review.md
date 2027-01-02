@@ -18,6 +18,8 @@ header and one completion line per accepted task:
 ```text
 # SDD ledger — plan: <plan-file>
 Task <N>: complete (commits <BASE>..<HEAD>, tests: <command> → <result>)
+Task <N>: Ruling: <what you decided> — <why> — <what it costs if wrong>
+Task <N>: tried <approach> — failed: <why>
 ```
 
 Before Task 1 and whenever an executor changes, open the existing ledger.
@@ -51,7 +53,7 @@ diff with the host's Git tools. Preserve the same acceptance and isolation
 requirements.
 
 ## Implementer contract
-The implementer asks about consequential ambiguity, changes only assigned scope, follows project conventions and required development practices, runs relevant checks, and self-reviews its diff. Record the failing and passing checks when test-first work is required. It does not spawn workers or reviewers. It reports DONE, DONE_WITH_CONCERNS, BLOCKED, or NEEDS_CONTEXT and provides changed paths, tests with exact commands/results, evidence, concerns, and change identifiers.
+The implementer asks the coordinator about consequential ambiguity, changes only assigned scope, follows project conventions and required development practices, runs relevant checks, and self-reviews its diff. Record the failing and passing checks when test-first work is required. It does not spawn workers or reviewers. It reports DONE, DONE_WITH_CONCERNS, BLOCKED, or NEEDS_CONTEXT and provides changed paths, tests with exact commands/results, evidence, concerns, and change identifiers.
 
 ## Independent review
 A separate read-only reviewer receives the brief, constraints, report, and exact diff/base/head with full commit messages. It checks:
@@ -63,7 +65,7 @@ A separate read-only reviewer receives the brief, constraints, report, and exact
 Findings identify path and line/hunk, impact, severity, and evidence needed to resolve them. Distinguish blocking defects from minor suggestions.
 
 ## Fix and re-review
-Return actionable findings to the implementer. The implementer fixes the agreed scope, reruns tests covering amended code, and appends commands/results to the report. A separate re-reviewer checks every finding against the fix diff and looks for regressions introduced by that fix. It does not reopen unrelated code. After three fix/re-review rounds by default, the coordinator adjudicates or escalates. Unresolved blocking findings prevent acceptance.
+Return actionable findings to the implementer. The implementer fixes the agreed scope, reruns tests covering amended code, and appends commands/results to the report. A separate re-reviewer checks every finding against the fix diff and looks for regressions introduced by that fix. It does not reopen unrelated code. After three fix/re-review rounds by default, the coordinator adjudicates: it dismisses a wrong finding with a ruling, or gets a real one fixed by a fresh fixer. It asks the user only for the [four stops](../SKILL.md#unattended-execution). Unresolved blocking findings prevent acceptance.
 
 ## Acceptance record
 Record task ID, accepted change/commit, spec and quality verdicts, tests/evidence, rulings, deferred minor findings, and follow-up dependencies. Accept only when required criteria are met and findings are resolved or explicitly dispositioned by the coordinator.
