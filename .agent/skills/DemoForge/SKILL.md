@@ -1,6 +1,6 @@
 ---
 name: demoforge
-description: Produce polished, editor-grade videos from project material using autonomous creative direction, bespoke editing, HyperFrames, and existing media skills. Use for "/demoforge", launch-video requests, or showing off a project.
+description: "Make, edit and finish videos. Use for launch and product videos, demos, trailers and social clips, and for any change to an existing video, recording, screencast or tutorial: trim, cut, join, speed up, hold a frame, reframe, zoom, blur or hide something on screen, callouts, captions, watermark, webcam overlay, device frame, stabilise, match colour, clean up or extract its sound, translate, convert, compress or export a poster frame. Also plans what to capture for a demo. Use media-use instead to find, license or generate a separate asset such as music, a photo, an icon or a logo."
 ---
 
 # DemoForge

@@ -1,6 +1,6 @@
 ---
 name: media-use
-description: Source and freeze reusable media assets for any project, including HyperFrames. Resolve BGM, SFX, image, icon, brand logo, voice, color grade, or LUT into a frozen local file or paste-ready block + ledger record (one verb, `resolve`); generate via TTS / music / image models when the catalog misses; produce voiceover, transcription, captions, and background removal through one shared audio engine; operate on media (cut / reframe / transform); and reuse assets across projects. Also use for vague feedback that real footage looks dark, flat, boring, should feel retro/camcorder/print/ASCII, needs privacy, or needs a media reveal.
+description: "Find, license, generate and save individual media assets for any project: music, sound effects, stock photos and footage, illustrations, icons, official brand logos, textures, fonts, 3D models and voice clips, with their source recorded. Also checks whether a licence allows a use, adjusts the look of a photo or clip (exposure, colour, retro or print effects), removes backgrounds and transcribes audio. Use demoforge instead to edit, assemble or export a video or recording."
 ---
 
 <!-- Modified by DevForge: telemetry consent and offline behavior. -->
