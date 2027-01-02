@@ -30,8 +30,8 @@ test("ordinary media still opens; a playlist dressed as media does not", { skip:
     const audio = ["-i", "sine=d=1"];
     const files = [
       ...["a.mp4", "a.mov", "a.webm", "a.mkv", "a.gif", "a.ts"].map((n) => make(n, ...video)),
-      ...["a.png", "a.jpg", "a.webp"].map((n) => make(n, ...video, "-frames:v", "1")),
-      ...["a.wav", "a.mp3", "a.m4a", "a.flac", "a.ogg"].map((n) => make(n, ...audio)),
+      ...["a.png", "a.jpg", "a.webp", "a.ico", "a.ppm"].map((n) => make(n, ...video, "-frames:v", "1")),
+      ...["a.wav", "a.mp3", "a.m4a", "a.flac", "a.ogg", "a.au"].map((n) => make(n, ...audio)),
     ];
     const ffprobe = (file) =>
       spawnSync("ffprobe", ["-v", "error", "-show_format", ...literalInputArgs(file), "--", file]);

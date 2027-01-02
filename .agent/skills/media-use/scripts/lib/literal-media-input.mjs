@@ -11,6 +11,7 @@ const MEDIA_FORMATS = [
   "wav,w64,mp3,flac,aac,aiff,caf,amr,ac3,eac3,dts,yuv4mpegpipe",
   "gif,apng,image2,png_pipe,jpeg_pipe,webp_pipe,bmp_pipe,tiff_pipe,svg_pipe",
   "exr_pipe,psd_pipe,qoi_pipe,hdr_pipe,dpx_pipe,jpegxl_pipe",
+  "ico,mjpeg,au,ape,wv,tta,ppm_pipe,pgm_pipe,pbm_pipe,pam_pipe",
 ].join(",");
 
 export function assertLiteralMediaPath(path) {
