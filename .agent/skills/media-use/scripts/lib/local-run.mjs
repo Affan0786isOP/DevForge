@@ -1,4 +1,8 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { execFileSync } from "node:child_process";
+import { accessSync, constants } from "node:fs";
+import { delimiter, isAbsolute, join } from "node:path";
+import "./windows-exe-search.mjs";
 import { selectModel, selectModelLadder } from "./local-models.mjs";
 import { probeSpecs } from "./specs.mjs";
 
@@ -19,15 +23,35 @@ import { probeSpecs } from "./specs.mjs";
 // produces a confusing error instead of a clean recommend.
 
 function defaultWhich(bin) {
-  execFileSync("command", ["-v", bin], { stdio: "ignore", shell: true });
+  // No shell. On Windows only .exe/.com can be started without one.
+  const names = process.platform === "win32" ? [`${bin}.exe`, `${bin}.com`] : [bin];
+  const found = (process.env.PATH || "").split(delimiter).some((dir) =>
+    names.some((name) => {
+      if (!isAbsolute(dir)) return false;
+      try {
+        accessSync(join(dir, name), constants.X_OK);
+        return true;
+      } catch {
+        return false;
+      }
+    }),
+  );
+  if (!found) throw new Error(`${bin} not found on PATH`);
 }
 
-function defaultExec(cmd) {
-  execFileSync(cmd, { stdio: ["ignore", "pipe", "pipe"], shell: true, timeout: 600000 });
+function defaultExec(bin, args) {
+  execFileSync(bin, args, { stdio: ["ignore", "pipe", "pipe"], timeout: 600000 });
 }
 
-const fill = (tpl, vars) =>
-  tpl.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? String(vars[k]) : ""));
+// The template is split first and filled second, so a value is always exactly
+// one argument and is never read by a shell.
+const toArgv = (tpl, vars) =>
+  tpl
+    .trim()
+    .split(/\s+/)
+    .map((token) =>
+      token.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? String(vars[k]) : "")),
+    );
 
 export function runLocalModel(capability, opts = {}) {
   const {
@@ -47,7 +71,7 @@ export function runLocalModel(capability, opts = {}) {
   // what gets reported, since by then nothing local ran.
   let lastFailure = null;
   for (const model of ladder) {
-    const bin = model.invoke.split(/\s+/)[0];
+    const [bin, ...args] = toArgv(model.invoke, vars);
     try {
       which(bin);
     } catch {
@@ -61,7 +85,7 @@ export function runLocalModel(capability, opts = {}) {
       continue;
     }
     try {
-      exec(fill(model.invoke, vars));
+      exec(bin, args);
     } catch (e) {
       lastFailure = {
         recommend: "install",

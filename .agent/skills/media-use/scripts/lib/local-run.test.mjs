@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { runLocalModel } from "./local-run.mjs";
@@ -26,19 +27,23 @@ test("recommends install when the tool is not on PATH", () => {
 });
 
 test("runs the model and returns the output path when installed", () => {
-  let ran = "";
+  let ran;
+  // Spaces, quotes and shell punctuation must arrive as one unchanged argument.
+  const text = `hello "world"; $(id) & echo %PATH% 'x' | y`;
+  const out = "/tmp/my voice/v.wav";
   const r = runLocalModel("tts", {
     specs: strongCpu,
     which: ok,
-    exec: (cmd) => {
-      ran = cmd;
+    exec: (bin, args) => {
+      ran = [bin, ...args];
     },
-    vars: { text: "hello world", voice: "af_heart", out: "/tmp/v.wav" },
+    vars: { text, voice: "af_heart", out },
   });
   assert.equal(r.model, "kokoro");
-  assert.equal(r.out, "/tmp/v.wav");
-  assert.match(ran, /hello world/, "invoke template filled with vars");
-  assert.match(ran, /\/tmp\/v\.wav/);
+  assert.equal(r.out, out);
+  assert.deepEqual(ran, [
+    "python", "-m", "kokoro", "--text", text, "--voice", "af_heart", "--out", out,
+  ]);
 });
 
 test("a failing run degrades to an install recommendation, never throws", () => {
@@ -64,8 +69,8 @@ test("a tier whose tool is missing demotes to the next tier that fits", () => {
     which: (bin) => {
       if (bin === "fish-speech") throw new Error("not found");
     },
-    exec: (cmd) => {
-      ran = cmd;
+    exec: (bin, args) => {
+      ran = [bin, ...args].join(" ");
     },
     vars: { text: "hello", voice: "af_heart", out: "/tmp/v.wav" },
   });

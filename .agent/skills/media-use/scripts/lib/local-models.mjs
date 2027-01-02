@@ -1,3 +1,4 @@
+// Modified by DevForge from heygen-com/hyperframes.
 // Declarative table of USER-INSTALLED local models, for the spec-gated fallback.
 //
 // These models run on the user's own machine for their own use; media-use
@@ -28,7 +29,7 @@ const MODELS = {
       sizeMB: 330,
       needs: { ramMB: 2048, gpu: false },
       wordTimestamps: "native",
-      install: "pip install kokoro",
+      install: "pip install kokoro==0.9.4",
       invoke: "python -m kokoro --text {text} --voice {voice} --out {out}",
       notes: "CPU, faster-than-realtime, native per-word timestamps. Default floor.",
     },
@@ -38,7 +39,7 @@ const MODELS = {
       sizeMB: 1100,
       needs: { ramMB: 16000, gpu: true, vramMB: 12000 },
       wordTimestamps: "whisperx", // needs forced alignment (run ASR over output)
-      install: "pip install fish-speech",
+      install: "pip install fish-speech==0.1.0",
       invoke: "fish-speech synth --text {text} --ref {ref} --out {out}",
       notes: "Expressive zero-shot voice cloning; meeting pick. WhisperX for word timing.",
     },
@@ -64,7 +65,7 @@ const MODELS = {
       wordTimestamps: "tokens", // sub-word tokens; merged to words by parakeet-words.mjs
       repo: "mlx-community/parakeet-tdt-0.6b-v3",
       install:
-        "uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx",
+        "uv venv ~/.venvs/parakeet && VIRTUAL_ENV=~/.venvs/parakeet uv pip install parakeet-mlx==0.8.2",
       invoke:
         "parakeet-mlx {audio} --model mlx-community/parakeet-tdt-0.6b-v3 --output-format json --output-dir {outdir}",
       notes:
@@ -77,7 +78,7 @@ const MODELS = {
       sizeMB: 1500,
       needs: { ramMB: 4096, gpu: false },
       wordTimestamps: "native", // faster-whisper + wav2vec2 forced alignment
-      install: "pip install whisperx",
+      install: "pip install whisperx==3.8.6",
       invoke: "whisperx {audio} --output_format json --out {out}",
       notes:
         "CPU-only fallback (no GPU): faster-whisper + wav2vec2 forced alignment, native word timestamps. The packaged `hyperframes transcribe` (whisper.cpp) is the zero-setup baseline below this.",
@@ -93,16 +94,6 @@ const MODELS = {
       install: "brew install real-esrgan-ncnn-vulkan  # or download the ncnn binary",
       invoke: "realesrgan-ncnn-vulkan -i {in} -o {out} -s 4",
       notes: "ncnn-vulkan binary, CPU-capable. GFPGAN for faces.",
-    },
-    {
-      id: "seedvr2",
-      tier: "large",
-      sizeMB: 6000,
-      needs: { ramMB: 24000, gpu: true, vramMB: 16000 },
-      wordTimestamps: false,
-      install: "pip install seedvr2",
-      invoke: "seedvr2 upscale --in {in} --out {out}",
-      notes: "Diffusion upscaler, GPU-only. Video2X for video.",
     },
   ],
   videogen: [
@@ -131,7 +122,7 @@ const MODELS = {
       needs: { ramMB: 16384, gpu: true },
       wordTimestamps: false,
       install:
-        'git clone https://github.com/dgrauet/ltx-2-mlx && cd ltx-2-mlx && uv sync --all-extras && export PATH="$PWD/.venv/bin:$PATH"',
+        'git clone https://github.com/dgrauet/ltx-2-mlx --branch v0.19.4 --depth 1 && cd ltx-2-mlx && uv sync --all-extras && export PATH="$PWD/.venv/bin:$PATH"',
       invoke:
         "ltx-2-mlx generate --prompt {prompt} --distilled --low-ram --model dgrauet/ltx-2.3-mlx-q4 --width {w} --height {h} --frames {frames} --frame-rate 24 --output {out}",
       notes:
@@ -144,7 +135,7 @@ const MODELS = {
       needs: { ramMB: 32768, gpu: true },
       wordTimestamps: false,
       install:
-        'git clone https://github.com/dgrauet/ltx-2-mlx && cd ltx-2-mlx && uv sync --all-extras && export PATH="$PWD/.venv/bin:$PATH"',
+        'git clone https://github.com/dgrauet/ltx-2-mlx --branch v0.19.4 --depth 1 && cd ltx-2-mlx && uv sync --all-extras && export PATH="$PWD/.venv/bin:$PATH"',
       invoke:
         "ltx-2-mlx generate --prompt {prompt} --two-stage --low-ram --model dgrauet/ltx-2.3-mlx-q8 --width {w} --height {h} --frames {frames} --frame-rate 24 --output {out}",
       notes:
@@ -184,7 +175,7 @@ const MODELS = {
       needs: { ramMB: 32000, gpu: true },
       repo: "Runpod/FLUX.2-klein-4B-mflux-4bit",
       wordTimestamps: false,
-      install: "uv venv ~/.venvs/mflux && VIRTUAL_ENV=~/.venvs/mflux uv pip install mflux",
+      install: "uv venv ~/.venvs/mflux && VIRTUAL_ENV=~/.venvs/mflux uv pip install mflux==0.26.0",
       invoke:
         "mflux-generate --base-model flux2-klein-4b --path {model_path} --steps 8 --prompt {prompt} --width {w} --height {h} --seed {seed} --output {out}",
       notes:
@@ -197,7 +188,7 @@ const MODELS = {
       needs: { ramMB: 64000, gpu: true },
       repo: "Qwen/Qwen-Image",
       wordTimestamps: false,
-      install: "uv venv ~/.venvs/mflux && VIRTUAL_ENV=~/.venvs/mflux uv pip install mflux",
+      install: "uv venv ~/.venvs/mflux && VIRTUAL_ENV=~/.venvs/mflux uv pip install mflux==0.26.0",
       invoke:
         "mflux-generate --base-model qwen --steps 20 --prompt {prompt} --width {w} --height {h} --seed {seed} --output {out}",
       notes:
