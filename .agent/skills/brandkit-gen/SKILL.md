@@ -1,7 +1,7 @@
 ---
 name: brandkit-gen
 description: >-
-  Generate brand kits, logo concepts, visual identity systems, brand boards, and brand guidelines. Use for identity-studio-quality imagery or prompt blueprints (14 visual modes, multi-panel layouts, originality checks, single-panel repair). Imagery/prompts only; does not write code.
+  Generate brand kits, logo concepts, visual identity systems, color palettes, brand boards, and brand guidelines presentations. Use for identity imagery or prompt blueprints across 14 visual modes, multi-panel layouts, originality checks, and single-panel repair. Images and prompts only. No code.
 ---
 
 # Brand-Kit Image Generation
