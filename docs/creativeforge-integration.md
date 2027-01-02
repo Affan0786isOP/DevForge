@@ -37,4 +37,8 @@ One completed blind comparison used two Sol high workers, one Sol xhigh blind ju
 
 **Limits and interpretation:** This is a single replicate with a small sample (five open briefs, two controls) judged by one model judge rather than human reviewers. While guided responses scored higher on originality (+0.6) and matched on constraint preservation (5.0) and both negative controls, they scored lower on usability (-0.8) and slightly lower on specificity (-0.2). Do not claim general creative improvement from this run alone; additional replicates and human evaluation remain open.
 
+**Not reproducible:** the briefs, prompts, outputs, judge rubric, per-brief scores and exact model IDs of this run were not kept, so nobody can recompute the table.
+
+**Next comparison:** store all of those with the results. Run three arms (plain, CreativeForge without the seed, CreativeForge with the seed), at least three replicates each, with a blind pairwise judge.
+
 The original integration account predates subsequent independent review and local validation. Check actual CI outcomes; do not disable or bypass checks.

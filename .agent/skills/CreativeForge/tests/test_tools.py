@@ -43,6 +43,14 @@ class Tools(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("color: the method's own colors", result.stdout)
 
+    def test_recent_values_outside_the_pool_use_no_avoid_slot(self):
+        sys.path.insert(0, str(SCRIPTS))
+        self.addCleanup(sys.path.remove, str(SCRIPTS))
+        import seed
+        seed.RECENT["method"] = ["from another family", "a"]
+        self.addCleanup(seed.RECENT.clear)
+        self.assertEqual({seed.pick("method", ["a", "b"]) for _ in range(40)}, {"b"})
+
     def test_history_avoids_a_recent_roll(self):
         db = self.folder / "history.sqlite3"
         first = run("seed.py", "idea", "--only", "verb", "--history", db)
