@@ -6,7 +6,9 @@ Reviewed source: [fast-anything v3.5.0](https://github.com/EL4CTEO/fast-anything
 
 ## Discover first
 
-Check the existing runtime with `fast-anything --version`, `fast-anything doctor`, `fast-anything languages --json` and command help. For a source build substitute `node /absolute/path/to/dist/cli.js` for `fast-anything`. Use the same explicit project directory and runtime for each step. If the runtime, worker or workload support cannot be verified, use the project-native tools and ordinary RustForge porting guidance.
+Run `fast-anything --version` first. The commands and fields below target v3.5.0. For a different major, use its own reviewed help and schema with the [portable acceptance checks](verification-and-safety.md#acceptance-gates). Confirm compatibility before using these fields on another minor release.
+
+For v3.5.0 check `fast-anything doctor`, `fast-anything languages --json` and command help. For a source build substitute `node /absolute/path/to/dist/cli.js` for `fast-anything`. Use the same explicit project directory and runtime for each step. If the runtime, worker or workload support cannot be verified, use the project-native tools and ordinary RustForge porting guidance.
 
 Read the reported evidence level for each scan:
 
