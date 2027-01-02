@@ -1,33 +1,12 @@
----
-name: awwwards-hero-section
-description: Hero-section pipeline for building Awwwards/FWA-tier hero sections. Extracts design direction from reference images, provides six hero architectures with implementation blueprints, and enforces the fundamentals that separate award-winning heroes from generic AI output - viewport-scale typography, single focal point, extreme whitespace, tight palette. Hero-only. Pair with other skills for full pages.
----
-
 # Awwwards-Tier Hero Section
 
-> This skill is HERO-SECTION ONLY. It does not govern full pages, navigation systems, footers, or feature sections. It fires when the user asks for a hero, a landing header, an above-the-fold section, or provides reference screenshots of hero designs.
+> Hero sections only: not full pages, navigation systems, footers or feature sections.
 
 ---
 
 ## The Pipeline
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│                                                                      │
-│   BRIEF IN ──→ Phase 1: Read ──→ Phase 2: Architecture              │
-│                  (extract signals)  (pick one, commit)               │
-│                                                                      │
-│                              ──→ Phase 3: Build                      │
-│                                   (type, palette, atmosphere,        │
-│                                    motion, mobile)                   │
-│                                                                      │
-│                              ──→ Phase 4: Verify                     │
-│                                   (visual diff against reference)    │
-│                                                                      │
-│   Each phase has a ✓ Quality Gate. Failing a gate blocks the next.   │
-│                                                                      │
-└──────────────────────────────────────────────────────────────────────┘
-```
+Read (extract signals), Architecture (pick one), Build (type, palette, atmosphere, motion, mobile), then Verify (compare with the reference). Check each phase's quality gate before the next.
 
 ---
 
@@ -83,7 +62,6 @@ The heading sits centered in the viewport. A cinematic visual (3D render, produc
 [viewport container: relative, min-h-[var(--mobile-marketing-hero-min-height)], overflow-hidden]
   [background visual: absolute inset-0, object-cover or positioned 3D element]
   [content overlay: relative z-10, flex flex-col items-center justify-center text-center]
-    [optional eyebrow: small mono label]
     [H1: massive centered, max 2-3 lines]
     [optional subtext: max 20 words, muted color]
     [CTA: single pill button]
@@ -120,11 +98,11 @@ A full-viewport photograph or 3D render IS the hero. Typography is overlaid dire
   [full-bleed image: absolute inset-0, object-cover]
   [gradient scrim: absolute inset-0, bg-gradient-to-t from-black/70 via-transparent to-black/20]
   [content: absolute bottom-0 left-0 p-12 lg:p-20, z-10]
-    [H1: massive, white, mix-blend-mode: difference OR on top of scrim]
+    [H1: massive, white, on top of the scrim]
     [optional CTA]
 ```
 
-The text MUST be readable against the photo. Use either a gradient scrim layer OR `mix-blend-mode: difference` on the text (which inverts text color against the background). Scrim is safer, blend mode is bolder. On mobile, increase scrim opacity.
+The text MUST be readable against the photo. Put it on a gradient scrim or a solid plate and check contrast over the lightest and darkest areas behind it at each breakpoint. `mix-blend-mode: difference` is not a way to get legibility: over mid-grey it leaves white text near 1:1. Use it only as an effect on artwork whose tones are known and contrast-checked. On mobile, increase scrim opacity.
 
 ---
 
@@ -137,11 +115,11 @@ Typography IS the visual. There is no hero image. The heading itself, at viewpor
 ```
 [viewport container: min-h-[var(--mobile-marketing-hero-min-height)], flex flex-col justify-between p-8 lg:p-16]
   [top: nav or micro-label]
-  [center: H1 at viewport-scale (10vw-15vw), possibly split into multiple positioned lines]
+  [center: H1 at display scale, possibly split into multiple positioned lines]
   [bottom: CTA or micro-metadata strip]
 ```
 
-Use `font-size: clamp(4rem, 12vw, 16rem)`. Words can be positioned with `text-align: left` on line 1, `text-align: right` on line 2, creating diagonal visual flow. Mix `font-weight: 900` with `font-weight: 300` or `font-style: italic` within the same heading using `<span>` wrappers.
+Start from `font-size: clamp(3rem, 1rem + 7vw, 6rem)` and keep the zoom rule under the heading blueprint. Words can be positioned with `text-align: left` on line 1, `text-align: right` on line 2, creating diagonal visual flow. Mix `font-weight: 900` with `font-weight: 300` or `font-style: italic` within the same heading using `<span>` wrappers.
 
 ---
 
@@ -247,7 +225,7 @@ Hero headings are not "big text." They are architectural elements that structure
    Tune the type size, weight, tracking and leading to the selected face,
    actual copy, script, viewport and composition. No lower bound is universal. */
 .hero-heading {
-  font-size: clamp(2rem, 7vw, 8rem); /* starting point; adjust lower bound to fit the brief */
+  font-size: clamp(2.25rem, 1.25rem + 4vw, 5.5rem); /* starting point; adjust to fit the brief */
   font-weight: 500; /* example only; use the chosen display role's appropriate weight */
   letter-spacing: -0.02em; /* example only; tune optically */
   line-height: 1.05; /* example only; avoid clipping the chosen face and script */
@@ -257,18 +235,20 @@ Hero headings are not "big text." They are architectural elements that structure
 
 /* For 1–3 word headings, a larger scale may fit; do not force it */
 .hero-heading--short {
-  font-size: clamp(3rem, 14vw, 18rem); /* example only; tune the lower bound */
+  font-size: clamp(3rem, 1rem + 8vw, 6rem); /* example only; tune the lower bound */
   letter-spacing: -0.02em; /* example only; tune optically */
   line-height: 1.0; /* example only; avoid clipping */
 }
 ```
 
+**Zoom rule for fluid type:** put a `rem` term in the middle value and keep the maximum at no more than 2.5 times the minimum, then check at 200% browser zoom. Viewport units alone stop text from resizing with zoom ([WCAG failure F94](https://www.w3.org/WAI/WCAG22/Techniques/failures/F94) of 1.4.4). Go above a 6rem maximum only when the project's design system calls for it.
+
 **Supporting text hierarchy:**
 
 | Element | Specification |
 |---|---|
-| **Eyebrow** (optional, above heading) | Use only when it carries useful context or navigation. Sentence case is the default; uppercase with tracking is an intentional style choice, not a required hero ingredient. |
-| **Subtext** (below heading) | `font-size: clamp(1rem, 1.25vw, 1.25rem)`, `max-width: 45ch`, `line-height: 1.6`, muted color. Keep it concise without deleting necessary information. |
+| **Eyebrow** (above heading) | Omit by default. Keep one only when the user or the project's existing design system already uses it. |
+| **Subtext** (below heading) | `font-size: clamp(1rem, 0.75rem + 0.5vw, 1.25rem)`, `max-width: 45ch`, `line-height: 1.6`, muted color. Keep it concise without deleting necessary information. |
 | **CTA button** | Choose a control shape that belongs to the design system. Sentence case is the default; uppercase or a pill shape is optional when supported by the brand and reference. Use the number of actions the task needs; don't remove a useful secondary action just to satisfy a template. |
 
 ---
@@ -299,7 +279,7 @@ Prefer a compact, coherent palette in the hero. Three hues is a useful starting 
 }
 ```
 
-⚠ **Drift Warning:** More than one saturated accent in the hero guarantees a busy, unfocused feel. One accent on CTAs and active states. Everything else is the base palette (background + text + muted text).
+⚠ **Drift Warning:** More than one saturated accent in a hero often competes with the focal point. Start with one accent on CTAs and active states over the base palette (background, text, muted text); add another only when it carries meaning.
 
 ---
 
@@ -438,7 +418,7 @@ Before moving to Phase 4, confirm:
 
 ## Phase 4: Verify
 
-Compare your hero against the reference (or against the Hero Extraction if no reference was provided). Walk through every category. Any FAIL blocks delivery.
+Compare your hero against the reference (or against the Hero Extraction if no reference was provided). Walk through every category. A FAIL on accessibility (contrast, text resizing, keyboard, reduced motion), truthful content, horizontal overflow or a clear primary action blocks delivery. Treat the other rows as design review prompts: fix them or say why not.
 
 ### Composition Diff
 
@@ -448,14 +428,14 @@ Compare your hero against the reference (or against the Hero Extraction if no re
 | Primary message and action are easy to find at common desktop sizes; fitting one viewport is a goal, not a hard requirement | |
 | Heading wraps to max 2-3 lines on desktop | |
 | Content is vertically centered or intentionally anchored (not shoved to the top) | |
-| Whitespace feels extreme and intentional (not cramped, not accidental) | |
+| Whitespace supports the focal point (not cramped, not accidental) | |
 
 ### Typography Diff
 
 | Check | PASS/FAIL |
 |---|---|
 | Heading typeface is chosen for this brand and content; no typeface is banned by name | |
-| Heading font-size uses fluid `clamp()` | |
+| Heading text, fluid or fixed, still resizes with zoom (checked at 200%) | |
 | Tracking is optically tuned for the chosen face, size and script | |
 | Line-height supports the heading's size, face and language without clipping | |
 | Subtext is concise, readable and constrained without deleting necessary information | |
@@ -516,7 +496,7 @@ These are the fundamentals that separate award-winning heroes from generic AI ou
 
 > **One focal point.** The hero has ONE dominant visual element. Count elements competing for attention at the same scale. If the count exceeds 2, reduce until one clearly dominates.
 
-> **Viewport-scale typography.** Hero headings are architectural elements, not "big text." Use fluid sizing such as `clamp()` as a starting technique, then tune the lower and upper bounds to the actual copy, script, viewport and composition. Values such as `clamp(2.5rem, 7vw, 8rem)` or `clamp(4rem, 12vw, 15rem)` are examples, not minimums or defaults. Tight tracking and compressed line-height are optional, face- and size-dependent decisions.
+> **Viewport-scale typography.** Hero headings are architectural elements, not "big text." Use fluid sizing such as `clamp()` as a starting technique, then tune the lower and upper bounds to the actual copy, script, viewport and composition. Values such as `clamp(2.5rem, 1.5rem + 4vw, 6rem)` are examples, not minimums or defaults; the zoom rule above still applies. Tight tracking and compressed line-height are optional, face- and size-dependent decisions.
 
 > **Extreme whitespace.** The background is not wasted space - it IS the design. Content vertically centered via flex/grid, not pushed to the top with excessive padding.
 
