@@ -1,4 +1,4 @@
-<!-- Updated: 2026-02-07 -->
+<!-- Reviewed: 2027-01-02 (heuristics only) -->
 # Generic Business SEO Strategy Template
 
 > Numeric word counts, character ranges, keyword placements, and content cadence examples are planning heuristics, not Google requirements or guaranteed ranking factors. Adapt them to search intent, subject complexity, and user value; do not force pages to meet quotas.
@@ -89,27 +89,27 @@ This template applies to businesses that don't fit neatly into SaaS, local servi
 - [ ] Redirect chains eliminated
 - [ ] Image optimization (WebP, lazy loading)
 
-## Content Priorities
+## Content Priorities (map to RankForge lifecycle Phases 2–7)
 
-### Phase 1: Foundation (weeks 1-4)
+### Foundation
 1. Homepage optimization
 2. Core product/service pages
 3. About and contact pages
 4. Basic schema implementation
 
-### Phase 2: Expansion (weeks 5-12)
-1. Blog launch (2-4 posts/month)
-2. FAQ page
+### Expansion
+1. Blog launch (cadence based on team capacity)
+2. FAQ page (user-facing; no FAQPage rich-result benefit)
 3. Additional product/service pages
 4. Internal linking audit
 
-### Phase 3: Growth (weeks 13-24)
+### Growth
 1. Consistent content publishing
 2. Link building outreach
 3. GEO optimization
 4. Performance optimization
 
-### Phase 4: Authority (months 7-12)
+### Authority
 1. Thought leadership content
 2. Original research
 3. PR and media mentions

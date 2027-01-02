@@ -1,5 +1,7 @@
-<!-- Updated: 2026-02-07 -->
+<!-- Reviewed: 2027-01-02 (heuristics only) -->
 # SaaS SEO Strategy Template
+
+> Planning heuristics only — not Google requirements or guaranteed conversion rates.
 
 ## Industry Characteristics
 
@@ -95,7 +97,7 @@
 
 ## Comparison & Alternative Pages
 
-Comparison pages are among the highest-converting content types for SaaS, with conversion rates of **4-7%** vs. 0.5-1.8% for standard blog content (35.8% of marketers report comparison content performs "better than ever" per Intergrowth November 2025 survey).
+Comparison pages are often strong bottom-of-funnel content for SaaS. Measure actual conversion rate against your own baseline rather than relying on industry averages.
 
 **Recommended page types:**
 - `/{product}-vs-{competitor}`: Direct 1:1 comparison
@@ -109,7 +111,7 @@ Comparison pages are among the highest-converting content types for SaaS, with c
 - Include customer testimonials from users who switched
 - Add FAQ content for common comparison questions (FAQPage rich results retired May 2026; keep markup only when it accurately represents visible FAQ content)
 - Update regularly: stale comparison data damages credibility
-- Cross-reference the `seo-competitor-pages` skill for detailed frameworks
+- Cross-reference [`seo-content-brief/references/comparison-pages.md`](../../seo-content-brief/references/comparison-pages.md) for detailed frameworks
 
 **Legal considerations:**
 - Nominative fair use generally permits competitor brand mentions for comparison purposes

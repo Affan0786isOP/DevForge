@@ -1,5 +1,7 @@
-<!-- Updated: 2026-02-07 -->
+<!-- Reviewed: 2027-01-02 (heuristics only) -->
 # Publisher/Media SEO Strategy Template
+
+> Planning heuristics only — not Google requirements or ranking guarantees. Re-verify third-party claims before quoting them.
 
 ## Industry Characteristics
 

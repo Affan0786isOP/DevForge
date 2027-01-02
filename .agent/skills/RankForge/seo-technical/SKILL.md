@@ -26,16 +26,14 @@ Check the [dependency catalog](../references/dependency-catalog.md) before using
 
 ### 1. Crawlability
 - robots.txt: exists, valid, not blocking important resources
-- XML sitemap: inspect the sitemap using available browser/fetch tools; follow the local `seo-sitemap` discovery procedure; require a
-  valid entry in `found`, and report stale or unsafe robots.txt declarations
-  separately from working fallback locations
+- XML sitemap: inspect the sitemap using available browser/fetch tools; follow the local `seo-sitemap` discovery procedure (checking `robots.txt` `Sitemap:` declarations plus `/sitemap.xml` and `/sitemap_index.xml`), and report stale or unsafe robots.txt declarations separately from working fallback locations
 - Noindex tags: intentional vs accidental
 - Crawl depth: important pages within 3 clicks of homepage
 - JavaScript rendering: check if critical content requires JS execution (method in section 8)
-- Crawl budget: for large sites (>10k pages), efficiency matters
+- Crawl budget: active management mainly matters for very large sites (**1M+ unique pages** changing weekly), medium-to-large sites (**10k+ unique pages** changing daily), or sites with many *Discovered – currently not indexed* URLs (per Google's [crawl budget guide](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget), checked 2027-01-02)
 - Googlebot **fetch limits**: Googlebot fetches the first **2MB of HTML** and first **64MB of a PDF** (uncompressed; 15MB is the broader crawler-infra default). Long-standing, not a 2026 change, but inline base64 images, oversized inline CSS/JS, or bloated nav can push critical content/JSON-LD past the cap and out of the index. Keep key content + structured data within the first 2MB.
 - Crawl rate **auto-adjusts** (backs off on 5xx/slow responses); there is **no manual crawl-rate control** (the legacy Search Console setting was removed Jan 2024). Influence crawling via sitemaps, server responsiveness, and robots controls.
-- Google's canonical crawling/robots reference moved to **developers.google.com/crawling** (migrated 2025-11-20); IP-range files relocated to `/crawling/ipranges/` and the referenced crawler JSON file is not bundled in DevForge; verify current official crawler documentation before relying on a local list.
+- Google's canonical crawling/robots reference moved to **developers.google.com/crawling** (migrated 2025-11-20); IP-range files live at `/crawling/ipranges/` (not bundled in DevForge); verify against official Google crawler docs rather than a local list.
 - AMP has no separate ranking advantage. Since 2026-07-01, Google Search sends
   users directly to publisher-hosted AMP URLs, so do not recommend AMP Cache,
   AMP Viewer, or signed exchange maintenance. Audit AMP against the same content,
@@ -43,59 +41,15 @@ Check the [dependency catalog](../references/dependency-catalog.md) before using
 
 #### AI Crawler Management
 
-As of 2025-2026, AI companies actively crawl the web to train models and power AI search. Managing these crawlers via robots.txt is a critical technical SEO consideration.
+Use [`seo-geo`](../seo-geo/SKILL.md) as the authoritative reference for the AI
+crawler/fetcher table (training vs search vs user-triggered) and selective
+`robots.txt` examples. Check the search crawler token (for example,
+`OAI-SearchBot`, `Claude-SearchBot`, `Googlebot`, `Applebot`) rather than a
+training token (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`)
+before making any citability claim, and never promise traffic from allowing a
+crawler.
 
-**Known AI crawlers** (the authoritative table, with robots.txt behaviour per crawler, is in `seo-geo`):
-
-| Crawler | Company | robots.txt token | Purpose |
-|---------|---------|-----------------|---------|
-| GPTBot | OpenAI | `GPTBot` | Model training (NOT ChatGPT Search) |
-| OAI-SearchBot | OpenAI | `OAI-SearchBot` | ChatGPT Search citability |
-| ChatGPT-User | OpenAI | `ChatGPT-User` | Real-time browsing (user-triggered) |
-| ClaudeBot | Anthropic | `ClaudeBot` | Model training (NOT Claude search citability) |
-| Claude-SearchBot | Anthropic | `Claude-SearchBot` | Claude search-result citability |
-| PerplexityBot | Perplexity | `PerplexityBot` | Perplexity search index (not model training) |
-| Bytespider | ByteDance | `Bytespider` | Model training |
-| Google-Extended | Google | `Google-Extended` | Gemini training and grounding, and training of the models behind Search gen-AI features (no effect on Search inclusion or ranking) |
-| Applebot-Extended | Apple | `Applebot-Extended` | Apple Intelligence training opt-out (NOT Siri/Spotlight/Safari) |
-| CCBot | Common Crawl | `CCBot` | Open dataset |
-
-**Key distinctions:**
-- Blocking `Google-Extended` prevents Gemini training and grounding use (and training of the models behind Search gen-AI features) but does NOT affect Google Search indexing or AI Overviews (those use `Googlebot`)
-- Blocking `GPTBot` prevents OpenAI training but does NOT affect ChatGPT Search
-  citability, which is governed by `OAI-SearchBot`, nor user-triggered browsing
-  (`ChatGPT-User`). Check `OAI-SearchBot` for any citability claim; `GPTBot`
-  status is evidence about training use only
-- Blocking `ClaudeBot` prevents Anthropic model training but does NOT affect
-  citability in Claude's own search features, which is governed by
-  `Claude-SearchBot` (per Anthropic's crawler support article). Check
-  `Claude-SearchBot` for any Claude-search citability claim; `ClaudeBot` status
-  is evidence about training use only
-- Blocking `Applebot-Extended` opts out of Apple Intelligence / generative-model
-  training use but does NOT affect discoverability via Siri, Spotlight, or Safari,
-  which follows `Applebot` (per Apple's support article); `Applebot-Extended` does
-  not itself crawl
-
-**Example, selective AI crawler blocking:**
-```
-# Allow search indexing, block AI training crawlers
-User-agent: GPTBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: Bytespider
-Disallow: /
-
-# Allow all other crawlers (including Googlebot for search)
-User-agent: *
-Allow: /
-```
-
-**Recommendation:** Consider your AI visibility strategy before blocking: blocking an AI search crawler removes the site from that engine's answers. Do not promise traffic from allowing one. Cross-reference the `seo-geo` skill for the full AI crawler/fetcher taxonomy.
-
-> **Google's user-triggered fetchers generally ignore robots.txt rules** (other vendors differ: Anthropic's Claude-User honors it). Google now documents **Google-Agent** (user-triggered agentic browsing) plus **Google-GeminiNotebook** (formerly Google-NotebookLM) and **Google Messages** as *user-triggered* fetchers that **cannot be blocked via robots.txt**. Use server-side access controls instead. By contrast, `Google-Extended` and `Google-CloudVertexBot` obey robots.txt. Emerging: **Web Bot Auth** (RFC 9421) lets bots authenticate cryptographically via a `Signature-Agent` header + key directory at `agent.bot.goog` (used by Google-Agent); reverse-DNS verification remains the fallback.
+> **Google's user-triggered fetchers generally ignore robots.txt rules** (other vendors differ: Anthropic's `Claude-User` honors it). Google documents **Google-Agent** (user-triggered agentic browsing), **Google-GeminiNotebook** (formerly Google-NotebookLM), and **Google Messages** as *user-triggered* fetchers that **cannot be blocked via robots.txt**; use server-side access controls instead. By contrast, `Google-Extended` and `Google-CloudVertexBot` obey robots.txt. Emerging: **Web Bot Auth** (RFC 9421) lets bots authenticate cryptographically via a `Signature-Agent` header + key directory at `agent.bot.goog` (used by Google-Agent); reverse-DNS verification remains the fallback.
 
 ### 2. Indexability
 - Canonical tags: self-referencing, no conflicts with noindex
@@ -122,20 +76,17 @@ Allow: /
 - Security headers are a security and trust matter, not a confirmed ranking signal.
 - HSTS preload: check preload list inclusion for high-security sites
 - **Back-button hijacking** (spam-policy violation, malicious practices): flag pages that defeat the Back button via `history.pushState`/`replaceState` (including scripts injected by third-party ad/library platforms). Added to Google's spam policies 2026-04-13; **enforcement live since 2026-06-15** (manual actions + automated demotions): treat as Critical.
-- **Server stack CVE exposure** (read-only): detect when the site runs a
-  server-side stack carrying a known critical CVE, so the owner can patch or
-  take it offline. Read the stack from the normal response for the audited URL
-  (`X-Powered-By`, `Set-Cookie: PHPSESSID`, WordPress `wp-json`/`generator`
-  signals, static/Node markers like `_next/static`); never fuzz or send
-  exploit payloads. Ask whether the user owns the site before requesting any
-  other path. The current PHP critical-RCE advisory (CVE-2026-109618 /
-  CVE-2026-109619, CVSS v4.0 9.2, fixed in PHP 8.5.12 / 8.4.27 / 8.3.36 /
-  8.2.35), detection signals, and reporting bands are in
-  `references/stack-cve-exposure.md`. A version string below the fixed list is
-  High (likely exposed, confirm with the host), because distributions backport
-  fixes without changing it; it is Critical only when the owner confirms an
-  unpatched build. A managed or static host with no PHP signal is not exposed by
-  this advisory.
+- **Server stack CVE exposure** (read-only): read the server-side stack
+  passively from the ordinary response for the audited URL (`X-Powered-By`,
+  `Set-Cookie: PHPSESSID`, WordPress `wp-json`/`generator` signals, static/Node
+  markers like `_next/static`); never fuzz, send exploit payloads, or probe
+  unowned paths without written authorization. Compare any exposed version
+  string against the vendor's latest security release at audit time (for PHP,
+  check [php.net](https://www.php.net/downloads.php) rather than a pinned list
+  in this file). Because Linux distributions and LTS vendors often backport
+  fixes without changing version headers, treat an older header string as
+  needing owner/host confirmation, and mark managed/static hosts without PHP
+  signals unaffected.
 
 ### 4. URL Structure
 - Clean URLs: descriptive, hyphenated, no query parameters for content
@@ -196,15 +147,15 @@ Google updated its JavaScript SEO documentation in December 2025 with critical c
 
 1. **Canonical conflicts:** If a canonical tag in raw HTML differs from one injected by JavaScript, Google may use EITHER one. Ensure canonical tags are identical between server-rendered HTML and JS-rendered output.
 2. **noindex with JavaScript:** If raw HTML contains `<meta name="robots" content="noindex">` but JavaScript removes it, Google MAY still honor the noindex from raw HTML. Serve correct robots directives in the initial HTML response.
-3. **Non-200 status codes:** Google does NOT render JavaScript on pages returning non-200 HTTP status codes. Any content or meta tags injected via JS on error pages will be invisible to Googlebot.
+3. **Non-200 status codes:** Pages with a 200 HTTP status code are sent to rendering, whereas Google notes rendering **might be skipped** for non-200 status codes (per [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), checked 2027-01-02). Do not rely on JavaScript for content or meta tags on error pages.
 4. **Structured data in JavaScript:** Product, Article, and other structured data injected via JS may face delayed processing. For time-sensitive structured data (especially e-commerce Product markup), include it in the initial server-rendered HTML.
 
 **Best practice:** Serve critical SEO elements (canonical, meta robots, structured data, title, meta description) in the initial server-rendered HTML rather than relying on JavaScript injection.
 
 ### 9. IndexNow Protocol
-- Check if site supports IndexNow for Bing, Yandex, Naver
-- Supported by search engines other than Google
-- Recommend implementation for faster indexing on non-Google engines
+- IndexNow uses a private `{key}.txt` file that [only the owner and participating search engines should know](https://www.indexnow.org/documentation) (checked 2027-01-02), so an external audit **cannot detect** whether a site uses it.
+- Ask the owner whether IndexNow is configured for Bing, Yandex, and Naver (Google does not use it).
+- Report as optional / owner-confirmed; never score it.
 
 ## Agent-Friendly Pages & Agentic Browsing
 
@@ -219,12 +170,7 @@ to `seo-agentic` for the rest:
   agents that do not run JavaScript.
 - A 5xx robots.txt, which compliant crawlers read as "disallow everything".
 
-Inspect the accessibility tree when available and label the checks manually observed.
-
-The Agent-UX 0-100 score above is a local heuristic. Keep it distinct from the
-Lighthouse fraction, and surface its findings as opportunities, not failures.
-A failing Lighthouse `agent-accessibility-tree` audit is different: `seo-agentic`
-rates it P0, because it is Google's own measured check.
+Inspect the accessibility tree when available and label the checks manually observed. A failing Lighthouse `agent-accessibility-tree` audit is rated P0 by `seo-agentic` because it is Google's own measured check.
 
 ## Output
 
@@ -246,7 +192,7 @@ behind every score.
 | Core Web Vitals | pass/warn/fail | XX/100 |
 | Structured Data | pass/warn/fail | XX/100 |
 | JS Rendering | pass/warn/fail | XX/100 |
-| IndexNow | pass/warn/fail | XX/100 |
+| IndexNow | optional (owner-confirmed) | not scored |
 
 ### Critical Issues (fix immediately)
 ### High Priority (fix within 1 week)
@@ -255,7 +201,7 @@ behind every score.
 
 ## DataForSEO Integration (Optional)
 
-If DataForSEO MCP tools are available, use `on_page_instant_pages` for real page analysis (status codes, page timing, broken links, on-page checks), `on_page_lighthouse` for Lighthouse audits (performance, accessibility, SEO scores), and `domain_analytics_technologies_domain_technologies` for technology stack detection.
+Before any paid DataForSEO call, check [`../seo-dataforseo/references/cost-tiers.md`](../seo-dataforseo/references/cost-tiers.md), estimate cost, and confirm with the user. If authorized tools are available, use `on_page_instant_pages` for real page analysis (status codes, page timing, broken links, on-page checks), `on_page_lighthouse` for Lighthouse audits (performance, accessibility, SEO scores), and `domain_analytics_technologies_domain_technologies` for technology stack detection.
 
 ## Google API Integration (Optional)
 
