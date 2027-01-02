@@ -40,7 +40,7 @@ npx hyperframes@0.10.63 render --quality draft --output ../demoforge.mp4
 
 For final delivery:
 ```bash
-npx hyperframes@0.10.63 render --quality high --output ../demoforge.mp4
+npx hyperframes@0.10.63 render --quality delivery --output ../demoforge.mp4
 ```
 
 ## Optional FFmpeg technical QA

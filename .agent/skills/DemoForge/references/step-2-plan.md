@@ -10,6 +10,10 @@ This step turns the user's goal and inspected source material into a deliberate 
 4. Select the strongest direction. Do not ask the user to choose between routine creative alternatives. Ask only when a real ambiguity affects factual meaning, brand/legal constraints, rights, consent, essential material or an irreversible decision.
 5. Build a concise `creative-treatment.md` for any edit with meaningful creative freedom. It is a working production decision, not a user approval form.
 
+## Story patterns by video type
+
+For a launch, promo or feature film, read [launch.md](hyperframes/hyperframes/references/types/launch.md) and [story.md](hyperframes/hyperframes/references/story.md) sections 1-4. For another kind, read the matching file in [types/](hyperframes/hyperframes/references/types/). Where `story.md` section 2 stops for the user to choose a storyline, DemoForge chooses it.
+
 ## Creative treatment
 
 Include only what the project needs:

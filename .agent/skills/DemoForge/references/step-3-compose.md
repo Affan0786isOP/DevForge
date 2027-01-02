@@ -25,7 +25,7 @@ Do not repeat the same transition merely because it is convenient. Reuse a motio
 
 ## HyperFrames implementation
 
-Load existing HyperFrames modules as needed: the [HyperFrames contract](hyperframes/hyperframes/SKILL.md) and its linked format; optional core recipes; animation/keyframes for deterministic, seek-safe motion; creative for visual implementation; audio when mixing; CLI for lint/check/render; registry before hand-building reusable blocks. Keep HyperFrames as the only composition and final-render system.
+Load modules as listed in [SKILL.md Step 3](../SKILL.md#step-3--compose). Keep HyperFrames as the only composition and final-render system.
 
 Implementation principles:
 - Make the composition express the treatment's premise; do not let a default scaffold dictate the idea.
@@ -89,10 +89,10 @@ with `--voice` or "narrate this". Do not offer or enable narration during a
 normal `/DemoForge` run.
 
 When voice is disabled, do not write a voiceover script, generate narration,
-transcribe audio, duck music, add a voice track, or merge narration into the
-video. The normal video export must remain entirely voice-agnostic.
+add a voice track, or merge narration into the video. Transcribe recorded speech
+only to caption it, and keep any music bed below that speech.
 
-When voice is enabled, use only user-supplied narration or a supplied voiceover file. Do not write narration. Generate audio from the exact approved text through Kokoro:
+When voice is enabled, use a supplied voiceover file or exact user-supplied or user-approved narration text; do not invent or rewrite narration. Generate audio from that exact text through Kokoro:
 
 ```bash
 npx hyperframes@0.10.63 tts "<narration text or path to script>" \
@@ -101,8 +101,7 @@ npx hyperframes@0.10.63 tts "<narration text or path to script>" \
 ```
 
 If the user wants a different Kokoro voice, run `npx hyperframes@0.10.63 tts --list`
-to see the available options. The command above is the voice implementation
-for this PR and should be used directly.
+to see the available options.
 
 Wire it into the composition on its own track. Music ducks to 0.12–0.15 for the duration of the voiceover, then returns to its normal level:
 
@@ -183,7 +182,7 @@ Visual QA supplement: after the normal HyperFrames check and snapshot review, us
 
 After inspecting the source material and preparing the creative treatment (when needed), factual production brief, composition-brief.md, and enabled audio assets:
 
-1. Load the Hyperframes domain skills (`hyperframes-core`, `hyperframes-animation`, `hyperframes-creative`, `hyperframes-keyframes`, `hyperframes-cli`) to create or update `<output-dir>/composition/`. /DemoForge is its own workflow — do not enter the `hyperframes` entry-point intent interview or route into its generic promo / launch-video workflow.
+1. Load modules as listed in [SKILL.md Step 3](../SKILL.md#step-3--compose) to create or update `<output-dir>/composition/`. /DemoForge is its own workflow — do not enter the `hyperframes` entry-point intent interview or route into its generic promo / launch-video workflow.
 2. Pass Hyperframes `composition-brief.md`, `production-brief.md`, the creative treatment or supplied storyboard, and the source files it should reference. Honor any approval checkpoint the user requested; otherwise continue with DemoForge's authored direction.
 3. Let Hyperframes choose the implementation details.
 4. Run Hyperframes check (the single gate before render).
@@ -205,7 +204,7 @@ Before moving to delivery, verify:
 - [ ] Genuine product evidence is not fabricated or confused with illustration.
 - [ ] `--no-music` and `--no-sfx` remove their layers completely; voiceover is never enabled without explicit user intent.
 - [ ] Original media remains untouched and every used local asset is verified.
-- [ ] Music is used only when requested or consistent with the supplied brief; disabled audio stays disabled.
+- [ ] Music and SFX follow the [audio.md](audio.md) defaults and the supplied brief; disabled audio stays disabled.
 - [ ] Audio-reactive treatment is used only when it serves the supplied edit; otherwise document that it was unnecessary.
 - [ ] Beat alignment is used only when it improves the supplied edit and preserves readability.
 - [ ] Sequential events have deliberate timing; they are not forced onto beats when it harms the cut.
