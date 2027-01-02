@@ -51,6 +51,16 @@ class DocumentationTests(unittest.TestCase):
         ]
         self.assertEqual(active, [])
 
+    def test_frame_presets_exist_once_and_links_resolve(self):
+        self.assertEqual(
+            [p.relative_to(DEMOFORGE).as_posix() for p in DEMOFORGE.rglob("frame-presets")],
+            ["references/hyperframes/hyperframes/assets/frame-presets"],
+        )
+        creative = DEMOFORGE / "references" / "hyperframes" / "hyperframes-creative"
+        for doc in (creative / "SKILL.md", creative / "references" / "design-spec.md"):
+            for link in re.findall(r"\]\(([^)#]*frame-presets[^)#]*)\)", doc.read_text(encoding="utf-8")):
+                self.assertTrue((doc.parent / link).exists(), f"{doc.name}: {link}")
+
     def test_script_paths_use_a_placeholder(self):
         self.assertEqual(matches(ROOT_RELATIVE, [DEMOFORGE, MEDIA_USE], {".md"}), [])
 

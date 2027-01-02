@@ -22,7 +22,7 @@ For motion patterns, scene blueprints, transitions, and CSS marker effects, use 
 
 1. If a project has a design spec, **read it first** and treat its frontmatter tokens as brand truth (colors, fonts, spacing, tone, constraints). Which file to read (precedence `frame.md` → `design.md` → `DESIGN.md`) and how to parse it (frontmatter = normative, prose = context) are defined once in [`references/design-spec.md`](references/design-spec.md) — resolve and load per that doc.
 2. If no design spec exists and the user asks for visual direction, choose a route:
-   - Ready-made frame-preset (optional) → `frame-presets/` (adopt a `FRAME.md` as `frame.md`; see `references/design-spec.md`)
+   - Ready-made frame-preset (optional) → `../hyperframes/assets/frame-presets/` (adopt a `FRAME.md` as `frame.md`; see `references/design-spec.md`)
    - Named style or mood → `references/visual-styles.md`
    - Fast defaults → `references/house-style.md`
    - Interactive selection → `references/design-picker.md`
@@ -33,7 +33,7 @@ For motion patterns, scene blueprints, transitions, and CSS marker effects, use 
 
 | Topic                                                                                                   | Read                                           |
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Adopt a ready-made frame-preset as `frame.md` (optional)                                                | `frame-presets/` · `references/design-spec.md` |
+| Adopt a ready-made frame-preset as `frame.md` (optional)                                                | `../hyperframes/assets/frame-presets/` · `references/design-spec.md` |
 | Default palettes, motion, typography, lazy defaults to question                                         | `references/house-style.md`                    |
 | Named style presets, mood-to-style routing                                                              | `references/visual-styles.md`                  |
 | Palette-specific color tokens                                                                           | `palettes/*.md`                                |
