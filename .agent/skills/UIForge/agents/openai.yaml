@@ -1,0 +1,4 @@
+interface:
+  display_name: "UIForge"
+  short_description: "Design, redesign and audit frontend interfaces"
+  default_prompt: "Use $uiforge to audit and improve this interface."

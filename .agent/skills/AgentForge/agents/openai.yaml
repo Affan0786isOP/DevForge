@@ -1,0 +1,4 @@
+interface:
+  display_name: "AgentForge"
+  short_description: "Coordinate dispatched subagents and independent review"
+  default_prompt: "Use $agentforge to coordinate the subagents this task needs."

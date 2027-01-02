@@ -1,0 +1,4 @@
+interface:
+  display_name: "RobloxForge"
+  short_description: "Create and improve Roblox experiences"
+  default_prompt: "Use $robloxforge to improve this Roblox experience."

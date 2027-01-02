@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Swift"
+  short_description: "Write modern Swift with Swift 6 concurrency safety"
+  default_prompt: "Use $write-swift to write or improve this Swift code."

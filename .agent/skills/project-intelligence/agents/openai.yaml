@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Intelligence"
+  short_description: "Analyze architecture, code health and change impact"
+  default_prompt: "Use $project-intelligence to map this codebase and the impact of a change."

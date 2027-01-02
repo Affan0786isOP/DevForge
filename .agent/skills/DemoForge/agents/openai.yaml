@@ -1,0 +1,4 @@
+interface:
+  display_name: "DemoForge"
+  short_description: "Make, edit and finish videos, demos and recordings"
+  default_prompt: "Use $demoforge to turn this project or recording into a finished video."

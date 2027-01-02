@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brandkit Generator"
+  short_description: "Generate brand kits, logo concepts and identity boards"
+  default_prompt: "Use $brandkit-gen to create a brand kit for this project."

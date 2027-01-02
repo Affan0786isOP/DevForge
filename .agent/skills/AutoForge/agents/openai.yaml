@@ -1,0 +1,4 @@
+interface:
+  display_name: "AutoForge"
+  short_description: "Route a task to the right DevForge skill and verify it"
+  default_prompt: "Use $autoforge to choose the right workflow for this task and carry it out."

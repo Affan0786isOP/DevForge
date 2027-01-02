@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Checkpoint"
+  short_description: "Resume earlier work from a session or handoff"
+  default_prompt: "Use $resume-checkpoint to continue from my last handoff."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doc Audit Sync"
+  short_description: "Audit, sync and bootstrap project documentation"
+  default_prompt: "Use $doc-audit-sync to bring the docs in line with the current code."

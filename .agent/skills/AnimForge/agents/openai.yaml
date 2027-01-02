@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnimForge"
+  short_description: "Route animation and motion work to the right specialist"
+  default_prompt: "Use $animforge to improve the motion in this interface."
