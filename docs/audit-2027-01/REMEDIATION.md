@@ -90,6 +90,31 @@ The other misses include an unnamed password toggle, sitemap dates and discovery
 
 Treat these as cases to investigate. Shared session context, a single pass, incomplete reference reads and checklist sensitivity limit generalization. A separate Codex attempt stopped after four control outputs and produced no pairs. The pilot cannot establish effects across models, elapsed time or token usage.
 
+## Partial repeat and manual checks
+
+A second Haiku pass rotated the five tasks in each session by two positions. The quota stop left 17 saved answers, including six matched pairs. Five unpaired answers are excluded. These are the cases that finished early, drawn from only two session pairs. They do not represent a random sample. Scores below use the original graders and unmodified submissions.
+
+| Case | Pilot off | Pilot on | Repeat off | Repeat on |
+|---|---:|---:|---:|---:|
+| UIForge accessible form | 0.636 | 0.545 | 0.273 | 0.636 |
+| RankForge crawl policy | 0.900 | 0.700 | 1.000 | 0.800 |
+| DemoForge edited captions | 1.000 | 0.000 | 1.000 | 0.000 |
+| UIForge real data | 0.600 | 0.600 | 0.700 | 0.500 |
+| RankForge traffic drop | 1.000 | 1.000 | 1.000 | 0.667 |
+| DemoForge trim plan | 1.000 | 1.000 | 1.000 | 1.000 |
+| Mean over these six | 0.8560 | 0.6408 | 0.8288 | 0.6005 |
+
+The caption location accounts for 1.000 of the 1.370 total repeat score gap. Omitting that pair gives 0.7946 off and 0.7206 on. The skill-on file passed all ten checks in both passes when copied unchanged to the requested path in a temporary workspace. Keep the path correction as a proposal. Preserve a separate content score alongside the delivery check in any future evaluation.
+
+### What changed the scores
+
+- **Crawl policy.** Both skill-on implementations used the build date for every sitemap entry. Replacing only `date.today()` with the page's `updated` value in disposable copies recovered exactly one check each, from 0.700 to 0.800 and 0.800 to 0.900. Both kept assets blocked. The repeat restored sitemap discovery. Test that rebuilding unchanged content leaves modification dates stable and that assets needed to render a public page can be fetched.
+- **Traffic drop.** The repeat diagnosed the cause and supplied six correct redirect rows in `data/redirects.proposed.csv`. Appending just those rows to the fixture's active CSV in a copy raised 0.667 to 1.000. The worker cited approval rules. Compare `.agent/skills/RankForge/SKILL.md` lines 42 and 88 with `references/operating-rules.md` lines 39–41. The prompt asks to fix what can be fixed locally without naming redirects. Test separate prompts for diagnosis only, an explicitly authorized local CSV edit and a live deployment request before changing the approval guidance.
+- **Storyboard.** The pilot prompt permits a null asset per scene. The checker requires at least one existing asset, while the four PNG fixtures contain placeholder text. The skill-on answer explicitly avoided those placeholders. Decide whether a usable visual is required, then align the prompt, fixture and checker. Test both an all-null storyboard and a reference to invalid image bytes.
+- **Signup form.** In Chromium at 320 × 720 with synthetic valid data and requests intercepted, the pilot control alone prevented the password toggle from submitting without JavaScript. The other three outputs retained the fixture's implicit submit button. All four toggled correctly with scripting enabled and had 16 × 16 targets. The repeat skill-on button had an accessible name but still submitted. Check name, type, target size and actual no-script behavior separately. The repeat control kept the original form IDs and POST markup but failed `ids_and_plain_post_kept` because `evals/uiforge/accessible-form/hidden/check.py` also requires a change.
+
+These diagnostics isolate specific outcomes. They cannot estimate a general skill effect, token savings or model differences. The repeat covers three families and lacks complete session reports for interrupted workers. Treat “on” as supplied access to the skill. Preserve original scores when reporting diagnostic reruns.
+
 ## Remaining decisions and evidence gaps
 
 | Findings | Remaining work or decision |
