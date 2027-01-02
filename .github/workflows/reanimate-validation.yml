@@ -5,6 +5,7 @@ on:
       - '.agent/skills/REAForge/reanimate/**'
       - '.github/workflows/reanimate-validation.yml'
   push:
+    branches: [main]
     paths:
       - '.agent/skills/REAForge/reanimate/**'
       - '.github/workflows/reanimate-validation.yml'
@@ -12,7 +13,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Pull requests supersede their own runs; any other run has its own group, so main is never cancelled.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 jobs:
   synthetic:
@@ -25,6 +27,8 @@ jobs:
         working-directory: .agent/skills/REAForge/reanimate/scripts
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24.18.0'
@@ -36,7 +40,8 @@ jobs:
       - name: Check dependencies and synthetic media
         run: |
           bash setup.sh --check
-          node --test runtime.test.mjs runtime.integration.mjs
+          # runtime.test.mjs runs in native-routing.yml
+          node --test runtime.integration.mjs
       - name: Provision sandboxed Chromium for synthetic loopback fixture
         run: node node_modules/playwright/cli.js install --with-deps chromium
       - name: Run explicit browser fixture

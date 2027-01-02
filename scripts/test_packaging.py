@@ -116,6 +116,42 @@ class Packaging(unittest.TestCase):
                 pkg.publish(self.dest, False, True)
         self.assertTrue(marker.exists())
 
+    def test_missing_target_at_or_below_the_document_fails(self):
+        page = self.src / "UIForge/BAD.md"
+        for link in ("references/missing.md", "./missing.md", "<a b.md>", "a%20b.md#part"):
+            with self.subTest(link=link):
+                page.write_text(f"[missing]({link})\n", encoding="utf8")
+                with self.assertRaisesRegex(ValueError, "Missing relative target in uiforge/BAD.md"):
+                    pkg.package(self.src, self.dest / str(len(link)))
+
+    def test_present_targets_and_code_examples_pass(self):
+        (self.src / "UIForge/a b.md").write_text("ok\n", encoding="utf8")
+        (self.src / "UIForge/GOOD.md").write_text(
+            "[nested](nested/SKILL.md) [space](<a b.md>) [encoded](a%20b.md#part)\n"
+            "`[inline](nowhere.md)` [root](/docs/x) [anchor](#here)\n"
+            "```md\n[fenced](nowhere.md)\n```\n"
+            "  ~~~\n[tilde](nowhere.md)\n  ~~~\n", encoding="utf8")
+        pkg.package(self.src, self.dest)
+        check_package.check(self.src, self.dest, root=self.root)
+
+    def test_linked_rules_and_guidelines_are_bundled(self):
+        for source, folder, bundled in (
+                (".agent/rules/minimal-robust-engineering.md", "RustForge",
+                 "references/minimal-robust-engineering.md"),
+                ("docs/skill-design-guidelines.md", "writing-skills",
+                 "references/skill-design-guidelines.md")):
+            (self.root / source).write_bytes(b"# Bundled\n")
+            (self.src / folder).mkdir()
+            (self.src / folder / "SKILL.md").write_text(
+                f"---\nname: {folder.lower()}\ndescription: test\n---\n[read](../../../{source}#part)\n",
+                encoding="utf8")
+        pkg.package(self.src, self.dest)
+        check_package.check(self.src, self.dest, root=self.root)
+        for name, leaf in (("rustforge", "minimal-robust-engineering.md"),
+                           ("writing-skills", "skill-design-guidelines.md")):
+            self.assertIn(f"](references/{leaf}#part)", (self.dest / name / "SKILL.md").read_text(encoding="utf8"))
+            self.assertEqual((self.dest / name / "references" / leaf).read_bytes(), b"# Bundled\n")
+
     @unittest.skipUnless(os.name == "posix", "requires POSIX execute bits")
     def test_stripped_execute_bits_are_detected(self):
         script = self.src / "UIForge/helper.sh"

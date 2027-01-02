@@ -6,3 +6,11 @@ node_modules/
 
 # Local reference-motion evidence (never distribute recordings or metadata)
 .reanimate/
+
+# Local environments and secrets. Example files stay trackable.
+.venv/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template

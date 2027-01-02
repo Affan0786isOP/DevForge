@@ -1,16 +1,45 @@
 name: Check catalogue
-on: [push, pull_request]
+# paths lists every file the build and its tests read.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".agent/skills/**"
+      - "routing/**"
+      - "evaluation/first-pass.json"
+      - "docs/third-party-notices.md"
+      - "README.md"
+      - "vercel.json"
+      - ".github/workflows/catalogue.yml"
+  pull_request:
+    paths:
+      - "website/**"
+      - ".agent/skills/**"
+      - "routing/**"
+      - "evaluation/first-pass.json"
+      - "docs/third-party-notices.md"
+      - "README.md"
+      - "vercel.json"
+      - ".github/workflows/catalogue.yml"
 permissions:
   contents: read
+concurrency:
+  # Pull requests supersede their own runs; any other run has its own group, so main is never cancelled.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
   catalogue:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - run: npm ci --ignore-scripts

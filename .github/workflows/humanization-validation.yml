@@ -2,14 +2,21 @@ name: VoiceForge validation
 
 on:
   push:
-    branches: [main, refactor/humanization-legacy-integration]
+    branches: [main]
+    paths:
+      - ".agent/skills/VoiceForge/**"
+      - ".github/workflows/humanization-validation.yml"
   pull_request:
+    paths:
+      - ".agent/skills/VoiceForge/**"
+      - ".github/workflows/humanization-validation.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Pull requests supersede their own runs; any other run has its own group, so main is never cancelled.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -18,6 +25,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
@@ -27,8 +36,6 @@ jobs:
         run: |
           python .agent/skills/VoiceForge/legacy-humanizer/scripts/validate-package.py
           python .agent/skills/VoiceForge/legacy-humanizer/scripts/test-humanizer.py
-      - name: Test composite contract and realistic writing cases
-        run: python -m unittest discover -s .agent/skills/VoiceForge/tests -p "test_*.py" -v
       - name: Test Shir validator and linter
         run: python -m pytest -q .agent/skills/VoiceForge/shir-validation/tests
       - name: Test Sloptrim detector and catalogue

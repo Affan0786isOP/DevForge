@@ -2,12 +2,11 @@ name: DemoForge Earshot integration checks
 
 on:
   push:
-    branches: [main, integration/brag-earshot-main-sync]
+    branches: [main]
     paths:
       - '.agent/skills/DemoForge/references/earshot/**'
       - '.github/workflows/brag-earshot-integration.yml'
   pull_request:
-    branches: [main]
     paths:
       - '.agent/skills/DemoForge/references/earshot/**'
       - '.github/workflows/brag-earshot-integration.yml'
@@ -17,7 +16,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Pull requests supersede their own runs; any other run has its own group, so main is never cancelled.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Install system tools
         run: |
