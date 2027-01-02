@@ -5,7 +5,7 @@ See the [current integration record](docs/integration-record.md) for revised pin
 
 ## Skill entrypoints
 
-125 canonical skill files.
+119 canonical skill files.
 
 - `.agent/skills/3JSForge/SKILL.md`
 - `.agent/skills/3JSForge/animation/SKILL.md`
@@ -21,14 +21,12 @@ See the [current integration record](docs/integration-record.md) for revised pin
 - `.agent/skills/3JSForge/shaders/SKILL.md`
 - `.agent/skills/3JSForge/textures/SKILL.md`
 - `.agent/skills/AgentForge/SKILL.md`
-- `.agent/skills/AgentForge/dispatching-parallel-agents/SKILL.md`
 - `.agent/skills/AgentForge/subagent-driven-development/SKILL.md`
 - `.agent/skills/AnimForge/SKILL.md`
 - `.agent/skills/AnimForge/animation-engineering/SKILL.md`
 - `.agent/skills/AnimForge/animation-performance/SKILL.md`
 - `.agent/skills/AnimForge/animation-vocabulary/SKILL.md`
 - `.agent/skills/AnimForge/awwwards-motion/SKILL.md`
-- `.agent/skills/AnimForge/find-animation-opportunities/SKILL.md`
 - `.agent/skills/AnimForge/improve-animations/SKILL.md`
 - `.agent/skills/AnimForge/remove-animations/SKILL.md`
 - `.agent/skills/AnimForge/review-animations/SKILL.md`
@@ -74,15 +72,12 @@ See the [current integration record](docs/integration-record.md) for revised pin
 - `.agent/skills/RankForge/seo-audit/SKILL.md`
 - `.agent/skills/RankForge/seo-backlinks/SKILL.md`
 - `.agent/skills/RankForge/seo-cluster/SKILL.md`
-- `.agent/skills/RankForge/seo-competitor-pages/SKILL.md`
 - `.agent/skills/RankForge/seo-content-brief/SKILL.md`
 - `.agent/skills/RankForge/seo-content/SKILL.md`
 - `.agent/skills/RankForge/seo-dataforseo/SKILL.md`
 - `.agent/skills/RankForge/seo-drift/SKILL.md`
-- `.agent/skills/RankForge/seo-flow/SKILL.md`
 - `.agent/skills/RankForge/seo-geo/SKILL.md`
 - `.agent/skills/RankForge/seo-google/SKILL.md`
-- `.agent/skills/RankForge/seo-image-gen/SKILL.md`
 - `.agent/skills/RankForge/seo-images/SKILL.md`
 - `.agent/skills/RankForge/seo-page/SKILL.md`
 - `.agent/skills/RankForge/seo-plan/SKILL.md`
@@ -118,7 +113,6 @@ See the [current integration record](docs/integration-record.md) for revised pin
 - `.agent/skills/UIForge/website-polish/SKILL.md`
 - `.agent/skills/VoiceForge/SKILL.md`
 - `.agent/skills/VoiceForge/blader-rewrite/SKILL.md`
-- `.agent/skills/VoiceForge/legacy-humanizer/SKILL.md`
 - `.agent/skills/VoiceForge/shir-validation/SKILL.md`
 - `.agent/skills/VoiceForge/sloptrim-validation/SKILL.md`
 - `.agent/skills/ask-sonner/SKILL.md`
@@ -164,7 +158,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 
 ## AnimForge composite
 
-- Added `.agent/skills/AnimForge/SKILL.md` as the composite entrypoint and nested all nine specialist skill directories beneath `.agent/skills/AnimForge/`: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `find-animation-opportunities`, `improve-animations`, `remove-animations`, `review-animations`, and `scroll-animations`. `apple-design` and `emil-design-eng` are canonical UIForge specialists under `.agent/skills/UIForge/`; AnimForge links to those design lenses without adding them to its production-motion specialist roster. `emil-design-eng` has since been merged into `UIForge/ui-craft` (component-craft mode); it is no longer a separate specialist, and the current AnimForge entrypoint does not link it.
+- Added `.agent/skills/AnimForge/SKILL.md` as the composite entrypoint and nested its specialist skill directories beneath `.agent/skills/AnimForge/`: `animation-engineering`, `animation-performance`, `animation-vocabulary`, `awwwards-motion` (optional), `improve-animations` (which now absorbs the former `find-animation-opportunities` entrypoint as its read-only `find` mode), `remove-animations`, `review-animations`, and `scroll-animations` (eight active specialists). `apple-design` and `emil-design-eng` are canonical UIForge specialists under `.agent/skills/UIForge/`; AnimForge links to those design lenses without adding them to its production-motion specialist roster. `emil-design-eng` has since been merged into `UIForge/ui-craft` (component-craft mode); it is no longer a separate specialist, and the current AnimForge entrypoint does not link it.
 - Supporting reference/configuration files remain preserved in their respective skill directories.
 - Replaced the placeholder `.agent/skills/AnimForge/scroll-animations/SKILL.md` in DevForge with a usable scroll-motion workflow. The original upstream copy remains unchanged.
 - Retained `awwwards-motion` as an optional creative extension, not a default dependency. Its choreography, implementation, and anti-pattern references are imported.
@@ -181,7 +175,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 
 ## VoiceForge legacy package integration
 
-- Moved the complete legacy Humanizer package, including plugin metadata, upstream files, references, scripts, tests, and licence, to `.agent/skills/VoiceForge/legacy-humanizer/`.
+- Historically moved the legacy Humanizer package to `.agent/skills/VoiceForge/legacy-humanizer/`. That folder is now retired after migrating its unique rules into `VoiceForge/blader-rewrite/SKILL.md`; `humanizer` remains an alias to `voiceforge`.
 - The package is nested compatibility/reference material, not a second default rewrite engine. Blader remains the sole rewriting engine.
 - Updated the composite contract, catalogue test, CI validation paths, source register, and third-party notice to the nested location.
 
@@ -192,7 +186,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 - DemoForge now has one production path; the former alternate `slim.md` workflow has been removed.
 - The eight HyperFrames `SKILL.md` files under `references/hyperframes/` are embedded implementation specialists, not top-level skill entrypoints. DemoForge loads only the relevant module(s) per run.
 - `references/earshot/earshot/SKILL.md` and `references/earshot/real-sound/SKILL.md` are optional nested audio modules. They are loaded only for `--real-sfx` / `--real-soundtrack`; Openverse discovery and licence checks are routed through DemoForge's adapter.
-- Earshot runtime is installed separately at pinned release `v0.4.1`; it is not a DevForge or default DemoForge dependency. Vendored code and its MIT licence remain under `references/earshot/`.
+- Earshot runtime is installed separately at pinned release `v1.0.0` (commit `7a7f7c5c70d4a763a1eca4b3666af7c77e313f97`); it is not a DevForge or default DemoForge dependency. Vendored code and its MIT licence remain under `references/earshot/`.
 - Default DemoForge remains usable without Earshot. The CI workflows validate both this independence and the opt-in Earshot path on the integration branch and main.
 - Added the locally authored `references/production-craft-standard.md` as the shared production/reliability contract; its Claude mirror is byte-identical. This is one supporting reference, not a new skill entrypoint, so the 113-entrypoint manifest count is unchanged.
 
@@ -243,7 +237,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 ## AgentForge composite
 
 - Added `.agent/skills/AgentForge/SKILL.md` as the general delegation and orchestration router. AutoForge owns the decision whether to dispatch; AgentForge does not decide whether to dispatch. It validates feasibility and owns decomposition, topology, handoffs, coordination, recovery, and evidence-based acceptance after dispatch is selected.
-- Moved `subagent-driven-development` and `dispatching-parallel-agents` beneath the composite while preserving their skill names and frontmatter. Adapted Parallel Dispatch for host-verified concurrent dispatch, sequential fallback when needed, and verification scaled to scope and risk.
+- Historically moved `subagent-driven-development` and `dispatching-parallel-agents` beneath the composite while preserving their skill names and frontmatter. Adapted Parallel Dispatch for host-verified concurrent dispatch, sequential fallback when needed, and verification scaled to scope and risk. The standalone `dispatching-parallel-agents` folder is now retired into `AgentForge/references/orchestration-patterns.md` with the alias retained on `agentforge`.
 - Repaired Subagent-Driven Development's two previously missing reference targets and added three adaptable prompt templates. The task loop and reviewer separation are documented locally.
 - Added four shared references for delegation/decomposition, orchestration patterns, handoff contracts, and coordination/verification. Handoff contracts distinguish essential from conditional fields so prompts remain concise without omitting material constraints. Spec/plan reviewer templates accept actual artifacts and do not assume a fixed directory or mandatory formal spec.
 - The SDD adaptation draws on `obra/superpowers` at pinned commit `22f0b463e7a5e579904dd6211a520321035526f7`. Prompts and references are adapted for DevForge's runtime-neutral capability checks and authority boundaries. Correction: upstream scripts were copied; three older helpers in that baseline matched upstream v6.4.x blobs. The package now tracks v7.1.0 (`522986dabe61efd8bee711a6ffe30df679cf6195`) with four verbatim Bash helpers in `subagent-driven-development/scripts/` (`review-package`, `sdd-repo`, `sdd-workspace` and `task-brief`); see [AgentForge provenance](.agent/skills/AgentForge/PROVENANCE.md).
@@ -287,7 +281,7 @@ Commit aa2c402 removed diagnosing-superpowers, fleet-auditor and using-superpowe
 ## 3JSForge migration
 
 - Replaces the former 3DForge router and 11 nested specialists with one native Three.js router and 12 specialists, for 114 canonical DevForge skill entrypoints in the tree at that time (excluding the FFmpeg upstream snapshot; a historical count, see the audit status in SOURCES.md for the current one).
-- Imported and adapted the 12 native Three.js skills from CloudAI-X/threejs-skills at `0e181866f095b5f06d005133876e926515390d95`; the R3F specialist and React-specific sections were excluded. See .agent/skills/3JSForge/PROVENANCE.md and LICENSE. Topic references are not additional skill entrypoints.
+- Imported and adapted the 12 native Three.js skills from CloudAI-X/threejs-skills at `0e181866f095b5f06d005133876e926515390d95`; later updated to `208aaaf983468db1eb9d110ad3cb53afbd0039eb` (three@0.188.0, plus selective `9dd1234` additions). The R3F specialist and React-specific sections were excluded. See .agent/skills/3JSForge/PROVENANCE.md and LICENSE. Topic references are not additional skill entrypoints.
 - Updated AutoForge and DemoForge routing, canonical/Claude mirror mapping and CI; preserved historical 3DForge records only as history.
 
 ## AnimForge cinematic scroll extension

@@ -21,7 +21,7 @@ python scripts/devforge.py plan "Build a dashboard and audit the copy"
 python scripts/devforge.py verify --catalog
 ```
 
-The last command is a build check and needs PyYAML 6.0.4. Install it with `python -m pip install PyYAML==6.0.5`. Classify new paths in routing/policy.json, review any specific domain patterns in routing/rules.json, and run `python scripts/build_routing.py --write`. Commit the generated changes. Recheck the frozen scores separately before accepting changed behavior.
+The last command is a build check and needs PyYAML 6.0.5. Install it with `python -m pip install PyYAML==6.0.5`. Classify new paths in routing/policy.json, review any specific domain patterns in routing/rules.json, and run `python scripts/build_routing.py --write`. Commit the generated changes. Recheck the frozen scores separately before accepting changed behavior.
 
 Use the declared ID, a reviewed alias, a canonical path, or a dollar-prefixed skill name. Code fences and quoted text are excluded from inferred invocations. Unknown names return unavailable. Explicit-only outcomes require the original user's named invocation. Reference material and embedded modules stay inside the parent workflow. Active dispatch needs both an independent authorization and a selected delegation decision. Treat ambiguous or blocked output as a request for review.
 

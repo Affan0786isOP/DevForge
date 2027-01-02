@@ -66,7 +66,7 @@ const picks = {
   RobloxForge: 'robloxforge-studio',
   REAForge: 'rea-tool-design',
   VoiceForge: 'blader-rewrite',
-  AgentForge: 'dispatching-parallel-agents',
+  AgentForge: 'subagent-driven-development',
   Standalone: 'brandkit-gen',
 }
 const routes = order

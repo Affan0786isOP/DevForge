@@ -9,7 +9,7 @@ This branch reconstructs selected changes from upstream pins and the pre-sync ba
 | UIForge | Impeccable d2467a4d, Unslop 7b01aa91, UI UX Pro Max d18aea91 and selected Emil Kowalski changes 82d613b2 |
 | AnimForge and CreativeForge | Selected 82d613b2 motion updates, retained Scrolltide adaptations, local creative selection and history fixes |
 | DemoForge | HyperFrames 0.10.63 contract and selected modules, retained older references subject to that contract. See the bundled HyperFrames upstream record. Local production approval remains required. |
-| VoiceForge | Blader v5.0.2 and Sloptrim v0.9.8 with local verification and compatibility policy |
+| VoiceForge | Blader v5.0.2 and Sloptrim v0.9.10 (`c336e6f`) with local verification and compatibility policy |
 | RankForge | Selected claude-seo f599db7b changes. Page, schema and technical retain partial 2.5.0 provenance. No upstream launcher or hooks. Local offline drift tools. |
 | RustForge | fast-anything 3.5.0 at 14d771da. Optional external worker. |
 | 3JSForge and REAForge | Three.js r188 guidance, defensive REA documentation updates. No external runtime bundled. |

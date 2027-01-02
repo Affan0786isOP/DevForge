@@ -54,7 +54,7 @@ export const guides = {
     ],
     questions: [
       ['Do the skills handle reduced motion?', 'Yes. The family shares one motion policy that covers timing, accessibility and performance, and reduced motion is part of its checks.'],
-      ['How do I find places that need animation?', 'Use find-animation-opportunities. It reads the interface, proposes motion with exact values and rejects places that shouldn’t move. It doesn’t edit code.'],
+      ['How do I find places that need animation?', 'Use improve-animations in find mode. It reads the interface, proposes motion with exact values and rejects places that shouldn’t move. It doesn’t edit code.'],
     ],
     near: ['UIForge', '3JSForge', 'QualityForge'],
   },
@@ -242,7 +242,7 @@ export const guides = {
     h1: 'Subagent skills for coding agents',
     lead: 'AgentForge is the DevForge family for sharing work between subagents. It splits the job, gives each worker clear instructions and separate files, and checks what comes back.',
     asks: [
-      ['Look into these three failures at the same time.', 'dispatching-parallel-agents', 'runs independent tasks together when your agent supports it.'],
+      ['Look into these three failures at the same time.', 'agentforge', 'plans independent parallel work when your agent supports it.'],
       ['Carry out this approved plan with subagents.', 'subagent-driven-development', 'gives each task a fresh worker, then a separate reviewer.'],
       ['Split this migration between agents.', 'agentforge', 'sets the order, who owns which files and what counts as done.'],
     ],
