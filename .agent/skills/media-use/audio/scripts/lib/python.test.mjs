@@ -56,13 +56,14 @@ test("falls back to the canonical name (loud failure, unchanged) when nothing ru
 });
 
 test("pythonInvocation prepends the resolved prefix ahead of caller args", () => {
-  assert.deepEqual(pythonInvocation(["-c", "import x"], ["python"]), {
+  assert.deepEqual(pythonInvocation(["run.py", "-c"], ["python"]), {
     cmd: "python",
-    args: ["-c", "import x"],
+    args: ["run.py", "-c"],
   });
-  // The py launcher's -3 must stay ahead of the caller's own arguments.
-  assert.deepEqual(pythonInvocation(["-c", "import x"], ["py", "-3"]), {
-    cmd: "py",
-    args: ["-3", "-c", "import x"],
-  });
+  // The py launcher's -3 must stay ahead of the caller's own arguments, and
+  // inline code gets the current-folder guard in front of it.
+  const { cmd, args } = pythonInvocation(["-c", "import x", "arg"], ["py", "-3"]);
+  assert.equal(cmd, "py");
+  assert.deepEqual([args[0], args[1], args[3]], ["-3", "-c", "arg"]);
+  assert.match(args[2], /del sys\.path\[0\]\nimport x$/);
 });
