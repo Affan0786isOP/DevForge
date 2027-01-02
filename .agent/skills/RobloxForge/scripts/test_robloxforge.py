@@ -1,10 +1,32 @@
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
 from balance import quote
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def linked_files(root):
+    """Files reached by following local links outward from the owner skill."""
+    reached = set()
+    queue = [root / "SKILL.md"]
+    while queue:
+        path = queue.pop()
+        if path.suffix != ".md" or not path.is_file():
+            continue
+        for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf8")):
+            if link.startswith("https://"):
+                continue
+            target = (path.parent / link.partition("#")[0]).resolve()
+            # Attribution links alone must not make an orphaned workflow look reachable.
+            if path.name == "PROVENANCE.md" and not target.is_relative_to(root / "licenses"):
+                continue
+            if target not in reached:
+                reached.add(target)
+                queue.append(target)
+    return reached
 
 
 class BalanceTests(unittest.TestCase):
@@ -30,8 +52,7 @@ class BalanceTests(unittest.TestCase):
 
 
 class IntegrationTests(unittest.TestCase):
-    def test_reachable_material(self):
-        reached = set()
+    def test_links_resolve_and_provenance_is_pinned(self):
         for path in [*ROOT.rglob("SKILL.md"), *ROOT.glob("references/*.md"), ROOT / "PROVENANCE.md"]:
             for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf8")):
                 if link.startswith("https://"):
@@ -44,12 +65,24 @@ class IntegrationTests(unittest.TestCase):
                 if anchor:
                     headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf8"), re.M)
                     self.assertIn(anchor, {h.lower().replace(" ", "-") for h in headings}, link)
-                # Attribution links alone must not make an orphaned workflow look reachable.
-                if path.name != "PROVENANCE.md" or target.is_relative_to(ROOT / "licenses"):
-                    reached.add(target)
+
+    def test_reachable_material(self):
+        reached = linked_files(ROOT)
         for path in [*ROOT.glob("references/*.md"), *ROOT.glob("*/SKILL.md"),
                      *ROOT.glob("licenses/*/LICENSE"), ROOT / "scripts/balance.py"]:
             self.assertIn(path, reached)
+
+    def test_orphans_that_link_each_other_are_not_reachable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "references").mkdir()
+            (root / "SKILL.md").write_text("[a](references/a.md)", encoding="utf8")
+            for name, text in [("a", "used"), ("b", "[c](c.md)"), ("c", "[b](b.md)")]:
+                (root / f"references/{name}.md").write_text(text, encoding="utf8")
+            reached = linked_files(root)
+            self.assertIn(root / "references/a.md", reached)
+            self.assertNotIn(root / "references/b.md", reached)
+            self.assertNotIn(root / "references/c.md", reached)
 
 
 if __name__ == "__main__":
