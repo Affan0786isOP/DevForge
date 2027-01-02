@@ -1,5 +1,5 @@
-<!-- Updated: 2026-09-23 -->
-# Schema.org Types: Status & Recommendations (September 2026)
+<!-- Updated: 2027-01-02 (Search Gallery checked; page last updated 2026-10-16) -->
+# Schema.org Types: Status & Recommendations (checked January 2027)
 
 **Schema.org Version:** 30.1 (2026-09-16)
 
@@ -11,36 +11,57 @@ Google's documentation explicitly recommends JSON-LD over Microdata and RDFa.
 
 ---
 
-## Active: Recommend freely
+## Has a Google Search Rich Result (recommend when eligible)
+
+Mirrors Google's [Structured Data Search Gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery)
+(page updated 2026-10-16, checked 2027-01-02).
 
 | Type | Use Case | Key Properties |
 |------|----------|----------------|
 | Organization | Company info | name, url, logo, contactPoint, sameAs |
-| LocalBusiness | Physical businesses | name, address, telephone, openingHours, geo, priceRange |
-| SoftwareApplication | Desktop/mobile apps | name, operatingSystem, applicationCategory, offers, aggregateRating |
+| LocalBusiness | Physical businesses | name, address, telephone, openingHoursSpecification, geo, priceRange |
+| SoftwareApplication | Desktop/mobile apps | name, operatingSystem, applicationCategory, offers, aggregateRating (conditional) |
 | WebApplication | Browser-based SaaS | name, applicationCategory, offers, browserRequirements, featureList |
-| Product | Physical/digital products | name, image, description, sku, brand, offers, review |
+| Product | Physical/digital products (product snippet & merchant listing) | name, image, description, sku, brand, offers, hasAdultConsideration (adult items), hasCertification |
 | Offer | Pricing | price, priceCurrency, availability, url, validFrom |
-| Service | Service businesses | name, provider, areaServed, description, offers |
+| MerchantReturnPolicy / OfferShippingDetails | Organization/product merchant policies | applicableCountry, returnPolicyCategory, returnPolicyCountry (recommended), shipping rate/handling/transit |
+| LoyaltyProgram | Member pricing / loyalty cards | Added June 2025 |
 | Article | Blog posts, news | headline, author, datePublished, dateModified, image, publisher |
 | BlogPosting | Blog content | Same as Article + blog-specific context |
 | NewsArticle | News content | Same as Article + news-specific context |
-| BreadcrumbList | Navigation | itemListElement with position, name, item; breadcrumb rich results show on desktop only, not mobile (since 2025-01-22) |
-| WebSite | Site-level | name, url, potentialAction (SearchAction is machine-readable only; no Google sitelinks search box benefit) |
-| WebPage | Page-level | name, description, datePublished, dateModified |
-| Person | Author/team | name, jobTitle, url, sameAs, image, worksFor |
-| ContactPage | Contact pages | name, url |
-| VideoObject | Video content | name, description, thumbnailUrl, uploadDate, duration, contentUrl; creator (Person or Organization with name or alternateName) recommended since 2026-09-24; interactionStatistic (recommended since 2019) supports WatchAction, LikeAction, CommentAction, ShareAction (clarified 2026-09-24; real counts only) |
-| ImageObject | Image content | contentUrl, caption, creator, copyrightHolder |
-| Event | Events | name, startDate, endDate, location, organizer, offers; eligible only for events bookable by the general public and held at a physical location (since 2025-06-05) |
+| BreadcrumbList | Navigation | itemListElement with position, name, item; desktop only since 2025-01-22 |
+| VideoObject | Video content (plus BroadcastEvent, Clip, SeekToAction) | name, description, thumbnailUrl, uploadDate, duration, contentUrl; creator recommended since 2026-09-24; interactionStatistic real counts only |
+| ImageObject | Image license metadata | contentUrl, license, acquireLicensePage, creditText, creator, copyrightNotice |
+| Event | Events | name, startDate, endDate, location, organizer, offers; general-public physical-location events only (since 2025-06-05) |
 | JobPosting | Job listings | title, description, datePosted, hiringOrganization, jobLocation |
-| Course | Educational content; Course list rich result needs at least three courses plus Carousel (`ItemList`) markup | name, description, provider, hasCourseInstance |
+| Course (list) | Educational courses | At least 3 courses plus Carousel (`ItemList`) markup |
+| Carousel (`ItemList`) | Sequential lists / aggregator carousels (beta) | `Course`, `Movie`, `Recipe`, `Restaurant` (see gallery for supported combinations) |
+| Movie | Movie carousel | name, image, dateCreated, director, review/aggregateRating (conditional) |
+| Recipe | Recipes | name, image, recipeIngredient, recipeInstructions |
+| MathSolver | Math solvers | See Search Gallery documentation for eligibility |
+| VacationRental | Vacation rentals | See Search Gallery documentation for eligibility |
+| Book actions | `Book` with `ReadAction` / `BorrowAction` | Still supported (June 2025 phase-out banner removed 2025-11-05) |
+| EmployerAggregateRating | Employer ratings | Check eligibility and third-party rating rules |
+| Paywalled content | Subscription / paywalled articles | `isAccessibleForFree: false`, `hasPart` with `cssSelector` |
+| Speakable | Audio/voice playback (beta) | Beta; subject to change |
 | DiscussionForumPosting | Forum threads | headline, author, datePublished, text, url |
 | ProductGroup | Variant products | name, productGroupID, variesBy, hasVariant |
 | ProfilePage | Author/creator profiles | mainEntity (Person), name, url, description, sameAs |
-| QAPage | Genuine user Q&A pages (one question; users must be able to submit answers) | mainEntity (Question), acceptedAnswer, suggestedAnswer: **fully supported** (not deprecated); expanded comment-thread properties added 2026-03-24 |
-| Education Q&A (Quiz) | Educational quiz / flashcard rich result | Quiz with Question, `eduQuestionType=Flashcard`; carousel expanded to PT/ES/VI in 2026 |
-
+| QAPage | Genuine user Q&A pages (one question; users submit answers) | mainEntity (Question), acceptedAnswer, suggestedAnswer; expanded comment-thread props added 2026-03-24 |
+| Education Q&A (Quiz) | Educational quiz / flashcard rich result | Quiz with Question, `eduQuestionType=Flashcard` |
+
+## Valid Schema.org, No Google Search Rich Result
+
+These types are valid structured data for general semantics, **not** Google Search rich results:
+
+| Type | Use Case | Note |
+|------|----------|------|
+| Service | Service businesses | Valid description; no Google rich result |
+| WebSite | Site-level identity | `potentialAction` (`SearchAction`) no longer earns a Sitelinks Search Box (retired 2024-11-21); drop `SearchAction` unless another consumer uses it |
+| WebPage | Page-level | Valid description; no Google rich result |
+| Person | Author/team | Use inside `ProfilePage` for profile rich result |
+| ContactPage | Contact pages | Valid description; no Google rich result |
+| SoftwareSourceCode | Code repositories | Valid description; no Google rich result |
 
 ## Conditional: check eligibility first
 
@@ -70,7 +91,7 @@ Limits from Google's [review snippet documentation](https://developers.google.co
 >
 > FAQPage AI-citation benefit is unconfirmed in this pack. Do not claim it lifts
 > AI-citation probability or is used for claim verification.
-> - **Existing FAQPage**: Flag at Info priority, not Critical. Do **not** recommend removal solely because rich results retired.
+> - **Existing FAQPage**: Flag at Info priority, not Critical. Recommend dropping it unless the site explicitly wants machine-readable FAQ markup for a known non-Google consumer or internal tooling (state the reason).
 > - **Adding new FAQPage**: No Google SERP benefit; do not recommend it for Google SERP benefit.
 > - **Genuine single-question pages** where users submit answers: use **QAPage** (Google's recommended type), not FAQPage.
 
