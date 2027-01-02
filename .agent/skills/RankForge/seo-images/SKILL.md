@@ -433,6 +433,11 @@ For maximum image SEO, run this pipeline on each image:
 
 ---
 
+## Briefing or Generating a New Image
+
+For social previews, heroes, product shots, infographics or other new artwork,
+follow [image generation](references/image-generation.md).
+
 ## Error Handling
 
 | Scenario | Action |

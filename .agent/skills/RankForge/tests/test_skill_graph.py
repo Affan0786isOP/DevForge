@@ -125,7 +125,7 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
             ".agent/skills/RankForge/seo-plan/assets/agency.md",
             ".agent/skills/RankForge/seo-plan/assets/generic.md",
             ".agent/skills/RankForge/seo-content-brief/references/excluded-domains.md",
-            ".agent/skills/RankForge/seo-content-brief/references/keyword-density.md",
+            ".agent/skills/RankForge/seo-content-brief/references/comparison-pages.md",
             ".agent/skills/RankForge/seo-content-brief/references/page-type-templates.md",
             ".agent/skills/RankForge/seo-dataforseo/references/cost-tiers.md",
             ".agent/skills/RankForge/seo-dataforseo/references/tool-catalog.md",
@@ -158,7 +158,6 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
     def test_inherited_numeric_seo_rules_are_not_hard_gates(self):
         quality = (SEO / "references" / "quality-gates.md").read_text(encoding="utf-8")
         brief = (SEO / "seo-content-brief" / "SKILL.md").read_text(encoding="utf-8")
-        keyword = (SEO / "seo-content-brief" / "references" / "keyword-density.md").read_text(encoding="utf-8")
         programmatic = (SEO / "seo-programmatic" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("not Google policy", quality)
         self.assertIn("**Optional editorial heuristics:**", brief)
@@ -166,8 +165,8 @@ class SearchVisibilitySkillGraphTests(unittest.TestCase):
         self.assertNotIn("10-15 broader semantic", brief)
         self.assertNotIn("60 chars max", brief)
         self.assertNotIn("150 chars max", brief)
-        self.assertIn("Suggested Placement (Not Mandatory)", keyword)
-        self.assertNotIn("MUST appear in all of these", keyword)
+        self.assertIn("Recommended topical signals (not mandatory exact-match placements)", brief)
+        self.assertNotIn("MUST appear in all of these", brief)
         self.assertIn("No universal percentage", programmatic)
 
         former_gates = {

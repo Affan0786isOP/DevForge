@@ -2,11 +2,12 @@
 name: seo-content-brief
 description: >
   Generate competitive SEO content briefs with optional section-scope estimates,
-  competitor scoring, keyword placement guidance, and page-type templates.
+  competitor analysis, keyword placement guidance, and page-type templates.
   Supports both new page briefs and improve-existing-page briefs.
   Use when user says "content brief", "write a brief", "content outline",
   "blog brief", "service page brief", "brief for", "writing brief",
-  "content plan", or "outline for".
+  "content plan", "outline for", "comparison page", "alternatives page",
+  or "X vs Y page".
 user-invocable: true
 argument-hint: "[url-or-keyword] [page-type]"
 license: MIT
@@ -23,7 +24,7 @@ Check the [dependency catalog](../references/dependency-catalog.md) before using
 
 # SEO Content Brief Generator
 
-Generate research-backed content briefs that help writers create useful pages that satisfy search intent and compete with current results. Briefs include competitor analysis with gap scoring, optional per-section scope estimates, keyword placement rules, and page-type-specific templates.
+Generate research-backed content briefs that help writers create useful pages that satisfy search intent and compete with current results. Briefs include competitor and gap analysis, optional per-section scope estimates, keyword placement rules, and page-type-specific templates.
 
 ## Process
 
@@ -50,13 +51,13 @@ Generate research-backed content briefs that help writers create useful pages th
 ### 3. Analyse SERPs
 
 - Identify the top 5 ranking pages for the target keyword
-- Filter out non-competitors (Wikipedia, Reddit, Pinterest, Amazon, YouTube, government sites, SEO tool pages, job boards, directories, news aggregators, social platforms). See `references/excluded-domains.md` for the full list.
-- Score each real competitor: Depth (1-10), Formatting (1-10), SEO (1-10), UX (1-10)
+- Record every result and its type (business page, marketplace, forum, video, reference, news, directory, government). Leave a result out of head-to-head comparison only when it is not comparable, and say why. See [result types](references/excluded-domains.md).
+- For each comparable page, write one short note each on depth, formatting, search basics and usability. Do not give numeric scores.
 - Identify three gap types:
   - **Topic gaps:** subtopics competitors miss entirely
   - **Depth gaps:** topics covered but shallow
   - **Quality gaps:** outdated info, no expert perspective, poor formatting
-- Calculate gap priority: `Impact x Competitive Advantage / Effort`
+- Rank gaps high, medium or low by judgement, naming the expected value, the advantage the site has and the effort
 
 ### 4. Classify Search Intent
 
@@ -69,7 +70,7 @@ Identify what SERP format Google rewards for this query: long-form guide, listic
 
 ### 5. Build the Brief
 
-Apply the page-type template from `references/page-type-templates.md`, then customise based on competitor gaps and search intent.
+Apply the page-type template from [page-type templates](references/page-type-templates.md), then customise based on competitor gaps and search intent. For "X vs Y", alternatives and roundup pages, also follow [comparison pages](references/comparison-pages.md).
 
 ## Critical Rules
 
@@ -101,8 +102,7 @@ For non-hub pages (single service page, blog post), use site structure to sugges
 
 **Optional editorial heuristics:** Keyword suggestions, term counts, title/meta character counts, and section word counts are planning aids only. They are not Google requirements or pass/fail gates. Ignore them when they make copy unnatural or less useful. Do not force exact-match terms into a title, heading, URL, or opening paragraph.
 
-
-Read `references/keyword-density.md` for the full rules. Summary:
+Google publishes no target density, and its spam policies treat repeating words "so often that it sounds unnatural" as [keyword stuffing](https://developers.google.com/search/docs/essentials/spam-policies).
 
 **Primary keyword use:** Use the primary keyword naturally in high-value locations.
 - Do not optimize to a fixed density. Treat density checks as optional internal readability/stuffing heuristics only.
@@ -144,7 +144,6 @@ Image alt text describes the image; it is not a required keyword placement.
 - Active voice, expand on the title with USPs and specifics
 - End with a call to action
 - No brand name at the end (it's already in the title)
-- No quotes (Google truncates at quotes)
 
 ## Information Gain (non-negotiable)
 
@@ -181,9 +180,9 @@ Always output in this exact structure:
 [Intent type, SERP format rewarded, target audience and knowledge level. 3-4 lines.]
 
 ### Competitor Analysis
-| # | URL | Key H2 Sections | Est. Words | Score | Main Gap |
-|---|-----|-----------------|------------|-------|----------|
-| 1 | ... | ...             | ...        | X/40  | ...      |
+| # | URL | Type | Key H2 Sections | Est. Words | Notes | Main Gap |
+|---|-----|------|-----------------|------------|-------|----------|
+| 1 | ... | ...  | ...             | ...        | ...   | ...      |
 
 ### Content Gaps and Opportunities
 [Bullet list: topic gaps, depth gaps, quality gaps with specifics]

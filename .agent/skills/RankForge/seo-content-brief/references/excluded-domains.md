@@ -1,7 +1,13 @@
 <!-- Updated: 2026-04-17 -->
-# Excluded Competitor Domains
+# SERP Result Types That May Not Be Comparable
 
-When analysing SERPs for competitor scoring, filter out these domains. They are not real business competitors even when they rank for the target keyword.
+Record **every** ranking result with its type, because together they show what
+the search engine rewards for the query. Leave a result out of head-to-head
+competitor comparison only when the site cannot be compared with it, and state
+the reason. A platform or marketplace is a real competitor when the target site
+sells what it sells (a store builder competes with Shopify and Wix). The domains
+below are examples for typing results, weighted to Australian sites; add local
+equivalents for the target market.
 
 ## Encyclopedias and Reference Sites
 - wikipedia.org, britannica.com, investopedia.com, dictionary.com, merriam-webster.com, webmd.com, healthline.com, mayoclinic.org
@@ -59,7 +65,7 @@ Even on otherwise valid competitor domains, exclude URLs containing:
 
 ## How to Use This List
 
-1. After fetching SERP results, check each URL against these domains
-2. Remove any matches before scoring competitors
-3. If fewer than 3 real competitors remain, note the thin competitive landscape
-4. Never count a filtered domain in the competitor analysis table
+1. Give each SERP result a type.
+2. Compare head-to-head with the comparable pages; note why others were left out.
+3. Report the mix of types (for example, mostly forums and video) as an intent finding.
+4. If fewer than 3 comparable pages remain, say the competitive landscape is thin.
