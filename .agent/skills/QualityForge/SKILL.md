@@ -44,14 +44,7 @@ AutoForge owns the overall development lifecycle. QualityForge supplies focused 
 
 ## Authority and safety boundaries
 
-- **Bug Hunt:** Investigate and report verified, actionable defects. Do not silently implement fixes or elevate speculative low-risk cases.
-- **Code Review Workflow:** Review and verify. Do not blindly accept review feedback or modify code unless the user asks.
-- **Prune Dead Code:** Follow `prune-dead-code`'s proof-first workflow. Treat detector output as candidates, account for dynamic/conventional/external uses, and keep uncertain or public-API candidates. Require a clean tree, baseline checks, workspace-wide textual search, relevant builds/tests/runtime checks, and a complete evidence report. Never change behavior, add suppressions, or delete without the user's authorization.
-- **Prune Dependencies:** Follow `prune-dependencies`; inspect hidden/runtime/build/tooling uses, lockfile and workspace semantics, and transitive effects. Keep uncertain dependencies; validate package-manager and build/test results.
-- **Prune Docs and Comments:** Follow `prune-docs-and-comments`; verify claims against implementation, preserve load-bearing intent/directives/license/runtime text, and do not change code.
-- **Prune Tests:** Follow `prune-tests`; prove a test is non-load-bearing before removal, preserve regression/policy/contract coverage, and never weaken tests, alter gates, or change production code.
-- **Over-Engineering Review:** Read-only. Compare implementation with the actual requirement, scale facts, and architecture decisions. Do not modify code unless asked.
-- **Security Audit:** Retain its source-first, defensive-only scope, sandbox requirements, write isolation, authorization boundaries, evidence standards, and six-phase audit procedure. Never claim the application is completely secure. If required sandbox controls cannot be enforced, do not execute target-controlled code; record the validation blocker.
+Review, audit and cleanup findings are not authorization to change, delete or publish anything. The read-only, proof and authorization rules of each specialist are in its own file; follow the one you load.
 
 ## Direct specialist invocation
 

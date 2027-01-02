@@ -100,7 +100,7 @@ def source_directories(root, on_error):
             yield directory, dirs, files, None
 
 
-def snapshot(root, destination):
+def snapshot(root, destination, copied=None):
     remaining_bytes = MAX_SOURCE_BYTES
     remaining_files = MAX_FILES
     skipped = 0
@@ -170,6 +170,8 @@ def snapshot(root, destination):
                 target_dir.mkdir(parents=True, exist_ok=True)
                 path = name if dir_fd is not None else directory / name
                 if copy_source(path, dir_fd, target_dir / name, metadata, root_device):
+                    if copied is not None:
+                        copied.append((relative / name).as_posix())
                     remaining_files -= 1
                     remaining_bytes -= metadata.st_size
                 else:
@@ -187,4 +189,9 @@ if __name__ == "__main__":
     destination = Path(sys.argv[2]).resolve(strict=True)
     if source == destination or source in destination.parents:
         sys.exit("Audit scratch must be outside the target.")
-    print(snapshot(source, destination))
+    copied = []
+    print(snapshot(source, destination, copied))
+    # The scanner searches this NUL-separated list; listing the copies again is slow on Windows.
+    if len(sys.argv) > 3:
+        with open(sys.argv[3], "wb") as listing:
+            listing.write(b"".join(os.fsencode("./" + name) + b"\0" for name in copied))

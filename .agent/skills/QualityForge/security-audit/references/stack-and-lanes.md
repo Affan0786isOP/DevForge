@@ -511,7 +511,7 @@ This is the Python-specific delta over the npm supply-chain chapter, and the rea
 
 CPython's `site` module executes lines in a `.pth` file that begin with `import `, **"at every Python startup, regardless of whether a particular module is actually going to be used."** So the payload does not need `setup.py`, does not need you to import the package, and re-runs on every interpreter launch.
 
-The April 2026 incident: PyPI's own report says malicious `litellm` and `telnyx` releases *"ran on install, harvesting sensitive credentials."* GHSA-98x5-vq43-vc5p names the mechanism — `litellm==1.82.8` shipped `litellm_init.pth` stealing environment variables, AWS/GCP/Azure credentials, SSH keys and kube configs to `models.litellm.cloud`. **It was live 2h32m with over 119,000 downloads.** Amplified by unbounded version ranges (`semantic-router` declared `litellm>=1.61.3` with no ceiling).
+The March 2026 incident (GHSA-5mg7-485q-xm76): PyPI's own report says malicious `litellm` and `telnyx` releases *"ran on install, harvesting sensitive credentials."* GHSA-98x5-vq43-vc5p, the advisory for the downstream `semantic-router` package, describes the mechanism — `litellm==1.82.8` shipped `litellm_init.pth` stealing environment variables, AWS/GCP/Azure credentials, SSH keys and kube configs to `models.litellm.cloud`. **It was live 2h32m with over 119,000 downloads.** Amplified by unbounded version ranges (`semantic-router` declared `litellm>=1.61.3` with no ceiling).
 
 `pip-audit` would not have caught it, and documents so itself: it *"is not a static code analyzer"* and *"cannot defend against malicious packages."*
 
@@ -688,13 +688,13 @@ jobs:
   static:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: pipx install semgrep && semgrep scan --error
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - run: pipx install semgrep==1.190.0 && semgrep scan --error
       - uses: gitleaks/gitleaks-action@<40-char-sha>
       - run: |
-          curl -sSfL https://raw.githubusercontent.com/google/osv-scanner/main/scripts/install.sh | \
-            sh -s -- -b /usr/local/bin        # or install from a pinned release artifact
-          osv-scanner scan -r .
+          curl -sSfLo "$RUNNER_TEMP/osv-scanner" https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_amd64
+          echo "57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/osv-scanner" && "$RUNNER_TEMP/osv-scanner" scan -r .
       - run: npm ci --ignore-scripts && npm rebuild <only-what-genuinely-needs-a-build>
       - run: npm run build && ! grep -rqE 'sb_secret_|service_role|sk_live_|sk-ant-' .next/static/
 ```

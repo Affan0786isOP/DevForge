@@ -84,15 +84,27 @@ Containment is about stopping re-harvest during the minutes you spend rotating. 
 |---|---|---|
 | Any live abuse on Vercel | **Attack Mode** | Free on all plans. Challenges all traffic, auto-allows verified bots and your own Functions/Cron. Blocked requests do not count toward usage. (Docs used to call it "Attack Challenge Mode"; the URL now redirects to `attack-mode`.) |
 | A specific path or IP is being hit | WAF **Deny** rule for that path/IP | Narrow, fast, revertible. |
-| A Supabase table is readable through PostgREST that should not be | `revoke all on public.<table> from anon;` | The one-line tourniquet. Stops PostgREST reads **without a deploy and without logging anyone out**. Instantly revertible. |
+| A Supabase table is readable through PostgREST that should not be | `revoke all on public.<table> from anon, authenticated;` | The one-line tourniquet. Stops PostgREST reads **without a deploy and without logging anyone out**. Signed-in users lose the table too; revoking only `anon` leaves it open to anyone who can sign up. Record the grants first so you can restore them. |
 | A paid integration is being abused (Twilio channel, LLM key) | Disable the integration or the key at the provider | Do this before anything slower — it is the meter that is running. |
 | The application build itself is the leak | Pause the production deployment | Accepts `503 DEPLOYMENT_PAUSED`. Remember that paused projects must be resumed **manually, one by one**. |
 
 ```sql
--- Tourniquet, and its exact reversal. Run the revoke now; keep the grant handy.
-revoke all on public.orders from anon;
--- reverse once the real policy is in place:
--- grant select on public.orders to anon;
+-- 1. Record what is there now; this output is the reversal.
+select grantee, privilege_type, null as column_name from information_schema.role_table_grants
+  where table_schema = 'public' and table_name = 'orders' and grantee in ('anon', 'authenticated')
+union all
+select grantee, privilege_type, column_name from information_schema.column_privileges
+  where table_schema = 'public' and table_name = 'orders' and grantee in ('anon', 'authenticated');
+-- 2. Tourniquet. anon is every visitor; authenticated is everyone who has signed up.
+--    Real users of the app cannot read or write this table until you restore it.
+revoke all on public.orders from anon, authenticated;
+-- Only if signup is closed and every account is trusted may you keep the app working:
+-- revoke all on public.orders from anon;
+-- 3. Confirm: both must be false.
+select has_any_column_privilege('anon', 'public.orders', 'select') as anon_reads,
+       has_any_column_privilege('authenticated', 'public.orders', 'select') as signed_in_reads;
+-- 4. Once the real policy is in place, grant back what step 1 listed, for example:
+-- grant select on public.orders to authenticated;
 ```
 
 ---
@@ -359,7 +371,7 @@ Know which **single** control takes the site off the internet, and practise it *
 | Make it survivable | Vercel **Attack Mode** — one toggle, free on all plans | seconds |
 | Make it stop | Pause the production deployment (`503 DEPLOYMENT_PAUSED`) | seconds, then manual resume |
 | Make it stop, harder | Remove the DNS record | seconds to toggle, minutes to propagate |
-| Cut the data layer only | `revoke all on public.<table> from anon;` | one statement |
+| Cut the data layer only | `revoke all on public.<table> from anon, authenticated;` | one statement; signed-in users lose the table too |
 
 "Tested before launch" means you actually pulled it, watched the site go down, and put it back. An untested kill switch is a plan, not a control.
 

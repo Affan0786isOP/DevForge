@@ -22,8 +22,26 @@ Find vulnerabilities that violate a real trust boundary, audit architecture and 
 
 ## Operating Modes
 
-- **Guidance & Web App Posture Mode (default).** Inspect the minimum relevant source and load references by question. For architecture or stack choices, use [stage detection](references/stage-detection.md) or [stack and lanes](references/stack-and-lanes.md). For release readiness, use [stage gates](references/gates.md). For hardening and triage, start at [Handling the common asks](references/web-defense-and-hardening.md#handling-the-common-asks). Open only the section that answers the question in each reference, including the applicable stage gate or [false-positive check](references/false-positives.md#the-governing-rule). Expand to related sections when the source shows they affect the finding. Give the owner source-backed findings and an ordered remediation plan.
+- **Guidance & Web App Posture Mode (default).** Inspect the minimum relevant source and load references by question. For architecture or stack choices, use [stage detection](references/stage-detection.md) or [stack and lanes](references/stack-and-lanes.md). For release readiness, use [stage gates](references/gates.md). For hardening and triage, start at [Handling the common asks](references/web-defense-and-hardening.md#handling-the-common-asks). Open only the section that answers the question in each reference, including the applicable stage gate or [false-positive check](references/false-positives.md#the-governing-rule). Expand to related sections when the source shows they affect the finding. Give the owner source-backed findings and an ordered remediation plan. Open the matching [topic companion](#topic-companions) too.
+- **Diff Review Mode.** For a security review of one pull request, commit range or uncommitted change, use [the diff review](DIFF-REVIEW.md): one agent, a stated budget, no audit setup.
 - **Full Audit Mode.** Use [the six-phase workflow](FULL-AUDIT.md) for an explicitly requested comprehensive defensive source audit or formal report. Confirm the scope and execution limits in its setup before any audit work. If the requested mode is unclear, ask whether the user wants focused guidance or a full audit.
+
+### Topic companions
+
+When the target has a boundary below, open that file first and use its blocks that fit the question. Web stack references above do not replace it.
+
+| Target has | Open |
+|---|---|
+| LLM calls, RAG, agent memory, tool calling, MCP servers or clients | [AI-AND-LLM.md](AI-AND-LLM.md) |
+| C, C++, unsafe Rust, FFI, parsers and decoders, kernel or firmware code | [MEMORY-SAFETY-AND-BINARY.md](MEMORY-SAFETY-AND-BINARY.md) |
+| HTTP, sessions, CSRF, JWT, OAuth/OIDC, SAML, passkeys, account recovery, API keys, proxies | [WEB-PROTOCOL-AND-AUTH.md](WEB-PROTOCOL-AND-AUTH.md) |
+| Browser code, extensions, webviews, service workers, postMessage, CORS, WebSockets | [CLIENT-SIDE.md](CLIENT-SIDE.md) |
+| Dependencies, CI, build, release signing, updates, plugins | [SUPPLY-CHAIN-AND-RELEASE.md](SUPPLY-CHAIN-AND-RELEASE.md) |
+| IAM, infrastructure as code, containers, Kubernetes, serverless or edge | [CLOUD-AND-DEPLOYMENT.md](CLOUD-AND-DEPLOYMENT.md) |
+| gRPC, GraphQL transport, custom protocols, queues, pub/sub, webhooks | [PROTOCOLS-RPC-AND-MESSAGING.md](PROTOCOLS-RPC-AND-MESSAGING.md) |
+| Untrusted work that spends shared CPU, memory, disk, connections, quota or money | [RESOURCE-EXHAUSTION-AND-AVAILABILITY.md](RESOURCE-EXHAUSTION-AND-AVAILABILITY.md) |
+| Multiple tenants, caches, search, exports, backups, retention or deletion | [DATA-ISOLATION-AND-LIFECYCLE.md](DATA-ISOLATION-AND-LIFECYCLE.md) |
+| Desktop or mobile apps, deep links, privileged helpers, local sockets or IPC | [DESKTOP-MOBILE-AND-LOCAL-IPC.md](DESKTOP-MOBILE-AND-LOCAL-IPC.md) |
 
 ## Platform terminology
 
@@ -42,6 +60,8 @@ Use equivalent platform capabilities while preserving role, write-isolation, pro
 These rules apply in both operating modes. Source inspection is read-only. Use local, source-based assessment by default.
 
 **Who runs the commands in the references.** You may run commands that only read local files and local Git (the `LOCAL` blocks in [stage gates](references/gates.md)). Every command that reaches a network host, deployed service, database or provider account — including `curl`, `gh`, `dig`, `whois`, scanners that download rules or query an online database, and [`scripts/probe-live.sh`](scripts/probe-live.sh) — is **owner-run**, wherever a reference shows it: give it to the owner with its target and side effects, do not execute it, and treat the output they return as owner-provided evidence. Commands that build, test or start the project are owner-run unless the sandbox below is in place. A check nobody ran is NOT CHECKED, never a pass.
+
+**Trusted project tests.** In Guidance and Diff Review modes, when the project is the user's own or one they call trusted and they authorize it, you may run its existing local test commands without the sandbox below, after checking that no production credentials are loaded and the tests reach no live service. Say which command ran and that it ran unsandboxed. This exception does not cover untrusted targets, Full Audit, new exploit or fuzzing code, or any live probe.
 
  When deployment behavior matters, ask for owner-provided evidence and explain the exact check it supports. Run target-controlled builds, tests, processes, browsers, emulators, fuzzers, and fixture processing only inside an OS-enforced sandbox that provides all of these controls:
 

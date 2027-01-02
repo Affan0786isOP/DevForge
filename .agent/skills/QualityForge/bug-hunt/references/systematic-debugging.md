@@ -18,6 +18,8 @@ NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 
 If you haven't completed Phase 1, you cannot propose fixes.
 
+**Exception: restoring a broken service.** When users are affected now, stop the damage first. Preserve the evidence you will need (logs, error output, the failing version and configuration), then apply a reversible mitigation: roll back, switch a flag off or shift traffic. Call it a mitigation, not a fix, and get the same authorization as for any production change. The Iron Law applies to the permanent fix: investigate the root cause after service is restored, and do not close the issue on the mitigation.
+
 ## When to Use
 
 Use for ANY technical issue:
@@ -246,7 +248,7 @@ If you catch yourself thinking:
 | Excuse | Reality |
 |--------|---------|
 | "Issue is simple, don't need process" | Simple issues have root causes too. Process is fast for simple bugs. |
-| "Emergency, no time for process" | Systematic debugging is FASTER than guess-and-check thrashing. |
+| "Emergency, no time for process" | Restore service with a reversible mitigation, then investigate. A guessed code fix is still thrashing. |
 | "Just try this first, then investigate" | First fix sets the pattern. Do it right from the start. |
 | "I'll write test after confirming fix works" | Untested fixes don't stick. Test first proves it. |
 | "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |
