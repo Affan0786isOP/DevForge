@@ -42,6 +42,15 @@ class DocumentationTests(unittest.TestCase):
         stale = re.compile(r"speed ramps[^|.]*(?:\|\s*)?[Nn]ot supported")
         self.assertEqual(matches(stale, [DEMOFORGE], {".md"}), [])
 
+    def test_missing_upstream_files_appear_only_in_historical_references(self):
+        missing = re.compile(
+            r"(?:locate|bake-basemap|frame-packets)\.mjs|frame-worker\.md|cut-catalog\.md|analyze-beatgrid\.py")
+        active = [
+            hit for hit in matches(missing, [DEMOFORGE], {".md"})
+            if "> Historical HyperFrames" not in (SKILLS / hit.rsplit(":", 1)[0]).read_text(encoding="utf-8")
+        ]
+        self.assertEqual(active, [])
+
     def test_script_paths_use_a_placeholder(self):
         self.assertEqual(matches(ROOT_RELATIVE, [DEMOFORGE, MEDIA_USE], {".md"}), [])
 

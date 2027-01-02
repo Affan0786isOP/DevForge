@@ -1,5 +1,7 @@
 # Skill installation and freshness
 
+> Historical HyperFrames reference, not part of DemoForge's production path: use [DemoForge Steps 1–4](../../../../SKILL.md). The workflow folders and scripts it names are not bundled, and it authorizes no skill installation or update.
+
 Read this reference when installing or updating skills, diagnosing unexpected workflow behavior, or running HyperFrames setup in CI.
 
 HyperFrames installs the core set eagerly and workflow skills lazily.
