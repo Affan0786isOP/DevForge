@@ -117,8 +117,9 @@ Verify alone:
 `--listen` adds earshot's transcript (`out/qa/qa_timeline.txt`), annotated sheet and scorecard.
 
 ### 8-9. Critique and fix
-Five read-only critics in parallel, each with its prompt: `critic_sync.md`, `critic_edges.md`, `critic_masking.md`,
-`critic_tonal.md`, `critic_director.md`. Each tests its fixes as a variant in its own folder:
+Five read-only critic lenses, each with its prompt: `critic_sync.md`, `critic_edges.md`, `critic_masking.md`,
+`critic_tonal.md`, `critic_director.md`. Run them in parallel only when delegation is authorized and the film warrants
+it; otherwise one agent works through the five in turn. Each lens tests its fixes as a variant in its own folder:
 ```
 {{PY}} -I <skill>/scripts/variant.py --ops out/audio-review/critic_tonal/ops_v1.json --out out/audio-review/critic_tonal/v1 --render --qa
 ```
