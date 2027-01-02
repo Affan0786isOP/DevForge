@@ -27,7 +27,7 @@ A rewrite changes expression, not what the source says.
 
 Do not rewrite code, inline code, commands, paths, URLs, API identifiers, YAML/frontmatter metadata, structured data, math, merge fields/placeholders, or quoted source material. In a file-editing task, change prose only and preserve document structure and link targets.
 
-Preserve correct domain vocabulary, technical compounds, names, and units. Blader's pattern guidance applies to English prose. Preserve non-English passages verbatim. Do not flatten regional spelling, dialect, intentional fragments, contractions, humour, or punctuation that belongs to the writer.
+Preserve correct domain vocabulary, technical compounds, names, and units. Blader's pattern guidance applies to English prose. In an English draft, preserve non-English passages verbatim. A draft mainly in another language is edited in that language under these fact and voice rules, without the English word lists or linters. Do not flatten regional spelling, dialect, intentional fragments, contractions, humour, or punctuation that belongs to the writer.
 
 ## Voice and register
 

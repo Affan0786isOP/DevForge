@@ -1,6 +1,6 @@
 # Optional local tools
 
-Core reasoning is dependency-free. For open choices in a thin brief, use one authorized stateless seed or continue with native exploration when shell use is unavailable. Commands are relative to the skill folder. Use `python3` on Unix-like systems and `python` or `py` on Windows. The examples use `python`.
+Core reasoning is dependency-free. Start with native exploration; roll an authorized stateless seed on one or two axes only when those ideas come out alike. Commands are relative to the skill folder. Use `python3` on Unix-like systems and `python` or `py` on Windows. The examples use `python`.
 
 ```sh
 python scripts/seed.py visual

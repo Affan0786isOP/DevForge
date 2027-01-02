@@ -1,6 +1,6 @@
 ---
 name: creativeforge
-description: Context-driven originality for open creative choices in ideas, names, headlines, visual identities, interface layouts, posters, motion concepts, video narratives, story and new creative copy. Use when meaningful creative decisions are open or the user asks for less generic work. Exclude bug fixes, code identifiers, technical and factual writing, approved designs, fixed references and humanization rewrites.
+description: Use for open creative choices or less generic work in ideas, names, headlines, visual identities, interface layouts, posters, motion, video narratives, story and new creative copy. Not for bug fixes, code identifiers, technical or factual writing, approved designs, fixed references or humanization rewrites.
 ---
 
 # CreativeForge
@@ -9,8 +9,8 @@ A selective creative-direction companion adapted from AntiAlgorithm, not a secon
 
 1. Preserve the brief, project context, target audience, approved choices, accessibility, functionality and factual constraints. Explore only decisions left open.
 2. Identify the most predictable answer in a short working note. Keep it if it genuinely fits. Do not invert a cliche for its own sake.
-3. Derive alternatives from concrete project details rather than fashionable aesthetics. For a thin brief with open creative choices, make one stateless roll with `scripts/seed.py <visual|text|idea> --no-log` when shell use is authorized and available. Use it as an outside starting point, then ground the direction in the brief. If the script is unavailable, use native exploration. Ask only for facts that materially change the outcome. Offer distinct mechanisms, not cosmetic variations.
-4. Select a direction grounded in a project fact. Check for transferable boilerplate, arbitrary novelty, repeated creative moves and unsupported claims. Preserve the requested format and language.
+3. Derive alternatives from concrete project details rather than fashionable aesthetics. Start with native exploration. Only if those ideas come out alike, and shell use is authorized and available, roll one or two axes with `scripts/seed.py <visual|text|idea> --only <axis> --no-log`. Leave out `region` unless the brief is about a place. Treat a roll as an outside starting point, then ground the direction in the brief. Ask only for facts that materially change the outcome. Offer distinct mechanisms, not cosmetic variations.
+4. Select a direction grounded in a project fact. Check for transferable boilerplate, arbitrary novelty, repeated creative moves and unsupported claims. Ask whether the audience would understand and use it at first sight; if novelty costs clarity, keep the clearer option. Preserve the requested format and language.
 5. Hand the result to its existing domain owner. Do not re-enter AutoForge or add a competing approval, implementation or validation stage.
 
 ## Progressive references
