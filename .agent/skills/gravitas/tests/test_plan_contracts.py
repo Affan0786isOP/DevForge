@@ -26,5 +26,11 @@ class UnattendedRunTest(unittest.TestCase):
         self.assertEqual(*map(four_stops, EXECUTORS))
 
 
+class MergedDispatchRuleTest(unittest.TestCase):
+    def test_router_itself_holds_the_exclusive_git_resources_rule(self):
+        router = (SKILLS / "AgentForge/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Treat the Git index, HEAD, and current branch ref as exclusive resources.", router)
+
+
 if __name__ == "__main__":
     unittest.main()

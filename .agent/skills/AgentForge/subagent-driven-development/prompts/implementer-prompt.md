@@ -10,8 +10,9 @@ Read first: [TASK_BRIEF]
 Plan goal and constraints: [BINDING PLAN HEADER]
 Context: [MINIMUM ARCHITECTURAL CONTEXT]
 Inputs: [FILES / ARTIFACTS / ACCEPTED DEPENDENCIES]
-Worktree: [WORKSPACE_PATH]
-Branch: [BRANCH]
+Worktree: [WORKSPACE_PATH, or "host-created"]
+Branch: [BRANCH, or "host-created"]
+Expected base: [BASE COMMIT]
 Commit policy: [AUTHORIZED COMMIT SCOPE AND REQUIREMENTS]
 Report file: [REPORT_FILE]
 Owned paths/resources: [EXACT SCOPE]
@@ -19,6 +20,8 @@ Do not modify: [EXCLUSIONS]
 Acceptance criteria:
 - [OBSERVABLE CRITERION]
 - [OBSERVABLE CRITERION]
+
+Before editing, report your worktree path, branch and base commit, and stop if the base differs from the expected one.
 
 Ask about ambiguity that affects behavior, architecture, dependencies, or scope. Implement only the assigned task. Follow repository conventions and required development/testing practices. Do not spawn agents or reviewers. Run focused checks and required final checks. Record RED and GREEN commands and relevant output when test-first work is required. Self-review the diff. Commit only the assigned paths on the declared branch when the commit policy authorizes it. Write the durable report to the assigned report file.
 

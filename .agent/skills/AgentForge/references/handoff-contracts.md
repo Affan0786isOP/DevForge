@@ -17,7 +17,7 @@ Replace `[OWNER]` with the actual owning skill. Follow the inherited approval, s
 ## Include when relevant
 - **Capabilities:** tools/runtime actually available; never invent them.
 - **Dependencies:** prerequisites and what must wait.
-- **Workspace and Git:** exact path, branch, base, commit policy and serialized integration. Assign the report file when a durable report is required.
+- **Workspace and Git:** exact path, branch, base, commit policy and serialized integration. When the host creates the worktree, give the expected base and require the worker to report its path, branch and base commit before editing. Assign the report file when a durable report is required.
 - **Verification:** focused tests, commands, evidence, and report format.
 - **Escalation:** uncertainty, missing permissions, or failure that requires a pause and question.
 - **Side effects:** external state or actions the worker may affect.

@@ -19,7 +19,7 @@ record. `sdd-repo` is an additional upstream helper used by the v7.1.0
 scripts.
 
 The parallel dispatch specialist adapts an upstream workflow unchanged
-between v7.0.2 and v7.1.0. AgentForge's spec and plan reviewer templates
+between v7.0.2 and v7.1.0. Its Git-resource and investigate-together rules are now also in the router, ahead of retiring the specialist. AgentForge's spec and plan reviewer templates
 derive from older upstream templates since removed.
 
 ## Reference-only sources

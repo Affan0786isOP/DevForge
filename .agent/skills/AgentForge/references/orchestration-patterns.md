@@ -9,7 +9,7 @@ One agent completes the task. Prefer this for small, coupled, exploratory, or lo
 Run one worker at a time when each task consumes prior output or a shared resource must have one writer. Pass accepted artifacts and decisions forward explicitly.
 
 ## Parallel fan-out / fan-in
-Dispatch independent tasks concurrently only when each has bounded scope, separate ownership, and independently checkable output. Give concurrent writers separate worktrees and branches, then integrate serially. The coordinator waits for required results, verifies them, resolves conflicts, and integrates.
+Dispatch independent tasks concurrently only when each has bounded scope, separate ownership, and independently checkable output. Give concurrent writers separate worktrees and branches, then integrate serially. Read-only tasks may launch together even when the host's concurrency is unconfirmed. The coordinator waits for required results, verifies them, resolves conflicts, and integrates.
 
 ## Staged pipeline
 Use discovery, design, implementation, and verification stages when later work depends on earlier findings. Each stage has a gate; do not launch downstream work on unverified assumptions.
@@ -24,7 +24,7 @@ If independent subagents are unavailable, use a transparent serial process. Pres
 
 ## Model and effort selection
 
-If the host exposes model or effort controls, use lower effort for fully specified mechanical work, standard effort for routine implementation and task review, and the highest warranted effort for cross-cutting or final review. Match any user-specified settings. If the host exposes no such controls, omit them.
+If the host exposes model or effort controls, use lower effort for fully specified mechanical work, standard effort for routine implementation and task review, and the highest warranted effort for cross-cutting or final review. The cheapest tier can need two to three times as many turns on multi-step work and so cost more overall (reported by the upstream Superpowers project from its own runs; not verified here), so keep it for fully specified work. Match any user-specified settings. If the host exposes no such controls, omit them.
 
 ## Budgets and failure handling
 Set reasonable task, context, retry, and concurrency limits. Retry only after a meaningful correction or new information. Stop on repeated identical failure, missing permissions, unclear requirements, or unsafe side effects; escalate.

@@ -8,7 +8,7 @@ description: Use when executing an approved implementation plan through fresh, t
 Execute an approved plan as bounded implementation tasks. Use a fresh implementer for each task, a separate task reviewer for spec compliance and code quality, and a final whole-change review before completion.
 
 ## When to use
-Use when a plan contains multiple independently verifiable implementation tasks and the host supports suitable subagents. For one small task, work directly. For independent investigations that do not form a planned implementation sequence, use the parallel-dispatch specialist.
+Use when a plan contains multiple independently verifiable implementation tasks and the host supports suitable subagents. For one small task, work directly. For independent investigations that do not form a planned implementation sequence, use AgentForge's parallel topology.
 
 ## Preconditions
 - The plan is approved and decomposed into tasks with acceptance criteria.
