@@ -200,10 +200,10 @@ RANKA-40	P1	5	implemented	.agent/skills/RankForge/seo-geo/SKILL.md	4a9e53f
 RANKA-41	P2	5	implemented	.agent/skills/RankForge/seo-geo/SKILL.md	4a9e53f
 RANKA-42	P1	5	implemented	.agent/skills/RankForge/seo-geo/SKILL.md	4a9e53f
 RANKA-43	P3	5	implemented	.agent/skills/RankForge/seo-geo/SKILL.md;.agent/skills/RankForge/seo-geo/references/google-ai-optimization-guide.md;.agent/skills/RankForge/seo-geo/references/llmstxt-evidence.md;.agent/skills/RankForge/seo-agentic/references/access-policy.md	4a9e53f
-RANKB-01	P1	5	partial	.agent/skills/RankForge/seo-images/SKILL.md;.agent/skills/RankForge/tests/test_rankb_images.py	9c6a87d
+RANKB-01	P1	5	implemented	.agent/skills/RankForge/seo-images/SKILL.md;.agent/skills/RankForge/tests/test_rankb_images.py	9c6a87d
 RANKB-02	P1	5	implemented	.agent/skills/RankForge/seo-images/SKILL.md;.agent/skills/RankForge/tests/test_rankb_images.py	9c6a87d
-RANKB-03	P1	5	partial	.agent/skills/RankForge/seo-images/SKILL.md;.agent/skills/RankForge/tests/test_rankb_images.py	9c6a87d
-RANKB-04	P2	5	partial	.agent/skills/RankForge/seo-images/SKILL.md;.agent/skills/RankForge/tests/test_rankb_images.py	9c6a87d
+RANKB-03	P1	5	implemented	.agent/skills/RankForge/seo-images/SKILL.md;.agent/skills/RankForge/tests/test_rankb_images.py	9c6a87d
+RANKB-04	P2	5	implemented	.agent/skills/RankForge/seo-images/SKILL.md;.agent/skills/RankForge/tests/test_rankb_images.py	9c6a87d
 RANKB-06	P2	5	implemented	.agent/skills/RankForge/seo-images/SKILL.md	9c6a87d
 RANKB-07	P2	5	implemented	.agent/skills/RankForge/seo-images/SKILL.md	9c6a87d
 RANKB-08	P2	5	implemented	.agent/skills/RankForge/seo-images/SKILL.md	9c6a87d

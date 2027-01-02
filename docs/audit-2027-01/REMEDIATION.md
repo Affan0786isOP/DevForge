@@ -2,7 +2,7 @@
 
 2 January 2027 · Tested revision `78ee17c`
 
-The [ledger](remediation.tsv) maps all 418 [original findings](FINDINGS.md) to their disposition. It records 385 implemented, 23 partial, 7 deferred and 3 rejected. Paths include retired files. Commit IDs identify local evidence and may change if the branch is squashed. These results describe a candidate branch. They do not establish hosted behavior or model performance in production.
+The [ledger](remediation.tsv) maps all 418 [original findings](FINDINGS.md) to their disposition. It records 388 implemented, 20 partial, 7 deferred and 3 rejected. Paths include retired files. Commit IDs identify local evidence and may change if the branch is squashed. These results describe a candidate branch. They do not establish hosted behavior or model performance in production.
 
 ## What changed
 
@@ -54,7 +54,7 @@ The separate deterministic keyword test held first-choice hits at 137/241 and ra
 
 All 21 commands in `scripts/validate.py` passed, including inventory, routing, packaging and the repository test suite. Packaging verified 1,434 files across 24 packages. Optional integrations can skip tests. Separate website checks after consolidation passed all 11 Node tests, the build and the Chromium browser suite. A Firefox 162 run varied viewport size and pixel density at four desktop widths. The smallest text growth at simulated 200% was 1.87×. Native zoom controls and Safari remain unverified.
 
-The independent review found three defects. Regression checks now reject stale results from the opposite evaluation arm and verify frame content at a 0.96-second seek in a 1 fps clip. The standalone Bug Hunt instructions now require dispatch authorization. A separate Chromium snapshot test passed with an isolated Playwright installation.
+The independent review found three defects. Regression checks now reject stale results from the opposite evaluation arm and verify frame content at a 0.96-second seek in a 1 fps clip. The standalone Bug Hunt instructions now require dispatch authorization. A separate Chromium snapshot test passed with an isolated Playwright installation. All 40 RankForge tests passed with portable ImageMagick 7.1.2-39 and ExifTool 13.72, including the previously skipped provenance, resize, WebP metadata and AVIF transparency checks.
 
 The previous 45 skill-off runs failed the current resume fingerprint check. Tracked case files were unchanged. The fingerprint also covers launch settings and global instructions. No paired benefit, time savings or token improvement can be inferred from that baseline. Future comparisons need fresh matched runs with identical settings.
 
@@ -66,7 +66,7 @@ The previous 45 skill-off runs failed the current resume fingerprint check. Trac
 | INFRA-06, PRACTICE-10, REPOSEC-03 | Hosted rate limits, deployment and release require separate approval and live verification. |
 | PRACTICE-02/04, REPOSEC-01 | Keep published names stable. Validate host discovery before introducing another integration. |
 | QUALITY-24 | The Windows fallback without ripgrep exceeds the scan time target. |
-| RANKA-06/09, RANKB-01/03/04 | Retain synthesis guidance. Recheck dated compatibility claims and run live image conversions with ImageMagick and ExifTool. |
+| RANKA-06/09 | Retain synthesis guidance and recheck dated compatibility claims. |
 | REPOSEC-16 | Recheck the outstanding CI-only Pillow advisory and a compatible fixed release. |
 | UIA-08, UIB-18/20/43 | Validate mobile behavior on physical devices and compare output quality before splitting large reference guides. |
 | UPSTREAM-09/13/24 | Further upstream changes need compatibility testing. Keep offline assets until distribution requirements change. |
