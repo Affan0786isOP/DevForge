@@ -983,6 +983,41 @@ Then patch, then rotate, then scope, then notify. Start a written timeline the m
 
 ---
 
+## Check first: `SUPPLY-09` — React Flight remote code execution
+
+Not part of the ranking above: it is a known framework flaw, not a habit of generated code. On an affected version it outranks every entry, because one unauthenticated request can run code on the server.
+
+**Mechanism.** The React Flight protocol decodes requests to React Server Components and Server Functions. The flaws are in `react-server-dom-webpack`, `-parcel` and `-turbopack`, and in frameworks that bundle them, including Next.js with the App Router. React code that never runs on a server, and apps with no Server Components support, are not affected.
+
+| Line | Affected example | Fixed from | Source |
+|---|---|---|---|
+| react-server-dom-* 19.0 | 19.0.8 | **19.0.9** | [CVE-2026-126187](https://github.com/advisories/GHSA-xqc2-xf4c-x3h3), critical |
+| react-server-dom-* 19.1 | 19.1.9 | **19.1.10** | same |
+| react-server-dom-* 19.2 | 19.2.8 | **19.2.9** | same |
+| react-server-dom-* 19.3 | 19.3.0 | **19.3.1** | same |
+| next 15.0 to 15.4 | 15.4.11 | none in line: move to 15.5.16 or later | [DoS, CVE-2026-23870](https://github.com/advisories/GHSA-8h8q-6873-q5fj) |
+| next 15.5 | 15.5.15 | **15.5.16** | same |
+| next 16 | 16.2.4 | **16.2.5** | same |
+
+The floors in this table also cover the earlier flaws:
+
+- [CVE-2025-55182](https://github.com/advisories/GHSA-fv66-9v8q-g76r), the first remote code execution (react-server-dom-* 19.0.0, 19.1.0, 19.1.1, 19.2.0). In Next.js ([GHSA-9qr9-h5gf-34mp](https://github.com/advisories/GHSA-9qr9-h5gf-34mp)) it is fixed in 15.0.5, 15.1.9, 15.2.6, 15.3.6, 15.4.8, 15.5.7 and 16.0.7. **Those releases fix that RCE only.** A server that ran an affected one while exposed should also rotate its secrets.
+- [Source exposure](https://github.com/advisories/GHSA-925w-6v3x-g4j4) and several [denial](https://github.com/advisories/GHSA-2m3v-v2m8-q956) [of](https://github.com/advisories/GHSA-479c-33wc-g2pg) [service](https://github.com/advisories/GHSA-wx67-qw84-cm4g) flaws.
+
+No Next.js advisory names CVE-2026-126187 as of 2027-01-02. That does not prove a bundled copy is unaffected, and Next.js has published other critical fixes since, so take the latest patch of a supported line (15.5.31 or 16.5.2 in the [December 2026 release](https://nextjs.org/blog/december-2026-security-release)).
+
+**Fastest detection.** `bash scripts/audit-repo.sh <repo>` reads the lockfiles and reports `SUPPLY-09`. By hand:
+
+```bash
+npm ls react-server-dom-webpack react-server-dom-parcel react-server-dom-turbopack next
+```
+
+*False positive to expect:* a version listed only by a dev tool, in an app that ships no server. Ranges in `package.json` are not versions: read the lockfile or the installed tree.
+
+**Minimal correct fix.** Upgrade to a fixed release of your line, rebuild and redeploy every environment, previews included. There is no configuration switch that replaces the upgrade.
+
+---
+
 ## Deliberately not in the top 15, and why
 
 A ranking is only credible if it says what it left out. All four of these are real vulnerabilities that appear in the full catalog. None of them earns a top-15 slot **for this population**, and the reasons are specific rather than dismissive.

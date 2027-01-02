@@ -1090,6 +1090,23 @@ if [ "$HAS_PY" = 1 ]; then
   fi
 fi
 
+# --- SUPPLY-09 : React Flight flaws, from locked versions -----------------
+FLIGHT=$("$PYTHON" -I -S -B "$SCRIPTDIR/flight-versions.py" .) || FLIGHT=$(printf 'unknown\tfailed')
+finding CRIT "SUPPLY-09" "React Flight remote code execution: this react-server-dom or next version is affected" \
+  "$(printf '%s\n' "$FLIGHT" | sed -n 's/^rce\t//p')" \
+  "Upgrade to a fixed release of the same line and redeploy: react-server-dom-* 19.0.9 / 19.1.10 / 19.2.9 / 19.3.1 or later; next 15.5.16 / 16.2.5 or later covers React Flight (take the latest patch). An app with no server-side React is not affected. See top-killers.md."
+finding HIGH "SUPPLY-09" "React Flight denial of service or source exposure: this next version is affected" \
+  "$(printf '%s\n' "$FLIGHT" | sed -n 's/^dos\t//p')" \
+  "Applies to App Router apps. Lines before 15.5 get no fix: move to 15.5.16 or 16.2.5 or later (take the latest patch)."
+FLIGHT_UNKNOWN=$(printf '%s\n' "$FLIGHT" | sed -n 's/^unknown\t//p')
+for f in package-lock.json npm-shrinkwrap.json pnpm-lock.yaml yarn.lock bun.lock; do
+  [ -f "$ABSROOT/$f" ] && [ ! -f "$f" ] && FLIGHT_UNKNOWN="$FLIGHT_UNKNOWN ./$f (too large or not a plain file)"
+done
+if [ -n "$FLIGHT_UNKNOWN" ]; then
+  note "SUPPLY-09" "React Flight version NOT CHECKED here: compare the installed version by hand" \
+    "$FLIGHT_UNKNOWN" "$FLIGHT_UNKNOWN"
+fi
+
 # ===========================================================================
 # SUMMARY
 # ===========================================================================
