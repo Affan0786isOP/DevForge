@@ -69,11 +69,14 @@ rea analyze-javascript-application /absolute/path/to/app --json
 ```
 
 No MCP registration or native engine is required. Read the returned Evidence,
-graph, limitations, and unknowns with the same care as an MCP result; the CLI
-returns the Evidence record directly. This fallback does not establish that
+graph, limitations, and unknowns with the same care as an MCP result. The CLI
+returns the Evidence record directly when it fits the agent result budget;
+a larger result is a summary that points to the retained record, so add
+`--detail complete` and redirect to a file when you need all of it. This fallback does not establish that
 MCP is configured. Native CLI tasks still require their selected engine.
-If no CLI is installed, agree on an authorized package version and run from a
-trusted directory outside the target project, with absolute target paths. Managed
+If no CLI is installed, agree on an authorized package version and follow the
+[one-off package run](references/connection-and-recovery.md#one-off-run-without-an-installed-cli)
+from a trusted directory outside the target project, with absolute target paths. Managed
 setup binds the current installation directly; retain its runtime and package
 cache entry, or restore that installation before repairing its registration.
 For setup-owned registration, configuration repair starts with a read-only setup plan; show paths, backups and

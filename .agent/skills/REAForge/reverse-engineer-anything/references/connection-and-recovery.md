@@ -4,8 +4,8 @@ Read this guide only for an observed connection, command, approval or provider
 blocker. Keep the user's target and question in view. Explain what prevented the
 operation and the next useful step; after repair, continue the investigation.
 
-Commands below use an installed `rea`. If none is available, use the package
-invocation in `SKILL.md` when acquiring REA is authorized. Follow the connected
+Commands below use an installed `rea`. If none is available and acquiring REA is
+authorized, use the [one-off package run](#one-off-run-without-an-installed-cli). Follow the connected
 server's schemas and the installed CLI's help rather than assuming repository
 main and an older release expose the same arguments. Tool-name prefixes belong
 to the client: find the canonical REA operation in its actual tool listing and
@@ -236,18 +236,38 @@ For a user-supplied JavaScript tree or ASAR, select output files in the authoriz
 workspace and save complete Evidence before reading a view:
 
 ```bash
-rea analyze-javascript-application /absolute/path/to/app --json > app-evidence.json
+rea analyze-javascript-application /absolute/path/to/app --detail complete --json > app-evidence.json
 jq -c '{source: {kind: "inline", evidence: .}, view: {kind: "summary"}}' app-evidence.json > app-view.json
 rea inspect-analysis-view app-view.json
 ```
 
-These commands do not register MCP or install an analysis engine. CLI JavaScript
-JSON is complete and can be very large; redirect it rather than loading it into
-context. Use an existing JSON processor if `jq` is absent, without installing
+These commands do not register MCP or install an analysis engine. Without
+`--detail complete`, a result over the agent result budget (32,768 bytes by
+default) is a summary whose `delivery.next` names the complete Evidence file
+retained in the user's REA cache. Complete JSON can be very large; redirect it
+rather than loading it into context. Use an existing JSON processor if `jq` is absent, without installing
 one just for this recipe. Inspect a module page or item using the same inline
 source and the [JavaScript recipes](javascript-applications.md). Preserve graph
 coverage, limitations and unknowns. Native CLI analysis still requires its
 selected engine, and all CLI operations retain the host's execution permissions.
+
+### One-off run without an installed CLI
+
+Use this only when there is no MCP server and no `rea` command, and the user has
+approved downloading this package version from the npm registry. It needs a
+supported Node.js (`^22.23.4`, `^24.22.1` or `>=26.12.1` for 7.0.0); REA exits on
+an older one. Run from a trusted directory outside the target project, with an
+absolute target path:
+
+```bash
+npm exec --yes --package=rea-agents@7.0.0 -- rea analyze-javascript-application /absolute/path/to/app --json
+```
+
+The package is `rea-agents` and its command is `rea`. `--yes` only answers npm's
+install prompt, so give it after approval, not instead of it. The first run
+downloads the package and its dependencies into the npm cache and can take
+minutes; allow for that in the command timeout. Keep the pinned version unless
+the user approves another one. It matches this skill's upstream snapshot.
 
 ## Tool availability in a session
 
