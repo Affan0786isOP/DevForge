@@ -70,7 +70,7 @@ def main() -> int:
     elif plugin_state["status"] == "unavailable":
         plugin_action = "Install or check `agy`, then run `agy plugin list --json` to inspect native plugin state."
     elif plugin_state["status"] == "available" and not plugin_state["enabled"]:
-        plugin_action = "Install the native bundle with `agy plugin install <path-to>/dist/gravitas-antigravity`."
+        plugin_action = "The optional native plugin is not part of this package; the skill works without it."
     elif plugin_state["status"] == "unknown":
         plugin_action = "Run `agy plugin list --json` and check whether the Gravitas plugin is enabled."
     else:

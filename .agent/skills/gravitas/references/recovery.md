@@ -2,59 +2,42 @@
 
 ## The Problem
 
-Long engineering sessions in Antigravity can be interrupted by context compaction, model switches (Claude quota exhausted), or user ending and resuming a session. Without persistent state, the new context re-reads files, re-plans, and retries failed approaches.
+A session can be interrupted by context compaction, a model or host switch, or the user ending and resuming it. The new context must not redo finished work or retry failed approaches.
 
-## The Solution
+## The Record
 
-Gravitas maintains minimal durable state that survives interruption.
+Plan execution keeps one workspace per plan, shared with AgentForge/subagent-driven-development:
 
-## State File: .gravitas/sessions/<task-id>/state.json
+```bash
+bash <SDD_SCRIPTS>/sdd-workspace PLAN_FILE   # prints <repo-root>/.superpowers/sdd/<plan-basename>/
+```
 
-{
-  "task_id": "add-cursor-pagination-2026-09-11",
-  "contract": "./contract.json",
-  "phase": "verify",
-  "completed_criteria": ["AC1", "AC2"],
-  "pending_criteria": ["AC3"],
-  "files_touched": ["src/routes/posts.ts", "tests/posts.test.ts"],
-  "known_failures": [],
-  "last_successful_action": "wrote cursor parameter handling in posts.ts",
-  "next_action": "run cursor pagination test suite"
-}
+`<SDD_SCRIPTS>` is the AgentForge subagent-driven-development `scripts` directory. The workspace holds the ledger `progress.md`, each `task-<N>-brief.md`, and each `task-<N>-tests.log`.
 
-## Evidence Ledger: .gravitas/sessions/<task-id>/evidence.jsonl
+```text
+# SDD ledger — plan: <plan file path>
+Task <N>: complete (commits <base7>..<head7>, tests: <command> → exit 0 — <last line> (log: task-<N>-tests.log))
+Task <N>: Ruling: <what you decided> — <why> — <what it costs if wrong>
+Task <N>: tried <approach> — failed: <why>
+```
 
-Append-only log of completed verifications:
-{"criterion": "AC1", "evidence": "vitest run: 47 passed", "timestamp": "2026-09-11T02:30:00Z"}
-{"criterion": "AC2", "evidence": "diff: serializer.ts unchanged", "timestamp": "2026-09-11T02:31:00Z"}
+`task-done` writes the completion lines. Append ruling and failed-approach lines yourself, when they happen.
 
 ## Recovery Protocol
 
-When resuming after interruption:
-1. Check for .gravitas/sessions/ directory
-2. Find the most recent session matching the task description
-3. Read state.json -- determine current phase and pending criteria
-4. Read evidence.jsonl -- understand what has been verified
-5. Read failures.jsonl -- do not retry listed approaches
-6. Resume from next_action in state.json
-7. Re-read failed or changed targets after interruption, model switch, or failure resolution. Confirm their recorded content hash when available.
+1. From the working tree you were executing in, run `sdd-workspace PLAN_FILE` and read `progress.md`. Its first line must name your plan; another plan's ledger is not yours.
+2. Compare the ledger with `git log` and `git status`. The commits in each completion line must exist.
+3. Resume at the first task without a `complete` line. Never redo a completed one.
+4. Read that task's brief, rulings and failed approaches. Do not retry a failed approach unless something material changed.
+5. Inspect uncommitted changes and commits made after the last completion line: they are the interrupted task's partial work. Keep them until you have read them.
+6. Set the task's BASE to the `<head7>` of the previous completion line, or to the branch's starting commit for the first task. Running `task-start` again prints the current HEAD, which would leave the partial commits out of the review range.
+7. Re-read the files you are about to change, then continue with the task loop in [plan-execution.md](plan-execution.md#the-task-loop).
 
-## Failure Log: .gravitas/sessions/<task-id>/failures.jsonl
-
-{"approach": "direct timeout change", "reason": "test expects original value", "timestamp": "..."}
-
-Before retrying anything, check this log.
+If the workspace is gone (`git clean -fdx` deletes it), recover finished tasks from `git log`; rulings and failed approaches are lost, so say so. Work without a plan has no ledger: rebuild the state from `git log`, `git status` and the task contract, and rerun the checks before claiming anything.
 
 ## Bounded Failure-Guided Recovery
 
 Record a hypothesis, the acceptance criterion it affects, and the exact reproducer in the active plan ledger. Run the reproducer before a changed, scoped patch and again after it. Record each result and point to its evidence. Classify a failed attempt, such as incomplete requirements, the wrong context, environment failure, or a regression, before selecting another diagnosis or patch. A passing reproducer still requires fresh evidence from the criterion's relevant validators.
-
-## What NOT to Do After Interruption
-
-- Treat prior reads as current only when their content is still current. Re-read affected files before mutating or claiming completion.
-- Do not re-attempt approaches listed in failures.jsonl
-- Do not re-implement work shown complete in the evidence ledger
-- Do not start over from scratch if more than 50% of criteria are complete
 
 ## Circuit Breaker
 

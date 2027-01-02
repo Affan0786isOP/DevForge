@@ -23,7 +23,7 @@ Do NOT spawn when:
 ### Verifier
 
 Spawn when:
-- Risk is medium or high (Tier 1+ by classification)
+- Risk is medium or high
 - Implementation confidence is low after completion
 - Acceptance criteria are complex or interdependent
 
@@ -46,7 +46,7 @@ Do NOT spawn when:
 
 ## Worker Briefs
 
-Brief every role with the [AgentForge handoff contract](../../AgentForge/references/handoff-contracts.md): it carries the routing-complete line and file ownership. Keep one committing worker per worktree: each concurrent writer gets a separate worktree and branch, otherwise serialize writes ([parallel dispatch rules](../../AgentForge/dispatching-parallel-agents/SKILL.md)).
+Brief every role with the [AgentForge handoff contract](../../AgentForge/references/handoff-contracts.md): it carries the routing-complete line and file ownership. Keep one committing worker per worktree: each concurrent writer gets a separate worktree and branch, otherwise serialize writes ([ownership rules](../../AgentForge/SKILL.md#operating-sequence)).
 
 ## Simple Task Rule
 

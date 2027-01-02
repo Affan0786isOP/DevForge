@@ -70,7 +70,7 @@ digraph process {
         "task-start: brief + BASE; read the brief" [shape=box];
         "Work the steps in order: TDD, run every verification, read every output" [shape=box];
         "Step output matches plan's Expected?" [shape=diamond];
-        "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [shape=box];
+        "Plan wrong? Rule and ledger. Code wrong? Debug the cause" [shape=box];
         "Commit as the plan's commit steps say" [shape=box];
         "Completion contract met?" [shape=diamond];
         "task-done: run tests, ledger the result; mark todo complete" [shape=box];
@@ -86,8 +86,8 @@ digraph process {
     "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" -> "task-start: brief + BASE; read the brief";
     "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
     "Work the steps in order: TDD, run every verification, read every output" -> "Step output matches plan's Expected?";
-    "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [label="no"];
-    "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work the steps in order: TDD, run every verification, read every output";
+    "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? Debug the cause" [label="no"];
+    "Plan wrong? Rule and ledger. Code wrong? Debug the cause" -> "Work the steps in order: TDD, run every verification, read every output";
     "Step output matches plan's Expected?" -> "Commit as the plan's commit steps say" [label="yes, last step"];
     "Commit as the plan's commit steps say" -> "Completion contract met?";
     "Completion contract met?" -> "Work the steps in order: TDD, run every verification, read every output" [label="no - finish the task"];
@@ -110,9 +110,11 @@ partner's explicit consent.
 
 **Branch before your first edit.** Run `git branch --show-current`. If it
 prints `main` or `master`, create a branch for this plan before touching
-any file (a worktree via AutoForge/using-git-worktrees, or at least
-`git switch -c <plan-file-basename>`), and make every commit there. This
-is not a stop: it needs no permission, so do it and keep going. Commit on
+any file (`git switch -c <plan-file-basename>`), and make every commit there.
+A branch needs no permission, so create it and keep going. A new worktree
+follows AutoForge/using-git-worktrees, including its consent rule: when that
+rule would ask and no preference was given, branch in place instead of
+stopping. Commit on
 main only when your human partner has said in so many words to work on
 main. "Execute the plan", "implement it" and "go ahead" are requests to do
 the work, not consent to put it on main. Name the branch in your final
@@ -203,7 +205,8 @@ Every step that runs a command has an `Expected:` line. Run the command,
 read its output, and compare. Three outcomes:
 
 - **Matches.** Next step.
-- **The code is wrong.** Use the AutoForge debugging workflow. Find the
+- **The code is wrong.** Use QualityForge's
+  [debugging guide](../../QualityForge/bug-hunt/references/systematic-debugging.md). Find the
   cause; never patch the symptom to make the step's output match.
 - **The plan is wrong** — a step contradicts the spec, an interface from an
   earlier task doesn't match what this task consumes, a command that
@@ -342,7 +345,7 @@ Use AutoForge/finishing-a-development-branch.
 ## Example Workflow
 
 ```
-You: I'm using the executing-plans skill to implement this plan inline.
+You: I'm using Gravitas plan execution to implement this plan inline.
 
 [Setup: worktree verified]
 [Read plan once: docs/superpowers/plans/feature-plan.md; spec read]

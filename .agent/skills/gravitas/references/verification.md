@@ -2,14 +2,7 @@
 
 ## The Hierarchy
 
-Prefer external, deterministic evidence over model self-assessment:
-1. Compiler / type checker
-2. Unit test runner (actual output)
-3. Integration test runner
-4. Static analysis (lint, security scan)
-5. Deterministic validator
-6. Diff inspection
-7. Model self-review (supplementary only, lowest weight)
+Use the order in [SKILL.md](../SKILL.md#verification-hierarchy). Prefer external, deterministic evidence over model self-assessment.
 
 Model self-critique is not verification. It is a weak signal to use when better evidence is unavailable.
 
@@ -24,17 +17,17 @@ Model self-critique is not verification. It is a weak signal to use when better 
 | No regressions | Before count vs after count, both shown |
 | Fixed | Before behavior observed, after behavior observed |
 | Requirement covered | Evidence entry in ledger linking criterion to proof |
+| Secure | Security tool output plus the manual checks below, no open high or critical finding |
 
 ## VERDICT Format
 
 Every verification session ends with exactly one of:
-VERDICT: PASS
-or
-VERDICT: FAIL -- [specific reason]
-[failing output]
 
-Never: VERDICT: PASS (with caveats) -- that is a FAIL.
-Never: VERDICT: PARTIAL PASS -- that is a FAIL.
+- `VERDICT: PASS`
+- `VERDICT: FAIL -- [specific reason]`, followed by the failing output
+- `VERDICT: UNVERIFIED -- [what did not run and why]`
+
+PASS with caveats or a partial pass is FAIL when a check failed, and UNVERIFIED when a required check did not run.
 
 ## Regression Baseline
 
@@ -49,22 +42,15 @@ After changes:
 
 ## Scope-Appropriate Verification
 
-Never run every validator blindly. Discover first, then escalate:
+Never run every validator blindly. Use the commands the plan or project declares, then escalate. `<GRAVITAS_SCRIPTS>` is this skill's `scripts` directory.
 
 ```bash
-gravitas validators --root . --changed src/auth/session.ts --depth impact
+python <GRAVITAS_SCRIPTS>/detect_project.py          # list the checks found in this project
+python <GRAVITAS_SCRIPTS>/verify.py                  # run them all
+python <GRAVITAS_SCRIPTS>/verify.py --cmd "<command>" # run one targeted command
 ```
 
-| Depth | Runs | Expands when |
-|-------|------|--------------|
-| targeted | test validators scoped to changed files | always (baseline) |
-| impact | + callers/tests/configs from the repo graph | depth=impact, failure evidence, broad fanout |
-| suite | + all project validators | depth=full, failure evidence, release context |
-| full | + CI workflows | release context only |
-
-Validators come from `gravitas_verify.discover_validators`: project
-config + resolvable binary = catalog entry with provenance. Nothing is
-assumed from language. Empty catalog means "say so", not "invent commands".
+`verify.py` runs declared package scripts, configured linters and type checkers, and each detected ecosystem's tests. It exits 0 for PASS, 1 for FAIL and 2 for UNVERIFIED. It does not choose tests by changed file: run targeted tests with the project's own runner.
 
 | Scope | Verification |
 |-------|-------------|
@@ -90,6 +76,30 @@ Run the reproduction command from the plan, capture its failing output, then rer
 ## Boundary cases for strict verification
 
 Expand seed inputs into deterministic boundary cases and run them using the project validator. Preserve unexpected cases as regressions. Keep development checks separate from acceptance evidence when they cover different criteria.
+
+For each changed function, consider: empty string, `null` and `undefined`, zero, `-1`, minimum and maximum values (including the largest safe integer), a very long input, special characters (`<>&"'`), and malformed structured input such as broken JSON. Test the error paths, permission checks and concurrent access that apply. Add the missing tests, or say why a case does not apply.
+
+A test that cannot fail, or that asserts the implementation instead of the behaviour, proves nothing.
+
+## Security checks
+
+Run these when authentication, input handling or data access changed. Search the changed code and its callers:
+
+- Injection: queries or commands built by concatenating or interpolating request data.
+- Cross-site scripting: `innerHTML`, `outerHTML`, `document.write`, `dangerouslySetInnerHTML`.
+- Hard-coded secrets: passwords, API keys, tokens.
+- Bypasses: `skipAuth`, `bypassAuth`, `noAuth` or similar switches.
+- Access control: a new endpoint without authentication, a bypassed permission check, changed session or token behaviour, middleware registered in the wrong order.
+- Data exposure: input accepted without validation, sensitive data written to logs.
+
+Report a security problem outside the task's scope at once and wait for direction before changing it.
+
+## Change-risk checks
+
+- Concurrency: shared mutable state, races on a session or cache, database work that needs a transaction, retries that create duplicates.
+- Migrations and rollback: a working `down()` or equivalent, `up()` inside a transaction, whether reverting code also reverts data, backup, feature flag, rollback rehearsed before production.
+- Environment: the CI runtime version, strict compiler or linter settings, environment variables that may be unset.
+- Destructive actions: read the target before deleting, overwriting or migrating it. If it differs from its description, stop and report.
 
 ## When Self-Review Is Acceptable
 

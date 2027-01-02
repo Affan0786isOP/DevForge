@@ -15,7 +15,7 @@ check.
 
 ## THE 6 INVARIANTS
 
-Apply these checks within the active AutoForge lifecycle. The bundled scripts run project checks when invoked. Scope, retry recovery, and contract evidence are tracked by the executing agent.
+Apply these checks within the active AutoForge lifecycle. `scripts/verify.py` runs the project's checks and `scripts/detect_project.py` lists them ([usage](references/verification.md#scope-appropriate-verification)). Scope, retry recovery, and contract evidence are tracked by the executing agent.
 
 1. **Ground before mutating.** Read the target, its tests, and its callers
    before editing. Never act on assumed file state.
@@ -55,8 +55,6 @@ For multi-file or risky work, record the planning, context, and verification dep
 - No universal ceremony: a one-line fix in one file is `direct`, even with
   many files read. A trivial-looking change with huge fanout is `deep`.
 - Store the record; never store hidden chain-of-thought.
-- Tier 0/1/2 language surviving in agent files maps to direct/compact/deep
-  until those files migrate to this record.
 
 ---
 
@@ -165,7 +163,6 @@ Load when the task requires:
 | references/verification.md | complex verification requirements |
 | references/delegation.md | considering subagent spawning |
 | references/recovery.md | resuming after interruption or failure |
-| references/model-routing.md | budget/model selection decisions |
 
 ---
 

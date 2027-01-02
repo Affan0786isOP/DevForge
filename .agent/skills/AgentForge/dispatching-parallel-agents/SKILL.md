@@ -5,17 +5,18 @@ description: Use after AutoForge selects subagent dispatch and AgentForge confir
 
 # Dispatching Parallel Agents
 
-Use concurrent subagents only when independent work provides a real benefit and the active host explicitly supports concurrent dispatch.
+Run writers concurrently only when independent work provides a real benefit and the active host explicitly supports concurrent dispatch. Independent read-only investigations may launch together without that confirmation.
 
 ## Preconditions
-- AutoForge has already selected subagent dispatch; this skill does not decide whether to delegate.
 - At least two bounded tasks are genuinely independent: neither consumes the other's output, and they do not compete for mutable files, shared state, or an exclusive environment.
 - Each task has observable acceptance criteria and a named owner.
-- The current host exposes separate subagent contexts and a concurrent dispatch mechanism.
+- The current host exposes separate subagent contexts. Writers also need a confirmed concurrent dispatch mechanism and isolation.
 
 Do not parallelize merely because there are multiple files, tests, or tasks. Discover dependencies and shared-resource conflicts first. If fixing one issue could resolve another, investigate them together before splitting.
 
 ## Verify host support
+These checks gate concurrent writers. Read-only workers need only separate subagent contexts: if the host runs them one after another, the cost is time.
+
 1. Inspect the tools and capabilities available in the current session. Confirm that separate subagent contexts and concurrent execution are actually available.
 2. Consult the active host's documented capability and tool syntax. Documentation alone is not proof that a mapped tool is available now.
 3. Confirm that the host explicitly documents or exposes concurrent dispatch semantics. Do not infer concurrency merely because multiple calls can be written in one response.
@@ -46,7 +47,7 @@ Use the [shared handoff contract](../references/handoff-contracts.md). Name each
 - Tasks depend on each other's outputs.
 - They require shared mutable files, data, accounts, or an exclusive environment.
 - The root cause or task boundaries are not yet understood.
-- The host's concurrency or isolation behavior is unknown.
+- The work writes, and the host's concurrency or isolation behavior is unknown.
 - Coordination and verification cost outweigh the expected benefit.
 
 In these cases, use a sequential topology or return to AutoForge when the required agent capability is unavailable.

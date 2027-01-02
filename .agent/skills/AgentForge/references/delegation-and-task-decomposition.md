@@ -1,11 +1,9 @@
 # Delegation and Task Decomposition
 
 ## Validate the approved delegation
-AutoForge has already decided that subagent dispatch is warranted. Confirm that the selected outcome still benefits from separate agent contexts and that the current environment can support the required work.
+Confirm that the selected outcome still benefits from separate agent contexts and that the current environment can support the required work.
 
-Check task independence, context isolation, specialization, verification cost, latency, risk, permissions, and available tools. This validates feasibility; it does not transfer the dispatch decision from AutoForge to AgentForge.
-
-If new information invalidates the approved delegation or its safety assumptions, stop and return the evidence plus a recommendation to AutoForge. Do not silently change to an unrelated route or dispatch without the required capability.
+Check task independence, context isolation, specialization, verification cost, latency, risk, permissions, and available tools. Do not dispatch without the required capability.
 
 Do not equate task count with parallelism. Dependent tasks form a sequence, not a parallel batch.
 
@@ -16,7 +14,7 @@ Prefer independently verifiable vertical slices over arbitrary file-count splits
 
 ## Dependency map
 Classify work as:
-- **Independent:** no prerequisite output or shared mutable resource; may run concurrently only when the host supports it.
+- **Independent:** no prerequisite output or shared mutable resource; read-only work may launch together; concurrent writers need confirmed host support and isolation.
 - **Sequential:** later work requires an earlier result.
 - **Shared-resource:** tasks touch the same files, APIs, data, or environment; assign one owner or serialize.
 - **Exploratory:** bounded discovery informs decomposition; complete it before implementation.

@@ -4,7 +4,7 @@
 
 Inspect enough context to reduce relevant uncertainty -- not the whole repository. Recon scope is determined by the task's impact graph, not by default thoroughness.
 
-## Standard Recon (Tier 1 tasks)
+## Standard Recon (`compact` planning)
 
 Run these in parallel:
 - Read the target file

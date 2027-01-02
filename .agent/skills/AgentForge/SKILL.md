@@ -30,16 +30,24 @@ Activate only after AutoForge has selected real subagent dispatch for independen
 Load only the selected specialist and references required for the current decision.
 
 ## Operating sequence
-1. **Validate the selected dispatch.** Confirm the approved outcome, required agent capabilities, permissions, and available host mechanisms. This is a feasibility check, not a second delegation decision.
-2. **Decompose.** Define bounded outcomes, observable acceptance criteria, dependencies, and evidence.
-3. **Assign ownership.** Give each write-capable worker non-overlapping file/resource scope. Concurrent writers each need their own worktree and branch. Shared edits require one owner or serialized handoff.
-4. **Choose topology.** Parallelize only independent work when the host explicitly supports concurrent dispatch; sequence dependent work; use stages when early results inform later work.
+1. **Validate the selected dispatch.** Confirm the approved outcome, required agent capabilities, permissions, and available host mechanisms.
+2. **Decompose.** Define bounded outcomes, observable acceptance criteria, dependencies, and evidence. If fixing one issue could resolve another, investigate them together before splitting.
+3. **Assign ownership.** Give each write-capable worker non-overlapping file/resource scope. Concurrent writers each need their own worktree and branch. Treat the Git index, HEAD, and current branch ref as exclusive resources. Shared edits require one owner or serialized handoff; without isolation, serialize writes.
+4. **Choose topology.** Run independent writers in parallel only when the host explicitly supports concurrent dispatch and their isolation is confirmed. Independent read-only work may launch together without that confirmation, because running it one after another costs only time. Sequence dependent work; use stages when early results inform later work.
 5. **Dispatch with contracts.** Use the [shared handoff contract](references/handoff-contracts.md) for every worker and reviewer, including the routing-complete marker.
 6. **Coordinate.** Track status and dependencies. Silence and optimistic summaries are not completion evidence.
 7. **Verify independently.** Inspect artifacts and evidence; run checks proportionate to the changed scope and risk.
 8. **Integrate.** Resolve conflicts deliberately and report accepted work, outstanding issues, and verification to AutoForge.
 
 If the required subagent mechanism is unavailable, return that limitation to AutoForge so it can select an authorized fallback. If only concurrent dispatch is unavailable but serial subagents are supported, use the sequential topology. Never describe serial work as parallel.
+
+## Working with the host
+Use whichever of these the host provides; check, do not assume.
+- **Explicit requests.** Some hosts delegate only when the user, project instructions, or a skill asks for it. Say how many workers to start and what each returns.
+- **Background work.** Launch independent workers together. Where the host reports completion, continue other work instead of polling.
+- **Resume.** Send fixes back to the same worker, which keeps its context, instead of starting a new one.
+- **Host-created worktrees.** Do not invent a path or branch. Have the worker report its path, branch, and base commit before editing, and check the base: it may be the default branch, not your HEAD.
+- **Nesting.** A worker may be able to start its own subagents. Withhold that tool where the host allows it; the prompt instruction is the fallback.
 
 ## Capability and safety rules
 - Detect actual host capabilities before dispatch. Never invent a subagent tool, agent name, model, isolation mode, or parallel execution feature.

@@ -8,21 +8,29 @@ description: Use when executing an approved implementation plan through fresh, t
 Execute an approved plan as bounded implementation tasks. Use a fresh implementer for each task, a separate task reviewer for spec compliance and code quality, and a final whole-change review before completion.
 
 ## When to use
-Use when a plan contains multiple independently verifiable implementation tasks and the host supports suitable subagents. For one small task, work directly. For independent investigations that do not form a planned implementation sequence, use the parallel-dispatch specialist.
+Use when a plan contains multiple independently verifiable implementation tasks and the host supports suitable subagents. For one small task, work directly. For independent investigations that do not form a planned implementation sequence, use AgentForge's parallel topology.
 
 ## Preconditions
 - The plan is approved and decomposed into tasks with acceptance criteria.
 - Dependencies and shared-file ownership are explicit.
 - The host's dispatch mechanism and available capabilities are known.
 - The coordinator has established the base revision and working-tree/branch strategy. Establish a feature branch before the first edit on a default-branch checkout, unless the user explicitly authorizes working there.
-- If these conditions are not met, clarify or repair the plan before dispatch.
+- An unapproved plan needs approval first. Repair other gaps yourself before dispatch, under the rule below, and record each repair as a ruling.
+
+## Unattended execution
+
+**Continuous execution.** Do not pause between tasks to ask whether to continue, unless the user asked for checkpoints. Execute every task in the plan.
+
+**Rulings, not stalls.** A running plan does not wait on a human. Conflicts, ambiguities, plan defects, a cap you would have asked to exceed: decide them. The spec is the binding authority, the plan is its argument, and your judgment settles what neither answers. Record every decision in the ledger as `Ruling: <what you decided> — <why> — <what it costs if wrong>`, and keep going.
+
+Four things stop you, and only these: an irreversible or destructive operation; a security-sensitive action; a side effect outside this worktree that norms say you ask about first (a merge, a push to a shared branch, a publish); and a plan so broken that every path forward is a guess. For those, stop and ask. A ruling never grants a permission or capability the session does not have.
 
 ## Task loop
 1. **Recover state and prepare a brief.** Before the first dispatch and on restart, check the [progress ledger and resume procedure](references/task-loop-and-review.md#progress-and-resume). Use the [shared handoff contract](../references/handoff-contracts.md), including the plan goal and constraints.
 2. **Dispatch a fresh implementer.** Supply only context required for the task. The implementer must not delegate further or approve its own work.
 3. **Handle the report.** Require status and a durable report containing changes, files, tests, outputs, and concerns. Treat claims as unverified.
 4. **Review independently.** Dispatch a fresh, read-only reviewer with the brief, diff, constraints, and implementer report.
-5. **Fix loop.** Return actionable findings to the implementer. Re-review only findings and the fix diff; use up to three fix/re-review rounds by default, then adjudicate or escalate. Never accept unresolved blocking findings.
+5. **Fix loop.** Return actionable findings to the implementer. Re-review only findings and the fix diff; use up to three fix/re-review rounds by default, then adjudicate and record a ruling. Never accept unresolved blocking findings.
 6. **Accept the task.** Record change reference, evidence, review verdict, and unresolved concerns before proceeding.
 
 ## Coordinator rules
@@ -32,7 +40,7 @@ Use when a plan contains multiple independently verifiable implementation tasks 
 - Do not accept implementer self-review as the independent review gate.
 - Give reviewers the actual diff; do not ask them to trust summaries.
 - Reviewers should not rerun broad suites by default; use focused checks to resolve concrete doubts.
-- For stalled or lost workers and cases where the host cannot resume a worker, follow the [failure recovery procedure](../references/coordination-and-verification.md#failure-recovery). Escalate architectural ambiguity, missing context, unexpected scope, or repeated failure.
+- For stalled or lost workers and cases where the host cannot resume a worker, follow the [failure recovery procedure](../references/coordination-and-verification.md#failure-recovery). Workers report architectural ambiguity, missing context, unexpected scope, or repeated failure to the coordinator. The coordinator rules on them and asks the user only for the four stops above.
 - If separate reviewer contexts are unavailable, disclose the limitation and use an explicitly weaker process; do not claim independent review.
 
 ## Completion
