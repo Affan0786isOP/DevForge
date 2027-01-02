@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified by DevForge from heygen-com/hyperframes.
 """Generate BGM using Google Lyria RealTime API.
 
 Usage:
@@ -6,9 +7,9 @@ Usage:
 
 Requires:
     $GOOGLE_API_KEY or $GEMINI_API_KEY environment variable (treated as aliases).
-    pip install google-genai python-dotenv. audio.mjs Step 4b installs these on
-    demand when a key is set but google.genai is not importable; if that install
-    fails it falls back to local MusicGen rather than leaving the video with no BGM.
+    pip install google-genai==3.12.0. Nothing is installed for you: when
+    google.genai is not importable, audio.mjs falls back to local MusicGen, and
+    reports the command to run when that is missing too.
 """
 
 from __future__ import annotations
