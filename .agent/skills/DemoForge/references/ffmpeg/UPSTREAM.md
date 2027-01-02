@@ -8,4 +8,9 @@
 - Source files are vendored verbatim. DemoForge-specific activation, use cases, and safety boundaries are in the parent `SKILL.md`.
 - Runtime requirements from upstream: Python 3.10+ and FFmpeg/ffprobe 6.1+; the imported scripts use Python's standard library.
 
+## Frozen at this pin (checked 2027-01-02)
+
+- Never refresh these files from `main`. Upstream 5.0 replaced the Python scripts with a Rust binary, and `main` no longer has `scripts/`.
+- Branch `4.x` (head `c93344ee12df906f38285eb4fd5c45aa6fd9c0c6`) is 89 unreleased commits past the pin, with fixes that are **not** included here (among them odd frame sizes in multi-range cuts, fit clamping and reporting a dropped audio track): <https://github.com/kajisho5/ffmpeg-skill/compare/6e452fe4...c93344e>. Sync only from that branch, as a reviewed change with the integration tests.
+
 The upstream test/fixture tree and unrelated plugin, website, branding, CI, and package-publishing files are not copied. The upstream production runtime and the complete documentation it routes to are retained.

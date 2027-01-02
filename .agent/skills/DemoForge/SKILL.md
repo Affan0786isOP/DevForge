@@ -25,6 +25,27 @@ Explore materially different creative approaches internally when the brief permi
 
 Do not default to title-card sequences, slideshow layouts, repeated zooms, generic transition packs or the same visual formula across projects. Originality comes from the subject and its material—not random effects, complexity for its own sake or AI-looking decoration. A hard cut or quiet moment is valid when it is the strongest editorial choice.
 
+## Direct edit (existing video or recording)
+
+When the user wants a bounded change to a video or recording they already have (trim, cut, join, speed, hold a frame, reframe, stabilise, denoise, mute, captions, overlay, blur, convert, compress, extract audio or a frame), skip Steps 1-4. No production brief, composition, HyperFrames project, poster or delivery report is needed. Use HyperFrames only when the change needs designed motion, zooms or new scenes.
+
+1. Read [references/ffmpeg/SKILL.md](references/ffmpeg/SKILL.md).
+2. Run the matching upstream script. Write a new file and never overwrite the source; if the user names no path, use the [output directory](#output-directory).
+3. Check the script's result and report what it wrote. After a picture change, look at frames.
+
+Common cases, where `<scripts>` is `<skill-dir>/references/ffmpeg/upstream/scripts`:
+
+```bash
+python <scripts>/cut.py in.mp4 --start 4.5 --end 7 --accurate -o trimmed.mp4 --json-brief
+python <scripts>/audio.py in.mp4 --mute -o muted.mp4 --json-brief
+python <scripts>/fit.py in.mp4 --aspect 9:16 --width 1080 --fit crop -o vertical.mp4 --json-brief
+```
+
+- **Trim:** keep `--accurate`. It re-encodes, so the cut starts and ends where asked; the default stream copy can only start on a keyframe. Expected frames = (end − start) × frame rate.
+- **Mute** copies the picture unchanged.
+- **Reframe:** `--fit crop` cuts off the sides; `pad` or `blur` keeps the whole picture.
+- **Blur or redaction:** `redact.py` covers one fixed rectangle and does not follow content that scrolls or moves. Look at frames across the whole blurred span, because one missed frame exposes private data, and say so if you cannot cover it.
+
 ## Factual integrity and user constraints
 
 Creative freedom is not permission to fabricate reality. Preserve explicitly locked copy, names, numbers, required shots and claims. Never invent product capabilities, UI states, users, testimonials, metrics, outcomes, endorsements or evidence. Use real captures for real product behavior; label conceptual/illustrative visuals whenever viewers could mistake them for evidence. Creative narrative framing, visual metaphors, shot selection, graphic storytelling and scene order may be authored when they do not contradict the user's supplied sequence or intent.

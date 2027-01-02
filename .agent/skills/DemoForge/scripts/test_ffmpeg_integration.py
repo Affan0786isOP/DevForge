@@ -5,6 +5,7 @@ The upstream source tree is exercised through its supported scripts; the final
 DemoForge MP4 remains read-only and HyperFrames remains the renderer.
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -94,6 +95,46 @@ class FFmpegIntegrationSmokeTests(unittest.TestCase):
             measured = self.run_tool("loudness.py", source, "--measure-only", "--json")
             self.assertTrue(measured.stdout.strip() or measured.stderr.strip(),
                             "loudness.py returned no measurement output")
+
+    def test_documented_direct_edit_commands_keep_frame_counts(self):
+        """Run the trim, mute and reframe lines exactly as DemoForge documents them."""
+        entry = (DEMOFORGE / "SKILL.md").read_text(encoding="utf-8")
+        commands = re.findall(r"^python <scripts>/(\S+) in\.mp4 (.*?) -o (\S+) --json-brief$",
+                              entry, re.MULTILINE)
+        expected = {  # output: (frames, width, height, audio streams)
+            "trimmed.mp4": (75, 320, 180, 1),
+            "muted.mp4": (300, 320, 180, 0),
+            "vertical.mp4": (300, 1080, 1920, 1),
+        }
+        self.assertEqual({output for _, _, output in commands}, set(expected))
+        with tempfile.TemporaryDirectory(prefix="demoforge-direct-edit-") as tmp:
+            source = Path(tmp) / "in.mp4"
+            # One keyframe only, so a stream-copy trim at 4.5 s would lose frames.
+            subprocess.run(
+                [shutil.which("ffmpeg"), "-hide_banner", "-loglevel", "error",
+                 "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=30:duration=10",
+                 "-f", "lavfi", "-i", "sine=frequency=440:duration=10",
+                 "-c:v", "libx264", "-g", "600", "-pix_fmt", "yuv420p",
+                 "-c:a", "aac", "-shortest", str(source)],
+                check=True, timeout=90,
+            )
+            original = source.read_bytes()
+            for script, flags, output in commands:
+                with self.subTest(output=output):
+                    target = Path(tmp) / output
+                    self.run_tool(script, source, *flags.split(), "-o", target, "--json-brief")
+                    streams = json.loads(subprocess.run(
+                        [shutil.which("ffprobe"), "-v", "error", "-count_frames", "-show_streams",
+                         "-of", "json", str(target)],
+                        check=True, capture_output=True, text=True, timeout=90,
+                    ).stdout)["streams"]
+                    video = next(s for s in streams if s["codec_type"] == "video")
+                    audio = [s for s in streams if s["codec_type"] == "audio"]
+                    self.assertEqual(
+                        (int(video["nb_read_frames"]), video["width"], video["height"], len(audio)),
+                        expected[output],
+                    )
+            self.assertEqual(source.read_bytes(), original, "a direct edit changed the source")
 
     @unittest.skipUnless((ROOT / "claude/skills/demoforge").is_dir(), "Claude mirror has not been generated")
     def test_local_wrapper_and_smoke_test_match_claude_mirror(self):
