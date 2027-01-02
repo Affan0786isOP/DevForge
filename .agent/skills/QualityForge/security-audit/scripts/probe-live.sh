@@ -423,13 +423,13 @@ grep -rhoE 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}' "$LOO
 done
 
 # Hard secret patterns (from T0.3). ANY hit here is a real leak, not a public key.
-SECRET_HITS="$(grep -rhoE 'sb_secret_[A-Za-z0-9_-]+|sk_live_[A-Za-z0-9]+|sk-ant-[A-Za-z0-9_-]+|AKIA[0-9A-Z]{16}|SG\.[A-Za-z0-9_-]{20,}|re_[A-Za-z0-9_-]{20,}' "$LOOT_DIR" 2>/dev/null | sort -u)"
+SECRET_HITS="$(grep -rhoE 'sb_secret_[A-Za-z0-9_-]+|sk_live_[A-Za-z0-9]+|sk-ant-[A-Za-z0-9_-]+|sk-(proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|SG\.[A-Za-z0-9_-]{20,}|re_[A-Za-z0-9_-]{20,}' "$LOOT_DIR" 2>/dev/null | sort -u)"
 if [ -n "$SECRET_HITS" ]; then
   echo "  ${C_RED}CRITICAL${C_RESET} secret-shaped strings in the bundle [SECRET-01]:"
   printf '%s\n' "$SECRET_HITS" | sed -E 's/(.{12}).*/\1…(redacted)/' | sed 's/^/    /'
-  add_finding "SECRET-01" "CRITICAL" "A real secret (sb_secret_/sk_live_/sk-ant-/AKIA/SG./re_ pattern) is present in the client bundle. Rotate at the provider first, then remove."
+  add_finding "SECRET-01" "CRITICAL" "A real secret (sb_secret_/sk_live_/sk-ant-/sk-/AKIA/SG./re_ pattern) is present in the client bundle. Rotate at the provider first, then remove."
 else
-  nar "  No hard-secret patterns (sb_secret_ / sk_live_ / sk-ant- / AKIA / SG. / re_) found in the bundle."
+  nar "  No hard-secret patterns (sb_secret_ / sk_live_ / sk-ant- / sk- / AKIA / SG. / re_) found in the bundle."
 fi
 echo "  ${C_DIM}Reminder: a visible Supabase/Firebase ANON key is NOT a finding. Triage on the role claim.${C_RESET}"
 

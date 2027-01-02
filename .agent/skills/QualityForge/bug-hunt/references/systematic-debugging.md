@@ -85,20 +85,22 @@ You MUST complete each phase before proceeding to the next.
 
    **Example (multi-layer system):**
    ```bash
-   # Layer 1: Workflow
+   # Layer 1: Workflow. Report whether a secret is set, never its value or part of it.
    echo "=== Secrets available in workflow: ==="
-   echo "IDENTITY: ${IDENTITY:+SET}${IDENTITY:-UNSET}"
+   echo "IDENTITY: $([ -n "${IDENTITY:-}" ] && echo SET || echo UNSET)"
 
-   # Layer 2: Build script
+   # Layer 2: Build script (is it exported to child processes?)
    echo "=== Env vars in build script: ==="
-   echo "IDENTITY: ${IDENTITY:+SET}${IDENTITY:-UNSET}"
+   printenv IDENTITY >/dev/null && echo "IDENTITY: EXPORTED" || echo "IDENTITY: NOT EXPORTED"
 
    # Layer 3: Signing script
    echo "=== Keychain state: ==="
    security list-keychains
 
-   # Layer 4: Actual signing
-   codesign --sign "$IDENTITY" --verbose=4 "$APP"
+   # Layer 4: Actual signing. Tools echo their arguments in errors, so redact the output.
+   out=$(codesign --sign "$IDENTITY" --verbose=4 "$APP" 2>&1); rc=$?
+   printf '%s\n' "${out//"$IDENTITY"/<redacted>}"
+   echo "codesign exit: $rc"
    ```
 
    **This reveals:** Which layer fails (secrets → workflow ✓, workflow → build ✗)

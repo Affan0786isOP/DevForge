@@ -373,7 +373,7 @@ printf '  git          : working tree only; Git index, ignore status and history
 section "TIER 0 — fifteen-minute triage" "if anything here fires, fix it before reading further"
 
 # --- T0.3 / SECRET-01 / BAAS-04 : real secrets, by shape ------------------
-SECRET_PAT='sb_secret_[A-Za-z0-9_-]{10,}|sk_live_[A-Za-z0-9]{10,}|rk_live_[A-Za-z0-9]{10,}|sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|SG\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|re_[A-Za-z0-9_-]{20,}|whsec_[A-Za-z0-9]{20,}|xoxb-[0-9]{8,}|glpat-[A-Za-z0-9_-]{20,}|postgres(ql)?://[^:@[:space:]]+:[^@[:space:]]+@'
+SECRET_PAT='sb_secret_[A-Za-z0-9_-]{10,}|sk_live_[A-Za-z0-9]{10,}|rk_live_[A-Za-z0-9]{10,}|sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|SG\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|re_[A-Za-z0-9_-]{20,}|whsec_[A-Za-z0-9]{20,}|xoxb-[0-9]{8,}|glpat-[A-Za-z0-9_-]{20,}|postgres(ql)?://[^:@[:space:]]+:[^@[:space:]]+@'
 HITS=$(scan "$SECRET_PAT" | grep -vE '(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock):' )
 finding CRIT "SECRET-01" "Secret-shaped credential literal in the repository" "$HITS" \
   "A placeholder in .env.example or a docs snippet is not a leak. Open the line: if the value is real, ROTATE AT THE PROVIDER FIRST — deleting the commit does not remediate (SECRET-05)."
@@ -554,7 +554,7 @@ done
 if [ -n "$AGENTPATHS" ]; then
   H=""
   for p in $AGENTPATHS; do
-    h=$(scan_under "$p" 'sk-[A-Za-z0-9]{20,}|sk_live_|sb_secret_|ghp_[A-Za-z0-9]{20,}|postgres(ql)?://[^:@[:space:]]+:[^@[:space:]]+@|eyJ[A-Za-z0-9_-]{20,}\.eyJ' 2>/dev/null)
+    h=$(scan_under "$p" 'sk-(proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20,}|sk_live_|sb_secret_|ghp_[A-Za-z0-9]{20,}|postgres(ql)?://[^:@[:space:]]+:[^@[:space:]]+@|eyJ[A-Za-z0-9_-]{20,}\.eyJ' 2>/dev/null)
     H="$H$h"
   done
   finding HIGH "SECRET-07" "Credential material inside an AI agent config file" "$H" \

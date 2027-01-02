@@ -180,7 +180,7 @@ Sources: `nextjs.org/docs/pages/guides/environment-variables` · `vite.dev/guide
 **Fastest detection.** The grep is the first pass; the build output is the ground truth.
 
 ```bash
-npm run build && grep -rIaoE 'sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20,}|sk_live_[A-Za-z0-9]{20,}|SG\.[A-Za-z0-9_-]{20,}|re_[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|sb_secret_[A-Za-z0-9_-]{20,}' .next/static dist build
+npm run build && grep -rIaoE 'sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20,}|sk_live_[A-Za-z0-9]{20,}|SG\.[A-Za-z0-9_-]{20,}|re_[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|sb_secret_[A-Za-z0-9_-]{20,}' .next/static dist build
 ```
 
 Any bundled JWT — decode it and read the role claim rather than guessing from the prefix:
