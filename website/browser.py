@@ -425,7 +425,7 @@ with sync_playwright() as pw:
                   - Math.min(innerWidth / 1280, innerHeight / 720)) < 1e-4"""), at
             now = z.evaluate(sizes, text)
             if previous:
-                assert all(b > a for a, b in zip(previous, now)), (at, previous, now)
+                assert all(b > 1.02 * a for a, b in zip(previous, now)), (at, previous, now)
             previous, start = now, start or now
             assert z.evaluate("document.documentElement.scrollWidth <= innerWidth"), at
         assert all(b >= 1.8 * a for a, b in zip(start, now)), (width, start, now)
