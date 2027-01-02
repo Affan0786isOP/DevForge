@@ -25,6 +25,10 @@ test('scrollshot distinguishes fixture defects and setup failures', async (t) =>
       + '<video preload="none" ' + source + '></video></main>');
   }
 
+  await writeFile(join(temp, 'inner.html'),
+    '<!doctype html><title>Inner scroller</title><body style="margin:0;overflow:hidden">'
+    + '<main id="stage" style="height:100vh;overflow-y:auto"><h1>Inner</h1><div style="height:3000px"></div></main>');
+
   async function check(name, expectedCode, target = join(temp, name + '.html')) {
     const out = join(temp, name);
     let code = 0;
@@ -46,6 +50,8 @@ test('scrollshot distinguishes fixture defects and setup failures', async (t) =>
   const deferred = await check('deferred', 0);
   const wide = await check('wide', 1);
   const missing = await check('missing', 1);
+  const inner = await check('inner', 1);
+  assert.ok(inner.blocking.some(issue => issue.includes('does not scroll but <main#stage> does')));
   assert.ok(deferred.notes.some(note => note.includes('preload=none')));
   assert.ok(deferred.notes.every(note => !note.includes('no prefers-reduced-motion rule')));
   assert.ok(wide.blocking.some(issue => issue.includes('scrolls sideways')));

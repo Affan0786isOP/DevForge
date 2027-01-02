@@ -22,3 +22,23 @@ function enhanceReveals(root) {
 ```
 
 Apply only to decorative wrappers without competing transforms. Cancel active motion when the preference changes or the component unmounts; native scroll and all text remain usable. Use CSS or the installed library when simpler. Never delay reading, links or keyboard interaction for an entrance.
+
+## CSS-only scroll-linked fade
+
+Progress follows the scroll position, with no script. Without timeline support (Chrome 115, Safari 26 and Firefox 159 have it) or with reduced motion on, the section simply stays visible. `view()` tracks the nearest scroll container, and an ancestor with `overflow: hidden` counts as one, which freezes the animation: use `overflow: clip` there.
+
+```css
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in-view {
+      animation: fade-in-view 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes fade-in-view {
+  from { opacity: 0; transform: translateY(12px); }
+}
+```

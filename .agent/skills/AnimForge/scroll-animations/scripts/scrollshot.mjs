@@ -23,7 +23,7 @@
 // With only playwright-core installed it drives an installed Chrome or Edge instead.
 //
 // Exit code 1 when something blocking turned up (page errors, failed requests, broken images,
-// sideways scroll), so a script can stop on it.
+// sideways scroll, content that only scrolls inside a container), so a script can stop on it.
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, mkdirSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -228,7 +228,18 @@ const PROBE_PAGE = () => {
       return false; // Cross-origin stylesheets may be unreadable.
     }
   }
+  // A page that scrolls inside a box (app shells, full-height wrappers) never moves the window,
+  // so every checkpoint would shoot the same first screen and still look clean.
+  let innerScroller = null;
+  if (document.documentElement.scrollHeight - innerHeight < 10) {
+    const box = [...document.querySelectorAll('body, body *')].find((el) =>
+      el.clientHeight >= innerHeight / 2 && el.clientWidth >= innerWidth / 2 &&
+      el.scrollHeight - el.clientHeight > innerHeight / 2 &&
+      /auto|scroll/.test(getComputedStyle(el).overflowY));
+    if (box) innerScroller = { element: box.tagName.toLowerCase() + (box.id ? `#${box.id}` : ''), hidden: box.scrollHeight - box.clientHeight };
+  }
   return {
+    innerScroller,
     title: document.title,
     screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1),
     ground: { html: getComputedStyle(document.documentElement).backgroundColor, body: getComputedStyle(document.body).backgroundColor },
@@ -375,6 +386,7 @@ const blocking = [];
 const notes = [];
 for (const [name, v] of Object.entries(report.views)) {
   const tag = `[${name}]`;
+  if (v.innerScroller) blocking.push(`${tag} the document does not scroll but <${v.innerScroller.element}> does (${v.innerScroller.hidden}px unseen): no checkpoint moved it. Check that container by hand, or point this at a page that scrolls the document.`);
   if (v.pageErrors.length) blocking.push(`${tag} ${v.pageErrors.length} script error(s): ${v.pageErrors[0]}`);
   if (v.consoleErrors.length) blocking.push(`${tag} ${v.consoleErrors.length} console error(s): ${v.consoleErrors[0]}`);
   if (v.failedRequests.length) blocking.push(`${tag} ${v.failedRequests.length} failed request(s): ${v.failedRequests[0]}`);

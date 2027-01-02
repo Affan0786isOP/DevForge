@@ -228,3 +228,27 @@ test('toast mount-flag fallback hides before mount, shows after, and drops trave
     await browser.close();
   }
 });
+
+test('CSS scroll-linked fade follows the scroll and stays visible for reduced motion', async () => {
+  const text = readFileSync(new URL('../../scroll-animations/references/patterns/reveals.md', import.meta.url), 'utf8');
+  const css = text.match(/^\x60{3}css\r?\n([\s\S]*?)^\x60{3}$/m)[1];
+  const browser = await chromium.launch();
+  try {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const page = await browser.newPage({ reducedMotion });
+      await page.setContent('<style>body{margin:0}section{height:200px}' + css + '</style>'
+        + '<div style="height:150vh"></div><section class="fade-in-view">Later</section><div style="height:100vh"></div>');
+      const section = page.locator('section');
+      const opacity = () => section.evaluate(el => getComputedStyle(el).opacity);
+      assert.equal(await opacity(), reducedMotion === 'reduce' ? '1' : '0');
+      await section.evaluate(async el => {
+        el.scrollIntoView({ block: 'center' });
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      assert.equal(await opacity(), '1');
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
