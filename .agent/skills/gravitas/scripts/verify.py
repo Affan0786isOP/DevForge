@@ -234,8 +234,10 @@ def run_check(argv: list[str], root: Path) -> tuple[str, str]:
     if not executable:
         return "UNVERIFIED", f"ERROR: {argv[0]} not found; nothing was run"
     try:
-        result = subprocess.run([executable, *argv[1:]], cwd=root, capture_output=True,
-                                encoding="utf-8", errors="replace", timeout=300)
+        # No stdin: watch-mode runners must run once instead of waiting for a key.
+        # shortcut: on Windows a timeout stops only the launcher (npm.cmd), not its children.
+        result = subprocess.run([executable, *argv[1:]], cwd=root, stdin=subprocess.DEVNULL,
+                                capture_output=True, encoding="utf-8", errors="replace", timeout=300)
     except subprocess.TimeoutExpired:
         return "FAIL", "ERROR: verification timed out after 300 seconds"
     except OSError as error:
