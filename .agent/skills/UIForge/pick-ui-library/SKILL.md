@@ -48,7 +48,7 @@ These picks assume React. In a Vue, Svelte, Solid or plain JavaScript project, s
 | Dynamic OG images (HTML/CSS → SVG/PNG) | [Satori](https://github.com/vercel/satori) |
 | Syntax highlighting | [shiki](https://shiki.style) |
 
-Animation libraries and motion implementation are outside this skill's scope. Route those decisions to Motion Engineering, which owns animation-specialist selection. The two picks above are ready-made components; how they move still follows the project's motion rules.
+Animation libraries and motion implementation are outside this skill's scope. Route those decisions to AnimForge, which owns animation-specialist selection. The two picks above are ready-made components; how they move still follows the project's motion rules.
 
 ### Charts
 

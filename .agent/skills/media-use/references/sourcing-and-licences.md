@@ -38,6 +38,13 @@ Name the title, author, source and licence, link the last three where possible, 
 
 The terms below are a starting point. Check each item.
 
+For stock assets, save the item URL and licence with the download. Check API conditions separately if a tool retrieves the file.
+
+- [Unsplash](https://unsplash.com/license) permits commercial use of free images without credit. Do not sell unchanged images or build a competing collection. Unsplash+ has separate terms.
+- [Pexels](https://www.pexels.com/license/) allows free use and editing without credit. Avoid implied endorsements, unaltered resale and redistribution on stock or wallpaper sites.
+- [Pixabay](https://pixabay.com/service/license-summary/) prohibits standalone distribution or sale. Check recognisable logos and brands before commercial use in connection with goods or services.
+- [Google Fonts](https://github.com/google/fonts#license) publishes a licence per family. Keep the applicable notices with redistributed files and check reserved names before modifying a font.
+
 | Asset | Sources | Licence notes |
 |---|---|---|
 | Photos, video, audio | [Openverse](https://openverse.org/) (discovery only), [Wikimedia Commons](https://commons.wikimedia.org/), stock sites | Commons files each carry their own licence and may have non-copyright restrictions ([reuse guide](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)). Stock sites use their own terms. |

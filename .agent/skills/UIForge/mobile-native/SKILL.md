@@ -1,6 +1,6 @@
 ---
 name: mobile-native
-description: Make a web app behave correctly on phone browsers and touch-capable devices. Owns platform concerns such as hover capability, tap feedback, viewport units, input zoom, overscroll, safe areas, browser chrome and real-device verification—not the overall visual design or responsive composition. Use when a mobile web issue feels wrong on hardware, or when a PWA, bottom sheet, carousel, full-screen layout or touch interaction needs platform-specific treatment. For web motion design, use the Motion Engineering composite at `.agent/skills/AnimForge/SKILL.md` and let it route to `awwwards-motion` when appropriate. For React Native animation implementation, use `.agent/skills/AnimForge/animation-engineering/SKILL.md`.
+description: Make a web app behave correctly on phone browsers and touch-capable devices. Owns platform concerns such as hover capability, tap feedback, viewport units, input zoom, overscroll, safe areas, browser chrome and real-device verification—not the overall visual design or responsive composition. Use when a mobile web issue feels wrong on hardware, or when a PWA, bottom sheet, carousel, full-screen layout or touch interaction needs platform-specific treatment. For web motion design, use AnimForge at `.agent/skills/AnimForge/SKILL.md` and let it route to `awwwards-motion` when appropriate. For React Native animation implementation, use `.agent/skills/AnimForge/animation-engineering/SKILL.md`.
 ---
 
 # Feeling Native On Mobile
@@ -9,7 +9,7 @@ description: Make a web app behave correctly on phone browsers and touch-capable
 
 If this skill is invoked without a task, ask what feels wrong on the phone. When the invocation includes a task, start with that request.
 
-A fix-it skill. It does ONE thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. It does not own motion design or animation review; route those tasks through Motion Engineering. It does not build React Native interfaces; route React Native animation implementation to `animation-engineering`. The rules here are about the platform layer — viewport, touch, scroll, safe areas, the browser chrome — where a handful of lines decide whether the app feels installed or embedded.
+A fix-it skill. It does ONE thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. It does not own motion design or animation review; route those tasks through AnimForge. It does not build React Native interfaces; route React Native animation implementation to `animation-engineering`. The rules here are about the platform layer — viewport, touch, scroll, safe areas, the browser chrome — where a handful of lines decide whether the app feels installed or embedded.
 
 ## Operating Posture
 

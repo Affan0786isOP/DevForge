@@ -126,7 +126,7 @@ button, a, [role="button"], .tappable {
 }
 ```
 
-Make the pressed state visible immediately on pointer-down. This reference defines the state, not its animation: if a transition is desired, Motion Engineering owns timing/easing and should reuse the project's established motion system.
+Make the pressed state visible immediately on pointer-down. This reference defines the state, not its animation: if a transition is desired, AnimForge owns timing/easing and should reuse the project's established motion system.
 
 ### 7. Pull-to-refresh hijacks scroll
 
