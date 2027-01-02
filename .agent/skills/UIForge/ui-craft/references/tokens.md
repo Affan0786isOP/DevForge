@@ -1,5 +1,7 @@
 # Tokens
 
+Scope: cleaning up an existing screen. For a new surface, [new-work.md](new-work.md) and its mode file (such as [mode-operate.md](mode-operate.md)) set the direction first, and their choices win over these values.
+
 Starting values for each pass. When the project already has a good system, keep its values and only fix how they are used. These are starting points, not a house style, so let the direction move them.
 
 ## Spacing scale
@@ -24,7 +26,7 @@ Starting values for each pass. When the project already has a good system, keep 
 
 ## Neutral ramps
 
-For dense apps and dashboards, start with graphite or a similarly low-chroma neutral ramp. Use a world-tinted surface ramp when the product, brand or brief gives it a clear role and readability/contrast remain strong. For landing pages, choose a ramp whose tint matches the world in the direction. Warm suits paper, wood, food, craft and anything human; ink suits night, sky, water and technical products.
+For dense apps and dashboards, start with graphite or a similarly low-chroma neutral ramp. Use a world-tinted surface ramp when the product, brand or brief gives it a clear role and readability/contrast remain strong. For landing pages, choose a ramp whose tint matches the world in the direction. Warm suits paper, wood, food, craft and anything human; ink suits night, sky, water and technical products. There is no stock warm light ramp: warm cream is a common generated default, so derive a warm light theme from the subject's real materials and only when the product calls for it.
 
 ### Dark
 
@@ -35,30 +37,32 @@ For dense apps and dashboards, start with graphite or a similarly low-chroma neu
 | Card | #19191b | #1c1a18 | #11141c |
 | Raised, like an active row or input | #232325 | #262421 | #1a1e28 |
 | Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
+| Input border | #6d6d73 | #746e64 | #636b7f |
 | Primary text | #ededed | #efe9de | #eef0f5 |
 | Secondary text | #a1a1a6 | #aaa398 | #a3a9b8 |
-| Muted text and icons | #85858b | #8a847a | #7a8296 |
+| Muted text and icons | #8c8c92 | #928b81 | #828a9e |
 
 ### Light
 
-| Role | Graphite | Warm | Ink |
-| --- | --- | --- | --- |
-| Page background | #fafafa | #f7f4ee | #f5f7fa |
-| Card | #ffffff | #fdfbf7 | #ffffff |
-| Raised, like an active row or input | #f4f4f5 | #efe9df | #eceff4 |
-| Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
-| Primary text | #171717 | #1f1b16 | #111827 |
-| Secondary text | #525252 | #5e554a | #4b5565 |
-| Muted text and icons | #737373 | #7b7266 | #6b7487 |
+| Role | Graphite | Ink |
+| --- | --- | --- |
+| Page background | #fafafa | #f5f7fa |
+| Card | #ffffff | #ffffff |
+| Raised, like an active row or input | #f4f4f5 | #eceff4 |
+| Hairline | primary text at 8% | primary text at 8% |
+| Input border | #86868b | #7b8496 |
+| Primary text | #171717 | #111827 |
+| Secondary text | #525252 | #4b5565 |
+| Muted text and icons | #6b6b6b | #5f6778 |
 
-Muted text is for meta and captions only and stays near 4.5 to 1 on its surface. Body text uses primary or secondary.
+Muted text is for meta and captions only and reaches at least 4.5 to 1 on every surface above. Body text uses primary or secondary. The hairline is a decorative divider; a boundary that identifies a control, such as an input or select, uses the input border, which reaches at least 3 to 1.
 
-Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a34a on light, negative #e5484d on dark and #dc2626 on light.
+Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #117a37 on light, negative #ec5d5e on dark and #c81e1e on light. Each reaches 4.5 to 1 as text on the surfaces above; pair it with a sign, icon or word so colour is not the only cue.
 
 ## Accent
 
 - Keep a real brand color. A violet to blue or any other hue to hue glow gradient is slop, not a brand color, unless the user says otherwise.
-- Without a brand color, take it from the world. Warm worlds suit amber, coral or ember orange. Cool worlds suit cobalt, teal or a clear sky blue. Natural worlds suit moss or sage. Avoid the purple to blue family unless the brand really is purple.
+- Without a brand color, take it from something real in the product's subject, such as a material, object or place, not from a mood word. Avoid the purple to blue family unless the brand really is purple.
 - Text on the accent reaches 4.5 to 1 contrast. Darken the accent or use dark text when it does not.
 - The accent covers a few percent of the screen, like the primary action, the selection and one key figure.
 
@@ -71,14 +75,10 @@ Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a
 
 ## Type families
 
-Pick by the character in the direction. All of these are free, and a partner can come from any row.
+Keep the project's fonts. When a screen needs one and the project has none:
 
-| Character | Interface family | Optional partner |
-| --- | --- | --- |
-| Precise, technical, calm | Geist, Inter, IBM Plex Sans | Geist Mono, IBM Plex Mono, JetBrains Mono for figures and meta |
-| Warm, friendly, human | Instrument Sans, DM Sans, Figtree | Instrument Serif or Newsreader for the hero headline only |
-| Editorial, literary, crafted | Inter or Instrument Sans for the interface | Newsreader, Instrument Serif or Fraunces for headlines |
-| Playful, bold | Space Grotesk, Bricolage Grotesque | a mono for small labels |
+- Interface text (labels, body, tables): a system stack, or a workhorse UI face that covers the product's scripts and weights, with tabular figures where numbers align. A system monospace serves figures and meta.
+- Display headlines are a separate choice. Make it with [new-work.md](new-work.md) section 4, which names the faces that are unexamined defaults; do not pick a display face from a mood.
 
 A display serif usually belongs to large headlines; use it in labels or buttons only when the brand and legibility clearly support that role.
 
@@ -90,7 +90,7 @@ For Korean, Japanese and Chinese, the families, weights and line heights are in 
 | --- | --- | --- | --- |
 | Small labels, meta, counts | 12 | 16 | 400, mono welcome |
 | Secondary text, captions | 13 to 14 | 20 | 400 |
-| Body, nav items | 14 to 15 | 20 to 22 | 400 to 500 |
+| Body, nav items | 14 to 15 in pointer-first app UI; at least 16 for body text and inputs on mobile | 20 to 24 | 400 to 500 |
 | Logo wordmark | 16 to 18 | 1 | 500 to 600 |
 | Hero subhead | 18 to 20 | 28 to 30 | 400, secondary color, at most 36rem wide |
 | Card figures | 28 to 32 | 1 | 500, tabular |
